@@ -5,11 +5,12 @@ using UnityEngine;
 public class EHMovementComponent : ITickable
 {
     [HideInInspector]
-    public float AnimHorizontalSpeed;
+    public int AnimHorizontalSpeed;
+    public int HorizontalAcceleration;
+    public int VerticalAcceleration;
 
-    public float HorizontalAcceleration;
-    public float VerticalAcceleration;
-    private float HorizontalSpeed;
+    public void Tick(EHPlayerInput PlayerInput)
+    {
 
-
+    }
 }

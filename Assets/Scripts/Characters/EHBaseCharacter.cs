@@ -4,6 +4,13 @@ using UnityEngine;
 
 public class EHBaseCharacter : MonoBehaviour
 {
+    private const int FLOAT_CONVERSION = 1000;
+    public Vector2Int CharacterPosition
+    {
+        get { return cachedCharacterPosition;}
+        set { cachedCharacterPosition = value; this.transform.position = new Vector3(value.x, value.y, 0) / FLOAT_CONVERSION; }
+    }
+    private Vector2Int cachedCharacterPosition;
     protected Animator CharacterAnimator;
 
     #region monobehaviour methods
