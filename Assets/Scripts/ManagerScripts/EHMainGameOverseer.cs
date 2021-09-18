@@ -26,12 +26,13 @@ public class EHMainGameOverseer : MonoBehaviour
         }
     }
     #region debug 
-    private List<FPlayerGameConfig> PlayerGameConfigs = new List<FPlayerGameConfig>();
+    [SerializeField]
+    private GameConfig DebugGameConfig = new GameConfig();
     #endregion debug
 
     private List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
-    private 
-
+    [SerializeField]
+    private EHWorldData WorldData;
     #region game managers
     public EHHitboxManager HitboxManager { get; private set; }
     public EHPhysicsManager PhysicsManager { get; private set; }
@@ -43,6 +44,7 @@ public class EHMainGameOverseer : MonoBehaviour
         instance = this;
         Application.targetFrameRate = EHTime.DesiredFrameRate;
         InitializeManagers();
+        LoadGameFromGameConfig(DebugGameConfig);
     }
 
     public void UpdateGameFrame(EHPlayerInput PlayerInput1, EHPlayerInput PlayerInput2)
@@ -76,16 +78,18 @@ public class EHMainGameOverseer : MonoBehaviour
 
     }
 
+    [System.Serializable]
     public class GameConfig
     {
-        public string WorldId { get; set; }
-        public FPlayerGameConfig[] PlayerConfigs { get; set; }
+        public string WorldId;
+        public FPlayerGameConfig[] PlayerConfigs;
     }
 
+    [System.Serializable]
     public struct FPlayerGameConfig
     {
-        public string PlayerId { get; set; }
-        public string CharacterId { get; set; }
-        public int ColorPalette { get; set; }
+        public string PlayerId;
+        public string CharacterId;
+        public int ColorPalette;
     }
 }
