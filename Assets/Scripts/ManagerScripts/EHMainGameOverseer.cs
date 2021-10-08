@@ -2,17 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHMainGameOverseer : MonoBehaviour
+public class EHMainGameOverseer : MonoBehaviour, ISerializable
 {
-    public enum GameState
-    {
-        PreGame, //Game Is Loading
-        Intro, //Character Intros Are Playing - Player Input Matters
-        GameStart, //Game Start Card
-        InMatch, //Players have control of the game - Player Input Matters
-        EndRound, // Round has ended
-        VictoryScreen, // Victory Screen
-    }
     private static EHMainGameOverseer instance;
     public static EHMainGameOverseer Instance
     {
@@ -30,12 +21,14 @@ public class EHMainGameOverseer : MonoBehaviour
     private GameConfig DebugGameConfig = new GameConfig();
     #endregion debug
 
-    private List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
     [SerializeField]
     private EHWorldData WorldData;
     #region game managers
     public EHHitboxManager HitboxManager { get; private set; }
     public EHPhysicsManager PhysicsManager { get; private set; }
+    public EHGameState GameState { get; private set; }
+    private EHGameSerializationManager GameStateManager;
+    private List<ITickable> TickableActorList = new List<ITickable>();
     #endregion game managers
 
     #region monobehaviour methods
@@ -47,25 +40,32 @@ public class EHMainGameOverseer : MonoBehaviour
         LoadGameFromGameConfig(DebugGameConfig);
     }
 
+    private void Update()
+    {
+        GameStateManager.SaveGameState();
+    }
+
     public void UpdateGameFrame(EHPlayerInput PlayerInput1, EHPlayerInput PlayerInput2)
     {
-
-        HitboxManager.Tick();
-        PhysicsManager.Tick();
+        foreach (ITickable Tickable in TickableActorList)
+        {
+            Tickable.Tick();
+        }
     }
     #endregion monobehaviour methods
 
     private void InitializeManagers()
     {
+        GameState = new EHGameState();
+        GameState.Initialize();
         HitboxManager = new EHHitboxManager();
         HitboxManager.Initialize(this);
         PhysicsManager = new EHPhysicsManager();
         PhysicsManager.Initialize();
-    }
+        GameStateManager = new EHGameSerializationManager();
+        GameStateManager.Initialize(this);
 
-    private void SaveGameInstance()
-    {
-
+        TickableActorList.Add(GameState);
     }
 
     public void ExitGame()

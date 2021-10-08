@@ -4,5 +4,5 @@ using UnityEngine;
 
 public interface ITickable
 {
-    public void Tick(EHPlayerInput PlayerInput);
+    public void Tick();
 }

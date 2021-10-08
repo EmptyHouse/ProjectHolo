@@ -2,6 +2,7 @@ using UnityEngine;
 
 public struct FRect2D
 {
+
     public Vector2 RectPosition;
     public Vector2 RectSize;
 

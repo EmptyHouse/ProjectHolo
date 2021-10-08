@@ -9,7 +9,7 @@ public class EHMovementComponent : ITickable
     public int HorizontalAcceleration;
     public int VerticalAcceleration;
 
-    public void Tick(EHPlayerInput PlayerInput)
+    public void Tick()
     {
 
     }

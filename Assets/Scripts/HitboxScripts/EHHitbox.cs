@@ -9,32 +9,19 @@ public class EHHitbox : MonoBehaviour
         Hitbox,
         Hurtbox,
     }
-    public Vector2 HitboxPosition = Vector2.zero;
-    public Vector2 HitboxSize = Vector2.one;
-
+    [Replicate]
+    public EHVector2 HitboxPosition = Vector2.zero;
+    [Replicate]
+    public EHVector2 HitboxSize = Vector2.one;
     private FRect2D HitboxRect;
-
-    [Tooltip("Indicates the type of hitbox we are using")]
-    public EHitboxType HitboxType;
+    [Tooltip("Indicates the type of hitbox we are using. This should not change after at runtime")]
+    [SerializeField]
+    private EHitboxType hitboxType;
+    public EHitboxType HitboxType { get { return hitboxType; } }
     public EHHitboxComponent HitboxComponent { get; private set; }
-    
-    private Transform ParentTransform;
-    private HashSet<EHHitbox> OverlappingHitboxes = new HashSet<EHHitbox>();
+    private Transform CachedParentTransform;
 
-    #region monobehaviour methods
-    private void Start()
-    {
-        EHMainGameOverseer.Instance.HitboxManager.AddHitbox(this);
-    }
-
-    private void OnDestroy()
-    {
-        if (EHMainGameOverseer.Instance != null)
-        {
-            EHMainGameOverseer.Instance.HitboxManager.RemoveHitbox(this);
-        }
-    }
-
+    #region monobehaviour method
     private void OnDrawGizmos()
     {
         DebugDrawHitbox();
@@ -42,9 +29,9 @@ public class EHHitbox : MonoBehaviour
     #endregion monobehaviour methods
     public void UpdateHitbox()
     {
-        Vector2 OriginPoint = transform.position;
+        EHVector2 OriginPoint = transform.position;
         OriginPoint += HitboxPosition;
-        Vector2 HitboxSize = Vector3.Scale(transform.localScale, transform != transform.root ? transform.root.localScale : Vector3.one);
+        EHVector2 HitboxSize = Vector3.Scale(transform.localScale, transform != transform.root ? transform.root.localScale : Vector3.one);
         HitboxSize *= this.HitboxSize;
         
         HitboxRect.RectPosition = OriginPoint - HitboxSize / 2f;

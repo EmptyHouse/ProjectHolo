@@ -22,10 +22,10 @@ public class EHPhysics2D : MonoBehaviour, ITickable
 
     private void Update()
     {
-        Tick(new EHPlayerInput());
+        Tick();
     }
 
-    public void Tick(EHPlayerInput PlayerInput)
+    public void Tick()
     {
         UpdateVelocityFromGravity();
         UpdatePositionFromVelocity();

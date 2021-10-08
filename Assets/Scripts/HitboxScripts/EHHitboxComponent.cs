@@ -5,11 +5,16 @@ using UnityEngine.Events;
 
 public class EHHitboxComponent : MonoBehaviour
 {
+    // Intersection events
     public UnityAction<EHHitbox, EHHitbox> OnHitboxEntered;
     public UnityAction<EHHitbox, EHHitbox> OnHitboxExit;
 
+    // 
     private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> ConnectedHitboxes;
+    // List of Owned Hitboxes. This number should not fluctuate after first initialized
     private EHHitbox[] HitboxList;
+    // A list of Hitboxes that have been interacted with. This is to prevent running multiple hits on the same component
+    private HashSet<EHHitboxComponent> HitboxComponentInteractions = new HashSet<EHHitboxComponent>();
 
     // Adding a set of hitbox components that we have already hit so that we do not hit the same component multiple times
     private HashSet<EHHitboxComponent> AttackedHitboxComponents = new HashSet<EHHitboxComponent>();
@@ -17,13 +22,11 @@ public class EHHitboxComponent : MonoBehaviour
     private void Awake()
     {
         ConnectedHitboxes = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
-        List<EHHitbox> HitboxTempList = new List<EHHitbox>();
-        foreach (EHHitbox Hitbox in GetComponentsInChildren<EHHitbox>())
+        HitboxList = GetComponentsInChildren<EHHitbox>();
+        foreach (EHHitbox Hitbox in HitboxList)
         {
             ConnectedHitboxes[Hitbox.HitboxType].Add(Hitbox);
-            HitboxTempList.Add(Hitbox);
         }
-        HitboxList = HitboxTempList.ToArray();
     }
 
     public void UpdateHitboxComponent()

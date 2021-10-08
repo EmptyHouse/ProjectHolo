@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EHAnimator : MonoBehaviour, ITickable
 {
-    public void Tick(EHPlayerInput PlayerInput)
+    public void Tick()
     {
 
     }

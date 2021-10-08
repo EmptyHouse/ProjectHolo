@@ -4,47 +4,38 @@ using UnityEngine;
 
 public class EHHitboxManager : EHBaseGameManager
 {
-    private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> HitboxDictionary;
+    private List<EHHitboxComponent> HitboxComponentList;
 
     #region override methods
     public override void Initialize(EHMainGameOverseer Overseer) 
     {
         base.Initialize(Overseer);
-        HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
-        HitboxDictionary.Add(EHHitbox.EHitboxType.Hitbox, new HashSet<EHHitbox>());
-        HitboxDictionary.Add(EHHitbox.EHitboxType.Hurtbox, new HashSet<EHHitbox>());
+        HitboxComponentList = new List<EHHitboxComponent>();
     }
 
     public override void Tick()
     {
         base.Tick();
+        foreach (EHHitboxComponent HitboxComponent in HitboxComponentList)
+        {
+            HitboxComponent.UpdateHitboxComponent();
+        }
     }
     #endregion override methods
 
-    public void AddHitbox(EHHitbox Hitbox)
+    public void CalculateHitboxInteractions()
     {
-        if (!HitboxDictionary.ContainsKey(Hitbox.HitboxType))
-        {
-            Debug.LogError("Could not find Hitbox Type: " + Hitbox.HitboxType);
-            return;
-        }
-        if (!HitboxDictionary[Hitbox.HitboxType].Add(Hitbox))
-        {
-            Debug.LogWarning("Hitbox was already added: " + Hitbox.name);
-        }
+
     }
 
-    public void RemoveHitbox(EHHitbox Hitbox)
+    public void AddHitboxComponent(EHHitboxComponent HitboxComponent)
     {
-        if (!HitboxDictionary.ContainsKey(Hitbox.HitboxType))
-        {
-            Debug.LogError("Could not find Hitbox type: " + Hitbox.HitboxType);
-            return;
-        }
-        if (!HitboxDictionary[Hitbox.HitboxType].Remove(Hitbox))
-        {
-            Debug.LogWarning("Could not find hitbox in our Hitbox dictionary. Maybe it was never added");
-        }
+
+    }
+
+    public void RemoveHitboxComponent(EHHitboxComponent HitboxComponent)
+    {
+
     }
 
     private struct FHitboxInteraction
