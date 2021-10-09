@@ -2,24 +2,36 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHHitbox : MonoBehaviour
+public class EHHitbox : MonoBehaviour, ISerializable
 {
+    [System.Serializable]
+    private class HitboxStateHolder : EHStateHolder
+    {
+        public FRect2D HitboxRect;
+        public Vector2 HitboxPosition = Vector2.zero;
+        public Vector2 HitboxSize = Vector2.one;
+    }
+
     public enum EHitboxType
     {
         Hitbox,
         Hurtbox,
     }
-    [Replicate]
-    public EHVector2 HitboxPosition = Vector2.zero;
-    [Replicate]
-    public EHVector2 HitboxSize = Vector2.one;
-    private FRect2D HitboxRect;
+
+    [SerializeField]
+    private HitboxStateHolder HitboxState = new HitboxStateHolder();
+    
     [Tooltip("Indicates the type of hitbox we are using. This should not change after at runtime")]
     [SerializeField]
     private EHitboxType hitboxType;
     public EHitboxType HitboxType { get { return hitboxType; } }
     public EHHitboxComponent HitboxComponent { get; private set; }
     private Transform CachedParentTransform;
+
+    // State referenced variables
+    private FRect2D HitboxRect { get { return HitboxState.HitboxRect; } set { HitboxState.HitboxRect = value; } }
+    private EHVector2 HitboxPosition { get { return HitboxState.HitboxPosition; } set { HitboxState.HitboxPosition = value; } }
+    private EHVector2 HitboxSize {  get { return HitboxState.HitboxSize; } set { HitboxState.HitboxSize = value; } }
 
     #region monobehaviour method
     private void OnDrawGizmos()
@@ -33,16 +45,29 @@ public class EHHitbox : MonoBehaviour
         OriginPoint += HitboxPosition;
         EHVector2 HitboxSize = Vector3.Scale(transform.localScale, transform != transform.root ? transform.root.localScale : Vector3.one);
         HitboxSize *= this.HitboxSize;
-        
-        HitboxRect.RectPosition = OriginPoint - HitboxSize / 2f;
-        HitboxRect.RectSize = HitboxSize;
+        FRect2D UpdatedHitboxRect = new FRect2D();
+        UpdatedHitboxRect.RectPosition = OriginPoint - HitboxSize / 2f;
+        UpdatedHitboxRect.RectSize = HitboxSize;
+        HitboxRect = UpdatedHitboxRect;
     }
 
     public bool IsHitboxOverlapping(EHHitbox OtherHitbox)
     {
         if (OtherHitbox == null) return false;
-        return OtherHitbox.HitboxRect.IsOverlappingRect(ref HitboxRect);
+        return OtherHitbox.HitboxRect.IsOverlappingRect(HitboxRect);
     }
+
+    #region override methods
+    public EHStateHolder SaveStateHolder()
+    {
+        return HitboxState;
+    }
+
+    public void LoadStateHolder(EHStateHolder StateHolder)
+    {
+        HitboxState = (HitboxStateHolder)StateHolder;
+    }
+    #endregion override methods
 
     #region debugging
     private readonly Color HITBOX_COLOR = new Color(1, 0, 0);
@@ -69,3 +94,4 @@ public class EHHitbox : MonoBehaviour
     }
     #endregion debugging
 }
+

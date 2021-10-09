@@ -4,5 +4,6 @@ using UnityEngine;
 
 public interface ISerializable
 {
-
+    public EHStateHolder SaveStateHolder();
+    public void LoadStateHolder(EHStateHolder ReloadState);
 }

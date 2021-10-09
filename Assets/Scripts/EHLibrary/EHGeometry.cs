@@ -9,11 +9,16 @@ public struct FRect2D
     public Vector2 MinBounds { get { return RectPosition; } }
     public Vector2 MaxBounds { get { return RectPosition + RectSize; } }
 
-    public bool IsOverlappingRect(ref FRect2D Other)
+    public bool IsOverlappingRect(FRect2D Other)
     {
         if (this.MinBounds.x >= Other.MaxBounds.x || Other.MinBounds.x >= this.MaxBounds.x) { return false; }
         if (this.MinBounds.y >= Other.MaxBounds.y || Other.MinBounds.y >= this.MaxBounds.y) { return false; }
         return true;
+    }
+
+    public override string ToString()
+    {
+        return "RectPos: [X: " + RectPosition.x + " Y: " + RectPosition.y + "] Size: [X: " + RectSize.x + " Y: " + RectSize.y + "]"; 
     }
 }
 

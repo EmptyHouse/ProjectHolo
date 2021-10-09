@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Runtime.Serialization.Formatters.Binary;
-using System.Diagnostics;
 using System.Reflection;
 using System.IO;
 using Newtonsoft.Json;
@@ -12,76 +11,38 @@ using Newtonsoft.Json;
 /// </summary>
 public class EHGameSerializationManager : EHBaseGameManager
 {
-    private List<ISerializable> ISerializableObjects = new List<ISerializable>();
-    private EHGameState CachedGameState;
+    List<ISerializable> SerializedObjectList = new List<ISerializable>();
 
     public override void Initialize(EHMainGameOverseer Overseer)
     {
         base.Initialize(Overseer);
-        ISerializableObjects.Add(Overseer.GameState);
-        CachedGameState = Overseer.GameState;
-        CacheGameProperties();
-        SaveGameState();
-    }
-
-    public void CacheGameProperties()
-    {
-        
+        MonoBehaviour[] allGameObjects = GameObject.FindObjectsOfType<MonoBehaviour>();
+        foreach (MonoBehaviour monoObj in allGameObjects)
+        {
+            if (monoObj is ISerializable)
+            {
+                SerializedObjectList.Add((ISerializable)monoObj);
+            }
+        }
     }
 
     public void SaveGameState()
     {
-        Dictionary<string, string> jsonDictionary = new Dictionary<string, string>();
-        foreach (ISerializable serializedObj in ISerializableObjects)
+        EHStateHolder[] stateHolderList = new EHStateHolder[SerializedObjectList.Count];
+        for (int i = 0; i < SerializedObjectList.Count; ++i)
         {
-            foreach (FieldInfo fInfo in serializedObj.GetType().GetFields())
-            {
-                UnityEngine.Debug.Log(fInfo.Name);
-                if (fInfo.GetCustomAttributes(typeof(Replicate), false).Length > 0)
-                {
-                    jsonDictionary.Add(fInfo.Name, JsonConvert.SerializeObject(fInfo.GetValue(serializedObj)));
-                }
-            }
-        }
-        
-        UnityEngine.Debug.Log(JsonConvert.SerializeObject(jsonDictionary));
-
-    }
-
-    private static byte[] ConvertToByteArray(object obj)
-    {
-        BinaryFormatter bf = new BinaryFormatter();
-        using (var stream = new MemoryStream())
-        {
-            bf.Serialize(stream, obj);
-            stream.Seek(5, SeekOrigin.Begin);
-            return stream.ToArray();
+            stateHolderList[i] = SerializedObjectList[i].SaveStateHolder();
         }
     }
 
-    public void ReloadGameState()
+    public void ReloadLastSavedGameState()
     {
 
-    }
-
-    private static void DebugPrintBufferArr(byte[] buffer)
-    {
-        string bufferString = "[";
-        for (int i = 0; i < buffer.Length - 1; ++i)
-        {
-            bufferString += buffer[i] + ",";
-        }
-        if (buffer.Length >= 1)
-        {
-            bufferString += buffer[buffer.Length - 1];
-        }
-        bufferString += "]";
-        UnityEngine.Debug.Log(bufferString);
     }
 }
 
-[System.AttributeUsage(System.AttributeTargets.Field)]
-public class Replicate : System.Attribute
+[System.Serializable]
+public class EHStateHolder
 {
 
 }

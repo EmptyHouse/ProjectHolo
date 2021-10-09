@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHMainGameOverseer : MonoBehaviour, ISerializable
+public class EHMainGameOverseer : MonoBehaviour
 {
     private static EHMainGameOverseer instance;
     public static EHMainGameOverseer Instance
@@ -42,7 +42,6 @@ public class EHMainGameOverseer : MonoBehaviour, ISerializable
 
     private void Update()
     {
-        GameStateManager.SaveGameState();
     }
 
     public void UpdateGameFrame(EHPlayerInput PlayerInput1, EHPlayerInput PlayerInput2)

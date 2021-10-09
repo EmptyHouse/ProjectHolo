@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Imiportant information to store about the game's current state willl be stored here
 /// </summary>
-public class EHGameState : ITickable, ISerializable
+public class EHGameState : ITickable
 {
     public enum EGameState 
     {
@@ -20,9 +20,7 @@ public class EHGameState : ITickable, ISerializable
     public const int TOTAL_SECONDS_IN_MATCH = 60;
     public List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
     public List<EHPlayerController> PlayerControllers = new List<EHPlayerController>();
-    [Replicate]
     public int TimeRemaining = TOTAL_SECONDS_IN_MATCH * 60;
-    [Replicate]
     public EGameState CurrentGameState = EGameState.PreGame;
 
     public void Initialize()
