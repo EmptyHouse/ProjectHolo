@@ -4,5 +4,4 @@ using UnityEngine;
 
 public class EHWorldData : MonoBehaviour
 {
-    private EHActor[] SpawnPoints;
 }
