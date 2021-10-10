@@ -12,6 +12,7 @@ using Newtonsoft.Json;
 public class EHGameSerializationManager : EHBaseGameManager
 {
     List<ISerializable> SerializedObjectList = new List<ISerializable>();
+    byte[] LastSavedGameState;
 
     public override void Initialize(EHMainGameOverseer Overseer)
     {
@@ -24,6 +25,8 @@ public class EHGameSerializationManager : EHBaseGameManager
                 SerializedObjectList.Add((ISerializable)monoObj);
             }
         }
+        SaveGameState();
+        ReloadLastSavedGameState();
     }
 
     public void SaveGameState()
@@ -33,11 +36,22 @@ public class EHGameSerializationManager : EHBaseGameManager
         {
             stateHolderList[i] = SerializedObjectList[i].SaveStateHolder();
         }
+        BinaryFormatter bf = new BinaryFormatter();
+        MemoryStream ms = new MemoryStream();
+        bf.Serialize(ms, stateHolderList);
+        LastSavedGameState = ms.ToArray();
+        ms.Close();
     }
 
     public void ReloadLastSavedGameState()
     {
-
+        BinaryFormatter bf = new BinaryFormatter();
+        MemoryStream ms = new MemoryStream(LastSavedGameState);
+        EHStateHolder[] stateHolderList = (EHStateHolder[])bf.Deserialize(ms);
+        for (int i = 0; i < stateHolderList.Length; ++i)
+        {
+            SerializedObjectList[i].LoadStateHolder(stateHolderList[i]);
+        }
     }
 }
 

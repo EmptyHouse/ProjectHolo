@@ -5,8 +5,7 @@ using UnityEngine;
 [System.Serializable]
 public struct EHVector2
 {
-    public float X;
-    public float Y;
+    public float X, Y;
 
     public EHVector2(float X, float Y)
     {
@@ -20,6 +19,8 @@ public struct EHVector2
         => new EHVector2(v.x, v.y);
     public static implicit operator EHVector2(Vector3 v)
         => new EHVector2(v.x, v.y);
+    public static implicit operator Vector3(EHVector2 v)
+        => new Vector3(v.X, v.Y, 0);
     public static EHVector2 operator +(EHVector2 a, EHVector2 b)
         => new EHVector2(a.X + b.X, a.Y + b.Y);
     public static EHVector2 operator -(EHVector2 a, EHVector2 b)

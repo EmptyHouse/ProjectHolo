@@ -8,16 +8,16 @@ public class EHPhysics2D : MonoBehaviour, ITickable, ISerializable
     private class PhysicsStateHolder : EHStateHolder
     {
         [HideInInspector]
-        public Vector2 Velocity;
+        public EHVector2 Velocity;
         [HideInInspector]
-        public Vector2 Position;
+        public EHVector2 Position;
         public float GravityScale = 1;
     }
 
     #region const values
     public const int GravityConst = 980;
     #endregion
-    private PhysicsStateHolder physicsStateHolder;
+    private PhysicsStateHolder physicsStateHolder = new PhysicsStateHolder();
     public Vector2 Velocity { get { return physicsStateHolder.Velocity; } set { physicsStateHolder.Velocity = value; } }
     public bool bUseTerminalVeloity = false;
     public int TerminalVelocity = 10;

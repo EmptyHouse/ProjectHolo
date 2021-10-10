@@ -1,24 +1,25 @@
 using UnityEngine;
 
+[System.Serializable]
 public struct FRect2D
 {
 
-    public Vector2 RectPosition;
-    public Vector2 RectSize;
+    public EHVector2 RectPosition;
+    public EHVector2 RectSize;
 
-    public Vector2 MinBounds { get { return RectPosition; } }
-    public Vector2 MaxBounds { get { return RectPosition + RectSize; } }
+    public EHVector2 MinBounds { get { return RectPosition; } }
+    public EHVector2 MaxBounds { get { return RectPosition + RectSize; } }
 
     public bool IsOverlappingRect(FRect2D Other)
     {
-        if (this.MinBounds.x >= Other.MaxBounds.x || Other.MinBounds.x >= this.MaxBounds.x) { return false; }
-        if (this.MinBounds.y >= Other.MaxBounds.y || Other.MinBounds.y >= this.MaxBounds.y) { return false; }
+        if (this.MinBounds.X >= Other.MaxBounds.X || Other.MinBounds.X >= this.MaxBounds.X) { return false; }
+        if (this.MinBounds.Y >= Other.MaxBounds.Y || Other.MinBounds.Y >= this.MaxBounds.Y) { return false; }
         return true;
     }
 
     public override string ToString()
     {
-        return "RectPos: [X: " + RectPosition.x + " Y: " + RectPosition.y + "] Size: [X: " + RectSize.x + " Y: " + RectSize.y + "]"; 
+        return "RectPos: [X: " + RectPosition.X + " Y: " + RectPosition.Y + "] Size: [X: " + RectSize.X + " Y: " + RectSize.Y + "]"; 
     }
 }
 

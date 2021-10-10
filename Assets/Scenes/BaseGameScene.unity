@@ -266,6 +266,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1eb6379f54ca19144a8c8e0be8b898cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DebugGameConfig:
+    WorldId: 
+    PlayerConfigs: []
+  WorldData: {fileID: 0}
 --- !u!4 &1656573693
 Transform:
   m_ObjectHideFlags: 0
@@ -394,9 +398,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxPosition: {x: 0, y: 0}
-  HitboxSize: {x: 1, y: 1}
-  HitboxType: 0
+  HitboxState:
+    HitboxRect:
+      RectPosition:
+        X: -11.55
+        Y: -5.01
+      RectSize:
+        X: 20
+        Y: 2
+    HitboxPosition:
+      X: 0
+      Y: 0
+    HitboxSize:
+      X: 10
+      Y: 1
+  hitboxType: 0
 --- !u!4 &2110448802
 Transform:
   m_ObjectHideFlags: 0
@@ -405,7 +421,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2110448800}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -4.01, z: 0}
+  m_LocalPosition: {x: -1.55, y: -4.01, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
