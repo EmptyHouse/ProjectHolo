@@ -13,6 +13,11 @@ public struct EHVector2
         this.Y = Y;
     }
 
+    public static readonly EHVector2 Up = new EHVector2(0, 1);
+    public static readonly EHVector2 Down = new EHVector2(0, -1);
+    public static readonly EHVector2 Right = new EHVector2(1, 0);
+    public static readonly EHVector2 Left = new EHVector2(-1, 0);
+
     public static implicit operator Vector2(EHVector2 ehVec)
         => new Vector2(ehVec.X, ehVec.Y);
     public static implicit operator EHVector2(Vector2 v)

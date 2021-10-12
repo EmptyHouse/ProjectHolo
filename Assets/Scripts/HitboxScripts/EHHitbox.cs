@@ -9,6 +9,7 @@ public class EHHitbox : MonoBehaviour, ISerializable
     {
         [HideInInspector]
         public FRect2D HitboxRect;
+        // Potentially may optimize these to the base object instead of constantly saving the state
         public EHVector2 HitboxPosition = Vector2.zero;
         public EHVector2 HitboxSize = Vector2.one;
     }
@@ -67,7 +68,6 @@ public class EHHitbox : MonoBehaviour, ISerializable
     public void LoadStateHolder(EHStateHolder StateHolder)
     {
         HitboxState = (HitboxStateHolder)StateHolder;
-        print(HitboxState.HitboxSize);
     }
     #endregion override methods
 

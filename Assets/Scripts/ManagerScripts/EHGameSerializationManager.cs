@@ -58,5 +58,5 @@ public class EHGameSerializationManager : EHBaseGameManager
 [System.Serializable]
 public class EHStateHolder
 {
-
+    public bool IsActive;
 }
