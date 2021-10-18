@@ -216,6 +216,8 @@ GameObject:
   m_Component:
   - component: {fileID: 887925912}
   - component: {fileID: 887925913}
+  - component: {fileID: 887925915}
+  - component: {fileID: 887925914}
   m_Layer: 0
   m_Name: Yukari
   m_TagString: Untagged
@@ -266,6 +268,33 @@ MonoBehaviour:
       X: 0
       Y: 0
   IsCharacterCollider: 0
+--- !u!114 &887925914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 887925911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2100be0ca1934704f9cad556d13fe2be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &887925915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 887925911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90b5ca489b36cb648b01a1ce7f921fac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AnimHorizontalSpeed: 0
+  HorizontalAcceleration: 0
+  VerticalAcceleration: 0
 --- !u!1 &1656573691
 GameObject:
   m_ObjectHideFlags: 0

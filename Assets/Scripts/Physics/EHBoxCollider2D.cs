@@ -2,15 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHBoxCollider2D : MonoBehaviour
+public class EHBoxCollider2D : MonoBehaviour, ISerializable
 {
     [System.Serializable]
     private class BoxColliderState : EHStateHolder
     {
         [HideInInspector]
         public FRect2D BoxRect;
-        [Tooltip("")]
+        [Tooltip("The size of our collider")]
         public EHVector2 ColliderSize = Vector2.one;
+        [Tooltip("The offset position of the box collider")]
         public EHVector2 ColliderPosition;
     }
     [SerializeField]
@@ -19,6 +20,7 @@ public class EHBoxCollider2D : MonoBehaviour
     public FRect2D BoxRect { get { return boxColliderState.BoxRect; } set { boxColliderState.BoxRect = value; }}
     public EHVector2 ColliderSize { get { return boxColliderState.ColliderSize; } set { boxColliderState.ColliderSize = value; }}
     public EHVector2 ColliderPosition { get { return boxColliderState.ColliderPosition; } set { boxColliderState.ColliderPosition = value; }}
+    [Tooltip("If this is marked as a character collider, the origin will be found at the base of the collider")]
     public bool IsCharacterCollider;
 
     #region monobehaviour methods
@@ -45,6 +47,18 @@ public class EHBoxCollider2D : MonoBehaviour
         };
         BoxRect = UpdateColliderRect;
     }
+
+    #region override methods
+    public EHStateHolder SaveStateHolder()
+    {
+        return boxColliderState;
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+
+    }
+    #endregion override methods
 
     #region Debug Methods
     public void DebugDrawBox2D()

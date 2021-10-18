@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHMovementComponent : ITickable
+public class EHMovementComponent : MonoBehaviour, ITickable
 {
     [HideInInspector]
     public int AnimHorizontalSpeed;
