@@ -1,31 +1,33 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.Events;
 using UnityEngine;
 
 public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 {
     public class ControllerState : EHStateHolder
     {
-        public ushort CurrentControllerState;
-        public ushort PreviousControllerState;
+        public EButtonInput CurrentControllerState;
+        public EButtonInput PreviousControllerState;
 
         public bool GetButtonHeld(EButtonInput ButtonInput)
         {
-            return (CurrentControllerState & (ushort)ButtonInput) != 0;
+            return (CurrentControllerState & ButtonInput) != 0;
         }
 
         public bool GetButtonUp(EButtonInput ButtonInput)
         {
-            return ((PreviousControllerState & (ushort)ButtonInput) == 0) && ((CurrentControllerState & (ushort)ButtonInput) != 0);
+            return ((PreviousControllerState & ButtonInput) == 0) && ((CurrentControllerState & ButtonInput) != 0);
         }
 
         public bool GetButtonDown(EButtonInput ButtonInput)
         {
-            return ((CurrentControllerState & (ushort)ButtonInput) == 0) && ((PreviousControllerState & (ushort)ButtonInput) != 0);
+            return ((CurrentControllerState & ButtonInput) == 0) && ((PreviousControllerState & ButtonInput) != 0);
         }
     }
 
-    public enum EButtonInput : ushort
+    [System.Flags]
+    public enum EButtonInput
     {
         Up = 0x0001,
         Down = 0x0002,
@@ -35,18 +37,22 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         Medium = 0x0020,
         Heavy = 0x0040,
         Special = 0x0080,
-        Grab = 0x0100,
-        Dash = 0x0200,
     }
 
     #region members
     protected ControllerState controllerState;
+    protected List<EButtonInput> InputHistory;
     #endregion members
+    #region events
+    public UnityAction<EButtonInput> OnButtonPressedEvent;
+    public UnityAction<EButtonInput> OnButtonReleasedEvent;
+    #endregion events
 
     #region override methods
     public void Tick()
     {
         UpdateControllerState();
+        InputHistory.Add(controllerState.CurrentControllerState);
     }
 
     public virtual EHStateHolder SaveStateHolder()
@@ -63,6 +69,20 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     protected virtual void UpdateControllerState()
     {
         controllerState.PreviousControllerState = controllerState.CurrentControllerState;
+
+        // Process our button events
+        EButtonInput ButtonEvents = controllerState.CurrentControllerState ^ controllerState.PreviousControllerState;
+        if (ButtonEvents != 0)
+        {
+            if ((ButtonEvents & controllerState.CurrentControllerState) != 0)
+            {
+                OnButtonPressedEvent.Invoke(ButtonEvents & controllerState.CurrentControllerState);
+            }
+            if ((ButtonEvents & ~controllerState.CurrentControllerState) != 0)
+            {
+                OnButtonReleasedEvent.Invoke(ButtonEvents & ~controllerState.CurrentControllerState);
+            }
+        }
     }
 
     #region getter methods
@@ -84,15 +104,16 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         return controllerState.GetButtonUp(ButtonInput);
     }
 
+    // Sets the current button state. This should happen right before UpdateControllerState().
     public void SetButtonHeld(EButtonInput ButtonInput, bool IsButtonHeld)
     {
         if (IsButtonHeld)
         {
-            controllerState.CurrentControllerState |= (ushort)ButtonInput;
+            controllerState.CurrentControllerState |= ButtonInput;
         }
         else
         {
-            controllerState.CurrentControllerState &= (ushort)(~ButtonInput);
+            controllerState.CurrentControllerState &= (~ButtonInput);
         }
     }
     #endregion getter methods

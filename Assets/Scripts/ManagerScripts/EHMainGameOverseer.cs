@@ -44,7 +44,7 @@ public class EHMainGameOverseer : MonoBehaviour
     {
     }
 
-    public void UpdateGameFrame(EHPlayerInput PlayerInput1, EHPlayerInput PlayerInput2)
+    public void UpdateGameFrame()
     {
         foreach (ITickable Tickable in TickableActorList)
         {
