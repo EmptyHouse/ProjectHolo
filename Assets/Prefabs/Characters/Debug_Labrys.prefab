@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 5059594553029819376}
   - component: {fileID: 5059594553029819377}
   m_Layer: 0
-  m_Name: Yukari
+  m_Name: Debug_Labrys
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

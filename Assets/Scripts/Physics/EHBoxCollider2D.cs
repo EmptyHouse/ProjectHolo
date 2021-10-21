@@ -36,10 +36,12 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
         OriginPoint += ColliderPosition;
         EHVector2 UpdatedColliderSize = transform.localScale;
         UpdatedColliderSize *= ColliderSize;
-        if (IsCharacterCollider)
+        
+        if (!IsCharacterCollider)
         {
-            OriginPoint += EHVector2.Up * ColliderSize.Y;
+            OriginPoint.Y -= UpdatedColliderSize.Y / 2f;
         }
+        OriginPoint.X -= UpdatedColliderSize.X / 2f;
         FRect2D UpdateColliderRect = new FRect2D()
         {
             RectPosition = OriginPoint,
