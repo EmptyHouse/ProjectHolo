@@ -40,15 +40,27 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     }
 
     #region members
+    public EHPlayableCharacter CharacterToSpawn;
     protected ControllerState controllerState;
     protected List<EButtonInput> InputHistory;
     #endregion members
     #region events
+    // Event triggered whenever a button down event occurs
     public UnityAction<EButtonInput> OnButtonPressedEvent;
+    // Event triggered whenever a button released event occurs
     public UnityAction<EButtonInput> OnButtonReleasedEvent;
     #endregion events
 
     #region override methods
+    private void Awake()
+    {
+        if (CharacterToSpawn != null)
+        {
+            CharacterToSpawn = Instantiate<EHPlayableCharacter>(CharacterToSpawn);
+            CharacterToSpawn.transform.position = this.transform.position;
+        }
+    }
+
     public void Tick()
     {
         UpdateControllerState();
