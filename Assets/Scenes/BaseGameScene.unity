@@ -155,12 +155,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5059594553029819378, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
+      propertyPath: boxColliderState.ColliderSize.Y
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5059594553029819378, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
       propertyPath: boxColliderState.BoxRect.RectPosition.X
       value: -0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5059594553029819378, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
       propertyPath: boxColliderState.BoxRect.RectPosition.Y
-      value: -1.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5059594553029819379, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
       propertyPath: m_RootOrder
@@ -212,6 +216,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
+--- !u!1 &55330424 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5059594553029819388, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
+  m_PrefabInstance: {fileID: 55330423}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &55330425
+Animator:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 55330424}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1ef4322a807f4b04f8d2cb92cf6814a9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
