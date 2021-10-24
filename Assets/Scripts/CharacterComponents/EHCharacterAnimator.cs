@@ -10,6 +10,11 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
         public float ScaledTime;
         public float FrameTime;
         public int AnimationClipID;
+
+        public Dictionary<int, bool> BoolStateMap { get; set; } = new Dictionary<int, bool>();
+        public Dictionary<int, int> IntStateMap { get; set; } = new Dictionary<int, int>();
+        public Dictionary<int, float> FloatStateMap { get; set; } = new Dictionary<int, float>();
+
     }
 
     public float ScaledTime { get { return animatorState.ScaledTime; } set { animatorState.ScaledTime = value; } }
@@ -21,6 +26,23 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     private void Awake()
     {
         CharacterAnimator = GetComponent<Animator>();
+        foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
+        {
+            switch (parameter.type)
+            {
+                case AnimatorControllerParameterType.Bool:
+                case AnimatorControllerParameterType.Trigger:
+                    animatorState.BoolStateMap.Add(parameter.nameHash, parameter.defaultBool);
+                    break;
+                case AnimatorControllerParameterType.Int:
+                    animatorState.IntStateMap.Add(parameter.nameHash, parameter.defaultInt);
+                    break;
+                case AnimatorControllerParameterType.Float:
+                    animatorState.FloatStateMap.Add(parameter.nameHash, parameter.defaultFloat);
+                    break;
+            }
+        }
+
     }
     #endregion monobehaviour methods
 
@@ -36,6 +58,22 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
         AnimatorStateInfo stateInfo = CharacterAnimator.GetCurrentAnimatorStateInfo(0);
         animatorState.AnimationClipID = stateInfo.fullPathHash;
         animatorState.FrameTime = stateInfo.normalizedTime;
+        foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
+        {
+            switch (parameter.type)
+            {
+                case AnimatorControllerParameterType.Bool:
+                case AnimatorControllerParameterType.Trigger:
+                    animatorState.BoolStateMap[parameter.nameHash] = CharacterAnimator.GetBool(parameter.nameHash);
+                    break;
+                case AnimatorControllerParameterType.Int:
+                    animatorState.IntStateMap[parameter.nameHash] = CharacterAnimator.GetInteger(parameter.nameHash);
+                    break;
+                case AnimatorControllerParameterType.Float:
+                    animatorState.FloatStateMap[parameter.nameHash] = CharacterAnimator.GetFloat(parameter.nameHash);
+                    break;
+            }
+        }
         return animatorState;
     }
 
@@ -43,6 +81,68 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     {
         animatorState = (CharacterAnimatorState) ReloadedState;
         CharacterAnimator.Play(animatorState.AnimationClipID, 0, animatorState.FrameTime);
+
+        foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
+        {
+            switch (parameter.type)
+            {
+                case AnimatorControllerParameterType.Bool:
+                    CharacterAnimator.SetBool(parameter.nameHash, animatorState.BoolStateMap[parameter.nameHash]);
+                    break;
+                case AnimatorControllerParameterType.Trigger:
+                    if (animatorState.BoolStateMap[parameter.nameHash]) CharacterAnimator.SetTrigger(parameter.nameHash);
+                    else                                                CharacterAnimator.ResetTrigger(parameter.nameHash);
+                    break;
+                case AnimatorControllerParameterType.Int:
+                    CharacterAnimator.SetInteger(parameter.nameHash, animatorState.IntStateMap[parameter.nameHash]);
+                    break;
+                case AnimatorControllerParameterType.Float:
+                    CharacterAnimator.SetFloat(parameter.nameHash, animatorState.FloatStateMap[parameter.nameHash]);
+                    break;
+            }
+        }
     }
     #endregion override methods
+
+    #region getter/setter methods
+    public void SetBool(int Id, bool Value)
+    {
+        CharacterAnimator.SetBool(Id, Value);
+    }
+
+    public void SetInteger(int Id, int Value)
+    {
+        CharacterAnimator.SetInteger(Id, Value);
+    }
+
+    public void SetFloat(int Id, float Value)
+    {
+        CharacterAnimator.SetFloat(Id, Value);
+    }
+
+    public void SetTrigger(int Id)
+    {
+        CharacterAnimator.SetTrigger(Id);
+    }
+
+    public void ResetTrigger(int Id)
+    {
+        CharacterAnimator.ResetTrigger(Id);
+    }
+
+    public bool GetBool(int Id)
+    {
+        return CharacterAnimator.GetBool(Id);
+    }
+
+    public int GetIneger(int Id)
+    {
+        return CharacterAnimator.GetInteger(Id);
+    }
+
+    public float GetFloat(int Id)
+    {
+        return CharacterAnimator.GetFloat(Id);
+    }
+    #endregion getter/setter methods
 }

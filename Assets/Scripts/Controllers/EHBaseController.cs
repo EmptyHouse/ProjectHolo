@@ -116,6 +116,17 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         return controllerState.GetButtonUp(ButtonInput);
     }
 
+    public int GetHorizontalAxis()
+    {
+        return (GetButtonHeld(EButtonInput.Left) ? -1 : 0) + (GetButtonHeld(EButtonInput.Right) ? 1 : 0);
+    }
+
+    public int GetVerticalAxis()
+    {
+        if (GetButtonHeld(EButtonInput.Up)) return 1;
+        return GetButtonHeld(EButtonInput.Down) ? -1 : 0;
+    }
+
     // Sets the current button state. This should happen right before UpdateControllerState().
     public void SetButtonHeld(EButtonInput ButtonInput, bool IsButtonHeld)
     {
@@ -129,7 +140,4 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         }
     }
     #endregion getter methods
-
-
-
 }

@@ -11,12 +11,12 @@ public class EHBaseCharacter : MonoBehaviour
         set { cachedCharacterPosition = value; this.transform.position = new Vector3(value.x, value.y, 0) / FLOAT_CONVERSION; }
     }
     private Vector2Int cachedCharacterPosition;
-    protected Animator CharacterAnimator;
+    public EHCharacterAnimator CharacterAnimator { get; private set; }
 
     #region monobehaviour methods
     protected virtual void Awake()
     {
-        CharacterAnimator = GetComponent<Animator>();
+        CharacterAnimator = GetComponent<EHCharacterAnimator>();
     }
     #endregion monobehaviour methods
 }
