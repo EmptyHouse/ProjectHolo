@@ -50,6 +50,7 @@ public class EHPlayerController : EHBaseController, ITickable
             SetButtonHeld(playerInput.InGameButtonInput, playerInput.IsButtonHeld());
         }
         SetHorizontalAxis(GetAxisFromPlayerInput(CachedHorizontalInput));
+        SetVerticalAxis(GetAxisFromPlayerInput(CachedVerticalInput));
         base.UpdateControllerState();
     }
     #endregion override methods

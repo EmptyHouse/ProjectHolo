@@ -157,5 +157,16 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         SetButtonHeld(EButtonInput.Right, AxisVal > 0);
         SetButtonHeld(EButtonInput.Left, AxisVal < 0);
     }
+
+    public void SetVerticalAxis(int AxisVal)
+    {
+        if (AxisVal == 0)
+        {
+            SetButtonHeld(EButtonInput.Up | EButtonInput.Down, false);
+            return;
+        }
+        SetButtonHeld(EButtonInput.Up, AxisVal > 0);
+        SetButtonHeld(EButtonInput.Down, AxisVal < 0);
+    }
     #endregion getter methods
 }
