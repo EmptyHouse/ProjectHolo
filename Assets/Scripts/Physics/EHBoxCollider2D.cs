@@ -24,7 +24,12 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     public bool IsCharacterCollider;
 
     #region monobehaviour methods
-    public void OnDrawGizmos()
+    private void Awake()
+    {
+        UpdateColliderSize();
+    }
+
+    private void OnDrawGizmos()
     {
         DebugDrawBox2D();
     }
