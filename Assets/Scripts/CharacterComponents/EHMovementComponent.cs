@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
-public class EHMovementComponent : MonoBehaviour, ITickable
+public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
 {
+    [System.Serializable]
     public class MovementState : EHStateHolder
     {
-        public float HorizontalGoal;
-        public EMovementState CurrentState;
+        public float HorizontalGoalSpeed { get; set; }
+        public EMovementState CurrentState { get; set; }
+        public bool IsFacingLeft;
     }
 
     public enum EMovementState
@@ -31,6 +33,10 @@ public class EHMovementComponent : MonoBehaviour, ITickable
     // Indicates that our movement is locked to our animation
     public bool AnimLockedMovement = false;
 
+    [SerializeField]
+    private MovementState movementState = new MovementState();
+    private bool IsFacingLeft { get { return movementState.IsFacingLeft; } set { movementState.IsFacingLeft = value; } }
+
     public float MaxWalkSpeed = 5;
     public float MaxRunSpeed = 10;
     public float MaxInAirSpeed = 10;
@@ -45,17 +51,37 @@ public class EHMovementComponent : MonoBehaviour, ITickable
     private void Awake()
     {
         AssociatedCharacter = GetComponent<EHPlayableCharacter>();
+        SetIsFacingLeft(IsFacingLeft, true);
     }
     private void Start()
     {
         CachedPhysics = AssociatedCharacter.CharacterPhysics;
     }
-    #endregion monobehaviour methods
 
+    private void OnValidate()
+    {
+        if (!Application.isPlaying)
+        {
+            SetIsFacingLeft(IsFacingLeft, true);
+        }
+    }
+    #endregion monobehaviour methods
+    #region override methods
     public void Tick()
     {
         SetPlayerInput();
     }
+
+    public EHStateHolder SaveStateHolder()
+    {
+        return movementState;
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        movementState = (MovementState)ReloadedState;
+    }
+    #endregion override methods
 
     private void UpdateMovement()
     {
@@ -82,5 +108,15 @@ public class EHMovementComponent : MonoBehaviour, ITickable
     public void OnJump()
     {
 
+    }
+
+    private void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)
+    {
+        if (ChangeImmediately)
+        {
+            this.IsFacingLeft = IsFacingLeft;
+            Vector3 LocalScale = transform.localScale;
+            this.transform.localScale = new Vector3(Mathf.Abs(LocalScale.x) * (IsFacingLeft ? -1 : 1), LocalScale.y, LocalScale.z);
+        }
     }
 }
