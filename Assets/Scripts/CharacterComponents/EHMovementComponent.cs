@@ -38,6 +38,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     private bool IsFacingLeft { get { return movementState.IsFacingLeft; } set { movementState.IsFacingLeft = value; } }
 
     public float MaxWalkSpeed = 5;
+    public float BackWalkSpeed = 3;
     public float MaxRunSpeed = 10;
     public float MaxInAirSpeed = 10;
 
@@ -90,7 +91,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
 
     private void SetPlayerInput()
     {
-        int HorizontalInput = AssociatedCharacter.CharacterController.GetHorizontalAxis();
+        int HorizontalInput = AssociatedCharacter.CharacterController.GetHorizontalAxis() * (IsFacingLeft ? -1 : 1);
         int VerticalInput = AssociatedCharacter.CharacterController.GetVerticalAxis();
         if (PlayerInput.X != HorizontalInput)
         {
