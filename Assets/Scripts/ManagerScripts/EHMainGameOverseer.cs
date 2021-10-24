@@ -85,6 +85,13 @@ public class EHMainGameOverseer : MonoBehaviour
         {
             if (PlayerConfig.CharacterController != null) TickableActorList.Add(PlayerConfig.CharacterController);
         }
+        foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
+        {
+            if (PlayerConfig.CharacterController != null)
+            {
+                TickableActorList.AddRange(PlayerConfig.CharacterController.CharacterToSpawn.GetAllTickComponents());
+            }
+        }
         TickableActorList.Add(GameState);
     }
 

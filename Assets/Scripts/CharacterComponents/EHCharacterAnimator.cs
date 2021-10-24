@@ -7,9 +7,9 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     [System.Serializable]
     private class CharacterAnimatorState : EHStateHolder
     {
-        public float ScaledTime;
-        public float FrameTime;
-        public int AnimationClipID;
+        public float ScaledTime = 1;
+        public float FrameTime = 0;
+        public int AnimationClipID = 0;
 
         // May rethink this. Potentially want to add a Parameter class that holds these values so we only have one dictionary
         public Dictionary<int, bool> BoolStateMap { get; set; } = new Dictionary<int, bool>();
@@ -20,7 +20,7 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
 
     public float ScaledTime { get { return animatorState.ScaledTime; } set { animatorState.ScaledTime = value; } }
 
-    private CharacterAnimatorState animatorState;
+    private CharacterAnimatorState animatorState = new CharacterAnimatorState();
     private Animator CharacterAnimator;
 
     #region monobehaviour methods

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(EHCharacterAnimator))]
 public class EHBaseCharacter : MonoBehaviour
 {
     private const int FLOAT_CONVERSION = 1000;

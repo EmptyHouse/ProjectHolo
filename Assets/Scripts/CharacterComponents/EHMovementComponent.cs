@@ -18,8 +18,8 @@ public class EHMovementComponent : MonoBehaviour, ITickable
         InAir = 2,
     }
 
-    private readonly int Anim_HorizontalInput = Animator.StringToHash("Horizontal");
-    private readonly int Anim_VerticalInput = Animator.StringToHash("Vertical");
+    private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
+    private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
 
     [HideInInspector]
     // Indicates the desired horizontal speed of our character

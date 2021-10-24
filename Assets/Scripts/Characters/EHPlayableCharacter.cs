@@ -32,4 +32,17 @@ public class EHPlayableCharacter : EHBaseCharacter
     {
         return ActorTimeScale * EHTime.DeltaTime;
     }
+
+    public List<ITickable> GetAllTickComponents()
+    {
+        List<ITickable> AllTickableComponents = new List<ITickable>();
+        foreach (MonoBehaviour component in GetComponentsInChildren<MonoBehaviour>())
+        {
+            if (component is ITickable)
+            {
+                AllTickableComponents.Add((ITickable)component);
+            }
+        }
+        return AllTickableComponents;
+    }
 }

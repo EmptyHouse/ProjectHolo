@@ -2,15 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHPhysicsManager
+public class EHPhysicsManager : EHBaseGameManager, ITickable
 {
+    
     public void Initialize()
     {
 
     }
 
-    public void Tick()
+    public override void Tick()
     {
-
+        base.Tick();
     }
 }
