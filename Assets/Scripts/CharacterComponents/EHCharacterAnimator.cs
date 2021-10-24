@@ -27,6 +27,7 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     private void Awake()
     {
         CharacterAnimator = GetComponent<Animator>();
+        CharacterAnimator.enabled = false;
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
         {
             switch (parameter.type)
