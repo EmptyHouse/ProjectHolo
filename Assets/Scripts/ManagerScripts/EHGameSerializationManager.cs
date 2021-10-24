@@ -25,8 +25,6 @@ public class EHGameSerializationManager : EHBaseGameManager
                 SerializedObjectList.Add((ISerializable)monoObj);
             }
         }
-        SaveGameState();
-        ReloadLastSavedGameState();
     }
 
     public void SaveGameState()

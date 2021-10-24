@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class EHPlayerController : EHBaseController, ITickable
 {
-    public enum EDirectionalInput
-    {
-        Up, Down, Left, Right,
-    }
-
+    private const float JoystickThreshold = .45f;
+    private const string HorizontalInput = "Horizontal";
+    private const string VerticalInput = "Vertical";
+    private string CachedHorizontalInput;
+    private string CachedVerticalInput;
     public enum EPlayerInput
     {
         Light,
@@ -21,9 +21,18 @@ public class EHPlayerController : EHBaseController, ITickable
     }
 
     // NOTE: This will need to be moved to a scriptable object later. Assign a scriptable object to indicate what buttons the player will be using
-    private PlayerControllerInput[] PlayerButtonInpuList;
+    public PlayerControllerInput[] PlayerButtonInpuList;
+    protected byte PlayerNum = 1;
 
     #region monobehaivour methods
+    private void Awake()
+    {
+        if (CharacterToSpawn != null)
+        {
+            CharacterToSpawn.PossessCharacter(this);
+        }
+        SetPlayerNumber(PlayerNum);
+    }
     private void OnValidate()
     {
         for (int i = 0; i < PlayerButtonInpuList.Length; ++i)
@@ -40,11 +49,27 @@ public class EHPlayerController : EHBaseController, ITickable
         {
             SetButtonHeld(playerInput.InGameButtonInput, playerInput.IsButtonHeld());
         }
+        SetHorizontalAxis(GetAxisFromPlayerInput(CachedHorizontalInput));
         base.UpdateControllerState();
     }
     #endregion override methods
+
+    public void SetPlayerNumber(byte PlayerNum)
+    {
+        this.PlayerNum = PlayerNum;
+        CachedHorizontalInput = HorizontalInput + "_" + PlayerNum.ToString();
+        CachedVerticalInput = VerticalInput + "_" + PlayerNum.ToString();
+    }
+
+    private int GetAxisFromPlayerInput(string AxisId)
+    {
+        float AxisValue = Input.GetAxisRaw(AxisId);
+        if (Mathf.Abs(AxisValue) < JoystickThreshold) return 0;
+        return (int)Mathf.Sign(AxisValue);
+    }
 }
 
+[System.Serializable]
 public struct PlayerControllerInput
 {
     public EHPlayerController.EPlayerInput PlayerInput;

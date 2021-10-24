@@ -6,11 +6,13 @@ public class EHPlayableCharacter : EHBaseCharacter
 {
     protected float ActorTimeScale {get; private set;}
     public EHBaseController CharacterController { get; private set; }
+    public EHPhysics2D CharacterPhysics { get; set; }
 
     protected override void Awake()
     {
         base.Awake();
         SetActorTimeScale(1f);
+        CharacterPhysics = GetComponent<EHPhysics2D>();
     }
     
     //

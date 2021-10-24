@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(EHPlayableCharacter))]
 public class EHMovementComponent : MonoBehaviour, ITickable
 {
     public class MovementState : EHStateHolder
@@ -30,10 +31,14 @@ public class EHMovementComponent : MonoBehaviour, ITickable
     // Indicates that our movement is locked to our animation
     public bool AnimLockedMovement = false;
 
-    public float HorizontalAcceleration;
-    public float VerticalAcceleration;
+    public float MaxWalkSpeed = 5;
+    public float MaxRunSpeed = 10;
+    public float MaxInAirSpeed = 10;
+
+    public float HorizontalAcceleration = 25f;
 
     private EHPlayableCharacter AssociatedCharacter;
+    private EHPhysics2D CachedPhysics;
     private EHVector2Int PlayerInput;
 
     #region monobehaviour methods
@@ -41,24 +46,35 @@ public class EHMovementComponent : MonoBehaviour, ITickable
     {
         AssociatedCharacter = GetComponent<EHPlayableCharacter>();
     }
+    private void Start()
+    {
+        CachedPhysics = AssociatedCharacter.CharacterPhysics;
+    }
     #endregion monobehaviour methods
 
     public void Tick()
     {
-        SetHorizontalInput(AssociatedCharacter.CharacterController.GetHorizontalAxis());
+        SetPlayerInput();
     }
 
     private void UpdateMovement()
     {
-
+        
     }
 
-    private void SetHorizontalInput(int HorizontalInput)
+    private void SetPlayerInput()
     {
+        int HorizontalInput = AssociatedCharacter.CharacterController.GetHorizontalAxis();
+        int VerticalInput = AssociatedCharacter.CharacterController.GetVerticalAxis();
         if (PlayerInput.X != HorizontalInput)
         {
             PlayerInput.X = HorizontalInput;
-            AssociatedCharacter.CharacterAnimator.SetInteger(HorizontalInput, HorizontalInput);
+            AssociatedCharacter.CharacterAnimator.SetInteger(Anim_HorizontalInput, HorizontalInput);
+        }
+        if (PlayerInput.Y != VerticalInput)
+        {
+            PlayerInput.Y = VerticalInput;
+            AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, VerticalInput);
         }
     }
 

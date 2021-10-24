@@ -11,6 +11,7 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
         public float FrameTime;
         public int AnimationClipID;
 
+        // May rethink this. Potentially want to add a Parameter class that holds these values so we only have one dictionary
         public Dictionary<int, bool> BoolStateMap { get; set; } = new Dictionary<int, bool>();
         public Dictionary<int, int> IntStateMap { get; set; } = new Dictionary<int, int>();
         public Dictionary<int, float> FloatStateMap { get; set; } = new Dictionary<int, float>();

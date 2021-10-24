@@ -21,6 +21,9 @@ public class EHMainGameOverseer : MonoBehaviour
     private GameConfig DebugGameConfig = new GameConfig();
     #endregion debug
 
+    #region member variables
+    #endregion member variables
+
     [SerializeField]
     private EHWorldData WorldData;
     #region game managers
@@ -40,8 +43,14 @@ public class EHMainGameOverseer : MonoBehaviour
         LoadGameFromGameConfig(DebugGameConfig);
     }
 
+    public void Start()
+    {
+        
+    }
+
     private void Update()
     {
+        UpdateGameFrame();
     }
 
     public void UpdateGameFrame()
@@ -63,8 +72,6 @@ public class EHMainGameOverseer : MonoBehaviour
         PhysicsManager.Initialize();
         GameStateManager = new EHGameSerializationManager();
         GameStateManager.Initialize(this);
-
-        TickableActorList.Add(GameState);
     }
 
     public void ExitGame()
@@ -74,7 +81,11 @@ public class EHMainGameOverseer : MonoBehaviour
 
     public void LoadGameFromGameConfig(GameConfig gameConfig)
     {
-
+        foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
+        {
+            if (PlayerConfig.CharacterController != null) TickableActorList.Add(PlayerConfig.CharacterController);
+        }
+        TickableActorList.Add(GameState);
     }
 
     [System.Serializable]
@@ -87,6 +98,7 @@ public class EHMainGameOverseer : MonoBehaviour
     [System.Serializable]
     public struct FPlayerGameConfig
     {
+        public EHBaseController CharacterController;
         public string PlayerId;
         public string CharacterId;
         public int ColorPalette;

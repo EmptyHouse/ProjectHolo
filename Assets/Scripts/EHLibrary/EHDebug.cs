@@ -20,4 +20,19 @@ public static class EHDebug
         Handles.DrawSolidRectangleWithOutline(UnityRect, FillColor, BoxColor);
 #endif
     }
+
+    public static void DebugDrawFlag(EHVector2 OriginPosition, bool IsFacingRight = false)
+    {
+#if UNITY_EDITOR
+        Vector3 VecOriginPoint = OriginPosition;
+        UnityEditor.Handles.color = Color.cyan;
+        float SpawnPointHeight = .5f;
+        UnityEditor.Handles.DrawSolidDisc(OriginPosition, Vector3.forward, .10f);
+        Vector3 TopPoint = VecOriginPoint + Vector3.up * SpawnPointHeight;
+        Vector3 MidPoint = VecOriginPoint + Vector3.up * SpawnPointHeight / 2;
+        Vector3 RightPoint = (TopPoint + MidPoint) / 2 + ((IsFacingRight ? Vector3.left : Vector3.right) * SpawnPointHeight / 2);
+        UnityEditor.Handles.DrawLine(VecOriginPoint, TopPoint);
+        UnityEditor.Handles.DrawPolyLine(new Vector3[] { TopPoint, MidPoint, RightPoint, TopPoint });
+#endif
+    }
 }

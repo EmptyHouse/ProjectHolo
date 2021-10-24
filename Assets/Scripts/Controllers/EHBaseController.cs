@@ -41,8 +41,8 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 
     #region members
     public EHPlayableCharacter CharacterToSpawn;
-    protected ControllerState controllerState;
-    protected List<EButtonInput> InputHistory;
+    protected ControllerState controllerState = new ControllerState();
+    protected List<EButtonInput> InputHistory = new List<EButtonInput>();
     #endregion members
     #region events
     // Event triggered whenever a button down event occurs
@@ -50,7 +50,6 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     // Event triggered whenever a button released event occurs
     public UnityAction<EButtonInput> OnButtonReleasedEvent;
     #endregion events
-
     #region override methods
     private void Awake()
     {
@@ -64,7 +63,7 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     public void Tick()
     {
         UpdateControllerState();
-        InputHistory.Add(controllerState.CurrentControllerState);
+        //InputHistory.Add(controllerState.CurrentControllerState);
     }
 
     public virtual EHStateHolder SaveStateHolder()
@@ -77,6 +76,14 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         controllerState = (ControllerState)ReloadState;
     }
     #endregion override methods
+
+    #region monobehaviour methods
+    private void OnDrawGizmos()
+    {
+        
+    }
+    #endregion monobehaviour methods
+
 
     protected virtual void UpdateControllerState()
     {
@@ -138,6 +145,17 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         {
             controllerState.CurrentControllerState &= (~ButtonInput);
         }
+    }
+
+    public void SetHorizontalAxis(int AxisVal)
+    {
+        if (AxisVal == 0)
+        {
+            SetButtonHeld(EButtonInput.Right | EButtonInput.Left, false);
+            return;
+        }
+        SetButtonHeld(EButtonInput.Right, AxisVal > 0);
+        SetButtonHeld(EButtonInput.Left, AxisVal < 0);
     }
     #endregion getter methods
 }
