@@ -94,6 +94,7 @@ GameObject:
   - component: {fileID: 5059594553029819379}
   - component: {fileID: 5059594553029819377}
   - component: {fileID: 651593777657360619}
+  - component: {fileID: 8315241008639107928}
   - component: {fileID: 5059594553029819376}
   - component: {fileID: 5059594553029819378}
   - component: {fileID: 55330425}
@@ -143,6 +144,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b50ddfb6fa72ca4d8858273371d716b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8315241008639107928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059594553029819388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 365230da63e83d0409493192d3340f97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &5059594553029819376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,7 +171,11 @@ MonoBehaviour:
   AnimHorizontalSpeed: 0
   AnimVerticalSpeed: 0
   AnimLockedMovement: 0
+  movementState:
+    IsActive: 0
+    IsFacingLeft: 0
   MaxWalkSpeed: 5
+  BackWalkSpeed: 3
   MaxRunSpeed: 10
   MaxInAirSpeed: 10
   HorizontalAcceleration: 0

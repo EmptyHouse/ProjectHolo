@@ -17,12 +17,12 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 
         public bool GetButtonUp(EButtonInput ButtonInput)
         {
-            return ((PreviousControllerState & ButtonInput) == 0) && ((CurrentControllerState & ButtonInput) != 0);
+            return (PreviousControllerState & ButtonInput) != 0 && ((PreviousControllerState ^ CurrentControllerState) & ButtonInput) != 0;
         }
 
         public bool GetButtonDown(EButtonInput ButtonInput)
         {
-            return ((CurrentControllerState & ButtonInput) == 0) && ((PreviousControllerState & ButtonInput) != 0);
+            return (CurrentControllerState & ButtonInput) != 0 && ((PreviousControllerState ^ CurrentControllerState) & ButtonInput) != 0;
         }
     }
 
@@ -62,6 +62,7 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 
     public void Tick()
     {
+        controllerState.PreviousControllerState = controllerState.CurrentControllerState;
         UpdateControllerState();
         //InputHistory.Add(controllerState.CurrentControllerState);
     }
@@ -87,19 +88,17 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 
     protected virtual void UpdateControllerState()
     {
-        controllerState.PreviousControllerState = controllerState.CurrentControllerState;
-
         // Process our button events
         EButtonInput ButtonEvents = controllerState.CurrentControllerState ^ controllerState.PreviousControllerState;
         if (ButtonEvents != 0)
         {
             if ((ButtonEvents & controllerState.CurrentControllerState) != 0)
             {
-                OnButtonPressedEvent.Invoke(ButtonEvents & controllerState.CurrentControllerState);
+                OnButtonPressedEvent?.Invoke(ButtonEvents & controllerState.CurrentControllerState);
             }
             if ((ButtonEvents & ~controllerState.CurrentControllerState) != 0)
             {
-                OnButtonReleasedEvent.Invoke(ButtonEvents & ~controllerState.CurrentControllerState);
+                OnButtonReleasedEvent?.Invoke(ButtonEvents & ~controllerState.CurrentControllerState);
             }
         }
     }
