@@ -46,6 +46,10 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
         {
             CachedAnimator.SetTrigger(Anim_LightAttack);
         }
+        if (CachedController.GetButtonDown(EHBaseController.EButtonInput.Medium))
+        {
+            CachedAnimator.SetTrigger(Anim_MediumAttack);
+        }
     }
 
     public EHStateHolder SaveStateHolder()
