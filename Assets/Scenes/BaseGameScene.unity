@@ -180,17 +180,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
---- !u!114 &55330426 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5059594553029819377, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
-  m_PrefabInstance: {fileID: 55330423}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2100be0ca1934704f9cad556d13fe2be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,6 +263,17 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &663882132 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 340745638387294851, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
+  m_PrefabInstance: {fileID: 55330423}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 824b2fc5be3a1c942a6213a101a18b67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1073371880
 GameObject:
   m_ObjectHideFlags: 0
@@ -360,7 +360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aef26496621674946bd23e1ec116a6f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CharacterToSpawn: {fileID: 55330426}
+  CharacterToSpawn: {fileID: 663882132}
   PlayerButtonInpuList:
   - PlayerInput: 0
     InGameButtonInput: 16
@@ -390,13 +390,13 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1550787706 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5059594553029819377, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
+  m_CorrespondingSourceObject: {fileID: 340745638387294851, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
   m_PrefabInstance: {fileID: 2113774514}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2100be0ca1934704f9cad556d13fe2be, type: 3}
+  m_Script: {fileID: 11500000, guid: 824b2fc5be3a1c942a6213a101a18b67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1656573691
