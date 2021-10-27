@@ -92,11 +92,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5059594553029819379}
-  - component: {fileID: 5059594553029819377}
-  - component: {fileID: 651593777657360619}
+  - component: {fileID: 340745638387294851}
   - component: {fileID: 8315241008639107928}
   - component: {fileID: 5059594553029819376}
   - component: {fileID: 5059594553029819378}
+  - component: {fileID: 651593777657360619}
   - component: {fileID: 55330425}
   m_Layer: 0
   m_Name: Debug_Labrys
@@ -120,7 +120,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5059594553029819377
+--- !u!114 &340745638387294851
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -129,19 +129,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5059594553029819388}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2100be0ca1934704f9cad556d13fe2be, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &651593777657360619
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5059594553029819388}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b50ddfb6fa72ca4d8858273371d716b, type: 3}
+  m_Script: {fileID: 11500000, guid: 824b2fc5be3a1c942a6213a101a18b67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &8315241008639107928
@@ -207,6 +195,18 @@ MonoBehaviour:
       X: 0
       Y: 0
   IsCharacterCollider: 1
+--- !u!114 &651593777657360619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059594553029819388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b50ddfb6fa72ca4d8858273371d716b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!95 &55330425
 Animator:
   serializedVersion: 3

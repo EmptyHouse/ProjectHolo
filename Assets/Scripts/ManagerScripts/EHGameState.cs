@@ -20,7 +20,7 @@ public class EHGameState : ITickable
     public const int TOTAL_SECONDS_IN_MATCH = 60;
     public List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
     public List<EHPlayerController> PlayerControllers = new List<EHPlayerController>();
-    public int TimeRemaining = TOTAL_SECONDS_IN_MATCH * 60;
+    public int TicksRemaining = TOTAL_SECONDS_IN_MATCH * 60;
     public EGameState CurrentGameState = EGameState.PreGame;
 
     public void Initialize()
@@ -30,10 +30,19 @@ public class EHGameState : ITickable
 
     public void Tick()
     {
-        --TimeRemaining;
-        if (TimeRemaining <= 0)
+        --TicksRemaining;
+        if (TicksRemaining <= 0)
         {
 
         }
+    }
+
+    public void SetGameState(EGameState NewGameState)
+    {
+        if (CurrentGameState == NewGameState)
+        {
+            return;
+        }
+        CurrentGameState = NewGameState;
     }
 }
