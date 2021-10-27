@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class EHPlayerController : EHBaseController, ITickable
 {
-    private const float JoystickThreshold = .45f;
-    private const string HorizontalInput = "Horizontal";
-    private const string VerticalInput = "Vertical";
+    public const float JoystickThreshold = .45f;
+    public const string HorizontalInput = "Horizontal";
+    public const string VerticalInput = "Vertical";
     private string CachedHorizontalInput;
     private string CachedVerticalInput;
     public enum EPlayerInput
