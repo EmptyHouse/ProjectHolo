@@ -331,6 +331,12 @@ MonoBehaviour:
   - PlayerInput: 1
     InGameButtonInput: 32
     ButtonKey: 333
+  - PlayerInput: 2
+    InGameButtonInput: 64
+    ButtonKey: 332
+  - PlayerInput: 3
+    InGameButtonInput: 128
+    ButtonKey: 331
 --- !u!4 &1373236980
 Transform:
   m_ObjectHideFlags: 0

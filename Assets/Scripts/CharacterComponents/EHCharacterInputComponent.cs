@@ -6,22 +6,26 @@ using UnityEngine;
 [RequireComponent(typeof(EHCharacterAnimator))]
 public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
 {
-    private readonly int Anim_LightAttack = Animator.StringToHash("Light");
-    private readonly int Anim_MediumAttack = Animator.StringToHash("Medium");
-    private readonly int Anim_HeavyAttack = Animator.StringToHash("Heavy");
-    private readonly int Anim_SpecialAttack = Animator.StringToHash("Special");
+    private const int Buffered_Input_Frams = 15;
+    private static readonly int Anim_LightAttack = Animator.StringToHash("Light");
+    private static readonly int Anim_MediumAttack = Animator.StringToHash("Medium");
+    private static readonly int Anim_HeavyAttack = Animator.StringToHash("Heavy");
+    private static readonly int Anim_SpecialAttack = Animator.StringToHash("Special");
 
-    private struct BufferedInputs
+    [System.Serializable]
+    private class BufferedInput
     {
-
+        public EHBaseController.EButtonInput ButtonId;
         public int BufferedFramesRemaining;
     }
 
-    public class CharacterInputState : EHStateHolder
+    [System.Serializable]
+    private class CharacterInputState : EHStateHolder
     {
-
+        public List<BufferedInput> BufferedButtonInputs = new List<BufferedInput>();
     }
 
+    private CharacterInputState characterInputState = new CharacterInputState();
     private EHPlayableCharacter AssociatedCharacter;
     private EHBaseController CachedController;
     private EHCharacterAnimator CachedAnimator;
@@ -42,14 +46,22 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
     #region override methods
     public void Tick()
     {
-        if (CachedController.GetButtonDown(EHBaseController.EButtonInput.Light))
+        for (EHBaseController.EButtonInput i = EHBaseController.EButtonInput.Light; i <= EHBaseController.EButtonInput.Special; i = (EHBaseController.EButtonInput)((ushort)i << 1))
         {
-            CachedAnimator.SetTrigger(Anim_LightAttack);
+            if (CachedController.GetButtonDown(i))
+            {
+                TriggerAttackInput(i);
+            }
         }
-        if (CachedController.GetButtonDown(EHBaseController.EButtonInput.Medium))
-        {
-            CachedAnimator.SetTrigger(Anim_MediumAttack);
-        }
+
+       for (int i = characterInputState.BufferedButtonInputs.Count - 1; i >= 0; --i)
+       {
+           characterInputState.BufferedButtonInputs[i].BufferedFramesRemaining--;
+           if (characterInputState.BufferedButtonInputs[i].BufferedFramesRemaining <= 0)
+           {
+               EndTriggerAttackInput(i);
+           }
+       }
     }
 
     public EHStateHolder SaveStateHolder()
@@ -65,6 +77,37 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
 
     private void TriggerAttackInput(EHBaseController.EButtonInput ButtonInput)
     {
+        CachedAnimator.SetTrigger(GetAnimHashFromInput(ButtonInput));
+       foreach (BufferedInput bufferedInput in characterInputState.BufferedButtonInputs)
+       {
+           if (bufferedInput.ButtonId == ButtonInput)
+           {
+               bufferedInput.BufferedFramesRemaining = Buffered_Input_Frams;
+               return;
+           }
+       }
+       characterInputState.BufferedButtonInputs.Add(new BufferedInput()
+       {
+           ButtonId = ButtonInput,
+           BufferedFramesRemaining = Buffered_Input_Frams,
+       });
+    }
 
+    private void EndTriggerAttackInput(int BufferListIndex)
+    {
+        CachedAnimator.ResetTrigger(GetAnimHashFromInput(characterInputState.BufferedButtonInputs[BufferListIndex].ButtonId));
+        characterInputState.BufferedButtonInputs.RemoveAt(BufferListIndex);
+    }
+
+    private static int GetAnimHashFromInput(EHBaseController.EButtonInput ButtonInput)
+    {
+        switch (ButtonInput)
+        {
+            case EHBaseController.EButtonInput.Light: return Anim_LightAttack;
+            case EHBaseController.EButtonInput.Medium: return Anim_MediumAttack;
+            case EHBaseController.EButtonInput.Heavy: return Anim_HeavyAttack;
+            case EHBaseController.EButtonInput.Special: return Anim_SpecialAttack;
+        }
+        return 0;
     }
 }

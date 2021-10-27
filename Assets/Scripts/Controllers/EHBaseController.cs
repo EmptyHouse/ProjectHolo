@@ -27,7 +27,7 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     }
 
     [System.Flags]
-    public enum EButtonInput
+    public enum EButtonInput : ushort
     {
         Up = 0x0001,
         Down = 0x0002,
