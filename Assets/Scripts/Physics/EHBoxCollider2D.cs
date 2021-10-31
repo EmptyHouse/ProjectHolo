@@ -4,25 +4,28 @@ using UnityEngine;
 
 public class EHBoxCollider2D : MonoBehaviour, ISerializable
 {
+    public enum EColliderType
+    {
+        Static,
+        Physics,
+    }
+
     [System.Serializable]
-    private class BoxColliderState : EHStateHolder
+    public class BoxColliderState : EHStateHolder
     {
         [HideInInspector]
         public FRect2D BoxRect;
-        [Tooltip("The size of our collider")]
-        public EHVector2 ColliderSize = Vector2.one;
-        [Tooltip("The offset position of the box collider")]
-        public EHVector2 ColliderPosition;
     }
     [SerializeField]
     private BoxColliderState boxColliderState = new BoxColliderState();
 
     public FRect2D BoxRect { get { return boxColliderState.BoxRect; } set { boxColliderState.BoxRect = value; }}
-    public EHVector2 ColliderSize { get { return boxColliderState.ColliderSize; } set { boxColliderState.ColliderSize = value; }}
-    public EHVector2 ColliderPosition { get { return boxColliderState.ColliderPosition; } set { boxColliderState.ColliderPosition = value; }}
+    // NOTE: This needs to be saved and loaded to our StateHolder
+    public EHVector2 ColliderSize = EHVector2.One;
+    public EHVector2 ColliderPosition = EHVector2.Zero;
     [Tooltip("If this is marked as a character collider, the origin will be found at the base of the collider")]
     public bool IsCharacterCollider;
-
+    public EColliderType ColliderType;
     #region monobehaviour methods
     private void Awake()
     {
@@ -32,6 +35,18 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     private void OnDrawGizmos()
     {
         DebugDrawBox2D();
+    }
+
+    private void OnValidate()
+    {
+        if (GetComponent<EHPhysics2D>())
+        {
+            ColliderType = EColliderType.Physics;
+        }
+        else
+        {
+            ColliderType = EColliderType.Static;
+        }
     }
     #endregion monobehaviour methods
 
@@ -63,7 +78,6 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
 
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
-
     }
     #endregion override methods
 

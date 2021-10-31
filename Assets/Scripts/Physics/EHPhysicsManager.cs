@@ -4,14 +4,27 @@ using UnityEngine;
 
 public class EHPhysicsManager : EHBaseGameManager, ITickable
 {
-    
-    public void Initialize()
-    {
+    private List<EHPhysics2D> PhysicsList = new List<EHPhysics2D>();
+    private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
 
+    public void Initialize(GameConfig GameConfig)
+    {
+        foreach (EHPhysics2D physicsComponent in EHMainGameOverseer.Instance.GetGameEnvironmentTransform().GetComponentsInChildren<EHPhysics2D>())
+        {
+            PhysicsList.Add(physicsComponent);
+        }
+        foreach (EHBoxCollider2D boxCollider in EHMainGameOverseer.Instance.GetGameEnvironmentTransform().GetComponentsInChildren<EHBoxCollider2D>())
+        {
+            BoxColliderList.Add(boxCollider);
+        }
     }
 
     public override void Tick()
     {
         base.Tick();
+        foreach (EHBoxCollider2D boxCollider in BoxColliderList)
+        {
+            boxCollider.UpdateColliderSize();
+        }
     }
 }

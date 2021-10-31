@@ -26,12 +26,15 @@ public class EHMainGameOverseer : MonoBehaviour
 
     [SerializeField]
     private EHWorldData WorldData;
+    [SerializeField]
+    private Transform GameEnvironment;
     #region game managers
     public EHHitboxManager HitboxManager { get; private set; }
     public EHPhysicsManager PhysicsManager { get; private set; }
     public EHGameState GameState { get; private set; }
     private EHGameSerializationManager GameStateManager;
     private List<ITickable> TickableActorList = new List<ITickable>();
+    private GameConfig CachedGameConfig;
     #endregion game managers
 
     #region monobehaviour methods
@@ -59,6 +62,7 @@ public class EHMainGameOverseer : MonoBehaviour
         {
             Tickable.Tick();
         }
+        PhysicsManager.Tick();
     }
     #endregion monobehaviour methods
 
@@ -69,7 +73,7 @@ public class EHMainGameOverseer : MonoBehaviour
         HitboxManager = new EHHitboxManager();
         HitboxManager.Initialize(this);
         PhysicsManager = new EHPhysicsManager();
-        PhysicsManager.Initialize();
+        PhysicsManager.Initialize(CachedGameConfig);
         GameStateManager = new EHGameSerializationManager();
         GameStateManager.Initialize(this);
     }
@@ -81,6 +85,7 @@ public class EHMainGameOverseer : MonoBehaviour
 
     public void LoadGameFromGameConfig(GameConfig gameConfig)
     {
+        this.CachedGameConfig = gameConfig;
         foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
         {
             if (PlayerConfig.CharacterController != null)
@@ -101,19 +106,26 @@ public class EHMainGameOverseer : MonoBehaviour
         TickableActorList.Add(GameState);
     }
 
-    [System.Serializable]
-    public class GameConfig
+    #region getter methodsw
+    public Transform GetGameEnvironmentTransform()
     {
-        public string WorldId;
-        public FPlayerGameConfig[] PlayerConfigs;
+        return GameEnvironment;
     }
+    #endregion getter methods
+}
 
-    [System.Serializable]
-    public struct FPlayerGameConfig
-    {
-        public EHBaseController CharacterController;
-        public string PlayerId;
-        public string CharacterId;
-        public int ColorPalette;
-    }
+[System.Serializable]
+public class GameConfig
+{
+    public string WorldId;
+    public FPlayerGameConfig[] PlayerConfigs;
+}
+
+[System.Serializable]
+public struct FPlayerGameConfig
+{
+    public EHBaseController CharacterController;
+    public string PlayerId;
+    public string CharacterId;
+    public int ColorPalette;
 }

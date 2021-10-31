@@ -188,13 +188,14 @@ MonoBehaviour:
       RectSize:
         X: 1
         Y: 3.5
-    ColliderSize:
-      X: 1
-      Y: 3.5
-    ColliderPosition:
-      X: 0
-      Y: 0
+  ColliderSize:
+    X: 1
+    Y: 1
+  ColliderPosition:
+    X: 0
+    Y: 0
   IsCharacterCollider: 1
+  ColliderType: 0
 --- !u!114 &4629600454363217580
 MonoBehaviour:
   m_ObjectHideFlags: 0
