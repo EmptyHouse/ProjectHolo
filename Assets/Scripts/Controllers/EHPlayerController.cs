@@ -60,6 +60,10 @@ public class EHPlayerController : EHBaseController, ITickable
         this.PlayerNum = PlayerNum;
         CachedHorizontalInput = HorizontalInput + "_" + PlayerNum.ToString();
         CachedVerticalInput = VerticalInput + "_" + PlayerNum.ToString();
+        for (int i = 0; i < PlayerButtonInpuList.Length; ++i)
+        {
+            PlayerButtonInpuList[i].ButtonKey = (PlayerButtonInpuList[i].ButtonKey + (KeyCode.Joystick1Button19 - KeyCode.Joystick1Button0));
+        }
     }
 
     private int GetAxisFromPlayerInput(string AxisId)

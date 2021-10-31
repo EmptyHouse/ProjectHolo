@@ -489,11 +489,11 @@ MonoBehaviour:
     WorldId: 
     PlayerConfigs:
     - CharacterController: {fileID: 1373236979}
-      PlayerId: 
+      PlayerId: 1
       CharacterId: 
       ColorPalette: 0
     - CharacterController: {fileID: 1073371881}
-      PlayerId: 
+      PlayerId: 2
       CharacterId: 
       ColorPalette: 0
   WorldData: {fileID: 0}
