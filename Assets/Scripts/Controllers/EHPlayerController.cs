@@ -31,7 +31,6 @@ public class EHPlayerController : EHBaseController, ITickable
         {
             CharacterToSpawn.PossessCharacter(this);
         }
-        SetPlayerNumber(PlayerNum);
     }
     private void OnValidate()
     {
@@ -62,7 +61,7 @@ public class EHPlayerController : EHBaseController, ITickable
         CachedVerticalInput = VerticalInput + "_" + PlayerNum.ToString();
         for (int i = 0; i < PlayerButtonInpuList.Length; ++i)
         {
-            PlayerButtonInpuList[i].ButtonKey = (PlayerButtonInpuList[i].ButtonKey + (KeyCode.Joystick1Button19 - KeyCode.Joystick1Button0));
+            PlayerButtonInpuList[i].ButtonKey = (KeyCode)((int)PlayerButtonInpuList[i].ButtonKey + ((int)(KeyCode.Joystick1Button0 - KeyCode.JoystickButton0) * PlayerNum));
         }
     }
 
