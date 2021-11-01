@@ -470,6 +470,12 @@ MonoBehaviour:
   - PlayerInput: 3
     InGameButtonInput: 128
     ButtonKey: 331
+  - PlayerInput: 4
+    InGameButtonInput: 128
+    ButtonKey: 0
+  - PlayerInput: 5
+    InGameButtonInput: 96
+    ButtonKey: 335
 --- !u!4 &1073371882
 Transform:
   m_ObjectHideFlags: 0
@@ -532,6 +538,12 @@ MonoBehaviour:
   - PlayerInput: 3
     InGameButtonInput: 128
     ButtonKey: 331
+  - PlayerInput: 4
+    InGameButtonInput: 96
+    ButtonKey: 0
+  - PlayerInput: 5
+    InGameButtonInput: 96
+    ButtonKey: 335
 --- !u!4 &1373236980
 Transform:
   m_ObjectHideFlags: 0

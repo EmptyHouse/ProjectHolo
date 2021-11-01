@@ -15,6 +15,7 @@ public class EHPlayerController : EHBaseController, ITickable
         Medium,
         Heavy,
         Special,
+        Grab,
         Dash,
         Burst,
         Size,

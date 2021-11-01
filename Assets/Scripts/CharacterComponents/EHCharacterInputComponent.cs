@@ -11,6 +11,17 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
     private static readonly int Anim_MediumAttack = Animator.StringToHash("Medium");
     private static readonly int Anim_HeavyAttack = Animator.StringToHash("Heavy");
     private static readonly int Anim_SpecialAttack = Animator.StringToHash("Special");
+    private static readonly int Anim_Dash = Animator.StringToHash("Dash");
+
+    private static EHBaseController.EButtonInput DashInput = EHBaseController.EButtonInput.Medium | EHBaseController.EButtonInput.Heavy;
+
+    public enum EDirectionalInputs : ushort
+    {
+        QCF = 0x01,
+        QCB = 0x02,
+        DoubleTapF = 0x04,
+        DoubleTapB = 0x08,
+    }
 
     [System.Serializable]
     private class BufferedInput
@@ -62,6 +73,11 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
                EndTriggerAttackInput(i);
            }
        }
+
+       if (CachedController.GetButtonDown(DashInput))
+       {
+            CachedAnimator.SetTrigger(GetAnimHashFromDirectionalInput(EDirectionalInputs.DoubleTapF));
+       }
     }
 
     public EHStateHolder SaveStateHolder()
@@ -107,6 +123,15 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
             case EHBaseController.EButtonInput.Medium: return Anim_MediumAttack;
             case EHBaseController.EButtonInput.Heavy: return Anim_HeavyAttack;
             case EHBaseController.EButtonInput.Special: return Anim_SpecialAttack;
+        }
+        return 0;
+    }
+
+    private static int GetAnimHashFromDirectionalInput(EDirectionalInputs DirectionalInput)
+    {
+        switch (DirectionalInput)
+        {
+            case EDirectionalInputs.DoubleTapF: return Anim_Dash;
         }
         return 0;
     }

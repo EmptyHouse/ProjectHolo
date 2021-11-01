@@ -17,12 +17,12 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 
         public bool GetButtonUp(EButtonInput ButtonInput)
         {
-            return (PreviousControllerState & ButtonInput) != 0 && ((PreviousControllerState ^ CurrentControllerState) & ButtonInput) != 0;
+            return (PreviousControllerState & ButtonInput) == ButtonInput && ((PreviousControllerState ^ CurrentControllerState) & ButtonInput) == ButtonInput;
         }
 
         public bool GetButtonDown(EButtonInput ButtonInput)
         {
-            return (CurrentControllerState & ButtonInput) != 0 && ((PreviousControllerState ^ CurrentControllerState) & ButtonInput) != 0;
+            return (CurrentControllerState & ButtonInput) == ButtonInput && ((PreviousControllerState ^ CurrentControllerState) & ButtonInput) == ButtonInput;
         }
     }
 
