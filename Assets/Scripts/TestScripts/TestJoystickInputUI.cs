@@ -30,6 +30,10 @@ public class TestJoystickInputUI : MonoBehaviour
         {
             KeyCode keyToCheck = (KeyCode)((int)KeyCode.JoystickButton0 + i);
             ButtonInputs[i].color = Input.GetKey(keyToCheck) ? OnColor : OffColor;
+            if (Input.GetKeyDown(keyToCheck))
+            {
+                Debug.Log(keyToCheck);
+            }
         }
     }
 }

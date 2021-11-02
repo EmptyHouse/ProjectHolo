@@ -29,6 +29,7 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     [System.Flags]
     public enum EButtonInput : ushort
     {
+        None = 0x0000,
         Up = 0x0001,
         Down = 0x0002,
         Left = 0x0004,
@@ -101,6 +102,11 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
                 OnButtonReleasedEvent?.Invoke(ButtonEvents & ~controllerState.CurrentControllerState);
             }
         }
+    }
+
+    protected void ResetCurrentInputState()
+    {
+        controllerState.CurrentControllerState = EButtonInput.None;
     }
 
     #region getter methods

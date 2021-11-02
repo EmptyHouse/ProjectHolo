@@ -45,9 +45,13 @@ public class EHPlayerController : EHBaseController, ITickable
     #region override methods
     protected override void UpdateControllerState()
     {
+        ResetCurrentInputState();
         foreach (PlayerControllerInput playerInput in PlayerButtonInpuList)
         {
-            SetButtonHeld(playerInput.InGameButtonInput, playerInput.IsButtonHeld());
+            if (playerInput.IsButtonHeld())
+            {
+                SetButtonHeld(playerInput.InGameButtonInput, true);
+            }
         }
         SetHorizontalAxis(GetAxisFromPlayerInput(CachedHorizontalInput));
         SetVerticalAxis(GetAxisFromPlayerInput(CachedVerticalInput));

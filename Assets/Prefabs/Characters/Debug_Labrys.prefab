@@ -159,15 +159,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AnimHorizontalSpeed: 0
   AnimVerticalSpeed: 0
-  AnimLockedMovement: 0
   movementState:
     IsActive: 0
     IsFacingLeft: 0
-  MaxWalkSpeed: 5
+  MaxWalkSpeed: 4
   BackWalkSpeed: 3
   MaxRunSpeed: 10
   MaxInAirSpeed: 10
-  HorizontalAcceleration: 0
+  HorizontalAcceleration: 20
 --- !u!114 &5059594553029819378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,14 +183,14 @@ MonoBehaviour:
     IsActive: 0
     BoxRect:
       RectPosition:
-        X: -0.5
-        Y: -1.75
+        X: -4.1
+        Y: 0
       RectSize:
-        X: 1
-        Y: 3.5
+        X: 1.2
+        Y: 3.35
   ColliderSize:
-    X: 1
-    Y: 1
+    X: 1.2
+    Y: 3.35
   ColliderPosition:
     X: 0
     Y: 0
