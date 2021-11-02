@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHPhysics2D : MonoBehaviour, ITickable, ISerializable
+public class EHPhysics2D : MonoBehaviour, ISerializable
 {
     [System.Serializable]
     private class PhysicsStateHolder : EHStateHolder
@@ -18,12 +18,12 @@ public class EHPhysics2D : MonoBehaviour, ITickable, ISerializable
     public const int GravityConst = 980;
     #endregion
     private PhysicsStateHolder physicsStateHolder = new PhysicsStateHolder();
-    public Vector2 Velocity { get { return physicsStateHolder.Velocity; } set { physicsStateHolder.Velocity = value; } }
+    public EHVector2 Velocity { get { return physicsStateHolder.Velocity; } set { physicsStateHolder.Velocity = value; } }
     public bool bUseTerminalVeloity = false;
     public int TerminalVelocity = 10;
     [Tooltip("The Scale at which we will apply gravity to our character")]
     public float GravityScale = 1;
-    private Vector2 Position { get { return physicsStateHolder.Position; } set { physicsStateHolder.Position = value; transform.position = value; } }
+    private EHVector2 Position { get { return physicsStateHolder.Position; } set { physicsStateHolder.Position = value; transform.position = value; } }
 
     #region monobehaviour methods
     private void Awake()
@@ -45,13 +45,13 @@ public class EHPhysics2D : MonoBehaviour, ITickable, ISerializable
 
     private void UpdatePositionFromVelocity()
     {
-        Position = Position + Velocity;
+        Position = Position + (Velocity * EHTime.DeltaTime);
     }
 
     #region override methods
-    public void Tick()
+    public void UpdatePhysics()
     {
-        UpdateVelocityFromGravity();
+        // UpdateVelocityFromGravity();
         UpdatePositionFromVelocity();
     }
     public EHStateHolder SaveStateHolder()

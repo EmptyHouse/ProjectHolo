@@ -96,6 +96,7 @@ GameObject:
   - component: {fileID: 8315241008639107928}
   - component: {fileID: 5059594553029819376}
   - component: {fileID: 5059594553029819378}
+  - component: {fileID: 6943700596006127339}
   - component: {fileID: 651593777657360619}
   - component: {fileID: 55330425}
   m_Layer: 0
@@ -188,13 +189,29 @@ MonoBehaviour:
       RectSize:
         X: 1
         Y: 3.5
-    ColliderSize:
-      X: 1
-      Y: 3.5
-    ColliderPosition:
-      X: 0
-      Y: 0
+  ColliderSize:
+    X: 1
+    Y: 1
+  ColliderPosition:
+    X: 0
+    Y: 0
   IsCharacterCollider: 1
+  ColliderType: 1
+--- !u!114 &6943700596006127339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059594553029819388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc4ac05f07d40044fbc6eea164a10b12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bUseTerminalVeloity: 0
+  TerminalVelocity: 10
+  GravityScale: 1
 --- !u!114 &651593777657360619
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -215,7 +232,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5059594553029819388}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 1ef4322a807f4b04f8d2cb92cf6814a9, type: 2}
   m_CullingMode: 0

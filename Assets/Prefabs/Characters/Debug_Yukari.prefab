@@ -96,6 +96,7 @@ GameObject:
   - component: {fileID: 4202108759488638239}
   - component: {fileID: 1081429555237270967}
   - component: {fileID: 1081429555237270965}
+  - component: {fileID: 8667745198978359534}
   - component: {fileID: 4629600454363217580}
   - component: {fileID: 5275201716291962942}
   m_Layer: 0
@@ -195,7 +196,22 @@ MonoBehaviour:
     X: 0
     Y: 0
   IsCharacterCollider: 1
-  ColliderType: 0
+  ColliderType: 1
+--- !u!114 &8667745198978359534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081429555237270971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc4ac05f07d40044fbc6eea164a10b12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bUseTerminalVeloity: 0
+  TerminalVelocity: 10
+  GravityScale: 1
 --- !u!114 &4629600454363217580
 MonoBehaviour:
   m_ObjectHideFlags: 0

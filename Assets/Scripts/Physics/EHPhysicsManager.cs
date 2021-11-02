@@ -22,6 +22,10 @@ public class EHPhysicsManager : EHBaseGameManager, ITickable
     public override void Tick()
     {
         base.Tick();
+        foreach (EHPhysics2D physicsComponent in PhysicsList)
+        {
+            physicsComponent.UpdatePhysics();
+        }
         foreach (EHBoxCollider2D boxCollider in BoxColliderList)
         {
             boxCollider.UpdateColliderSize();

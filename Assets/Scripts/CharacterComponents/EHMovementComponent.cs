@@ -29,9 +29,6 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     [HideInInspector]
     // Indicates the desired Vertical speed of our character
     public float AnimVerticalSpeed = 0;
-    [HideInInspector]
-    // Indicates that our movement is locked to our animation
-    public bool AnimLockedMovement = false;
 
     [SerializeField]
     private MovementState movementState = new MovementState();
@@ -71,6 +68,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     public void Tick()
     {
         SetPlayerInput();
+        UpdateMovement();
     }
 
     public EHStateHolder SaveStateHolder()
@@ -86,7 +84,9 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
 
     private void UpdateMovement()
     {
-        
+        float XVelocity = CachedPhysics.Velocity.X;
+        XVelocity = Mathf.MoveTowards(XVelocity, MaxWalkSpeed * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), EHTime.DeltaTime * HorizontalAcceleration);
+        CachedPhysics.Velocity = new EHVector2(XVelocity, CachedPhysics.Velocity.Y);
     }
 
     private void SetPlayerInput()
