@@ -7,8 +7,9 @@ public class EHPhysicsManager : EHBaseGameManager, ITickable
     private List<EHPhysics2D> PhysicsList = new List<EHPhysics2D>();
     private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
 
-    public void Initialize(GameConfig GameConfig)
+    public override void Initialize(GameConfig gameConfig)
     {
+        base.Initialize(gameConfig);
         foreach (EHPhysics2D physicsComponent in EHMainGameOverseer.Instance.GetGameEnvironmentTransform().GetComponentsInChildren<EHPhysics2D>())
         {
             PhysicsList.Add(physicsComponent);

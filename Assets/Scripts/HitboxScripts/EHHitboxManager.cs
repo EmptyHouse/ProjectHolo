@@ -7,10 +7,22 @@ public class EHHitboxManager : EHBaseGameManager
     private List<EHHitboxComponent> HitboxComponentList;
 
     #region override methods
-    public override void Initialize(EHMainGameOverseer Overseer) 
+    public override void Initialize(GameConfig gameConfig) 
     {
-        base.Initialize(Overseer);
+        base.Initialize(gameConfig);
         HitboxComponentList = new List<EHHitboxComponent>();
+        
+        foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
+        {
+            if (PlayerConfig.CharacterController != null && PlayerConfig.CharacterController.CharacterToSpawn != null)
+            {
+                EHHitboxComponent[] CharacterHitboxComponents = PlayerConfig.CharacterController.CharacterToSpawn.GetComponentsInChildren<EHHitboxComponent>();
+                if (CharacterHitboxComponents != null)
+                {
+                    HitboxComponentList.AddRange(CharacterHitboxComponents);
+                }
+            }
+        }
     }
 
     public override void Tick()
@@ -24,16 +36,6 @@ public class EHHitboxManager : EHBaseGameManager
     #endregion override methods
 
     public void CalculateHitboxInteractions()
-    {
-
-    }
-
-    public void AddHitboxComponent(EHHitboxComponent HitboxComponent)
-    {
-
-    }
-
-    public void RemoveHitboxComponent(EHHitboxComponent HitboxComponent)
     {
 
     }

@@ -10,7 +10,7 @@ public class EHHitboxComponent : MonoBehaviour
     public UnityAction<EHHitbox, EHHitbox> OnHitboxExit;
 
     // 
-    private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> ConnectedHitboxes;
+    private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> HitboxDictionary;
     // List of Owned Hitboxes. This number should not fluctuate after first initialized
     private EHHitbox[] HitboxList;
     // A list of Hitboxes that have been interacted with. This is to prevent running multiple hits on the same component
@@ -21,11 +21,15 @@ public class EHHitboxComponent : MonoBehaviour
 
     private void Awake()
     {
-        ConnectedHitboxes = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
-        HitboxList = GetComponentsInChildren<EHHitbox>();
+        HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
+        HitboxList = GetComponentsInChildren<EHHitbox>(true);
         foreach (EHHitbox Hitbox in HitboxList)
         {
-            ConnectedHitboxes[Hitbox.HitboxType].Add(Hitbox);
+            if (!HitboxDictionary.ContainsKey(Hitbox.HitboxType))
+            {
+                HitboxDictionary.Add(Hitbox.HitboxType, new HashSet<EHHitbox>());
+            }
+            HitboxDictionary[Hitbox.HitboxType].Add(Hitbox);
         }
     }
 
@@ -33,27 +37,30 @@ public class EHHitboxComponent : MonoBehaviour
     {
         foreach (EHHitbox Hitbox in HitboxList)
         {
-            Hitbox.UpdateHitbox();
+            if (Hitbox.gameObject.activeInHierarchy)
+            {
+                Hitbox.UpdateHitbox();
+            }
         }
     }
 
     // Get all hitboxes of type that are conneccted to this hitbox component
     public HashSet<EHHitbox> GetHitboxesOfType(EHHitbox.EHitboxType HitboxType)
     {
-        if (ConnectedHitboxes.ContainsKey(HitboxType))
+        if (HitboxDictionary.ContainsKey(HitboxType))
         {
-            return ConnectedHitboxes[HitboxType];
+            return HitboxDictionary[HitboxType];
         }
         return null;
     }
 
     public void AddHitbox(EHHitbox Hitbox)
     {
-        if (!ConnectedHitboxes.ContainsKey(Hitbox.HitboxType))
+        if (!HitboxDictionary.ContainsKey(Hitbox.HitboxType))
         {
-            ConnectedHitboxes.Add(Hitbox.HitboxType, new HashSet<EHHitbox>());
+            HitboxDictionary.Add(Hitbox.HitboxType, new HashSet<EHHitbox>());
         }
-        if (!ConnectedHitboxes[Hitbox.HitboxType].Add(Hitbox))
+        if (!HitboxDictionary[Hitbox.HitboxType].Add(Hitbox))
         {
             Debug.LogWarning("This Hitbox was already added to our set");
         }
@@ -62,12 +69,12 @@ public class EHHitboxComponent : MonoBehaviour
 
     public void RemoveHitbox(EHHitbox Hitbox)
     {
-        if (!ConnectedHitboxes.ContainsKey(Hitbox.HitboxType))
+        if (!HitboxDictionary.ContainsKey(Hitbox.HitboxType))
         {
             Debug.LogWarning("could not find key for hitbox");
             return;
         }
-        if (!ConnectedHitboxes[Hitbox.HitboxType].Remove(Hitbox))
+        if (!HitboxDictionary[Hitbox.HitboxType].Remove(Hitbox))
         {
             Debug.LogWarning("Could not remove hitbox. Perhaps you changed the hitbox type without using SetHitboxType");
         }

@@ -42,8 +42,9 @@ public class EHMainGameOverseer : MonoBehaviour
     {
         instance = this;
         Application.targetFrameRate = EHTime.DesiredFrameRate;
-        InitializeManagers();
+        GameState = new EHGameState();
         LoadGameFromGameConfig(DebugGameConfig);
+        InitializeManagers();
     }
 
     public void Start()
@@ -63,19 +64,18 @@ public class EHMainGameOverseer : MonoBehaviour
             Tickable.Tick();
         }
         PhysicsManager.Tick();
+        HitboxManager.Tick();
     }
     #endregion monobehaviour methods
 
     private void InitializeManagers()
     {
-        GameState = new EHGameState();
-        GameState.Initialize();
         HitboxManager = new EHHitboxManager();
-        HitboxManager.Initialize(this);
+        HitboxManager.Initialize(CachedGameConfig);
         PhysicsManager = new EHPhysicsManager();
         PhysicsManager.Initialize(CachedGameConfig);
         GameStateManager = new EHGameSerializationManager();
-        GameStateManager.Initialize(this);
+        GameStateManager.Initialize(CachedGameConfig);
     }
 
     public void ExitGame()
