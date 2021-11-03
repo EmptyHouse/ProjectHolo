@@ -81,7 +81,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5839078709236703588
 Transform:
   m_ObjectHideFlags: 0
@@ -90,8 +90,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2467431745006500134}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.26, y: 1.5, z: 0}
+  m_LocalScale: {x: 1.3, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 3097976297582353888}
   m_RootOrder: 1
@@ -109,14 +109,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    IsActive: 0
     HitboxRect:
       RectPosition:
-        X: 0
-        Y: 0
+        X: -4.41
+        Y: 1
       RectSize:
-        X: 0
-        Y: 0
+        X: 1.3
+        Y: 1
     HitboxPosition:
       X: 0
       Y: 0
@@ -168,7 +167,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    IsActive: 0
     HitboxRect:
       RectPosition:
         X: 0
@@ -199,7 +197,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1092257959165142354
 Transform:
   m_ObjectHideFlags: 0
@@ -208,8 +206,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4608867269066221639}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.15, y: 2.5, z: 0}
+  m_LocalScale: {x: 1.39, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 3097976297582353888}
   m_RootOrder: 2
@@ -227,14 +225,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    IsActive: 0
     HitboxRect:
       RectPosition:
-        X: 0
-        Y: 0
+        X: -4.3450003
+        Y: 2
       RectSize:
-        X: 0
-        Y: 0
+        X: 1.39
+        Y: 1
     HitboxPosition:
       X: 0
       Y: 0
@@ -404,7 +401,6 @@ MonoBehaviour:
   AnimHorizontalSpeed: 0
   AnimVerticalSpeed: 0
   movementState:
-    IsActive: 0
     IsFacingLeft: 0
   MaxWalkSpeed: 4
   BackWalkSpeed: 3
@@ -436,7 +432,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   boxColliderState:
-    IsActive: 0
     BoxRect:
       RectPosition:
         X: -4.1
@@ -542,7 +537,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    IsActive: 0
     HitboxRect:
       RectPosition:
         X: 0
@@ -601,7 +595,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    IsActive: 0
     HitboxRect:
       RectPosition:
         X: 0
@@ -665,7 +658,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &560373714302866419
 Transform:
   m_ObjectHideFlags: 0
@@ -674,8 +667,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7001424378214331102}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.15, y: 0.5, z: 0}
+  m_LocalScale: {x: 2.63, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 3097976297582353888}
   m_RootOrder: 0
@@ -693,14 +686,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    IsActive: 0
     HitboxRect:
       RectPosition:
-        X: 0
+        X: -4.965
         Y: 0
       RectSize:
-        X: 0
-        Y: 0
+        X: 2.63
+        Y: 1
     HitboxPosition:
       X: 0
       Y: 0
