@@ -56,6 +56,7 @@ public class EHHitboxComponent : MonoBehaviour
         if (IsAttackingHitboxComponent(EnemyHitboxComponent))
         {
             Debug.Log(EnemyHitboxComponent.name + " Was Hit!");
+            AttackedHitboxComponents.Add(EnemyHitboxComponent);
         }
     }
 
@@ -103,6 +104,13 @@ public class EHHitboxComponent : MonoBehaviour
         if (!HitboxDictionary[Hitbox.HitboxType].Remove(Hitbox))
         {
             Debug.LogWarning("Could not remove hitbox. Perhaps you changed the hitbox type without using SetHitboxType");
+        }
+        else
+        {
+            if (Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox && HitboxDictionary[Hitbox.HitboxType].Count == 0)
+            {
+                AttackedHitboxComponents.Clear();
+            }
         }
     }
 }
