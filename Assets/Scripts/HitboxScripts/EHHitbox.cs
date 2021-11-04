@@ -18,6 +18,7 @@ public class EHHitbox : MonoBehaviour, ISerializable
     {
         Hitbox,
         Hurtbox,
+        Size,
     }
 
     [SerializeField]
@@ -27,8 +28,8 @@ public class EHHitbox : MonoBehaviour, ISerializable
     [SerializeField]
     private EHitboxType hitboxType;
     public EHitboxType HitboxType { get { return hitboxType; } }
-    public EHHitboxComponent HitboxComponent { get; private set; }
     private Transform CachedParentTransform;
+    private EHHitboxComponent CachedHitboxComponent;
 
     // State referenced variables
     private FRect2D HitboxRect { get { return HitboxState.HitboxRect; } set { HitboxState.HitboxRect = value; } }
@@ -39,6 +40,22 @@ public class EHHitbox : MonoBehaviour, ISerializable
     private void OnDrawGizmos()
     {
         DebugDrawHitbox();
+    }
+
+    private void OnEnable()
+    {
+        if (CachedHitboxComponent != null)
+        {
+            CachedHitboxComponent.AddHitbox(this);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (CachedHitboxComponent != null)
+        {
+            CachedHitboxComponent.RemoveHitbox(this);
+        }
     }
     #endregion monobehaviour methods
     public void UpdateHitbox()
@@ -68,6 +85,11 @@ public class EHHitbox : MonoBehaviour, ISerializable
     public void LoadStateHolder(EHStateHolder StateHolder)
     {
         HitboxState = (HitboxStateHolder)StateHolder;
+    }
+
+    public void SetAssociatedHitboxComponent(EHHitboxComponent HitboxComponent)
+    {
+        this.CachedHitboxComponent = HitboxComponent;
     }
     #endregion override methods
 

@@ -13,24 +13,27 @@ public class EHHitboxComponent : MonoBehaviour
     private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> HitboxDictionary;
     // List of Owned Hitboxes. This number should not fluctuate after first initialized
     private EHHitbox[] HitboxList;
-    // A list of Hitboxes that have been interacted with. This is to prevent running multiple hits on the same component
-    private HashSet<EHHitboxComponent> HitboxComponentInteractions = new HashSet<EHHitboxComponent>();
-
     // Adding a set of hitbox components that we have already hit so that we do not hit the same component multiple times
     private HashSet<EHHitboxComponent> AttackedHitboxComponents = new HashSet<EHHitboxComponent>();
+    public EHPlayableCharacter OwnerCharacter { get; private set; }
 
     private void Awake()
     {
         HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
         HitboxList = GetComponentsInChildren<EHHitbox>(true);
+        for (int i = 0; i < (int)EHHitbox.EHitboxType.Size; ++i)
+        {
+            HitboxDictionary.Add((EHHitbox.EHitboxType)i, new HashSet<EHHitbox>());
+        }
         foreach (EHHitbox Hitbox in HitboxList)
         {
-            if (!HitboxDictionary.ContainsKey(Hitbox.HitboxType))
+            if (Hitbox.gameObject.activeInHierarchy)
             {
-                HitboxDictionary.Add(Hitbox.HitboxType, new HashSet<EHHitbox>());
+                HitboxDictionary[Hitbox.HitboxType].Add(Hitbox);
             }
-            HitboxDictionary[Hitbox.HitboxType].Add(Hitbox);
+            Hitbox.SetAssociatedHitboxComponent(this);
         }
+        OwnerCharacter = GetComponentInParent<EHPlayableCharacter>();
     }
 
     public void UpdateHitboxComponent()
@@ -42,6 +45,38 @@ public class EHHitboxComponent : MonoBehaviour
                 Hitbox.UpdateHitbox();
             }
         }
+    }
+
+    public void CheckHitboxComponentCollision(EHHitboxComponent EnemyHitboxComponent)
+    {
+        if (AttackedHitboxComponents.Contains(EnemyHitboxComponent))
+        {
+            return;
+        }
+        if (IsAttackingHitboxComponent(EnemyHitboxComponent))
+        {
+            Debug.Log(EnemyHitboxComponent.name + " Was Hit!");
+        }
+    }
+
+    public bool IsAttackingHitboxComponent(EHHitboxComponent EnemyHitboxComponent)
+    {
+        if (EnemyHitboxComponent != null && EnemyHitboxComponent.OwnerCharacter == OwnerCharacter)
+        {
+            return false;
+        }
+        HashSet<EHHitbox> EnemyHurtboxes = EnemyHitboxComponent.HitboxDictionary[EHHitbox.EHitboxType.Hurtbox];
+        foreach (EHHitbox Hitbox in HitboxDictionary[EHHitbox.EHitboxType.Hitbox])
+        {
+            foreach (EHHitbox EnemyHurtbox in EnemyHurtboxes)
+            {
+                if (Hitbox.IsHitboxOverlapping(EnemyHurtbox))
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     // Get all hitboxes of type that are conneccted to this hitbox component
@@ -56,10 +91,6 @@ public class EHHitboxComponent : MonoBehaviour
 
     public void AddHitbox(EHHitbox Hitbox)
     {
-        if (!HitboxDictionary.ContainsKey(Hitbox.HitboxType))
-        {
-            HitboxDictionary.Add(Hitbox.HitboxType, new HashSet<EHHitbox>());
-        }
         if (!HitboxDictionary[Hitbox.HitboxType].Add(Hitbox))
         {
             Debug.LogWarning("This Hitbox was already added to our set");
@@ -69,11 +100,6 @@ public class EHHitboxComponent : MonoBehaviour
 
     public void RemoveHitbox(EHHitbox Hitbox)
     {
-        if (!HitboxDictionary.ContainsKey(Hitbox.HitboxType))
-        {
-            Debug.LogWarning("could not find key for hitbox");
-            return;
-        }
         if (!HitboxDictionary[Hitbox.HitboxType].Remove(Hitbox))
         {
             Debug.LogWarning("Could not remove hitbox. Perhaps you changed the hitbox type without using SetHitboxType");
