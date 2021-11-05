@@ -335,6 +335,8 @@ GameObject:
   - component: {fileID: 8315241008639107928}
   - component: {fileID: 5059594553029819376}
   - component: {fileID: 5759993730061188591}
+  - component: {fileID: 5493220767561255092}
+  - component: {fileID: 1467630860313407792}
   - component: {fileID: 5059594553029819378}
   - component: {fileID: 6943700596006127339}
   - component: {fileID: 651593777657360619}
@@ -419,6 +421,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6972fb4c25c1d0945af0f1536f1bed5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &5493220767561255092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059594553029819388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bfd87fbbfeefc40bcea16860407397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MaxHealth: 100
+--- !u!114 &1467630860313407792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5059594553029819388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c76da83dac665e44a97915562e4e19ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HitData:
+    Damage: 20
+    Knockback:
+      X: 0
+      Y: 0
+    HitStunFrames: 0
 --- !u!114 &5059594553029819378
 MonoBehaviour:
   m_ObjectHideFlags: 0

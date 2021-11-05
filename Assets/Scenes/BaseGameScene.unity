@@ -350,6 +350,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 885379253}
     m_Modifications:
+    - target: {fileID: 498279711621801778, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
+      propertyPath: MaxHealth
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 1081429555237270964, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -397,6 +401,10 @@ PrefabInstance:
     - target: {fileID: 1081429555237270971, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
       propertyPath: m_Name
       value: Debug_Yukari
+      objectReference: {fileID: 0}
+    - target: {fileID: 4245044080887286097, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
+      propertyPath: HitData.Damage
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}

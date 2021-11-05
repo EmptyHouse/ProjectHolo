@@ -6,8 +6,7 @@ using UnityEngine.Events;
 public class EHHitboxComponent : MonoBehaviour
 {
     // Intersection events
-    public UnityAction<EHHitbox, EHHitbox> OnHitboxEntered;
-    public UnityAction<EHHitbox, EHHitbox> OnHitboxExit;
+    public UnityAction<EHHitboxComponent, EHHitboxComponent> OnHitboxEntered;
 
     // 
     private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> HitboxDictionary;
@@ -16,6 +15,8 @@ public class EHHitboxComponent : MonoBehaviour
     // Adding a set of hitbox components that we have already hit so that we do not hit the same component multiple times
     private HashSet<EHHitboxComponent> AttackedHitboxComponents = new HashSet<EHHitboxComponent>();
     public EHPlayableCharacter OwnerCharacter { get; private set; }
+    public EHAttackComponent AttackComponent { get; private set; }
+    public EHDamageableComponent DamageableComponent { get; private set; }
 
     private void Awake()
     {
@@ -33,7 +34,9 @@ public class EHHitboxComponent : MonoBehaviour
             }
             Hitbox.SetAssociatedHitboxComponent(this);
         }
-        OwnerCharacter = GetComponentInParent<EHPlayableCharacter>();
+        OwnerCharacter = GetComponent<EHPlayableCharacter>();
+        AttackComponent = GetComponent<EHAttackComponent>();
+        DamageableComponent = GetComponent<EHDamageableComponent>();
     }
 
     public void UpdateHitboxComponent()
@@ -57,6 +60,7 @@ public class EHHitboxComponent : MonoBehaviour
         {
             Debug.Log(EnemyHitboxComponent.name + " Was Hit!");
             AttackedHitboxComponents.Add(EnemyHitboxComponent);
+            OnHitboxEntered?.Invoke(this, EnemyHitboxComponent);
         }
     }
 
