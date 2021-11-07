@@ -6,6 +6,4 @@ using UnityEngine;
 public class EHBaseHUD : MonoBehaviour
 {
     public EHUIController UIPlayerController;
-
-
 }

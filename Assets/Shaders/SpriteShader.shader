@@ -62,7 +62,8 @@ Shader "Custom/SpriteShader"
             {
                 fixed4 col = SampleSpriteTexture(IN.uv);
                 fixed4 swapCol = tex2D(_SwapTex, float2(col.r, col.g));
-                fixed4 final = lerp(col, swapCol, swapCol.a);
+                //fixed4 final = lerp(col, swapCol, swapCol.a);
+                fixed4 final = col;// Removing until we add the color swap logic
                 final *= _Color;
                 final.a = col.a;
                 return final;

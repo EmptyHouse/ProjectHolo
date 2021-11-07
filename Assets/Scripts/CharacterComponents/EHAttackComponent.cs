@@ -2,6 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum EAttackType
+{
+    Normal,
+    Launcher,
+    Grab,
+}
+
 [RequireComponent(typeof(EHHitboxComponent))]
 public class EHAttackComponent : MonoBehaviour
 {
@@ -23,12 +30,4 @@ public class EHAttackComponent : MonoBehaviour
             OtherHitboxComponent.DamageableComponent.TakeDamage(HitData);
         }
     }
-}
-
-[System.Serializable]
-public struct FHitData
-{
-    public int Damage;
-    public EHVector2 Knockback;
-    public int HitStunFrames;
 }

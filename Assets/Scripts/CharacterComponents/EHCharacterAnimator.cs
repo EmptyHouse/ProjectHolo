@@ -52,7 +52,6 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     public void Tick()
     {
         CharacterAnimator.Update(EHTime.DeltaTime * ScaledTime);
-        
     }
 
     public EHStateHolder SaveStateHolder()
