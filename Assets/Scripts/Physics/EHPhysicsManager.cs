@@ -51,7 +51,7 @@ public class EHPhysicsManager : EHBaseGameManager, ITickable
                 float VelOffset;
                 if (Mathf.Sign(X1Vel) == Mathf.Sign(X2Vel))
                 {
-                    VelOffset = Mathf.Sign(X1Vel) * Mathf.Max(X1Vel, X2Vel);
+                    VelOffset = Mathf.Sign(X1Vel) * Mathf.Max(Mathf.Abs(X1Vel), Mathf.Abs(X2Vel));
                 }
                 else
                 {
