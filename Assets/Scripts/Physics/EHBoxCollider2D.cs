@@ -15,21 +15,26 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     {
         [HideInInspector]
         public FRect2D BoxRect;
+        [HideInInspector]
+        public FRect2D PreviousRect;
     }
     [SerializeField]
     private BoxColliderState boxColliderState = new BoxColliderState();
 
     public FRect2D BoxRect { get { return boxColliderState.BoxRect; } set { boxColliderState.BoxRect = value; }}
+    public FRect2D PreviousRect { get { return boxColliderState.PreviousRect; } set { boxColliderState.PreviousRect = value; } }
     // NOTE: This needs to be saved and loaded to our StateHolder
     public EHVector2 ColliderSize = EHVector2.One;
     public EHVector2 ColliderPosition = EHVector2.Zero;
     [Tooltip("If this is marked as a character collider, the origin will be found at the base of the collider")]
     public bool IsCharacterCollider;
     public EColliderType ColliderType;
+    public FRect2D PhysicsSweepRect;
     #region monobehaviour methods
     private void Awake()
     {
         UpdateColliderSize();
+        PreviousRect = BoxRect;
     }
 
     private void OnDrawGizmos()
@@ -52,6 +57,7 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
 
     public void UpdateColliderSize()
     {
+        PreviousRect = BoxRect;
         EHVector2 OriginPoint = transform.position;
         OriginPoint += ColliderPosition;
         EHVector2 UpdatedColliderSize = transform.localScale;
@@ -68,6 +74,13 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
             RectSize = UpdatedColliderSize,
         };
         BoxRect = UpdateColliderRect;
+        EHVector2 MinBounds = new EHVector2(Mathf.Min(PreviousRect.MinBounds.X, BoxRect.MinBounds.X), Mathf.Min(PreviousRect.MinBounds.Y, BoxRect.MinBounds.Y));
+        EHVector2 MaxBounds = new EHVector2(Mathf.Max(PreviousRect.MaxBounds.X, BoxRect.MaxBounds.X), Mathf.Max(PreviousRect.MaxBounds.Y, BoxRect.MaxBounds.Y));
+        PhysicsSweepRect = new FRect2D()
+        {
+            RectPosition = MinBounds,
+            RectSize = MaxBounds - MinBounds,
+        };
     }
 
     #region override methods
@@ -78,6 +91,7 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
 
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
+        boxColliderState = (BoxColliderState)ReloadState;
     }
     #endregion override methods
 
@@ -89,6 +103,7 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
             UpdateColliderSize();
         }
         Color DebugDrawColor = Color.green;
+        EHDebug.DebugDrawBox2D(PhysicsSweepRect, Color.red, false);
         EHDebug.DebugDrawBox2D(BoxRect, DebugDrawColor, false);
     }
     #endregion Debug Methods
