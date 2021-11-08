@@ -29,12 +29,14 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     [Tooltip("If this is marked as a character collider, the origin will be found at the base of the collider")]
     public bool IsCharacterCollider;
     public EColliderType ColliderType;
-    public FRect2D PhysicsSweepRect;
+    private FRect2D PhysicsSweepRect;
+    public EHPhysics2D CachedPhysics { get; private set; }
     #region monobehaviour methods
     private void Awake()
     {
         UpdateColliderSize();
         PreviousRect = BoxRect;
+        CachedPhysics = GetComponent<EHPhysics2D>();
     }
 
     private void OnDrawGizmos()
@@ -60,7 +62,8 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
         PreviousRect = BoxRect;
         EHVector2 OriginPoint = transform.position;
         OriginPoint += ColliderPosition;
-        EHVector2 UpdatedColliderSize = transform.localScale;
+        //NOTE: This is a hack. You will have to change the sprite holder for this soon
+        EHVector2 UpdatedColliderSize = new EHVector2(Mathf.Abs(transform.localScale.x), transform.localScale.y);
         UpdatedColliderSize *= ColliderSize;
         
         if (!IsCharacterCollider)
@@ -81,6 +84,11 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
             RectPosition = MinBounds,
             RectSize = MaxBounds - MinBounds,
         };
+    }
+
+    public bool IsIntersetingCollider(EHBoxCollider2D OtherCollider)
+    {
+        return OtherCollider.PhysicsSweepRect.IsOverlappingRect(this.PhysicsSweepRect);
     }
 
     #region override methods

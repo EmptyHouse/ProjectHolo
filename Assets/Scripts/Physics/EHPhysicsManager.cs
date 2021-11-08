@@ -31,5 +31,37 @@ public class EHPhysicsManager : EHBaseGameManager, ITickable
         {
             boxCollider.UpdateColliderSize();
         }
+        for (int i = 0; i < BoxColliderList.Count - 1; ++i)
+        {
+            for (int j = i + 1; j < BoxColliderList.Count; ++j)
+            {
+                CalculateColliderSweeps(BoxColliderList[i], BoxColliderList[j]);
+            }
+        }
+    }
+
+    public void CalculateColliderSweeps(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
+    {
+        if (Collider1.IsIntersetingCollider(Collider2))
+        {
+            if (Collider1.CachedPhysics && Collider2.CachedPhysics)
+            {
+                float X1Vel = Collider1.CachedPhysics.Velocity.X;
+                float X2Vel = Collider2.CachedPhysics.Velocity.X;
+                float VelOffset;
+                if (Mathf.Sign(X1Vel) == Mathf.Sign(X2Vel))
+                {
+                    VelOffset = Mathf.Sign(X1Vel) * Mathf.Max(X1Vel, X2Vel);
+                }
+                else
+                {
+                    VelOffset = X1Vel + X2Vel;
+                }
+                float OffsetX1 = (VelOffset - X1Vel) * EHTime.DeltaTime;
+                float offsetX2 = (VelOffset - X2Vel) * EHTime.DeltaTime;
+                Collider1.CachedPhysics.SetPosition(Collider1.CachedPhysics.Position + new EHVector2(OffsetX1, 0));
+                Collider2.CachedPhysics.SetPosition(Collider2.CachedPhysics.Position + new EHVector2(offsetX2, 0));
+            }
+        }
     }
 }

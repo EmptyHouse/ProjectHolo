@@ -367,6 +367,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1081429555237270964, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1081429555237270964, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.5
       objectReference: {fileID: 0}
@@ -405,6 +409,10 @@ PrefabInstance:
     - target: {fileID: 1081429555237270964, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1081429555237270967, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
+      propertyPath: movementState.IsFacingLeft
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1081429555237270971, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
       propertyPath: m_Name

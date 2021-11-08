@@ -23,7 +23,7 @@ public class EHPhysics2D : MonoBehaviour, ISerializable
     public int TerminalVelocity = 10;
     [Tooltip("The Scale at which we will apply gravity to our character")]
     public float GravityScale = 1;
-    private EHVector2 Position { get { return physicsStateHolder.Position; } set { physicsStateHolder.Position = value; transform.position = value; } }
+    public EHVector2 Position { get { return physicsStateHolder.Position; } private set { physicsStateHolder.Position = value; transform.position = value; } }
 
     #region monobehaviour methods
     private void Awake()
@@ -46,6 +46,12 @@ public class EHPhysics2D : MonoBehaviour, ISerializable
     private void UpdatePositionFromVelocity()
     {
         Position = Position + (Velocity * EHTime.DeltaTime);
+    }
+
+    // This functions should only be used in the physics manager.
+    public void SetPosition(EHVector2 UpdatedPosition)
+    {
+        Position = UpdatedPosition;
     }
 
     #region override methods
