@@ -15,12 +15,12 @@ public class EHPhysics2D : MonoBehaviour, ISerializable
     }
 
     #region const values
-    public const int GravityConst = 980;
+    public const float GravityConst = 9.8f;
     #endregion
     private PhysicsStateHolder physicsStateHolder = new PhysicsStateHolder();
     public EHVector2 Velocity { get { return physicsStateHolder.Velocity; } set { physicsStateHolder.Velocity = value; } }
     public bool bUseTerminalVeloity = false;
-    public int TerminalVelocity = 10;
+    public float TerminalVelocity = 10;
     [Tooltip("The Scale at which we will apply gravity to our character")]
     public float GravityScale = 1;
     public EHVector2 Position { get { return physicsStateHolder.Position; } private set { physicsStateHolder.Position = value; transform.position = value; } }
@@ -34,11 +34,11 @@ public class EHPhysics2D : MonoBehaviour, ISerializable
 
     private void UpdateVelocityFromGravity()
     {
-        Vector2 updatedVelocity = Velocity;
-        updatedVelocity.y -= (int)(GravityScale * GravityConst);
+        EHVector2 updatedVelocity = Velocity;
+        updatedVelocity.Y -= GravityScale * GravityConst * EHTime.DeltaTime;
         if (bUseTerminalVeloity)
         {
-            updatedVelocity.y = Mathf.Max(updatedVelocity.y, -TerminalVelocity);
+            updatedVelocity.Y = Mathf.Max(updatedVelocity.Y, -TerminalVelocity);
         }
         Velocity = updatedVelocity;
     }
@@ -57,7 +57,7 @@ public class EHPhysics2D : MonoBehaviour, ISerializable
     #region override methods
     public void UpdatePhysics()
     {
-        // UpdateVelocityFromGravity();
+        UpdateVelocityFromGravity();
         UpdatePositionFromVelocity();
     }
     public EHStateHolder SaveStateHolder()

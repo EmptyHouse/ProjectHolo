@@ -170,6 +170,14 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 3f1b20089ca61ec4ab7c0c3795bda98a, type: 2}
+    - target: {fileID: 5059594553029819376, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
+      propertyPath: MaxWalkSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5059594553029819376, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
+      propertyPath: BackWalkSpeed
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 5059594553029819379, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
       propertyPath: m_RootOrder
       value: 1

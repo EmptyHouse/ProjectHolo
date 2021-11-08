@@ -5,6 +5,7 @@ using UnityEngine;
 public class EHPhysicsManager : EHBaseGameManager, ITickable
 {
     private List<EHPhysics2D> PhysicsList = new List<EHPhysics2D>();
+    // NOTE: Make this a specific Physics collider list instead of just every type of collider. Static colliders do not need to updated every frame like physics colilders
     private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
 
     public override void Initialize(GameConfig gameConfig)
@@ -27,6 +28,14 @@ public class EHPhysicsManager : EHBaseGameManager, ITickable
         {
             physicsComponent.UpdatePhysics();
         }
+        foreach (EHBoxCollider2D Collider in BoxColliderList)
+        {
+            if (Collider.CachedPhysics.Position.Y < 0)
+            {
+                Collider.CachedPhysics.SetPosition(new EHVector2(Collider.CachedPhysics.Position.X, 0));
+                Collider.CachedPhysics.Velocity = new EHVector2(Collider.CachedPhysics.Velocity.X, 0);
+            }
+        }
         foreach (EHBoxCollider2D boxCollider in BoxColliderList)
         {
             boxCollider.UpdateColliderSize();
@@ -38,6 +47,7 @@ public class EHPhysicsManager : EHBaseGameManager, ITickable
                 CalculateColliderSweeps(BoxColliderList[i], BoxColliderList[j]);
             }
         }
+        
     }
 
     public void CalculateColliderSweeps(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
