@@ -290,7 +290,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 3f1b20089ca61ec4ab7c0c3795bda98a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -404,10 +404,11 @@ MonoBehaviour:
   AnimVerticalSpeed: 0
   movementState:
     IsFacingLeft: 0
-  MaxWalkSpeed: 4
-  BackWalkSpeed: 3
+  MaxWalkSpeed: 4.2
+  BackWalkSpeed: 10
   MaxRunSpeed: 10
   MaxInAirSpeed: 10
+  JumpVelocity: 7
   HorizontalAcceleration: 20
 --- !u!114 &5759993730061188591
 MonoBehaviour:
@@ -447,11 +448,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitData:
+    Id: 
     Damage: 20
     Knockback:
       X: 0
       Y: 0
     HitStunFrames: 0
+    AttackType: 0
 --- !u!114 &5059594553029819378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -466,6 +469,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   boxColliderState:
     BoxRect:
+      RectPosition:
+        X: -4.1
+        Y: 0
+      RectSize:
+        X: 1.2
+        Y: 3.35
+    PreviousRect:
       RectPosition:
         X: -4.1
         Y: 0

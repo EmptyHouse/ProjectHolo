@@ -22,6 +22,8 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
 
     private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
     private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
+    private readonly int Anim_Jump = Animator.StringToHash("Jump");
+    private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
 
     [HideInInspector]
     // Indicates the desired horizontal speed of our character
@@ -39,11 +41,14 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     public float MaxRunSpeed = 10;
     public float MaxInAirSpeed = 10;
 
+    public float JumpVelocity = 20f;
+
     public float HorizontalAcceleration = 25f;
 
     private EHPlayableCharacter AssociatedCharacter;
     private EHPhysics2D CachedPhysics;
     private EHVector2Int PlayerInput;
+    private bool IsInAir;
 
     #region monobehaviour methods
     private void Awake()
@@ -87,6 +92,12 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
         float XVelocity = CachedPhysics.Velocity.X;
         XVelocity = Mathf.MoveTowards(XVelocity, MaxWalkSpeed * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), EHTime.DeltaTime * HorizontalAcceleration);
         CachedPhysics.Velocity = new EHVector2(XVelocity, CachedPhysics.Velocity.Y);
+
+        if (IsInAir != (CachedPhysics.Velocity.Y != 0))
+        {
+            IsInAir = CachedPhysics.Velocity.Y != 0;
+            AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
+        }
     }
 
     private void SetPlayerInput()
@@ -102,13 +113,17 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
         {
             PlayerInput.Y = VerticalInput;
             AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, VerticalInput);
+            if (VerticalInput > 0)
+                AssociatedCharacter.CharacterAnimator.SetTrigger(Anim_Jump);
+            else
+                AssociatedCharacter.CharacterAnimator.ResetTrigger(Anim_Jump);
         }
     }
 
     // Event that will 
     public void OnJump()
     {
-
+        CachedPhysics.Velocity = new EHVector2(CachedPhysics.Velocity.X, JumpVelocity);
     }
 
     private void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)
