@@ -18,7 +18,7 @@ public class EHButton : EHSelectableUI
     #region monobehaviour methods
     private void OnValidate()
     {
-        SetButtonText(ButtonText);
+        //SetButtonText(ButtonText);
     }
     #endregion monobehaviour methods
     public void SetButtonText(string ButtonText)

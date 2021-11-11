@@ -5,8 +5,10 @@ using UnityEngine.UI;
 
 public class EHSlider : MonoBehaviour
 {
-    public int MinValue = 0;
-    public int MaxValue = 1000;
+    [SerializeField]
+    private int MinValue = 0;
+    [SerializeField]
+    private int MaxValue = 1000;
     [SerializeField]
     private Slider UISlider;
     [SerializeField]
@@ -23,6 +25,17 @@ public class EHSlider : MonoBehaviour
     }
     #endregion monobehaviour methods
 
+    public void SetMaxValue(int MaxValue)
+    {
+        this.MaxValue = MaxValue;
+        UISlider.maxValue = MaxValue;
+    }
+
+    public void SetMinValue(int MinValue)
+    {
+        this.MinValue = MinValue;
+        UISlider.minValue = MinValue;
+    }
 
     public void SetValue(int Value)
     {

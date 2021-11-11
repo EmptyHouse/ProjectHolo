@@ -7,6 +7,7 @@ using UnityEngine.Events;
 public class EHDamageableComponent : MonoBehaviour, ISerializable
 {
     public UnityAction OnDeadEvent;
+    public UnityAction<FHitData> OnHealthUpdatedEvent;
 
     [System.Serializable]
     public class DamageableState : EHStateHolder
@@ -34,13 +35,14 @@ public class EHDamageableComponent : MonoBehaviour, ISerializable
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
-
+        damageState = (DamageableState)ReloadedState;
     }
     #endregion override methods
 
     public void TakeDamage(FHitData HitData)
     {
         Health -= HitData.Damage;
+        OnHealthUpdatedEvent?.Invoke(HitData);
         if (Health <= 0)
         {
             Health = 0;

@@ -163,7 +163,7 @@ MonoBehaviour:
   MinValue: 0
   MaxValue: 1000
   UISlider: {fileID: 4199521558455071001}
-  Value: 0
+  Value: 750
 --- !u!1 &4199521557775103500
 GameObject:
   m_ObjectHideFlags: 0
@@ -272,10 +272,10 @@ RectTransform:
   m_Father: {fileID: 4199521556864505220}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 500, y: 30}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4199521558455071001
 MonoBehaviour:
@@ -324,7 +324,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1000
   m_WholeNumbers: 1
-  m_Value: 0
+  m_Value: 750
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []

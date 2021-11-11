@@ -23,9 +23,8 @@ public class EHMainGameOverseer : MonoBehaviour
 
     #region member variables
     #endregion member variables
-
     [SerializeField]
-    private EHWorldData WorldData;
+    private WorldSettings WorldSettings;
     [SerializeField]
     private Transform GameEnvironment;
     #region game managers
@@ -76,6 +75,7 @@ public class EHMainGameOverseer : MonoBehaviour
         PhysicsManager.Initialize(CachedGameConfig);
         GameStateManager = new EHGameSerializationManager();
         GameStateManager.Initialize(CachedGameConfig);
+        WorldSettings.GameHUD.InitializeHUD(CachedGameConfig);
     }
 
     public void ExitGame()
@@ -128,4 +128,10 @@ public struct FPlayerGameConfig
     public string PlayerId;
     public string CharacterId;
     public int ColorPalette;
+}
+
+[System.Serializable]
+public struct WorldSettings
+{
+    public EHBaseHUD GameHUD;
 }
