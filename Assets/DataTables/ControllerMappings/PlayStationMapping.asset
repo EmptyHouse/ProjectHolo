@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f39b08c1e86d213418db05a5768ae496, type: 3}
+  m_Name: PlayStationMapping
+  m_EditorClassIdentifier: 
+  IsKeyboard: 0
+  PlayerButtonInputList:
+  - PlayerInput: 0
+    ButtonKey: 330
+  - PlayerInput: 1
+    ButtonKey: 333
+  - PlayerInput: 2
+    ButtonKey: 332
+  - PlayerInput: 3
+    ButtonKey: 331
+  - PlayerInput: 4
+    ButtonKey: 0
+  - PlayerInput: 5
+    ButtonKey: 334
+  - PlayerInput: 6
+    ButtonKey: 335

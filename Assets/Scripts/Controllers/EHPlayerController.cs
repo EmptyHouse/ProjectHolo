@@ -22,7 +22,8 @@ public class EHPlayerController : EHBaseController, ITickable
     }
 
     // NOTE: This will need to be moved to a scriptable object later. Assign a scriptable object to indicate what buttons the player will be using
-    public PlayerControllerInput[] PlayerButtonInpuList;
+    public EButtonInput[] ButtonInputs;
+    public EHControllerMapping PlayerControllerMapping;
     protected byte PlayerNum = 1;
 
     #region monobehaivour methods
@@ -35,9 +36,9 @@ public class EHPlayerController : EHBaseController, ITickable
     }
     private void OnValidate()
     {
-        for (int i = 0; i < PlayerButtonInpuList.Length; ++i)
+        if (ButtonInputs.Length != (int)EPlayerInput.Size)
         {
-            PlayerButtonInpuList[i].PlayerInput = (EPlayerInput)i;
+            ButtonInputs = new EButtonInput[(int)EPlayerInput.Size];
         }
     }
     #endregion monobehaviour methods
@@ -46,11 +47,11 @@ public class EHPlayerController : EHBaseController, ITickable
     protected override void UpdateControllerState()
     {
         ResetCurrentInputState();
-        foreach (PlayerControllerInput playerInput in PlayerButtonInpuList)
+        foreach (PlayerControllerInput playerInput in PlayerControllerMapping.PlayerButtonInputList)
         {
             if (playerInput.IsButtonHeld())
             {
-                SetButtonHeld(playerInput.InGameButtonInput, true);
+                SetButtonHeld(ButtonInputs[(int)playerInput.PlayerInput], true);
             }
         }
         SetHorizontalAxis(GetAxisFromPlayerInput(CachedHorizontalInput));
@@ -61,12 +62,18 @@ public class EHPlayerController : EHBaseController, ITickable
 
     public void SetPlayerNumber(byte PlayerNum)
     {
-        this.PlayerNum = PlayerNum;
-        CachedHorizontalInput = HorizontalInput + "_" + PlayerNum.ToString();
-        CachedVerticalInput = VerticalInput + "_" + PlayerNum.ToString();
-        for (int i = 0; i < PlayerButtonInpuList.Length; ++i)
+        CachedHorizontalInput = HorizontalInput;
+        CachedVerticalInput = VerticalInput;
+        if (!PlayerControllerMapping.IsKeyboard)
         {
-            PlayerButtonInpuList[i].ButtonKey = (KeyCode)((int)PlayerButtonInpuList[i].ButtonKey + ((int)(KeyCode.Joystick1Button0 - KeyCode.JoystickButton0) * PlayerNum));
+            this.PlayerNum = PlayerNum;
+             CachedHorizontalInput += "_" + PlayerNum.ToString();
+             CachedVerticalInput += "_" + PlayerNum.ToString();
+            PlayerControllerInput[] PlayerInputList = PlayerControllerMapping.PlayerButtonInputList;
+            for (int i = 0; i < PlayerInputList.Length; ++i)
+            {
+                PlayerInputList[i].ButtonKey = (KeyCode)((int)PlayerInputList[i].ButtonKey + ((int)(KeyCode.Joystick1Button0 - KeyCode.JoystickButton0) * PlayerNum));
+            }
         }
     }
 
@@ -82,7 +89,6 @@ public class EHPlayerController : EHBaseController, ITickable
 public struct PlayerControllerInput
 {
     public EHPlayerController.EPlayerInput PlayerInput;
-    public EHBaseController.EButtonInput InGameButtonInput;
     public KeyCode ButtonKey;
     public bool IsButtonHeld()
     {

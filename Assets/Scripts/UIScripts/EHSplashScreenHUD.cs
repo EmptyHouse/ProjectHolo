@@ -1,18 +1,21 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
-public class EHSplashScreenHUD : MonoBehaviour
+public class EHSplashScreenHUD : EHBaseHUD
 {
-    // Start is called before the first frame update
-    void Start()
+    public Text PressStartText;
+
+    #region monobehaivour methods
+    private void Awake()
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         
     }
+    #endregion monobehaviour methods
 }

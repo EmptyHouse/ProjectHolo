@@ -79,13 +79,6 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     }
     #endregion override methods
 
-    #region monobehaviour methods
-    private void OnDrawGizmos()
-    {
-        
-    }
-    #endregion monobehaviour methods
-
 
     protected virtual void UpdateControllerState()
     {
