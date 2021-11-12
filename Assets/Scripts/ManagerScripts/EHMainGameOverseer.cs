@@ -64,6 +64,7 @@ public class EHMainGameOverseer : MonoBehaviour
         }
         PhysicsManager.Tick();
         HitboxManager.Tick();
+        WorldSettings.GameHUD.Tick();
     }
     #endregion monobehaviour methods
 

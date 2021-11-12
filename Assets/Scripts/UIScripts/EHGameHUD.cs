@@ -5,7 +5,9 @@ using UnityEngine.UI;
 
 public class EHGameHUD : EHBaseHUD
 {
+    private const int FramesPerSecond = 60;
     public EHHealthBar[] HealthBars;
+    public Text TimerText;
 
     public override void InitializeHUD(GameConfig gameConfig)
     {
@@ -16,5 +18,21 @@ public class EHGameHUD : EHBaseHUD
                 HealthBars[i].InitializeHealthBar(gameConfig.PlayerConfigs[i].CharacterController.CharacterToSpawn);
             }
         }
+    }
+
+    #region override methods
+    public override void Tick()
+    {
+        base.Tick();
+        UpdateTimerText();
+        
+    }
+    #endregion override methods
+
+    private void UpdateTimerText()
+    {
+        int TicksRemaining = EHMainGameOverseer.Instance.GameState.TicksRemaining;
+        int SecondsRemaining = (TicksRemaining + FramesPerSecond - 1) / FramesPerSecond; //This equation is used to ceil our int value
+        TimerText.text = SecondsRemaining.ToString("00");
     }
 }

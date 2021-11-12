@@ -743,6 +743,7 @@ MonoBehaviour:
   HealthBars:
   - {fileID: 794076707}
   - {fileID: 1654147618}
+  TimerText: {fileID: 1836723757}
 --- !u!114 &1105923352
 MonoBehaviour:
   m_ObjectHideFlags: 0
