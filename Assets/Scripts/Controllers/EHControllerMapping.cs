@@ -6,13 +6,13 @@ using UnityEngine;
 public class EHControllerMapping : ScriptableObject
 {
     public bool IsKeyboard = false;
-    public PlayerControllerInput[] PlayerButtonInputList;
+    //public PlayerControllerInput[] PlayerButtonInputList;
 
-    private void OnValidate()
-    {
-        for (int i = 0; i < PlayerButtonInputList.Length; ++i)
-        {
-            PlayerButtonInputList[i].PlayerInput = (EHPlayerController.EPlayerInput)i;
-        }
-    }
+    //private void OnValidate()
+    //{
+    //    for (int i = 0; i < PlayerButtonInputList.Length; ++i)
+    //    {
+    //        PlayerButtonInputList[i].PlayerInput = (EHPlayerController.EPlayerInput)i;
+    //    }
+    //}
 }

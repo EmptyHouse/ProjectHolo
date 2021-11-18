@@ -1,30 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using static UnityEngine.InputSystem.InputAction;
 
 public class EHPlayerController : EHBaseController, ITickable
 {
     public const float JoystickThreshold = .45f;
-    public const string HorizontalInput = "Horizontal";
-    public const string VerticalInput = "Vertical";
-    private string CachedHorizontalInput;
-    private string CachedVerticalInput;
-    public enum EPlayerInput
-    {
-        Light,
-        Medium,
-        Heavy,
-        Special,
-        Grab,
-        Dash,
-        Burst,
-        Size,
-    }
+    private PlayerInput InGamePlayerInput;
 
     // NOTE: This will need to be moved to a scriptable object later. Assign a scriptable object to indicate what buttons the player will be using
-    public EButtonInput[] ButtonInputs;
-    public EHControllerMapping PlayerControllerMapping;
     protected byte PlayerNum = 1;
+    // Since this is on an event system we will cache the values and update on every tick to the base controller
+
+    private InputAction LightAction;
+    private InputAction MediumAction;
+    private InputAction HeavyAction;
+    private InputAction SpecialAction;
+    private InputAction MoveAction;
+    private EButtonInput CachedButtonInput;
 
     #region monobehaivour methods
     private void Awake()
@@ -33,65 +27,61 @@ public class EHPlayerController : EHBaseController, ITickable
         {
             CharacterToSpawn.PossessCharacter(this);
         }
-    }
-    private void OnValidate()
-    {
-        if (ButtonInputs.Length != (int)EPlayerInput.Size)
-        {
-            ButtonInputs = new EButtonInput[(int)EPlayerInput.Size];
-        }
+        InGamePlayerInput = GetComponent<PlayerInput>();
+        InitializePlayerInputs();
     }
     #endregion monobehaviour methods
 
     #region override methods
     protected override void UpdateControllerState()
     {
-        ResetCurrentInputState();
-        foreach (PlayerControllerInput playerInput in PlayerControllerMapping.PlayerButtonInputList)
-        {
-            if (playerInput.IsButtonHeld())
-            {
-                SetButtonHeld(ButtonInputs[(int)playerInput.PlayerInput], true);
-            }
-        }
-        SetHorizontalAxis(GetAxisFromPlayerInput(CachedHorizontalInput));
-        SetVerticalAxis(GetAxisFromPlayerInput(CachedVerticalInput));
+        SetCurrentInputState(CachedButtonInput);
+        Vector2 PlayerAxis = MoveAction.ReadValue<Vector2>();
+        SetHorizontalAxis(GetAxisFromPlayerInput(PlayerAxis.x));
+        SetVerticalAxis(GetAxisFromPlayerInput(PlayerAxis.y));
+        EHDebugUI.Instance.PrintMessage(PlayerAxis.ToString());
         base.UpdateControllerState();
     }
     #endregion override methods
-
-    public void SetPlayerNumber(byte PlayerNum)
+    private int GetAxisFromPlayerInput(float rawAxisValue)
     {
-        CachedHorizontalInput = HorizontalInput;
-        CachedVerticalInput = VerticalInput;
-        if (!PlayerControllerMapping.IsKeyboard)
+        if (Mathf.Abs(rawAxisValue) < JoystickThreshold) return 0;
+        return (int)Mathf.Sign(rawAxisValue);
+    }
+
+    private void UpdateCachedInput(EButtonInput ButtonInput, bool IsPressed)
+    {
+        if (IsPressed)
         {
-            this.PlayerNum = PlayerNum;
-             CachedHorizontalInput += "_" + PlayerNum.ToString();
-             CachedVerticalInput += "_" + PlayerNum.ToString();
-            PlayerControllerInput[] PlayerInputList = PlayerControllerMapping.PlayerButtonInputList;
-            for (int i = 0; i < PlayerInputList.Length; ++i)
-            {
-                PlayerInputList[i].ButtonKey = (KeyCode)((int)PlayerInputList[i].ButtonKey + ((int)(KeyCode.Joystick1Button0 - KeyCode.JoystickButton0) * PlayerNum));
-            }
+            CachedButtonInput |= ButtonInput;
+        }
+        else
+        {
+            CachedButtonInput &= (~ButtonInput);
         }
     }
 
-    private int GetAxisFromPlayerInput(string AxisId)
+    #region input action events
+    private void InitializePlayerInputs()
     {
-        float AxisValue = Input.GetAxisRaw(AxisId);
-        if (Mathf.Abs(AxisValue) < JoystickThreshold) return 0;
-        return (int)Mathf.Sign(AxisValue);
+        LightAction = InGamePlayerInput.actions["Light"];
+        LightAction.started += OnLightAction;
+        LightAction.canceled += OnLightAction;
+        MediumAction = InGamePlayerInput.actions["Medium"];
+        MediumAction.started += OnMediumAction;
+        MediumAction.canceled += OnMediumAction;
+        HeavyAction = InGamePlayerInput.actions["Heavy"];
+        HeavyAction.started += OnHeavyAction;
+        HeavyAction.canceled += OnHeavyAction;
+        SpecialAction = InGamePlayerInput.actions["Special"];
+        SpecialAction.started += OnSpecialAction;
+        SpecialAction.canceled += OnSpecialAction;
+        MoveAction = InGamePlayerInput.actions["Move"];
     }
-}
 
-[System.Serializable]
-public struct PlayerControllerInput
-{
-    public EHPlayerController.EPlayerInput PlayerInput;
-    public KeyCode ButtonKey;
-    public bool IsButtonHeld()
-    {
-        return Input.GetKey(ButtonKey);
-    }
+    private void OnLightAction(CallbackContext Context) { UpdateCachedInput(EButtonInput.Light, Context.ReadValueAsButton()); }
+    private void OnMediumAction(CallbackContext Context) { UpdateCachedInput(EButtonInput.Medium, Context.ReadValueAsButton()); }
+    private void OnHeavyAction(CallbackContext Context) { UpdateCachedInput(EButtonInput.Heavy, Context.ReadValueAsButton()); }
+    private void OnSpecialAction(CallbackContext Context) { UpdateCachedInput(EButtonInput.Special, Context.ReadValueAsButton()); }
+    #endregion input action events
 }

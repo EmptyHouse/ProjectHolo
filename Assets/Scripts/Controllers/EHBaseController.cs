@@ -63,9 +63,8 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 
     public void Tick()
     {
-        controllerState.PreviousControllerState = controllerState.CurrentControllerState;
         UpdateControllerState();
-        //InputHistory.Add(controllerState.CurrentControllerState);
+        controllerState.PreviousControllerState = controllerState.CurrentControllerState;
     }
 
     public virtual EHStateHolder SaveStateHolder()
@@ -100,6 +99,11 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     protected void ResetCurrentInputState()
     {
         controllerState.CurrentControllerState = EButtonInput.None;
+    }
+
+    protected void SetCurrentInputState(EButtonInput ButtonInputState)
+    {
+        controllerState.CurrentControllerState = ButtonInputState;
     }
 
     #region getter methods

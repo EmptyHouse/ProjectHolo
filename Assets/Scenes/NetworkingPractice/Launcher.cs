@@ -13,8 +13,13 @@ namespace com.emptyhouse.projectholo
         #endregion private serializable fields
 
         #region private fields
-        public int Release = 0;
-        public int Version = 1;
+
+        [SerializeField]
+        [Tooltip("The maximum number or players that can be in a room")]
+        private byte MaxPlayers = 2;
+
+        private int Release = 0;
+        private int Version = 1;
         #endregion private fields
 
         #region monobehaviour methods
@@ -47,14 +52,26 @@ namespace com.emptyhouse.projectholo
         #region monobehaviourPunCallbacks Callbacks
         public override void OnConnectedToMaster()
         {
-            base.OnConnectedToMaster();
             Debug.Log("PUN Basics tutorial/Launcher: OnConnectedToMaster was called by PUN");
         }
 
         public override void OnDisconnected(DisconnectCause cause)
         {
-            base.OnDisconnected(cause);
             Debug.LogWarningFormat("PUN Basics Tutorial/Launcher: OnDisconnecte was called by PUN with reason {0}", cause);
+        }
+
+        public override void OnJoinRandomFailed(short returnCode, string message)
+        {
+            Debug.Log("PUN Basics Tutorial/Laucnher:OnJoinRandomFailed() was called by PUN. No random rooom available. Creating a new one! \nCalling: PhotonNetwork.CreateRoom");
+            PhotonNetwork.CreateRoom(null, new RoomOptions()
+            {
+                MaxPlayers = this.MaxPlayers
+            });
+        }
+
+        public override void OnJoinedRoom()
+        {
+            Debug.Log("PUN Basics Tutorial/Laauncher: OnJoinedRoom() called by PUN. Now this client is in a room.");
         }
         #endregion monobehaviourPunCallbacks Callbacks
 

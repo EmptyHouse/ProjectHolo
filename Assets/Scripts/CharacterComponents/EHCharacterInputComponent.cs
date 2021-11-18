@@ -50,21 +50,14 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
     public void Start()
     {
         CachedController = AssociatedCharacter.CharacterController;
+        CachedController.OnButtonPressedEvent += OnAttackInputPressed;
         CachedAnimator = AssociatedCharacter.CharacterAnimator;
     }
     #endregion monobehaviour methods
 
     #region override methods
     public void Tick()
-    {
-        for (EHBaseController.EButtonInput i = EHBaseController.EButtonInput.Light; i <= EHBaseController.EButtonInput.Special; i = (EHBaseController.EButtonInput)((ushort)i << 1))
-        {
-            if (CachedController.GetButtonDown(i))
-            {
-                TriggerAttackInput(i);
-            }
-        }
-
+    { 
        for (int i = characterInputState.BufferedButtonInputs.Count - 1; i >= 0; --i)
        {
            characterInputState.BufferedButtonInputs[i].BufferedFramesRemaining--;
@@ -80,6 +73,11 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
        }
     }
 
+    private void OnAttackInputPressed(EHBaseController.EButtonInput ButtonInput)
+    {
+        TriggerAttackInput(ButtonInput);
+    }
+
     public EHStateHolder SaveStateHolder()
     {
         return null;
@@ -93,7 +91,10 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
 
     private void TriggerAttackInput(EHBaseController.EButtonInput ButtonInput)
     {
-        CachedAnimator.SetTrigger(GetAnimHashFromInput(ButtonInput));
+        int AnimationHash = GetAnimHashFromInput(ButtonInput);
+        if (AnimationHash == 0) return;
+
+        CachedAnimator.SetTrigger(AnimationHash);
        foreach (BufferedInput bufferedInput in characterInputState.BufferedButtonInputs)
        {
            if (bufferedInput.ButtonId == ButtonInput)

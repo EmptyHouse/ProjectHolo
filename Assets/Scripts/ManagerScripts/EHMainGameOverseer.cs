@@ -94,7 +94,7 @@ public class EHMainGameOverseer : MonoBehaviour
                 TickableActorList.Add(PlayerConfig.CharacterController);
                 //PLACEHOLDER. REMOVE THIS WITH A BETTER WAY TO GET THE PLAYER NUMBER.
 
-                ((EHPlayerController)PlayerConfig.CharacterController).SetPlayerNumber((byte)TickableActorList.Count);
+                //((EHPlayerController)PlayerConfig.CharacterController).SetPlayerNumber((byte)TickableActorList.Count);
             }
         }
         foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
