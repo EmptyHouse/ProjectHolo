@@ -7,6 +7,7 @@ public class EHBaseHUD : MonoBehaviour, ITickable
 {
     public EHUIController UIPlayerController;
     private List<ITickable> TickableUIComponents = new List<ITickable>();
+    private Stack<EHBaseScene> SceneStack = new Stack<EHBaseScene>();
 
     #region monobehaviour methods
     protected virtual void Awake()
@@ -32,5 +33,25 @@ public class EHBaseHUD : MonoBehaviour, ITickable
     public virtual void InitializeHUD(GameConfig GameConfig)
     {
 
+    }
+
+    public void PushScene(EHBaseScene Scene)
+    {
+        EHBaseScene PreviousScene = SceneStack.Peek();
+        if (PreviousScene != null)
+        {
+            PreviousScene.OnHideSceneEvent?.Invoke();
+        }
+        SceneStack.Push(Scene);
+        Scene.OnShowSceneEvent?.Invoke();
+    }
+
+    public void PopScene(EHBaseScene Scene)
+    {
+        if (SceneStack.Contains(Scene))
+        {
+            SceneStack.Pop();
+            Scene.OnHideSceneEvent.Invoke();
+        }
     }
 }

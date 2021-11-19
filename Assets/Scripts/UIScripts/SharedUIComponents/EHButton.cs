@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class EHButton : EHSelectableUI
 {
     [SerializeField]
-    private string ButtonText;
+    private string ButtonText = "Button";
     [Tooltip("Events that will be invoked after clicking the button")]
     public UnityEvent OnButtonPressedEvent;
     [SerializeField]
@@ -15,10 +15,18 @@ public class EHButton : EHSelectableUI
     [SerializeField]
     private Text UI_ButtonText;
 
+    [Header("Button Visuals")]
+    public Color DefaultColor = Color.white;
+    public Color SelectedColor = Color.white;
+    public Color PressedColor = Color.gray;
+
+    private bool ButtonHeld = false;
+
     #region monobehaviour methods
     private void OnValidate()
     {
-        //SetButtonText(ButtonText);
+        SetButtonText(ButtonText);
+        UI_ButtonImage.color = DefaultColor;
     }
     #endregion monobehaviour methods
     public void SetButtonText(string ButtonText)
@@ -29,12 +37,14 @@ public class EHButton : EHSelectableUI
 
     public override void OnSelected()
     {
-
+        ButtonHeld = false;
+        UI_ButtonImage.color = Color.white;
     }
 
     public override void OnDeselected()
     {
-
+        ButtonHeld = false;
+        UI_ButtonImage.color = DefaultColor;
     }
 
     public virtual void ButtonPressed()
