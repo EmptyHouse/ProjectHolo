@@ -7,7 +7,7 @@ public class EHHitboxManager : EHBaseGameManager
     private List<EHHitboxComponent> HitboxComponentList;
 
     #region override methods
-    public override void Initialize(GameConfig gameConfig) 
+    public override void Initialize(EHGameConfig gameConfig) 
     {
         base.Initialize(gameConfig);
         HitboxComponentList = new List<EHHitboxComponent>();

@@ -31,12 +31,12 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
     }
 
     [System.Serializable]
-    private class CharacterInputState : EHStateHolder
+    private class EHCharacterInputState : EHStateHolder
     {
         public List<BufferedInput> BufferedButtonInputs = new List<BufferedInput>();
     }
 
-    private CharacterInputState characterInputState = new CharacterInputState();
+    private EHCharacterInputState characterInputState = new EHCharacterInputState();
     private EHPlayableCharacter AssociatedCharacter;
     private EHBaseController CachedController;
     private EHCharacterAnimator CachedAnimator;

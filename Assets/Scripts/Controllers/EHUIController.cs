@@ -9,7 +9,7 @@ public class EHUIController : MonoBehaviour
 {
     //
     [System.Serializable]
-    private struct UIButtonInput
+    private struct FUIButtonInput
     {
         public EUIButtonInput ButtonInput;
         public KeyCode PlayerKey;
@@ -22,11 +22,11 @@ public class EHUIController : MonoBehaviour
         Size,
     }
 
-    public UnityAction<EHVector2Int> OnDirectionalEvent;
+    public UnityAction<FVector2Int> OnDirectionalEvent;
     public UnityAction<EUIButtonInput> OnButtonEvent;
 
     [SerializeField]
-    private UIButtonInput[] ButtonInputBindings = new UIButtonInput[0];
+    private FUIButtonInput[] ButtonInputBindings = new FUIButtonInput[0];
     public float DelayBeforeRepeat = .5f;
     public float TimeBetweenRepeat = .2f;
 
@@ -45,7 +45,7 @@ public class EHUIController : MonoBehaviour
     {
         if (ButtonInputBindings.Length != (int)EUIButtonInput.Size)
         {
-            UIButtonInput[] TempUIButtonInput = new UIButtonInput[(int)EUIButtonInput.Size];
+            FUIButtonInput[] TempUIButtonInput = new FUIButtonInput[(int)EUIButtonInput.Size];
             for (int i = 0; i < Mathf.Min(TempUIButtonInput.Length, ButtonInputBindings.Length); ++i)
             {
                 TempUIButtonInput[i] = ButtonInputBindings[i];

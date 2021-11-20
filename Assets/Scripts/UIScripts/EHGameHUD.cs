@@ -9,7 +9,7 @@ public class EHGameHUD : EHBaseHUD
     public EHHealthBar[] HealthBars;
     public Text TimerText;
 
-    public override void InitializeHUD(GameConfig gameConfig)
+    public override void InitializeHUD(EHGameConfig gameConfig)
     {
         for (int i = 0; i < gameConfig.PlayerConfigs.Length; i++)
         {

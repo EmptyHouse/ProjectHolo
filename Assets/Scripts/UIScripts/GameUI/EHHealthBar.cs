@@ -4,19 +4,23 @@ using UnityEngine;
 
 public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
 {
-    public class HealthBarStateHolder : EHStateHolder
+    public class EHHealthBarState : EHStateHolder
     {
         public int CachedHealth;
         public int CurrentDisplayedHealth;
     }
 
+    [Tooltip("The display for our character actual remaining health")]
     public EHSlider TopSliderBar;
+    [Tooltip("The display for our character's potential remaining health")]
     public EHSlider BottomSlider;
-    private HealthBarStateHolder healthStateHolder = new HealthBarStateHolder();
+
+    // Member variables
+    private EHHealthBarState HealthStateHolder = new EHHealthBarState();
     private EHDamageableComponent CachedCharacterDamageComponent;
 
-    private int CachedHealth { get { return healthStateHolder.CachedHealth; } set { healthStateHolder.CachedHealth = value; }  }
-    private int CurrentDisplayedHealth { get { return healthStateHolder.CurrentDisplayedHealth; } set { healthStateHolder.CurrentDisplayedHealth = value; } }
+    private int CachedHealth { get { return HealthStateHolder.CachedHealth; } set { HealthStateHolder.CachedHealth = value; }  }
+    private int CurrentDisplayedHealth { get { return HealthStateHolder.CurrentDisplayedHealth; } set { HealthStateHolder.CurrentDisplayedHealth = value; } }
 
 
     public void InitializeHealthBar(EHPlayableCharacter Character)
@@ -51,12 +55,12 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
-        healthStateHolder = (HealthBarStateHolder)ReloadedState;
+        HealthStateHolder = (EHHealthBarState)ReloadedState;
     }
 
     public EHStateHolder SaveStateHolder()
     {
-        return healthStateHolder;
+        return HealthStateHolder;
     }
     #endregion override methods
 }

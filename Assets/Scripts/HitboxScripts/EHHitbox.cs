@@ -4,25 +4,27 @@ using UnityEngine;
 
 public class EHHitbox : MonoBehaviour, ISerializable
 {
-    [System.Serializable]
-    private class HitboxStateHolder : EHStateHolder
-    {
-        [HideInInspector]
-        public FRect2D HitboxRect;
-        // Potentially may optimize these to the base object instead of constantly saving the state
-        public EHVector2 HitboxPosition = Vector2.zero;
-        public EHVector2 HitboxSize = Vector2.one;
-    }
-
+    #region enums
     public enum EHitboxType
     {
         Hitbox,
         Hurtbox,
         Size,
     }
+    #endregion enums
+
+    [System.Serializable]
+    private class EHHitboxState : EHStateHolder
+    {
+        [HideInInspector]
+        public FRect2D HitboxRect;
+        // Potentially may optimize these to the base object instead of constantly saving the state
+        public FVector2 HitboxPosition = Vector2.zero;
+        public FVector2 HitboxSize = Vector2.one;
+    }
 
     [SerializeField]
-    private HitboxStateHolder HitboxState = new HitboxStateHolder();
+    private EHHitboxState HitboxState = new EHHitboxState();
     
     [Tooltip("Indicates the type of hitbox we are using. This should not change after at runtime")]
     [SerializeField]
@@ -33,8 +35,8 @@ public class EHHitbox : MonoBehaviour, ISerializable
 
     // State referenced variables
     private FRect2D HitboxRect { get { return HitboxState.HitboxRect; } set { HitboxState.HitboxRect = value; } }
-    private EHVector2 HitboxPosition { get { return HitboxState.HitboxPosition; } set { HitboxState.HitboxPosition = value; } }
-    private EHVector2 HitboxSize {  get { return HitboxState.HitboxSize; } set { HitboxState.HitboxSize = value; } }
+    private FVector2 HitboxPosition { get { return HitboxState.HitboxPosition; } set { HitboxState.HitboxPosition = value; } }
+    private FVector2 HitboxSize {  get { return HitboxState.HitboxSize; } set { HitboxState.HitboxSize = value; } }
 
     #region monobehaviour method
     private void OnDrawGizmos()
@@ -60,9 +62,9 @@ public class EHHitbox : MonoBehaviour, ISerializable
     #endregion monobehaviour methods
     public void UpdateHitbox()
     {
-        EHVector2 OriginPoint = transform.position;
+        FVector2 OriginPoint = transform.position;
         OriginPoint += HitboxPosition;
-        EHVector2 HitboxSize = Vector3.Scale(transform.localScale, transform != transform.root ? transform.root.localScale : Vector3.one);
+        FVector2 HitboxSize = Vector3.Scale(transform.localScale, transform != transform.root ? transform.root.localScale : Vector3.one);
         HitboxSize *= this.HitboxSize;
         FRect2D UpdatedHitboxRect = new FRect2D();
         UpdatedHitboxRect.RectPosition = OriginPoint - HitboxSize / 2f;
@@ -84,7 +86,7 @@ public class EHHitbox : MonoBehaviour, ISerializable
 
     public void LoadStateHolder(EHStateHolder StateHolder)
     {
-        HitboxState = (HitboxStateHolder)StateHolder;
+        HitboxState = (EHHitboxState)StateHolder;
     }
 
     public void SetAssociatedHitboxComponent(EHHitboxComponent HitboxComponent)

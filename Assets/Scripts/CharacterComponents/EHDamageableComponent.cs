@@ -10,13 +10,13 @@ public class EHDamageableComponent : MonoBehaviour, ISerializable
     public UnityAction<FHitData> OnHealthUpdatedEvent;
 
     [System.Serializable]
-    public class DamageableState : EHStateHolder
+    public class EHDamageableState : EHStateHolder
     {
         public int CurrentHealth;
         public int RegenHealth;//The health that can be regenerated over time. 
     }
 
-    private DamageableState damageState = new DamageableState();
+    private EHDamageableState damageState = new EHDamageableState();
     public int MaxHealth;
     public int Health { get { return damageState.CurrentHealth; } set { damageState.CurrentHealth = value; } }
 
@@ -35,7 +35,7 @@ public class EHDamageableComponent : MonoBehaviour, ISerializable
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
-        damageState = (DamageableState)ReloadedState;
+        damageState = (EHDamageableState)ReloadedState;
     }
     #endregion override methods
 

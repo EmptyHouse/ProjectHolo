@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EHLobbyNode : EHButton
 {
-    public LobbyInfo CachedLobbyInfo;
+    public FLobbyInfo CachedLobbyInfo;
 
     #region monobehaviour methods
     private void Awake()
@@ -21,7 +21,7 @@ public class EHLobbyNode : EHButton
     #endregion input functions
 }
 
-public struct LobbyInfo
+public struct FLobbyInfo
 {
     public string LobbyHost;
     public string LobbyAddress;

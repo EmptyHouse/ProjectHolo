@@ -8,7 +8,7 @@ public class EHPhysicsManager : EHBaseGameManager, ITickable
     // NOTE: Make this a specific Physics collider list instead of just every type of collider. Static colliders do not need to updated every frame like physics colilders
     private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
 
-    public override void Initialize(GameConfig gameConfig)
+    public override void Initialize(EHGameConfig gameConfig)
     {
         base.Initialize(gameConfig);
         foreach (EHPhysics2D physicsComponent in EHMainGameOverseer.Instance.GetGameEnvironmentTransform().GetComponentsInChildren<EHPhysics2D>())
@@ -32,8 +32,8 @@ public class EHPhysicsManager : EHBaseGameManager, ITickable
         {
             if (Collider.CachedPhysics.Position.Y < 0)
             {
-                Collider.CachedPhysics.SetPosition(new EHVector2(Collider.CachedPhysics.Position.X, 0));
-                Collider.CachedPhysics.Velocity = new EHVector2(Collider.CachedPhysics.Velocity.X, 0);
+                Collider.CachedPhysics.SetPosition(new FVector2(Collider.CachedPhysics.Position.X, 0));
+                Collider.CachedPhysics.Velocity = new FVector2(Collider.CachedPhysics.Velocity.X, 0);
             }
         }
         foreach (EHBoxCollider2D boxCollider in BoxColliderList)
@@ -69,8 +69,8 @@ public class EHPhysicsManager : EHBaseGameManager, ITickable
                 }
                 float OffsetX1 = (VelOffset - X1Vel) * EHTime.DeltaTime;
                 float offsetX2 = (VelOffset - X2Vel) * EHTime.DeltaTime;
-                Collider1.CachedPhysics.SetPosition(Collider1.CachedPhysics.Position + new EHVector2(OffsetX1, 0));
-                Collider2.CachedPhysics.SetPosition(Collider2.CachedPhysics.Position + new EHVector2(offsetX2, 0));
+                Collider1.CachedPhysics.SetPosition(Collider1.CachedPhysics.Position + new FVector2(OffsetX1, 0));
+                Collider2.CachedPhysics.SetPosition(Collider2.CachedPhysics.Position + new FVector2(offsetX2, 0));
             }
         }
     }

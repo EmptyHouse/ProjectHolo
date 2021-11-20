@@ -4,23 +4,33 @@ using UnityEngine;
 
 public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
 {
+    #region enums
+    private enum EPropertyType
+    {
+        Bool,
+        Int,
+        Float,
+    }
+    #endregion enums
     [System.Serializable]
-    private class CharacterAnimatorState : EHStateHolder
+    private class EHCharacterAnimatorState : EHStateHolder
     {
         public float ScaledTime = 1;
         public float FrameTime = 0;
         public int AnimationClipID = 0;
 
         // May rethink this. Potentially want to add a Parameter class that holds these values so we only have one dictionary
+        public Dictionary<int, int> PropertyStateMap { get; set; } = new Dictionary<int, int>();
         public Dictionary<int, bool> BoolStateMap { get; set; } = new Dictionary<int, bool>();
         public Dictionary<int, int> IntStateMap { get; set; } = new Dictionary<int, int>();
         public Dictionary<int, float> FloatStateMap { get; set; } = new Dictionary<int, float>();
 
     }
+    private EHCharacterAnimatorState animatorState = new EHCharacterAnimatorState();
+
 
     public float ScaledTime { get { return animatorState.ScaledTime; } set { animatorState.ScaledTime = value; } }
 
-    private CharacterAnimatorState animatorState = new CharacterAnimatorState();
     private Animator CharacterAnimator;
 
     #region monobehaviour methods
@@ -80,7 +90,7 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
-        animatorState = (CharacterAnimatorState) ReloadedState;
+        animatorState = (EHCharacterAnimatorState) ReloadedState;
         CharacterAnimator.Play(animatorState.AnimationClipID, 0, animatorState.FrameTime);
 
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
@@ -146,4 +156,12 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
         return CharacterAnimator.GetFloat(Id);
     }
     #endregion getter/setter methods
+
+    private struct PropertyState
+    {
+        public EPropertyType PropertyType;
+        public float FloatValue;
+        public int IntValue;
+        public bool BoolValue;
+    }
 }

@@ -21,7 +21,7 @@ public static class EHDebug
 #endif
     }
 
-    public static void DebugDrawFlag(EHVector2 OriginPosition, bool IsFacingRight = false)
+    public static void DebugDrawFlag(FVector2 OriginPosition, bool IsFacingRight = false)
     {
 #if UNITY_EDITOR
         Vector3 VecOriginPoint = OriginPosition;
@@ -34,5 +34,25 @@ public static class EHDebug
         UnityEditor.Handles.DrawLine(VecOriginPoint, TopPoint);
         UnityEditor.Handles.DrawPolyLine(new Vector3[] { TopPoint, MidPoint, RightPoint, TopPoint });
 #endif
+    }
+
+    public static void DrawPoint(Vector2 Point, float Radius = 1, float Seconds = 1)
+    {
+
+    }
+
+    public static void DrawPoint(Vector2 Point, Color DebugColor, float Radius = 1, float Seconds = 1)
+    {
+
+    }
+
+    public static void DrawLine(Vector2 Origin, Vector2 EndPoint, float Seconds = 1)
+    {
+
+    }
+
+    public static void DrawLine(Vector2 Origin, Vector2 EndPoint, Color DebugColor, float Seconds = 1)
+    {
+
     }
 }

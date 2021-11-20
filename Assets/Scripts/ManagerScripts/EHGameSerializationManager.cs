@@ -14,7 +14,7 @@ public class EHGameSerializationManager : EHBaseGameManager
     List<ISerializable> SerializedObjectList = new List<ISerializable>();
     byte[] LastSavedGameState;
 
-    public override void Initialize(GameConfig gameConfig)
+    public override void Initialize(EHGameConfig gameConfig)
     {
         base.Initialize(gameConfig);
         MonoBehaviour[] allGameObjects = GameObject.FindObjectsOfType<MonoBehaviour>();

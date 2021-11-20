@@ -48,10 +48,10 @@ public static class EHRandom
     }
 
     // Returns a random unit Vector 
-    public static EHVector2 GetRandomUnitVector()
+    public static FVector2 GetRandomUnitVector()
     {
         float Radians = 2f * NextFloat();
-        return new EHVector2(Mathf.Cos(Radians), Mathf.Sin(Radians));
+        return new FVector2(Mathf.Cos(Radians), Mathf.Sin(Radians));
     }
 
     private static int GenerateInt()

@@ -6,7 +6,7 @@ using UnityEngine;
 public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
 {
     [System.Serializable]
-    public class MovementState : EHStateHolder
+    public class EHMovementState : EHStateHolder
     {
         public float HorizontalGoalSpeed { get; set; }
         public EMovementState CurrentState { get; set; }
@@ -33,7 +33,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     public float AnimVerticalSpeed = 0;
 
     [SerializeField]
-    private MovementState movementState = new MovementState();
+    private EHMovementState movementState = new EHMovementState();
     private bool IsFacingLeft { get { return movementState.IsFacingLeft; } set { movementState.IsFacingLeft = value; } }
 
     public float MaxWalkSpeed = 5;
@@ -47,7 +47,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
 
     private EHPlayableCharacter AssociatedCharacter;
     private EHPhysics2D CachedPhysics;
-    private EHVector2Int PlayerInput;
+    private FVector2Int PlayerInput;
     private bool IsInAir;
 
     #region monobehaviour methods
@@ -83,7 +83,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
-        movementState = (MovementState)ReloadedState;
+        movementState = (EHMovementState)ReloadedState;
     }
     #endregion override methods
 
@@ -91,7 +91,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     {
         float XVelocity = CachedPhysics.Velocity.X;
         XVelocity = Mathf.MoveTowards(XVelocity, MaxWalkSpeed * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), EHTime.DeltaTime * HorizontalAcceleration);
-        CachedPhysics.Velocity = new EHVector2(XVelocity, CachedPhysics.Velocity.Y);
+        CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
 
         if (IsInAir != (CachedPhysics.Velocity.Y != 0))
         {
@@ -123,7 +123,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     // Event that will 
     public void OnJump()
     {
-        CachedPhysics.Velocity = new EHVector2(CachedPhysics.Velocity.X, JumpVelocity);
+        CachedPhysics.Velocity = new FVector2(CachedPhysics.Velocity.X, JumpVelocity);
     }
 
     private void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)

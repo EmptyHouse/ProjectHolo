@@ -11,7 +11,7 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     }
 
     [System.Serializable]
-    public class BoxColliderState : EHStateHolder
+    public class EHBoxColliderState : EHStateHolder
     {
         [HideInInspector]
         public FRect2D BoxRect;
@@ -19,13 +19,13 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
         public FRect2D PreviousRect;
     }
     [SerializeField]
-    private BoxColliderState boxColliderState = new BoxColliderState();
+    private EHBoxColliderState boxColliderState = new EHBoxColliderState();
 
     public FRect2D BoxRect { get { return boxColliderState.BoxRect; } set { boxColliderState.BoxRect = value; }}
     public FRect2D PreviousRect { get { return boxColliderState.PreviousRect; } set { boxColliderState.PreviousRect = value; } }
     // NOTE: This needs to be saved and loaded to our StateHolder
-    public EHVector2 ColliderSize = EHVector2.One;
-    public EHVector2 ColliderPosition = EHVector2.Zero;
+    public FVector2 ColliderSize = FVector2.One;
+    public FVector2 ColliderPosition = FVector2.Zero;
     [Tooltip("If this is marked as a character collider, the origin will be found at the base of the collider")]
     public bool IsCharacterCollider;
     public EColliderType ColliderType;
@@ -60,10 +60,10 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     public void UpdateColliderSize()
     {
         PreviousRect = BoxRect;
-        EHVector2 OriginPoint = transform.position;
+        FVector2 OriginPoint = transform.position;
         OriginPoint += ColliderPosition;
         //NOTE: This is a hack. You will have to change the sprite holder for this soon
-        EHVector2 UpdatedColliderSize = new EHVector2(Mathf.Abs(transform.localScale.x), transform.localScale.y);
+        FVector2 UpdatedColliderSize = new FVector2(Mathf.Abs(transform.localScale.x), transform.localScale.y);
         UpdatedColliderSize *= ColliderSize;
         
         if (!IsCharacterCollider)
@@ -77,8 +77,8 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
             RectSize = UpdatedColliderSize,
         };
         BoxRect = UpdateColliderRect;
-        EHVector2 MinBounds = new EHVector2(Mathf.Min(PreviousRect.MinBounds.X, BoxRect.MinBounds.X), Mathf.Min(PreviousRect.MinBounds.Y, BoxRect.MinBounds.Y));
-        EHVector2 MaxBounds = new EHVector2(Mathf.Max(PreviousRect.MaxBounds.X, BoxRect.MaxBounds.X), Mathf.Max(PreviousRect.MaxBounds.Y, BoxRect.MaxBounds.Y));
+        FVector2 MinBounds = new FVector2(Mathf.Min(PreviousRect.MinBounds.X, BoxRect.MinBounds.X), Mathf.Min(PreviousRect.MinBounds.Y, BoxRect.MinBounds.Y));
+        FVector2 MaxBounds = new FVector2(Mathf.Max(PreviousRect.MaxBounds.X, BoxRect.MaxBounds.X), Mathf.Max(PreviousRect.MaxBounds.Y, BoxRect.MaxBounds.Y));
         PhysicsSweepRect = new FRect2D()
         {
             RectPosition = MinBounds,
@@ -99,7 +99,7 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
 
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
-        boxColliderState = (BoxColliderState)ReloadState;
+        boxColliderState = (EHBoxColliderState)ReloadState;
     }
     #endregion override methods
 

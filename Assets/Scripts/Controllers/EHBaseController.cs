@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 {
-    public class ControllerState : EHStateHolder
+    public class EHControllerState : EHStateHolder
     {
         public EButtonInput CurrentControllerState;
         public EButtonInput PreviousControllerState;
@@ -42,7 +42,7 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 
     #region members
     public EHPlayableCharacter CharacterToSpawn;
-    protected ControllerState controllerState = new ControllerState();
+    protected EHControllerState controllerState = new EHControllerState();
     protected List<EButtonInput> InputHistory = new List<EButtonInput>();
     #endregion members
     #region events
@@ -74,7 +74,7 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 
     public virtual void LoadStateHolder(EHStateHolder ReloadState)
     {
-        controllerState = (ControllerState)ReloadState;
+        controllerState = (EHControllerState)ReloadState;
     }
     #endregion override methods
 

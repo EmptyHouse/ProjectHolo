@@ -18,13 +18,13 @@ public class EHMainGameOverseer : MonoBehaviour
     }
     #region debug 
     [SerializeField]
-    private GameConfig DebugGameConfig = new GameConfig();
+    private EHGameConfig DebugGameConfig = new EHGameConfig();
     #endregion debug
 
     #region member variables
     #endregion member variables
     [SerializeField]
-    private WorldSettings WorldSettings;
+    private FWorldSettings WorldSettings;
     [SerializeField]
     private Transform GameEnvironment;
     #region game managers
@@ -33,7 +33,7 @@ public class EHMainGameOverseer : MonoBehaviour
     public EHGameState GameState { get; private set; }
     private EHGameSerializationManager GameStateManager;
     private List<ITickable> TickableActorList = new List<ITickable>();
-    private GameConfig CachedGameConfig;
+    private EHGameConfig CachedGameConfig;
     #endregion game managers
 
     #region monobehaviour methods
@@ -84,7 +84,7 @@ public class EHMainGameOverseer : MonoBehaviour
         Destroy(this.gameObject);
     }
 
-    public void LoadGameFromGameConfig(GameConfig gameConfig)
+    public void LoadGameFromGameConfig(EHGameConfig gameConfig)
     {
         this.CachedGameConfig = gameConfig;
         foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
@@ -116,7 +116,7 @@ public class EHMainGameOverseer : MonoBehaviour
 }
 
 [System.Serializable]
-public class GameConfig
+public class EHGameConfig
 {
     public string WorldId;
     public FPlayerGameConfig[] PlayerConfigs;
@@ -132,7 +132,7 @@ public struct FPlayerGameConfig
 }
 
 [System.Serializable]
-public struct WorldSettings
+public struct FWorldSettings
 {
     public EHBaseHUD GameHUD;
 }

@@ -30,7 +30,7 @@ public class EHBaseHUD : MonoBehaviour, ITickable
     }
     #endregion monobehaviour methods
 
-    public virtual void InitializeHUD(GameConfig GameConfig)
+    public virtual void InitializeHUD(EHGameConfig GameConfig)
     {
 
     }

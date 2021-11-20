@@ -4,7 +4,7 @@ using UnityEditor;
 
 
 #region custom editor drawers
-[CustomPropertyDrawer(typeof(EHVector2))]
+[CustomPropertyDrawer(typeof(FVector2))]
 public class EHVectorDrawer : PropertyDrawer
 {
 

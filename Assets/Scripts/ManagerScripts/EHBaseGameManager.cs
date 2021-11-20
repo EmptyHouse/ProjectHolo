@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public class EHBaseGameManager
 {
-    public virtual void Initialize(GameConfig gameConfig) { }
+    public virtual void Initialize(EHGameConfig gameConfig) { }
     public virtual void Tick() { }
 
 }

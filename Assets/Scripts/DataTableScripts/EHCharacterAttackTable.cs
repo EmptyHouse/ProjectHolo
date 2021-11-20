@@ -11,7 +11,7 @@ public class EHCharacterAttackTable : EHDataTable<FHitData>
 public class FHitData : EHTableRow
 {
     public int Damage;
-    public EHVector2 Knockback;
+    public FVector2 Knockback;
     public int HitStunFrames;
     public EAttackType AttackType;
 }
