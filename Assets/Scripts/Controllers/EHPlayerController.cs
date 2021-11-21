@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
 
-public class EHPlayerController : EHBaseController, ITickable
+public class EHPlayerController : EHBaseController
 {
     public const float JoystickThreshold = .45f;
     private PlayerInput InGamePlayerInput;

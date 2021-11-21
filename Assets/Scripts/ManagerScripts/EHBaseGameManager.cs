@@ -8,6 +8,5 @@ using UnityEngine;
 public class EHBaseGameManager
 {
     public virtual void Initialize(EHGameConfig gameConfig) { }
-    public virtual void Tick() { }
-
+    public virtual void TickManager () { }
 }

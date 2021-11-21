@@ -5,4 +5,5 @@ using UnityEngine;
 public interface ITickable
 {
     public void Tick();
+    public MonoBehaviour BaseBehaviour { get; }
 }

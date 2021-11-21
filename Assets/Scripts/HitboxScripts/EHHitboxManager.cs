@@ -25,9 +25,9 @@ public class EHHitboxManager : EHBaseGameManager
         }
     }
 
-    public override void Tick()
+    public override void TickManager()
     {
-        base.Tick();
+        base.TickManager();
         foreach (EHHitboxComponent HitboxComponent in HitboxComponentList)
         {
             HitboxComponent.UpdateHitboxComponent();

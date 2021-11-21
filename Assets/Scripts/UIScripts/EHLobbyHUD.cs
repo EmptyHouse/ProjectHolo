@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EHSplashScreenHUD : EHBaseHUD
+public class EHLobbyHUD : EHBaseHUD
 {
-    public Text PressStartText;
+    
 }

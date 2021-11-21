@@ -73,6 +73,8 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
        }
     }
 
+    MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
+
     private void OnAttackInputPressed(EHBaseController.EButtonInput ButtonInput)
     {
         TriggerAttackInput(ButtonInput);

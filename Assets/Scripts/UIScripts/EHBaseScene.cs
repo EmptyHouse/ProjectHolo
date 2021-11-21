@@ -9,6 +9,7 @@ public class EHBaseScene : MonoBehaviour
     public UnityEvent OnHideSceneEvent;
 
     private EHBaseHUD AssociatedHUD;
+    private EHSelectableUI InitialSelectableUI;
 
     #region scene methods
     public virtual void ShowScene()
@@ -31,6 +32,11 @@ public class EHBaseScene : MonoBehaviour
     public virtual void PopMe()
     {
         AssociatedHUD.PopScene(this);
+    }
+
+    protected bool IsOnStack()
+    {
+        return AssociatedHUD.IsSceneInStack(this);
     }
     #endregion scene methods
 }

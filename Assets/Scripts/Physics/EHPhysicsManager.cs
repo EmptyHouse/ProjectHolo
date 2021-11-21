@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHPhysicsManager : EHBaseGameManager, ITickable
+public class EHPhysicsManager : EHBaseGameManager
 {
     private List<EHPhysics2D> PhysicsList = new List<EHPhysics2D>();
     // NOTE: Make this a specific Physics collider list instead of just every type of collider. Static colliders do not need to updated every frame like physics colilders
@@ -21,9 +21,9 @@ public class EHPhysicsManager : EHBaseGameManager, ITickable
         }
     }
 
-    public override void Tick()
+    public override void TickManager()
     {
-        base.Tick();
+        base.TickManager();
         foreach (EHPhysics2D physicsComponent in PhysicsList)
         {
             physicsComponent.UpdatePhysics();

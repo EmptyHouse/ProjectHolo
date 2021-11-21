@@ -64,6 +64,8 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
         CharacterAnimator.Update(EHTime.DeltaTime * ScaledTime);
     }
 
+    MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
+
     public EHStateHolder SaveStateHolder()
     {
         AnimatorStateInfo stateInfo = CharacterAnimator.GetCurrentAnimatorStateInfo(0);

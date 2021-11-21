@@ -53,6 +53,8 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
 
     }
 
+    MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
+
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
         HealthStateHolder = (EHHealthBarState)ReloadedState;

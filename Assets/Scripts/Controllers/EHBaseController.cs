@@ -67,6 +67,8 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         controllerState.PreviousControllerState = controllerState.CurrentControllerState;
     }
 
+    MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
+
     public virtual EHStateHolder SaveStateHolder()
     {
         return controllerState;

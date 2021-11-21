@@ -76,6 +76,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
         UpdateMovement();
     }
 
+    MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
     public EHStateHolder SaveStateHolder()
     {
         return movementState;

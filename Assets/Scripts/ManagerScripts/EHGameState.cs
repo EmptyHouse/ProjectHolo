@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Imiportant information to store about the game's current state willl be stored here
 /// </summary>
-public class EHGameState : ITickable
+public class EHGameState
 {
     public enum EGameState 
     {
@@ -16,8 +16,10 @@ public class EHGameState : ITickable
         EndRound, // Round has ended
         VictoryScreen, // Victory Screen
     }
-
+    #region const values
     public const int TOTAL_SECONDS_IN_MATCH = 60;
+    #endregion const values
+
     public List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
     public List<EHPlayerController> PlayerControllers = new List<EHPlayerController>();
     public int TicksRemaining = TOTAL_SECONDS_IN_MATCH * 60;
@@ -27,8 +29,8 @@ public class EHGameState : ITickable
     {
 
     }
-
-    public void Tick()
+    #region override methods
+    public void UpdateGameState()
     {
         --TicksRemaining;
         if (TicksRemaining <= 0)
@@ -37,6 +39,7 @@ public class EHGameState : ITickable
         }
     }
 
+    #endregion override methods
     public void SetGameState(EGameState NewGameState)
     {
         if (CurrentGameState == NewGameState)

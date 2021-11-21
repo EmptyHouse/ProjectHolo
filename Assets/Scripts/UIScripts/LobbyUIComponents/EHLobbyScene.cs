@@ -2,9 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHLobbyScene : MonoBehaviour
+public class EHLobbyScene : EHBaseScene
 {
     public List<EHLobbyNode> ActiveLobbyList = new List<EHLobbyNode>();
+    public EHLobby Lobby;
 
     #region event methods
     public void OnCreateLobby()

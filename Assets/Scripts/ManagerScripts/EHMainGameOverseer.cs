@@ -62,8 +62,9 @@ public class EHMainGameOverseer : MonoBehaviour
         {
             Tickable.Tick();
         }
-        PhysicsManager.Tick();
-        HitboxManager.Tick();
+        PhysicsManager.TickManager();
+        HitboxManager.TickManager();
+        GameState.UpdateGameState();
         WorldSettings.GameHUD.Tick();
     }
     #endregion monobehaviour methods
@@ -104,7 +105,6 @@ public class EHMainGameOverseer : MonoBehaviour
                 TickableActorList.AddRange(PlayerConfig.CharacterController.CharacterToSpawn.GetAllTickComponents());
             }
         }
-        TickableActorList.Add(GameState);
     }
 
     #region getter methodsw
