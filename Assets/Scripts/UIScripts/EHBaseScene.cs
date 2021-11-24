@@ -5,33 +5,60 @@ using UnityEngine.Events;
 
 public class EHBaseScene : MonoBehaviour
 {
-    public UnityEvent OnShowSceneEvent;
-    public UnityEvent OnHideSceneEvent;
+    [SerializeField]
+    [Tooltip("Mark this true if this is a scene that will act as a popup instead of an entirely different window")]
+    private bool isPopupScene = false;
 
-    private EHBaseHUD AssociatedHUD;
-    private EHSelectableUI InitialSelectableUI;
+    protected EHBaseHUD AssociatedHUD;
+    [SerializeField]
+    protected List<EHSelectableUI> SelectableUIList;
+    protected int CurrentSelectableIndex = -1;
+    public bool IsPopupScene { get { return isPopupScene; } }
+
+    #region monobehaviour methods
+    protected virtual void Awake()
+    {
+        AssociatedHUD = GetComponentInParent<EHBaseHUD>();
+        AssociatedHUD.OnDirectionalInput += OnDirectionalInput;
+        AssociatedHUD.OnSubmitPressed += SubmitPressed;
+        SelectUIElement(0);
+    }
+    #endregion monobehaviour methods
+
+    public void SetAssociatedHUD(EHBaseHUD AssociatedHUD)
+    {
+        this.AssociatedHUD = AssociatedHUD;
+    }
+
+    protected void DeselectAllSelectableUI(List<EHSelectableUI> SelectableUIList)
+    {
+        foreach (EHSelectableUI SelectableUI in SelectableUIList)
+        {
+            SelectableUI.OnDeselected();
+        }
+    }
 
     #region scene methods
     public virtual void ShowScene()
     {
         this.gameObject.SetActive(true);
-        OnShowSceneEvent?.Invoke();
     }
 
     public virtual void HideScene()
     {
         this.gameObject.SetActive(false);
-        OnHideSceneEvent?.Invoke();
     }
 
     public virtual void PushMe()
     {
         AssociatedHUD.PushScene(this);
+        SelectUIElement(0);
     }
 
     public virtual void PopMe()
     {
         AssociatedHUD.PopScene(this);
+        CurrentSelectableIndex = -1;
     }
 
     protected bool IsOnStack()
@@ -39,4 +66,40 @@ public class EHBaseScene : MonoBehaviour
         return AssociatedHUD.IsSceneInStack(this);
     }
     #endregion scene methods
+    protected void SelectUIElement(int SelectableIndex)
+    {
+        if (SelectableUIList.Count == 0) return;
+        int AdjustedIndex = (SelectableIndex + SelectableUIList.Count) % SelectableUIList.Count;
+        if (AdjustedIndex != CurrentSelectableIndex)
+        {
+            if (CurrentSelectableIndex >= 0)
+            {
+                SelectableUIList[CurrentSelectableIndex].OnDeselected();
+            }
+            CurrentSelectableIndex = AdjustedIndex;
+            SelectableUIList[CurrentSelectableIndex].OnSelected();
+        }
+    }
+
+    protected void DeselectAllElements()
+    {
+        if (CurrentSelectableIndex >= 0 && SelectableUIList.Count > 0)
+        {
+            SelectableUIList[CurrentSelectableIndex].OnDeselected();
+        }
+        CurrentSelectableIndex = -1;
+    }
+
+    private void SubmitPressed()
+    {
+        if (CurrentSelectableIndex >= 0)
+        {
+            SelectableUIList[CurrentSelectableIndex].OnPressed();
+        }
+    }
+
+    private void OnDirectionalInput(FVector2Int InputDirection)
+    {
+        SelectUIElement(CurrentSelectableIndex + InputDirection.Y);
+    }
 }

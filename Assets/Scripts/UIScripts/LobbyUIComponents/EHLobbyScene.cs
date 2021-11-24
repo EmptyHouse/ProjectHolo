@@ -4,13 +4,25 @@ using UnityEngine;
 
 public class EHLobbyScene : EHBaseScene
 {
-    public List<EHLobbyNode> ActiveLobbyList = new List<EHLobbyNode>();
-    public EHLobby Lobby;
+    private const string PopupSceneName = "Popup";
 
-    #region event methods
+    private List<EHLobbyNode> ActiveLobbyList = new List<EHLobbyNode>();
+    private EHLobby Lobby;
+
+    #region monobehaviour methods
+    protected override void Awake()
+    {
+        base.Awake();
+        Lobby = GetComponent<EHLobby>();
+        Lobby.OnJoinLobbyEvent.AddListener(OnJoinLobbyEvent);
+        Lobby.OnConnectedEvent.AddListener(OnConnectedEvent);
+        Lobby.OnDisconnectedEvent.AddListener(OnDisconnectedEvent);
+    }
+    #endregion monobehaviour methods
+
+    #region input event methods
     public void OnCreateLobby()
     {
-
     }
 
     public void OnJoinLobby()
@@ -20,7 +32,28 @@ public class EHLobbyScene : EHBaseScene
 
     public void OnQuickMatch()
     {
+        AssociatedHUD.PushScene(PopupSceneName);
+        Lobby.JoinRandomRoom();
+    }
+    #endregion input event methods
+
+    private void OnJoinLobbyEvent(bool Success, string Error)
+    {
 
     }
-    #endregion event methods
+
+    private void OnCreateLobbyEvent()
+    {
+
+    }
+
+    private void OnDisconnectedEvent(string Error)
+    {
+        
+    }
+
+    private void OnConnectedEvent()
+    {
+
+    }
 }

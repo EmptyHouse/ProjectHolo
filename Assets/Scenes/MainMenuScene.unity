@@ -123,6 +123,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &77679092 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3121155024902923886, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+  m_PrefabInstance: {fileID: 1956105291231815420}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e020327f8698fa44681088906ac41c8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &243131036
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,6 +217,28 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &574802059 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3121155024940054303, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+  m_PrefabInstance: {fileID: 1956105291231815420}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e020327f8698fa44681088906ac41c8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1483852075 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3121155024998015411, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+  m_PrefabInstance: {fileID: 1956105291231815420}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e020327f8698fa44681088906ac41c8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &1699598080 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5630430463359683303, guid: 4ac4d6afa18b3eb4fa46353b4a8c8c27, type: 3}
@@ -224,8 +257,9 @@ GameObject:
   - component: {fileID: 1917248565}
   - component: {fileID: 1917248564}
   - component: {fileID: 1917248568}
+  - component: {fileID: 1917248569}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: MainMenuHUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -325,8 +359,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c7a6e26357121247ac132b52727331f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  UIPlayerController: {fileID: 0}
-  InitialScene: {fileID: 0}
+  UIPlayerController: {fileID: 1917248569}
+  InitialScene: {fileID: 1956105291231815423}
+  ScenesTable:
+  - Id: Lobby
+    Scene: {fileID: 1956105291231815423}
+  - Id: Popup
+    Scene: {fileID: 5630430462743299560}
+--- !u!114 &1917248569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917248563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Actions: {fileID: -944628639613478452, guid: 709758a5da870794bbfc8f6d2d2244c3, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: UI
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1001 &929173331693720538
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -511,6 +580,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1956105291231815423, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+      propertyPath: InitialSelectableUI
+      value: 
+      objectReference: {fileID: 574802059}
+    - target: {fileID: 1956105291231815423, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+      propertyPath: SelectableUIList.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1956105291231815423, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+      propertyPath: SelectableUIList.Array.data[0]
+      value: 
+      objectReference: {fileID: 574802059}
+    - target: {fileID: 1956105291231815423, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+      propertyPath: SelectableUIList.Array.data[1]
+      value: 
+      objectReference: {fileID: 1483852075}
+    - target: {fileID: 1956105291231815423, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+      propertyPath: SelectableUIList.Array.data[2]
+      value: 
+      objectReference: {fileID: 77679092}
     - target: {fileID: 2014991027482419040, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
       propertyPath: m_Name
       value: LobbyScene
@@ -734,17 +823,44 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 811636826715741408, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
   m_PrefabInstance: {fileID: 1956105291231815420}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1956105291231815422 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2014991027482419040, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+  m_PrefabInstance: {fileID: 1956105291231815420}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1956105291231815423 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1956105291231815423, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
   m_PrefabInstance: {fileID: 1956105291231815420}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1956105291231815422}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 56055061b4b80a14c863314856ce8f0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1956105291231815424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1956105291231815422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f079b07c00eb74a4b9151346b430e3e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnJoinLobbyEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  OnConnectedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDisconnectedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  MaxPlayerPerRoom: 2
 --- !u!1001 &5630430462743299559
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -752,6 +868,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1917248567}
     m_Modifications:
+    - target: {fileID: 5630430463321348524, guid: 4ac4d6afa18b3eb4fa46353b4a8c8c27, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5630430463321348524, guid: 4ac4d6afa18b3eb4fa46353b4a8c8c27, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 5630430463359683303, guid: 4ac4d6afa18b3eb4fa46353b4a8c8c27, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -840,5 +964,20 @@ PrefabInstance:
       propertyPath: m_Name
       value: PopupThrobberScene
       objectReference: {fileID: 0}
+    - target: {fileID: 5630430463359683352, guid: 4ac4d6afa18b3eb4fa46353b4a8c8c27, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4ac4d6afa18b3eb4fa46353b4a8c8c27, type: 3}
+--- !u!114 &5630430462743299560 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5630430463359683302, guid: 4ac4d6afa18b3eb4fa46353b4a8c8c27, type: 3}
+  m_PrefabInstance: {fileID: 5630430462743299559}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e902af775f62be049a3040fd8f94a285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

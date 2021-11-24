@@ -46,15 +46,16 @@ public class EHLobby : MonoBehaviourPunCallbacks
     /// </summary>
     public void Connect()
     {
-        if (PhotonNetwork.IsConnected)
-        {
-            PhotonNetwork.JoinRandomRoom();
-        }
-        else
+        if (!PhotonNetwork.IsConnected)
         {
             PhotonNetwork.ConnectUsingSettings();
             PhotonNetwork.GameVersion = GenerateGameVersion();
         }
+    }
+
+    public void JoinRandomRoom()
+    {
+        PhotonNetwork.JoinRandomRoom();
     }
     #endregion public methods
 

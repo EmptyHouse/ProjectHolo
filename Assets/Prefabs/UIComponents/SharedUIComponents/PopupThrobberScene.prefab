@@ -160,14 +160,13 @@ GameObject:
   m_Component:
   - component: {fileID: 5630430463359683303}
   - component: {fileID: 5630430463359683302}
-  - component: {fileID: 5630430463359683301}
   m_Layer: 5
   m_Name: PopupThrobberScene
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5630430463359683303
 RectTransform:
   m_ObjectHideFlags: 0
@@ -202,24 +201,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e902af775f62be049a3040fd8f94a285, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnShowSceneEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  OnHideSceneEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  isPopupScene: 1
+  InitialSelectableUI: {fileID: 0}
   PopupTitle: {fileID: 5630430463942623998}
   ThrobberImage: {fileID: 5630430463321348523}
   ThrobberRotationTime: 1
---- !u!111 &5630430463359683301
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5630430463359683352}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400000, guid: 232a39a1acd94d744b160e27f02b1a6d, type: 2}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!1 &5630430463942623984
 GameObject:
   m_ObjectHideFlags: 0
@@ -298,4 +290,4 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Looking For Match
+  m_Text: Looking For Match!

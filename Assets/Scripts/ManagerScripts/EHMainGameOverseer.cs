@@ -40,7 +40,6 @@ public class EHMainGameOverseer : MonoBehaviour
     private void Awake()
     {
         instance = this;
-        Application.targetFrameRate = EHTime.DesiredFrameRate;
         GameState = new EHGameState();
         LoadGameFromGameConfig(DebugGameConfig);
         InitializeManagers();

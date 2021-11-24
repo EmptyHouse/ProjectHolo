@@ -47,8 +47,9 @@ public class EHButton : EHSelectableUI
         UI_ButtonImage.color = DefaultColor;
     }
 
-    public virtual void ButtonPressed()
+    public override void OnPressed()
     {
-        OnButtonPressedEvent.Invoke();
+        OnButtonPressedEvent?.Invoke();
+        Debug.Log("Button: " + name + " was pressed");
     }
 }
