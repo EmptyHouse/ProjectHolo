@@ -30,6 +30,7 @@ public class EHMainGameOverseer : MonoBehaviour
     #region game managers
     public EHHitboxManager HitboxManager { get; private set; }
     public EHPhysicsManager PhysicsManager { get; private set; }
+    public EHSpawnPoolManager SpawnPool { get; private set; }
     public EHGameState GameState { get; private set; }
     private EHGameSerializationManager GameStateManager;
     private List<ITickable> TickableActorList = new List<ITickable>();
@@ -43,11 +44,6 @@ public class EHMainGameOverseer : MonoBehaviour
         GameState = new EHGameState();
         LoadGameFromGameConfig(DebugGameConfig);
         InitializeManagers();
-    }
-
-    public void Start()
-    {
-        
     }
 
     private void Update()

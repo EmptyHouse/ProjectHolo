@@ -25,10 +25,17 @@ public class EHGameInstance : MonoBehaviour
 
     #region game config members
     public EHGameConfig GameConfig { get; private set; }
+    // Keeps track of the current state of the game
     public EHGameState GameState { get; private set; }
-    public EHBaseGameOverseer Overseer { get; private set; }
+    // Performs various functions for the game. Can be swapped out between levels
+    public EHBaseGameOverseer GameMode { get; private set; }
+    // The hud of our game.
     public EHGameHUD GameHUD { get; private set; }
     #endregion game config members
+
+    #region game managers
+    public EHDataTableManager DataTableManager { get; private set; }
+    #endregion game managers
 
     #region scene loading members
     public float SceneLoadProgress { get; private set; }
@@ -48,6 +55,24 @@ public class EHGameInstance : MonoBehaviour
         DontDestroyOnLoad(this.gameObject);
     }
     #endregion monobehaviour methods
+
+    #region getter functions
+    //
+    public EHGameState GetGameState()
+    {
+        return GameState;
+    }
+
+    public EHGameState GetGAmeState()
+    {
+        return GameState;
+    }
+
+    public EHBaseGameOverseer GetGameMode()
+    {
+        return GameMode;
+    }
+    #endregion getter functions
 
     public void SetGameConfig(EHGameConfig gameConfig)
     {

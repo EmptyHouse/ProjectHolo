@@ -159,7 +159,7 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     }
     #endregion getter/setter methods
 
-    private struct PropertyState
+    private struct FPropertyState
     {
         public EPropertyType PropertyType;
         public float FloatValue;
