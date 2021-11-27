@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,7 +6,9 @@ public class EHPlayableCharacter : EHBaseCharacter
     protected float ActorTimeScale {get; private set;}
     public EHBaseController CharacterController { get; private set; }
     public EHPhysics2D CharacterPhysics { get; set; }
-
+    [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
+    [SerializeField]
+    private string CharacterId;
     protected override void Awake()
     {
         base.Awake();
@@ -31,6 +32,12 @@ public class EHPlayableCharacter : EHBaseCharacter
     public float GetTimeScale()
     {
         return ActorTimeScale * EHTime.DeltaTime;
+    }
+    
+    //
+    public string GetCharacterId()
+    {
+        return CharacterId;
     }
 
     public List<ITickable> GetAllTickComponents()

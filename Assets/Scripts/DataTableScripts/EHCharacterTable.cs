@@ -3,15 +3,23 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "CharacterTable", menuName = "ScriptableObjects/CharacterTable", order = 1)]
-public class EHCharacterTable : EHDataTable<FCharacterData>
+public class EHCharacterTable : EHDataTable<EHCharacterData>
 {
-    
+    public EHCharacterAttackTable GetAttackTableFromCharacterId(string CharacterId)
+    {
+        EHCharacterData CharacterData = FindRow(CharacterId);
+        if (CharacterData != null)
+        {
+            return CharacterData.CharacterAttackTable;
+        }
+        return null;
+    }
 }
 
 [System.Serializable]
-public class FCharacterData  : EHTableRow
+public class EHCharacterData  : EHTableRow
 {
-    public string CharacterId;
     public string CharacterName;
     public EHBaseCharacter CharacterToLoad;
+    public EHCharacterAttackTable CharacterAttackTable;
 }

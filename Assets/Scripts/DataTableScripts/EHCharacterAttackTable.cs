@@ -1,17 +1,70 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "AttackDataTable", menuName = "ScriptableObjects/AttackTables", order = 1)]
-public class EHCharacterAttackTable : EHDataTable<FHitData>
-{
 
-}
-[System.Serializable]
-public class FHitData : EHTableRow
+[CreateAssetMenu(fileName = "AttackDataTable", menuName = "ScriptableObjects/AttackTables", order = 1)]
+public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
 {
+    private Dictionary<int, EHHitDataRow> AttackTableDictionary = new Dictionary<int, EHHitDataRow>();
+
+    #region monobehaviour methods
+    private void OnValidate()
+    {
+        foreach (EHHitDataRow Row in Rows)
+        {
+            if (Row.AttackClip != null)
+            {
+                Row.Id = Row.AttackClip.name;
+            }
+        }
+    }
+    #endregion monobehaviour methods
+    #region override methods
+    public override void IntializeTable()
+    {
+        base.IntializeTable();
+        //Set up our Row into a dictionary to faster searching
+        foreach (EHHitDataRow Row in Rows)
+        {
+            AttackTableDictionary.Add(Row.AttackClip.GetInstanceID(), Row);
+        }
+    }
+    #endregion override methods
+    // Returns the hit data associated with the attack clip that was passed in.
+    // NOTE: We may also want to include a list of hit data for multihit moves in the future.
+    public bool GetHitDataFromAnimation(AnimationClip animClip, ref FHitData HitData)
+    {
+        if (AttackTableDictionary.ContainsKey(animClip.GetInstanceID()))
+        {
+            HitData = AttackTableDictionary[animClip.GetInstanceID()].HitData;
+            return true;
+        }
+        return false;
+
+    }
+}
+
+
+[System.Serializable]
+public class EHHitDataRow : EHTableRow
+{
+    [Tooltip("The animation clip that is associated with this attackdata")]
+    public AnimationClip AttackClip;
+    [Tooltip("The hit data information that is associated with this attack")]
+    public FHitData HitData;
+}
+
+[System.Serializable]
+public struct FHitData
+{
+    [Tooltip("Damage that will be applied to the opponent when hit")]
     public int Damage;
+    [Tooltip("The direction and force that knockback will be applied to our opponent when hit")]
     public FVector2 Knockback;
+    [Tooltip("The number of frames that our opponent will be locked in hitstun when hit")]
     public int HitStunFrames;
+    [Tooltip("The init")]
+    public int HitFreezeFrames;
+    [Tooltip("The type of hit that was applied when hit. Will dictate the action that the opponent will perforn when hit")]
     public EAttackType AttackType;
 }

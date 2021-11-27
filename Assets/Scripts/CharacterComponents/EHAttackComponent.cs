@@ -13,6 +13,7 @@ public enum EAttackType
 public class EHAttackComponent : MonoBehaviour
 {
     public FHitData HitData;
+    private EHCharacterAnimator CharacterAnimator;
     private EHHitboxComponent HitboxComponent;
     
     #region monobehaviour methods
@@ -20,6 +21,7 @@ public class EHAttackComponent : MonoBehaviour
     {
         HitboxComponent = GetComponent<EHHitboxComponent>();
         HitboxComponent.OnHitboxEntered += OnAttack;
+        CharacterAnimator = GetComponent<EHCharacterAnimator>();
     }
     #endregion monobehaiour methods
 
@@ -29,5 +31,10 @@ public class EHAttackComponent : MonoBehaviour
         {
             OtherHitboxComponent.DamageableComponent.TakeDamage(HitData);
         }
+    }
+
+    private void GetAttackDataFromAnimation()
+    {
+
     }
 }

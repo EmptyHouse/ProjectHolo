@@ -5,21 +5,23 @@ using UnityEngine;
 public class EHDataTable<T> : ScriptableObject where T : EHTableRow 
 {
     public T[] Rows;
-    private Dictionary<string, T> DataTableEntries;
 
     public virtual void IntializeTable()
+    { 
+    }
+
+    public T FindRow(string Id)
     {
         foreach (T Row in Rows)
         {
-            DataTableEntries.Add(Row.RowId, Row);
+            if (Row.Id == Id) return Row;
         }
+        return null;
     }
 }
 
 [System.Serializable]
 public class EHTableRow
 {
-    [SerializeField]
-    private string Id;
-    public string RowId { get { return Id; } }
+    public string Id;
 }
