@@ -84,6 +84,7 @@ public class EHGameInstance : MonoBehaviour
     public void SetGameConfig(EHGameConfig gameConfig)
     {
         this.GameConfig = gameConfig;
+
     }
 
     // Load a new world
