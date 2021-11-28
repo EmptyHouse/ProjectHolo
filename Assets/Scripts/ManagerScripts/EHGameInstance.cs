@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Events;
+
+using Newtonsoft.Json;
 
 
 /// <summary>
@@ -22,6 +25,10 @@ public class EHGameInstance : MonoBehaviour
             return instance;
         }
     }
+
+    #region game instance events
+    public UnityAction OnGameClosedEvent;
+    #endregion game instance events
 
     #region game config members
     public EHGameConfig GameConfig { get; private set; }
@@ -54,16 +61,16 @@ public class EHGameInstance : MonoBehaviour
         Application.targetFrameRate = EHTime.DesiredFrameRate;
         DontDestroyOnLoad(this.gameObject);
     }
+
+    private void OnApplicationQuit()
+    {
+        
+    }
     #endregion monobehaviour methods
 
     #region getter functions
     //
     public EHGameState GetGameState()
-    {
-        return GameState;
-    }
-
-    public EHGameState GetGAmeState()
     {
         return GameState;
     }

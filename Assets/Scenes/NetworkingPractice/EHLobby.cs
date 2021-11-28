@@ -85,6 +85,26 @@ public class EHLobby : MonoBehaviourPunCallbacks
     {
         Debug.Log("PUN Basics Tutorial/Laauncher: OnJoinedRoom() called by PUN. Now this client is in a room.");
     }
+
+    public override void OnLeftLobby()
+    {
+        base.OnLeftLobby();
+    }
+
+    public void LeaveLobby()
+    {
+        PhotonNetwork.LeaveLobby();
+    }
+
+    public override void OnLeftRoom()
+    {
+        base.OnLeftRoom();
+    }
+
+    public void LeaveRoom()
+    {
+        PhotonNetwork.LeaveRoom();
+    }
     #endregion monobehaviourPunCallbacks Callbacks
 
     private string GenerateGameVersion()
