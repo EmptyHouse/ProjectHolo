@@ -409,15 +409,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 481.32648
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 312.135
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -152.24187
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -681,6 +681,10 @@ PrefabInstance:
       value: Join Lobby
       objectReference: {fileID: 0}
     - target: {fileID: 3121155024902923886, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+      propertyPath: IsDisabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3121155024902923886, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
       propertyPath: DefaultColor.b
       value: 0.62411
       objectReference: {fileID: 0}
@@ -775,6 +779,10 @@ PrefabInstance:
     - target: {fileID: 3121155024998015411, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
       propertyPath: ButtonText
       value: Create Lobby
+      objectReference: {fileID: 0}
+    - target: {fileID: 3121155024998015411, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
+      propertyPath: IsDisabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3121155024998015411, guid: a8b7e378b686a6f468b161bead9c1f1d, type: 3}
       propertyPath: DefaultColor.b

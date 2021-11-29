@@ -31,6 +31,7 @@ public class EHGameInstance : MonoBehaviour
     #endregion game instance events
 
     #region game config members
+    // A refernece to our game config when we enter a match. Tells us the character, stage, mode etc...
     public EHGameConfig GameConfig { get; private set; }
     // Keeps track of the current state of the game
     public EHGameState GameState { get; private set; }
@@ -41,7 +42,8 @@ public class EHGameInstance : MonoBehaviour
     #endregion game config members
 
     #region game managers
-    public EHDataTableManager DataTableManager { get; private set; }
+    public EHDataTableManager DataTableManager { get; private set; } = new EHDataTableManager();
+    public EHLocalGameSaveManager GameSaveManager { get; private set; } = new EHLocalGameSaveManager();
     #endregion game managers
 
     #region scene loading members
@@ -57,9 +59,16 @@ public class EHGameInstance : MonoBehaviour
             Destroy(this.gameObject);
             return;
         }
+        InitializeManagers();
         instance = this;
         Application.targetFrameRate = EHTime.DesiredFrameRate;
         DontDestroyOnLoad(this.gameObject);
+    }
+
+    private void InitializeManagers()
+    {
+        DataTableManager.Initialize(null);
+        GameSaveManager.Initialize(null);
     }
 
     private void OnApplicationQuit()
@@ -67,24 +76,9 @@ public class EHGameInstance : MonoBehaviour
         
     }
     #endregion monobehaviour methods
-
-    #region getter functions
-    //
-    public EHGameState GetGameState()
-    {
-        return GameState;
-    }
-
-    public EHBaseGameOverseer GetGameMode()
-    {
-        return GameMode;
-    }
-    #endregion getter functions
-
     public void SetGameConfig(EHGameConfig gameConfig)
     {
         this.GameConfig = gameConfig;
-
     }
 
     // Load a new world

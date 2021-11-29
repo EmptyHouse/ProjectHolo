@@ -110,6 +110,9 @@ public class EHMainGameOverseer : MonoBehaviour
     #endregion getter methods
 }
 
+/// <summary>
+/// Game config should contain all the information about the match the player is going to enter
+/// </summary>
 [System.Serializable]
 public class EHGameConfig
 {
@@ -117,6 +120,7 @@ public class EHGameConfig
     public FPlayerGameConfig[] PlayerConfigs;
 }
 
+// Contains all the information for a player entering a match
 [System.Serializable]
 public struct FPlayerGameConfig
 {
@@ -126,6 +130,7 @@ public struct FPlayerGameConfig
     public int ColorPalette;
 }
 
+// The 
 [System.Serializable]
 public struct FWorldSettings
 {

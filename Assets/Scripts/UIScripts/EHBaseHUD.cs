@@ -177,7 +177,10 @@ public class EHBaseHUD : MonoBehaviour
 
     private void OnCancelAction(CallbackContext Context)
     {
-
+        if (Context.ReadValueAsButton())
+        {
+            OnCanceledPressed?.Invoke();
+        }
     }
 
     // Coroutine to hold our directional input for scroling through options
@@ -218,8 +221,8 @@ public class EHBaseHUD : MonoBehaviour
     private Vector2Int GetAdjustedPlayerInput(Vector2 RawInput)
     {
         int X = Mathf.Abs(RawInput.x) > JoystickThreshold ? 1 : 0;
-        int y = Mathf.Abs(RawInput.y) > JoystickThreshold ? 1 : 0;
-        return new Vector2Int(X * (int)Mathf.Sign(RawInput.x), y * (int)Mathf.Sign(RawInput.y));
+        int Y = Mathf.Abs(RawInput.y) > JoystickThreshold ? 1 : 0;
+        return new Vector2Int(X * (int)Mathf.Sign(RawInput.x), -Y * (int)Mathf.Sign(RawInput.y));
     }
 }
 

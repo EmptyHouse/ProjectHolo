@@ -105,6 +105,16 @@ public class EHLobby : MonoBehaviourPunCallbacks
     {
         PhotonNetwork.LeaveRoom();
     }
+
+    public override void OnPlayerEnteredRoom(Player newPlayer)
+    {
+        Debug.Log("Player Left Room: " + newPlayer.NickName);
+    }
+
+    public override void OnPlayerLeftRoom(Player otherPlayer)
+    {
+        Debug.Log("Player Left Room: " + otherPlayer.NickName);
+    }
     #endregion monobehaviourPunCallbacks Callbacks
 
     private string GenerateGameVersion()
