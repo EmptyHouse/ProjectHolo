@@ -63,6 +63,7 @@ public class EHGameInstance : MonoBehaviour
         instance = this;
         Application.targetFrameRate = EHTime.DesiredFrameRate;
         DontDestroyOnLoad(this.gameObject);
+        Debug.Log("Set Target FrameRate");
     }
 
     private void InitializeManagers()

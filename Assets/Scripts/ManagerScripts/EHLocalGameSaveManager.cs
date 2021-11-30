@@ -8,17 +8,16 @@ using System;
 
 public class EHLocalGameSaveManager : EHBaseGameManager
 {
-    private const string CompanyName = "EmptyHouseGames";
-    private const string ProjectGameName = "ProjectHolo";
     private const string SaveGameFileName = "ProjectHoloSave.dat";
 
-    public readonly string SaveFilePath = Path.Combine(Application.persistentDataPath, CompanyName, ProjectGameName, SaveGameFileName);
+    public static string SaveFilePath;
 
     private EHLocalSaveData LocalSaveData;
 
     #region override methods
     public override void Initialize(EHGameConfig gameConfig)
     {
+        SaveFilePath = Path.Combine(Application.persistentDataPath, SaveGameFileName);
         base.Initialize(gameConfig);
         LoadSavedGameFile();
         EHGameInstance.Instance.OnGameClosedEvent += SaveGameFile;
@@ -27,17 +26,21 @@ public class EHLocalGameSaveManager : EHBaseGameManager
 
     private bool LoadSavedGameFile()
     {
-        FileStream fs = new FileStream(SaveFilePath, FileMode.Open);
         try
         {
+            FileStream fs = new FileStream(SaveFilePath, FileMode.Open);
             BinaryFormatter formatter = new BinaryFormatter();
             LocalSaveData = (EHLocalSaveData)formatter.Deserialize(fs);
+            fs.Close();
         }
         catch (SerializationException e)
         {
             Debug.LogError("Error deserializing save file: " + e);
         }
-        fs.Close();
+        catch (IOException e)
+        {
+            Debug.LogWarning("File Does Not Exist" + e);
+        }
         return false;
     }
 

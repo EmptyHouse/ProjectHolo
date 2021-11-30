@@ -12,7 +12,14 @@ public class EHDataTableManager : EHBaseGameManager
     public override void Initialize(EHGameConfig gameConfig)
     {
         base.Initialize(gameConfig);
-        CharacterDataTable.IntializeTable();
+        if (CharacterDataTable != null)
+        {
+            CharacterDataTable.IntializeTable();
+        }
+        else
+        {
+            Debug.LogWarning("Character Data Table is Null");
+        }
     }
 
     public EHCharacterTable GetCharacterDataTable()

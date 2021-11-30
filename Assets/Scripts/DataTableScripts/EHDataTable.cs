@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EHDataTable<T> : ScriptableObject where T : EHTableRow 
 {
-    public T[] Rows;
+    public T[] Rows = new T[0];
 
     public virtual void IntializeTable()
     { 

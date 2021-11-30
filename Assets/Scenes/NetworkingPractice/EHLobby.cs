@@ -7,10 +7,15 @@ using UnityEngine.Events;
 
 public class EHLobby : MonoBehaviourPunCallbacks
 {
+    public SceneField SceneToLoad;
     #region events
     public UnityEvent<bool, string> OnJoinLobbyEvent;
     public UnityEvent OnConnectedEvent;
     public UnityEvent<string> OnDisconnectedEvent;
+
+    public UnityEvent OnCreatedRoomEvent;
+    public UnityEvent OnPlayerJoinedRoomEvent;
+    public UnityEvent OnPlayerLeftRoomEvent;
     #endregion events
 
     #region private serializable fields
@@ -84,6 +89,14 @@ public class EHLobby : MonoBehaviourPunCallbacks
     public override void OnJoinedRoom()
     {
         Debug.Log("PUN Basics Tutorial/Laauncher: OnJoinedRoom() called by PUN. Now this client is in a room.");
+        if (PhotonNetwork.LocalPlayer.IsMasterClient)
+        {
+            OnCreatedRoomEvent?.Invoke();
+        }
+        else
+        {
+            OnJoinLobbyEvent?.Invoke(true, "");
+        }
     }
 
     public override void OnLeftLobby()
@@ -109,6 +122,10 @@ public class EHLobby : MonoBehaviourPunCallbacks
     public override void OnPlayerEnteredRoom(Player newPlayer)
     {
         Debug.Log("Player Left Room: " + newPlayer.NickName);
+        if (PhotonNetwork.IsMasterClient && PhotonNetwork.PlayerList.Length >= MaxPlayerPerRoom)
+        {
+            PhotonNetwork.LoadLevel(SceneToLoad);
+        }
     }
 
     public override void OnPlayerLeftRoom(Player otherPlayer)
