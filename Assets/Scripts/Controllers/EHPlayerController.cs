@@ -4,8 +4,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
 
-// This is our human input controller script. Nothing in this script will need to be rolledback
-// All player controllers should be local, therefore should not changed based on the state of the game
+
+/// <summary>
+/// This is our human input controller script. Nothing in this script will need to be rolledback
+/// All player controllers should be local, therefore should not chnage based on the state of the game 
+/// </summary>
 public class EHPlayerController : EHBaseController
 {
     // The delay between pressing an input and the action being performed
@@ -14,21 +17,17 @@ public class EHPlayerController : EHBaseController
 
     public const float JoystickThreshold = .45f;
     private PlayerInput InGamePlayerInput;
-
-    // NOTE: This will need to be moved to a scriptable object later. Assign a scriptable object to indicate what buttons the player will be using
     protected byte PlayerNum = 1;
+
     // Since this is on an event system we will cache the values and update on every tick to the base controller
     private InputAction MoveAction;
     private EButtonInput CachedButtonInput;
     private EHDelayContainer DelayedInputBuffer = new EHDelayContainer();
 
     #region monobehaivour methods
-    private void Awake()
+    protected override void Awake()
     {
-        if (CharacterToSpawn != null)
-        {
-            CharacterToSpawn.PossessCharacter(this);
-        }
+        base.Awake();
         InGamePlayerInput = GetComponent<PlayerInput>();
         InitializePlayerInputs();
     }
@@ -79,6 +78,8 @@ public class EHPlayerController : EHBaseController
         InputAction SpecialAction = InGamePlayerInput.actions["Special"];
         SpecialAction.started += OnSpecialAction;
         SpecialAction.canceled += OnSpecialAction;
+
+        // Movement seems unreliable when using events. Instead we will poll it
         MoveAction = InGamePlayerInput.actions["Move"];
     }
 

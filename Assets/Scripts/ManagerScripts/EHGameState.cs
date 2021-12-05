@@ -1,13 +1,11 @@
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
 /// <summary>
 /// Imiportant information to store about the game's current state willl be stored here
 /// </summary>
 public class EHGameState
 {
-    public enum EGameState 
+    public enum EMatchState 
     {
         PreGame, //Game Is Loading
         Intro, //Character Intros Are Playing - Player Input Matters
@@ -17,13 +15,16 @@ public class EHGameState
         VictoryScreen, // Victory Screen
     }
     #region const values
-    public const int TOTAL_SECONDS_IN_MATCH = 60;
+    public const int TotalSecondsInMatch = 60;
+    public const int TicksPerSecond = 60;
     #endregion const values
 
     public List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
-    public List<EHPlayerController> PlayerControllers = new List<EHPlayerController>();
-    public int TicksRemaining = TOTAL_SECONDS_IN_MATCH * 60;
-    public EGameState CurrentGameState = EGameState.PreGame;
+    public List<EHBaseController> PlayerControllers = new List<EHBaseController>();
+    public int TicksRemaining { get; private set; } = TotalSecondsInMatch * TicksPerSecond;
+    public int TotalRoundsToWin { get; private set; } = 3;
+
+    public EMatchState CurrentGameState { get; private set; } = EMatchState.EndRound;
 
     public void Initialize()
     {
@@ -40,12 +41,27 @@ public class EHGameState
     }
 
     #endregion override methods
-    public void SetGameState(EGameState NewGameState)
+
+    public void SetGameState(EMatchState NewGameState)
     {
         if (CurrentGameState == NewGameState)
         {
             return;
         }
         CurrentGameState = NewGameState;
+    }
+
+    /// <summary>
+    /// Returns the player controller at the specified index
+    /// </summary>
+    /// <param name="PlayerIndex"></param>
+    /// <returns></returns>
+    public EHBaseController GetPlayerControllerByIndex(int PlayerIndex)
+    {
+        if (PlayerIndex < 0 || PlayerIndex > PlayerControllers.Count)
+        {
+            return null;
+        }
+        return PlayerControllers[PlayerIndex];
     }
 }

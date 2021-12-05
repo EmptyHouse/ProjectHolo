@@ -1,88 +1,273 @@
 using UnityEngine;
+using System;
 
-[System.Serializable]
-public struct FVector2
+
+namespace EmptyHouseGames.ProjectHolo
 {
-    public float X, Y;
-
-    public FVector2(float X) : this(X, 0) { }
-
-    public FVector2(float X, float Y)
+    [System.Serializable]
+    public struct FVector2
     {
-        this.X = X;
-        this.Y = Y;
+        public float X, Y;
+
+        public FVector2(float X) : this(X, 0) { }
+
+        public FVector2(float X, float Y)
+        {
+            this.X = X;
+            this.Y = Y;
+        }
+
+        public static readonly FVector2 Up = new FVector2(0, 1);
+        public static readonly FVector2 Down = new FVector2(0, -1);
+        public static readonly FVector2 Right = new FVector2(1, 0);
+        public static readonly FVector2 Left = new FVector2(-1, 0);
+
+        public static readonly FVector2 One = new FVector2(1, 1);
+        public static readonly FVector2 Zero = new FVector2(0, 0);
+
+        public static implicit operator Vector2(FVector2 ehVec)
+            => new Vector2(ehVec.X, ehVec.Y);
+        public static implicit operator FVector2(Vector2 v)
+            => new FVector2(v.x, v.y);
+        public static implicit operator FVector2(Vector3 v)
+            => new FVector2(v.x, v.y);
+        public static implicit operator Vector3(FVector2 v)
+            => new Vector3(v.X, v.Y, 0);
+        public static FVector2 operator +(FVector2 a, FVector2 b)
+            => new FVector2(a.X + b.X, a.Y + b.Y);
+        public static FVector2 operator -(FVector2 a, FVector2 b)
+            => new FVector2(a.X - b.X, a.Y - b.Y);
+        public static FVector2 operator *(FVector2 a, FVector2 b)
+            => new FVector2(a.X * b.X, a.Y * b.Y);
+        public static FVector2 operator *(float m, FVector2 a)
+            => new FVector2(a.X * m, a.Y * m);
+        public static FVector2 operator *(FVector2 a, float m)
+            => new FVector2(a.X * m, a.Y * m);
+        public static FVector2 operator /(FVector2 a, float m)
+            => new FVector2(a.X / m, a.Y / m);
+        public override string ToString()
+        {
+            return "[X: " + X + ", Y: " + Y + "]";
+        }
     }
 
-    public static readonly FVector2 Up = new FVector2(0, 1);
-    public static readonly FVector2 Down = new FVector2(0, -1);
-    public static readonly FVector2 Right = new FVector2(1, 0);
-    public static readonly FVector2 Left = new FVector2(-1, 0);
-    public static readonly FVector2 One = new FVector2(1, 1);
-    public static readonly FVector2 Zero = new FVector2(0, 0);
-
-    public static implicit operator Vector2(FVector2 ehVec)
-        => new Vector2(ehVec.X, ehVec.Y);
-    public static implicit operator FVector2(Vector2 v)
-        => new FVector2(v.x, v.y);
-    public static implicit operator FVector2(Vector3 v)
-        => new FVector2(v.x, v.y);
-    public static implicit operator Vector3(FVector2 v)
-        => new Vector3(v.X, v.Y, 0);
-    public static FVector2 operator +(FVector2 a, FVector2 b)
-        => new FVector2(a.X + b.X, a.Y + b.Y);
-    public static FVector2 operator -(FVector2 a, FVector2 b)
-        => new FVector2(a.X - b.X, a.Y - b.Y);
-    public static FVector2 operator *(FVector2 a, FVector2 b)
-        => new FVector2(a.X * b.X, a.Y * b.Y);
-    public static FVector2 operator *(float m, FVector2 a)
-        => new FVector2(a.X * m, a.Y * m);
-    public static FVector2 operator *(FVector2 a, float m)
-        => new FVector2(a.X * m, a.Y * m);
-    public static FVector2 operator /(FVector2 a, float m)
-        => new FVector2(a.X / m, a.Y / m);
-    public override string ToString()
+    [System.Serializable]
+    public struct FVector2Int
     {
-        return "[X: " + X + ", Y: " + Y + "]";
+        public int X, Y;
+
+        public FVector2Int(int X) : this(X, 0) { }
+
+        public FVector2Int(int X, int Y)
+        {
+            this.X = X;
+            this.Y = Y;
+        }
+
+        public static readonly FVector2Int Up = new FVector2Int(0, 1);
+        public static readonly FVector2Int Down = new FVector2Int(0, -1);
+        public static readonly FVector2Int Left = new FVector2Int(-1, 0);
+        public static readonly FVector2Int Right = new FVector2Int(1, 0);
+
+        public static readonly FVector2Int One = new FVector2Int(1, 1);
+        public static readonly FVector2Int Zero = new FVector2Int(0, 0);
+
+        public static implicit operator Vector2Int(FVector2Int vec)
+            => new Vector2Int(vec.X, vec.Y);
+        public static implicit operator FVector2Int(Vector2Int vec)
+            => new FVector2Int(vec.x, vec.y);
+
+        public static FVector2Int operator +(FVector2Int a, FVector2Int b)
+            => new FVector2Int(a.X + b.X, a.Y + b.Y);
+        public static FVector2Int operator -(FVector2Int a, FVector2Int b)
+            => new FVector2Int(a.X - b.X, a.Y - b.Y);
+        public static FVector2Int operator *(FVector2Int a, FVector2Int b)
+            => new FVector2Int(a.X * b.X, a.Y * b.Y);
+        public static FVector2Int operator /(FVector2Int a, FVector2Int b)
+            => new FVector2Int(a.X / b.X, a.Y / b.Y);
+        public static FVector2Int operator *(int m, FVector2Int a)
+            => new FVector2Int(m * a.X, m * a.Y);
+        public static FVector2Int operator *(FVector2Int a, int m)
+            => new FVector2Int(m * a.X, m * a.Y);
+
+        public override string ToString()
+        {
+            return "[X: " + X + ", Y: " + Y + "]";
+        }
     }
 }
 
-[System.Serializable]
-public struct FVector2Int
+namespace EmptyHouseGames.ProjectHolo.Collections
 {
-    public int X, Y;
-
-    public FVector2Int(int X) : this(X, 0) { }
-
-    public FVector2Int(int X, int Y)
+    public class EHPriorityQueue<T> where T : IComparable
     {
-        this.X = X;
-        this.Y = Y;
-    }
+        private const int DefaultInitSize = 8;
+        private const int SizeMultiple = 2;
 
-    public static readonly FVector2Int One = new FVector2Int(1, 1);
-    public static readonly FVector2Int Zero = new FVector2Int(0, 0);
+        private T[] Arr;
+        // current size of the heap
+        private int Size;
+        // A min heap will prioritise lower values at the top of the list
+        private bool IsMinHeap;
 
-    public static implicit operator Vector2Int(FVector2Int vec)
-        => new Vector2Int(vec.X, vec.Y);
-    public static implicit operator FVector2Int(Vector2Int vec)
-        => new FVector2Int(vec.x, vec.y);
+        public EHPriorityQueue() : this(false, DefaultInitSize)
+        {
 
-    public static FVector2Int operator +(FVector2Int a, FVector2Int b)
-        => new FVector2Int(a.X + b.X, a.Y + b.Y);
-    public static FVector2Int operator -(FVector2Int a, FVector2Int b)
-        => new FVector2Int(a.X - b.X, a.Y - b.Y);
-    public static FVector2Int operator *(FVector2Int a, FVector2Int b)
-        => new FVector2Int(a.X * b.X, a.Y * b.Y);
-    public static FVector2Int operator /(FVector2Int a, FVector2Int b)
-        => new FVector2Int(a.X / b.X, a.Y / b.Y);
-    public static FVector2Int operator *(int m, FVector2Int a)
-        => new FVector2Int(m * a.X, m * a.Y);
-    public static FVector2Int operator *(FVector2Int a, int m)
-        => new FVector2Int(m * a.X, m * a.Y);
+        }
 
-    public override string ToString()
-    {
-        return "[X: " + X + ", Y: " + Y + "]";
+        public EHPriorityQueue(int InitSize) : this(false, InitSize)
+        {
+
+        }
+
+        public EHPriorityQueue(bool IsMinHeap) : this(IsMinHeap, DefaultInitSize)
+        {
+            
+        }
+
+        public EHPriorityQueue(bool IsMinHeap, int InitSize)
+        {
+            this.IsMinHeap = IsMinHeap;
+            Arr = new T[InitSize];
+        }
+
+        public bool IsEmpty()
+        {
+            return Size <= 0;
+        }
+
+        public void Push(T ElementToAdd)
+        {
+            ++Size;
+            if (Size >= Arr.Length)
+            {
+                T[] TempArr = new T[Arr.Length * SizeMultiple];
+                for (int i = 0; i < Arr.Length; ++i)
+                {
+                    TempArr[i] = Arr[i];
+                }
+                Arr = TempArr;
+            }
+
+            Arr[Size] = ElementToAdd;
+            if (IsMinHeap) Min_BubbleUp(Size);
+            else Max_BubbleUp(Size);
+        }
+
+        public T Pop()
+        {
+            if (IsEmpty())
+            {
+                return default(T);
+            }
+            T Element = Arr[1];
+            Arr[1] = Arr[Size];
+            Arr[Size] = default(T);
+
+            --Size;
+            if (IsMinHeap) Min_Heapify(1);
+            else Max_Heapify(1);
+            return Element;
+        }
+
+        public T Peek()
+        {
+            if (IsEmpty())
+            {
+                return default(T);
+            }
+            else
+            {
+                return Arr[1];
+            }
+        }
+
+        public void Clear()
+        {
+            for (int i = 0; i <= Size; ++i)
+            {
+                Arr[i] = default(T);
+            }
+            Size = 0;
+        }
+
+        protected void Max_Heapify(int ElementIndex)
+        {
+            int Left = ElementIndex * 2;
+            int Right = ElementIndex * 2 + 1;
+            int LargestIndex = ElementIndex;
+
+            if (Left <= Size && Arr[Left].CompareTo(Arr[LargestIndex]) > 0)
+            {
+                LargestIndex = Left;
+            }
+            if (Right <= Size && Arr[Right].CompareTo(Arr[LargestIndex]) > 0)
+            {
+                LargestIndex = Right;
+            }
+
+            if (LargestIndex != ElementIndex)
+            {
+                Swap(ElementIndex, LargestIndex);
+                Max_Heapify(LargestIndex);
+            }
+        }
+
+        protected void Min_Heapify(int ElementIndex)
+        {
+            int Left = ElementIndex * 2;
+            int Right = ElementIndex * 2 + 1;
+            int LargestIndex = ElementIndex;
+
+            if (Left <= Size && Arr[Left].CompareTo(Arr[LargestIndex]) < 0)
+            {
+                LargestIndex = Left;
+            }
+            if (Right <= Size && Arr[Right].CompareTo(Arr[LargestIndex]) < 0)
+            {
+                LargestIndex = Right;
+            }
+
+            if (LargestIndex != ElementIndex)
+            {
+                Swap(ElementIndex, LargestIndex);
+                Max_Heapify(LargestIndex);
+            }
+        }
+
+        protected void Max_BubbleUp(int ElementIndex)
+        {
+            if (ElementIndex / 2 == 0)
+            {
+                return;
+            }
+
+            if (Arr[ElementIndex].CompareTo(Arr[ElementIndex / 2]) > 0)
+            {
+                Swap(ElementIndex, ElementIndex / 2);
+                Max_BubbleUp(ElementIndex / 2);
+            }
+        }
+
+        protected void Min_BubbleUp(int ElementIndex)
+        {
+            if (ElementIndex / 2 == 0)
+            {
+                return;
+            }
+
+            if (Arr[ElementIndex].CompareTo(Arr[ElementIndex / 2]) < 0)
+            {
+                Swap(ElementIndex, ElementIndex / 2);
+                Max_BubbleUp(ElementIndex / 2);
+            }
+        }
+
+        private void Swap(int Index1, int Index2)
+        {
+            T Placeholder = Arr[Index1];
+            Arr[Index1] = Arr[Index2];
+            Arr[Index2] = Placeholder;
+        }
     }
 }
-

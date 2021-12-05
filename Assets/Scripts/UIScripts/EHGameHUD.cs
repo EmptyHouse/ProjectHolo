@@ -9,7 +9,7 @@ public class EHGameHUD : EHBaseHUD
     public EHHealthBar[] HealthBars;
     public Text TimerText;
 
-    public override void InitializeHUD(EHGameConfig gameConfig)
+    public override void InitializeHUD(EHMatchConfig gameConfig)
     {
         for (int i = 0; i < gameConfig.PlayerConfigs.Length; i++)
         {
@@ -31,7 +31,7 @@ public class EHGameHUD : EHBaseHUD
 
     private void UpdateTimerText()
     {
-        int TicksRemaining = EHMainGameOverseer.Instance.GameState.TicksRemaining;
+        int TicksRemaining = EHGameInstance.Instance.GameState.TicksRemaining;
         int SecondsRemaining = (TicksRemaining + FramesPerSecond - 1) / FramesPerSecond; //This equation is used to ceil our int value
         TimerText.text = SecondsRemaining.ToString("00");
     }

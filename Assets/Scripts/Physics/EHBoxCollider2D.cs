@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo;
 
 public class EHBoxCollider2D : MonoBehaviour, ISerializable
 {
@@ -31,12 +32,29 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     public EColliderType ColliderType;
     private FRect2D PhysicsSweepRect;
     public EHPhysics2D CachedPhysics { get; private set; }
+
     #region monobehaviour methods
     private void Awake()
     {
         UpdateColliderSize();
         PreviousRect = BoxRect;
         CachedPhysics = GetComponent<EHPhysics2D>();
+    }
+
+    private void OnEnable()
+    {
+        if (EHGameInstance.Instance)
+        {
+            EHGameInstance.Instance.PhysicsManager.AddColliderComponent(this);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (EHGameInstance.Instance)
+        {
+            EHGameInstance.Instance.PhysicsManager.RemoveColliderComponent(this);
+        }
     }
 
     private void OnDrawGizmos()

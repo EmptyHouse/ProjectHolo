@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Events;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo;
 
 // Our UI controller strictly handles menus and does not need to be included in our Game Overseer tick. It is not
 // vital that our UI Controller is persisted

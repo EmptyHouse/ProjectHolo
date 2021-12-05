@@ -24,6 +24,11 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         {
             return (CurrentControllerState & ButtonInput) == ButtonInput && ((PreviousControllerState ^ CurrentControllerState) & ButtonInput) == ButtonInput;
         }
+
+        public bool WasButtonEvent()
+        {
+            return (CurrentControllerState ^ PreviousControllerState) != EButtonInput.None;
+        }
     }
 
     [System.Flags]
@@ -52,16 +57,15 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     public UnityAction<EButtonInput> OnButtonReleasedEvent;
     #endregion events
     #region override methods
-    private void Awake()
+    protected virtual void Awake()
     {
         if (CharacterToSpawn != null)
         {
-            CharacterToSpawn = Instantiate<EHPlayableCharacter>(CharacterToSpawn);
-            CharacterToSpawn.transform.position = this.transform.position;
+            CharacterToSpawn.PossessCharacter(this);
         }
     }
 
-    public void Tick()
+    public virtual void Tick()
     {
         UpdateControllerState();
         controllerState.PreviousControllerState = controllerState.CurrentControllerState;
@@ -173,4 +177,10 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         SetButtonHeld(EButtonInput.Down, AxisVal < 0);
     }
     #endregion getter methods
+}
+[System.Serializable]
+public struct FButtonNetworkData
+{
+    public ushort Input;
+    public ushort Frame;
 }

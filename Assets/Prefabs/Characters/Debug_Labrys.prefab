@@ -281,7 +281,6 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -376,6 +375,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 824b2fc5be3a1c942a6213a101a18b67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  CharacterId: labrys
 --- !u!114 &8315241008639107928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -448,12 +448,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitData:
-    Id: 
     Damage: 20
     Knockback:
       X: 0
       Y: 0
     HitStunFrames: 0
+    HitFreezeFrames: 0
     AttackType: 0
 --- !u!114 &5059594553029819378
 MonoBehaviour:

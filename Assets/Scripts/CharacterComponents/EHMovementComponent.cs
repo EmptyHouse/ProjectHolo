@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
 public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable

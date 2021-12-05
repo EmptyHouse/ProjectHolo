@@ -20,6 +20,6 @@ public class EHCharacterTable : EHDataTable<EHCharacterData>
 public class EHCharacterData  : EHTableRow
 {
     public string CharacterName;
-    public EHBaseCharacter CharacterToLoad;
+    public EHPlayableCharacter CharacterToLoad;
     public EHCharacterAttackTable CharacterAttackTable;
 }

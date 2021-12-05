@@ -2,23 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHMainGameOverseer : MonoBehaviour
+using EmptyHouseGames.ProjectHolo.Core;
+
+public class EHMainGameOverseer : EHBaseGameMode
 {
-    private static EHMainGameOverseer instance;
-    public static EHMainGameOverseer Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                instance = GameObject.FindObjectOfType<EHMainGameOverseer>();
-            }
-            return instance;
-        }
-    }
     #region debug 
     [SerializeField]
-    private EHGameConfig DebugGameConfig = new EHGameConfig();
+    private EHMatchConfig DebugGameConfig = new EHMatchConfig();
     #endregion debug
 
     #region member variables
@@ -27,26 +17,24 @@ public class EHMainGameOverseer : MonoBehaviour
     private FWorldSettings WorldSettings;
     [SerializeField]
     private Transform GameEnvironment;
+
     #region game managers
     public EHHitboxManager HitboxManager { get; private set; }
-    public EHPhysicsManager PhysicsManager { get; private set; }
     public EHSpawnPoolManager SpawnPool { get; private set; }
-    public EHGameState GameState { get; private set; }
     private EHGameSerializationManager GameStateManager;
     private List<ITickable> TickableActorList = new List<ITickable>();
-    private EHGameConfig CachedGameConfig;
+    private EHMatchConfig CachedGameConfig;
     #endregion game managers
 
     #region monobehaviour methods
-    private void Awake()
+    protected override void Start()
     {
-        instance = this;
-        GameState = new EHGameState();
-        LoadGameFromGameConfig(DebugGameConfig);
+        base.Start();
+        LoadFromMatchConfig(DebugGameConfig);
         InitializeManagers();
     }
 
-    private void Update()
+    protected override void Update()
     {
         UpdateGameFrame();
     }
@@ -57,8 +45,8 @@ public class EHMainGameOverseer : MonoBehaviour
         {
             Tickable.Tick();
         }
-        PhysicsManager.TickManager();
-        HitboxManager.TickManager();
+        EHGameInstance.Instance.PhysicsManager.TickManager();
+        EHGameInstance.Instance.HitboxManager.TickManager();
         GameState.UpdateGameState();
         WorldSettings.GameHUD.Tick();
     }
@@ -66,31 +54,27 @@ public class EHMainGameOverseer : MonoBehaviour
 
     private void InitializeManagers()
     {
-        HitboxManager = new EHHitboxManager();
-        HitboxManager.Initialize(CachedGameConfig);
-        PhysicsManager = new EHPhysicsManager();
-        PhysicsManager.Initialize(CachedGameConfig);
         GameStateManager = new EHGameSerializationManager();
-        GameStateManager.Initialize(CachedGameConfig);
+        GameStateManager.Initialize();
         WorldSettings.GameHUD.InitializeHUD(CachedGameConfig);
     }
 
-    public void ExitGame()
-    {
-        Destroy(this.gameObject);
-    }
-
-    public void LoadGameFromGameConfig(EHGameConfig gameConfig)
+    public void LoadFromMatchConfig(EHMatchConfig gameConfig)
     {
         this.CachedGameConfig = gameConfig;
         foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
         {
             if (PlayerConfig.CharacterController != null)
             {
+                EHBaseController Controller = PlayerConfig.CharacterController;
                 TickableActorList.Add(PlayerConfig.CharacterController);
-                //PLACEHOLDER. REMOVE THIS WITH A BETTER WAY TO GET THE PLAYER NUMBER.
-
-                //((EHPlayerController)PlayerConfig.CharacterController).SetPlayerNumber((byte)TickableActorList.Count);
+                EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(PlayerConfig.CharacterId);
+                if (CharacterData == null)
+                {
+                    Debug.LogError("Could not find " + PlayerConfig.CharacterId + " in our DataTable");
+                }
+                EHPlayableCharacter Character = Instantiate(CharacterData.CharacterToLoad, Controller.transform.position, Quaternion.identity);
+                Character.PossessCharacter(Controller);
             }
         }
         foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
@@ -114,10 +98,14 @@ public class EHMainGameOverseer : MonoBehaviour
 /// Game config should contain all the information about the match the player is going to enter
 /// </summary>
 [System.Serializable]
-public class EHGameConfig
+public class EHMatchConfig
 {
+    // Id for the background world that will be loaded in
     public string WorldId;
+    // Player configs will determin the characters being played
     public FPlayerGameConfig[] PlayerConfigs;
+    // Seed that will be use to generate random values during the match. Should be determined by the host
+    public int RandomSeed;
 }
 
 // Contains all the information for a player entering a match

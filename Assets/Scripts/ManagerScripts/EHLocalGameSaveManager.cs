@@ -15,10 +15,10 @@ public class EHLocalGameSaveManager : EHBaseGameManager
     private EHLocalSaveData LocalSaveData;
 
     #region override methods
-    public override void Initialize(EHGameConfig gameConfig)
+    public override void Initialize()
     {
         SaveFilePath = Path.Combine(Application.persistentDataPath, SaveGameFileName);
-        base.Initialize(gameConfig);
+        base.Initialize();
         LoadSavedGameFile();
         EHGameInstance.Instance.OnGameClosedEvent += SaveGameFile;
     }

@@ -1,26 +1,21 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo;
 
 public class EHPhysicsManager : EHBaseGameManager
 {
-    private List<EHPhysics2D> PhysicsList = new List<EHPhysics2D>();
+    // List of all physics components in our scene. 
+    private HashSet<EHPhysics2D> PhysicsList = new HashSet<EHPhysics2D>();
     // NOTE: Make this a specific Physics collider list instead of just every type of collider. Static colliders do not need to updated every frame like physics colilders
     private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
 
-    public override void Initialize(EHGameConfig gameConfig)
+    public override void Initialize()
     {
-        base.Initialize(gameConfig);
-        foreach (EHPhysics2D physicsComponent in EHMainGameOverseer.Instance.GetGameEnvironmentTransform().GetComponentsInChildren<EHPhysics2D>())
-        {
-            PhysicsList.Add(physicsComponent);
-        }
-        foreach (EHBoxCollider2D boxCollider in EHMainGameOverseer.Instance.GetGameEnvironmentTransform().GetComponentsInChildren<EHBoxCollider2D>())
-        {
-            BoxColliderList.Add(boxCollider);
-        }
+        base.Initialize();
     }
 
+    // 
     public override void TickManager()
     {
         base.TickManager();
@@ -50,6 +45,11 @@ public class EHPhysicsManager : EHBaseGameManager
         
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="Collider1"></param>
+    /// <param name="Collider2"></param>
     public void CalculateColliderSweeps(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
     {
         if (Collider1.IsIntersetingCollider(Collider2))
@@ -73,5 +73,61 @@ public class EHPhysicsManager : EHBaseGameManager
                 Collider2.CachedPhysics.SetPosition(Collider2.CachedPhysics.Position + new FVector2(offsetX2, 0));
             }
         }
+    }
+
+    public void AddPhysicsComponent(EHPhysics2D PhysicsComponent)
+    {
+        if (!PhysicsComponent)
+        {
+            Debug.LogWarning("Null or disabled physics component added to our physics manager");
+            return;
+        }
+        if (!PhysicsList.Add(PhysicsComponent))
+        {
+            Debug.LogWarning("PhysicsComponent was already added to our list: " + PhysicsComponent.name);
+            return;
+        }
+    }
+
+    public void RemovePhysicsComponent(EHPhysics2D PhysicsComponent)
+    {
+        if (PhysicsComponent == null)
+        {
+            Debug.LogWarning("The physics component that was passed in was null");
+        }
+        if (!PhysicsList.Remove(PhysicsComponent))
+        {
+            Debug.LogWarning("The physics component was not found in our list, perhaps it was deleted/removed earlier");
+        }
+    }
+
+    public void AddColliderComponent(EHBoxCollider2D BoxCollider)
+    {
+        if (BoxCollider == null)
+        {
+            Debug.LogWarning("Box Collider Was null");
+            return;
+        }
+        if (BoxColliderList.Contains(BoxCollider))
+        {
+            Debug.LogWarning("Box Collider was already added to our list: " + BoxCollider.name);
+            return;
+        }
+        BoxColliderList.Add(BoxCollider);
+    }
+
+    public void RemoveColliderComponent(EHBoxCollider2D BoxCollider)
+    {
+        if (BoxCollider == null)
+        {
+            Debug.Log("Box Collider Was Null");
+            return;
+        }
+        if (!BoxColliderList.Contains(BoxCollider))
+        {
+            Debug.LogWarning("Box Collider was not found in our list. Perhaps it wwas removed earlier: " + BoxCollider.name);
+            return;
+        }
+        BoxColliderList.Remove(BoxCollider);
     }
 }

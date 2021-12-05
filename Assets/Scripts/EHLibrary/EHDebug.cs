@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
+using EmptyHouseGames.ProjectHolo;
 
 public static class EHDebug
 {

@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
 
+using EmptyHouseGames.ProjectHolo;
+
 public class EHBaseHUD : MonoBehaviour
 {
 
@@ -70,7 +72,7 @@ public class EHBaseHUD : MonoBehaviour
     }
     #endregion monobehaviour methods
 
-    public virtual void InitializeHUD(EHGameConfig GameConfig)
+    public virtual void InitializeHUD(EHMatchConfig GameConfig)
     {
 
     }

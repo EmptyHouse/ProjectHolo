@@ -4,25 +4,12 @@ using UnityEngine;
 
 public class EHHitboxManager : EHBaseGameManager
 {
-    private List<EHHitboxComponent> HitboxComponentList;
+    private List<EHHitboxComponent> HitboxComponentList { get; set; } = new List<EHHitboxComponent>();
 
     #region override methods
-    public override void Initialize(EHGameConfig gameConfig) 
+    public override void Initialize() 
     {
-        base.Initialize(gameConfig);
-        HitboxComponentList = new List<EHHitboxComponent>();
-        
-        foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
-        {
-            if (PlayerConfig.CharacterController != null && PlayerConfig.CharacterController.CharacterToSpawn != null)
-            {
-                EHHitboxComponent[] CharacterHitboxComponents = PlayerConfig.CharacterController.CharacterToSpawn.GetComponentsInChildren<EHHitboxComponent>();
-                if (CharacterHitboxComponents != null)
-                {
-                    HitboxComponentList.AddRange(CharacterHitboxComponents);
-                }
-            }
-        }
+        base.Initialize();
     }
 
     public override void TickManager()
@@ -46,6 +33,35 @@ public class EHHitboxManager : EHBaseGameManager
     public void CalculateHitboxInteractions()
     {
 
+    }
+
+    public void AddHitboxComponent(EHHitboxComponent HitboxComponent)
+    {
+        if (HitboxComponent == null)
+        {
+            Debug.LogWarning("Trying to add a Hitbox Component that was null or destroyed");
+            return;
+        }
+        if (HitboxComponentList.Contains(HitboxComponent))
+        {
+            Debug.LogWarning("Hitbox component has already been added to the hitbox manager. Perhaps we are reinitializing somewhere?");
+            return;
+        }
+        HitboxComponentList.Add(HitboxComponent);
+    }
+
+    public void RemoveHitboxComponent(EHHitboxComponent HitboxComponent)
+    {
+        if (HitboxComponent == null)
+        {
+            Debug.LogWarning("Hitbox Component was null");
+            return;
+        }
+        if (!HitboxComponentList.Contains(HitboxComponent))
+        {
+            Debug.LogWarning("Hitbox component was not found in this list. Perhaps you already removed it");
+        }
+        HitboxComponentList.Remove(HitboxComponent);
     }
 
     private struct FHitboxInteraction

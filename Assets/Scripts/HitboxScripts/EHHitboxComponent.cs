@@ -9,35 +9,44 @@ public class EHHitboxComponent : MonoBehaviour
     public UnityAction<EHHitboxComponent, EHHitboxComponent> OnHitboxEntered;
 
     // 
-    private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> HitboxDictionary;
+    private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
     // List of Owned Hitboxes. This number should not fluctuate after first initialized
     private EHHitbox[] HitboxList;
     // Adding a set of hitbox components that we have already hit so that we do not hit the same component multiple times
     private HashSet<EHHitboxComponent> AttackedHitboxComponents = new HashSet<EHHitboxComponent>();
-    public EHPlayableCharacter OwnerCharacter { get; private set; }
-    public EHAttackComponent AttackComponent { get; private set; }
+    private EHPlayableCharacter OwnerCharacter { get; set; }
+    private EHAttackComponent AttackComponent { get; set; }
     public EHDamageableComponent DamageableComponent { get; private set; }
 
+    #region monobehaviour methods
     private void Awake()
     {
-        HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
         HitboxList = GetComponentsInChildren<EHHitbox>(true);
         for (int i = 0; i < (int)EHHitbox.EHitboxType.Size; ++i)
         {
             HitboxDictionary.Add((EHHitbox.EHitboxType)i, new HashSet<EHHitbox>());
         }
-        foreach (EHHitbox Hitbox in HitboxList)
-        {
-            if (Hitbox.gameObject.activeInHierarchy)
-            {
-                HitboxDictionary[Hitbox.HitboxType].Add(Hitbox);
-            }
-            Hitbox.SetAssociatedHitboxComponent(this);
-        }
         OwnerCharacter = GetComponent<EHPlayableCharacter>();
         AttackComponent = GetComponent<EHAttackComponent>();
         DamageableComponent = GetComponent<EHDamageableComponent>();
     }
+
+    private void OnEnable()
+    {
+        if (EHGameInstance.Instance)
+        {
+            EHGameInstance.Instance.HitboxManager.AddHitboxComponent(this);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (EHGameInstance.Instance)
+        {
+            EHGameInstance.Instance.HitboxManager.RemoveHitboxComponent(this);
+        }
+    }
+    #endregion monobehaviour methods
 
     public void UpdateHitboxComponent()
     {
@@ -96,11 +105,14 @@ public class EHHitboxComponent : MonoBehaviour
 
     public void AddHitbox(EHHitbox Hitbox)
     {
+        if (!Hitbox)
+        {
+            Debug.LogWarning("The hitbox being added to our component was invalid.");
+        }
         if (!HitboxDictionary[Hitbox.HitboxType].Add(Hitbox))
         {
             Debug.LogWarning("This Hitbox was already added to our set");
         }
-        
     }
 
     public void RemoveHitbox(EHHitbox Hitbox)
@@ -111,6 +123,7 @@ public class EHHitboxComponent : MonoBehaviour
         }
         else
         {
+            // In the case of disabling all of our hitboxes we will reset our Attacked Hitbox Component List
             if (Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox && HitboxDictionary[Hitbox.HitboxType].Count == 0)
             {
                 AttackedHitboxComponents.Clear();

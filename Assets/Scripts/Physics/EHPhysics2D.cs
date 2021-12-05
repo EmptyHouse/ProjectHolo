@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo;
 
 public class EHPhysics2D : MonoBehaviour, ISerializable
 {
@@ -35,6 +36,22 @@ public class EHPhysics2D : MonoBehaviour, ISerializable
     private void Awake()
     {
         Position = transform.position;
+    }
+
+    private void OnEnable()
+    {
+        if (EHGameInstance.Instance)
+        {
+            EHGameInstance.Instance.PhysicsManager.AddPhysicsComponent(this);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (EHGameInstance.Instance)
+        {
+            EHGameInstance.Instance.PhysicsManager.RemovePhysicsComponent(this);
+        }
     }
     #endregion monobehaviour methods
 

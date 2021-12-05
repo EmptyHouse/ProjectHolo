@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ee54f9e865263d4b956c8a9ef1f5f14, type: 3}
+  m_Name: CharacterDataTable
+  m_EditorClassIdentifier: 
+  Rows:
+  - Id: labrys
+    CharacterName: Labrys
+    CharacterToLoad: {fileID: 340745638387294851, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
+    CharacterAttackTable: {fileID: 11400000, guid: a58afa1ee4b70f149ad967ac076a9fe8, type: 2}
+  - Id: yukari
+    CharacterName: Yukari
+    CharacterToLoad: {fileID: 4829864846427242467, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
+    CharacterAttackTable: {fileID: 11400000, guid: 1467c89acc698ad4f8ed5cd3d29717a3, type: 2}

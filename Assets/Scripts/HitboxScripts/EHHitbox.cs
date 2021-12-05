@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo;
 
 public class EHHitbox : MonoBehaviour, ISerializable
 {
@@ -39,6 +40,11 @@ public class EHHitbox : MonoBehaviour, ISerializable
     private FVector2 HitboxSize {  get { return HitboxState.HitboxSize; } set { HitboxState.HitboxSize = value; } }
 
     #region monobehaviour method
+    private void Awake()
+    {
+        CachedHitboxComponent = GetComponentInParent<EHHitboxComponent>();
+    }
+
     private void OnDrawGizmos()
     {
         DebugDrawHitbox();

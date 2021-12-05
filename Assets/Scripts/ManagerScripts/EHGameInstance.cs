@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Events;
 
-using Newtonsoft.Json;
+using EmptyHouseGames.ProjectHolo.Core;
 
 
 /// <summary>
@@ -32,28 +32,35 @@ public class EHGameInstance : MonoBehaviour
 
     #region game config members
     // A refernece to our game config when we enter a match. Tells us the character, stage, mode etc...
-    public EHGameConfig GameConfig { get; private set; }
+    public EHMatchConfig GameConfig { get; private set; }
     // Keeps track of the current state of the game
-    public EHGameState GameState { get; private set; }
+    public EHGameState GameState { get; private set; } = new EHGameState();
     // Performs various functions for the game. Can be swapped out between levels
-    public EHBaseGameOverseer GameMode { get; private set; }
+    public EHBaseGameMode GameMode { get; private set; }
     // The hud of our game.
     public EHGameHUD GameHUD { get; private set; }
+    // The physics manager of our game. If this is being used, be sure to call tick in your GameMode
+    public EHPhysicsManager PhysicsManager { get; private set; } = new EHPhysicsManager();
+    // The hitbox manager of our game, if this is being used, be sure to call tick  in you GameMode
+    public EHHitboxManager HitboxManager { get; private set; } = new EHHitboxManager();
     #endregion game config members
 
     #region game managers
-    public EHDataTableManager DataTableManager { get; private set; } = new EHDataTableManager();
+    // This manager scrip can be serialized in order to set up the appropriate Data tables needed for the game
+    public EHDataTableManager DataTableManager = new EHDataTableManager();
     public EHLocalGameSaveManager GameSaveManager { get; private set; } = new EHLocalGameSaveManager();
     #endregion game managers
 
     #region scene loading members
     public float SceneLoadProgress { get; private set; }
+    private SceneField ActiveScene { get; set; }
+    private List<SceneField> BackgroundScenes { get; set; }
     #endregion scene loading members
 
     #region monobehaviour methods
     private void Awake()
     {
-        if (instance != null)
+        if (instance != null && instance != this)
         {
             Debug.LogWarning("There is already an instance of our game instance in the world. Destroying this instance");
             Destroy(this.gameObject);
@@ -63,13 +70,15 @@ public class EHGameInstance : MonoBehaviour
         instance = this;
         Application.targetFrameRate = EHTime.DesiredFrameRate;
         DontDestroyOnLoad(this.gameObject);
-        Debug.Log("Set Target FrameRate");
     }
 
     private void InitializeManagers()
     {
-        DataTableManager.Initialize(null);
-        GameSaveManager.Initialize(null);
+        DataTableManager.Initialize();
+        GameSaveManager.Initialize();
+
+        HitboxManager.Initialize();
+        PhysicsManager.Initialize();
     }
 
     private void OnApplicationQuit()
@@ -77,15 +86,31 @@ public class EHGameInstance : MonoBehaviour
         
     }
     #endregion monobehaviour methods
-    public void SetGameConfig(EHGameConfig gameConfig)
+    public void SetGameConfig(EHMatchConfig gameConfig)
     {
         this.GameConfig = gameConfig;
     }
 
     // Load a new world
-    public void LoadLevel(SceneField Scene, bool IsActiveScene = true)
+    public void LoadLevel(SceneField Scene, FWorldSettings WorldSettings)
     {
-        StartCoroutine(AsyncLoadScene(Scene, IsActiveScene));
+        StartCoroutine(AsyncLoadScene(Scene, true));
+    }
+
+    public void LoadBackgroundLevel(SceneField Scene)
+    {
+        StartCoroutine(AsyncLoadScene(Scene, false));
+    }
+
+    public void UnloadAllCurrentScenes()
+    {
+        SceneManager.UnloadSceneAsync(ActiveScene.SceneName);
+        foreach (SceneField BackgroundScene in BackgroundScenes)
+        {
+            SceneManager.UnloadSceneAsync(BackgroundScene);
+        }
+        ActiveScene = null;
+        BackgroundScenes.Clear();
     }
 
     public void OnLoadLevelComplete(SceneField Scene)

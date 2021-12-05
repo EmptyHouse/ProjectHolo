@@ -16,10 +16,11 @@ public class EHPlayableCharacter : EHBaseCharacter
         CharacterPhysics = GetComponent<EHPhysics2D>();
     }
     
-    //
+    // 
     public void PossessCharacter(EHBaseController CharacterController)
     {
         this.CharacterController = CharacterController;
+        CharacterController.CharacterToSpawn = this;
     }
 
     //
