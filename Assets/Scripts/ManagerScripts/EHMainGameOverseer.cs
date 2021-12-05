@@ -13,11 +13,6 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     #region member variables
     #endregion member variables
-    [SerializeField]
-    private FWorldSettings WorldSettings;
-    [SerializeField]
-    private Transform GameEnvironment;
-
     #region game managers
     public EHHitboxManager HitboxManager { get; private set; }
     public EHSpawnPoolManager SpawnPool { get; private set; }
@@ -48,7 +43,7 @@ public class EHMainGameOverseer : EHBaseGameMode
         EHGameInstance.Instance.PhysicsManager.TickManager();
         EHGameInstance.Instance.HitboxManager.TickManager();
         GameState.UpdateGameState();
-        WorldSettings.GameHUD.Tick();
+        EHGameInstance.Instance.GameHUD.Tick();
     }
     #endregion monobehaviour methods
 
@@ -56,7 +51,6 @@ public class EHMainGameOverseer : EHBaseGameMode
     {
         GameStateManager = new EHGameSerializationManager();
         GameStateManager.Initialize();
-        WorldSettings.GameHUD.InitializeHUD(CachedGameConfig);
     }
 
     public void LoadFromMatchConfig(EHMatchConfig gameConfig)
@@ -87,10 +81,6 @@ public class EHMainGameOverseer : EHBaseGameMode
     }
 
     #region getter methodsw
-    public Transform GetGameEnvironmentTransform()
-    {
-        return GameEnvironment;
-    }
     #endregion getter methods
 }
 

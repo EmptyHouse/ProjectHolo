@@ -28,6 +28,8 @@ public class EHGameInstance : MonoBehaviour
 
     #region game instance events
     public UnityAction OnGameClosedEvent;
+    [SerializeField]
+    private FWorldSettings WorldSettings;
     #endregion game instance events
 
     #region game config members
@@ -38,7 +40,7 @@ public class EHGameInstance : MonoBehaviour
     // Performs various functions for the game. Can be swapped out between levels
     public EHBaseGameMode GameMode { get; private set; }
     // The hud of our game.
-    public EHGameHUD GameHUD { get; private set; }
+    public EHBaseHUD GameHUD { get; private set; }
     // The physics manager of our game. If this is being used, be sure to call tick in your GameMode
     public EHPhysicsManager PhysicsManager { get; private set; } = new EHPhysicsManager();
     // The hitbox manager of our game, if this is being used, be sure to call tick  in you GameMode
@@ -66,6 +68,7 @@ public class EHGameInstance : MonoBehaviour
             Destroy(this.gameObject);
             return;
         }
+        InitializeFromWorldSettings(ref WorldSettings);
         InitializeManagers();
         instance = this;
         Application.targetFrameRate = EHTime.DesiredFrameRate;
@@ -89,6 +92,15 @@ public class EHGameInstance : MonoBehaviour
     public void SetGameConfig(EHMatchConfig gameConfig)
     {
         this.GameConfig = gameConfig;
+    }
+
+    public void InitializeFromWorldSettings(ref FWorldSettings WorldSettings)
+    {
+        if (GameHUD != null)
+        {
+            Destroy(GameHUD.gameObject);
+        }
+        GameHUD = Instantiate<EHBaseHUD>(WorldSettings.GameHUD);
     }
 
     // Load a new world
