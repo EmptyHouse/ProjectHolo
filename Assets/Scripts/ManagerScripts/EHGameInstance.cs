@@ -100,7 +100,8 @@ public class EHGameInstance : MonoBehaviour
         {
             Destroy(GameHUD.gameObject);
         }
-        GameHUD = Instantiate<EHBaseHUD>(WorldSettings.GameHUD);
+        GameHUD = Instantiate(WorldSettings.GameHUD, Vector3.zero, Quaternion.identity);
+        GameMode = Instantiate(WorldSettings.GameMode, Vector3.zero, Quaternion.identity);
     }
 
     // Load a new world

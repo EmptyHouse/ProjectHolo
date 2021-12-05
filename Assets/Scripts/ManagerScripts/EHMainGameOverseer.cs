@@ -56,12 +56,21 @@ public class EHMainGameOverseer : EHBaseGameMode
     public void LoadFromMatchConfig(EHMatchConfig gameConfig)
     {
         this.CachedGameConfig = gameConfig;
-        foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
+        EHSpawnPoint[] SpawnPoints = FindObjectsOfType<EHSpawnPoint>();
+        Dictionary<int, EHSpawnPoint> SpawnPointDictionary = new Dictionary<int, EHSpawnPoint>();
+        List<EHBaseController> PlayerControllers = new List<EHBaseController>();
+        foreach (EHSpawnPoint SpawnPoint in SpawnPoints)
+        {
+            SpawnPointDictionary.Add(SpawnPoint.PlayerControllerId, SpawnPoint);
+        }
+        foreach (FPlayerMatchConfig PlayerConfig in gameConfig.PlayerConfigs)
         {
             if (PlayerConfig.CharacterController != null)
             {
-                EHBaseController Controller = PlayerConfig.CharacterController;
-                TickableActorList.Add(PlayerConfig.CharacterController);
+                EHSpawnPoint CharacterSpawnPoint = SpawnPointDictionary[PlayerConfig.PlayerId];
+                EHBaseController Controller = Instantiate(PlayerConfig.CharacterController, CharacterSpawnPoint.transform.position, Quaternion.identity);
+                PlayerControllers.Add(Controller);
+                TickableActorList.Add(Controller);
                 EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(PlayerConfig.CharacterId);
                 if (CharacterData == null)
                 {
@@ -69,19 +78,17 @@ public class EHMainGameOverseer : EHBaseGameMode
                 }
                 EHPlayableCharacter Character = Instantiate(CharacterData.CharacterToLoad, Controller.transform.position, Quaternion.identity);
                 Character.PossessCharacter(Controller);
+                Character.GetComponent<EHMovementComponent>().IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
             }
         }
-        foreach (FPlayerGameConfig PlayerConfig in gameConfig.PlayerConfigs)
+        foreach (EHBaseController PlayerController in PlayerControllers)
         {
-            if (PlayerConfig.CharacterController != null)
+            if (PlayerController != null)
             {
-                TickableActorList.AddRange(PlayerConfig.CharacterController.CharacterToSpawn.GetAllTickComponents());
+                TickableActorList.AddRange(PlayerController.CharacterToSpawn.GetAllTickComponents());
             }
         }
     }
-
-    #region getter methodsw
-    #endregion getter methods
 }
 
 /// <summary>
@@ -93,17 +100,17 @@ public class EHMatchConfig
     // Id for the background world that will be loaded in
     public string WorldId;
     // Player configs will determin the characters being played
-    public FPlayerGameConfig[] PlayerConfigs;
+    public FPlayerMatchConfig[] PlayerConfigs;
     // Seed that will be use to generate random values during the match. Should be determined by the host
     public int RandomSeed;
 }
 
 // Contains all the information for a player entering a match
 [System.Serializable]
-public struct FPlayerGameConfig
+public struct FPlayerMatchConfig
 {
     public EHBaseController CharacterController;
-    public string PlayerId;
+    public int PlayerId;
     public string CharacterId;
     public int ColorPalette;
 }
@@ -112,5 +119,6 @@ public struct FPlayerGameConfig
 [System.Serializable]
 public struct FWorldSettings
 {
+    public EHBaseGameMode GameMode;
     public EHBaseHUD GameHUD;
 }

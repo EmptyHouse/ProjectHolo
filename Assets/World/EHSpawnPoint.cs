@@ -4,15 +4,13 @@ using UnityEngine;
 
 public class EHSpawnPoint : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public int PlayerControllerId;
+    public bool IsFacingLeft;
 
-    // Update is called once per frame
-    void Update()
+    #region monobehaivour methods
+    private void OnDrawGizmos()
     {
-        
+        EHDebug.DebugDrawFlag(transform.position, IsFacingLeft);
     }
+    #endregion monobehaviour methods
 }

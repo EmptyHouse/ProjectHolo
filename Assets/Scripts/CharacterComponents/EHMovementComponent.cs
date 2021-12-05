@@ -35,7 +35,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
 
     [SerializeField]
     private EHMovementState movementState = new EHMovementState();
-    private bool IsFacingLeft { get { return movementState.IsFacingLeft; } set { movementState.IsFacingLeft = value; } }
+    public bool IsFacingLeft { get { return movementState.IsFacingLeft; } set { movementState.IsFacingLeft = value; } }
 
     public float MaxWalkSpeed = 5;
     public float BackWalkSpeed = 3;
@@ -55,11 +55,11 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     private void Awake()
     {
         AssociatedCharacter = GetComponent<EHPlayableCharacter>();
-        SetIsFacingLeft(IsFacingLeft, true);
     }
     private void Start()
     {
         CachedPhysics = AssociatedCharacter.CharacterPhysics;
+        SetIsFacingLeft(IsFacingLeft, true);
     }
 
     private void OnValidate()

@@ -22,7 +22,7 @@ public static class EHDebug
 #endif
     }
 
-    public static void DebugDrawFlag(FVector2 OriginPosition, bool IsFacingRight = false)
+    public static void DebugDrawFlag(FVector2 OriginPosition, bool IsFacingLeft = false)
     {
 #if UNITY_EDITOR
         Vector3 VecOriginPoint = OriginPosition;
@@ -31,7 +31,7 @@ public static class EHDebug
         UnityEditor.Handles.DrawSolidDisc(OriginPosition, Vector3.forward, .10f);
         Vector3 TopPoint = VecOriginPoint + Vector3.up * SpawnPointHeight;
         Vector3 MidPoint = VecOriginPoint + Vector3.up * SpawnPointHeight / 2;
-        Vector3 RightPoint = (TopPoint + MidPoint) / 2 + ((IsFacingRight ? Vector3.left : Vector3.right) * SpawnPointHeight / 2);
+        Vector3 RightPoint = (TopPoint + MidPoint) / 2 + ((IsFacingLeft ? Vector3.left : Vector3.right) * SpawnPointHeight / 2);
         UnityEditor.Handles.DrawLine(VecOriginPoint, TopPoint);
         UnityEditor.Handles.DrawPolyLine(new Vector3[] { TopPoint, MidPoint, RightPoint, TopPoint });
 #endif

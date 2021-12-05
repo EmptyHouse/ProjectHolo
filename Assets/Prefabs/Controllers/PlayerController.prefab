@@ -45,8 +45,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CharacterToSpawn: {fileID: 0}
-  ButtonInputs: 100020004000800090006000f000
-  PlayerControllerMapping: {fileID: 11400000, guid: 07c2d4bfab6009b429d77309951d7665, type: 2}
 --- !u!114 &332160857
 MonoBehaviour:
   m_ObjectHideFlags: 0
