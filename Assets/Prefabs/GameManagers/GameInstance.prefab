@@ -43,3 +43,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2b6ffad40f540c48bec7178b30ea085, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  WorldSettings:
+    GameMode: {fileID: 0}
+    GameHUD: {fileID: 0}
+  DataTableManager:
+    CharacterDataTable: {fileID: 11400000, guid: 1137fe1ed9f654640bf3181a6df61995, type: 2}

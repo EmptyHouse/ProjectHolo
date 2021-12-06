@@ -22,10 +22,14 @@ public class EHMainGameOverseer : EHBaseGameMode
     #endregion game managers
 
     #region monobehaviour methods
+    protected void Awake()
+    {
+        LoadFromMatchConfig(DebugGameConfig);
+    }
+
     protected override void Start()
     {
         base.Start();
-        LoadFromMatchConfig(DebugGameConfig);
         InitializeManagers();
     }
 

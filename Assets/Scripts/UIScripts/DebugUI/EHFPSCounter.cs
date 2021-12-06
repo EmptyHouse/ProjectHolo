@@ -30,6 +30,6 @@ public class EHFPSCounter : MonoBehaviour
 
     private void SetTextFromCachedDeltaTime(float DeltaTime)
     {
-        FPSCounterText.text = (1f / DeltaTime / FrameAverageCount).ToString("0.00") + " FPS";
+        FPSCounterText.text = (1f / (DeltaTime / FrameAverageCount)).ToString("0.0") + " FPS";
     }
 }

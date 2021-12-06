@@ -59,10 +59,6 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     #region override methods
     protected virtual void Awake()
     {
-        if (CharacterToSpawn != null)
-        {
-            CharacterToSpawn.PossessCharacter(this);
-        }
     }
 
     public virtual void Tick()

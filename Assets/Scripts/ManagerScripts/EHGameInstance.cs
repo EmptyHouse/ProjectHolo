@@ -64,7 +64,8 @@ public class EHGameInstance : MonoBehaviour
     {
         if (instance != null && instance != this)
         {
-            Debug.LogWarning("There is already an instance of our game instance in the world. Destroying this instance");
+            //Debug.LogWarning("There is already an instance of our game instance in the world. Destroying this instance");
+            instance.InitializeFromWorldSettings(ref WorldSettings);
             Destroy(this.gameObject);
             return;
         }
@@ -100,8 +101,18 @@ public class EHGameInstance : MonoBehaviour
         {
             Destroy(GameHUD.gameObject);
         }
-        GameHUD = Instantiate(WorldSettings.GameHUD, Vector3.zero, Quaternion.identity);
-        GameMode = Instantiate(WorldSettings.GameMode, Vector3.zero, Quaternion.identity);
+        if (GameMode != null)
+        {
+            Destroy(GameMode.gameObject);
+        }
+        if (WorldSettings.GameHUD)
+        {
+            GameHUD = Instantiate(WorldSettings.GameHUD, Vector3.zero, Quaternion.identity);
+        }
+        if (WorldSettings.GameMode)
+        { 
+            GameMode = Instantiate(WorldSettings.GameMode, Vector3.zero, Quaternion.identity);
+        }
     }
 
     // Load a new world
