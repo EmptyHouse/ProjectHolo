@@ -7,6 +7,7 @@ using EmptyHouseGames.ProjectHolo.Core;
 public class EHMainGameOverseer : EHBaseGameMode
 {
     #region debug 
+    public EHBaseController ControllerPrefab;
     [SerializeField]
     private EHMatchConfig DebugGameConfig = new EHMatchConfig();
     #endregion debug
@@ -24,6 +25,8 @@ public class EHMainGameOverseer : EHBaseGameMode
     #region monobehaviour methods
     protected void Awake()
     {
+        DebugGameConfig.PlayerConfigs[Photon.Bolt.BoltNetwork.IsServer ? 1 : 0].CharacterController = ControllerPrefab;
+
         LoadFromMatchConfig(DebugGameConfig);
     }
 
@@ -74,6 +77,7 @@ public class EHMainGameOverseer : EHBaseGameMode
                 EHSpawnPoint CharacterSpawnPoint = SpawnPointDictionary[PlayerConfig.PlayerId];
                 EHBaseController Controller = Instantiate(PlayerConfig.CharacterController, CharacterSpawnPoint.transform.position, Quaternion.identity);
                 PlayerControllers.Add(Controller);
+                EHGameInstance.Instance.GameState.AddPlayerController(Controller);
                 TickableActorList.Add(Controller);
                 EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(PlayerConfig.CharacterId);
                 if (CharacterData == null)
@@ -103,20 +107,28 @@ public class EHMatchConfig
 {
     // Id for the background world that will be loaded in
     public string WorldId;
-    // Player configs will determin the characters being played
+    // The time for one round in our match to complete
+    public ushort MatchSeconds = 60;
+    // Number of rounds for a player to win
+    public int WinRounds;
+    // Player configs will determine the characters being played
     public FPlayerMatchConfig[] PlayerConfigs;
     // Seed that will be use to generate random values during the match. Should be determined by the host
-    public int RandomSeed;
+    public int MatchRandomSeed;
 }
 
 // Contains all the information for a player entering a match
 [System.Serializable]
 public struct FPlayerMatchConfig
 {
+    // The associated controller for a give player. Player, AI, Networked controller will be set here
     public EHBaseController CharacterController;
-    public int PlayerId;
+    // The player id or the player index. Player 1 will be 1, player 2 will be 2 etc.
+    public byte PlayerId;
+    // The string character id for the chosen character the player will use in the match=
     public string CharacterId;
-    public int ColorPalette;
+    // The player's selected color palette
+    public byte ColorPalette;
 }
 
 // The 

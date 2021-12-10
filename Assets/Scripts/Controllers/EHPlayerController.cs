@@ -43,6 +43,10 @@ public class EHPlayerController : EHBaseController
         EHDebugUI.Instance.PrintMessage(PlayerAxis.ToString());
         base.UpdateControllerState();
         DelayedInputBuffer.SetNextFrameInput(CachedButtonInput);
+        if (controllerState.WasButtonEvent())
+        {
+            EHNetworkController.Instance.SendPlayerInput(0, (ushort)controllerState.CurrentControllerState);
+        }
     }
     #endregion override methods
     private int GetAxisFromPlayerInput(float rawAxisValue)

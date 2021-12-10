@@ -51,6 +51,11 @@ public class EHGameState
         CurrentGameState = NewGameState;
     }
 
+    public void AddPlayerController(EHBaseController PlayerController)
+    {
+        PlayerControllers.Add(PlayerController);
+    }
+
     /// <summary>
     /// Returns the player controller at the specified index
     /// </summary>

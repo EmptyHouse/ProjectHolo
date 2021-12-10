@@ -102,8 +102,8 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     {
         controllerState.CurrentControllerState = EButtonInput.None;
     }
-
-    protected void SetCurrentInputState(EButtonInput ButtonInputState)
+    // make this protected again in the future
+    public void SetCurrentInputState(EButtonInput ButtonInputState)
     {
         controllerState.CurrentControllerState = ButtonInputState;
     }

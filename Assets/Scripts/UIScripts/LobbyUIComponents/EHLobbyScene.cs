@@ -14,26 +14,24 @@ public class EHLobbyScene : EHBaseScene
     {
         base.Awake();
         Lobby = GetComponent<EHLobby>();
-        Lobby.OnJoinLobbyEvent.AddListener(OnJoinLobbyEvent);
-        Lobby.OnConnectedEvent.AddListener(OnConnectedEvent);
-        Lobby.OnDisconnectedEvent.AddListener(OnDisconnectedEvent);
+        
     }
     #endregion monobehaviour methods
 
     #region input event methods
     public void OnCreateLobby()
     {
+        Lobby.CreateServer();
     }
 
     public void OnJoinLobby()
     {
-
+        Lobby.CreateClient();
     }
 
     public void OnQuickMatch()
     {
-        AssociatedHUD.PushScene(PopupSceneName);
-        Lobby.JoinRandomRoom();
+        
     }
     #endregion input event methods
 

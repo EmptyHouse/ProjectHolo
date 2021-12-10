@@ -7,10 +7,18 @@ using System.Threading.Tasks;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using Photon.Bolt.Matchmaking;
+using UnityEngine.InputSystem;
+using Photon.Bolt;
 
 namespace EmptyHouseGames.ProjectHolo.Networking
 {
+    public enum ENetworkedEvent : byte
+    {
+
+    }
+
+
     public enum EConnectionStatus
     {
         Connecting,
@@ -23,33 +31,31 @@ namespace EmptyHouseGames.ProjectHolo.Networking
 
     //}
 
-    public class EHNetworkManager : EHBaseGameManager
+    public class EHNetworkManager : MonoBehaviour
     {
+        public short ButtonInput;
 
-    }
-
-    public class NetworkHost : IDisposable
-    {
-        public void Dispose()
+        private void Awake()
         {
-            throw new NotImplementedException();
+            //PhotonNetwork.SerializationRate = 60;
         }
-    }
 
-    public interface INetworkServer : IDisposable
-    {
-    }
+        public void OnPhotonEventReceived()
+        {
 
-    public class NetworkClientPlayer
-    {
+        }
 
-    }
-
-    public class NetworkConnection
-    {
-        private readonly TaskCompletionSource<object> connectedTask;
-        public readonly int Id;
-        public EConnectionStatus ConnectionStatus { get; private set; }
+        private void Update()
+        {
+            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            {
+                ButtonInput++;
+            }
+            if (Keyboard.current.spaceKey.wasReleasedThisFrame)
+            {
+                ButtonInput++;
+            }
+        }
     }
 }
 

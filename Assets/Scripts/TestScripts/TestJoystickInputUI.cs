@@ -26,14 +26,14 @@ public class TestJoystickInputUI : MonoBehaviour
 
     private void UpdateInputs()
     {
-        for (int i = 0; i < ButtonInputs.Length; ++i)
-        {
-            KeyCode keyToCheck = (KeyCode)((int)KeyCode.JoystickButton0 + i);
-            ButtonInputs[i].color = Input.GetKey(keyToCheck) ? OnColor : OffColor;
-            if (Input.GetKeyDown(keyToCheck))
-            {
-                Debug.Log(keyToCheck);
-            }
-        }
+        //for (int i = 0; i < ButtonInputs.Length; ++i)
+        //{
+        //    KeyCode keyToCheck = (KeyCode)((int)KeyCode.JoystickButton0 + i);
+        //    ButtonInputs[i].color = Input.GetKey(keyToCheck) ? OnColor : OffColor;
+        //    if (Input.GetKeyDown(keyToCheck))
+        //    {
+        //        Debug.Log(keyToCheck);
+        //    }
+        //}
     }
 }

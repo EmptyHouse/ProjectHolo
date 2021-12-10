@@ -43,8 +43,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1eb6379f54ca19144a8c8e0be8b898cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ControllerPrefab: {fileID: 3683371233084558621, guid: 1e1ed7838c5c5694a9df4da075b1c290, type: 3}
   DebugGameConfig:
     WorldId: 
+    MatchSeconds: 60
+    WinRounds: 0
     PlayerConfigs:
     - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
       PlayerId: 1
@@ -54,4 +57,4 @@ MonoBehaviour:
       PlayerId: 2
       CharacterId: labrys
       ColorPalette: 0
-    RandomSeed: 0
+    MatchRandomSeed: 0
