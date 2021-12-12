@@ -26,26 +26,38 @@ public class EHButton : EHSelectableUI
     protected override void OnValidate()
     {
         SetButtonText(ButtonText);
-        UI_ButtonImage.color = DefaultColor;
+        if (UI_ButtonImage)
+        {
+            UI_ButtonImage.color = DefaultColor;
+        }
         base.OnValidate();
     }
     #endregion monobehaviour methods
     public void SetButtonText(string ButtonText)
     {
-        this.ButtonText = ButtonText;
-        UI_ButtonText.text = ButtonText;
+        if (UI_ButtonText)
+        {
+            this.ButtonText = ButtonText;
+            UI_ButtonText.text = ButtonText;
+        }
     }
 
     public override void OnSelected()
     {
         ButtonHeld = false;
-        UI_ButtonImage.color = SelectedColor;
+        if (UI_ButtonImage)
+        {
+            UI_ButtonImage.color = SelectedColor;
+        }
     }
 
     public override void OnDeselected()
     {
         ButtonHeld = false;
-        UI_ButtonImage.color = DefaultColor;
+        if (UI_ButtonImage)
+        {
+            UI_ButtonImage.color = DefaultColor;
+        }
     }
 
     public override void OnPressed()
@@ -57,6 +69,9 @@ public class EHButton : EHSelectableUI
     public override void SetDisabled(bool IsDisabled)
     {
         base.SetDisabled(IsDisabled);
-        UI_ButtonImage.color = IsDisabled ? DisabledColor : DefaultColor;
+        if (UI_ButtonImage)
+        {
+            UI_ButtonImage.color = IsDisabled ? DisabledColor : DefaultColor;
+        }
     }
 }

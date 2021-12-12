@@ -22,4 +22,5 @@ public class EHCharacterData  : EHTableRow
     public string CharacterName;
     public EHPlayableCharacter CharacterToLoad;
     public EHCharacterAttackTable CharacterAttackTable;
+    public Sprite CharacterIcon;
 }

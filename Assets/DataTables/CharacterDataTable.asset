@@ -17,7 +17,9 @@ MonoBehaviour:
     CharacterName: Labrys
     CharacterToLoad: {fileID: 340745638387294851, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: a58afa1ee4b70f149ad967ac076a9fe8, type: 2}
+    CharacterIcon: {fileID: 7377901127976686782, guid: d4e5728892fc39d43a91edc578d0f673, type: 3}
   - Id: yukari
     CharacterName: Yukari
     CharacterToLoad: {fileID: 4829864846427242467, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: 1467c89acc698ad4f8ed5cd3d29717a3, type: 2}
+    CharacterIcon: {fileID: 5247499845737297813, guid: 75a23ece72dee95468a2af316373e7d7, type: 3}

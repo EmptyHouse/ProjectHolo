@@ -1,0 +1,51 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class EHCharacterIcon : EHButton
+{
+    [Header("UI Elements")]
+    [SerializeField]
+    private Image Image_CharacterPortrait;
+    [SerializeField]
+    private Image Image_Highlight;
+
+    public string CharacterId;
+    public EHCharacterData CachedCharacterData { get; private set; }
+
+    #region monobehaviour methods
+    protected void Start()
+    {
+        if (!string.IsNullOrEmpty(CharacterId))
+        {
+            UpdateCharacterData(CharacterId);
+        }
+    }
+    #endregion monobehaviour methods
+
+    #region override methods
+    public override void OnSelected()
+    {
+        Image_Highlight.gameObject.SetActive(true);
+    }
+
+    public override void OnDeselected()
+    {
+        Image_Highlight.gameObject.SetActive(false);
+    }
+    #endregion override methods
+    
+    public void UpdateCharacterData(string CharacterId)
+    {
+        if (EHGameInstance.Instance)
+        {
+            if (EHGameInstance.Instance.DataTableManager != null)
+            {
+                CachedCharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
+                if (CachedCharacterData != null)
+                {
+                    Image_CharacterPortrait.sprite = CachedCharacterData.CharacterIcon;
+                }
+            }
+        }
+    }
+}

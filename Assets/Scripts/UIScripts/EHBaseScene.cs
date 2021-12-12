@@ -22,6 +22,7 @@ public class EHBaseScene : MonoBehaviour
         AssociatedHUD = GetComponentInParent<EHBaseHUD>();
         AssociatedHUD.OnDirectionalInput += OnDirectionalInput;
         AssociatedHUD.OnSubmitPressed += SubmitPressed;
+        DeselectAllElements();
         SelectUIElement(0);
     }
     #endregion monobehaviour methods
@@ -67,7 +68,7 @@ public class EHBaseScene : MonoBehaviour
         return AssociatedHUD.IsSceneInStack(this);
     }
     #endregion scene methods
-    protected void SelectUIElement(int SelectableIndex)
+    protected virtual void SelectUIElement(int SelectableIndex)
     {
         if (SelectableUIList.Count == 0) return;
         int AdjustedIndex = (SelectableIndex + SelectableUIList.Count) % SelectableUIList.Count;
