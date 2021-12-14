@@ -47,7 +47,7 @@ MonoBehaviour:
   DebugGameConfig:
     WorldId: 
     MatchSeconds: 60
-    WinRounds: 0
+    WinRounds: 2
     PlayerConfigs:
     - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
       PlayerId: 1

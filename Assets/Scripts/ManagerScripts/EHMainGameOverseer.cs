@@ -7,9 +7,8 @@ using EmptyHouseGames.ProjectHolo.Core;
 public class EHMainGameOverseer : EHBaseGameMode
 {
     #region debug 
-    public EHBaseController ControllerPrefab;
     [SerializeField]
-    private EHMatchConfig DebugGameConfig = new EHMatchConfig();
+    protected EHMatchConfig DebugGameConfig = new EHMatchConfig();
     #endregion debug
 
     #region member variables
@@ -23,10 +22,8 @@ public class EHMainGameOverseer : EHBaseGameMode
     #endregion game managers
 
     #region monobehaviour methods
-    protected void Awake()
+    protected virtual void Awake()
     {
-        DebugGameConfig.PlayerConfigs[Photon.Bolt.BoltNetwork.IsServer ? 1 : 0].CharacterController = ControllerPrefab;
-
         LoadFromMatchConfig(DebugGameConfig);
     }
 

@@ -26,7 +26,7 @@ public class EHGameState
 
     public EMatchState CurrentGameState { get; private set; } = EMatchState.EndRound;
 
-    public void Initialize()
+    public virtual void Initialize()
     {
 
     }

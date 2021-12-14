@@ -1,61 +1,65 @@
-using HouraiTeahouse.Attributes;
-using HouraiTeahouse.Networking;
-using HouraiTeahouse.FantasyCrescendo;
-
-using System;
-using System.Threading.Tasks;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using Photon.Bolt.Matchmaking;
-using UnityEngine.InputSystem;
 using Photon.Bolt;
+using UnityEngine;
+using UnityEngine.Events;
+using EmptyHouseGames.ProjectHolo.Core;
 
-namespace EmptyHouseGames.ProjectHolo.Networking
+
+namespace EmptyHouseGames.ProjectHolo.Network
 {
-    public enum ENetworkedEvent : byte
-    {
-
-    }
-
-
     public enum EConnectionStatus
     {
-        Connecting,
+        Waiting,
         Connected,
         Disconnected,
     }
 
-    //public struct ConnectionStats : Imer<ConnectionStats>
-    //{
-
-    //}
-
-    public class EHNetworkManager : MonoBehaviour
+    public class EHNetworkManager : GlobalEventListener
     {
-        public short ButtonInput;
+        public static EHNetworkManager Instance
+        {
+            get
+            {
+                return instance;
+            }
+        }
+
+        #region manager events
+        public UnityAction<EConnectionStatus> OnConnectionUpdate;
+        #endregion manager events
+        private static EHNetworkManager instance;
+        private byte playerId;
 
         private void Awake()
         {
-            //PhotonNetwork.SerializationRate = 60;
+            instance = this;
+            playerId = (byte)(BoltNetwork.IsServer ? 0 : 1);
         }
-
-        public void OnPhotonEventReceived()
+        #region override methods
+        public override void OnEvent(PlayerInputEvent evnt)
         {
+            Debug.LogWarning("PlayerInput: " + evnt.Input + "  PlayerId: " + evnt.PlayerId);
+            if (evnt.PlayerId != this.playerId)
+            {
+                EHGameInstance.Instance.GameState.PlayerControllers[evnt.PlayerId].SetCurrentInputState((EHBaseController.EButtonInput)evnt.Input);
+            }
 
         }
 
-        private void Update()
+        public void SendPlayerInput(byte PlayerId, ushort ButtonInput)
         {
-            if (Keyboard.current.spaceKey.wasPressedThisFrame)
-            {
-                ButtonInput++;
-            }
-            if (Keyboard.current.spaceKey.wasReleasedThisFrame)
-            {
-                ButtonInput++;
-            }
+            PlayerInputEvent playerInput = PlayerInputEvent.Create(GlobalTargets.Everyone);
+            playerInput.Input = ButtonInput;
+            playerInput.PlayerId = this.playerId;
+            playerInput.Send();
         }
+        #endregion override methods
+    }
+
+    public struct FNetworkedControlState
+    {
+        public byte PlayerId;
+        public ushort Frame;
+        public ushort InputState;
     }
 }
 

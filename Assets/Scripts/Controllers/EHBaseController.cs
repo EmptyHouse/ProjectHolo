@@ -108,6 +108,21 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         controllerState.CurrentControllerState = ButtonInputState;
     }
 
+    /// <summary>
+    /// Returning true means that the buttoninput changed this frame. Returns the current Button Input State.
+    /// </summary>
+    /// <param name="ButtonInput"></param>
+    /// <returns></returns>
+    public bool GetUpdatedButtonInput(ref EButtonInput ButtonInput)
+    {
+        ButtonInput = controllerState.CurrentControllerState;
+        if (controllerState.WasButtonEvent())
+        {
+            return true;
+        }
+        return false;
+    }
+
     #region getter methods
     // Returns true if the button was pressed this frame. False all other frames even if currently held
     public bool GetButtonDown(EButtonInput ButtonInput)

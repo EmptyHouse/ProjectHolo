@@ -95,6 +95,12 @@ public class EHGameInstance : MonoBehaviour
         this.GameConfig = gameConfig;
     }
 
+    public void SetGameState(EHGameState GameState)
+    {
+        this.GameState = GameState;
+        this.GameState.Initialize();
+    }
+
     public void InitializeFromWorldSettings(ref FWorldSettings WorldSettings)
     {
         if (GameHUD != null)
