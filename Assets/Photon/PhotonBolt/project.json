@@ -6,203 +6,6 @@
       "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
       "Properties": [
         {
-          "Name": "Message",
-          "Enabled": true,
-          "Expanded": true,
-          "Comment": "",
-          "PropertyType": {
-            "$type": "Photon.Bolt.Compiler.PropertyTypeString, bolt.compiler",
-            "MaxLength": 64,
-            "Encoding": 1
-          },
-          "AssetSettings": {
-            "$type": "Photon.Bolt.Compiler.PropertyEventSettings, bolt.compiler"
-          }
-        },
-        {
-          "Name": "NetworkId",
-          "Enabled": true,
-          "Comment": "",
-          "PropertyType": {
-            "$type": "Photon.Bolt.Compiler.PropertyTypeNetworkId, bolt.compiler"
-          },
-          "AssetSettings": {
-            "$type": "Photon.Bolt.Compiler.PropertyEventSettings, bolt.compiler"
-          }
-        }
-      ],
-      "Name": "LogEvent",
-      "Guid": "010f4a6f-f158-45b4-a28e-a5e85b4ee04d",
-      "Comment": "\t\t",
-      "Groups": [
-        "samples"
-      ]
-    },
-    {
-      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
-      "Properties": [
-        {
-          "Name": "Time",
-          "Enabled": true,
-          "Expanded": true,
-          "ReplicationMode": 1,
-          "Priority": 1,
-          "PropertyType": {
-            "$type": "Photon.Bolt.Compiler.PropertyTypeInteger, bolt.compiler",
-            "MaxValue": 255
-          },
-          "AssetSettings": {
-            "$type": "Photon.Bolt.Compiler.PropertyEventSettings, bolt.compiler"
-          }
-        }
-      ],
-      "Name": "LobbyCountdown",
-      "Guid": "aaf1dcec-7cca-4b38-a9a9-f6140d8ee0c7",
-      "Groups": [
-        "samples"
-      ]
-    },
-    {
-      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
-      "Properties": [],
-      "Name": "LobbyPlayerKick",
-      "Guid": "a812faeb-a700-4c06-b2e7-2f3d3864b084",
-      "Groups": [
-        "samples"
-      ]
-    },
-    {
-      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
-      "Properties": [
-        {
-          "Name": "FlashColor",
-          "Enabled": true,
-          "Expanded": true,
-          "ReplicationMode": 1,
-          "Priority": 1,
-          "PropertyType": {
-            "$type": "Photon.Bolt.Compiler.PropertyTypeColor, bolt.compiler"
-          },
-          "AssetSettings": {
-            "$type": "Photon.Bolt.Compiler.PropertyEventSettings, bolt.compiler"
-          }
-        }
-      ],
-      "EntitySenders": 1,
-      "GlobalSenders": 3,
-      "Name": "FlashColorEvent",
-      "Guid": "c4181506-e273-4806-a7af-46db91ce6f59",
-      "Groups": [
-        "samples"
-      ]
-    },
-    {
-      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
-      "Properties": [
-        {
-          "Name": "SceneName",
-          "Enabled": true,
-          "Expanded": true,
-          "ReplicationMode": 1,
-          "Priority": 1,
-          "PropertyType": {
-            "$type": "Photon.Bolt.Compiler.PropertyTypeString, bolt.compiler",
-            "MaxLength": 1
-          },
-          "AssetSettings": {
-            "$type": "Photon.Bolt.Compiler.PropertyEventSettings, bolt.compiler"
-          }
-        },
-        {
-          "Name": "Load",
-          "Enabled": true,
-          "Expanded": true,
-          "ReplicationMode": 1,
-          "Priority": 1,
-          "PropertyType": {
-            "$type": "Photon.Bolt.Compiler.PropertyTypeBool, bolt.compiler"
-          },
-          "AssetSettings": {
-            "$type": "Photon.Bolt.Compiler.PropertyEventSettings, bolt.compiler"
-          }
-        }
-      ],
-      "EntitySenders": 3,
-      "GlobalSenders": 1,
-      "Name": "LoadSceneRequest",
-      "Guid": "36169eee-160a-4fc8-ab66-d48ca5ce69e4",
-      "Groups": [
-        "samples"
-      ]
-    },
-    {
-      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
-      "Properties": [
-        {
-          "Name": "SceneName",
-          "Enabled": true,
-          "Expanded": true,
-          "ReplicationMode": 1,
-          "Priority": 1,
-          "PropertyType": {
-            "$type": "Photon.Bolt.Compiler.PropertyTypeString, bolt.compiler",
-            "MaxLength": 1
-          },
-          "AssetSettings": {
-            "$type": "Photon.Bolt.Compiler.PropertyEventSettings, bolt.compiler"
-          }
-        },
-        {
-          "Name": "Load",
-          "Enabled": true,
-          "Expanded": true,
-          "ReplicationMode": 1,
-          "Priority": 1,
-          "PropertyType": {
-            "$type": "Photon.Bolt.Compiler.PropertyTypeBool, bolt.compiler"
-          },
-          "AssetSettings": {
-            "$type": "Photon.Bolt.Compiler.PropertyEventSettings, bolt.compiler"
-          }
-        }
-      ],
-      "EntitySenders": 3,
-      "GlobalSenders": 2,
-      "Name": "LoadSceneResponse",
-      "Guid": "df992151-1558-4db1-839d-16617562fa66",
-      "Groups": [
-        "samples"
-      ]
-    },
-    {
-      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
-      "Properties": [
-        {
-          "Name": "HitData",
-          "Enabled": true,
-          "Expanded": true,
-          "ReplicationMode": 1,
-          "Priority": 1,
-          "PropertyType": {
-            "$type": "Photon.Bolt.Compiler.PropertyTypeProtocolToken, bolt.compiler"
-          },
-          "AssetSettings": {
-            "$type": "Photon.Bolt.Compiler.PropertyEventSettings, bolt.compiler"
-          }
-        }
-      ],
-      "EntitySenders": 3,
-      "GlobalSenders": 1,
-      "Name": "MoveAndShootHitEvent",
-      "Guid": "0c48c343-311d-4fa7-a3e1-e40100f66780",
-      "Groups": [
-        "samples"
-      ]
-    },
-    {
-      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
-      "Properties": [
-        {
           "Name": "PlayerId",
           "Enabled": true,
           "Expanded": true,
@@ -251,6 +54,34 @@
       "EntitySenders": 3,
       "Name": "PlayerInputEvent",
       "Guid": "fe677892-54f7-4381-bec5-cec573dfd74e",
+      "Groups": []
+    },
+    {
+      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
+      "Properties": [],
+      "Name": "InputAck",
+      "Guid": "6b9acd0b-6308-459b-bc67-76c65c258955",
+      "Groups": []
+    },
+    {
+      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
+      "Properties": [],
+      "Name": "KeepAlive",
+      "Guid": "e4a01f3b-b276-4b2b-a9cb-4d3943f6386f",
+      "Groups": []
+    },
+    {
+      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
+      "Properties": [],
+      "Name": "SyncEvent",
+      "Guid": "e9cd66f7-dadb-461b-a46b-ff0404477a44",
+      "Groups": []
+    },
+    {
+      "$type": "Photon.Bolt.Compiler.EventDefinition, bolt.compiler",
+      "Properties": [],
+      "Name": "SyncReply",
+      "Guid": "8f91f85c-45d7-4455-a658-43a1bcd8b59f",
       "Groups": []
     }
   ],

@@ -8,7 +8,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
     {
 
 
-        public EConnectionStatus ConnectionState { get; private set; } = EConnectionStatus.Waiting;
+        public EConnectionStatus ConnectionState { get; private set; } = EConnectionStatus.Disconnected;
 
         public override void Initialize()
         {
@@ -19,6 +19,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private void OnConnectionUpdated(EConnectionStatus ConnectionStatus)
         {
             this.ConnectionState = ConnectionStatus;
+        }
+
+        public bool IsConnected()
+        {
+            return ConnectionState == EConnectionStatus.Running;
         }
     }
 }

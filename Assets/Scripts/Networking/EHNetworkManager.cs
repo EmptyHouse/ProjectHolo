@@ -8,10 +8,13 @@ namespace EmptyHouseGames.ProjectHolo.Network
 {
     public enum EConnectionStatus
     {
-        Waiting,
-        Connected,
+        Syncing,
+        Synchoronized,
+        Running,
         Disconnected,
     }
+
+    
 
     public class EHNetworkManager : GlobalEventListener
     {
@@ -29,12 +32,16 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private static EHNetworkManager instance;
         private byte playerId;
 
+        // Network Manager State
+        private EConnectionStatus CurrentConnection;
+
+
         private void Awake()
         {
             instance = this;
             playerId = (byte)(BoltNetwork.IsServer ? 0 : 1);
         }
-        #region override methods
+        #region event methods
         public override void OnEvent(PlayerInputEvent evnt)
         {
             Debug.LogWarning("PlayerInput: " + evnt.Input + "  PlayerId: " + evnt.PlayerId);
@@ -45,6 +52,28 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         }
 
+        public override void OnEvent(InputAck evnt)
+        {
+            base.OnEvent(evnt);
+        }
+
+        public override void OnEvent(SyncEvent evnt)
+        {
+            base.OnEvent(evnt);
+        }
+
+        public override void OnEvent(SyncReply evnt)
+        {
+            base.OnEvent(evnt);
+        }
+
+        public override void OnEvent(KeepAlive evnt)
+        {
+            base.OnEvent(evnt);
+        }
+        #endregion event methods
+
+        #region send events
         public void SendPlayerInput(byte PlayerId, ushort ButtonInput)
         {
             PlayerInputEvent playerInput = PlayerInputEvent.Create(GlobalTargets.Everyone);
@@ -52,7 +81,17 @@ namespace EmptyHouseGames.ProjectHolo.Network
             playerInput.PlayerId = this.playerId;
             playerInput.Send();
         }
-        #endregion override methods
+
+        public void SendInputAckI()
+        {
+
+        }
+
+        public void SendSyncRequest()
+        {
+
+        }
+        #endregion send events
     }
 
     public struct FNetworkedControlState
