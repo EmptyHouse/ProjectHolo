@@ -85,11 +85,10 @@ public class EHBaseScene : MonoBehaviour
 
     protected void DeselectAllElements()
     {
-        if (CurrentSelectableIndex >= 0 && SelectableUIList.Count > 0)
+        foreach (EHSelectableUI SelectableUI in SelectableUIList)
         {
-            SelectableUIList[CurrentSelectableIndex].OnDeselected();
+            SelectableUI.OnDeselected();
         }
-        CurrentSelectableIndex = -1;
     }
 
     private void SubmitPressed()

@@ -92,7 +92,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5226235860019305260}
   - component: {fileID: 5467855723955510053}
-  - component: {fileID: 5777135025388410337}
   - component: {fileID: 8747203094179577188}
   m_Layer: 0
   m_Name: PreviewCharacter
@@ -126,7 +125,7 @@ Animator:
   m_GameObject: {fileID: 8458906829300142847}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 92d897c422de63240a2d5c396cb1ac15, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -135,21 +134,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!111 &5777135025388410337
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8458906829300142847}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 0}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!114 &8747203094179577188
 MonoBehaviour:
   m_ObjectHideFlags: 0

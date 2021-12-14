@@ -4,11 +4,12 @@ using UnityEngine;
 
 public class EHCharacterSelectScene : EHBaseScene
 {
-    public List<EHCharacterPreview> CharacterPreviewList = new List<EHCharacterPreview>();
+    private List<EHCharacterPreview> CharacterPreviewList = new List<EHCharacterPreview>();
 
     #region monobehaviour methods
     protected override void Awake()
     {
+        base.Awake();
         EHCharacterPreview[] WorldCharacterPreviews = GameObject.FindObjectsOfType<EHCharacterPreview>();
         if (WorldCharacterPreviews.Length != 0)
         {
@@ -18,7 +19,6 @@ public class EHCharacterSelectScene : EHBaseScene
         {
             Debug.LogWarning("Debug Preview Actors NOT Found");
         }
-        base.Awake();
     }
     #endregion monobehaviour methods
 
