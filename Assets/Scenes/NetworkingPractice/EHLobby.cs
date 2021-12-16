@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UdpKit.Platform;
 using UnityEngine.InputSystem;
-
+using EmptyHouseGames.ProjectHolo.Network;
 public class EHLobby : GlobalEventListener
 {
     public SceneField SceneToLoad;
@@ -163,7 +163,7 @@ public class EHLobby : GlobalEventListener
     #region monobehaviourPunCallbacks Callbacks
     public override void BoltStartBegin()
     {
-        base.BoltStartBegin();
+        EHNetworkManager.InitializeInputChannel();
     }
 
     public override void BoltStartDone()

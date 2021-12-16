@@ -32,17 +32,17 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     }
 
     [System.Flags]
-    public enum EButtonInput : ushort
+    public enum EButtonInput : byte
     {
-        None = 0x0000,
-        Up = 0x0001,
-        Down = 0x0002,
-        Left = 0x0004,
-        Right = 0x0008,
-        Light = 0x0010,
-        Medium = 0x0020,
-        Heavy = 0x0040,
-        Special = 0x0080,
+        None = 0x00,
+        Up = 0x01,
+        Down = 0x02,
+        Left = 0x04,
+        Right = 0x08,
+        Light = 0x10,
+        Medium = 0x20,
+        Heavy = 0x40,
+        Special = 0x80,
     }
 
     #region members
@@ -113,7 +113,7 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     /// </summary>
     /// <param name="ButtonInput"></param>
     /// <returns></returns>
-    public bool GetUpdatedButtonInput(ref EButtonInput ButtonInput)
+    public bool GetUpdatedButtonInput(out EButtonInput ButtonInput)
     {
         ButtonInput = controllerState.CurrentControllerState;
         if (controllerState.WasButtonEvent())

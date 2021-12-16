@@ -21,7 +21,14 @@ public class EHGameState
 
     public List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
     public List<EHBaseController> PlayerControllers = new List<EHBaseController>();
-    public int TicksRemaining { get; private set; } = TotalSecondsInMatch * TicksPerSecond;
+    public ushort TicksRemaining 
+    { get
+        {
+            return (ushort)(TotalTicksForMatch - CurrentFrame);
+        }
+    }
+    public ushort CurrentFrame { get; private set; }
+    public ushort TotalTicksForMatch { get; private set; } = TotalSecondsInMatch * TicksPerSecond;
     public int TotalRoundsToWin { get; private set; } = 3;
 
     public EMatchState CurrentGameState { get; private set; } = EMatchState.EndRound;
@@ -33,7 +40,7 @@ public class EHGameState
     #region override methods
     public void UpdateGameState()
     {
-        --TicksRemaining;
+        ++CurrentFrame;
         if (TicksRemaining <= 0)
         {
 

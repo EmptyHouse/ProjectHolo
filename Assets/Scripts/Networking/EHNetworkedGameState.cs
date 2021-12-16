@@ -6,8 +6,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
 {
     public class EHNetworkedGameState : EHGameState
     {
-
-
         public EConnectionStatus ConnectionState { get; private set; } = EConnectionStatus.Disconnected;
 
         public override void Initialize()

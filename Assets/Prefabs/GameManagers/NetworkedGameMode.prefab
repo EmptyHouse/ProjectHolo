@@ -43,7 +43,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad439a68e0b0fe9439e636f7316f1464, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ControllerPrefab: {fileID: 3683371233084558621, guid: 1e1ed7838c5c5694a9df4da075b1c290, type: 3}
   DebugGameConfig:
     WorldId: 
     MatchSeconds: 60
@@ -58,3 +57,4 @@ MonoBehaviour:
       CharacterId: yukari
       ColorPalette: 0
     MatchRandomSeed: 0
+  ControllerPrefab: {fileID: 3683371233084558621, guid: 1e1ed7838c5c5694a9df4da075b1c290, type: 3}

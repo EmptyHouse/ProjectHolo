@@ -56,4 +56,23 @@ public static class EHDebug
     {
 
     }
+
+    public static void DebugPrintByteArray(byte[] Data, bool DisplayHex = false)
+    {
+        string ByteDataString = "[";
+        if (Data == null)
+        {
+            Debug.Log("NULL BYTE ARRAY");
+        }
+        for (int i = 0; i < Data.Length - 1; ++i)
+        {
+            ByteDataString += Data[i].ToString() + ", ";
+        }
+        if (Data.Length > 0)
+        {
+            ByteDataString += Data[Data.Length - 1].ToString();
+        }
+        ByteDataString += "]";
+        Debug.Log(ByteDataString);
+    }
 }

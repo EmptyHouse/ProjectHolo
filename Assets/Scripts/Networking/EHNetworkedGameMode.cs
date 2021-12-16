@@ -10,15 +10,18 @@ namespace EmptyHouseGames.ProjectHolo.Network
     {
         public EHBaseController ControllerPrefab;
         private EHNetworkedGameState NetworkedGameState;
+        private byte CachedPlayerId;
 
         #region monobehaviour methods
         protected override void Awake()
         {
+
             // Swap controller for networked controls. Need a more elegant way to do this later....
+            CachedPlayerId = (byte)(Photon.Bolt.BoltNetwork.IsServer ? 0 : 1);
+
             DebugGameConfig.PlayerConfigs[Photon.Bolt.BoltNetwork.IsServer ? 1 : 0].CharacterController = ControllerPrefab;
             NetworkedGameState = new EHNetworkedGameState();
             EHGameInstance.Instance.SetGameState(NetworkedGameState);
-
             base.Awake();
         }
 
@@ -27,6 +30,10 @@ namespace EmptyHouseGames.ProjectHolo.Network
             if (NetworkedGameState.IsConnected())
             {
                 base.Update();
+                // NEED TO FIX THIS
+                EHPlayerController playerController = (EHPlayerController)EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(CachedPlayerId);
+                playerController.GetUpdatedButtonInput(out EHBaseController.EButtonInput ButtonInput);
+                EHNetworkManager.Instance.SendPlayerInput(CachedPlayerId, (byte)ButtonInput);
             }
         }
         #endregion monobehaviour methods
