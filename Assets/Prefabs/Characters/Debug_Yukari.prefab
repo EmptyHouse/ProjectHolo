@@ -117,7 +117,7 @@ Transform:
   m_GameObject: {fileID: 1081429555237270971}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.5, y: 0, z: -2.7666783}
-  m_LocalScale: {x: -1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 1081429554301860643}
   - {fileID: 6353844427402936127}
@@ -164,7 +164,7 @@ MonoBehaviour:
   AnimHorizontalSpeed: 0
   AnimVerticalSpeed: 0
   movementState:
-    IsFacingLeft: 1
+    IsFacingLeft: 0
   MaxWalkSpeed: 3.75
   BackWalkSpeed: 3
   MaxRunSpeed: 10
@@ -186,14 +186,14 @@ MonoBehaviour:
   boxColliderState:
     BoxRect:
       RectPosition:
-        X: 1.9
+        X: 2.9
         Y: 0
       RectSize:
         X: 1.2
         Y: 3.7
     PreviousRect:
       RectPosition:
-        X: 1.9
+        X: 2.9
         Y: 0
       RectSize:
         X: 1.2
@@ -376,10 +376,10 @@ MonoBehaviour:
   HitboxState:
     HitboxRect:
       RectPosition:
-        X: 3
-        Y: -0.5
+        X: 2.389875
+        Y: 1.8169999
       RectSize:
-        X: 1
+        X: 1.5562501
         Y: 1
     HitboxPosition:
       X: 0
@@ -731,7 +731,7 @@ MonoBehaviour:
   HitboxState:
     HitboxRect:
       RectPosition:
-        X: 1.9699999
+        X: 2.75
         Y: 0
       RectSize:
         X: 1.28
