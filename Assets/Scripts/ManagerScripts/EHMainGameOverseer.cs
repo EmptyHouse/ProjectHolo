@@ -1,8 +1,8 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 using EmptyHouseGames.ProjectHolo.Core;
+using UnityEngine.InputSystem;
 
 public class EHMainGameOverseer : EHBaseGameMode
 {
@@ -35,6 +35,15 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     protected override void Update()
     {
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            SaveGameState();
+        }
+        if (Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            ReloadGameState();
+        }
+
         UpdateGameFrame();
     }
 
@@ -51,10 +60,11 @@ public class EHMainGameOverseer : EHBaseGameMode
     }
     #endregion monobehaviour methods
 
-    private void InitializeManagers()
+    protected virtual void InitializeManagers()
     {
         GameStateManager = new EHGameSerializationManager();
         GameStateManager.Initialize();
+        SerializationManager.Initialize();
     }
 
     public void LoadFromMatchConfig(EHMatchConfig gameConfig)
@@ -94,6 +104,23 @@ public class EHMainGameOverseer : EHBaseGameMode
             }
         }
     }
+
+    #region debug methods
+    EHGameSerializationManager SerializationManager = new EHGameSerializationManager();
+    private void SaveGameState()
+    {
+        SerializationManager.ClearStatesAtFrame(GameState.CurrentFrame);
+        SerializationManager.SaveGameState();
+        EHDebugUI.Instance.PrintMessage("Game Saved", 3);
+    }
+
+    private void ReloadGameState()
+    {
+        SerializationManager.ReloadLastSavedGameState();
+        SaveGameState();//
+        EHDebugUI.Instance.PrintMessage("Game Reloaded", 3);
+    }
+    #endregion debug methods
 }
 
 /// <summary>

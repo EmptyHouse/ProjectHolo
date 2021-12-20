@@ -10,7 +10,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
     {
         public EHBaseController ControllerPrefab;
         private EHNetworkedGameState NetworkedGameState;
+        private EHGameSerializationManager SerializationManager;
         private byte CachedPlayerId;
+        private List<FNetworkInput>[] FrameInputsByPlayerId = new List<FNetworkInput>[2];
 
         #region monobehaviour methods
         protected override void Awake()
@@ -29,6 +31,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
         {
             if (NetworkedGameState.IsConnected())
             {
+                // Save Our Game state each frame before applying our input
+                SerializationManager.SaveGameState();
                 base.Update();
                 // NEED TO FIX THIS
                 EHPlayerController playerController = (EHPlayerController)EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(CachedPlayerId);
@@ -38,6 +42,24 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
         #endregion monobehaviour methods
 
+        #region rollback functions
+        public void ValidateRollBackInputs()
+        {
+
+        }
+
+        public void RollBackFromFrame(ushort Frame)
+        {
+
+        }
+        #endregion rollback functions
+
+        protected override void InitializeManagers()
+        {
+            base.InitializeManagers();
+            SerializationManager = new EHGameSerializationManager();
+            SerializationManager.Initialize();
+        }
     }
 }
 

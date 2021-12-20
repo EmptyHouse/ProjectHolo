@@ -17,7 +17,7 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     private class EHCharacterAnimatorState : EHStateHolder
     {
         public float ScaledTime = 1;
-        public float FrameTime = 0;
+        public int FrameTime = 0;
         public int AnimationClipID = 0;
 
         // May rethink this. Potentially want to add a Parameter class that holds these values so we only have one dictionary
@@ -71,7 +71,8 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     {
         AnimatorStateInfo stateInfo = CharacterAnimator.GetCurrentAnimatorStateInfo(0);
         animatorState.AnimationClipID = stateInfo.fullPathHash;
-        animatorState.FrameTime = stateInfo.normalizedTime;
+        animatorState.FrameTime = Mathf.RoundToInt(stateInfo.normalizedTime * stateInfo.length / EHTime.FixedDeltaTime);
+
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
         {
             switch (parameter.type)
@@ -94,7 +95,12 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
         animatorState = (EHCharacterAnimatorState) ReloadedState;
-        CharacterAnimator.Play(animatorState.AnimationClipID, 0, animatorState.FrameTime);
+        CharacterAnimator.Play(animatorState.AnimationClipID, 0, 0);
+        CharacterAnimator.Update(0);
+        for (int i = 0; i < animatorState.FrameTime; ++i)
+        {
+            CharacterAnimator.Update(EHTime.FixedDeltaTime);
+        }
 
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
         {

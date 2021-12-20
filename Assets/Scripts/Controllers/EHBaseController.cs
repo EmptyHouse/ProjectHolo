@@ -50,12 +50,14 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     protected EHControllerState controllerState = new EHControllerState();
     protected List<EButtonInput> InputHistory = new List<EButtonInput>();
     #endregion members
+
     #region events
     // Event triggered whenever a button down event occurs
     public UnityAction<EButtonInput> OnButtonPressedEvent;
     // Event triggered whenever a button released event occurs
     public UnityAction<EButtonInput> OnButtonReleasedEvent;
     #endregion events
+
     #region override methods
     protected virtual void Awake()
     {

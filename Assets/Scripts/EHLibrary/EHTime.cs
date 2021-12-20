@@ -16,7 +16,7 @@ public static class EHTime
             CachedDeltaTime = CachedTimeScale * FixedDeltaTime;
         } }
     public static float DeltaTime { get { return CachedDeltaTime; } }
-    private const float FixedDeltaTime = 1f / DesiredFrameRate;
+    public const float FixedDeltaTime = 1f / DesiredFrameRate;
     private static float CachedTimeScale = 1;
     private static float CachedDeltaTime = CachedTimeScale * FixedDeltaTime;
 

@@ -4,7 +4,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
 [RequireComponent(typeof(EHCharacterAnimator))]
-public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
+public class EHCharacterInputComponent : MonoBehaviour, ITickable
 {
     private const int Buffered_Input_Frams = 15;
     private static readonly int Anim_LightAttack = Animator.StringToHash("Light");
@@ -78,16 +78,6 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable, ISerializable
     private void OnAttackInputPressed(EHBaseController.EButtonInput ButtonInput)
     {
         TriggerAttackInput(ButtonInput);
-    }
-
-    public EHStateHolder SaveStateHolder()
-    {
-        return null;
-    }
-
-    public void LoadStateHolder(EHStateHolder ReloadedState)
-    {
-        
     }
     #endregion override methods
 

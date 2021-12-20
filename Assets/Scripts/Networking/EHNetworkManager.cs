@@ -47,6 +47,13 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private byte playerId;
         private BoltConnection LocalConnection;
 
+        // Rollback members
+        private ushort LastValidFrame;
+        private List<FNetworkInput>[] Last = new List<FNetworkInput>[]
+        {
+            new List<FNetworkInput>(),
+            new List<FNetworkInput>(),
+        };
         // Network Manager State
         private EConnectionStatus CurrentConnection;
 
@@ -76,6 +83,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         public override void BoltStartBegin()
         {
+
         }
 
         public static void InitializeInputChannel()
@@ -84,17 +92,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
             InputAckChannel = BoltNetwork.CreateStreamChannel(InputAckChannelName, UdpChannelMode.Unreliable, 2);
         }
         #region event methods
-        public override void OnEvent(PlayerInputEvent evnt)
-        {
-            Debug.LogWarning("PlayerInput: " + evnt.Input + "  PlayerId: " + evnt.PlayerId);
-            if (!evnt.FromSelf)
-            {
-                EHGameInstance.Instance.GameState.PlayerControllers[evnt.PlayerId].SetCurrentInputState((EHBaseController.EButtonInput)evnt.Input);
-            }
-        }
-
-        
-
         public override void OnEvent(SyncEvent evnt)
         {
             if (!evnt.FromSelf)
@@ -212,15 +209,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
         #endregion helper functions
     }
 
-    public struct FNetworkedControlState
-    {
-        public byte PlayerId;
-        public ushort Frame;
-        public ushort InputState;
-    }
-
     public struct FNetworkInput
     {
+        public byte PlayerId;
         public ushort Frame;
         public byte Input;
     }
