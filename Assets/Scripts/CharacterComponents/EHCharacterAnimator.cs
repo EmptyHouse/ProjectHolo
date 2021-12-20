@@ -72,7 +72,7 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
         AnimatorStateInfo stateInfo = CharacterAnimator.GetCurrentAnimatorStateInfo(0);
         animatorState.AnimationClipID = stateInfo.fullPathHash;
         animatorState.FrameTime = Mathf.RoundToInt(stateInfo.normalizedTime * stateInfo.length / EHTime.FixedDeltaTime);
-
+        animatorState.FrameTime %= Mathf.RoundToInt(stateInfo.length / EHTime.FixedDeltaTime);
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
         {
             switch (parameter.type)
@@ -96,12 +96,6 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     {
         animatorState = (EHCharacterAnimatorState) ReloadedState;
         CharacterAnimator.Play(animatorState.AnimationClipID, 0, 0);
-        CharacterAnimator.Update(0);
-        for (int i = 0; i < animatorState.FrameTime; ++i)
-        {
-            CharacterAnimator.Update(EHTime.FixedDeltaTime);
-        }
-
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
         {
             switch (parameter.type)
@@ -121,6 +115,8 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
                     break;
             }
         }
+        
+        CharacterAnimator.Update(EHTime.FixedDeltaTime * animatorState.FrameTime);
     }
     #endregion override methods
 

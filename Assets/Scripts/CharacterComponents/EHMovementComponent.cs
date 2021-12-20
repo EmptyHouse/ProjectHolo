@@ -12,6 +12,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
         public float HorizontalGoalSpeed { get; set; }
         public EMovementState CurrentState { get; set; }
         public bool IsFacingLeft;
+        public FVector2Int PlayerInput;
     }
 
     public enum EMovementState
@@ -36,6 +37,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     [SerializeField]
     private EHMovementState movementState = new EHMovementState();
     public bool IsFacingLeft { get { return movementState.IsFacingLeft; } set { movementState.IsFacingLeft = value; } }
+    public FVector2Int PlayerInput { get { return movementState.PlayerInput; }set { movementState.PlayerInput = value; } }
 
     public float MaxWalkSpeed = 5;
     public float BackWalkSpeed = 3;
@@ -48,7 +50,6 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
 
     private EHPlayableCharacter AssociatedCharacter;
     private EHPhysics2D CachedPhysics;
-    private FVector2Int PlayerInput;
     private bool IsInAir;
 
     #region monobehaviour methods
@@ -108,12 +109,12 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
         int VerticalInput = AssociatedCharacter.CharacterController.GetVerticalAxis();
         if (PlayerInput.X != HorizontalInput)
         {
-            PlayerInput.X = HorizontalInput;
+            PlayerInput = new FVector2Int(HorizontalInput, PlayerInput.Y);
             AssociatedCharacter.CharacterAnimator.SetInteger(Anim_HorizontalInput, HorizontalInput);
         }
         if (PlayerInput.Y != VerticalInput)
         {
-            PlayerInput.Y = VerticalInput;
+            PlayerInput = new FVector2Int(PlayerInput.X, VerticalInput);
             AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, VerticalInput);
             if (VerticalInput > 0)
                 AssociatedCharacter.CharacterAnimator.SetTrigger(Anim_Jump);
