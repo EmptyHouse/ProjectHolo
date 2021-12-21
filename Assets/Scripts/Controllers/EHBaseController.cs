@@ -3,33 +3,9 @@ using System.Collections.Generic;
 using UnityEngine.Events;
 using UnityEngine;
 
-public class EHBaseController : MonoBehaviour, ITickable, ISerializable
+public class EHBaseController : MonoBehaviour, ITickable
 {
-    public class EHControllerState : EHStateHolder
-    {
-        public EButtonInput CurrentControllerState;
-        public EButtonInput PreviousControllerState;
-
-        public bool GetButtonHeld(EButtonInput ButtonInput)
-        {
-            return (CurrentControllerState & ButtonInput) != 0;
-        }
-
-        public bool GetButtonUp(EButtonInput ButtonInput)
-        {
-            return (PreviousControllerState & ButtonInput) == ButtonInput && ((PreviousControllerState ^ CurrentControllerState) & ButtonInput) == ButtonInput;
-        }
-
-        public bool GetButtonDown(EButtonInput ButtonInput)
-        {
-            return (CurrentControllerState & ButtonInput) == ButtonInput && ((PreviousControllerState ^ CurrentControllerState) & ButtonInput) == ButtonInput;
-        }
-
-        public bool WasButtonEvent()
-        {
-            return (CurrentControllerState ^ PreviousControllerState) != EButtonInput.None;
-        }
-    }
+    
 
     [System.Flags]
     public enum EButtonInput : byte
@@ -46,9 +22,14 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     }
 
     #region members
+    // The number of frames between an input occuring and the event taking place. This will be used as local lag in game, but to help with networking as well
+    public const int InputButtonDelay = 3;
+
     public EHPlayableCharacter CharacterToSpawn;
-    protected EHControllerState controllerState = new EHControllerState();
-    protected List<EButtonInput> InputHistory = new List<EButtonInput>();
+    protected EButtonInput[] InputHistory = new EButtonInput[10000];
+    protected ushort CurrentFrame = 0;
+    public EButtonInput CurrentInput { get { return InputHistory[CurrentFrame]; } }
+    public EButtonInput PreviousInput { get { return CurrentFrame - 1 >= 0 ? InputHistory[CurrentFrame - 1] : EButtonInput.None; } }
     #endregion members
 
     #region events
@@ -65,49 +46,37 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
 
     public virtual void Tick()
     {
+        CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
         UpdateControllerState();
-        controllerState.PreviousControllerState = controllerState.CurrentControllerState;
     }
 
     MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
-
-    public virtual EHStateHolder SaveStateHolder()
-    {
-        return controllerState;
-    }
-
-    public virtual void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        controllerState = (EHControllerState)ReloadState;
-    }
     #endregion override methods
 
 
     protected virtual void UpdateControllerState()
     {
+        InputHistory[(CurrentFrame + InputButtonDelay) % InputHistory.Length] = GetCurrentInputState();
+
         // Process our button events
-        EButtonInput ButtonEvents = controllerState.CurrentControllerState ^ controllerState.PreviousControllerState;
+        EButtonInput ButtonEvents = CurrentInput ^ PreviousInput;
         if (ButtonEvents != 0)
         {
-            if ((ButtonEvents & controllerState.CurrentControllerState) != 0)
+            if ((ButtonEvents & CurrentInput) != 0)
             {
-                OnButtonPressedEvent?.Invoke(ButtonEvents & controllerState.CurrentControllerState);
+                OnButtonPressedEvent?.Invoke(ButtonEvents & CurrentInput);
             }
-            if ((ButtonEvents & ~controllerState.CurrentControllerState) != 0)
+            if ((ButtonEvents & ~CurrentInput) != 0)
             {
-                OnButtonReleasedEvent?.Invoke(ButtonEvents & ~controllerState.CurrentControllerState);
+                OnButtonReleasedEvent?.Invoke(ButtonEvents & ~CurrentInput);
             }
         }
     }
 
-    protected void ResetCurrentInputState()
+    protected virtual EButtonInput GetCurrentInputState()
     {
-        controllerState.CurrentControllerState = EButtonInput.None;
-    }
-    // make this protected again in the future
-    public void SetCurrentInputState(EButtonInput ButtonInputState)
-    {
-        controllerState.CurrentControllerState = ButtonInputState;
+        // By default, the base controller will add the 
+        return InputHistory[InputHistory.Length - 1];
     }
 
     /// <summary>
@@ -117,8 +86,8 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     /// <returns></returns>
     public bool GetUpdatedButtonInput(out EButtonInput ButtonInput)
     {
-        ButtonInput = controllerState.CurrentControllerState;
-        if (controllerState.WasButtonEvent())
+        ButtonInput = CurrentInput;
+        if (WasButtonEvent())
         {
             return true;
         }
@@ -129,19 +98,24 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
     // Returns true if the button was pressed this frame. False all other frames even if currently held
     public bool GetButtonDown(EButtonInput ButtonInput)
     {
-        return controllerState.GetButtonDown(ButtonInput);
+        return (CurrentInput & ButtonInput) == ButtonInput && ((PreviousInput ^ CurrentInput) & ButtonInput) == ButtonInput;
     }
 
     // Returns true if the button is currently being held
     public bool GetButtonHeld(EButtonInput ButtonInput)
     {
-        return controllerState.GetButtonHeld(ButtonInput);
+        return (CurrentInput & ButtonInput) != 0;
     }
 
     // Returns true if the button was released this frame
     public bool GetButtonUp(EButtonInput ButtonInput)
     {
-        return controllerState.GetButtonUp(ButtonInput);
+        return (PreviousInput & ButtonInput) == ButtonInput && ((PreviousInput ^ CurrentInput) & ButtonInput) == ButtonInput;
+    }
+
+    public bool WasButtonEvent()
+    {
+        return (CurrentInput ^ PreviousInput) != EButtonInput.None;
     }
 
     public int GetHorizontalAxis()
@@ -154,42 +128,15 @@ public class EHBaseController : MonoBehaviour, ITickable, ISerializable
         if (GetButtonHeld(EButtonInput.Up)) return 1;
         return GetButtonHeld(EButtonInput.Down) ? -1 : 0;
     }
-
-    // Sets the current button state. This should happen right before UpdateControllerState().
-    public void SetButtonHeld(EButtonInput ButtonInput, bool IsButtonHeld)
-    {
-        if (IsButtonHeld)
-        {
-            controllerState.CurrentControllerState |= ButtonInput;
-        }
-        else
-        {
-            controllerState.CurrentControllerState &= (~ButtonInput);
-        }
-    }
-
-    public void SetHorizontalAxis(int AxisVal)
-    {
-        if (AxisVal == 0)
-        {
-            SetButtonHeld(EButtonInput.Right | EButtonInput.Left, false);
-            return;
-        }
-        SetButtonHeld(EButtonInput.Right, AxisVal > 0);
-        SetButtonHeld(EButtonInput.Left, AxisVal < 0);
-    }
-
-    public void SetVerticalAxis(int AxisVal)
-    {
-        if (AxisVal == 0)
-        {
-            SetButtonHeld(EButtonInput.Up | EButtonInput.Down, false);
-            return;
-        }
-        SetButtonHeld(EButtonInput.Up, AxisVal > 0);
-        SetButtonHeld(EButtonInput.Down, AxisVal < 0);
-    }
     #endregion getter methods
+    // This should only be accessed by the network GameMode/Manager. Otherwise the inputs will be updated every frame as normal
+    public void RewriteInputHistory(ushort EndFrame, byte[] Inputs)
+    {
+        for (int i = 0; i < Inputs.Length; ++i)
+        {
+            InputHistory[EndFrame - i] = (EButtonInput)Inputs[i];
+        }
+    }
 }
 [System.Serializable]
 public struct FButtonNetworkData

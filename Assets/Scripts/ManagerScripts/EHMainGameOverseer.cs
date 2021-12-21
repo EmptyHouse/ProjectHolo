@@ -16,7 +16,7 @@ public class EHMainGameOverseer : EHBaseGameMode
     #region game managers
     public EHHitboxManager HitboxManager { get; private set; }
     public EHSpawnPoolManager SpawnPool { get; private set; }
-    private EHGameSerializationManager GameStateManager;
+    private EHGameSerializationManager Debug_GameSerializationManager;
     private List<ITickable> TickableActorList = new List<ITickable>();
     private EHMatchConfig CachedGameConfig;
     #endregion game managers
@@ -62,8 +62,8 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     protected virtual void InitializeManagers()
     {
-        GameStateManager = new EHGameSerializationManager();
-        GameStateManager.Initialize();
+        Debug_GameSerializationManager = new EHGameSerializationManager();
+        Debug_GameSerializationManager.Initialize();
         SerializationManager.Initialize();
     }
 

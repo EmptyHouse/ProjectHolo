@@ -22,8 +22,6 @@ public class EHPlayerController : EHBaseController
     // Since this is on an event system we will cache the values and update on every tick to the base controller
     private InputAction MoveAction;
     private EButtonInput CachedButtonInput;
-    private EHDelayContainer DelayedInputBuffer = new EHDelayContainer();
-
     #region monobehaivour methods
     protected override void Awake()
     {
@@ -36,16 +34,18 @@ public class EHPlayerController : EHBaseController
     #region override methods
     protected override void UpdateControllerState()
     {
-        SetCurrentInputState(DelayedInputBuffer.GetDelayedInput());
         Vector2 PlayerAxis = MoveAction.ReadValue<Vector2>();
-        SetHorizontalAxis(GetAxisFromPlayerInput(PlayerAxis.x));
-        SetVerticalAxis(GetAxisFromPlayerInput(PlayerAxis.y));
-        EHDebugUI.Instance.PrintMessage(PlayerAxis.ToString());
+        UpdateHorizontalInput(PlayerAxis.x);
+        UpdateVerticalInput(PlayerAxis.y);
         base.UpdateControllerState();
-        DelayedInputBuffer.SetNextFrameInput(CachedButtonInput);
-        
+    }
+
+    protected override EButtonInput GetCurrentInputState()
+    {
+        return CachedButtonInput;
     }
     #endregion override methods
+
     private int GetAxisFromPlayerInput(float rawAxisValue)
     {
         if (Mathf.Abs(rawAxisValue) < JoystickThreshold) return 0;
@@ -90,25 +90,29 @@ public class EHPlayerController : EHBaseController
     private void OnMediumAction(CallbackContext Context) { UpdateCachedInput(EButtonInput.Medium, Context.ReadValueAsButton()); }
     private void OnHeavyAction(CallbackContext Context) { UpdateCachedInput(EButtonInput.Heavy, Context.ReadValueAsButton()); }
     private void OnSpecialAction(CallbackContext Context) { UpdateCachedInput(EButtonInput.Special, Context.ReadValueAsButton()); }
-    #endregion input action events
 
-    // Contains a reference to our player's last set inputs. In the future we may want to offer players various delayed input settings.
-    // For now we will hard lock it to a 3 frame delay
-    private class EHDelayContainer
+    private void UpdateHorizontalInput(float XAxis)
     {
-        private EButtonInput[] ButtonInputs = new EButtonInput[EHPlayerController.BUTTON_INPUT_DELAY + 1];
-        private byte CurrentIndex = 0;
-        // Returns the input that was set in the defined frame 
-        public EButtonInput GetDelayedInput()
+        int AxisVal = GetAxisFromPlayerInput(XAxis);
+        if (AxisVal == 0)
         {
-            return ButtonInputs[(CurrentIndex + EHPlayerController.BUTTON_INPUT_DELAY) % ButtonInputs.Length];
+            UpdateCachedInput(EButtonInput.Right | EButtonInput.Left, false);
+            return;
         }
-
-        // Adds another input to our buffer. This should happen at the end of our calculation
-        public void SetNextFrameInput(EButtonInput ButtonInput)
-        {
-            ButtonInputs[CurrentIndex++] = ButtonInput;
-            CurrentIndex %= (byte)ButtonInputs.Length;
-        }
+        UpdateCachedInput(EButtonInput.Right, AxisVal > 0);
+        UpdateCachedInput(EButtonInput.Left, AxisVal < 0);
     }
+
+    private void UpdateVerticalInput(float YAxis)
+    {
+        int AxisVal = GetAxisFromPlayerInput(YAxis);
+        if (AxisVal == 0)
+        {
+            UpdateCachedInput(EButtonInput.Up | EButtonInput.Down, false);
+            return;
+        }
+        UpdateCachedInput(EButtonInput.Up, AxisVal > 0);
+        UpdateCachedInput(EButtonInput.Down, AxisVal < 0);
+    }
+    #endregion input action events
 }

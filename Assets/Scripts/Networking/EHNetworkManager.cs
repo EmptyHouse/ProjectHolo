@@ -34,6 +34,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         #region member variables
         public List<FNetworkInput> LastSendInputs = new List<FNetworkInput>();
+        public List<FNetworkInput> LastReceivedInputs = new List<FNetworkInput>();
         #endregion member variables
 
         #region manager events
@@ -46,14 +47,10 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private static UdpChannelName InputAckChannel;
         private byte playerId;
         private BoltConnection LocalConnection;
+        public ushort LastVerifiedFrame;
 
         // Rollback members
-        private ushort LastValidFrame;
-        private List<FNetworkInput>[] Last = new List<FNetworkInput>[]
-        {
-            new List<FNetworkInput>(),
-            new List<FNetworkInput>(),
-        };
+        
         // Network Manager State
         private EConnectionStatus CurrentConnection;
 
@@ -118,9 +115,14 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 FrameBytes[0] = data.Data[0];
                 FrameBytes[1] = data.Data[1];
                 byte PlayerId = data.Data[2]; ;
-                byte Input = data.Data[4];
+                byte[] Inputs = new byte[data.Data[3]];
+                ushort Frame = Convert.ToUInt16(FrameBytes);
+                for (int i = 0; i < Inputs.Length; ++i)
+                {
+                    Inputs[i] = data.Data[i + 4];
+                }
                 EHDebug.DebugPrintByteArray(data.Data);
-                OnInputEvent(PlayerId, Input);
+                OnInputEvent(PlayerId, Inputs, Frame);
                 SendInputAck(FrameBytes);
             }
             else if (data.Channel.Equals(InputAckChannel))
@@ -129,9 +131,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
             }
         }
 
-        private void OnInputEvent(byte PlayerId, byte Input)
+        private void OnInputEvent(byte PlayerId, byte[] Inputs, ushort Frame)
         {
-            EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerId).SetCurrentInputState((EHBaseController.EButtonInput)Input);
+            EHBaseController NetworkedController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerId);
+            EHNetworkedGameMode GameMode = (EHNetworkedGameMode)EHGameInstance.Instance.GameMode;
+
         }
 
         private void OnInputAckEvent(byte[] FrameBytes)
@@ -221,5 +225,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public int RandomSync;
         public int LastSendTimeMilliseconds;
     }
+
 }
 

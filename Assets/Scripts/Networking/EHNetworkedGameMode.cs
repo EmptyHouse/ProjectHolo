@@ -43,10 +43,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
         #endregion monobehaviour methods
 
         #region rollback functions
-        public void ValidateRollBackInputs()
-        {
-
-        }
 
         public void RollBackFromFrame(ushort Frame)
         {

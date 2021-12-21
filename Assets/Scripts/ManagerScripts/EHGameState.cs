@@ -3,8 +3,13 @@ using System.Collections.Generic;
 /// <summary>
 /// Imiportant information to store about the game's current state willl be stored here
 /// </summary>
-public class EHGameState
+public class EHGameState : ISerializable
 {
+    public class EHGameStateStateHolder : EHStateHolder
+    {
+        public ushort CurrentFrame;
+    }
+
     public enum EMatchState 
     {
         PreGame, //Game Is Loading
@@ -18,7 +23,7 @@ public class EHGameState
     public const int TotalSecondsInMatch = 60;
     public const int TicksPerSecond = 60;
     #endregion const values
-
+    private EHGameStateStateHolder gameStateHolder = new EHGameStateStateHolder();
     public List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
     public List<EHBaseController> PlayerControllers = new List<EHBaseController>();
     public ushort TicksRemaining 
@@ -27,10 +32,9 @@ public class EHGameState
             return (ushort)(TotalTicksForMatch - CurrentFrame);
         }
     }
-    public ushort CurrentFrame { get; private set; }
+    public ushort CurrentFrame { get { return gameStateHolder.CurrentFrame; } private set { gameStateHolder.CurrentFrame = value; } }
     public ushort TotalTicksForMatch { get; private set; } = TotalSecondsInMatch * TicksPerSecond;
     public int TotalRoundsToWin { get; private set; } = 3;
-
     public EMatchState CurrentGameState { get; private set; } = EMatchState.EndRound;
 
     public virtual void Initialize()
@@ -47,6 +51,15 @@ public class EHGameState
         }
     }
 
+    public EHStateHolder SaveStateHolder()
+    {
+        return (EHStateHolder)gameStateHolder.Clone();
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+
+    }
     #endregion override methods
 
     public void SetGameState(EMatchState NewGameState)
@@ -76,4 +89,8 @@ public class EHGameState
         }
         return PlayerControllers[PlayerIndex];
     }
+
+    #region override methods
+
+    #endregion override methods
 }
