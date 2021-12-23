@@ -1,13 +1,16 @@
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine;
 
 [System.Serializable]
 public struct FRect2D
 {
-    public FVector2 RectPosition;
-    public FVector2 RectSize;
+    public FVector2 RectPosition { get { return rectPosition; } set { rectPosition = value; OnRectValuesUpdated(); } }
+    public FVector2 RectSize { get { return rectSize; } set { rectSize = value; OnRectValuesUpdated(); } }
+    private FVector2 rectPosition;
+    private FVector2 rectSize;
 
-    public FVector2 MinBounds { get { return RectPosition; } }
-    public FVector2 MaxBounds { get { return RectPosition + RectSize; } }
+    public FVector2 MinBounds { get; private set; }
+    public FVector2 MaxBounds { get; private set; }
 
     public bool IsOverlappingRect(FRect2D Other)
     {
@@ -19,6 +22,12 @@ public struct FRect2D
     public override string ToString()
     {
         return "RectPos: [X: " + RectPosition.X + " Y: " + RectPosition.Y + "] Size: [X: " + RectSize.X + " Y: " + RectSize.Y + "]"; 
+    }
+
+    private void OnRectValuesUpdated()
+    {
+        MinBounds = new FVector2(Mathf.Min(rectPosition.X, rectPosition.X + rectSize.X), Mathf.Min(rectPosition.Y, rectPosition.Y + rectSize.Y));
+        MaxBounds = new FVector2(Mathf.Max(rectPosition.X, rectPosition.X + rectSize.X), Mathf.Max(rectPosition.Y, rectPosition.Y + rectSize.Y));
     }
 }
 
