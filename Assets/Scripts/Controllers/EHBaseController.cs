@@ -27,7 +27,7 @@ public class EHBaseController : MonoBehaviour, ITickable
 
     public EHPlayableCharacter CharacterToSpawn;
     protected EButtonInput[] InputHistory = new EButtonInput[10000];
-    protected ushort CurrentFrame = 0;
+    protected ushort CurrentFrame { get { return EHGameInstance.Instance.GameState.CurrentFrame; } }
     public EButtonInput CurrentInput { get { return InputHistory[CurrentFrame]; } }
     public EButtonInput PreviousInput { get { return CurrentFrame - 1 >= 0 ? InputHistory[CurrentFrame - 1] : EButtonInput.None; } }
     #endregion members
@@ -46,7 +46,7 @@ public class EHBaseController : MonoBehaviour, ITickable
 
     public virtual void Tick()
     {
-        CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+        InputHistory[(CurrentFrame + InputButtonDelay) % InputHistory.Length] = GetCurrentInputState();
         UpdateControllerState();
     }
 
@@ -56,7 +56,6 @@ public class EHBaseController : MonoBehaviour, ITickable
 
     protected virtual void UpdateControllerState()
     {
-        InputHistory[(CurrentFrame + InputButtonDelay) % InputHistory.Length] = GetCurrentInputState();
 
         // Process our button events
         EButtonInput ButtonEvents = CurrentInput ^ PreviousInput;
@@ -77,6 +76,16 @@ public class EHBaseController : MonoBehaviour, ITickable
     {
         // By default, the base controller will add the 
         return InputHistory[InputHistory.Length - 1];
+    }
+
+    // Returns the input at frame
+    public EButtonInput GetButtonInputAtFrame(int GameFrame)
+    {
+        if (GameFrame < 0 || GameFrame >= InputHistory.Length)
+        {
+            return EButtonInput.None;
+        }
+        return InputHistory[GameFrame];
     }
 
     /// <summary>

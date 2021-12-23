@@ -48,6 +48,18 @@ namespace EmptyHouseGames.ProjectHolo.Network
         {
 
         }
+
+        public void OnInputsReceived(byte PlayerId, byte[] Inputs, ushort FrameReceived)
+        {
+            EHBaseController NetworkedController = GameState.GetPlayerControllerByIndex(PlayerId);
+            int StartFrame = FrameReceived - Inputs.Length + 1;
+            int RollbackFrame;
+            for (int i = 0; i < Inputs.Length; ++i)
+            {
+                RollbackFrame = StartFrame + i;
+            }
+
+        }
         #endregion rollback functions
 
         protected override void InitializeManagers()

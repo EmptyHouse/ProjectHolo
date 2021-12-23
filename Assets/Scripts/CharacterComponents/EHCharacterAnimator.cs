@@ -19,6 +19,7 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
         public float ScaledTime = 1;
         public int FrameTime = 0;
         public int AnimationClipID = 0;
+        public int DrawOrder = 0;
 
         // May rethink this. Potentially want to add a Parameter class that holds these values so we only have one dictionary
         public Dictionary<int, int> PropertyStateMap { get; set; } = new Dictionary<int, int>();
@@ -33,11 +34,13 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     public float ScaledTime { get { return animatorState.ScaledTime; } set { animatorState.ScaledTime = value; } }
 
     private Animator CharacterAnimator;
+    private SpriteRenderer CharacterSprite;
 
     #region monobehaviour methods
     private void Awake()
     {
         CharacterAnimator = GetComponent<Animator>();
+        CharacterSprite = GetComponentInChildren<SpriteRenderer>();
         CharacterAnimator.enabled = false;
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
         {
@@ -120,6 +123,19 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     #endregion override methods
 
     #region getter/setter methods
+    public void SetDrawOrder(int DrawOrder)
+    {
+        if (CharacterSprite == null)
+        {
+            return;
+        }
+        if (CharacterSprite.sortingOrder == DrawOrder)
+        {
+            return;
+        }
+        CharacterSprite.sortingOrder = DrawOrder;
+    }
+
     public void SetBool(int Id, bool Value)
     {
         CharacterAnimator.SetBool(Id, Value);

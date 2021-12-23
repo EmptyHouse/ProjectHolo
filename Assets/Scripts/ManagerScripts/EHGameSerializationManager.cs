@@ -2,95 +2,100 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 
-/// <summary>
-/// This script will keep track of all objects that need to be serialized for rollback
-/// </summary>
-public class EHGameSerializationManager : EHBaseGameManager
+
+namespace EmptyHouseGames.ProjectHolo.Network
 {
-    List<ISerializable> SerializedObjectList = new List<ISerializable>();
-    private List<FStateHolderFrame> StateHolderFrameList = new List<FStateHolderFrame>();
-    public override void Initialize()
+
+    /// <summary>
+    /// This script will keep track of all objects that need to be serialized for rollback. This class is in our Networking Namespace because it is primarily used in the case of online multiplayer
+    /// </summary>
+    public class EHGameSerializationManager : EHBaseGameManager
     {
-        base.Initialize();
-        MonoBehaviour[] allGameObjects = GameObject.FindObjectsOfType<MonoBehaviour>();
-        foreach (MonoBehaviour monoObj in allGameObjects)
+        List<ISerializable> SerializedObjectList = new List<ISerializable>();
+        private List<FStateHolderFrame> StateHolderFrameList = new List<FStateHolderFrame>();
+        public override void Initialize()
         {
-            if (monoObj is ISerializable)
+            base.Initialize();
+            MonoBehaviour[] allGameObjects = GameObject.FindObjectsOfType<MonoBehaviour>();
+            foreach (MonoBehaviour monoObj in allGameObjects)
             {
-                SerializedObjectList.Add((ISerializable)monoObj);
+                if (monoObj is ISerializable)
+                {
+                    SerializedObjectList.Add((ISerializable)monoObj);
+                }
             }
         }
-    }
 
-    public void SaveGameState()
-    {
-        EHStateHolder[] StateFrameList = new EHStateHolder[SerializedObjectList.Count];
-        EHStateHolder StateHolder;
-        for (int i = 0; i < StateFrameList.Length; ++i)
+        public void SaveGameState()
         {
-            StateHolder = SerializedObjectList[i].SaveStateHolder();
-            if (StateHolder != null)
+            EHStateHolder[] StateFrameList = new EHStateHolder[SerializedObjectList.Count];
+            EHStateHolder StateHolder;
+            for (int i = 0; i < StateFrameList.Length; ++i)
             {
-                StateFrameList[i] = ((EHStateHolder)StateHolder.Clone());
+                StateHolder = SerializedObjectList[i].SaveStateHolder();
+                if (StateHolder != null)
+                {
+                    StateFrameList[i] = ((EHStateHolder)StateHolder.Clone());
+                }
+                else
+                {
+                    Debug.LogError("State Was NULL...This shouldn't happen: " + i);
+                }
             }
-            else
+            FStateHolderFrame StateHolderFrame = new FStateHolderFrame()
             {
-                Debug.LogError("State Was NULL...This shouldn't happen: " + i);
+                Frame = EHGameInstance.Instance.GameState.CurrentFrame,
+                StateHolderList = StateFrameList,
+            };
+            while (StateHolderFrameList.Count > 20)
+            {
+                StateHolderFrameList.RemoveAt(0);
+            };
+            StateHolderFrameList.Add(StateHolderFrame);
+        }
+
+        public void ReloadLastSavedGameState()
+        {
+            if (StateHolderFrameList.Count == 0)
+            {
+                return;
+            }
+            FStateHolderFrame LastSavedFrame = StateHolderFrameList[0];
+            for (int i = 0; i < LastSavedFrame.StateHolderList.Length; ++i)
+            {
+                SerializedObjectList[i].LoadStateHolder(LastSavedFrame.StateHolderList[i]);
             }
         }
-        FStateHolderFrame StateHolderFrame = new FStateHolderFrame()
-        {
-            Frame = EHGameInstance.Instance.GameState.CurrentFrame,
-            StateHolderList = StateFrameList,
-        };
-        while (StateHolderFrameList.Count > 20)
-        {
-            StateHolderFrameList.RemoveAt(0);
-        };
-        StateHolderFrameList.Add(StateHolderFrame);
-    }
 
-    public void ReloadLastSavedGameState()
-    {
-        if (StateHolderFrameList.Count == 0)
+        public void ClearStatesAtFrame(ushort Frame)
         {
-            return;
+            while (StateHolderFrameList.Count > 0 && Frame >= StateHolderFrameList[0].Frame)
+            {
+                StateHolderFrameList.RemoveAt(0);
+            }
         }
-        FStateHolderFrame LastSavedFrame = StateHolderFrameList[0];
-        for (int i = 0; i < LastSavedFrame.StateHolderList.Length; ++i)
-        {
-            SerializedObjectList[i].LoadStateHolder(LastSavedFrame.StateHolderList[i]);
-        }
-    }
 
-    public void ClearStatesAtFrame(ushort Frame)
-    {
-        while (StateHolderFrameList.Count > 0 && Frame > StateHolderFrameList[0].Frame)
+        public void AddSerializable(ISerializable Serializable)
         {
-            StateHolderFrameList.RemoveAt(0);
+            if (Serializable != null)
+            {
+                SerializedObjectList.Add(Serializable);
+            }
         }
-    }
 
-    public void AddSerializable(ISerializable Serializable)
-    {
-        if (Serializable != null)
+        public void RemoveSerializable(ISerializable SerializableObject)
         {
-            SerializedObjectList.Add(Serializable);
+            if (SerializableObject != null)
+            {
+                SerializedObjectList.Remove(SerializableObject);
+            }
         }
-    }
 
-    public void RemoveSerializable(ISerializable SerializableObject)
-    {
-        if (SerializableObject != null)
+        private struct FStateHolderFrame
         {
-            SerializedObjectList.Remove(SerializableObject);
+            public EHStateHolder[] StateHolderList;
+            public ushort Frame;
         }
-    }
-
-    private struct FStateHolderFrame
-    {
-        public EHStateHolder[] StateHolderList;
-        public ushort Frame;
     }
 }
 

@@ -111,13 +111,13 @@ public class EHGameInstance : MonoBehaviour
         {
             Destroy(GameMode.gameObject);
         }
+        if (WorldSettings.GameMode)
+        {
+            GameMode = Instantiate(WorldSettings.GameMode, Vector3.zero, Quaternion.identity);
+        }
         if (WorldSettings.GameHUD)
         {
             GameHUD = Instantiate(WorldSettings.GameHUD, Vector3.zero, Quaternion.identity);
-        }
-        if (WorldSettings.GameMode)
-        { 
-            GameMode = Instantiate(WorldSettings.GameMode, Vector3.zero, Quaternion.identity);
         }
     }
 

@@ -6,6 +6,8 @@ using UnityEngine.Events;
 [RequireComponent(typeof(EHHitboxComponent))]
 public class EHDamageableComponent : MonoBehaviour, ISerializable
 {
+    private const int DamagedDrawOrder = 1;
+
     public UnityAction OnDeadEvent;
     public UnityAction<FHitData> OnHealthUpdatedEvent;
 
@@ -19,11 +21,13 @@ public class EHDamageableComponent : MonoBehaviour, ISerializable
     private EHDamageableState damageState = new EHDamageableState();
     public int MaxHealth;
     public int Health { get { return damageState.CurrentHealth; } set { damageState.CurrentHealth = value; } }
+    public EHCharacterAnimator CharacterAnimator;
 
     #region monobehaviour methods
     private void Awake()
     {
         Health = MaxHealth;
+        CharacterAnimator = GetComponent<EHCharacterAnimator>();
     }
     #endregion monobehaviour methods
 
@@ -49,5 +53,6 @@ public class EHDamageableComponent : MonoBehaviour, ISerializable
             OnDeadEvent?.Invoke();
             Debug.Log(name + " FUCKING DIED");
         }
+        CharacterAnimator.SetDrawOrder(DamagedDrawOrder);
     }
 }

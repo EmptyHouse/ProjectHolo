@@ -12,6 +12,8 @@ public enum EAttackType
 [RequireComponent(typeof(EHHitboxComponent))]
 public class EHAttackComponent : MonoBehaviour
 {
+    private const int AttackDrawOrder = 2;// The draw orders for our characters upon getting and receiving hits
+
     public FHitData HitData;
     private EHCharacterAnimator CharacterAnimator;
     private EHHitboxComponent HitboxComponent;
@@ -29,6 +31,7 @@ public class EHAttackComponent : MonoBehaviour
     {
         if (OtherHitboxComponent.DamageableComponent)
         {
+            CharacterAnimator.SetDrawOrder(AttackDrawOrder);
             OtherHitboxComponent.DamageableComponent.TakeDamage(HitData);
         }
     }

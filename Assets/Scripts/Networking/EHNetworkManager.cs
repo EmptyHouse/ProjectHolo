@@ -34,7 +34,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         #region member variables
         public List<FNetworkInput> LastSendInputs = new List<FNetworkInput>();
-        public List<FNetworkInput> LastReceivedInputs = new List<FNetworkInput>();
         #endregion member variables
 
         #region manager events
@@ -135,7 +134,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         {
             EHBaseController NetworkedController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerId);
             EHNetworkedGameMode GameMode = (EHNetworkedGameMode)EHGameInstance.Instance.GameMode;
-
+            
         }
 
         private void OnInputAckEvent(byte[] FrameBytes)

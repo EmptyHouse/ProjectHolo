@@ -16,7 +16,6 @@ public class EHMainGameOverseer : EHBaseGameMode
     #region game managers
     public EHHitboxManager HitboxManager { get; private set; }
     public EHSpawnPoolManager SpawnPool { get; private set; }
-    private EHGameSerializationManager Debug_GameSerializationManager;
     private List<ITickable> TickableActorList = new List<ITickable>();
     private EHMatchConfig CachedGameConfig;
     #endregion game managers
@@ -24,7 +23,6 @@ public class EHMainGameOverseer : EHBaseGameMode
     #region monobehaviour methods
     protected virtual void Awake()
     {
-        LoadFromMatchConfig(DebugGameConfig);
     }
 
     protected override void Start()
@@ -62,9 +60,8 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     protected virtual void InitializeManagers()
     {
-        Debug_GameSerializationManager = new EHGameSerializationManager();
+        LoadFromMatchConfig(DebugGameConfig);
         Debug_GameSerializationManager.Initialize();
-        SerializationManager.Initialize();
     }
 
     public void LoadFromMatchConfig(EHMatchConfig gameConfig)
@@ -93,6 +90,7 @@ public class EHMainGameOverseer : EHBaseGameMode
                 }
                 EHPlayableCharacter Character = Instantiate(CharacterData.CharacterToLoad, Controller.transform.position, Quaternion.identity);
                 Character.PossessCharacter(Controller);
+                Character.GetComponent<EHCharacterAnimator>().SetDrawOrder(PlayerConfig.PlayerId);
                 Character.GetComponent<EHMovementComponent>().IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
             }
         }
@@ -106,17 +104,18 @@ public class EHMainGameOverseer : EHBaseGameMode
     }
 
     #region debug methods
-    EHGameSerializationManager SerializationManager = new EHGameSerializationManager();
+    // REMOVE THIS LATER. SHOULD ONLY BE IN NETWORKED GAME MODE
+    private EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager Debug_GameSerializationManager = new EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager();
     private void SaveGameState()
     {
-        SerializationManager.ClearStatesAtFrame(GameState.CurrentFrame);
-        SerializationManager.SaveGameState();
+        Debug_GameSerializationManager.ClearStatesAtFrame(GameState.CurrentFrame);
+        Debug_GameSerializationManager.SaveGameState();
         EHDebugUI.Instance.PrintMessage("Game Saved", 3);
     }
 
     private void ReloadGameState()
     {
-        SerializationManager.ReloadLastSavedGameState();
+        Debug_GameSerializationManager.ReloadLastSavedGameState();
         SaveGameState();//
         EHDebugUI.Instance.PrintMessage("Game Reloaded", 3);
     }
