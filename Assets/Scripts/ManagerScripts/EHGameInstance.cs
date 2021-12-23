@@ -33,8 +33,9 @@ public class EHGameInstance : MonoBehaviour
     #endregion game instance events
 
     #region game config members
+    // NOTE: this will not be serialized in the final version. This is for testing.
     // A refernece to our game config when we enter a match. Tells us the character, stage, mode etc...
-    public EHMatchConfig GameConfig { get; private set; }
+    public EHMatchConfig GameConfig;
     // Keeps track of the current state of the game
     public EHGameState GameState { get; private set; } = new EHGameState();
     // Performs various functions for the game. Can be swapped out between levels
@@ -118,6 +119,8 @@ public class EHGameInstance : MonoBehaviour
         if (WorldSettings.GameHUD)
         {
             GameHUD = Instantiate(WorldSettings.GameHUD, Vector3.zero, Quaternion.identity);
+            // NOTE: Maybe update this so that it does not pass in the game config
+            GameHUD.InitializeHUD(this.GameConfig);
         }
     }
 

@@ -83,7 +83,7 @@ public class EHGameState : ISerializable
     /// <returns></returns>
     public EHBaseController GetPlayerControllerByIndex(int PlayerIndex)
     {
-        if (PlayerIndex < 0 || PlayerIndex > PlayerControllers.Count)
+        if (PlayerIndex < 0 || PlayerIndex >= PlayerControllers.Count)
         {
             return null;
         }

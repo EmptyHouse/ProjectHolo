@@ -67,7 +67,6 @@ public class EHHitboxComponent : MonoBehaviour
         }
         if (IsAttackingHitboxComponent(EnemyHitboxComponent))
         {
-            Debug.Break();
             AttackedHitboxComponents.Add(EnemyHitboxComponent);
             OnHitboxEntered?.Invoke(this, EnemyHitboxComponent);
         }

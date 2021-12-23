@@ -12,3 +12,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fa85ccce2a8a7b48bfa0742f28b6e2d, type: 3}
   m_Name: DebugLabrysAttackTable
   m_EditorClassIdentifier: 
+  Rows:
+  - Id: Labrys_SLight
+    AttackClip: {fileID: 7400000, guid: 158c56900abb67245af9e472a4b33dc2, type: 2}
+    HitData:
+      Damage: 2
+      Knockback:
+        X: 0
+        Y: 0
+      HitStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+  - Id: Labrys_SMedium
+    AttackClip: {fileID: 7400000, guid: 1d2a666c6d78c12468e40c7c8204b931, type: 2}
+    HitData:
+      Damage: 3
+      Knockback:
+        X: 0
+        Y: 0
+      HitStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+  - Id: Labrys_SHeavy
+    AttackClip: {fileID: 7400000, guid: 6eda85f3228d45e4aa5f19ce42610037, type: 2}
+    HitData:
+      Damage: 5
+      Knockback:
+        X: 0
+        Y: 0
+      HitStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0

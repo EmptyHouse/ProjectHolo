@@ -270,6 +270,20 @@ MonoBehaviour:
   WorldSettings:
     GameMode: {fileID: 3358402058102921382, guid: f7ff0870e64e62341905573fca59d90d, type: 3}
     GameHUD: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+  GameConfig:
+    WorldId: 
+    MatchSeconds: 60
+    WinRounds: 0
+    PlayerConfigs:
+    - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
+      PlayerId: 1
+      CharacterId: labrys
+      ColorPalette: 0
+    - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
+      PlayerId: 2
+      CharacterId: labrys
+      ColorPalette: 0
+    MatchRandomSeed: 0
   DataTableManager:
     CharacterDataTable: {fileID: 11400000, guid: 1137fe1ed9f654640bf3181a6df61995, type: 2}
 --- !u!4 &927153723

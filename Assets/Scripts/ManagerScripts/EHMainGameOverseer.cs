@@ -23,12 +23,12 @@ public class EHMainGameOverseer : EHBaseGameMode
     #region monobehaviour methods
     protected virtual void Awake()
     {
+        InitializeManagers();
     }
 
     protected override void Start()
     {
         base.Start();
-        InitializeManagers();
     }
 
     protected override void Update()
@@ -60,7 +60,7 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     protected virtual void InitializeManagers()
     {
-        LoadFromMatchConfig(DebugGameConfig);
+        LoadFromMatchConfig(EHGameInstance.Instance.GameConfig);
         Debug_GameSerializationManager.Initialize();
     }
 
