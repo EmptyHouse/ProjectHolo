@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class EHFPSCounter : MonoBehaviour
 {
-    private const byte FrameAverageCount = 10;
+    private const byte FrameAverageCount = 20;
     private byte CurrentFrameCount = 0;
     private float CachedDeltaTime = 0f;
     [SerializeField]

@@ -7,16 +7,22 @@ namespace EmptyHouseGames.ProjectHolo.Network
 {
 
     /// <summary>
-    /// This script will keep track of all objects that need to be serialized for rollback. This class is in our Networking Namespace because it is primarily used in the case of online multiplayer
+    /// This script will keep track of all objects that need to be serialized for rollback. This class is in our Networking Namespace because it is primarily used in the case of online multiplayer.
     /// </summary>
     public class EHGameSerializationManager : EHBaseGameManager
     {
         List<ISerializable> SerializedObjectList = new List<ISerializable>();
         private List<FStateHolderFrame> StateHolderFrameList = new List<FStateHolderFrame>();
+
+        /// <summary>
+        /// Initializes our Game Serialization Manager. Note that it will do a search for all monobehaviour objects in the scene. So you will need to manually add
+        /// all other non monobehaviour objects here. An Example of this will be the gamestate that needs to be added to our serialization manger.
+        /// </summary>
         public override void Initialize()
         {
             base.Initialize();
             MonoBehaviour[] allGameObjects = GameObject.FindObjectsOfType<MonoBehaviour>();
+            SerializedObjectList.Add(EHGameInstance.Instance.GameState);
             foreach (MonoBehaviour monoObj in allGameObjects)
             {
                 if (monoObj is ISerializable)

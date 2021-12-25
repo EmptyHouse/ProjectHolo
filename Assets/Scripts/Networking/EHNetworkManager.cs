@@ -16,8 +16,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
         Disconnected,
     }
 
-    
-
     public class EHNetworkManager : GlobalEventListener
     {
         public static EHNetworkManager Instance
@@ -49,6 +47,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public ushort LastVerifiedFrame;
 
         // Rollback members
+        private EHRollbackManager RollbackManager;
         
         // Network Manager State
         private EConnectionStatus CurrentConnection;
@@ -58,6 +57,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         {
             instance = this;
             playerId = (byte)(BoltNetwork.IsServer ? 0 : 1);
+            RollbackManager = new EHRollbackManager();
             
         }
 
@@ -144,6 +144,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         #endregion event methods
 
         #region send events
+        // Send the player input to other listening clients
         public void SendPlayerInput(byte PlayerId, byte ButtonInput)
         {
             ushort Frame = EHGameInstance.Instance.GameState.CurrentFrame;
@@ -177,6 +178,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             }
         }
 
+        // Report that we have received an input to the player that sent it to us
         public void SendInputAck(byte[] FrameBytes)
         {
             if (BoltNetwork.IsClient)
@@ -193,6 +195,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             }
         }
 
+        // Send a sync request to other clients to gather the expected frame delay between messages
         public void SendSyncRequest()
         {
             SyncEvent sync = SyncEvent.Create(GlobalTargets.Everyone);
@@ -200,6 +203,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
         #endregion send events
 
+        // Clears the sent input queue at the frame specified
         private void ClearQueueAtFrame(ushort Frame)
         {
             while (LastSendInputs.Count > 0 && LastSendInputs[LastSendInputs.Count - 1].Frame <= Frame)
@@ -207,11 +211,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 LastSendInputs.RemoveAt(LastSendInputs.Count - 1);
             }
         }
-
-        #region Helper functions
-        #endregion helper functions
     }
 
+    /// <summary>
+    /// Structure for our networked input. 
+    /// </summary>
     public struct FNetworkInput
     {
         public byte PlayerId;
@@ -219,9 +223,15 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public byte Input;
     }
     
+    /// <summary>
+    /// Structure for our sync request. Send a sync request with a random key then divide the send time with the current time to get the
+    /// expected frame delay
+    /// </summary>
     public struct FSyncRequest
     {
-        public int RandomSync;
+        // Validate the sync request with a key
+        public int RandomSyncKey;
+        // Time in milliseconds that we sent our sync message
         public int LastSendTimeMilliseconds;
     }
 
