@@ -4,7 +4,7 @@ using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
-public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
+public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializable
 {
     [System.Serializable]
     public class EHMovementState : EHStateHolder
@@ -53,8 +53,9 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     private bool IsInAir;
 
     #region monobehaviour methods
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         AssociatedCharacter = GetComponent<EHPlayableCharacter>();
     }
     private void Start()
@@ -93,7 +94,7 @@ public class EHMovementComponent : MonoBehaviour, ITickable, ISerializable
     private void UpdateMovement()
     {
         float XVelocity = CachedPhysics.Velocity.X;
-        XVelocity = Mathf.MoveTowards(XVelocity, MaxWalkSpeed * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), EHTime.DeltaTime * HorizontalAcceleration);
+        XVelocity = Mathf.MoveTowards(XVelocity, MaxWalkSpeed * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), GetActorDeltaTime() * HorizontalAcceleration);
         CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
 
         if (IsInAir != (CachedPhysics.Velocity.Y != 0))

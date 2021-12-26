@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(EHCharacterAnimator))]
-public class EHBaseCharacter : MonoBehaviour
+public class EHBaseActor : MonoBehaviour
 {
+    public float ActorTimeScale { get; private set; } = 1f;
+    public float ActorDeltaTime { get { return EHTime.DeltaTime * ActorTimeScale; } }
     public EHCharacterAnimator CharacterAnimator { get; private set; }
 
     #region monobehaviour methods
@@ -13,4 +15,9 @@ public class EHBaseCharacter : MonoBehaviour
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
     }
     #endregion monobehaviour methods
+
+    public void SetActorTimeScale(float ActorTimeScale)
+    {
+        this.ActorTimeScale = ActorTimeScale;
+    }
 }

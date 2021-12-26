@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
-public class EHPhysics2D : MonoBehaviour, ISerializable
+public class EHPhysics2D : EHBaseActorComponent, ISerializable
 {
     #region const values
     public const float GravityConst = 9.8f;
@@ -33,8 +33,9 @@ public class EHPhysics2D : MonoBehaviour, ISerializable
 
 
     #region monobehaviour methods
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         Position = transform.position;
     }
 
@@ -58,7 +59,7 @@ public class EHPhysics2D : MonoBehaviour, ISerializable
     private void UpdateVelocityFromGravity()
     {
         FVector2 updatedVelocity = Velocity;
-        updatedVelocity.Y -= GravityScale * GravityConst * EHTime.DeltaTime;
+        updatedVelocity.Y -= GravityScale * GravityConst * GetActorDeltaTime();
         if (bUseTerminalVeloity)
         {
             updatedVelocity.Y = Mathf.Max(updatedVelocity.Y, -TerminalVelocity);
@@ -68,7 +69,7 @@ public class EHPhysics2D : MonoBehaviour, ISerializable
 
     private void UpdatePositionFromVelocity()
     {
-        Position = Position + (Velocity * EHTime.DeltaTime);
+        Position = Position + (Velocity * GetActorDeltaTime());
     }
 
     // This functions should only be used in the physics manager.

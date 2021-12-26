@@ -19,5 +19,4 @@ public static class EHTime
     public const float FixedDeltaTime = 1f / DesiredFrameRate;
     private static float CachedTimeScale = 1;
     private static float CachedDeltaTime = CachedTimeScale * FixedDeltaTime;
-
 }

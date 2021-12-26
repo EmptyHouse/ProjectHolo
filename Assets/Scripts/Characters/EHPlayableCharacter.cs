@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHPlayableCharacter : EHBaseCharacter
+public class EHPlayableCharacter : EHBaseActor
 {
-    protected float ActorTimeScale {get; private set;}
     public EHBaseController CharacterController { get; private set; }
     public EHPhysics2D CharacterPhysics { get; set; }
     [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
@@ -12,7 +11,6 @@ public class EHPlayableCharacter : EHBaseCharacter
     protected override void Awake()
     {
         base.Awake();
-        SetActorTimeScale(1f);
         CharacterPhysics = GetComponent<EHPhysics2D>();
     }
     
@@ -21,18 +19,6 @@ public class EHPlayableCharacter : EHBaseCharacter
     {
         this.CharacterController = CharacterController;
         CharacterController.CharacterToSpawn = this;
-    }
-
-    //
-    public void SetActorTimeScale(float TimeScale)
-    {
-        this.ActorTimeScale = TimeScale;
-    }
-
-    //
-    public float GetTimeScale()
-    {
-        return ActorTimeScale * EHTime.DeltaTime;
     }
     
     //

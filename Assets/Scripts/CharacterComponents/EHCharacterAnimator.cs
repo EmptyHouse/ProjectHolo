@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
-public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
+public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializable
 {
     #region enums
     private enum EPropertyType
@@ -30,15 +30,13 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     }
     private EHCharacterAnimatorState animatorState = new EHCharacterAnimatorState();
 
-
-    public float ScaledTime { get { return animatorState.ScaledTime; } set { animatorState.ScaledTime = value; } }
-
     private Animator CharacterAnimator;
     private SpriteRenderer CharacterSprite;
 
     #region monobehaviour methods
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         CharacterAnimator = GetComponent<Animator>();
         CharacterSprite = GetComponentInChildren<SpriteRenderer>();
         CharacterAnimator.enabled = false;
@@ -65,7 +63,7 @@ public class EHCharacterAnimator : MonoBehaviour, ITickable, ISerializable
     #region override methods
     public void Tick()
     {
-        CharacterAnimator.Update(EHTime.DeltaTime * ScaledTime);
+        CharacterAnimator.Update(GetActorDeltaTime());
     }
 
     MonoBehaviour ITickable.BaseBehaviour { get { return this; } }

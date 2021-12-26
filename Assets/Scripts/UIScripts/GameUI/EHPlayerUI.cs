@@ -12,7 +12,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private Image CharacterPortrait;
         [SerializeField]
         private Text CharacterName;
-        [SerializeField]
         private string CachedCharacterId;
 
 
@@ -23,7 +22,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
         private void Start()
         {
-            SetupCharacterUI(CachedCharacterId);
         }
 
         public void SetupCharacterUI(string CharacterId)
