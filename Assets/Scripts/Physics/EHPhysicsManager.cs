@@ -25,9 +25,9 @@ public class EHPhysicsManager : EHBaseGameManager
         }
         foreach (EHBoxCollider2D Collider in BoxColliderList)
         {
-            if (Collider.CachedPhysics.Position.Y < 0)
+            if (Collider.CachedPhysics.GetActorPosition().Y < 0)
             {
-                Collider.CachedPhysics.SetPosition(new FVector2(Collider.CachedPhysics.Position.X, 0));
+                Collider.CachedPhysics.SetActorPosition(new FVector2(Collider.CachedPhysics.GetActorPosition().X, 0));
                 Collider.CachedPhysics.Velocity = new FVector2(Collider.CachedPhysics.Velocity.X, 0);
             }
         }
@@ -67,10 +67,10 @@ public class EHPhysicsManager : EHBaseGameManager
                 {
                     VelOffset = X1Vel + X2Vel;
                 }
-                float OffsetX1 = (VelOffset - X1Vel) * Collider1.CachedPhysics.GetActorDeltaTime();
-                float offsetX2 = (VelOffset - X2Vel) * Collider2.CachedPhysics.GetActorDeltaTime();
-                Collider1.CachedPhysics.SetPosition(Collider1.CachedPhysics.Position + new FVector2(OffsetX1, 0));
-                Collider2.CachedPhysics.SetPosition(Collider2.CachedPhysics.Position + new FVector2(offsetX2, 0));
+                float OffsetX1 = (VelOffset - X1Vel) * Collider1.CachedPhysics.ActorDeltaTime;
+                float offsetX2 = (VelOffset - X2Vel) * Collider2.CachedPhysics.ActorDeltaTime;
+                Collider1.CachedPhysics.SetPosition(Collider1.CachedPhysics.GetActorPosition() + new FVector2(OffsetX1, 0));
+                Collider2.CachedPhysics.SetPosition(Collider2.CachedPhysics.GetActorPosition() + new FVector2(offsetX2, 0));
             }
         }
     }

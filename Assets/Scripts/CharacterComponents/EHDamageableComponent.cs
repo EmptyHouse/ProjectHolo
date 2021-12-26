@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 [RequireComponent(typeof(EHHitboxComponent))]
-public class EHDamageableComponent : MonoBehaviour, ISerializable
+public class EHDamageableComponent : EHBaseActorComponent, ISerializable
 {
     private const int DamagedDrawOrder = 1;
 
@@ -24,8 +24,9 @@ public class EHDamageableComponent : MonoBehaviour, ISerializable
     public EHCharacterAnimator CharacterAnimator;
 
     #region monobehaviour methods
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         Health = MaxHealth;
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
     }

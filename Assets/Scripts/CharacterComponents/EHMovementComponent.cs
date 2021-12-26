@@ -94,7 +94,7 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     private void UpdateMovement()
     {
         float XVelocity = CachedPhysics.Velocity.X;
-        XVelocity = Mathf.MoveTowards(XVelocity, MaxWalkSpeed * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), GetActorDeltaTime() * HorizontalAcceleration);
+        XVelocity = Mathf.MoveTowards(XVelocity, MaxWalkSpeed * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
         CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
 
         if (IsInAir != (CachedPhysics.Velocity.Y != 0))

@@ -28,7 +28,6 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
     [Tooltip("The Scale at which we will apply gravity to our character")]
     public float GravityScale = 1;
 
-    public FVector2 Position { get { return physicsStateHolder.Position; } private set { physicsStateHolder.Position = value; transform.position = value; } }
 
 
 
@@ -36,7 +35,6 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
     protected override void Awake()
     {
         base.Awake();
-        Position = transform.position;
     }
 
     private void OnEnable()
@@ -59,7 +57,7 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
     private void UpdateVelocityFromGravity()
     {
         FVector2 updatedVelocity = Velocity;
-        updatedVelocity.Y -= GravityScale * GravityConst * GetActorDeltaTime();
+        updatedVelocity.Y -= GravityScale * GravityConst * ActorDeltaTime;
         if (bUseTerminalVeloity)
         {
             updatedVelocity.Y = Mathf.Max(updatedVelocity.Y, -TerminalVelocity);
@@ -69,13 +67,13 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
 
     private void UpdatePositionFromVelocity()
     {
-        Position = Position + (Velocity * GetActorDeltaTime());
+        SetActorPosition(GetActorPosition() + (Velocity * ActorDeltaTime));
     }
 
     // This functions should only be used in the physics manager.
     public void SetPosition(FVector2 UpdatedPosition)
     {
-        Position = UpdatedPosition;
+        SetActorPosition(UpdatedPosition);
     }
 
     #region override methods

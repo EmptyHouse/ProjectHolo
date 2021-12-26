@@ -1,19 +1,45 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo;
 
-public class EHBaseActorComponent : MonoBehaviour
+
+[RequireComponent(typeof(EHBaseActor))]
+/// <summary>
+/// This will be a component that is attached to an EHActor. This will give us access to time scale and other components attached to
+/// the Actor
+/// </summary>
+public abstract class EHBaseActorComponent : MonoBehaviour
 {
+    
+
+    // The associated actor. 
     protected EHBaseActor AssociatedActor;
+    public float ActorDeltaTime { get { return AssociatedActor.ActorDeltaTime; } }
+
     #region monobehaviour methods
     protected virtual void Awake()
     {
         AssociatedActor = GetComponent<EHBaseActor>();
+        if (AssociatedActor == null)
+        {
+            Debug.LogWarning("Component Missing Type Actor");
+        }
     }
     #endregion monobehaivour methods
 
-    public float GetActorDeltaTime()
+    public void SetActorPosition(FVector2 NewPosition)
     {
-        return AssociatedActor.ActorDeltaTime;
+        AssociatedActor.Position = NewPosition;
+    }
+
+    public FVector2 GetActorPosition()
+    {
+        return AssociatedActor.Position;
+    }
+
+    public FVector2 GetActorLocalPosition()
+    {
+        return AssociatedActor.transform.localPosition;
     }
 }

@@ -1,18 +1,30 @@
 using System.Collections;
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 
 [RequireComponent(typeof(EHCharacterAnimator))]
 public class EHBaseActor : MonoBehaviour
 {
+    public class ActorState : EHStateHolder
+    {
+        public FVector2 Position;
+        //public Quaternion Rotation;//Don't need these right now. But we can add them in later if needed
+        //public FVector2 LocalScale;
+    }
+    protected ActorState actorState;
     public float ActorTimeScale { get; private set; } = 1f;
     public float ActorDeltaTime { get { return EHTime.DeltaTime * ActorTimeScale; } }
+    public FVector2 Position { get { return actorState.Position; } set { actorState.Position = value; transform.position = value; } }
+
     public EHCharacterAnimator CharacterAnimator { get; private set; }
 
     #region monobehaviour methods
     protected virtual void Awake()
     {
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
+        actorState = InitializeActorStateHolder();
+        Position = transform.position;
     }
     #endregion monobehaviour methods
 
@@ -20,4 +32,43 @@ public class EHBaseActor : MonoBehaviour
     {
         this.ActorTimeScale = ActorTimeScale;
     }
+    // This will default to our ActorState. If we need to save more information override this function and return a new state of type ActorState
+    public virtual ActorState InitializeActorStateHolder()
+    {
+        return new ActorState();
+    }
+
+    #region serialization overrides
+    public virtual EHStateHolder SaveStateHolder()
+    {
+        return null;
+    }
+
+    public virtual void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        ActorState reloadedActorState = (ActorState)ReloadedState;
+
+    }
+    #endregion serialization overrides
+
+    #region tickable overrides
+    public MonoBehaviour BaseBehaviour { get { return this; } }
+    public virtual void Tick()
+    {
+
+    }
+
+    public List<ITickable> GetAllTickComponents()
+    {
+        List<ITickable> AllTickableComponents = new List<ITickable>();
+        foreach (MonoBehaviour component in GetComponentsInChildren<MonoBehaviour>())
+        {
+            if (component is ITickable)
+            {
+                AllTickableComponents.Add((ITickable)component);
+            }
+        }
+        return AllTickableComponents;
+    }
+    #endregion tickable overrides
 }

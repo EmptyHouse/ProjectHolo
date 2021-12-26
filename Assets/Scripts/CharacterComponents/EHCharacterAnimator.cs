@@ -63,7 +63,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     #region override methods
     public void Tick()
     {
-        CharacterAnimator.Update(GetActorDeltaTime());
+        CharacterAnimator.Update(ActorDeltaTime);
     }
 
     MonoBehaviour ITickable.BaseBehaviour { get { return this; } }

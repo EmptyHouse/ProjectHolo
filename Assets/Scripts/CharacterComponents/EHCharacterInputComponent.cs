@@ -4,7 +4,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
 [RequireComponent(typeof(EHCharacterAnimator))]
-public class EHCharacterInputComponent : MonoBehaviour, ITickable
+public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
 {
     private const int Buffered_Input_Frams = 15;
     private static readonly int Anim_LightAttack = Animator.StringToHash("Light");
@@ -42,8 +42,9 @@ public class EHCharacterInputComponent : MonoBehaviour, ITickable
     private EHCharacterAnimator CachedAnimator;
 
     #region monobehaviour methods
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         AssociatedCharacter = GetComponent<EHPlayableCharacter>();    
     }
 

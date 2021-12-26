@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHBaseProjectile : MonoBehaviour, ITickable, ISpawnable
+public class EHBaseProjectile : EHBaseActor, ITickable, ISpawnable
 {
     public FHitData ProjectileHitData;
 
@@ -10,7 +10,7 @@ public class EHBaseProjectile : MonoBehaviour, ITickable, ISpawnable
     #endregion monobehaviour methods
 
     #region override methods
-    public void Tick()
+    public override void Tick()
     {
 
     }
@@ -24,8 +24,6 @@ public class EHBaseProjectile : MonoBehaviour, ITickable, ISpawnable
     {
 
     }
-
-    public MonoBehaviour BaseBehaviour { get { return this; } }
     #endregion override methods
 
     public virtual void LaunchProjectile()

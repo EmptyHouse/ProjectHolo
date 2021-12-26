@@ -26,17 +26,4 @@ public class EHPlayableCharacter : EHBaseActor
     {
         return CharacterId;
     }
-
-    public List<ITickable> GetAllTickComponents()
-    {
-        List<ITickable> AllTickableComponents = new List<ITickable>();
-        foreach (MonoBehaviour component in GetComponentsInChildren<MonoBehaviour>())
-        {
-            if (component is ITickable)
-            {
-                AllTickableComponents.Add((ITickable)component);
-            }
-        }
-        return AllTickableComponents;
-    }
 }
