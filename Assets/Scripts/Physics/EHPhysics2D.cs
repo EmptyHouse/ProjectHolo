@@ -15,7 +15,6 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
         [HideInInspector]
         public FVector2 Velocity;
         [HideInInspector]
-        public FVector2 Position;
         public float GravityScale = 1;
     }
     private EHPhysicsState physicsStateHolder = new EHPhysicsState();
@@ -70,12 +69,6 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
         SetActorPosition(GetActorPosition() + (Velocity * ActorDeltaTime));
     }
 
-    // This functions should only be used in the physics manager.
-    public void SetPosition(FVector2 UpdatedPosition)
-    {
-        SetActorPosition(UpdatedPosition);
-    }
-
     #region override methods
     public void UpdatePhysics()
     {
@@ -90,7 +83,6 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
         physicsStateHolder = (EHPhysicsState)ReloadState;
-        transform.position = physicsStateHolder.Position;
     }
     #endregion override methods
 }

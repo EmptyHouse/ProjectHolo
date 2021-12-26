@@ -4,7 +4,7 @@ using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 
 [RequireComponent(typeof(EHCharacterAnimator))]
-public class EHBaseActor : MonoBehaviour
+public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
 {
     public class ActorState : EHStateHolder
     {
@@ -41,13 +41,13 @@ public class EHBaseActor : MonoBehaviour
     #region serialization overrides
     public virtual EHStateHolder SaveStateHolder()
     {
-        return null;
+        return actorState;
     }
 
     public virtual void LoadStateHolder(EHStateHolder ReloadedState)
     {
-        ActorState reloadedActorState = (ActorState)ReloadedState;
-
+        actorState = (ActorState)ReloadedState;
+        transform.position = actorState.Position;
     }
     #endregion serialization overrides
 

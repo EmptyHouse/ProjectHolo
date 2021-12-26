@@ -69,8 +69,8 @@ public class EHPhysicsManager : EHBaseGameManager
                 }
                 float OffsetX1 = (VelOffset - X1Vel) * Collider1.CachedPhysics.ActorDeltaTime;
                 float offsetX2 = (VelOffset - X2Vel) * Collider2.CachedPhysics.ActorDeltaTime;
-                Collider1.CachedPhysics.SetPosition(Collider1.CachedPhysics.GetActorPosition() + new FVector2(OffsetX1, 0));
-                Collider2.CachedPhysics.SetPosition(Collider2.CachedPhysics.GetActorPosition() + new FVector2(offsetX2, 0));
+                Collider1.CachedPhysics.SetActorPosition(Collider1.CachedPhysics.GetActorPosition() + new FVector2(OffsetX1, 0));
+                Collider2.CachedPhysics.SetActorPosition(Collider2.CachedPhysics.GetActorPosition() + new FVector2(offsetX2, 0));
             }
         }
     }
