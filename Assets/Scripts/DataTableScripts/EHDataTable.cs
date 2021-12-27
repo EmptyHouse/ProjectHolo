@@ -7,7 +7,7 @@ public class EHDataTable<T> : ScriptableObject where T : EHTableRow
     [SerializeField]
     protected T[] Rows = new T[0];
 
-    public virtual void IntializeTable()
+    public virtual void InitializeTable()
     { 
     }
 

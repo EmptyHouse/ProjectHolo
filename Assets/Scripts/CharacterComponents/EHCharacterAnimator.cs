@@ -12,14 +12,24 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         Int,
         Float,
     }
+
+    private enum EAnimatorState
+    {
+        Normal,
+        Freeze,
+    }
     #endregion enums
     [System.Serializable]
     private class EHCharacterAnimatorState : EHStateHolder
     {
         public float ScaledTime = 1;
-        public int FrameTime = 0;
+        public float NormalizedTime = 0;
         public int AnimationClipID = 0;
         public int DrawOrder = 0;
+
+        // The number of frames that we will freeze our character
+        public EAnimatorState CurrentAnimatorState = EAnimatorState.Normal;
+        public int FreezeFramesRemaining = 0;
 
         // May rethink this. Potentially want to add a Parameter class that holds these values so we only have one dictionary
         public Dictionary<int, int> PropertyStateMap { get; set; } = new Dictionary<int, int>();
@@ -32,6 +42,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
 
     private Animator CharacterAnimator;
     private SpriteRenderer CharacterSprite;
+    
 
     #region monobehaviour methods
     protected override void Awake()
@@ -64,6 +75,10 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     public void Tick()
     {
         CharacterAnimator.Update(ActorDeltaTime);
+        switch (animatorState.CurrentAnimatorState)
+        {
+            case EAnimatorState.Freeze: UpdateHitFreezeLogic(); break;
+        }
     }
 
     MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
@@ -72,8 +87,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     {
         AnimatorStateInfo stateInfo = CharacterAnimator.GetCurrentAnimatorStateInfo(0);
         animatorState.AnimationClipID = stateInfo.fullPathHash;
-        animatorState.FrameTime = Mathf.RoundToInt(stateInfo.normalizedTime * stateInfo.length / EHTime.FixedDeltaTime);
-        animatorState.FrameTime %= Mathf.RoundToInt(stateInfo.length / EHTime.FixedDeltaTime);//Round to the nearest frame
+        animatorState.NormalizedTime = stateInfo.normalizedTime;
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
         {
             switch (parameter.type)
@@ -96,6 +110,9 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
         animatorState = (EHCharacterAnimatorState) ReloadedState;
+        SetAnimatorState(animatorState.CurrentAnimatorState);
+        CharacterAnimator.Play(animatorState.AnimationClipID, 0, animatorState.NormalizedTime);
+        CharacterAnimator.Update(0);
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
         {
             switch (parameter.type)
@@ -115,8 +132,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
                     break;
             }
         }
-        CharacterAnimator.Play(animatorState.AnimationClipID, 0, 0);
-        CharacterAnimator.Update(EHTime.FixedDeltaTime * animatorState.FrameTime);
+        
     }
     #endregion override methods
 
@@ -174,6 +190,43 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         return CharacterAnimator.GetFloat(Id);
     }
     #endregion getter/setter methods
+    public int GetCurrentAnimationId()
+    {
+        AnimatorStateInfo stateInfo = CharacterAnimator.GetCurrentAnimatorStateInfo(0);
+        return stateInfo.shortNameHash;
+    }
+
+    public void ApplyHitFreeze(int FramesToFreeze)
+    {
+        if (FramesToFreeze == 0) return;
+        animatorState.FreezeFramesRemaining = FramesToFreeze;
+        SetAnimatorState(EAnimatorState.Freeze);
+    }
+
+    public void UpdateHitFreezeLogic()
+    {
+        if (animatorState.FreezeFramesRemaining == 1)
+        {
+            --animatorState.FreezeFramesRemaining;
+            SetAnimatorState(EAnimatorState.Normal);
+        }
+        else if (animatorState.FreezeFramesRemaining > 1)
+        {
+            --animatorState.FreezeFramesRemaining;
+        }
+    }
+
+    private void SetAnimatorState(EAnimatorState AnimatorState)
+    {
+        if (animatorState.CurrentAnimatorState == AnimatorState) return;
+
+        animatorState.CurrentAnimatorState = AnimatorState;
+        switch (animatorState.CurrentAnimatorState)
+        {
+            case EAnimatorState.Normal: SetActorTimeScale(1); return;
+            case EAnimatorState.Freeze: SetActorTimeScale(0); return;
+        }
+    }
 
     private struct FPropertyState
     {

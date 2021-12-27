@@ -13,7 +13,7 @@ public class EHDataTableManager : EHBaseGameManager
         base.Initialize();
         if (CharacterDataTable != null)
         {
-            CharacterDataTable.IntializeTable();
+            CharacterDataTable.InitializeTable();
         }
         else
         {

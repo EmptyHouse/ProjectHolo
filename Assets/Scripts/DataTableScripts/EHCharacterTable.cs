@@ -5,6 +5,15 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "CharacterTable", menuName = "ScriptableObjects/CharacterTable", order = 1)]
 public class EHCharacterTable : EHDataTable<EHCharacterData>
 {
+    public override void InitializeTable()
+    {
+        base.InitializeTable();
+        foreach (var Row in Rows)
+        {
+            Row.CharacterAttackTable.InitializeTable();
+        }
+    }
+
     public EHCharacterAttackTable GetAttackTableFromCharacterId(string CharacterId)
     {
         EHCharacterData CharacterData = FindRow(CharacterId);

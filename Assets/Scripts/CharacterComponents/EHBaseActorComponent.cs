@@ -11,11 +11,10 @@ using EmptyHouseGames.ProjectHolo;
 /// </summary>
 public abstract class EHBaseActorComponent : MonoBehaviour
 {
-    
-
     // The associated actor. 
     protected EHBaseActor AssociatedActor;
     public float ActorDeltaTime { get { return AssociatedActor.ActorDeltaTime; } }
+    public float ActorTimeScale { get { return AssociatedActor.ActorTimeScale;} }
 
     #region monobehaviour methods
     protected virtual void Awake()
@@ -41,5 +40,10 @@ public abstract class EHBaseActorComponent : MonoBehaviour
     public FVector2 GetActorLocalPosition()
     {
         return AssociatedActor.transform.localPosition;
+    }
+
+    public void SetActorTimeScale(float ActorTimeScale)
+    {
+        AssociatedActor.SetActorTimeScale(ActorTimeScale);
     }
 }

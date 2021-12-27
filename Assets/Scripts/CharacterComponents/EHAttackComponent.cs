@@ -7,6 +7,7 @@ public enum EAttackType
     Normal,
     Launcher,
     Grab,
+    KnockDown,
 }
 
 [RequireComponent(typeof(EHHitboxComponent))]
@@ -14,7 +15,9 @@ public class EHAttackComponent : EHBaseActorComponent
 {
     private const int AttackDrawOrder = 2;// The draw orders for our characters upon getting and receiving hits
 
-    public FHitData HitData;
+    [SerializeField]
+    private FHitData HitData;
+    private EHCharacterAttackTable CachedAttackTable;
     private EHCharacterAnimator CharacterAnimator;
     private EHHitboxComponent HitboxComponent;
     
@@ -27,17 +30,28 @@ public class EHAttackComponent : EHBaseActorComponent
     }
     #endregion monobehaiour methods
 
+    private void GetHitDataFromAnimation(int AnimationId, out FHitData outHitData)
+    {
+        if (CachedAttackTable == null)
+        {
+            outHitData = HitData;
+        }
+        CachedAttackTable.GetHitDataFromAnimationId(AnimationId, out outHitData);
+    }
+
+    public void SetCharacterAttackTable(EHCharacterAttackTable AttackTable)
+    {
+        CachedAttackTable = AttackTable;
+    }
+
     public void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
     {
         if (OtherHitboxComponent.DamageableComponent)
         {
+            GetHitDataFromAnimation(CharacterAnimator.GetCurrentAnimationId(), out FHitData CharacterHitData);
             CharacterAnimator.SetDrawOrder(AttackDrawOrder);
-            OtherHitboxComponent.DamageableComponent.TakeDamage(HitData);
+            CharacterAnimator.ApplyHitFreeze(CharacterHitData.HitFreezeFrames);
+            OtherHitboxComponent.DamageableComponent.TakeDamage(CharacterHitData);
         }
-    }
-
-    private void GetAttackDataFromAnimation()
-    {
-
     }
 }

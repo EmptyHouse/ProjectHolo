@@ -55,5 +55,6 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
             Debug.Log(name + " FUCKING DIED");
         }
         CharacterAnimator.SetDrawOrder(DamagedDrawOrder);
+        CharacterAnimator.ApplyHitFreeze(HitData.HitFreezeFrames);
     }
 }

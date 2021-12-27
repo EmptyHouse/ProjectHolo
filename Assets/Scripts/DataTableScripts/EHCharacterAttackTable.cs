@@ -21,27 +21,32 @@ public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
     }
     #endregion monobehaviour methods
     #region override methods
-    public override void IntializeTable()
+    public override void InitializeTable()
     {
-        base.IntializeTable();
+        base.InitializeTable();
         //Set up our Row into a dictionary to faster searching
         foreach (EHHitDataRow Row in Rows)
         {
-            AttackTableDictionary.Add(Row.AttackClip.GetInstanceID(), Row);
+            AttackTableDictionary.Add(Animator.StringToHash(Row.AttackClip.name), Row);
         }
     }
     #endregion override methods
     // Returns the hit data associated with the attack clip that was passed in.
     // NOTE: We may also want to include a list of hit data for multihit moves in the future.
-    public bool GetHitDataFromAnimation(AnimationClip animClip, ref FHitData HitData)
+    public bool GetHitDataFromAnimation(AnimationClip animClip, out FHitData HitData)
     {
-        if (AttackTableDictionary.ContainsKey(animClip.GetInstanceID()))
+        return GetHitDataFromAnimationId(animClip.GetInstanceID(), out HitData);
+    }
+
+    public bool GetHitDataFromAnimationId(int AnimationId, out FHitData HitData)
+    {
+        if (AttackTableDictionary.ContainsKey(AnimationId))
         {
-            HitData = AttackTableDictionary[animClip.GetInstanceID()].HitData;
+            HitData = AttackTableDictionary[AnimationId].HitData;
             return true;
         }
+        HitData = default;
         return false;
-
     }
 }
 
