@@ -6,16 +6,25 @@ using UnityEngine;
 [RequireComponent(typeof(EHCharacterAnimator))]
 public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
 {
+    public enum ECharacterState
+    {
+        None,
+        Frozen // When an actor is hit we can set the timescale to 0.
+    }
+
     public class ActorState : EHStateHolder
     {
         public FVector2 Position;
-        //public Quaternion Rotation;//Don't need these right now. But we can add them in later if needed
-        //public FVector2 LocalScale;
+        public float ActorTimeScale = 1;
+        public bool IsActive;
+        public int FrozenFrames;
+        public ECharacterState CurrentState;
     }
     protected ActorState actorState;
-    public float ActorTimeScale { get; private set; } = 1f;
+    public float ActorTimeScale { get { return actorState.ActorTimeScale; } set { actorState.ActorTimeScale = value; } }
     public float ActorDeltaTime { get { return EHTime.DeltaTime * ActorTimeScale; } }
     public FVector2 Position { get { return actorState.Position; } set { actorState.Position = value; transform.position = value; } }
+    public bool IsActive { get { return actorState.IsActive;  }  set { actorState.IsActive = value; gameObject.SetActive(value); } }
 
     public EHCharacterAnimator CharacterAnimator { get; private set; }
 

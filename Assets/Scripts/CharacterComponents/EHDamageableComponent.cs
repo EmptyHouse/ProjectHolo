@@ -6,11 +6,6 @@ using UnityEngine.Events;
 [RequireComponent(typeof(EHHitboxComponent))]
 public class EHDamageableComponent : EHBaseActorComponent, ISerializable
 {
-    private const int DamagedDrawOrder = 1;
-
-    public UnityAction OnDeadEvent;
-    public UnityAction<FHitData> OnHealthUpdatedEvent;
-
     [System.Serializable]
     public class EHDamageableState : EHStateHolder
     {
@@ -18,7 +13,12 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
         public int RegenHealth;//The health that can be regenerated over time. 
     }
 
-    private EHDamageableState damageState = new EHDamageableState();
+    private const int DamagedDrawOrder = 1;
+
+    public UnityAction OnDeadEvent;
+    public UnityAction<FHitData> OnHealthUpdatedEvent;
+
+    protected EHDamageableState damageState;
     public int MaxHealth;
     public int Health { get { return damageState.CurrentHealth; } set { damageState.CurrentHealth = value; } }
     public EHCharacterAnimator CharacterAnimator;
@@ -27,6 +27,7 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
     protected override void Awake()
     {
         base.Awake();
+        damageState = new EHDamageableState();
         Health = MaxHealth;
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
     }
@@ -38,13 +39,13 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
         return damageState;
     }
 
-    public void LoadStateHolder(EHStateHolder ReloadedState)
+    public virtual void LoadStateHolder(EHStateHolder ReloadedState)
     {
         damageState = (EHDamageableState)ReloadedState;
     }
     #endregion override methods
 
-    public void TakeDamage(FHitData HitData)
+    public virtual void TakeDamage(FHitData HitData)
     {
         Health -= HitData.Damage;
         OnHealthUpdatedEvent?.Invoke(HitData);
@@ -52,7 +53,6 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
         {
             Health = 0;
             OnDeadEvent?.Invoke();
-            Debug.Log(name + " FUCKING DIED");
         }
         CharacterAnimator.SetDrawOrder(DamagedDrawOrder);
         CharacterAnimator.ApplyHitFreeze(HitData.HitFreezeFrames);

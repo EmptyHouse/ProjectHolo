@@ -201,9 +201,10 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         animatorState.FreezeFramesRemaining = FramesToFreeze;
         SetAnimatorState(EAnimatorState.Freeze);
     }
-
+    // Move Actor freeze logic to BaseActor.
     public void UpdateHitFreezeLogic()
     {
+        const float ShakeDistance = .1f;
         if (animatorState.FreezeFramesRemaining <= 1)
         {
             --animatorState.FreezeFramesRemaining;
@@ -212,6 +213,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         else if (animatorState.FreezeFramesRemaining > 1)
         {
             --animatorState.FreezeFramesRemaining;
+            CharacterSprite.transform.localPosition = ((animatorState.FreezeFramesRemaining / 3) % 2 == 1 ? -1 : 1) * ShakeDistance * FVector2.Right;
         }
     }
 
@@ -222,7 +224,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         animatorState.CurrentAnimatorState = AnimatorState;
         switch (animatorState.CurrentAnimatorState)
         {
-            case EAnimatorState.Normal: SetActorTimeScale(1); return;
+            case EAnimatorState.Normal: SetActorTimeScale(1); CharacterSprite.transform.localPosition = Vector3.zero; return;
             case EAnimatorState.Freeze: SetActorTimeScale(0); return;
         }
     }

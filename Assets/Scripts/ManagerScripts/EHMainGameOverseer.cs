@@ -49,7 +49,10 @@ public class EHMainGameOverseer : EHBaseGameMode
     {
         foreach (ITickable Tickable in TickableActorList)
         {
-            Tickable.Tick();
+            if (Tickable.BaseBehaviour.isActiveAndEnabled)
+            {
+                Tickable.Tick();
+            }
         }
         EHGameInstance.Instance.PhysicsManager.TickManager();
         EHGameInstance.Instance.HitboxManager.TickManager();
