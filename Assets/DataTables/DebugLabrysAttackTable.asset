@@ -18,10 +18,10 @@ MonoBehaviour:
     HitData:
       Damage: 2
       Knockback:
-        X: 0
+        X: 5
         Y: 0
-      HitStunFrames: 0
-      HitFreezeFrames: 0
+      HitStunFrames: 16
+      HitFreezeFrames: 5
       AttackType: 0
   - Id: Labrys_SMedium
     AttackClip: {fileID: 7400000, guid: 1d2a666c6d78c12468e40c7c8204b931, type: 2}
@@ -31,7 +31,7 @@ MonoBehaviour:
         X: 0
         Y: 0
       HitStunFrames: 0
-      HitFreezeFrames: 0
+      HitFreezeFrames: 7
       AttackType: 0
   - Id: Labrys_SHeavy
     AttackClip: {fileID: 7400000, guid: 6eda85f3228d45e4aa5f19ce42610037, type: 2}
@@ -41,5 +41,5 @@ MonoBehaviour:
         X: 0
         Y: 0
       HitStunFrames: 0
-      HitFreezeFrames: 0
+      HitFreezeFrames: 10
       AttackType: 0

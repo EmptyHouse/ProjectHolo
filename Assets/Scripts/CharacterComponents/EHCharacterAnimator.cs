@@ -132,7 +132,6 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
                     break;
             }
         }
-        
     }
     #endregion override methods
 
@@ -205,7 +204,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
 
     public void UpdateHitFreezeLogic()
     {
-        if (animatorState.FreezeFramesRemaining == 1)
+        if (animatorState.FreezeFramesRemaining <= 1)
         {
             --animatorState.FreezeFramesRemaining;
             SetAnimatorState(EAnimatorState.Normal);
