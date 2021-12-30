@@ -31,7 +31,7 @@ public class EHMainGameOverseer : EHBaseGameMode
         base.Start();
     }
 
-    protected override void Update()
+    protected override void FixedUpdate()
     {
         if (Keyboard.current.rKey.wasPressedThisFrame)
         {

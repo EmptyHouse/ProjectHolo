@@ -27,13 +27,13 @@ namespace EmptyHouseGames.ProjectHolo.Network
             base.Awake();
         }
 
-        protected override void Update()
+        protected override void FixedUpdate()
         {
             if (NetworkedGameState.IsConnected())
             {
                 // Save Our Game state each frame before applying our input
                 SerializationManager.SaveGameState();
-                base.Update();
+                base.FixedUpdate();
                 // NEED TO FIX THIS
                 EHPlayerController playerController = (EHPlayerController)EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(CachedPlayerId);
                 playerController.GetUpdatedButtonInput(out EHBaseController.EButtonInput ButtonInput);

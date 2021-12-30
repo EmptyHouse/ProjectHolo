@@ -5,31 +5,31 @@ public class EHFPSCounter : MonoBehaviour
 {
     private const byte FrameAverageCount = 20;
     private byte CurrentFrameCount = 0;
-    private float CachedDeltaTime = 0f;
     [SerializeField]
     private Text FPSCounterText;
+    private float LastSavedTime;
 
     #region monobehaviour methods
     private void Start()
     {
-        SetTextFromCachedDeltaTime(Time.unscaledDeltaTime * FrameAverageCount);
+        LastSavedTime = Time.time;
+        SetTextFromCachedDeltaTime();
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        CachedDeltaTime += Time.unscaledDeltaTime;
         ++CurrentFrameCount;
         if (CurrentFrameCount >= FrameAverageCount)
         {
             CurrentFrameCount = 0;
-            SetTextFromCachedDeltaTime(CachedDeltaTime);
-            CachedDeltaTime = 0;
+            SetTextFromCachedDeltaTime();
+            LastSavedTime = Time.time;
         }
     }
     #endregion monobehaviour methods
 
-    private void SetTextFromCachedDeltaTime(float DeltaTime)
+    private void SetTextFromCachedDeltaTime()
     {
-        FPSCounterText.text = (1f / (DeltaTime / FrameAverageCount)).ToString("0.0") + " FPS";
+        FPSCounterText.text = (1f / ((Time.time - LastSavedTime) / FrameAverageCount)).ToString("0.0") + " FPS";
     }
 }

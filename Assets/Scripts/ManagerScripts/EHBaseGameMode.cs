@@ -13,7 +13,7 @@ namespace EmptyHouseGames.ProjectHolo.Core
             GameState = EHGameInstance.Instance.GameState;
         }
 
-        protected virtual void Update()
+        protected virtual void FixedUpdate()
         {
         }
     }

@@ -5,8 +5,6 @@ using UnityEngine;
 
 namespace EmptyHouseGames.ProjectHolo.Network
 {
-
-
     public class EHRollbackManager
     {
 

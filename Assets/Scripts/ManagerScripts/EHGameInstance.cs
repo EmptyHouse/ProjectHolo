@@ -73,7 +73,6 @@ public class EHGameInstance : MonoBehaviour
         InitializeFromWorldSettings(ref WorldSettings);
         InitializeManagers();
         instance = this;
-        Application.targetFrameRate = EHTime.DesiredFrameRate;
         DontDestroyOnLoad(this.gameObject);
     }
 

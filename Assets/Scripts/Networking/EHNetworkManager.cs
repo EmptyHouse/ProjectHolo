@@ -42,8 +42,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private const string InputAckChannelName = "InputAck";
         private static UdpChannelName InputChannel;
         private static UdpChannelName InputAckChannel;
-        private byte playerId;
-        private BoltConnection LocalConnection;
         public ushort LastVerifiedFrame;
 
         // Rollback members
@@ -56,7 +54,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private void Awake()
         {
             instance = this;
-            playerId = (byte)(BoltNetwork.IsServer ? 0 : 1);
             RollbackManager = new EHRollbackManager();
             
         }
