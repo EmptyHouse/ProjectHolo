@@ -21,13 +21,13 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
     protected EHDamageableState damageState;
     public int MaxHealth;
     public int Health { get { return damageState.CurrentHealth; } set { damageState.CurrentHealth = value; } }
-    public EHCharacterAnimator CharacterAnimator;
+    protected EHCharacterAnimator CharacterAnimator;
 
     #region monobehaviour methods
     protected override void Awake()
     {
         base.Awake();
-        damageState = new EHDamageableState();
+        damageState = InitializeDamageableState();
         Health = MaxHealth;
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
     }
@@ -54,7 +54,12 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
             Health = 0;
             OnDeadEvent?.Invoke();
         }
+        // NOTE: We may want draw order to be in the PlayableCharacter instead
         CharacterAnimator.SetDrawOrder(DamagedDrawOrder);
-        CharacterAnimator.ApplyHitFreeze(HitData.HitFreezeFrames);
+    }
+
+    protected virtual EHDamageableState InitializeDamageableState()
+    {
+        return new EHDamageableState();
     }
 }

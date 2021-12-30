@@ -24,19 +24,20 @@ public class EHAttackComponent : EHBaseActorComponent
     #region monobehaviour methods
     protected override void Awake()
     {
+        base.Awake();
         HitboxComponent = GetComponent<EHHitboxComponent>();
         HitboxComponent.OnHitboxEntered += OnAttack;
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
     }
     #endregion monobehaiour methods
 
-    private void GetHitDataFromAnimation(int AnimationId, out FHitData outHitData)
+    protected void GetHitDataFromCurrentAnimation(out FHitData outHitData)
     {
         if (CachedAttackTable == null)
         {
             outHitData = HitData;
         }
-        CachedAttackTable.GetHitDataFromAnimationId(AnimationId, out outHitData);
+        CachedAttackTable.GetHitDataFromAnimationId(CharacterAnimator.GetCurrentAnimationId(), out outHitData);
     }
 
     public void SetCharacterAttackTable(EHCharacterAttackTable AttackTable)
@@ -44,13 +45,12 @@ public class EHAttackComponent : EHBaseActorComponent
         CachedAttackTable = AttackTable;
     }
 
-    public void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
+    public virtual void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
     {
         if (OtherHitboxComponent.DamageableComponent)
         {
-            GetHitDataFromAnimation(CharacterAnimator.GetCurrentAnimationId(), out FHitData CharacterHitData);
             CharacterAnimator.SetDrawOrder(AttackDrawOrder);
-            CharacterAnimator.ApplyHitFreeze(CharacterHitData.HitFreezeFrames);
+            GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
             OtherHitboxComponent.DamageableComponent.TakeDamage(CharacterHitData);
         }
     }

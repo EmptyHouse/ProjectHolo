@@ -109,13 +109,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    HitboxRect:
-      RectPosition:
-        X: -4.41
-        Y: 1
-      RectSize:
-        X: 1.3
-        Y: 1
     HitboxPosition:
       X: 0
       Y: 0
@@ -167,13 +160,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    HitboxRect:
-      RectPosition:
-        X: 0
-        Y: 0
-      RectSize:
-        X: 0
-        Y: 0
     HitboxPosition:
       X: 0
       Y: 0
@@ -225,13 +211,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    HitboxRect:
-      RectPosition:
-        X: -4.3450003
-        Y: 2
-      RectSize:
-        X: 1.39
-        Y: 1
     HitboxPosition:
       X: 0
       Y: 0
@@ -334,8 +313,8 @@ GameObject:
   - component: {fileID: 8315241008639107928}
   - component: {fileID: 5059594553029819376}
   - component: {fileID: 5759993730061188591}
-  - component: {fileID: 5493220767561255092}
-  - component: {fileID: 1467630860313407792}
+  - component: {fileID: 2240863157359428475}
+  - component: {fileID: 6728459487062158524}
   - component: {fileID: 5059594553029819378}
   - component: {fileID: 6943700596006127339}
   - component: {fileID: 651593777657360619}
@@ -404,6 +383,9 @@ MonoBehaviour:
   AnimVerticalSpeed: 0
   movementState:
     IsFacingLeft: 0
+    PlayerInput:
+      X: 0
+      Y: 0
   MaxWalkSpeed: 4.2
   BackWalkSpeed: 10
   MaxRunSpeed: 10
@@ -422,7 +404,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6972fb4c25c1d0945af0f1536f1bed5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5493220767561255092
+--- !u!114 &2240863157359428475
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -431,11 +413,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 5059594553029819388}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8bfd87fbbfeefc40bcea16860407397, type: 3}
+  m_Script: {fileID: 11500000, guid: a61e4ce62fa18314e891a5f8bc5374be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   MaxHealth: 100
---- !u!114 &1467630860313407792
+--- !u!114 &6728459487062158524
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -444,7 +426,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5059594553029819388}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c76da83dac665e44a97915562e4e19ff, type: 3}
+  m_Script: {fileID: 11500000, guid: b0e803ac38d2b6b45b59e224a02b5e71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   HitData:
@@ -467,21 +449,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8f9d1606a9707e4a8e7ff1fd4026a1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boxColliderState:
-    BoxRect:
-      RectPosition:
-        X: -4.1
-        Y: 0
-      RectSize:
-        X: 1.2
-        Y: 3.35
-    PreviousRect:
-      RectPosition:
-        X: -4.1
-        Y: 0
-      RectSize:
-        X: 1.2
-        Y: 3.35
+  boxColliderState: {}
   ColliderSize:
     X: 1.2
     Y: 3.35
@@ -580,13 +548,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    HitboxRect:
-      RectPosition:
-        X: 0
-        Y: 0
-      RectSize:
-        X: 0
-        Y: 0
     HitboxPosition:
       X: 0
       Y: 0
@@ -638,13 +599,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    HitboxRect:
-      RectPosition:
-        X: 0
-        Y: 0
-      RectSize:
-        X: 0
-        Y: 0
     HitboxPosition:
       X: 0
       Y: 0
@@ -729,13 +683,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HitboxState:
-    HitboxRect:
-      RectPosition:
-        X: -4.965
-        Y: 0
-      RectSize:
-        X: 2.63
-        Y: 1
     HitboxPosition:
       X: 0
       Y: 0
