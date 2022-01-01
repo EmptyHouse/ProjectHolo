@@ -272,7 +272,7 @@ MonoBehaviour:
     GameHUD: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
   GameConfig:
     WorldId: 
-    MatchSeconds: 60
+    MatchSeconds: 99
     WinRounds: 0
     PlayerConfigs:
     - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}

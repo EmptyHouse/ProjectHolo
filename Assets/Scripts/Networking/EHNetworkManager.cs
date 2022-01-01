@@ -31,7 +31,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
 
         #region member variables
-        public List<FNetworkInput> LastSendInputs = new List<FNetworkInput>();
+        public List<FNetworkInput> LastSentInputs = new List<FNetworkInput>();
         #endregion member variables
 
         #region manager events
@@ -81,7 +81,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         public static void InitializeInputChannel()
         {
-            InputChannel = BoltNetwork.CreateStreamChannel(InputChannelName, UdpKit.UdpChannelMode.Unreliable, 1);
+            InputChannel = BoltNetwork.CreateStreamChannel(InputChannelName, UdpChannelMode.Unreliable, 1);
             InputAckChannel = BoltNetwork.CreateStreamChannel(InputAckChannelName, UdpChannelMode.Unreliable, 2);
         }
         #region event methods
@@ -112,12 +112,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 FrameBytes[1] = data.Data[1];
                 byte PlayerId = data.Data[2]; ;
                 byte[] Inputs = new byte[data.Data[3]];
-                ushort Frame = Convert.ToUInt16(FrameBytes);
+                ushort Frame = BitConverter.ToUInt16(FrameBytes, 0);
                 for (int i = 0; i < Inputs.Length; ++i)
                 {
-                    Inputs[i] = data.Data[i + 4];
+                    Inputs[Inputs.Length - i - 1] = data.Data[i + 4];
                 }
-                EHDebug.DebugPrintByteArray(data.Data);
                 OnInputEvent(PlayerId, Inputs, Frame);
                 SendInputAck(FrameBytes);
             }
@@ -127,11 +126,17 @@ namespace EmptyHouseGames.ProjectHolo.Network
             }
         }
 
-        private void OnInputEvent(byte PlayerId, byte[] Inputs, ushort Frame)
+        private void OnInputEvent(byte PlayerId, byte[] Inputs, int Frame)
         {
             EHBaseController NetworkedController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerId);
-            EHNetworkedGameMode GameMode = (EHNetworkedGameMode)EHGameInstance.Instance.GameMode;
-            
+            if (RollbackManager.RequiresRollback(PlayerId, Frame, Inputs, out int RollbackFrame))
+            {
+                RollbackManager.RollbackInputs(PlayerId, Frame, RollbackFrame, Inputs);
+            }
+            else
+            {
+                RollbackManager.ClearSerializedStatesAtFrame(Frame);
+            }
         }
 
         private void OnInputAckEvent(byte[] FrameBytes)
@@ -142,26 +147,26 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         #region send events
         // Send the player input to other listening clients
-        public void SendPlayerInput(byte PlayerId, byte ButtonInput)
+        public void SendPlayerInput(byte PlayerId, byte ButtonInput, ushort Frame)
         {
-            ushort Frame = EHGameInstance.Instance.GameState.CurrentFrame;
-            LastSendInputs.Add(new FNetworkInput()
+            LastSentInputs.Add(new FNetworkInput()
             {
                 Frame = Frame,
                 Input = ButtonInput,
             });
             byte[] FrameBytes = BitConverter.GetBytes(Frame);
-            byte[] InputStream = new byte[4 + LastSendInputs.Count];
+            byte[] InputStream = new byte[4 + LastSentInputs.Count];
             for (int i = 0; i < FrameBytes.Length; ++i)
             {
                 InputStream[i] = FrameBytes[i];
             }
             InputStream[2] = PlayerId;
-            InputStream[3] = (byte)LastSendInputs.Count;
-            for (int i = LastSendInputs.Count - 1; i >= 0; --i)
+            InputStream[3] = (byte)LastSentInputs.Count;
+            for (int i = LastSentInputs.Count - 1; i >= 0; --i)
             {
-                InputStream[i + 4] = LastSendInputs[i].Input;
+                InputStream[i + 4] = LastSentInputs[i].Input;
             }
+            // May need to change this for spectators
             if (BoltNetwork.IsClient)
             {
                 BoltNetwork.Server.StreamBytes(InputChannel, InputStream);
@@ -172,6 +177,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 {
                     connection.StreamBytes(InputChannel, InputStream);
                 }
+            }
+            if (LastSentInputs.Count > 30)
+            {
+                CurrentConnection = EConnectionStatus.Disconnected;
+                OnConnectionUpdate.Invoke(CurrentConnection);
             }
         }
 
@@ -203,9 +213,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
         // Clears the sent input queue at the frame specified
         private void ClearQueueAtFrame(ushort Frame)
         {
-            while (LastSendInputs.Count > 0 && LastSendInputs[LastSendInputs.Count - 1].Frame <= Frame)
+            while (LastSentInputs.Count > 0 && LastSentInputs[LastSentInputs.Count - 1].Frame <= Frame)
             {
-                LastSendInputs.RemoveAt(LastSendInputs.Count - 1);
+                LastSentInputs.RemoveAt(LastSentInputs.Count - 1);
             }
         }
     }

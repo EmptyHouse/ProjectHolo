@@ -33,6 +33,8 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     protected override void FixedUpdate()
     {
+        base.FixedUpdate();
+        // Save State is for debugging only in our game mode. Be sure to REMOVE
         if (Keyboard.current.rKey.wasPressedThisFrame)
         {
             SaveGameState();
@@ -42,6 +44,7 @@ public class EHMainGameOverseer : EHBaseGameMode
             ReloadGameState();
         }
 
+        UpdateControllerInputs();
         UpdateGameFrame();
     }
 
@@ -56,8 +59,16 @@ public class EHMainGameOverseer : EHBaseGameMode
         }
         EHGameInstance.Instance.PhysicsManager.TickManager();
         EHGameInstance.Instance.HitboxManager.TickManager();
-        GameState.UpdateGameState();
         EHGameInstance.Instance.GameHUD.Tick();
+        GameState.UpdateGameState();
+    }
+
+    private void UpdateControllerInputs()
+    {
+        foreach (EHBaseController Controller in GameState.PlayerControllers)
+        {
+            Controller.TickInput();
+        }
     }
     #endregion monobehaviour methods
 

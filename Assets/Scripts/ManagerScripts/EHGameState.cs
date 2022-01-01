@@ -23,6 +23,7 @@ public class EHGameState : ISerializable
     public const int TotalSecondsInMatch = 60;
     public const int TicksPerSecond = 60;
     #endregion const values
+
     private EHGameStateStateHolder gameStateHolder = new EHGameStateStateHolder();
     public List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
     public List<EHBaseController> PlayerControllers = new List<EHBaseController>();
@@ -58,7 +59,7 @@ public class EHGameState : ISerializable
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
-
+        gameStateHolder = (EHGameStateStateHolder)ReloadedState;
     }
     #endregion override methods
 

@@ -32,16 +32,11 @@ public class EHPlayerController : EHBaseController
     #endregion monobehaviour methods
 
     #region override methods
-    protected override void UpdateControllerState()
+    protected override EButtonInput GetCurrentInputState()
     {
         Vector2 PlayerAxis = MoveAction.ReadValue<Vector2>();
         UpdateHorizontalInput(PlayerAxis.x);
         UpdateVerticalInput(PlayerAxis.y);
-        base.UpdateControllerState();
-    }
-
-    protected override EButtonInput GetCurrentInputState()
-    {
         return CachedButtonInput;
     }
     #endregion override methods

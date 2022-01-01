@@ -25,7 +25,8 @@ public class EHBaseController : MonoBehaviour, ITickable
     // The number of frames between an input occuring and the event taking place. This will be used as local lag in game, but to help with networking as well
     public const int InputButtonDelay = 3;
 
-    public EHPlayableCharacter CharacterToSpawn;
+    public EHPlayableCharacter CharacterToSpawn { get; set; }
+
     protected EButtonInput[] InputHistory = new EButtonInput[10000];
     protected ushort CurrentFrame { get { return EHGameInstance.Instance.GameState.CurrentFrame; } }
     public EButtonInput CurrentInput { get { return InputHistory[CurrentFrame]; } }
@@ -37,26 +38,33 @@ public class EHBaseController : MonoBehaviour, ITickable
     public UnityAction<EButtonInput> OnButtonPressedEvent;
     // Event triggered whenever a button released event occurs
     public UnityAction<EButtonInput> OnButtonReleasedEvent;
+    private int LastAppliedFrame;
     #endregion events
 
     #region override methods
     protected virtual void Awake()
     {
+
     }
 
     public virtual void Tick()
     {
-        InputHistory[(CurrentFrame + InputButtonDelay) % InputHistory.Length] = GetCurrentInputState();
         UpdateControllerState();
     }
 
     MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
     #endregion override methods
-
+    /// <summary>
+    /// Call this method when we want to update the input array with the current input at this frame.
+    /// NOTE: do not call this method when perfroming rollback
+    /// </summary>
+    public void TickInput()
+    {
+        InputHistory[(CurrentFrame + InputButtonDelay) % InputHistory.Length] = GetCurrentInputState();
+    }
 
     protected virtual void UpdateControllerState()
     {
-
         // Process our button events
         EButtonInput ButtonEvents = CurrentInput ^ PreviousInput;
         if (ButtonEvents != 0)
@@ -75,17 +83,28 @@ public class EHBaseController : MonoBehaviour, ITickable
     protected virtual EButtonInput GetCurrentInputState()
     {
         // By default, the base controller will add the 
-        return InputHistory[InputHistory.Length - 1];
+        int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+        if (LastAppliedFrame >= CurrentFrame)
+        {
+            return GetInputAtGameFrame(CurrentFrame);// In the case of networked controller we may assign inputs before reaching them in the game
+        }
+        return GetInputAtGameFrame(CurrentFrame - 1);// else we will assign the previous input as the game frame
     }
 
     // Returns the input at frame
-    public EButtonInput GetButtonInputAtFrame(int GameFrame)
+    public EButtonInput GetInputAtGameFrame(int GameFrame)
     {
         if (GameFrame < 0 || GameFrame >= InputHistory.Length)
         {
             return EButtonInput.None;
         }
         return InputHistory[GameFrame];
+    }
+
+    public void AssignButtonInputAtFrame(int GameFrame, EButtonInput ButtonInput)
+    {
+        InputHistory[GameFrame] = ButtonInput;
+        LastAppliedFrame = LastAppliedFrame > GameFrame ? LastAppliedFrame : GameFrame;
     }
 
     /// <summary>

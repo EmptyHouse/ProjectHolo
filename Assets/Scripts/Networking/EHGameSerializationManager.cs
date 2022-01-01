@@ -66,14 +66,26 @@ namespace EmptyHouseGames.ProjectHolo.Network
             {
                 return;
             }
-            FStateHolderFrame LastSavedFrame = StateHolderFrameList[0];
-            for (int i = 0; i < LastSavedFrame.StateHolderList.Length; ++i)
+            ReloadSavedGameStateAtFrame(StateHolderFrameList[0].Frame);
+            
+        }
+
+        public void ReloadSavedGameStateAtFrame(int Frame)
+        {
+            foreach (FStateHolderFrame SavedFrame in StateHolderFrameList)
             {
-                SerializedObjectList[i].LoadStateHolder(LastSavedFrame.StateHolderList[i]);
+                if (SavedFrame.Frame == Frame)
+                {
+                    for (int i = 0; i < SavedFrame.StateHolderList.Length; ++i)
+                    {
+                        SerializedObjectList[i].LoadStateHolder(SavedFrame.StateHolderList[i]);
+                    }
+                    return;
+                }
             }
         }
 
-        public void ClearStatesAtFrame(ushort Frame)
+        public void ClearStatesAtFrame(int Frame)
         {
             while (StateHolderFrameList.Count > 0 && Frame >= StateHolderFrameList[0].Frame)
             {
