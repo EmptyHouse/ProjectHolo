@@ -30,7 +30,7 @@ public class EHBaseController : MonoBehaviour, ITickable
     protected EButtonInput[] InputHistory = new EButtonInput[10000];
     protected ushort CurrentFrame { get { return EHGameInstance.Instance.GameState.CurrentFrame; } }
     public EButtonInput CurrentInput { get { return InputHistory[CurrentFrame]; } }
-    public EButtonInput PreviousInput { get { return CurrentFrame - 1 >= 0 ? InputHistory[CurrentFrame - 1] : EButtonInput.None; } }
+    public EButtonInput PreviousInput { get { return CurrentFrame == 0 ? EButtonInput.None : InputHistory[CurrentFrame - 1]; } }
     #endregion members
 
     #region events
@@ -38,7 +38,6 @@ public class EHBaseController : MonoBehaviour, ITickable
     public UnityAction<EButtonInput> OnButtonPressedEvent;
     // Event triggered whenever a button released event occurs
     public UnityAction<EButtonInput> OnButtonReleasedEvent;
-    private int LastAppliedFrame;
     #endregion events
 
     #region override methods
@@ -60,7 +59,7 @@ public class EHBaseController : MonoBehaviour, ITickable
     /// </summary>
     public void TickInput()
     {
-        InputHistory[(CurrentFrame + InputButtonDelay) % InputHistory.Length] = GetCurrentInputState();
+        AssignButtonInputAtFrame(CurrentFrame, GetCurrentInputState());
     }
 
     protected virtual void UpdateControllerState()
@@ -83,8 +82,7 @@ public class EHBaseController : MonoBehaviour, ITickable
     protected virtual EButtonInput GetCurrentInputState()
     {
         // By default, the base controller will add the 
-        int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
-        if (LastAppliedFrame >= CurrentFrame)
+        if (EmptyHouseGames.ProjectHolo.Network.EHRollbackManager.LastUpdatedFrame >= CurrentFrame)
         {
             return GetInputAtGameFrame(CurrentFrame);// In the case of networked controller we may assign inputs before reaching them in the game
         }
@@ -94,34 +92,13 @@ public class EHBaseController : MonoBehaviour, ITickable
     // Returns the input at frame
     public EButtonInput GetInputAtGameFrame(int GameFrame)
     {
-        if (GameFrame < 0 || GameFrame >= InputHistory.Length)
-        {
-            return EButtonInput.None;
-        }
-        return InputHistory[GameFrame];
+        return InputHistory[GameFrame + InputButtonDelay];
     }
 
     public void AssignButtonInputAtFrame(int GameFrame, EButtonInput ButtonInput)
     {
-        InputHistory[GameFrame] = ButtonInput;
-        LastAppliedFrame = Mathf.Max(LastAppliedFrame, GameFrame);
+        InputHistory[GameFrame + InputButtonDelay] = ButtonInput;
     }
-
-    /// <summary>
-    /// Returning true means that the buttoninput changed this frame. Returns the current Button Input State.
-    /// </summary>
-    /// <param name="ButtonInput"></param>
-    /// <returns></returns>
-    public bool GetUpdatedButtonInput(out EButtonInput ButtonInput)
-    {
-        ButtonInput = CurrentInput;
-        if (WasButtonEvent())
-        {
-            return true;
-        }
-        return false;
-    }
-
     #region getter methods
     // Returns true if the button was pressed this frame. False all other frames even if currently held
     public bool GetButtonDown(EButtonInput ButtonInput)

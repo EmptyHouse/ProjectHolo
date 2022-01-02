@@ -26,5 +26,5 @@ MonoBehaviour:
   - Id: gura
     CharacterName: Gawr Gura
     CharacterToLoad: {fileID: 4829864846427242467, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
-    CharacterAttackTable: {fileID: 11400000, guid: 1467c89acc698ad4f8ed5cd3d29717a3, type: 2}
+    CharacterAttackTable: {fileID: 11400000, guid: b0cf75156eaac1c47972db1b3a57b912, type: 2}
     CharacterIcon: {fileID: 5247499845737297813, guid: 75a23ece72dee95468a2af316373e7d7, type: 3}

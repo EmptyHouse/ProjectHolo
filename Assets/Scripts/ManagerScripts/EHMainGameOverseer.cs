@@ -34,16 +34,6 @@ public class EHMainGameOverseer : EHBaseGameMode
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
-        // Save State is for debugging only in our game mode. Be sure to REMOVE
-        if (Keyboard.current.rKey.wasPressedThisFrame)
-        {
-            SaveGameState();
-        }
-        if (Keyboard.current.tKey.wasPressedThisFrame)
-        {
-            ReloadGameState();
-        }
-
         UpdateControllerInputs();
         UpdateGameFrame();
     }
