@@ -32,10 +32,10 @@ namespace EmptyHouseGames.ProjectHolo.Network
             EHBaseController Controller = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerId);
             int StartFrame = EndFrame - Inputs.Length + 1;
             int InputOffset = RollbackFrame - StartFrame;
-            Debug.Log("Rollback " + EndFrame);
+            Debug.Log("Assigning To: " + EndFrame);
             for (int i = InputOffset; i < Inputs.Length; ++i)
             {
-                Controller.AssignButtonInputAtFrame(RollbackFrame + i, (EHBaseController.EButtonInput)Inputs[i]);
+                Controller.AssignButtonInputAtFrame(StartFrame + i, (EHBaseController.EButtonInput)Inputs[i]);
             }
             EHNetworkedGameMode GameMode = (EHNetworkedGameMode)EHGameInstance.Instance.GameMode;
             int CurrentGameFrame = EHGameInstance.Instance.GameState.CurrentFrame;

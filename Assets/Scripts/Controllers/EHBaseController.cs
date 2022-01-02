@@ -104,7 +104,7 @@ public class EHBaseController : MonoBehaviour, ITickable
     public void AssignButtonInputAtFrame(int GameFrame, EButtonInput ButtonInput)
     {
         InputHistory[GameFrame] = ButtonInput;
-        LastAppliedFrame = LastAppliedFrame > GameFrame ? LastAppliedFrame : GameFrame;
+        LastAppliedFrame = Mathf.Max(LastAppliedFrame, GameFrame);
     }
 
     /// <summary>
