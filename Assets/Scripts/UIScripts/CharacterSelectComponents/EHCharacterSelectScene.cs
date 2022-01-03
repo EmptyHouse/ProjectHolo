@@ -2,38 +2,46 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHCharacterSelectScene : EHBaseScene
+namespace EmptyHouseGames.ProjectHolo.UI
 {
-    private List<EHCharacterPreview> CharacterPreviewList = new List<EHCharacterPreview>();
-
-    #region monobehaviour methods
-    protected override void Awake()
+    public class EHCharacterSelectScene : EHBaseScene
     {
-        base.Awake();
-        EHCharacterPreview[] WorldCharacterPreviews = GameObject.FindObjectsOfType<EHCharacterPreview>();
-        if (WorldCharacterPreviews.Length != 0)
-        {
-            CharacterPreviewList.AddRange(WorldCharacterPreviews);
-        }
-        else
-        {
-            Debug.LogWarning("Debug Preview Actors NOT Found");
-        }
-    }
-    #endregion monobehaviour methods
+        [SerializeField]
+        private List<EHCharacterSelectInfo> CharacterInfoList = new List<EHCharacterSelectInfo>();
+        private List<EHCharacterPreview> CharacterPreviewList = new List<EHCharacterPreview>();
 
-    #region override methods
-    protected override void SelectUIElement(int SelectableIndex)
-    {
-        base.SelectUIElement(SelectableIndex);
-        if (CharacterPreviewList.Count > 0)
+        #region monobehaviour methods
+        protected override void Awake()
         {
-            string CharacterId = ((EHCharacterIcon)SelectableUIList[SelectableIndex]).CharacterId; ;
-            if (!string.IsNullOrEmpty(CharacterId))
+            base.Awake();
+            EHCharacterPreview[] WorldCharacterPreviews = GameObject.FindObjectsOfType<EHCharacterPreview>();
+            if (WorldCharacterPreviews.Length != 0)
             {
-                CharacterPreviewList[0].UpdateCharacterPreview(CharacterId);
+                CharacterPreviewList.AddRange(WorldCharacterPreviews);
+            }
+            else
+            {
+                Debug.LogWarning("Debug Preview Actors NOT Found");
             }
         }
+        #endregion monobehaviour methods
+
+        #region override methods
+        protected override void SelectUIElement(int SelectableIndex)
+        {
+            base.SelectUIElement(SelectableIndex);
+            SelectableIndex %= SelectableUIList.Count;
+            if (CharacterPreviewList.Count > 0)
+            {
+                string CharacterId = ((EHCharacterIcon)SelectableUIList[SelectableIndex]).CharacterId; ;
+                if (!string.IsNullOrEmpty(CharacterId))
+                {
+                    CharacterPreviewList[0].UpdateCharacterPreview(CharacterId);
+                    EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
+                    CharacterInfoList[0].UpdateFromCharacterData(CharacterData);
+                }
+            }
+        }
+        #endregion override methods
     }
-    #endregion override methods
 }

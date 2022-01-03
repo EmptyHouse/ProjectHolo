@@ -1,49 +1,53 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EHCharacterIcon : EHButton
+
+namespace EmptyHouseGames.ProjectHolo.UI
 {
-    [Header("UI Elements")]
-    [SerializeField]
-    private Image Image_CharacterPortrait;
-    [SerializeField]
-    private Image Image_Highlight;
-
-    public string CharacterId;
-    public EHCharacterData CachedCharacterData { get; private set; }
-
-    #region monobehaviour methods
-    protected void Start()
+    public class EHCharacterIcon : EHButton
     {
-        if (!string.IsNullOrEmpty(CharacterId))
+        [Header("UI Elements")]
+        [SerializeField]
+        private Image Image_CharacterPortrait;
+        [SerializeField]
+        private Image Image_Highlight;
+
+        public string CharacterId;
+        public EHCharacterData CachedCharacterData { get; private set; }
+
+        #region monobehaviour methods
+        protected void Start()
         {
-            UpdateCharacterData(CharacterId);
-        }
-    }
-    #endregion monobehaviour methods
-
-    #region override methods
-    public override void OnSelected()
-    {
-        Image_Highlight.gameObject.SetActive(true);
-    }
-
-    public override void OnDeselected()
-    {
-        Image_Highlight.gameObject.SetActive(false);
-    }
-    #endregion override methods
-    
-    public void UpdateCharacterData(string CharacterId)
-    {
-        if (EHGameInstance.Instance)
-        {
-            if (EHGameInstance.Instance.DataTableManager != null)
+            if (!string.IsNullOrEmpty(CharacterId))
             {
-                CachedCharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
-                if (CachedCharacterData != null)
+                UpdateCharacterData(CharacterId);
+            }
+        }
+        #endregion monobehaviour methods
+
+        #region override methods
+        public override void OnSelected()
+        {
+            Image_Highlight.gameObject.SetActive(true);
+        }
+
+        public override void OnDeselected()
+        {
+            Image_Highlight.gameObject.SetActive(false);
+        }
+        #endregion override methods
+
+        public void UpdateCharacterData(string CharacterId)
+        {
+            if (EHGameInstance.Instance)
+            {
+                if (EHGameInstance.Instance.DataTableManager != null)
                 {
-                    Image_CharacterPortrait.sprite = CachedCharacterData.CharacterIcon;
+                    CachedCharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
+                    if (CachedCharacterData != null)
+                    {
+                        Image_CharacterPortrait.sprite = CachedCharacterData.CharacterIcon;
+                    }
                 }
             }
         }

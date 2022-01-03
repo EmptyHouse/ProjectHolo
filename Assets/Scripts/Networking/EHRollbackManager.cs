@@ -9,6 +9,19 @@ namespace EmptyHouseGames.ProjectHolo.Network
     {
         public static int LastUpdatedFrame;
 
+        public EHRollbackManager()
+        {
+            LastUpdatedFrame = 0;
+        }
+        
+        /// <summary>
+        /// Check if we need to rollback due to mis matching inputs
+        /// </summary>
+        /// <param name="PlayerId"></param>
+        /// <param name="EndFrame"></param>
+        /// <param name="Inputs"></param>
+        /// <param name="RollbackFrame"></param>
+        /// <returns></returns>
         public bool RequiresRollback(byte PlayerId, int EndFrame, byte[] Inputs, out int RollbackFrame)
         {
             LastUpdatedFrame = EndFrame;
@@ -21,8 +34,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 if ((byte)Controller.GetInputAtGameFrame(FrameToCompare) != Inputs[i])
                 {
                     RollbackFrame = FrameToCompare;
-                    Debug.Log("MisMatch: " + FrameToCompare + " INDEX: " + i + "  " + Controller.GetInputAtGameFrame(FrameToCompare));
-                    EHDebug.DebugPrintByteArray(Inputs);
                     return true;
                 }
             }
@@ -30,6 +41,13 @@ namespace EmptyHouseGames.ProjectHolo.Network
             return false;
         }
 
+        /// <summary>
+        /// Updates the inputs of our opponents controller and rollsback if necessary.
+        /// </summary>
+        /// <param name="PlayerId"></param>
+        /// <param name="EndFrame"></param>
+        /// <param name="RollbackFrame"></param>
+        /// <param name="Inputs"></param>
         public void RollbackInputs(byte PlayerId, int EndFrame, int RollbackFrame, byte[] Inputs)
         {
             EHBaseController Controller = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerId);
@@ -37,10 +55,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
             for (int i = 0; i < Inputs.Length; ++i)
             {
                 EHBaseController.EButtonInput ButtonInput = Controller.GetInputAtGameFrame(StartFrame + i);
-                if ((byte)ButtonInput != Inputs[i])
-                {
-                    Debug.Log("Assigning New Input: " + ButtonInput + "  " + (EHBaseController.EButtonInput)Inputs[i] + "  " + (StartFrame + 1));
-                }
                 Controller.AssignButtonInputAtFrame(StartFrame + i, (EHBaseController.EButtonInput)Inputs[i]);
             }
             EHNetworkedGameMode GameMode = (EHNetworkedGameMode)EHGameInstance.Instance.GameMode;
@@ -49,16 +63,16 @@ namespace EmptyHouseGames.ProjectHolo.Network
             {
                 Controller.AssignButtonInputAtFrame(i, Controller.GetInputAtGameFrame(i - 1));// Assign all inputs up to the game's current frame to be the last known input
             }
-            if (RollbackFrame < CurrentGameFrame)
+            
+            // if our rollback frame plus input buffer is greater than the current frame we do not need to rollback
+            if (RollbackFrame + EHBaseController.InputButtonDelay < CurrentGameFrame)
             {
                 GameMode.ReloadStateAtFrame(RollbackFrame);
-                Debug.Log("RollingBack: " + CurrentGameFrame + "  " + RollbackFrame);
                 while (EHGameInstance.Instance.GameState.CurrentFrame < CurrentGameFrame)
                 {
                     GameMode.UpdateGameFrame();
                 }
             }
-            
             GameMode.ClearStatesAtFrame(EndFrame);
         }
 
