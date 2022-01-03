@@ -48,11 +48,15 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     [SerializeField]
     protected float MaxInAirSpeed = 10;
 
+    [Header("Jump Variables")]
     [SerializeField]
     protected float JumpHeight = 1;
     [SerializeField]
     protected float JumpApexTime = 1;
-    private float JumpVelocity = 20f;
+    [SerializeField, HideInInspector]
+    private float JumpVelocity = 1f;
+    [SerializeField, HideInInspector]
+    private float JumpAcceleration = 1f;
 
     public float HorizontalAcceleration = 25f;
 
@@ -77,6 +81,11 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
         if (!Application.isPlaying)
         {
             SetIsFacingLeft(IsFacingLeft, true);
+            if (CachedPhysics == null)
+            {
+                CachedPhysics = GetComponent<EHPhysics2D>();
+            }
+            AdjustGravityBasedOnJumpValues();
         }
     }
     #endregion monobehaviour methods
@@ -101,10 +110,13 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
 
     private void UpdateMovement()
     {
-        float XVelocity = CachedPhysics.Velocity.X;
-        XVelocity = Mathf.MoveTowards(XVelocity, MaxWalkSpeed * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
-        CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
-
+        if (!IsInAir)
+        {
+            float XVelocity = CachedPhysics.Velocity.X;
+            XVelocity = Mathf.MoveTowards(XVelocity, MaxWalkSpeed * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
+            CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
+        }
+        
         if (IsInAir != (CachedPhysics.Velocity.Y != 0))
         {
             IsInAir = CachedPhysics.Velocity.Y != 0;
@@ -146,5 +158,18 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
             Vector3 LocalScale = transform.localScale;
             this.transform.localScale = new Vector3(Mathf.Abs(LocalScale.x) * (IsFacingLeft ? -1 : 1), LocalScale.y, LocalScale.z);
         }
+    }
+
+    private void AdjustGravityBasedOnJumpValues()
+    {
+        if (!CachedPhysics)
+        {
+            Debug.LogWarning("Cached Physics was null. We cannot adjut gravity value...");
+            return;
+        }
+        float Gravity = (2 * JumpHeight) / Mathf.Pow(JumpApexTime, 2);
+        JumpVelocity = Mathf.Abs(Gravity * JumpApexTime);
+        JumpAcceleration = Gravity / EHPhysics2D.GravityConst;
+        CachedPhysics.GravityScale = JumpAcceleration;
     }
 }
