@@ -39,12 +39,20 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     public bool IsFacingLeft { get { return movementState.IsFacingLeft; } set { movementState.IsFacingLeft = value; } }
     public FVector2Int PlayerInput { get { return movementState.PlayerInput; }set { movementState.PlayerInput = value; } }
 
-    public float MaxWalkSpeed = 5;
-    public float BackWalkSpeed = 3;
-    public float MaxRunSpeed = 10;
-    public float MaxInAirSpeed = 10;
+    [SerializeField]
+    protected float MaxWalkSpeed = 5;
+    [SerializeField]
+    protected float BackWalkSpeed = 3;
+    [SerializeField]
+    protected float MaxRunSpeed = 10;
+    [SerializeField]
+    protected float MaxInAirSpeed = 10;
 
-    public float JumpVelocity = 20f;
+    [SerializeField]
+    protected float JumpHeight = 1;
+    [SerializeField]
+    protected float JumpApexTime = 1;
+    private float JumpVelocity = 20f;
 
     public float HorizontalAcceleration = 25f;
 
