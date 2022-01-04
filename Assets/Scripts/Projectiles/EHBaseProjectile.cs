@@ -2,25 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHBaseProjectile : EHBaseActor, ITickable, ISpawnable
+public class EHBaseProjectile : EHSpawnableActor
 {
+    public class ProjectileState : ActorState
+    {
+    }
+
     public FHitData ProjectileHitData;
 
     #region monobehaviour methods
     #endregion monobehaviour methods
 
     #region override methods
-    public override void Tick()
+    public override void OnSpawned()
     {
 
     }
 
-    public void OnSpawned()
-    {
-
-    }
-
-    public void OnDespawned()
+    public override void OnDespawned()
     {
 
     }

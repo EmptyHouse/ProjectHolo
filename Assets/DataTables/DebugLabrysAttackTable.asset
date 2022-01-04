@@ -20,7 +20,7 @@ MonoBehaviour:
       Knockback:
         X: 5
         Y: 0
-      HitStunFrames: 16
+      HitStunFrames: 30
       HitFreezeFrames: 5
       AttackType: 0
   - Id: Labrys_SMedium
@@ -30,7 +30,7 @@ MonoBehaviour:
       Knockback:
         X: 0
         Y: 0
-      HitStunFrames: 0
+      HitStunFrames: 60
       HitFreezeFrames: 7
       AttackType: 0
   - Id: Labrys_SHeavy
@@ -40,6 +40,6 @@ MonoBehaviour:
       Knockback:
         X: 0
         Y: 0
-      HitStunFrames: 0
+      HitStunFrames: 70
       HitFreezeFrames: 10
       AttackType: 0

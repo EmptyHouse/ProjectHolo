@@ -10,12 +10,12 @@ using EmptyHouseGames.ProjectHolo;
 /// </summary>
 public class EHSpawnPoolManager : MonoBehaviour
 {
-    private Dictionary<string, Queue<ISpawnable>> SpawnPoolDictionary = new Dictionary<string, Queue<ISpawnable>>();
+    private Dictionary<string, Queue<EHSpawnableActor>> SpawnPoolDictionary = new Dictionary<string, Queue<EHSpawnableActor>>();
 
-    public void InitializePooledObjects(ISpawnable Prefab, byte InitialSpawnCount = 3)
+    public void InitializePooledObjects(EHSpawnableActor Prefab, byte InitialSpawnCount = 3)
     {
         int CurrentCount = 0;
-        if (SpawnPoolDictionary.TryGetValue(Prefab.BaseBehaviour.name, out Queue<ISpawnable> SpawnQueue))
+        if (SpawnPoolDictionary.TryGetValue(Prefab.name, out Queue<EHSpawnableActor> SpawnQueue))
         {
             CurrentCount = SpawnQueue.Count;
         }
@@ -25,37 +25,36 @@ public class EHSpawnPoolManager : MonoBehaviour
         }
     }
 
-    public ISpawnable SpawnObject(ISpawnable Prefab, FVector2 Position)
+    public EHSpawnableActor SpawnObject(EHSpawnableActor Prefab, FVector2 Position)
     {
         if (Prefab == null)
         {
             Debug.LogWarning("Prefab was null");
             return null;
         }
-        ISpawnable NewObject = GetNextAvailablePooledObject(Prefab);
+        EHSpawnableActor NewObject = GetNextAvailablePooledObject(Prefab);
         NewObject.OnSpawned();
         return NewObject;
     }
 
-    public void DespawnObject(ISpawnable InstanceObj)
+    public void DespawnObject(EHSpawnableActor InstanceObj)
     {
         if (InstanceObj == null)
         {
             Debug.LogWarning("Our spawnable object was null");
             return;
         }
-        InstanceObj.BaseBehaviour.gameObject.SetActive(false);
-        if (SpawnPoolDictionary.TryGetValue(InstanceObj.BaseBehaviour.name, out Queue<ISpawnable> SpawnQueue))
+        InstanceObj.gameObject.SetActive(false);
+        if (SpawnPoolDictionary.TryGetValue(InstanceObj.name, out Queue<EHSpawnableActor> SpawnQueue))
         {
             SpawnQueue.Enqueue(InstanceObj);
         }
         InstanceObj.OnDespawned();
     }
 
-    private ISpawnable GetNextAvailablePooledObject(ISpawnable Prefab)
+    private EHSpawnableActor GetNextAvailablePooledObject(EHSpawnableActor Prefab)
     {
-        MonoBehaviour PrefabMonoBehaviour = Prefab.BaseBehaviour;
-        if (SpawnPoolDictionary.TryGetValue(PrefabMonoBehaviour.name, out Queue<ISpawnable> SpawnQueue))
+        if (SpawnPoolDictionary.TryGetValue(Prefab.name, out Queue<EHSpawnableActor> SpawnQueue))
         {
             if (SpawnQueue.Count > 0)
             {
@@ -66,9 +65,9 @@ public class EHSpawnPoolManager : MonoBehaviour
     }
 
     // Creates a new Object with default values
-    private ISpawnable CreateObject(ISpawnable Prefab)
+    private EHSpawnableActor CreateObject(EHSpawnableActor Prefab)
     {
-        MonoBehaviour NewObject = Instantiate(Prefab.BaseBehaviour);
+        MonoBehaviour NewObject = Instantiate(Prefab);
         if (NewObject != null)
         {
             NewObject.transform.position = Vector3.zero;
@@ -79,7 +78,7 @@ public class EHSpawnPoolManager : MonoBehaviour
         {
             Debug.LogWarning("New Object was spawned in an null from Prefab: " + Prefab);
         }
-        NewObject.name = Prefab.BaseBehaviour.name;
-        return (ISpawnable)NewObject;
+        NewObject.name = Prefab.name;
+        return (EHSpawnableActor)NewObject;
     }
 }
