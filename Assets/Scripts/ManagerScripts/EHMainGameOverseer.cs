@@ -157,11 +157,3 @@ public struct FPlayerMatchConfig
     // The player's selected color palette
     public byte ColorPalette;
 }
-
-// The 
-[System.Serializable]
-public struct FWorldSettings
-{
-    public EHBaseGameMode GameMode;
-    public EHBaseHUD GameHUD;
-}

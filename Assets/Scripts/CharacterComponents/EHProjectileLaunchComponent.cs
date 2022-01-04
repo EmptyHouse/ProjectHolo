@@ -14,6 +14,12 @@ public class EHProjectileLaunchComponent : EHBaseActorComponent
         base.Awake();
     }
     #endregion monobehaivour methods
+    public void LaunchProjectile(int ProjectileIndex = 0)
+    {
+        
+    }
+
+
     // Set up all projectiles to be spawnpooled
     private void InitializeProjectiles()
     {

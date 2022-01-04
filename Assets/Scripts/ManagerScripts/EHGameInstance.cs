@@ -42,6 +42,8 @@ public class EHGameInstance : MonoBehaviour
     public EHBaseGameMode GameMode { get; private set; }
     // The hud of our game.
     public EHBaseHUD GameHUD { get; private set; }
+    // The Spawnpool manager for this scene
+    public EHSpawnPoolManager SpawnPoolManager { get; private set; }
     // The physics manager of our game. If this is being used, be sure to call tick in your GameMode
     public EHPhysicsManager PhysicsManager { get; private set; } = new EHPhysicsManager();
     // The hitbox manager of our game, if this is being used, be sure to call tick  in you GameMode
@@ -103,14 +105,25 @@ public class EHGameInstance : MonoBehaviour
 
     public void InitializeFromWorldSettings(ref FWorldSettings WorldSettings)
     {
-        if (GameHUD != null)
+        if (GameHUD)
         {
             Destroy(GameHUD.gameObject);
         }
-        if (GameMode != null)
+        if (GameMode)
         {
             Destroy(GameMode.gameObject);
         }
+        if (SpawnPoolManager)
+        {
+            Destroy(SpawnPoolManager.gameObject);
+        }
+        // Iniitialialize all components to null, they may be left over from the previous scene
+        GameHUD = null;
+        GameMode = null;
+        GameState = null;
+        SpawnPoolManager = null;
+        PhysicsManager = null;
+        HitboxManager = null;
         if (WorldSettings.GameMode)
         {
             GameMode = Instantiate(WorldSettings.GameMode, Vector3.zero, Quaternion.identity);
@@ -120,6 +133,10 @@ public class EHGameInstance : MonoBehaviour
             GameHUD = Instantiate(WorldSettings.GameHUD, Vector3.zero, Quaternion.identity);
             // NOTE: Maybe update this so that it does not pass in the game config
             GameHUD.InitializeHUD(this.GameConfig);
+        }
+        if (WorldSettings.SpawnPoolManager)
+        {
+            SpawnPoolManager = Instantiate(WorldSettings.SpawnPoolManager, Vector3.zero, Quaternion.identity);
         }
     }
 
@@ -159,4 +176,13 @@ public class EHGameInstance : MonoBehaviour
         }
         OnLoadLevelComplete(Scene);
     }
+}
+
+// The 
+[System.Serializable]
+public struct FWorldSettings
+{
+    public EHBaseGameMode GameMode;
+    public EHBaseHUD GameHUD;
+    public EHSpawnPoolManager SpawnPoolManager;
 }
