@@ -238,68 +238,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &927153721
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 927153723}
-  - component: {fileID: 927153722}
-  m_Layer: 0
-  m_Name: GameInstance
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &927153722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 927153721}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e2b6ffad40f540c48bec7178b30ea085, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  WorldSettings:
-    GameMode: {fileID: 3358402058102921382, guid: f7ff0870e64e62341905573fca59d90d, type: 3}
-    GameHUD: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
-  GameConfig:
-    WorldId: 
-    MatchSeconds: 99
-    WinRounds: 0
-    PlayerConfigs:
-    - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
-      PlayerId: 1
-      CharacterId: labrys
-      ColorPalette: 0
-    - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
-      PlayerId: 2
-      CharacterId: labrys
-      ColorPalette: 0
-    MatchRandomSeed: 0
-  DataTableManager:
-    CharacterDataTable: {fileID: 11400000, guid: 1137fe1ed9f654640bf3181a6df61995, type: 2}
---- !u!4 &927153723
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 927153721}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 2
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1551276873
 GameObject:
   m_ObjectHideFlags: 0
@@ -345,6 +283,67 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PlayerControllerId: 2
   IsFacingLeft: 1
+--- !u!1001 &1772943558
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 481.32648
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 312.135
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -152.24187
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921838, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: m_Name
+      value: GameInstance
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: GameConfig.PlayerConfigs.Array.data[1].CharacterId
+      value: labrys
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3698635276042724c9734d4f01dad24a, type: 3}
 --- !u!1 &2041038339
 GameObject:
   m_ObjectHideFlags: 0
