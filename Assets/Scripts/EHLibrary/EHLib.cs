@@ -8,6 +8,10 @@ namespace EmptyHouseGames.ProjectHolo
     public struct FVector2
     {
         public float X, Y;
+        public FVector2 Normalized { get { return this / Magnitude; } }
+        // For strictly comparison reasons. This will not be good for any kind of geometry math we may need
+        public float SqrMagnitude { get { return X * X + Y * Y; } }
+        public float Magnitude { get { return Mathf.Sqrt(X * X + Y * Y); } }
 
         public FVector2(float X) : this(X, 0) { }
 
@@ -45,6 +49,14 @@ namespace EmptyHouseGames.ProjectHolo
             => new FVector2(a.X * m, a.Y * m);
         public static FVector2 operator /(FVector2 a, float m)
             => new FVector2(a.X / m, a.Y / m);
+
+        public void Normaize()
+        {
+            FVector2 normaizedVector = Normalized;
+            X = normaizedVector.X;
+            Y = normaizedVector.Y;
+        }
+
         public override string ToString()
         {
             return "[X: " + X + ", Y: " + Y + "]";

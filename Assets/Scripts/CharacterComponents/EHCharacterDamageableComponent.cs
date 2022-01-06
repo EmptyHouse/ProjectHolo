@@ -6,9 +6,9 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
 {
     public readonly int Anim_Hitstun = Animator.StringToHash("HitStun");
 
-
     public class EHCharacterDamageableState : EHDamageableState
     {
+        public int RegenHealth;//The health that can be regenerated over time. 
         public int RemainingHitStunFrames;
     }
 

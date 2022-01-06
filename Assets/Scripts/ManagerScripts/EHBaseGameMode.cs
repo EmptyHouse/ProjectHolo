@@ -7,6 +7,12 @@ namespace EmptyHouseGames.ProjectHolo.Core
     public class EHBaseGameMode : MonoBehaviour
     {
         protected EHGameState GameState;
+        protected EHWorldTimeManager WorldTimeManager;
+
+        protected virtual void Awake()
+        {
+
+        }
 
         protected virtual void Start()
         {

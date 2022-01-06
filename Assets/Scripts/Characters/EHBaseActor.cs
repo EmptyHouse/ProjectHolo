@@ -121,4 +121,13 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
                 break;
         }
     }
+
+    public EHWorldTimeManager GetWorldTimeManager()
+    {
+        if (EHGameInstance.Instance.GameMode)
+        {
+
+        }
+        return null;
+    }
 }

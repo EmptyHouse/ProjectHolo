@@ -21,8 +21,9 @@ public class EHMainGameOverseer : EHBaseGameMode
     #endregion game managers
 
     #region monobehaviour methods
-    protected virtual void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         InitializeManagers();
     }
 
@@ -40,6 +41,7 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     public void UpdateGameFrame()
     {
+        WorldTimeManager.Tick();
         foreach (ITickable Tickable in TickableActorList)
         {
             if (Tickable.BaseBehaviour.isActiveAndEnabled)

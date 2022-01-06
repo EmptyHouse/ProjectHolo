@@ -10,7 +10,6 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
     public class EHDamageableState : EHStateHolder
     {
         public int CurrentHealth;
-        public int RegenHealth;//The health that can be regenerated over time. 
     }
 
     private const int DamagedDrawOrder = 1;
