@@ -7,7 +7,7 @@ using EmptyHouseGames.ProjectHolo;
 public class EHBaseProjectile : EHSpawnableActor
 {
     [System.Serializable]
-    public class ProjectileState : ActorState
+    protected class ProjectileState : ActorState
     {
     }
 
@@ -40,10 +40,10 @@ public class EHBaseProjectile : EHSpawnableActor
         OwningCharacter = null;
     }
     #endregion override methods
-
-    public virtual void LaunchProjectile(FVector2 LauchDirection)
+    // 
+    public virtual void OnLaunchProjectile(FVector2 LauchDirection)
     {
-
+        CachedPhysics.Velocity = LauchDirection * LaunchSpeed;
     }
 
     public void SetOwningCharacter(EHPlayableCharacter OwningCharacter)

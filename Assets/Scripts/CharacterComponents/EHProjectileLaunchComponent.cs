@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class EHProjectileLaunchComponent : EHBaseActorComponent
 {
+    [Tooltip("Transforms that will drive the launch position and angle of our projectiles")]
+    public Transform[] LaunchPointTransforms;
     [Tooltip("All valid projectiles that the character launch"), SerializeField]
     private EHBaseProjectile[] ValidProjectilePrefabs = new EHBaseProjectile[1];
 
@@ -14,7 +16,7 @@ public class EHProjectileLaunchComponent : EHBaseActorComponent
         base.Awake();
     }
     #endregion monobehaivour methods
-    public void LaunchProjectile(int ProjectileIndex = 0)
+    public void OnLaunchProjectile(int ProjectileIndex = 0)
     {
         
     }

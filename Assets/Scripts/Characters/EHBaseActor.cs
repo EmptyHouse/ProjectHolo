@@ -12,7 +12,7 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
         Frozen // When an actor is hit we can set the timescale to 0.
     }
 
-    public class ActorState : EHStateHolder
+    protected class ActorState : EHStateHolder
     {
         public FVector2 Position;
         public float ActorTimeScale = 1;
@@ -42,7 +42,7 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
         this.ActorTimeScale = ActorTimeScale;
     }
     // This will default to our ActorState. If we need to save more information override this function and return a new state of type ActorState
-    public virtual ActorState InitializeActorStateHolder()
+    protected virtual ActorState InitializeActorStateHolder()
     {
         return new ActorState();
     }

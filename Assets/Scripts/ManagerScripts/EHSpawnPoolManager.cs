@@ -7,6 +7,7 @@ using EmptyHouseGames.ProjectHolo;
 /// <summary>
 /// Our spawnpool manager will be in charge of handling all of our pooled objects in the game
 /// NOTE: We may need to consider situations in which we create objects and have to rollback to a time before it was created
+/// We want to avoid Instantiating and destroying objects during gameplay for both performance and due to issues that we may experience during rollback
 /// </summary>
 public class EHSpawnPoolManager : MonoBehaviour
 {
@@ -21,7 +22,7 @@ public class EHSpawnPoolManager : MonoBehaviour
         }
         for (int i = 0; i < InitialSpawnCount - CurrentCount; ++i)
         {
-            DespawnObject(CreateObject(Prefab));
+            CreateObject(Prefab).gameObject.SetActive(false);
         }
     }
 
