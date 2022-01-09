@@ -56,6 +56,16 @@ namespace EmptyHouseGames.ProjectHolo.Network
             SerializationManager = new EHGameSerializationManager();
             SerializationManager.Initialize();
         }
+
+        public override MonoBehaviour InstantiateActor(MonoBehaviour Actor, FVector2 Position)
+        {
+            MonoBehaviour NewActor = base.InstantiateActor(Actor, Position);
+            foreach(ISerializable SerializableComponent in NewActor.GetComponentsInChildren<ISerializable>())
+            {
+                SerializationManager.AddSerializable(SerializableComponent);
+            }
+            return NewActor;
+        }
     }
 }
 

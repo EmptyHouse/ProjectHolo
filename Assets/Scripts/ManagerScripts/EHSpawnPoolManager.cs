@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Collections;
 
 
 /// <summary>
@@ -11,14 +12,14 @@ using EmptyHouseGames.ProjectHolo;
 /// </summary>
 public class EHSpawnPoolManager : MonoBehaviour
 {
-    private Dictionary<string, Queue<EHSpawnableActor>> SpawnPoolDictionary = new Dictionary<string, Queue<EHSpawnableActor>>();
+    private Dictionary<string, EHQueue<EHSpawnableActor>> SpawnPoolDictionary = new Dictionary<string, EHQueue<EHSpawnableActor>>();
 
     public void InitializePooledObjects(EHSpawnableActor Prefab, byte InitialSpawnCount = 3)
     {
         int CurrentCount = 0;
-        if (SpawnPoolDictionary.TryGetValue(Prefab.name, out Queue<EHSpawnableActor> SpawnQueue))
+        if (SpawnPoolDictionary.TryGetValue(Prefab.name, out EHQueue<EHSpawnableActor> SpawnQueue))
         {
-            CurrentCount = SpawnQueue.Count;
+            CurrentCount = SpawnQueue.Size;
         }
         for (int i = 0; i < InitialSpawnCount - CurrentCount; ++i)
         {
@@ -46,7 +47,7 @@ public class EHSpawnPoolManager : MonoBehaviour
             return;
         }
         InstanceObj.gameObject.SetActive(false);
-        if (SpawnPoolDictionary.TryGetValue(InstanceObj.name, out Queue<EHSpawnableActor> SpawnQueue))
+        if (SpawnPoolDictionary.TryGetValue(InstanceObj.name, out EHQueue<EHSpawnableActor> SpawnQueue))
         {
             SpawnQueue.Enqueue(InstanceObj);
         }
@@ -55,9 +56,9 @@ public class EHSpawnPoolManager : MonoBehaviour
 
     private EHSpawnableActor GetNextAvailablePooledObject(EHSpawnableActor Prefab)
     {
-        if (SpawnPoolDictionary.TryGetValue(Prefab.name, out Queue<EHSpawnableActor> SpawnQueue))
+        if (SpawnPoolDictionary.TryGetValue(Prefab.name, out EHQueue<EHSpawnableActor> SpawnQueue))
         {
-            if (SpawnQueue.Count > 0)
+            if (SpawnQueue.Size > 0)
             {
                 return SpawnQueue.Dequeue();
             }
@@ -81,5 +82,23 @@ public class EHSpawnPoolManager : MonoBehaviour
         }
         NewObject.name = Prefab.name;
         return (EHSpawnableActor)NewObject;
+    }
+
+    // Adds a spawnable actor from the spawnpool without calling spawn events. You can use this when spawnable actors are rolled back
+    public void AddToSpawnPool(EHSpawnableActor SpawnableActor)
+    {
+        if (SpawnPoolDictionary.TryGetValue(SpawnableActor.name, out EHQueue<EHSpawnableActor> SpawnQueue))
+        {
+            SpawnQueue.Enqueue(SpawnableActor);
+        }
+    }
+
+    // Removes a spawnable actor from the spawn pool without calling despawn events. This is primarily used for rollback
+    public void RemoveFromSpawnpool(EHSpawnableActor SpawnableActor)
+    {
+        if (SpawnPoolDictionary.TryGetValue(SpawnableActor.name, out EHQueue<EHSpawnableActor> SpawnQueue))
+        {
+            SpawnQueue.RemoveElement(SpawnableActor);
+        }
     }
 }

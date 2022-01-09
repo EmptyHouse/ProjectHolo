@@ -111,6 +111,72 @@ namespace EmptyHouseGames.ProjectHolo
 
 namespace EmptyHouseGames.ProjectHolo.Collections
 {
+    // Queue that can remove elements. Only works if type is class
+    public class EHQueue<T> where T : class
+    {
+        private Node Front;
+        private Node Back;
+        public int Size { get; private set; }
+
+        public EHQueue()
+        {
+            Front = Back = null;
+        }
+
+        public bool RemoveElement(T data)
+        {
+            Node currentNode = Front;
+            while (currentNode != null)
+            {
+                if (currentNode.data == data)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public void Enqueue(T data)
+        {
+            Node newNode = new Node(data);
+            if (Back == null)
+            {
+                Front = Back = newNode;
+                return;
+            }
+            Back.next = newNode;
+            Back = newNode;
+            ++Size;
+        }
+
+        public T Dequeue()
+        {
+            if (Front == null)
+            {
+                return default;
+            }
+            Node returnNode = Front;
+            Front = Front.next;
+            if (Front == null)
+            {
+                Back = null;
+            }
+            --Size;
+            return returnNode.data;
+        }
+
+        internal class Node
+        {
+            public T data;
+            public Node next;
+            public Node(T data)
+            {
+                this.data = data;
+            }
+        }
+    }
+
+
     public class EHPriorityQueue<T> where T : IComparable
     {
         private const int DefaultInitSize = 8;

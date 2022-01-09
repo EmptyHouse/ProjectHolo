@@ -22,6 +22,11 @@ namespace EmptyHouseGames.ProjectHolo.Core
         protected virtual void FixedUpdate()
         {
         }
+
+        public virtual MonoBehaviour InstantiateActor(MonoBehaviour Actor, FVector2 Position)
+        {
+            return Instantiate<MonoBehaviour>(Actor, Position, Quaternion.identity);
+        }
     }
 }
 

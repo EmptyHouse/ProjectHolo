@@ -3,6 +3,7 @@ using UnityEngine;
 
 using EmptyHouseGames.ProjectHolo.Core;
 using UnityEngine.InputSystem;
+using EmptyHouseGames.ProjectHolo;
 
 public class EHMainGameOverseer : EHBaseGameMode
 {
@@ -17,7 +18,6 @@ public class EHMainGameOverseer : EHBaseGameMode
     public EHHitboxManager HitboxManager { get; private set; }
     public EHSpawnPoolManager SpawnPool { get; private set; }
     private List<ITickable> TickableActorList = new List<ITickable>();
-    private EHMatchConfig CachedGameConfig;
     #endregion game managers
 
     #region monobehaviour methods
@@ -72,7 +72,6 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     public void LoadFromMatchConfig(EHMatchConfig gameConfig)
     {
-        this.CachedGameConfig = gameConfig;
         EHSpawnPoint[] SpawnPoints = FindObjectsOfType<EHSpawnPoint>();
         Dictionary<int, EHSpawnPoint> SpawnPointDictionary = new Dictionary<int, EHSpawnPoint>();
         List<EHBaseController> PlayerControllers = new List<EHBaseController>();
@@ -108,6 +107,24 @@ public class EHMainGameOverseer : EHBaseGameMode
             }
         }
     }
+
+    #region override methods
+    public override MonoBehaviour InstantiateActor(MonoBehaviour Actor, FVector2 Position)
+    {
+        MonoBehaviour NewActor =  base.InstantiateActor(Actor, Position);
+        foreach (ITickable TickComponent in NewActor.GetComponentsInChildren<ITickable>())
+        {
+            TickableActorList.Add(TickComponent);
+        }
+
+        // Debug...
+        foreach (ISerializable Serializable in NewActor.GetComponentsInChildren<ISerializable>())
+        {
+            Debug_GameSerializationManager.AddSerializable(Serializable);
+        }
+        return NewActor;
+    }
+    #endregion override methods
 
     #region debug methods
     // REMOVE THIS LATER. SHOULD ONLY BE IN NETWORKED GAME MODE
