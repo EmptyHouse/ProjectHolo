@@ -3,24 +3,31 @@ using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
-[RequireComponent(typeof(EHPhysics2D))]
+[RequireComponent (typeof(EHPhysics2D))]
+[RequireComponent (typeof(EHAttackComponent))]
 public class EHBaseProjectile : EHSpawnableActor
 {
     [System.Serializable]
-    protected class ProjectileState : ActorState
+    protected class ProjectileState : SpawnableActorState
     {
+        public EHBaseActor OwningActor;
     }
 
+    public EHBaseActor OwningActor { get { return cachedProjectileState.OwningActor; } set { cachedProjectileState.OwningActor = value; } }
     public FHitData ProjectileHitData;
-    public float LaunchSpeed;
+    public float LaunchSpeed = 5f;
     protected EHPhysics2D CachedPhysics;
-    protected EHPlayableCharacter OwningCharacter;
+    protected EHAttackComponent cachedAttackComponent;
+    private ProjectileState cachedProjectileState;
 
     #region monobehaviour methods
     protected override void Awake()
     {
         base.Awake();
         CachedPhysics = GetComponent<EHPhysics2D>();
+        cachedAttackComponent = GetComponent<EHAttackComponent>();
+        cachedAttackComponent.OnAttackEvent += OnProjectileHitTarget;
+        cachedProjectileState = (ProjectileState)actorState;
     }
 
     protected virtual void OnValidate()
@@ -32,22 +39,39 @@ public class EHBaseProjectile : EHSpawnableActor
     #region override methods
     public override void OnSpawned()
     {
-
+        base.OnSpawned();
     }
 
     public override void OnDespawned()
     {
-        OwningCharacter = null;
+        OwningActor = null;
+        base.OnDespawned();
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        base.LoadStateHolder(ReloadedState);
+        cachedProjectileState = (ProjectileState)ReloadedState;
+    }
+
+    protected override ActorState InitializeActorStateHolder()
+    {
+        return new ProjectileState();
     }
     #endregion override methods
+    public virtual void OnProjectileHitTarget()
+    {
+
+    }
+
     // 
     public virtual void OnLaunchProjectile(FVector2 LauchDirection)
     {
         CachedPhysics.Velocity = LauchDirection * LaunchSpeed;
     }
 
-    public void SetOwningCharacter(EHPlayableCharacter OwningCharacter)
+    public void SetOwningActor(EHBaseActor OwningActor)
     {
-        this.OwningCharacter = OwningCharacter;
+        this.OwningActor = OwningActor;
     }
 }

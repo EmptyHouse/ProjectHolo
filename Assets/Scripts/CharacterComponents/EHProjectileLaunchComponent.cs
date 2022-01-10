@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo;
 
 public class EHProjectileLaunchComponent : EHBaseActorComponent
 {
@@ -18,7 +19,35 @@ public class EHProjectileLaunchComponent : EHBaseActorComponent
     #endregion monobehaivour methods
     public void OnLaunchProjectile(int ProjectileIndex = 0)
     {
-        
+        if (ProjectileIndex < 0 || ProjectileIndex >= ValidProjectilePrefabs.Length)
+        {
+            Debug.LogWarning("Invalid Projectile Index");
+            return;
+        }
+        foreach (Transform LaunchPoint in LaunchPointTransforms)
+        {
+            if (LaunchPoint.gameObject.activeSelf)
+            {
+                FVector2 SpawnPosition = new FVector2()
+                {
+                    X = LaunchPoint.position.x,
+                    Y = LaunchPoint.position.y,
+                };
+                FVector2 LaunchDirection = new FVector2()
+                {
+                    X = LaunchPoint.forward.x,
+                    Y = LaunchPoint.forward.y,
+                };
+                EHBaseProjectile projectile = EHGameInstance.Instance.SpawnPoolManager.SpawnObject<EHBaseProjectile>(ValidProjectilePrefabs[ProjectileIndex], SpawnPosition);
+                projectile.OnLaunchProjectile(LaunchDirection);
+            }
+        }
+    }
+
+    public void SpawnProjectiles(EHBaseProjectile ProjectileToSpawn, FVector2 Position)
+    {
+        EHBaseProjectile Projectile = EHGameInstance.Instance.SpawnPoolManager.SpawnObject<EHBaseProjectile>(ProjectileToSpawn, Position);
+        Projectile.SetOwningActor(this.AssociatedActor);
     }
 
 

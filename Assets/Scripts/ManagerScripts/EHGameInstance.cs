@@ -37,7 +37,7 @@ public class EHGameInstance : MonoBehaviour
     // A refernece to our game config when we enter a match. Tells us the character, stage, mode etc...
     public EHMatchConfig GameConfig;
     // Keeps track of the current state of the game
-    public EHGameState GameState { get; private set; } = new EHGameState();
+    public EHGameState GameState { get; private set; }
     // Performs various functions for the game. Can be swapped out between levels
     public EHBaseGameMode GameMode { get; private set; }
     // The hud of our game.
@@ -97,12 +97,6 @@ public class EHGameInstance : MonoBehaviour
         this.GameConfig = gameConfig;
     }
 
-    public void SetGameState(EHGameState GameState)
-    {
-        this.GameState = GameState;
-        this.GameState.Initialize();
-    }
-
     public void InitializeFromWorldSettings(ref FWorldSettings WorldSettings)
     {
         if (GameHUD)
@@ -122,8 +116,13 @@ public class EHGameInstance : MonoBehaviour
         GameMode = null;
         GameState = null;
         SpawnPoolManager = null;
-        PhysicsManager = null;
-        HitboxManager = null;
+        PhysicsManager = new EHPhysicsManager();
+        HitboxManager = new EHHitboxManager();
+        if (WorldSettings.GameState != null)
+        {
+            GameState = Instantiate(WorldSettings.GameState, Vector3.zero, Quaternion.identity);
+            this.GameState.Initialize();
+        }
         if (WorldSettings.GameMode)
         {
             GameMode = Instantiate(WorldSettings.GameMode, Vector3.zero, Quaternion.identity);
@@ -183,6 +182,7 @@ public class EHGameInstance : MonoBehaviour
 public struct FWorldSettings
 {
     public EHBaseGameMode GameMode;
+    public EHGameState GameState;
     public EHBaseHUD GameHUD;
     public EHSpawnPoolManager SpawnPoolManager;
 }

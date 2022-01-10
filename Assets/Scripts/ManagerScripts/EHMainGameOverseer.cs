@@ -41,7 +41,7 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     public void UpdateGameFrame()
     {
-        WorldTimeManager.Tick();
+        // WorldTimeManager.Tick();
         foreach (ITickable Tickable in TickableActorList)
         {
             if (Tickable.BaseBehaviour.isActiveAndEnabled)

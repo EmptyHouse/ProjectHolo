@@ -22,7 +22,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
         {
             base.Initialize();
             MonoBehaviour[] allGameObjects = GameObject.FindObjectsOfType<MonoBehaviour>();
-            SerializedObjectList.Add(EHGameInstance.Instance.GameState);
             foreach (MonoBehaviour monoObj in allGameObjects)
             {
                 if (monoObj is ISerializable)

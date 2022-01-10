@@ -20,6 +20,7 @@ public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
         }
     }
     #endregion monobehaviour methods
+
     #region override methods
     public override void InitializeTable()
     {
@@ -50,6 +51,12 @@ public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
     }
 }
 
+public enum EAttackHeight
+{
+    Mid,
+    Overhead,
+    Low,
+}
 
 [System.Serializable]
 public class EHHitDataRow : EHTableRow
@@ -67,10 +74,14 @@ public struct FHitData
     public int Damage;
     [Tooltip("The direction and force that knockback will be applied to our opponent when hit")]
     public FVector2 Knockback;
+    [Tooltip("Knockback that will be applied if the opponent we hit is in the air")]
+    public FVector2 InAirKnockback;
     [Tooltip("The number of frames that our opponent will be locked in hitstun when hit")]
     public int HitStunFrames;
     [Tooltip("The init")]
     public int HitFreezeFrames;
     [Tooltip("The type of hit that was applied when hit. Will dictate the action that the opponent will perforn when hit")]
     public EAttackType AttackType;
+    [Tooltip("Determines if our attack was an overhead mid or low. position will effect the block type required")]
+    public EAttackHeight AttackHeight;
 }

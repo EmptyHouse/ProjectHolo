@@ -1,9 +1,10 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
 /// Imiportant information to store about the game's current state willl be stored here
 /// </summary>
-public class EHGameState : ISerializable
+public class EHGameState : MonoBehaviour, ISerializable
 {
     public class EHGameStateStateHolder : EHStateHolder
     {

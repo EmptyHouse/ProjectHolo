@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public enum EAttackType
 {
@@ -13,10 +12,11 @@ public enum EAttackType
 [RequireComponent(typeof(EHHitboxComponent))]
 public class EHAttackComponent : EHBaseActorComponent
 {
+    public UnityAction OnAttackEvent;
     private const int AttackDrawOrder = 2;// The draw orders for our characters upon getting and receiving hits
 
-    [SerializeField]
-    private FHitData HitData;
+    [SerializeField, Tooltip("Our default hit data if there is no animation attached to our attack")]
+    private FHitData DefaultHitData;
     private EHCharacterAttackTable CachedAttackTable;
     private EHCharacterAnimator CharacterAnimator;
     private EHHitboxComponent HitboxComponent;
@@ -35,7 +35,8 @@ public class EHAttackComponent : EHBaseActorComponent
     {
         if (CachedAttackTable == null)
         {
-            outHitData = HitData;
+            outHitData = DefaultHitData;
+            return;
         }
         CachedAttackTable.GetHitDataFromAnimationId(CharacterAnimator.GetCurrentAnimationId(), out outHitData);
     }

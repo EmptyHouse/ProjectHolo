@@ -6,12 +6,13 @@ using EmptyHouseGames.ProjectHolo;
 [RequireComponent(typeof(EHPlayableCharacter))]
 public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializable
 {
-    [System.Serializable]
+    
     public class EHMovementState : EHStateHolder
     {
-        public float HorizontalGoalSpeed { get; set; }
-        public EMovementState CurrentState { get; set; }
+        public float HorizontalGoalSpeed;
+        public EMovementState CurrentState;
         public bool IsFacingLeft;
+        // Does this need to be serialized?
         public FVector2Int PlayerInput;
     }
 

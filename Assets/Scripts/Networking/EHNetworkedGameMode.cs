@@ -20,8 +20,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
             CachedPlayerId = (byte)(Photon.Bolt.BoltNetwork.IsServer ? 0 : 1);
 
             EHGameInstance.Instance.GameConfig.PlayerConfigs[Photon.Bolt.BoltNetwork.IsServer ? 1 : 0].CharacterController = ControllerPrefab;
-            NetworkedGameState = new EHNetworkedGameState();
-            EHGameInstance.Instance.SetGameState(NetworkedGameState);
             base.Awake();
         }
 

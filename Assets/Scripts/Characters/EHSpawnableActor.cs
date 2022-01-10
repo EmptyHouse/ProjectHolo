@@ -14,16 +14,17 @@ public class EHSpawnableActor : EHBaseActor
     // There are cases where we want our spawnable actor to be tied to an actor owner.
     // for example if we have bullets and they despawn we still want them to know their previous owner in case we need to rollback
     private SpawnableActorState CachedSpawnableActorState;
-
-    public void SetSpawnableActorOwner(EHBaseActor OwningActor)
+    #region monobehaviour methods
+    protected override void Awake()
     {
+        base.Awake();
+        CachedSpawnableActorState = (SpawnableActorState)actorState;
     }
-
+    #endregion monobehaviour methods
     #region override methods
     protected override ActorState InitializeActorStateHolder()
     {
-        CachedSpawnableActorState = new SpawnableActorState();
-        return CachedSpawnableActorState;
+        return new SpawnableActorState();
     }
 
     public override void LoadStateHolder(EHStateHolder ReloadedState)
@@ -41,6 +42,14 @@ public class EHSpawnableActor : EHBaseActor
                 EHGameInstance.Instance.SpawnPoolManager.AddToSpawnPool(this);
             }
             IsSpawned = CachedSpawnableActorState.IsSpawned;
+            if (!IsSpawned)
+            {
+                OnDespawned();
+            }
+            else
+            {
+                EHGameInstance.Instance.SpawnPoolManager.RemoveFromSpawnpool(this);
+            }
         }
     }
     #endregion override methods

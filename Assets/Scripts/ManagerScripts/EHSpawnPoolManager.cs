@@ -27,7 +27,7 @@ public class EHSpawnPoolManager : MonoBehaviour
         }
     }
 
-    public EHSpawnableActor SpawnObject(EHSpawnableActor Prefab, FVector2 Position)
+    public T SpawnObject<T>(EHSpawnableActor Prefab, FVector2 Position) where T : EHSpawnableActor
     {
         if (Prefab == null)
         {
@@ -35,8 +35,10 @@ public class EHSpawnPoolManager : MonoBehaviour
             return null;
         }
         EHSpawnableActor NewObject = GetNextAvailablePooledObject(Prefab);
+        NewObject.transform.SetParent(null);
+        NewObject.Position = Position;
         NewObject.OnSpawned();
-        return NewObject;
+        return (T)NewObject;
     }
 
     public void DespawnObject(EHSpawnableActor InstanceObj)
@@ -47,6 +49,7 @@ public class EHSpawnPoolManager : MonoBehaviour
             return;
         }
         InstanceObj.gameObject.SetActive(false);
+        InstanceObj.transform.SetParent(transform);
         if (SpawnPoolDictionary.TryGetValue(InstanceObj.name, out EHQueue<EHSpawnableActor> SpawnQueue))
         {
             SpawnQueue.Enqueue(InstanceObj);
