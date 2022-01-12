@@ -39,12 +39,12 @@ public class EHGameState : MonoBehaviour, ISerializable
     public int TotalRoundsToWin { get; private set; } = 3;
     public EMatchState CurrentGameState { get; private set; } = EMatchState.EndRound;
 
-    public virtual void Initialize()
+    public virtual void InitializeGameState()
     {
 
     }
     #region override methods
-    public void UpdateGameState()
+    public void TickGameState()
     {
         ++CurrentFrame;
         if (TicksRemaining <= 0)

@@ -9,7 +9,7 @@ public class EHGameHUD : EHBaseHUD
     public EHHealthBar[] HealthBars;
     public Text TimerText;
 
-    public override void InitializeHUD(EHMatchConfig gameConfig)
+    public override void InitializeGameHUD(EHMatchConfig gameConfig)
     {
         for (int i = 0; i < gameConfig.PlayerConfigs.Length; i++)
         {
@@ -21,9 +21,9 @@ public class EHGameHUD : EHBaseHUD
     }
 
     #region override methods
-    public override void Tick()
+    public override void TickHUD()
     {
-        base.Tick();
+        base.TickHUD();
         UpdateTimerText();
         
     }

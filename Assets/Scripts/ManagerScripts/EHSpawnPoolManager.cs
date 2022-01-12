@@ -72,7 +72,7 @@ public class EHSpawnPoolManager : MonoBehaviour
     // Creates a new Object with default values
     private EHSpawnableActor CreateObject(EHSpawnableActor Prefab)
     {
-        MonoBehaviour NewObject = Instantiate(Prefab);
+        EHSpawnableActor NewObject = EHGameInstance.InstantiateActor<EHSpawnableActor>(Prefab, FVector2.Zero);
         if (NewObject != null)
         {
             NewObject.transform.position = Vector3.zero;

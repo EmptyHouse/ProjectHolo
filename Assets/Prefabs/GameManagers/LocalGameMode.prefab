@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3358402058102921383}
   - component: {fileID: 3358402058102921382}
   m_Layer: 0
-  m_Name: GameOverseer
+  m_Name: LocalGameMode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -60,7 +60,7 @@ public class EHBaseHUD : MonoBehaviour
         SetupUIController();
     }
 
-    public virtual void Tick()
+    public virtual void TickHUD()
     {
         foreach (ITickable TickableChild in TickableUIComponents)
         {
@@ -72,7 +72,7 @@ public class EHBaseHUD : MonoBehaviour
     }
     #endregion monobehaviour methods
 
-    public virtual void InitializeHUD(EHMatchConfig GameConfig)
+    public virtual void InitializeGameHUD(EHMatchConfig GameConfig)
     {
 
     }

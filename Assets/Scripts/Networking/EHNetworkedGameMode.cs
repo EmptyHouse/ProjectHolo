@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace EmptyHouseGames.ProjectHolo.Network
 {
-    public class EHNetworkedGameMode : EHMainGameOverseer
+    public class EHNetworkedGameMode : EHLocalGameMode
     {
         public EHBaseController ControllerPrefab;
         private EHNetworkedGameState NetworkedGameState;
@@ -32,7 +32,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 base.FixedUpdate();
                 // NEED TO FIX THIS
                 EHPlayerController playerController = (EHPlayerController)EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(CachedPlayerId);
-                int PreviousFrame = GameState.CurrentFrame - 1;
+                int PreviousFrame = EHGameInstance.Instance.GameState.CurrentFrame - 1;
                 EHNetworkManager.Instance.SendPlayerInput(CachedPlayerId, (byte)playerController.GetInputAtGameFrame(PreviousFrame), (ushort)(PreviousFrame));// Input we are sending is from the previous frame
             }
         }
@@ -48,16 +48,16 @@ namespace EmptyHouseGames.ProjectHolo.Network
             SerializationManager.ClearStatesAtFrame(FrameToClear);
         }
 
-        protected override void InitializeManagers()
+        public override void InitializeGameMode()
         {
-            base.InitializeManagers();
+            base.InitializeGameMode();
             SerializationManager = new EHGameSerializationManager();
             SerializationManager.Initialize();
         }
 
-        public override MonoBehaviour InstantiateActor(MonoBehaviour Actor, FVector2 Position)
+        public override T InstantiateActor<T>(T Actor, FVector2 Position)
         {
-            MonoBehaviour NewActor = base.InstantiateActor(Actor, Position);
+            T NewActor = base.InstantiateActor(Actor, Position);
             foreach(ISerializable SerializableComponent in NewActor.GetComponentsInChildren<ISerializable>())
             {
                 SerializationManager.AddSerializable(SerializableComponent);

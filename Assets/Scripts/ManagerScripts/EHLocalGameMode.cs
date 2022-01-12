@@ -5,7 +5,7 @@ using EmptyHouseGames.ProjectHolo.Core;
 using UnityEngine.InputSystem;
 using EmptyHouseGames.ProjectHolo;
 
-public class EHMainGameOverseer : EHBaseGameMode
+public class EHLocalGameMode : EHBaseGameMode
 {
     #region debug 
     [SerializeField]
@@ -14,17 +14,18 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     #region member variables
     #endregion member variables
+
     #region game managers
     public EHHitboxManager HitboxManager { get; private set; }
     public EHSpawnPoolManager SpawnPool { get; private set; }
     private List<ITickable> TickableActorList = new List<ITickable>();
+    private List<ITickable> PendingTickableActorList = new List<ITickable>();
     #endregion game managers
 
     #region monobehaviour methods
     protected override void Awake()
     {
         base.Awake();
-        InitializeManagers();
     }
 
     protected override void Start()
@@ -41,7 +42,7 @@ public class EHMainGameOverseer : EHBaseGameMode
 
     public void UpdateGameFrame()
     {
-        // WorldTimeManager.Tick();
+        AddPendingTickableComponents();
         foreach (ITickable Tickable in TickableActorList)
         {
             if (Tickable.BaseBehaviour.isActiveAndEnabled)
@@ -51,20 +52,32 @@ public class EHMainGameOverseer : EHBaseGameMode
         }
         EHGameInstance.Instance.PhysicsManager.TickManager();
         EHGameInstance.Instance.HitboxManager.TickManager();
-        EHGameInstance.Instance.GameHUD.Tick();
-        GameState.UpdateGameState();
+        EHGameInstance.Instance.GameHUD.TickHUD();
+        EHGameInstance.Instance.GameState.TickGameState();
     }
 
     private void UpdateControllerInputs()
     {
-        foreach (EHBaseController Controller in GameState.PlayerControllers)
+        foreach (EHBaseController Controller in EHGameInstance.Instance.GameState.PlayerControllers)
         {
             Controller.TickInput();
         }
     }
+
+    private void AddPendingTickableComponents()
+    {
+        foreach (ITickable Tickable in PendingTickableActorList)
+        {
+            TickableActorList.Add(Tickable);
+        }
+        if (PendingTickableActorList.Count > 0)
+        {
+            PendingTickableActorList.Clear();
+        }
+    }
     #endregion monobehaviour methods
 
-    protected virtual void InitializeManagers()
+    public override void InitializeGameMode()
     {
         LoadFromMatchConfig(EHGameInstance.Instance.GameConfig);
         Debug_GameSerializationManager.Initialize();
@@ -84,40 +97,32 @@ public class EHMainGameOverseer : EHBaseGameMode
             if (PlayerConfig.CharacterController != null)
             {
                 EHSpawnPoint CharacterSpawnPoint = SpawnPointDictionary[PlayerConfig.PlayerId];
-                EHBaseController Controller = Instantiate(PlayerConfig.CharacterController, CharacterSpawnPoint.transform.position, Quaternion.identity);
+                EHBaseController Controller = InstantiateActor(PlayerConfig.CharacterController, CharacterSpawnPoint.transform.position);
                 PlayerControllers.Add(Controller);
                 EHGameInstance.Instance.GameState.AddPlayerController(Controller);
-                TickableActorList.Add(Controller);
                 EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(PlayerConfig.CharacterId);
                 if (CharacterData == null)
                 {
                     Debug.LogError("Could not find " + PlayerConfig.CharacterId + " in our DataTable");
                 }
-                EHPlayableCharacter Character = Instantiate(CharacterData.CharacterToLoad, Controller.transform.position, Quaternion.identity);
+                EHPlayableCharacter Character = InstantiateActor(CharacterData.CharacterToLoad, Controller.transform.position);
                 Character.PossessCharacter(Controller);
                 Character.GetComponent<EHCharacterAnimator>().SetDrawOrder(PlayerConfig.PlayerId);
                 Character.GetComponent<EHMovementComponent>().IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
             }
         }
-        foreach (EHBaseController PlayerController in PlayerControllers)
-        {
-            if (PlayerController != null)
-            {
-                TickableActorList.AddRange(PlayerController.CharacterToSpawn.GetAllTickComponents());
-            }
-        }
     }
 
     #region override methods
-    public override MonoBehaviour InstantiateActor(MonoBehaviour Actor, FVector2 Position)
+    public override T InstantiateActor<T>(T Actor, FVector2 Position)
     {
-        MonoBehaviour NewActor =  base.InstantiateActor(Actor, Position);
+        T NewActor =  base.InstantiateActor(Actor, Position);
         foreach (ITickable TickComponent in NewActor.GetComponentsInChildren<ITickable>())
         {
-            TickableActorList.Add(TickComponent);
+            PendingTickableActorList.Add(TickComponent);
         }
 
-        // Debug...
+        // Debug... remove when done
         foreach (ISerializable Serializable in NewActor.GetComponentsInChildren<ISerializable>())
         {
             Debug_GameSerializationManager.AddSerializable(Serializable);
@@ -131,7 +136,7 @@ public class EHMainGameOverseer : EHBaseGameMode
     private EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager Debug_GameSerializationManager = new EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager();
     private void SaveGameState()
     {
-        Debug_GameSerializationManager.ClearStatesAtFrame(GameState.CurrentFrame);
+        Debug_GameSerializationManager.ClearStatesAtFrame(EHGameInstance.Instance.GameState.CurrentFrame);
         Debug_GameSerializationManager.SaveGameState();
         EHDebugUI.Instance.PrintMessage("Game Saved", 3);
     }

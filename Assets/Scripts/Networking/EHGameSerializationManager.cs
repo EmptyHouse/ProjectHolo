@@ -21,14 +21,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public override void Initialize()
         {
             base.Initialize();
-            MonoBehaviour[] allGameObjects = GameObject.FindObjectsOfType<MonoBehaviour>();
-            foreach (MonoBehaviour monoObj in allGameObjects)
-            {
-                if (monoObj is ISerializable)
-                {
-                    SerializedObjectList.Add((ISerializable)monoObj);
-                }
-            }
         }
 
         public void SaveGameState()

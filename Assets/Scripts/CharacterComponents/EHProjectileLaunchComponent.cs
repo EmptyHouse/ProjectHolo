@@ -35,10 +35,11 @@ public class EHProjectileLaunchComponent : EHBaseActorComponent
                 };
                 FVector2 LaunchDirection = new FVector2()
                 {
-                    X = LaunchPoint.forward.x,
-                    Y = LaunchPoint.forward.y,
+                    X = Mathf.Sign(this.transform.localScale.x) * LaunchPoint.right.x,
+                    Y = LaunchPoint.right.y,
                 };
                 EHBaseProjectile projectile = EHGameInstance.Instance.SpawnPoolManager.SpawnObject<EHBaseProjectile>(ValidProjectilePrefabs[ProjectileIndex], SpawnPosition);
+                projectile.transform.right =  LaunchDirection;
                 projectile.OnLaunchProjectile(LaunchDirection);
             }
         }

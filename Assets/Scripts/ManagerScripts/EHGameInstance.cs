@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Events;
 
 using EmptyHouseGames.ProjectHolo.Core;
+using EmptyHouseGames.ProjectHolo;
 
 
 /// <summary>
@@ -118,25 +119,25 @@ public class EHGameInstance : MonoBehaviour
         SpawnPoolManager = null;
         PhysicsManager = new EHPhysicsManager();
         HitboxManager = new EHHitboxManager();
-        if (WorldSettings.GameState != null)
-        {
-            GameState = Instantiate(WorldSettings.GameState, Vector3.zero, Quaternion.identity);
-            this.GameState.Initialize();
-        }
         if (WorldSettings.GameMode)
         {
-            GameMode = Instantiate(WorldSettings.GameMode, Vector3.zero, Quaternion.identity);
+            GameMode = InstantiateActor(WorldSettings.GameMode, Vector3.zero);
+        }
+        if (WorldSettings.GameState != null)
+        {
+            GameState = InstantiateActor(WorldSettings.GameState, Vector3.zero);
         }
         if (WorldSettings.GameHUD)
         {
-            GameHUD = Instantiate(WorldSettings.GameHUD, Vector3.zero, Quaternion.identity);
-            // NOTE: Maybe update this so that it does not pass in the game config
-            GameHUD.InitializeHUD(this.GameConfig);
+            GameHUD = InstantiateActor(WorldSettings.GameHUD, Vector3.zero);
         }
         if (WorldSettings.SpawnPoolManager)
         {
-            SpawnPoolManager = Instantiate(WorldSettings.SpawnPoolManager, Vector3.zero, Quaternion.identity);
+            SpawnPoolManager = InstantiateActor(WorldSettings.SpawnPoolManager, Vector3.zero);
         }
+        GameMode?.InitializeGameMode();
+        GameState.InitializeGameState();
+        GameHUD.InitializeGameHUD(GameConfig);
     }
 
     // Load a new world
@@ -174,6 +175,16 @@ public class EHGameInstance : MonoBehaviour
             yield return null;
         }
         OnLoadLevelComplete(Scene);
+    }
+
+    public static T InstantiateActor<T>(T Actor, FVector2 Position) where T : MonoBehaviour
+    {
+        if (Instance.GameMode != null)
+        {
+
+            return Instance.GameMode.InstantiateActor<T>(Actor, Position);
+        }
+        return Instantiate<T>(Actor, Position, Quaternion.identity);
     }
 }
 

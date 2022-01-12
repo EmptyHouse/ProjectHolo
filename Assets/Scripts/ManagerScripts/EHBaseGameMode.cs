@@ -6,7 +6,6 @@ namespace EmptyHouseGames.ProjectHolo.Core
 {
     public class EHBaseGameMode : MonoBehaviour
     {
-        protected EHGameState GameState;
         protected EHWorldTimeManager WorldTimeManager;
 
         protected virtual void Awake()
@@ -16,16 +15,20 @@ namespace EmptyHouseGames.ProjectHolo.Core
 
         protected virtual void Start()
         {
-            GameState = EHGameInstance.Instance.GameState;
         }
 
         protected virtual void FixedUpdate()
         {
         }
 
-        public virtual MonoBehaviour InstantiateActor(MonoBehaviour Actor, FVector2 Position)
+        public virtual void InitializeGameMode()
         {
-            return Instantiate<MonoBehaviour>(Actor, Position, Quaternion.identity);
+
+        }
+
+        public virtual T InstantiateActor<T>(T Actor, FVector2 Position) where T : MonoBehaviour
+        {
+            return Instantiate(Actor, Position, Quaternion.identity);
         }
     }
 }
