@@ -98,6 +98,7 @@ public class EHLocalGameMode : EHBaseGameMode
     public void LoadFromMatchConfig(EHMatchConfig gameConfig)
     {
         EHSpawnPoint[] SpawnPoints = FindObjectsOfType<EHSpawnPoint>();
+        EHCameraSpawnPoint CameraSpawnPoint = FindObjectOfType<EHCameraSpawnPoint>();
         Dictionary<int, EHSpawnPoint> SpawnPointDictionary = new Dictionary<int, EHSpawnPoint>();
         List<EHBaseController> PlayerControllers = new List<EHBaseController>();
         foreach (EHSpawnPoint SpawnPoint in SpawnPoints)
@@ -123,6 +124,7 @@ public class EHLocalGameMode : EHBaseGameMode
                 Character.GetComponent<EHMovementComponent>().IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
             }
         }
+        InstantiateActor(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
     }
 
     #region override methods
