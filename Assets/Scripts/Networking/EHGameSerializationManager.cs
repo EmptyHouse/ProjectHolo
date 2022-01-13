@@ -25,14 +25,14 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         public void SaveGameState()
         {
-            EHStateHolder[] StateFrameList = new EHStateHolder[SerializedObjectList.Count];
+            EHStateHolder[] SerializedStateList = new EHStateHolder[SerializedObjectList.Count];
             EHStateHolder StateHolder;
-            for (int i = 0; i < StateFrameList.Length; ++i)
+            for (int i = 0; i < SerializedStateList.Length; ++i)
             {
                 StateHolder = SerializedObjectList[i].SaveStateHolder();
                 if (StateHolder != null)
                 {
-                    StateFrameList[i] = ((EHStateHolder)StateHolder.Clone());
+                    SerializedStateList[i] = ((EHStateHolder)StateHolder.Clone());
                 }
                 else
                 {
@@ -42,7 +42,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             FStateHolderFrame StateHolderFrame = new FStateHolderFrame()
             {
                 Frame = EHGameInstance.Instance.GameState.CurrentFrame,
-                StateHolderList = StateFrameList,
+                StateHolderList = SerializedStateList,
             };
             while (StateHolderFrameList.Count > 20)
             {
@@ -67,9 +67,16 @@ namespace EmptyHouseGames.ProjectHolo.Network
             {
                 if (SavedFrame.Frame == Frame)
                 {
-                    for (int i = 0; i < SavedFrame.StateHolderList.Length; ++i)
+                    for (int i = 0; i < SerializedObjectList.Count; ++i)
                     {
-                        SerializedObjectList[i].LoadStateHolder(SavedFrame.StateHolderList[i]);
+                        if (i < SavedFrame.StateHolderList.Length)
+                        {
+                            SerializedObjectList[i].LoadStateHolder(SavedFrame.StateHolderList[i]);
+                        }
+                        else
+                        {
+                            SerializedObjectList[i].LoadStateHolder(null);
+                        }
                     }
                     return;
                 }

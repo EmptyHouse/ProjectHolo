@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class EHHitboxComponent : MonoBehaviour
+public class EHHitboxComponent : EHBaseActorComponent
 {
     // Intersection events
     public UnityAction<EHHitboxComponent, EHHitboxComponent> OnHitboxEntered;
@@ -19,7 +19,7 @@ public class EHHitboxComponent : MonoBehaviour
     public EHDamageableComponent DamageableComponent { get; private set; }
 
     #region monobehaviour methods
-    private void Awake()
+    protected override void Awake()
     {
         HitboxList = GetComponentsInChildren<EHHitbox>(true);
         for (int i = 0; i < (int)EHHitbox.EHitboxType.Size; ++i)

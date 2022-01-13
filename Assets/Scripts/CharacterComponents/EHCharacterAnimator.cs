@@ -96,6 +96,10 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
+        if (ReloadedState == null)
+        {
+            return;
+        }
         animatorState = (EHCharacterAnimatorState) ReloadedState;
         CharacterAnimator.Play(animatorState.AnimationClipID, 0, animatorState.NormalizedTime);
         CharacterAnimator.Update(0);

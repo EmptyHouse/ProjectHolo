@@ -90,9 +90,10 @@ public class EHHitbox : MonoBehaviour, ISerializable
         return HitboxState;
     }
 
-    public void LoadStateHolder(EHStateHolder StateHolder)
+    public void LoadStateHolder(EHStateHolder ReloadState)
     {
-        HitboxState = (EHHitboxState)StateHolder;
+        if (ReloadState == null) return;
+        HitboxState = (EHHitboxState)ReloadState;
     }
 
     public void SetAssociatedHitboxComponent(EHHitboxComponent HitboxComponent)

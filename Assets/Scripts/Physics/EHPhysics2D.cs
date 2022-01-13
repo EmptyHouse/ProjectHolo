@@ -82,6 +82,7 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
 
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
+        if (ReloadState == null) return;
         physicsStateHolder = (EHPhysicsState)ReloadState;
     }
     #endregion override methods

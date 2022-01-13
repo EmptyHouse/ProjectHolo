@@ -142,6 +142,7 @@ namespace EmptyHouseGames.ProjectHolo.Collections
             if (Back == null)
             {
                 Front = Back = newNode;
+                ++Size;
                 return;
             }
             Back.next = newNode;
@@ -153,7 +154,7 @@ namespace EmptyHouseGames.ProjectHolo.Collections
         {
             if (Front == null)
             {
-                return default;
+                throw new InvalidOperationException();
             }
             Node returnNode = Front;
             Front = Front.next;

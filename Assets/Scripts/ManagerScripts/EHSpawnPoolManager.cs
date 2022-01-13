@@ -23,7 +23,7 @@ public class EHSpawnPoolManager : MonoBehaviour
         }
         for (int i = 0; i < InitialSpawnCount - CurrentCount; ++i)
         {
-            CreateObject(Prefab).gameObject.SetActive(false);
+            CreateObject(Prefab).IsSpawned = false;
         }
     }
 
@@ -35,6 +35,7 @@ public class EHSpawnPoolManager : MonoBehaviour
             return null;
         }
         EHSpawnableActor NewObject = GetNextAvailablePooledObject(Prefab);
+        NewObject.IsSpawned = true;
         NewObject.transform.SetParent(null);
         NewObject.Position = Position;
         NewObject.OnSpawned();
@@ -48,7 +49,7 @@ public class EHSpawnPoolManager : MonoBehaviour
             Debug.LogWarning("Our spawnable object was null");
             return;
         }
-        InstanceObj.gameObject.SetActive(false);
+        InstanceObj.IsSpawned = false;
         InstanceObj.transform.SetParent(transform);
         if (SpawnPoolDictionary.TryGetValue(InstanceObj.name, out EHQueue<EHSpawnableActor> SpawnQueue))
         {
@@ -72,11 +73,15 @@ public class EHSpawnPoolManager : MonoBehaviour
     // Creates a new Object with default values
     private EHSpawnableActor CreateObject(EHSpawnableActor Prefab)
     {
+        if (!SpawnPoolDictionary.ContainsKey(Prefab.name))
+        {
+            SpawnPoolDictionary.Add(Prefab.name, new EHQueue<EHSpawnableActor>());
+        }
         EHSpawnableActor NewObject = EHGameInstance.InstantiateActor<EHSpawnableActor>(Prefab, FVector2.Zero);
         if (NewObject != null)
         {
             NewObject.transform.position = Vector3.zero;
-            NewObject.gameObject.SetActive(false);
+            NewObject.IsSpawned = false;
             NewObject.transform.parent = this.transform;
         }
         else

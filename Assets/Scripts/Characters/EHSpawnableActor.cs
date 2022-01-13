@@ -19,6 +19,7 @@ public class EHSpawnableActor : EHBaseActor
     {
         base.Awake();
         CachedSpawnableActorState = (SpawnableActorState)actorState;
+        CachedSpawnableActorState.IsSpawned = this.gameObject.activeSelf;
     }
     #endregion monobehaviour methods
     #region override methods
@@ -30,8 +31,9 @@ public class EHSpawnableActor : EHBaseActor
     public override void LoadStateHolder(EHStateHolder ReloadedState)
     {
         base.LoadStateHolder(ReloadedState);
+        bool PreviousIsSpawned = IsSpawned;
         CachedSpawnableActorState = (SpawnableActorState)ReloadedState;
-        if (IsSpawned != CachedSpawnableActorState.IsSpawned)
+        if (IsSpawned != PreviousIsSpawned)
         {
             if (IsSpawned)
             {
@@ -39,16 +41,7 @@ public class EHSpawnableActor : EHBaseActor
             }
             else
             {
-                EHGameInstance.Instance.SpawnPoolManager.AddToSpawnPool(this);
-            }
-            IsSpawned = CachedSpawnableActorState.IsSpawned;
-            if (!IsSpawned)
-            {
-                OnDespawned();
-            }
-            else
-            {
-                EHGameInstance.Instance.SpawnPoolManager.RemoveFromSpawnpool(this);
+                EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
             }
         }
     }

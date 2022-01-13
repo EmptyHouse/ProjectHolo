@@ -32,6 +32,18 @@ public class EHLocalGameMode : EHBaseGameMode
     {
         base.Start();
     }
+    // DEBUG-REMOVE LAYER
+    private void Update()
+    {
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            SaveGameState();
+        }
+        if (Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            ReloadGameState();
+        }
+    }
 
     protected override void FixedUpdate()
     {

@@ -48,8 +48,13 @@ public class EHBaseProjectile : EHSpawnableActor
         base.OnDespawned();
     }
 
+    // If the state holder is null remember to set it to its default state instead
     public override void LoadStateHolder(EHStateHolder ReloadedState)
     {
+        if (ReloadedState == null)
+        {
+            ReloadedState = InitializeActorStateHolder();
+        }
         base.LoadStateHolder(ReloadedState);
         cachedProjectileState = (ProjectileState)ReloadedState;
     }
