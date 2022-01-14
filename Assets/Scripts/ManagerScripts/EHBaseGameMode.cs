@@ -28,7 +28,7 @@ namespace EmptyHouseGames.ProjectHolo.Core
 
         public virtual T InstantiateActor<T>(T Actor, FVector2 Position) where T : MonoBehaviour
         {
-            return Instantiate(Actor, Position, Quaternion.identity);
+            return Instantiate(Actor, new Vector3(Position.X, Position.Y, Actor.transform.position.z), Quaternion.identity);
         }
     }
 }
