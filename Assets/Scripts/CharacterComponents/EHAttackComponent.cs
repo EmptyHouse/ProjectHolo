@@ -52,7 +52,7 @@ public class EHAttackComponent : EHBaseActorComponent
         {
             CharacterAnimator.SetDrawOrder(AttackDrawOrder);
             GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
-            OtherHitboxComponent.DamageableComponent.TakeDamage(CharacterHitData);
+            OtherHitboxComponent.DamageableComponent.TakeDamage(this, CharacterHitData);
         }
     }
 }

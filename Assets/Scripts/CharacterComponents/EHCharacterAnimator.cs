@@ -185,6 +185,12 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         return stateInfo.shortNameHash;
     }
 
+    // Updates the animator without advancing in time. this is good if we need a state change immediately, for example if our character gets hit
+    public void UpdateAnimator()
+    {
+        CharacterAnimator.Update(0);
+    }
+
     private struct FPropertyState
     {
         public EPropertyType PropertyType;

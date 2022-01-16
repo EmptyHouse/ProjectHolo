@@ -21,6 +21,7 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
     public int MaxHealth;
     public int Health { get { return damageState.CurrentHealth; } set { damageState.CurrentHealth = value; } }
     protected EHCharacterAnimator CharacterAnimator;
+    public EHPhysics2D CachedPhysics { get; private set; }
 
     #region monobehaviour methods
     protected override void Awake()
@@ -29,6 +30,7 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
         damageState = InitializeDamageableState();
         Health = MaxHealth;
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
+        CachedPhysics = GetComponent<EHPhysics2D>();
     }
     #endregion monobehaviour methods
 
@@ -44,7 +46,7 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
     }
     #endregion override methods
 
-    public virtual void TakeDamage(FHitData HitData)
+    public virtual void TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
     {
         Health -= HitData.Damage;
         OnHealthUpdatedEvent?.Invoke(HitData);

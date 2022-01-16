@@ -9,11 +9,11 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
     public class EHCharacterDamageableState : EHDamageableState
     {
         public int RegenHealth;//The health that can be regenerated over time. 
-        public int RemainingHitStunFrames;
+        public int HitstunEndFrame = -1;
     }
 
     protected EHCharacterDamageableState cachedCharacterDamageState;
-    protected int RemainingHitStunFrames { get { return cachedCharacterDamageState.RemainingHitStunFrames; } set { cachedCharacterDamageState.RemainingHitStunFrames = value; } }
+    protected int HitstunEndFrame { get { return cachedCharacterDamageState.HitstunEndFrame; } set { cachedCharacterDamageState.HitstunEndFrame = value; } }
 
     protected override void Awake()
     {
@@ -23,7 +23,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
 
     public void Tick()
     {
-        if (RemainingHitStunFrames > 0 && --RemainingHitStunFrames <= 0)
+        if (EHGameInstance.Instance.GameState.CurrentFrame == HitstunEndFrame)
         {
             OnHitStunEnd();
         }
@@ -32,16 +32,17 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
     public MonoBehaviour BaseBehaviour { get { return this; } }
 
     #region override functions
-    public override void TakeDamage(FHitData HitData)
+    public override void TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
     {
-        base.TakeDamage(HitData);
+        base.TakeDamage(AttackSource, HitData);
         AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
         if (HitData.HitStunFrames > 0)
         {
             CharacterAnimator.SetBool(Anim_Hitstun, true);
-            RemainingHitStunFrames = HitData.HitStunFrames;
+            CharacterAnimator.UpdateAnimator();
+            HitstunEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + HitData.HitStunFrames;
+            CachedPhysics.Velocity = Mathf.Sign(AttackSource.transform.localScale.x) * HitData.Knockback;
         }
-
     }
 
     public override void LoadStateHolder(EHStateHolder ReloadedState)

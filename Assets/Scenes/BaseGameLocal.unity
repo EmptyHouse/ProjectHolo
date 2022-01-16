@@ -311,6 +311,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9094938580873359767, guid: 32f905581d7e1e84f9fa93732c687f94, type: 3}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: WorldSettings.GameWorldManager
+      value: 
+      objectReference: {fileID: -7431255390353930055, guid: e4cb7976a58f12645acc3efb0d89e6ec, type: 3}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: WorldSettings.SpawnPoolManager
       value: 
       objectReference: {fileID: 6328532302697121507, guid: e4cb7976a58f12645acc3efb0d89e6ec, type: 3}
