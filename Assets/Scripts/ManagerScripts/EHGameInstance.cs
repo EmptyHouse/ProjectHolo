@@ -45,10 +45,13 @@ public class EHGameInstance : MonoBehaviour
     public EHBaseHUD GameHUD { get; private set; }
     // The Spawnpool manager for this scene
     public EHSpawnPoolManager SpawnPoolManager { get; private set; }
+    //
+    public EHWorldTimeManager WorldTimeManager { get; private set; }
     // The physics manager of our game. If this is being used, be sure to call tick in your GameMode
     public EHPhysicsManager PhysicsManager { get; private set; } = new EHPhysicsManager();
     // The hitbox manager of our game, if this is being used, be sure to call tick  in you GameMode
     public EHHitboxManager HitboxManager { get; private set; } = new EHHitboxManager();
+    
     #endregion game config members
 
     #region game managers
@@ -131,9 +134,11 @@ public class EHGameInstance : MonoBehaviour
         {
             GameHUD = InstantiateActor(WorldSettings.GameHUD, Vector3.zero);
         }
-        if (WorldSettings.SpawnPoolManager)
+        if (WorldSettings.GameWorldManager)
         {
-            SpawnPoolManager = InstantiateActor(WorldSettings.SpawnPoolManager, Vector3.zero);
+            EHGameWorldManager GameWorldManager = InstantiateActor(WorldSettings.GameWorldManager, Vector3.zero);
+            SpawnPoolManager = GameWorldManager.SpawnPoolManager;
+            WorldTimeManager = GameWorldManager.WorldTimeManager;
         }
         GameMode?.InitializeGameMode();
         GameState.InitializeGameState();
@@ -195,5 +200,5 @@ public struct FWorldSettings
     public EHBaseGameMode GameMode;
     public EHGameState GameState;
     public EHBaseHUD GameHUD;
-    public EHSpawnPoolManager SpawnPoolManager;
+    public EHGameWorldManager GameWorldManager;
 }

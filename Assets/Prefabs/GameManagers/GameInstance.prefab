@@ -45,7 +45,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WorldSettings:
     GameMode: {fileID: 3358402058102921382, guid: f7ff0870e64e62341905573fca59d90d, type: 3}
+    GameState: {fileID: 0}
     GameHUD: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+    GameWorldManager: {fileID: -7431255390353930055, guid: e4cb7976a58f12645acc3efb0d89e6ec, type: 3}
   GameConfig:
     WorldId: 
     MatchSeconds: 99

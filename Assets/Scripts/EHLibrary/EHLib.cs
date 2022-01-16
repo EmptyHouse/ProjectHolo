@@ -201,7 +201,7 @@ namespace EmptyHouseGames.ProjectHolo.Collections
 
         public EHPriorityQueue(bool IsMinHeap) : this(IsMinHeap, DefaultInitSize)
         {
-            
+
         }
 
         public EHPriorityQueue(bool IsMinHeap, int InitSize)
@@ -340,6 +340,16 @@ namespace EmptyHouseGames.ProjectHolo.Collections
                 Swap(ElementIndex, ElementIndex / 2);
                 Max_BubbleUp(ElementIndex / 2);
             }
+        }
+
+        public T[] ToArray()
+        {
+            T[] array = new T[Size]; ;
+            for (int i = 0; i < Size; ++i)
+            {
+                array[i] = Arr[i];
+            }
+            return array;
         }
 
         private void Swap(int Index1, int Index2)
