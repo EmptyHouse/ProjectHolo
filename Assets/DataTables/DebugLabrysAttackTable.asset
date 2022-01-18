@@ -49,7 +49,17 @@ MonoBehaviour:
       Damage: 3
       Knockback: {x: 1.5, y: 0}
       InAirKnockback: {x: 1, y: 0}
-      HitStunFrames: 70
-      HitFreezeFrames: 10
+      HitStunFrames: 15
+      HitFreezeFrames: 3
       AttackType: 0
       AttackHeight: 2
+  - Id: Labrys_CMedium
+    AttackClip: {fileID: 7400000, guid: 10d42d749e0bdbe458a23c792d5e7933, type: 2}
+    HitData:
+      Damage: 10
+      Knockback: {x: 1.5, y: 5}
+      InAirKnockback: {x: 1, y: 0}
+      HitStunFrames: 20
+      HitFreezeFrames: 10
+      AttackType: 0
+      AttackHeight: 0
