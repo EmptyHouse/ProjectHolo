@@ -17,29 +17,39 @@ MonoBehaviour:
     AttackClip: {fileID: 7400000, guid: 158c56900abb67245af9e472a4b33dc2, type: 2}
     HitData:
       Damage: 2
-      Knockback:
-        X: 5
-        Y: 0
+      Knockback: {x: 0, y: 0}
+      InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 30
       HitFreezeFrames: 5
       AttackType: 0
+      AttackHeight: 0
   - Id: Labrys_SMedium
     AttackClip: {fileID: 7400000, guid: 1d2a666c6d78c12468e40c7c8204b931, type: 2}
     HitData:
       Damage: 3
-      Knockback:
-        X: 0
-        Y: 0
+      Knockback: {x: 0, y: 0}
+      InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 60
       HitFreezeFrames: 7
       AttackType: 0
+      AttackHeight: 0
   - Id: Labrys_SHeavy
     AttackClip: {fileID: 7400000, guid: 6eda85f3228d45e4aa5f19ce42610037, type: 2}
     HitData:
       Damage: 5
-      Knockback:
-        X: 0
-        Y: 0
+      Knockback: {x: 0, y: 0}
+      InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 70
       HitFreezeFrames: 10
       AttackType: 0
+      AttackHeight: 0
+  - Id: Labrys_CLight
+    AttackClip: {fileID: 7400000, guid: eb2a5a5d722da1f40bb6fff1af91d437, type: 2}
+    HitData:
+      Damage: 3
+      Knockback: {x: 1.5, y: 0}
+      InAirKnockback: {x: 1, y: 0}
+      HitStunFrames: 70
+      HitFreezeFrames: 10
+      AttackType: 0
+      AttackHeight: 2
