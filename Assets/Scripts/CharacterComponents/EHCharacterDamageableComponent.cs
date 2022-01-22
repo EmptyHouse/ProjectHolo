@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo;
 
 public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
 {
@@ -14,6 +15,9 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
 
     protected EHCharacterDamageableState cachedCharacterDamageState;
     protected int HitstunEndFrame { get { return cachedCharacterDamageState.HitstunEndFrame; } set { cachedCharacterDamageState.HitstunEndFrame = value; } }
+    // Make sure these are added to save state if this works
+    private bool HitFromLeft = false;
+    private FVector2 Knockback;
 
     protected override void Awake()
     {
@@ -26,6 +30,10 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         if (EHGameInstance.Instance.GameState.CurrentFrame == HitstunEndFrame)
         {
             OnHitStunEnd();
+        }
+        if (HitstunEndFrame > EHGameInstance.Instance.GameState.CurrentFrame)
+        {
+            CachedPhysics.Velocity = new FVector2((HitFromLeft ? 1 : -1) * Knockback.X, Knockback.Y);
         }
     }
 
@@ -41,7 +49,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
             CharacterAnimator.SetBool(Anim_Hitstun, true);
             CharacterAnimator.UpdateAnimator();
             HitstunEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + HitData.HitStunFrames;
-            CachedPhysics.Velocity = Mathf.Sign(AttackSource.transform.localScale.x) * HitData.Knockback;
+            HitFromLeft = AttackSource.GetActorPosition().X - GetActorPosition().X < 0;
+            Knockback = HitData.Knockback;
         }
     }
 
