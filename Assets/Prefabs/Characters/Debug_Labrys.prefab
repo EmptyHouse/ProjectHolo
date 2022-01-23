@@ -381,15 +381,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AnimHorizontalSpeed: 0
   AnimVerticalSpeed: 0
+  MovementState: 0
   MaxWalkSpeed: 4.2
-  BackWalkSpeed: 10
-  MaxRunSpeed: 10
-  MaxInAirSpeed: 10
+  MaxBackWalkSpeed: 2.7
+  MaxDashSpeed: 10
+  MaxBackDashSpeed: 8
   JumpHeight: 3.5
   JumpApexTime: 0.33333334
   JumpVelocity: 21
   JumpAcceleration: 6.4285707
-  HorizontalAcceleration: 20
+  HorizontalAcceleration: 45
 --- !u!114 &5759993730061188591
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -492,7 +493,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5059594553029819388}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 1ef4322a807f4b04f8d2cb92cf6814a9, type: 2}
   m_CullingMode: 0
