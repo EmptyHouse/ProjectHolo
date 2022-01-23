@@ -29,6 +29,10 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         public Dictionary<int, float> FloatStateMap { get; set; } = new Dictionary<int, float>();
 
     }
+    [Header("Debug Vars")]
+    [SerializeField]
+    private bool DebugAnimator = false;
+
     private EHCharacterAnimatorState animatorState = new EHCharacterAnimatorState();
 
     private Animator CharacterAnimator;
@@ -41,7 +45,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         base.Awake();
         CharacterAnimator = GetComponent<Animator>();
         CharacterSprite = GetComponentInChildren<SpriteRenderer>();
-        CharacterAnimator.enabled = false;
+        CharacterAnimator.enabled = DebugAnimator;
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
         {
             switch (parameter.type)
@@ -65,7 +69,8 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     #region override methods
     public void Tick()
     {
-        CharacterAnimator.Update(ActorDeltaTime);
+        if (!DebugAnimator)
+            CharacterAnimator.Update(ActorDeltaTime);
     }
 
     MonoBehaviour ITickable.BaseBehaviour { get { return this; } }

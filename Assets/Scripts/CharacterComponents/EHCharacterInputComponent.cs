@@ -19,7 +19,7 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
     private static readonly int Anim_QCB = Animator.StringToHash("QCB");// Quarter Circle Back
     private static readonly int Anim_DoubleF = Animator.StringToHash("DoubleF");// Double Tap Forward
     private static readonly int Anim_DoubleB = Animator.StringToHash("DoubleB");// Double Tap Back
-    private static readonly int Anim_DoubleD = Animator.StringToHash("DoubldD");// Double Tap Down
+    private static readonly int Anim_DoubleD = Animator.StringToHash("DoubleD");// Double Tap Down
 
     #region const directional inputs
     private readonly EDirectionalInput[] DoubleF_Input = { EDirectionalInput.Forward, EDirectionalInput.Neutral, EDirectionalInput.Forward };
@@ -110,7 +110,6 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
         CheckDirectionalInputs(DeltaButtonInput);
         if (AnimationHash == 0) return;
 
-        CachedAnimator.SetTrigger(AnimationHash);
         BeginTriggerAttackInput(AnimationHash);
     }
 
@@ -180,6 +179,7 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
             }
             CurrentNode = CurrentNode.Next;
         }
+        CachedAnimator.SetTrigger(AnimationId);
         //Add our Buffered input to our buffer list
         characterInputState.BufferedButtonInputs.AddLast(new FBufferedInput()
         {

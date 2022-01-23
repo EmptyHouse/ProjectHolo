@@ -381,11 +381,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AnimHorizontalSpeed: 0
   AnimVerticalSpeed: 0
-  movementState:
-    IsFacingLeft: 0
-    PlayerInput:
-      X: 0
-      Y: 0
   MaxWalkSpeed: 4.2
   BackWalkSpeed: 10
   MaxRunSpeed: 10
@@ -432,14 +427,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e803ac38d2b6b45b59e224a02b5e71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitData:
-    Damage: 20
-    Knockback:
-      X: 0
-      Y: 0
+  DefaultHitData:
+    Damage: 0
+    Knockback: {x: 0, y: 0}
+    InAirKnockback: {x: 0, y: 0}
     HitStunFrames: 0
     HitFreezeFrames: 0
     AttackType: 0
+    AttackHeight: 0
 --- !u!114 &5059594553029819378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -488,6 +483,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b50ddfb6fa72ca4d8858273371d716b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DebugAnimator: 0
 --- !u!95 &55330425
 Animator:
   serializedVersion: 3
@@ -496,7 +492,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5059594553029819388}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 1ef4322a807f4b04f8d2cb92cf6814a9, type: 2}
   m_CullingMode: 0

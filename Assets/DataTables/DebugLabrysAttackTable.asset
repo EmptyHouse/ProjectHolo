@@ -17,9 +17,9 @@ MonoBehaviour:
     AttackClip: {fileID: 7400000, guid: 158c56900abb67245af9e472a4b33dc2, type: 2}
     HitData:
       Damage: 2
-      Knockback: {x: 0, y: 0}
+      Knockback: {x: 1.5, y: 15}
       InAirKnockback: {x: 0, y: 0}
-      HitStunFrames: 30
+      HitStunFrames: 20
       HitFreezeFrames: 5
       AttackType: 0
       AttackHeight: 0
