@@ -381,15 +381,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AnimHorizontalSpeed: 0
   AnimVerticalSpeed: 0
-  MovementState: 0
-  MaxWalkSpeed: 4.2
-  MaxBackWalkSpeed: 2.7
-  MaxDashSpeed: 10
-  MaxBackDashSpeed: 8
+  AnimMovementState: 0
+  MaxWalkSpeed: 5
+  MaxBackWalkSpeed: 3.5
+  MaxDashSpeed: 12
+  MaxBackDashSpeed: 10
+  MaxAirDashspeed: 12
+  MaxBackAirDashspeed: 10
   JumpHeight: 3.5
   JumpApexTime: 0.33333334
   JumpVelocity: 21
   JumpAcceleration: 6.4285707
+  MaxDoubleJumps: 1
   HorizontalAcceleration: 45
 --- !u!114 &5759993730061188591
 MonoBehaviour:
@@ -469,9 +472,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc4ac05f07d40044fbc6eea164a10b12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bUseTerminalVeloity: 0
+  UseTerminalVelocity: 0
   TerminalVelocity: 10
   GravityScale: 6.4285707
+  UseGravity: 1
 --- !u!114 &651593777657360619
 MonoBehaviour:
   m_ObjectHideFlags: 0

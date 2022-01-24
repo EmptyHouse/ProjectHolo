@@ -14,18 +14,18 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
     {
         [HideInInspector]
         public FVector2 Velocity;
-        [HideInInspector]
-        public float GravityScale = 1;
     }
     private EHPhysicsState physicsStateHolder = new EHPhysicsState();
 
     public FVector2 Velocity { get { return physicsStateHolder.Velocity; } set { physicsStateHolder.Velocity = value; } }
     [Tooltip("Toggles whether or not we want to limit the fall speed of our character. If set to false, our character will continuously increase volume until they touch the ground")]
-    public bool bUseTerminalVeloity = false;
+    public bool UseTerminalVelocity = false;
     [Tooltip("The maximum fall velocity our character can reach before we cap out")]
     public float TerminalVelocity = 10;
     [Tooltip("The Scale at which we will apply gravity to our character")]
     public float GravityScale = 1;
+    [Tooltip("If this is false we will not update velocity based on gravity")]
+    public bool UseGravity = true;
 
 
 
@@ -55,9 +55,11 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
 
     private void UpdateVelocityFromGravity()
     {
+        if (!UseGravity) return;
+
         FVector2 updatedVelocity = Velocity;
         updatedVelocity.Y -= GravityScale * GravityConst * ActorDeltaTime;
-        if (bUseTerminalVeloity)
+        if (UseTerminalVelocity)
         {
             updatedVelocity.Y = Mathf.Max(updatedVelocity.Y, -TerminalVelocity);
         }

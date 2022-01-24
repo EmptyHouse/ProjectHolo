@@ -13,6 +13,7 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
         public bool IsFacingLeft;
         // Does this need to be serialized?
         public FVector2Int PlayerInput;
+        public byte CurrentDoubleJumpCount;
     }
 
     public enum EMovementState
@@ -20,11 +21,14 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
         Walking,
         BackWalk,
         DashForward,
-        BackDash,
+        DashBack,
+        AirDashForward,
+        AirDashBack,
     }
 
     private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
     private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
+    private readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
     private readonly int Anim_Jump = Animator.StringToHash("Jump");
     private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
 
@@ -35,12 +39,13 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     // Indicates the desired Vertical speed of our character
     public float AnimVerticalSpeed = 0;
     [HideInInspector]
-    public EMovementState MovementState;
+    public EMovementState AnimMovementState;
 
     [SerializeField]
     private EHMovementState characterMovementState = new EHMovementState();
     public bool IsFacingLeft { get { return characterMovementState.IsFacingLeft; } set { characterMovementState.IsFacingLeft = value; } }
     public FVector2Int PlayerInput { get { return characterMovementState.PlayerInput; }set { characterMovementState.PlayerInput = value; } }
+    public byte CurrentDoubleJumpCount { get { return characterMovementState.CurrentDoubleJumpCount;} set { characterMovementState.CurrentDoubleJumpCount = value; } }
 
     [SerializeField]
     protected float MaxWalkSpeed = 5;
@@ -50,6 +55,10 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     protected float MaxDashSpeed = 10;
     [SerializeField]
     protected float MaxBackDashSpeed = 8;
+    [SerializeField]
+    protected float MaxAirDashspeed = 10;
+    [SerializeField]
+    protected float MaxBackAirDashspeed = 8;
 
     [Header("Jump Variables")]
     [SerializeField]
@@ -60,6 +69,8 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     private float JumpVelocity = 1f;
     [SerializeField, HideInInspector]
     private float JumpAcceleration = 1f;
+    [SerializeField]
+    protected byte MaxDoubleJumps = 1;
 
     public float HorizontalAcceleration = 25f;
 
@@ -113,7 +124,8 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
 
     private void UpdateMovement()
     {
-        if (!IsInAir)
+        // May need to revisit this to figure out a better way to update movement
+        if (!IsInAir || AnimMovementState != EMovementState.Walking)
         {
             float XVelocity = CachedPhysics.Velocity.X;
             XVelocity = Mathf.MoveTowards(XVelocity, GetGoalSpeedFromMovementState() * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
@@ -123,8 +135,10 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
         if (IsInAir != (CachedPhysics.Velocity.Y != 0))
         {
             IsInAir = CachedPhysics.Velocity.Y != 0;
+            if (!IsInAir) CurrentDoubleJumpCount = 0;
             AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
         }
+        AssociatedCharacter.CharacterAnimator.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
     }
 
     private void SetPlayerInput()
@@ -140,7 +154,7 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
         {
             PlayerInput = new FVector2Int(PlayerInput.X, VerticalInput);
             AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, VerticalInput);
-            if (VerticalInput > 0)
+            if (VerticalInput > 0 && CanDoubleJump())
                 AssociatedCharacter.CharacterAnimator.SetTrigger(Anim_Jump);
             else
                 AssociatedCharacter.CharacterAnimator.ResetTrigger(Anim_Jump);
@@ -150,7 +164,37 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     // Event that will 
     public void OnJump()
     {
+        if (IsInAir) ++CurrentDoubleJumpCount;
         CachedPhysics.Velocity = new FVector2(CachedPhysics.Velocity.X, JumpVelocity);
+    }
+
+    public void OnAirDashForward()
+    {
+        SetAdjustedDirectionalVelocity(new FVector2(MaxAirDashspeed, 0));
+    }
+    
+    public void OnAirDashBack()
+    {
+        SetAdjustedDirectionalVelocity(new FVector2(-MaxBackAirDashspeed, 0));
+    }
+
+    private void SetAdjustedDirectionalVelocity(FVector2 DesiredVelocity)
+    {
+        DesiredVelocity.X = (IsFacingLeft ? -1 : 1) * DesiredVelocity.X;
+        CachedPhysics.Velocity = DesiredVelocity;
+    }
+
+    private bool CanDoubleJump()
+    {
+        if (IsInAir)
+        {
+            if (CurrentDoubleJumpCount >= MaxDoubleJumps)
+            {
+                return false;
+            }
+            return true;
+        }
+        return false;
     }
 
     private void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)
@@ -178,12 +222,12 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
 
     protected virtual float GetGoalSpeedFromMovementState()
     {
-        switch (MovementState)
+        switch (AnimMovementState)
         {
             case EMovementState.Walking: return MaxWalkSpeed;
             case EMovementState.BackWalk: return MaxBackWalkSpeed;
             case EMovementState.DashForward: return MaxDashSpeed;
-            case EMovementState.BackDash: return MaxBackDashSpeed;
+            case EMovementState.DashBack: return MaxBackDashSpeed;
             default: return MaxWalkSpeed;
         }
     }

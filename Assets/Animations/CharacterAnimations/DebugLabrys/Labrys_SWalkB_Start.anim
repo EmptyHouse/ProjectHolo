@@ -201,7 +201,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: MovementState
+    attribute: AnimMovementState
     path: 
     classID: 114
     script: {fileID: 11500000, guid: 90b5ca489b36cb648b01a1ce7f921fac, type: 3}
@@ -268,7 +268,7 @@ AnimationClip:
       isPPtrCurve: 0
     - serializedVersion: 2
       path: 0
-      attribute: 1411885323
+      attribute: 1593075281
       script: {fileID: 11500000, guid: 90b5ca489b36cb648b01a1ce7f921fac, type: 3}
       typeID: 114
       customType: 0
@@ -850,7 +850,7 @@ AnimationClip:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    attribute: MovementState
+    attribute: AnimMovementState
     path: 
     classID: 114
     script: {fileID: 11500000, guid: 90b5ca489b36cb648b01a1ce7f921fac, type: 3}
