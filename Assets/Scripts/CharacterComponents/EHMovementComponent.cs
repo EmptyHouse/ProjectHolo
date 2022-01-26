@@ -124,6 +124,13 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
 
     private void UpdateMovement()
     {
+        if (IsInAir != (CachedPhysics.Velocity.Y != 0))
+        {
+            IsInAir = CachedPhysics.Velocity.Y != 0;
+            if (!IsInAir) CurrentDoubleJumpCount = 0;
+            AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
+        }
+
         // May need to revisit this to figure out a better way to update movement
         if (!IsInAir || AnimMovementState != EMovementState.Walking)
         {
@@ -131,13 +138,9 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
             XVelocity = Mathf.MoveTowards(XVelocity, GetGoalSpeedFromMovementState() * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
             CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
         }
+        EHDebugUI.Instance.PrintMessage("PlayerSpeed: " + CachedPhysics.Velocity.X);
+
         
-        if (IsInAir != (CachedPhysics.Velocity.Y != 0))
-        {
-            IsInAir = CachedPhysics.Velocity.Y != 0;
-            if (!IsInAir) CurrentDoubleJumpCount = 0;
-            AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
-        }
         AssociatedCharacter.CharacterAnimator.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
     }
 

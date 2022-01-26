@@ -29,7 +29,7 @@ public class EHDebugUI : MonoBehaviour
         UpdateDebugMessageText();
     }
 
-    private void LateUpdate()
+    private void FixedUpdate()
     {
         for (int i = MessageNodes.Count - 1; i >= 0; --i)
         {
@@ -39,7 +39,7 @@ public class EHDebugUI : MonoBehaviour
             }
             else
             {
-                MessageNodes[i].SecondsRemaining -= Time.deltaTime;
+                MessageNodes[i].SecondsRemaining -= Time.fixedDeltaTime;
             }
         }
     }
