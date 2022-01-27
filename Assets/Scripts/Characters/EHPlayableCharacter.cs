@@ -24,7 +24,7 @@ public class EHPlayableCharacter : EHBaseActor
     public void PossessCharacter(EHBaseController CharacterController)
     {
         this.CharacterController = CharacterController;
-        CharacterController.CharacterToSpawn = this;
+        CharacterController.PossessedCharacter = this;
     }
     
     public string GetCharacterId()

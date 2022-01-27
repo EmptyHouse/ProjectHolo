@@ -33,7 +33,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 // NEED TO FIX THIS
                 EHPlayerController playerController = (EHPlayerController)EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(CachedPlayerId);
                 int PreviousFrame = EHGameInstance.Instance.GameState.CurrentFrame - 1;
-                EHNetworkManager.Instance.SendPlayerInput(CachedPlayerId, (byte)playerController.GetInputAtGameFrame(PreviousFrame), (ushort)(PreviousFrame));// Input we are sending is from the previous frame
+                EHNetworkManager.Instance.SendPlayerInput(CachedPlayerId, (byte)playerController.GetTrueButtonInputAtFrame(PreviousFrame), (ushort)(PreviousFrame));// Input we are sending is from the previous frame
             }
         }
         #endregion monobehaviour methods

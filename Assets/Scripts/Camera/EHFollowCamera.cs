@@ -14,7 +14,7 @@ public class EHFollowCamera : MonoBehaviour, ITickable, ISerializable
     {
         foreach (EHPlayerController Character in EHGameInstance.Instance.GameState.PlayerControllers)
         {
-            CachedCharacterList.Add(Character.CharacterToSpawn);
+            CachedCharacterList.Add(Character.PossessedCharacter);
         }
     }
     #endregion monobehaviour methods

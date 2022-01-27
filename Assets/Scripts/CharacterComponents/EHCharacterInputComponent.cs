@@ -9,8 +9,8 @@ using EmptyHouseGames.ProjectHolo;
 public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
 {
     private const EHBaseController.EButtonInput ValidateDirecationalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
-    private const int Buffered_Input_Frames = 15;
-    private const int Directional_Input_Buffer = 20;
+    private const int Buffered_Input_Frames = 8;
+    private const int Directional_Input_Buffer = 15;
     private static readonly int Anim_LightAttack = Animator.StringToHash("Light");
     private static readonly int Anim_MediumAttack = Animator.StringToHash("Medium");
     private static readonly int Anim_HeavyAttack = Animator.StringToHash("Heavy");
@@ -130,14 +130,14 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
         int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
         int EndSearchFrame = Mathf.Max(CurrentFrame - Directional_Input_Buffer, 0);
 
-        EHBaseController.EButtonInput LastButtonInput = CachedController.GetInputAtGameFrame(CurrentFrame) & ValidateDirecationalInput;
+        EHBaseController.EButtonInput LastButtonInput = CachedController.GetButtonInputAtFrame(CurrentFrame) & ValidateDirecationalInput;
         EHBaseController.EButtonInput CompareButtonInput;
         EDirectionalInput LastDirectionalInput = ButtonInputToDirectionalInput(LastButtonInput);
         List<EDirectionalInput> DirectionalInputList = new List<EDirectionalInput>();
         DirectionalInputList.Add(LastDirectionalInput);
         for (int i = CurrentFrame; i > EndSearchFrame; --i)
         {
-            CompareButtonInput = CachedController.GetInputAtGameFrame(i) & ValidateDirecationalInput;
+            CompareButtonInput = CachedController.GetButtonInputAtFrame(i) & ValidateDirecationalInput;
             if (CompareButtonInput != LastButtonInput)
             {
                 DirectionalInputList.Add(ButtonInputToDirectionalInput(CompareButtonInput));
