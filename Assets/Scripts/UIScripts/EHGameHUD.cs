@@ -15,7 +15,7 @@ public class EHGameHUD : EHBaseHUD
         {
             if (HealthBars.Length > i)
             {
-                HealthBars[i].InitializeHealthBar(EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(i).CharacterToSpawn);
+                HealthBars[i].InitializeHealthBar(EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(i).PossessedCharacter);
             }
         }
     }
