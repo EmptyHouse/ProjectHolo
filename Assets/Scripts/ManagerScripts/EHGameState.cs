@@ -9,19 +9,20 @@ public class EHGameState : MonoBehaviour, ISerializable
     public class EHGameStateStateHolder : EHStateHolder
     {
         public ushort CurrentFrame;
+        public EMatchState CurrentMatchState;
     }
 
     public enum EMatchState 
     {
         PreGame, //Game Is Loading
-        Intro, //Character Intros Are Playing - Player Input Matters
+        Intro, //Character Intros Are Playing - player input is only needed as an event to skip intros
         GameStart, //Game Start Card
         InMatch, //Players have control of the game - Player Input Matters
         EndRound, // Round has ended
         VictoryScreen, // Victory Screen
     }
     #region const values
-    public const int TotalSecondsInMatch = 60;
+    public const int TotalSecondsInMatch = 99;
     public const int TicksPerSecond = 60;
     #endregion const values
 
@@ -37,12 +38,12 @@ public class EHGameState : MonoBehaviour, ISerializable
     public ushort CurrentFrame { get { return gameStateHolder.CurrentFrame; } private set { gameStateHolder.CurrentFrame = value; } }
     public ushort TotalTicksForMatch { get; private set; } = TotalSecondsInMatch * TicksPerSecond;
     public int TotalRoundsToWin { get; private set; } = 3;
-    public EMatchState CurrentGameState { get; private set; } = EMatchState.EndRound;
+    public EMatchState CurrentGameState { get { return gameStateHolder.CurrentMatchState; } set { gameStateHolder.CurrentMatchState = value; } }
 
     public virtual void InitializeGameState()
     {
-
     }
+
     #region override methods
     public void TickGameState()
     {
@@ -64,6 +65,7 @@ public class EHGameState : MonoBehaviour, ISerializable
     }
     #endregion override methods
 
+    // Set a new game state. will send an event to notify that the state has changed
     public void SetGameState(EMatchState NewGameState)
     {
         if (CurrentGameState == NewGameState)

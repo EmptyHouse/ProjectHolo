@@ -12,4 +12,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fa85ccce2a8a7b48bfa0742f28b6e2d, type: 3}
   m_Name: GuraAttackTable
   m_EditorClassIdentifier: 
-  Rows: []
+  Rows:
+  - Id: Gura_SAtkLight
+    AttackClip: {fileID: 7400000, guid: 495673c2c94a16d42aa62bb2e64ece40, type: 2}
+    HitData:
+      Damage: 0
+      Knockback: {x: 0, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_SAtkMedium
+    AttackClip: {fileID: 7400000, guid: c1bdebfff762fb446b7842c62f91573c, type: 2}
+    HitData:
+      Damage: 0
+      Knockback: {x: 0, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_SAtkHeavy
+    AttackClip: {fileID: 7400000, guid: 45bfcb7463127b5459ebd6d2e3bfadd7, type: 2}
+    HitData:
+      Damage: 0
+      Knockback: {x: 0, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_SAtkSpecial
+    AttackClip: {fileID: 7400000, guid: ed8f454a0c4bdac4b82d8230e288e7fd, type: 2}
+    HitData:
+      Damage: 0
+      Knockback: {x: 0, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+      AttackHeight: 0

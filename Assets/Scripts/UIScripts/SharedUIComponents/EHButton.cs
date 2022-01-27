@@ -19,7 +19,6 @@ public class EHButton : EHSelectableUI
     public Color DefaultColor = Color.white;
     public Color SelectedColor = Color.white;
     public Color PressedColor = Color.gray;
-    private bool ButtonHeld = false;
     
 
     #region monobehaviour methods
@@ -44,7 +43,6 @@ public class EHButton : EHSelectableUI
 
     public override void OnSelected()
     {
-        ButtonHeld = false;
         if (UI_ButtonImage)
         {
             UI_ButtonImage.color = SelectedColor;
@@ -53,7 +51,6 @@ public class EHButton : EHSelectableUI
 
     public override void OnDeselected()
     {
-        ButtonHeld = false;
         if (UI_ButtonImage)
         {
             UI_ButtonImage.color = DefaultColor;

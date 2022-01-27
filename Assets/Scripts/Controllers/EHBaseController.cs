@@ -23,14 +23,14 @@ public class EHBaseController : MonoBehaviour, ITickable
 
     #region members
     // The number of frames between an input occuring and the event taking place. This will be used as local lag in game, but to help with networking as well
-    public const int InputButtonDelay = 60;
+    public const int InputButtonDelay = 3;
     // The character that our controller will possess
     public EHPlayableCharacter PossessedCharacter { get; set; }
     // The input history throuhout one round
     protected EButtonInput[] InputHistory = new EButtonInput[InputHistorySize];
     protected ushort CurrentFrame { get { return EHGameInstance.Instance.GameState.CurrentFrame; } }
     public EButtonInput CurrentInput { get { return InputHistory[EHMath.Mod(CurrentFrame, InputHistorySize)]; } }
-    public EButtonInput PreviousInput { get { return CurrentFrame == 0 ? EButtonInput.None : InputHistory[EHMath.Mod(CurrentFrame - 1, InputHistorySize)]; } }
+    public EButtonInput PreviousInput { get { return InputHistory[EHMath.Mod(CurrentFrame - 1, InputHistorySize)]; } }
     #endregion members
 
     #region events
@@ -102,7 +102,7 @@ public class EHBaseController : MonoBehaviour, ITickable
 
     public void AssignButtonInputAtFrame(int GameFrame, EButtonInput ButtonInput)
     {
-        InputHistory[(GameFrame + InputButtonDelay) % InputHistory.Length] = ButtonInput;
+        InputHistory[EHMath.Mod(GameFrame + InputButtonDelay, InputHistory.Length)] = ButtonInput;
     }
     #region getter methods
     // Returns true if the button was pressed this frame. False all other frames even if currently held

@@ -115,7 +115,7 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
 
     private void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
-        //CheckDirectionalInputs(DeltaButtonInput);
+        CheckDirectionalInputs(DeltaButtonInput);
     }
 
     private void CheckDirectionalInputs(EHBaseController.EButtonInput DeltaButtonInput)

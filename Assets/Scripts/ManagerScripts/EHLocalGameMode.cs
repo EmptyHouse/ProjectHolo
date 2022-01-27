@@ -172,13 +172,11 @@ public class EHMatchConfig
 {
     // Id for the background world that will be loaded in
     public string WorldId;
-    // The time for one round in our match to complete
-    public ushort MatchSeconds = 60;
     // Number of rounds for a player to win
     public int WinRounds;
     // Player configs will determine the characters being played
     public FPlayerMatchConfig[] PlayerConfigs;
-    // Seed that will be use to generate random values during the match. Should be determined by the host
+    // Seed that will be used to generate random values during the match. Should be determined by the host
     public int MatchRandomSeed;
 }
 
