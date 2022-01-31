@@ -74,6 +74,7 @@ public struct FHitData
     public int Damage;
     [Tooltip("The direction and force that knockback will be applied to our opponent when hit")]
     public Vector2 Knockback;
+    public FVector2 Knockback2;
     [Tooltip("Knockback that will be applied if the opponent we hit is in the air")]
     public Vector2 InAirKnockback;
     [Tooltip("The number of frames that our opponent will be locked in hitstun when hit")]

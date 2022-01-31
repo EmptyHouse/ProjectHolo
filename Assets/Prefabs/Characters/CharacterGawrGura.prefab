@@ -164,18 +164,18 @@ MonoBehaviour:
   AnimHorizontalSpeed: 0
   AnimVerticalSpeed: 0
   AnimMovementState: 0
-  MaxWalkSpeed: 3.75
-  MaxBackWalkSpeed: 3
-  MaxDashSpeed: 10
-  MaxBackDashSpeed: 8
-  MaxAirDashspeed: 10
-  MaxBackAirDashspeed: 8
-  JumpHeight: 1
-  JumpApexTime: 1
-  JumpVelocity: 2
-  JumpAcceleration: 0.20408162
+  MaxWalkSpeed: 5
+  MaxBackWalkSpeed: 3.5
+  MaxDashSpeed: 12
+  MaxBackDashSpeed: 10
+  MaxAirDashspeed: 12
+  MaxBackAirDashspeed: 10
+  JumpHeight: 4
+  JumpApexTime: 0.3
+  JumpVelocity: 26.666666
+  JumpAcceleration: 9.070294
   MaxDoubleJumps: 1
-  HorizontalAcceleration: 30
+  HorizontalAcceleration: 50
 --- !u!114 &1081429555237270965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,7 +211,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   UseTerminalVelocity: 0
   TerminalVelocity: 10
-  GravityScale: 0.20408162
+  GravityScale: 9.070294
   UseGravity: 1
 --- !u!114 &5874147849081322093
 MonoBehaviour:
@@ -240,6 +240,9 @@ MonoBehaviour:
   DefaultHitData:
     Damage: 0
     Knockback: {x: 0, y: 0}
+    Knockback2:
+      X: 0
+      Y: 0
     InAirKnockback: {x: 0, y: 0}
     HitStunFrames: 0
     HitFreezeFrames: 0
@@ -279,7 +282,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1081429555237270971}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: e7e65996b115ebe46a57ff2de3be30d7, type: 2}
   m_CullingMode: 0

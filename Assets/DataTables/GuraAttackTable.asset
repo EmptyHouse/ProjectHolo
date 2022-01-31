@@ -18,6 +18,9 @@ MonoBehaviour:
     HitData:
       Damage: 0
       Knockback: {x: 0, y: 0}
+      Knockback2:
+        X: 0.63
+        Y: 0
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 0
       HitFreezeFrames: 0
@@ -28,6 +31,9 @@ MonoBehaviour:
     HitData:
       Damage: 0
       Knockback: {x: 0, y: 0}
+      Knockback2:
+        X: 0
+        Y: 0
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 0
       HitFreezeFrames: 0
@@ -38,6 +44,9 @@ MonoBehaviour:
     HitData:
       Damage: 0
       Knockback: {x: 0, y: 0}
+      Knockback2:
+        X: 0
+        Y: 0
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 0
       HitFreezeFrames: 0
@@ -48,6 +57,9 @@ MonoBehaviour:
     HitData:
       Damage: 0
       Knockback: {x: 0, y: 0}
+      Knockback2:
+        X: 0
+        Y: 0
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 0
       HitFreezeFrames: 0

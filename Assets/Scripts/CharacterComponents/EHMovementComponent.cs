@@ -16,14 +16,15 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
         public byte CurrentDoubleJumpCount;
     }
 
-    public enum EMovementState
+    // NOTE: May need to think of a way to add additional movement states for specific characters
+    public enum EMovementState : int
     {
-        Walking,
-        BackWalk,
-        DashForward,
-        DashBack,
-        AirDashForward,
-        AirDashBack,
+        Walking = 0x00,
+        BackWalk = 0x01,
+        DashForward = 0x02,
+        DashBack = 0x03,
+        AirDashForward = 0x04,
+        AirDashBack = 0x05,
     }
 
     private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
@@ -47,6 +48,7 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     public FVector2Int PlayerInput { get { return characterMovementState.PlayerInput; }set { characterMovementState.PlayerInput = value; } }
     public byte CurrentDoubleJumpCount { get { return characterMovementState.CurrentDoubleJumpCount;} set { characterMovementState.CurrentDoubleJumpCount = value; } }
 
+    [Header("Ground Movement")]
     [SerializeField]
     protected float MaxWalkSpeed = 5;
     [SerializeField]
@@ -55,6 +57,8 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     protected float MaxDashSpeed = 10;
     [SerializeField]
     protected float MaxBackDashSpeed = 8;
+
+    [Header("Air Movement")]
     [SerializeField]
     protected float MaxAirDashspeed = 10;
     [SerializeField]
