@@ -6,16 +6,19 @@ using EmptyHouseGames.ProjectHolo;
 [RequireComponent(typeof(EHPlayableCharacter))]
 public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializable
 {
-    
+    #region classes
     public class EHMovementState : EHStateHolder
     {
-        public float HorizontalGoalSpeed;
+        // Whether or not our character facing left
         public bool IsFacingLeft;
         // Does this need to be serialized?
         public FVector2Int PlayerInput;
+        // The number of times our character has double jumped
         public byte CurrentDoubleJumpCount;
     }
+    #endregion classes
 
+    #region enums
     // NOTE: May need to think of a way to add additional movement states for specific characters
     public enum EMovementState : int
     {
@@ -26,12 +29,17 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
         AirDashForward = 0x04,
         AirDashBack = 0x05,
     }
+    #endregion enums
 
+    #region const values
+    // Animator controller values
     private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
     private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
     private readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
     private readonly int Anim_Jump = Animator.StringToHash("Jump");
     private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
+    #endregion const values
+
 
     [HideInInspector]
     // Indicates the desired horizontal speed of our character
@@ -86,7 +94,7 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     protected override void Awake()
     {
         base.Awake();
-        AssociatedCharacter = GetComponent<EHPlayableCharacter>();
+        AssociatedCharacter = (EHPlayableCharacter)AssociatedActor;
     }
     private void Start()
     {
@@ -204,7 +212,7 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
         return false;
     }
 
-    private void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)
+    public void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)
     {
         if (ChangeImmediately)
         {

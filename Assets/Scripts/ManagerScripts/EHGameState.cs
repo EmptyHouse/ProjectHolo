@@ -94,6 +94,24 @@ public class EHGameState : MonoBehaviour, ISerializable
         return PlayerControllers[PlayerIndex];
     }
 
+    // Returns the opponent's controller of the player index passed in. i.e. if Index 0 is passed in it should return the player controller at index 1
+    public EHBaseController GetOpponentController(EHBaseController Controller)
+    {
+        if (PlayerControllers.Count == 0)
+        {
+            Debug.LogWarning("Controller list has not been initialized yet. You can not retrieve controllers at this point.");
+            return null;
+        }
+        foreach (EHBaseController OtherController in PlayerControllers)
+        {
+            if (OtherController != Controller)
+            {
+                return OtherController;
+            }
+        }
+        return null;
+    }
+
     #region override methods
 
     #endregion override methods
