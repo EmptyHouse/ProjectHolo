@@ -3,12 +3,12 @@ using UnityEngine;
 
 public class EHPlayableCharacter : EHBaseActor
 {
-    public EHBaseController CharacterController { get; private set; }
-    public EHPhysics2D CharacterPhysics { get; private set; }
-    public EHAttackComponent AttackComponent { get; private set; }
     [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
     [SerializeField]
     private string CharacterId;
+    public EHBaseController CharacterController { get; private set; }
+    public EHPhysics2D CharacterPhysics { get; private set; }
+    public EHAttackComponent AttackComponent { get; private set; }
     public EHPlayableCharacter CachedOpponent { get; private set; }
     public EHMovementComponent CachedMovementComponent { get; private set; }
 
@@ -58,19 +58,20 @@ public class EHPlayableCharacter : EHBaseActor
 
     private void CheckOpponentDirection()
     {
+        // Might need an event to tell the animator to turn around if in a valid state
         float Offset = CachedOpponent.Position.X - Position.X;
         if (CachedMovementComponent.IsFacingLeft)
         {
-            if (Offset < 0)
+            if (Offset > 0)
             {
-                CachedMovementComponent.SetIsFacingLeft(false);
+                CachedMovementComponent.SetIsFacingLeft(false, true);
             }
         }
         else
         {
-            if (Offset > 0)
+            if (Offset < 0)
             {
-                CachedMovementComponent.SetIsFacingLeft(true);
+                CachedMovementComponent.SetIsFacingLeft(true, true);
             }
         }
     }

@@ -29,19 +29,29 @@ AnimationClip:
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 0.1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 136
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: AnimHorizontalSpeed
+    path: 
+    classID: 114
+    script: {fileID: 11500000, guid: 90b5ca489b36cb648b01a1ce7f921fac, type: 3}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: AnimMovementState
     path: 
     classID: 114
     script: {fileID: 11500000, guid: 90b5ca489b36cb648b01a1ce7f921fac, type: 3}
@@ -64,7 +74,7 @@ AnimationClip:
     genericBindings:
     - serializedVersion: 2
       path: 0
-      attribute: 4141633265
+      attribute: 1593075281
       script: {fileID: 11500000, guid: 90b5ca489b36cb648b01a1ce7f921fac, type: 3}
       typeID: 114
       customType: 0
@@ -76,6 +86,13 @@ AnimationClip:
       typeID: 212
       customType: 23
       isPPtrCurve: 1
+    - serializedVersion: 2
+      path: 0
+      attribute: 4141633265
+      script: {fileID: 11500000, guid: 90b5ca489b36cb648b01a1ce7f921fac, type: 3}
+      typeID: 114
+      customType: 0
+      isPPtrCurve: 0
     pptrCurveMapping:
     - {fileID: -8158681201118975961, guid: 12a12eac7ef6a6442a037a7fd4a1d490, type: 3}
     - {fileID: -8158681201118975961, guid: 12a12eac7ef6a6442a037a7fd4a1d490, type: 3}
@@ -112,19 +129,29 @@ AnimationClip:
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 0.1
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 136
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: AnimHorizontalSpeed
+    path: 
+    classID: 114
+    script: {fileID: 11500000, guid: 90b5ca489b36cb648b01a1ce7f921fac, type: 3}
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: AnimMovementState
     path: 
     classID: 114
     script: {fileID: 11500000, guid: 90b5ca489b36cb648b01a1ce7f921fac, type: 3}
