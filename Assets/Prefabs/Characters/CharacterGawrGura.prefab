@@ -170,10 +170,11 @@ MonoBehaviour:
   MaxBackDashSpeed: 10
   MaxAirDashspeed: 12
   MaxBackAirDashspeed: 10
-  JumpHeight: 4
-  JumpApexTime: 0.3
-  JumpVelocity: 26.666666
-  JumpAcceleration: 9.070294
+  MaxAirDashes: 1
+  JumpHeight: 3.8
+  JumpApexTime: 0.36
+  JumpVelocity: 21.11111
+  JumpAcceleration: 5.9838743
   MaxDoubleJumps: 1
   HorizontalAcceleration: 50
 --- !u!114 &1081429555237270965
@@ -191,7 +192,7 @@ MonoBehaviour:
   boxColliderState: {}
   ColliderSize:
     X: 1.2
-    Y: 3.7
+    Y: 3.4
   ColliderPosition:
     X: 0
     Y: 0
@@ -211,7 +212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   UseTerminalVelocity: 0
   TerminalVelocity: 10
-  GravityScale: 9.070294
+  GravityScale: 5.9838743
   UseGravity: 1
 --- !u!114 &5874147849081322093
 MonoBehaviour:
@@ -260,7 +261,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a61e4ce62fa18314e891a5f8bc5374be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MaxHealth: 50
+  MaxHealth: 500
 --- !u!114 &4629600454363217580
 MonoBehaviour:
   m_ObjectHideFlags: 0

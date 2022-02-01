@@ -15,6 +15,8 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
         public FVector2Int PlayerInput;
         // The number of times our character has double jumped
         public byte CurrentDoubleJumpCount;
+        // Number of dashes that we have performed in the air
+        public byte AirDashCount;
     }
     #endregion classes
 
@@ -38,6 +40,8 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     private readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
     private readonly int Anim_Jump = Animator.StringToHash("Jump");
     private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
+    private readonly int Anim_DashForward = Animator.StringToHash("DashF");
+    private readonly int Anim_DashBackward = Animator.StringToHash("DashB");
     #endregion const values
 
 
@@ -55,6 +59,7 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     public bool IsFacingLeft { get { return characterMovementState.IsFacingLeft; } set { characterMovementState.IsFacingLeft = value; } }
     public FVector2Int PlayerInput { get { return characterMovementState.PlayerInput; }set { characterMovementState.PlayerInput = value; } }
     public byte CurrentDoubleJumpCount { get { return characterMovementState.CurrentDoubleJumpCount;} set { characterMovementState.CurrentDoubleJumpCount = value; } }
+    public byte AirDashCount { get { return characterMovementState.AirDashCount;} set { characterMovementState.AirDashCount = value;} }
 
     [Header("Ground Movement")]
     [SerializeField]
@@ -71,6 +76,8 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
     protected float MaxAirDashspeed = 10;
     [SerializeField]
     protected float MaxBackAirDashspeed = 8;
+    [SerializeField]
+    protected byte MaxAirDashes = 1;
 
     [Header("Jump Variables")]
     [SerializeField]
@@ -139,7 +146,11 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
         if (IsInAir != (CachedPhysics.Velocity.Y != 0))
         {
             IsInAir = CachedPhysics.Velocity.Y != 0;
-            if (!IsInAir) CurrentDoubleJumpCount = 0;
+            if (!IsInAir)
+            {
+                CurrentDoubleJumpCount = 0;
+                AirDashCount = 0;
+            }
             AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
         }
 
