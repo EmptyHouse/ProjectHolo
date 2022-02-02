@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.SocialPlatforms;
 
 
 /// <summary>
@@ -35,6 +36,16 @@ public abstract class EHBaseActorComponent : MonoBehaviour
     public FVector2 GetActorPosition()
     {
         return AssociatedActor.Position;
+    }
+
+    public FVector2 GetActorLocalScale()
+    {
+        return AssociatedActor.LocalScale;
+    }
+
+    public void SetActorLocalScale(FVector2 LocalScale)
+    {
+        AssociatedActor.LocalScale = LocalScale;
     }
 
     public void SetActorZRotation(float ZDegrees)

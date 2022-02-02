@@ -26,7 +26,7 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
     public float ActorTimeScale { get { return actorState.ActorTimeScale; } set { actorState.ActorTimeScale = value; } }
     public float ActorDeltaTime { get { return EHTime.DeltaTime * ActorTimeScale; } }
     public FVector2 Position { get { return actorState.Position; } set { actorState.Position = value; transform.position = value; } }
-    public FVector2 LocalScale { get { return actorState.LocalScale; } set { actorState.LocalScale = value; transform.localScale = value; } }
+    public FVector2 LocalScale { get { return actorState.LocalScale; } set { actorState.LocalScale = value; transform.localScale = new Vector3(value.X, value.Y, 1); } }
     public float ZRotation { get { return actorState.ZRotation; } set { actorState.ZRotation = value; transform.rotation = Quaternion.Euler(0, 0, value); }}
     public bool IsActive { get { return actorState.IsActive;  }  set { actorState.IsActive = value; gameObject.SetActive(value); } }
 
@@ -38,6 +38,8 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
         actorState = InitializeActorStateHolder();
         Position = transform.position;
+        LocalScale = transform.localScale;
+        ZRotation = transform.eulerAngles.z;
     }
     #endregion monobehaviour methods
 
@@ -82,9 +84,9 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
         List<ITickable> AllTickableComponents = new List<ITickable>();
         foreach (MonoBehaviour component in GetComponentsInChildren<MonoBehaviour>())
         {
-            if (component is ITickable)
+            if (component is ITickable tickable)
             {
-                AllTickableComponents.Add((ITickable)component);
+                AllTickableComponents.Add(tickable);
             }
         }
         return AllTickableComponents;

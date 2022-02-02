@@ -51,6 +51,9 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     public float AnimVerticalSpeed = 0;
     [HideInInspector]
     public EMovementState AnimMovementState;
+    // Indicates whether or not we are in a state that allows us to change directions
+    [HideInInspector]
+    public bool AnimCanChangeDirections;
 
     [SerializeField]
     private EHMovementState characterMovementState = new EHMovementState();
@@ -105,7 +108,6 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     {
         if (!Application.isPlaying)
         {
-            SetIsFacingLeft(IsFacingLeft, true);
             if (CachedPhysics == null)
             {
                 CachedPhysics = GetComponent<EHPhysics2D>();
@@ -218,11 +220,11 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
 
     public void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)
     {
-        if (!ChangeImmediately) return;
+        if (!ChangeImmediately && !AnimCanChangeDirections) return;
         
         this.IsFacingLeft = IsFacingLeft;
-        Vector3 LocalScale = transform.localScale;
-        this.transform.localScale = new Vector3(Mathf.Abs(LocalScale.x) * (IsFacingLeft ? -1 : 1), LocalScale.y, LocalScale.z);
+        FVector2 LocalScale = GetActorLocalScale();
+        SetActorLocalScale(new FVector2(Mathf.Abs(LocalScale.X) * (IsFacingLeft ? -1 : 1), LocalScale.Y));
     }
 
     private void AdjustGravityBasedOnJumpValues()

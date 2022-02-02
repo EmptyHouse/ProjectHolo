@@ -64,14 +64,14 @@ public class EHPlayableCharacter : EHBaseActor
         {
             if (Offset > 0)
             {
-                MovementComponent.SetIsFacingLeft(false, true);
+                MovementComponent.SetIsFacingLeft(false, false);
             }
         }
         else
         {
             if (Offset < 0)
             {
-                MovementComponent.SetIsFacingLeft(true, true);
+                MovementComponent.SetIsFacingLeft(true, false);
             }
         }
     }
