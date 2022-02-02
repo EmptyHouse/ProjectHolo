@@ -6,8 +6,8 @@ using UnityEngine;
 public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
 {
     private const EHBaseController.EButtonInput ValidateDirectionalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
-    private const int Buffered_Input_Frames = 8;
-    private const int Directional_Input_Buffer = 15;
+    private const int BufferedInputFrames = 8;
+    private const int DirectionalInputBuffer = 15;
 
     // Event values. May need to rethink how this works later.
     private const byte DoubleForwardEvent = 1;
@@ -25,11 +25,11 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
     private static readonly int Anim_DoubleD = Animator.StringToHash("DoubleD");// Double Tap Down
 
     #region const directional inputs
-    private readonly EDirectionalInput[] DoubleF_Input = { EDirectionalInput.Forward, EDirectionalInput.Neutral, EDirectionalInput.Forward };
-    private readonly EDirectionalInput[] DoubleB_Input = { EDirectionalInput.Back, EDirectionalInput.Neutral, EDirectionalInput.Back };
-    private readonly EDirectionalInput[] DoubleD_Input = { EDirectionalInput.Down, EDirectionalInput.Neutral, EDirectionalInput.Down };
-    private readonly EDirectionalInput[] QCF_Input = { EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward };
-    private readonly EDirectionalInput[] QCB_Input = { EDirectionalInput.Down, EDirectionalInput.DownBack, EDirectionalInput.Back };
+    private readonly EDirectionalInput[] Input_DoubleF = { EDirectionalInput.Forward, EDirectionalInput.Neutral, EDirectionalInput.Forward };
+    private readonly EDirectionalInput[] Input_DoubleB = { EDirectionalInput.Back, EDirectionalInput.Neutral, EDirectionalInput.Back };
+    private readonly EDirectionalInput[] Input_DoubleD = { EDirectionalInput.Down, EDirectionalInput.Neutral, EDirectionalInput.Down };
+    private readonly EDirectionalInput[] Input_QCF = { EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward };
+    private readonly EDirectionalInput[] Input_QCB = { EDirectionalInput.Down, EDirectionalInput.DownBack, EDirectionalInput.Back };
     #endregion const directional inputs
 
     private enum EDirectionalInput : byte
@@ -129,7 +129,7 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
         }
         //Generate list of directional inputs and check against tree
         int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
-        int EndSearchFrame = Mathf.Max(CurrentFrame - Directional_Input_Buffer, 0);
+        int EndSearchFrame = Mathf.Max(CurrentFrame - DirectionalInputBuffer, 0);
 
         EHBaseController.EButtonInput LastButtonInput = CachedController.GetButtonInputAtFrame(CurrentFrame) & ValidateDirectionalInput;
         EHBaseController.EButtonInput CompareButtonInput;
@@ -208,7 +208,7 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
         characterInputState.BufferedButtonInputs.AddLast(new FBufferedInput()
         {
             AnimationId = AnimationId,
-            BufferEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + Buffered_Input_Frames,
+            BufferEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + BufferedInputFrames,
         });
     }
 
@@ -229,11 +229,11 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
     protected virtual void GenerateDirectionalInputTree()
     {
         DirectionalInputTree = new InputTree();
-        DirectionalInputTree.AddDirectionalCommand(QuarterCircleForwardEvent, QCF_Input);
-        DirectionalInputTree.AddDirectionalCommand(QuarterCircleBackEvent, QCB_Input);
-        DirectionalInputTree.AddDirectionalCommand(DoubleForwardEvent, DoubleF_Input);
-        DirectionalInputTree.AddDirectionalCommand(DoubleBackEvent, DoubleB_Input);
-        DirectionalInputTree.AddDirectionalCommand(DoubleDownEvent, DoubleD_Input);
+        DirectionalInputTree.AddDirectionalCommand(QuarterCircleForwardEvent, Input_QCF);
+        DirectionalInputTree.AddDirectionalCommand(QuarterCircleBackEvent, Input_QCB);
+        DirectionalInputTree.AddDirectionalCommand(DoubleForwardEvent, Input_DoubleF);
+        DirectionalInputTree.AddDirectionalCommand(DoubleBackEvent, Input_DoubleB);
+        DirectionalInputTree.AddDirectionalCommand(DoubleDownEvent, Input_DoubleD);
     }
 
     private class InputTree

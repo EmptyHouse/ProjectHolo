@@ -2,7 +2,7 @@ using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
-public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializable
+public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISerializable
 {
     #region classes
     private class EHMovementState : EHStateHolder
@@ -91,16 +91,10 @@ public class EHMovementComponent : EHBaseActorComponent, ITickable, ISerializabl
 
     public float HorizontalAcceleration = 25f;
 
-    private EHPlayableCharacter AssociatedCharacter;
     private EHPhysics2D CachedPhysics;
     private bool IsInAir;
 
     #region monobehaviour methods
-    protected override void Awake()
-    {
-        base.Awake();
-        AssociatedCharacter = (EHPlayableCharacter)AssociatedActor;
-    }
     private void Start()
     {
         CachedPhysics = AssociatedCharacter.CharacterPhysics;

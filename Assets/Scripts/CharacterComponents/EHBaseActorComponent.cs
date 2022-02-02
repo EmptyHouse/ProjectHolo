@@ -4,11 +4,11 @@ using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
 
-[RequireComponent(typeof(EHBaseActor))]
 /// <summary>
 /// This will be a component that is attached to an EHActor. This will give us access to time scale and other components attached to
 /// the Actor
 /// </summary>
+[RequireComponent(typeof(EHBaseActor))]
 public abstract class EHBaseActorComponent : MonoBehaviour
 {
     // The associated actor. 
