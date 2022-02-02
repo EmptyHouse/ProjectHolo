@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public enum EAttackType
+public enum EAttackType : byte
 {
     Normal,
     Launcher,
@@ -12,15 +12,18 @@ public enum EAttackType
 [RequireComponent(typeof(EHHitboxComponent))]
 public class EHAttackComponent : EHBaseActorComponent
 {
+    // Callback whenever our character has initiated an attack
     public UnityAction OnAttackEvent;
-    private const int AttackDrawOrder = 2;// The draw orders for our characters upon getting and receiving hits
-
+    // The draw orders for our characters upon getting and receiving hits
+    private const int AttackDrawOrder = 2;
+    
+    #region member variables
     [SerializeField, Tooltip("Our default hit data if there is no animation attached to our attack")]
     private FHitData DefaultHitData;
     private EHCharacterAttackTable CachedAttackTable;
     private EHCharacterAnimator CharacterAnimator;
     private EHHitboxComponent HitboxComponent;
-    
+    #endregion member variables
     #region monobehaviour methods
     protected override void Awake()
     {
@@ -46,7 +49,7 @@ public class EHAttackComponent : EHBaseActorComponent
         CachedAttackTable = AttackTable;
     }
 
-    public virtual void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
+    protected virtual void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
     {
         if (OtherHitboxComponent.DamageableComponent)
         {

@@ -15,6 +15,8 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
     protected class ActorState : EHStateHolder
     {
         public FVector2 Position;
+        public FVector2 LocalScale;
+        public float ZRotation;
         public float ActorTimeScale = 1;
         public bool IsActive;
         public int FrozenFrames;
@@ -24,6 +26,8 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
     public float ActorTimeScale { get { return actorState.ActorTimeScale; } set { actorState.ActorTimeScale = value; } }
     public float ActorDeltaTime { get { return EHTime.DeltaTime * ActorTimeScale; } }
     public FVector2 Position { get { return actorState.Position; } set { actorState.Position = value; transform.position = value; } }
+    public FVector2 LocalScale { get { return actorState.LocalScale; } set { actorState.LocalScale = value; transform.localScale = value; } }
+    public float ZRotation { get { return actorState.ZRotation; } set { actorState.ZRotation = value; transform.rotation = Quaternion.Euler(0, 0, value); }}
     public bool IsActive { get { return actorState.IsActive;  }  set { actorState.IsActive = value; gameObject.SetActive(value); } }
 
     public EHCharacterAnimator CharacterAnimator { get; private set; }
@@ -69,6 +73,7 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
             case EActorTimeState.Frozen:
                 UpdateHitFreezeLogic();
                 break;
+            default: break;
         }
     }
 
@@ -93,7 +98,7 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
         SetActorTimeState(EActorTimeState.Frozen);
     }
 
-    public void UpdateHitFreezeLogic()
+    private void UpdateHitFreezeLogic()
     {
         if (actorState.FrozenFrames <= 1)
         {

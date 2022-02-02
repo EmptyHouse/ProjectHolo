@@ -1,24 +1,27 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-using EmptyHouseGames.ProjectHolo;
-
 [RequireComponent(typeof(EHPlayableCharacter))]
 [RequireComponent(typeof(EHCharacterAnimator))]
-public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
+public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
 {
-    private const EHBaseController.EButtonInput ValidateDirecationalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
+    private const EHBaseController.EButtonInput ValidateDirectionalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
     private const int Buffered_Input_Frames = 8;
     private const int Directional_Input_Buffer = 15;
+
+    // Event values. May need to rethink how this works later.
+    private const byte DoubleForwardEvent = 1;
+    private const byte DoubleBackEvent = 2;
+    private const byte DoubleDownEvent = 3;
+    private const byte QuarterCircleForwardEvent = 4;
+    private const byte QuarterCircleBackEvent = 5;
+
     private static readonly int Anim_LightAttack = Animator.StringToHash("Light");
     private static readonly int Anim_MediumAttack = Animator.StringToHash("Medium");
     private static readonly int Anim_HeavyAttack = Animator.StringToHash("Heavy");
     private static readonly int Anim_SpecialAttack = Animator.StringToHash("Special");
     private static readonly int Anim_QCF = Animator.StringToHash("QCF");// Quarter Circle Forward
     private static readonly int Anim_QCB = Animator.StringToHash("QCB");// Quarter Circle Back
-    private static readonly int Anim_DoubleF = Animator.StringToHash("DoubleF");// Double Tap Forward
-    private static readonly int Anim_DoubleB = Animator.StringToHash("DoubleB");// Double Tap Back
     private static readonly int Anim_DoubleD = Animator.StringToHash("DoubleD");// Double Tap Down
 
     #region const directional inputs
@@ -29,7 +32,7 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
     private readonly EDirectionalInput[] QCB_Input = { EDirectionalInput.Down, EDirectionalInput.DownBack, EDirectionalInput.Back };
     #endregion const directional inputs
 
-    public enum EDirectionalInput : byte
+    private enum EDirectionalInput : byte
     {
         DownBack = 0,
         Down = 1,
@@ -57,7 +60,6 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
     }
 
     private EHCharacterInputState characterInputState = new EHCharacterInputState();
-    private EHPlayableCharacter AssociatedCharacter;
     private EHBaseController CachedController;
     private EHCharacterAnimator CachedAnimator;
     private InputTree DirectionalInputTree;
@@ -67,7 +69,6 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
     protected override void Awake()
     {
         base.Awake();
-        AssociatedCharacter = GetComponent<EHPlayableCharacter>();
         GenerateDirectionalInputTree();
     }
 
@@ -122,7 +123,7 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
     {
         
         // Check that the button event was related to a directional input
-        if ((DeltaButtonInput & ValidateDirecationalInput) == EHBaseController.EButtonInput.None)
+        if ((DeltaButtonInput & ValidateDirectionalInput) == EHBaseController.EButtonInput.None)
         {
             return;
         }
@@ -130,25 +131,48 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
         int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
         int EndSearchFrame = Mathf.Max(CurrentFrame - Directional_Input_Buffer, 0);
 
-        EHBaseController.EButtonInput LastButtonInput = CachedController.GetButtonInputAtFrame(CurrentFrame) & ValidateDirecationalInput;
+        EHBaseController.EButtonInput LastButtonInput = CachedController.GetButtonInputAtFrame(CurrentFrame) & ValidateDirectionalInput;
         EHBaseController.EButtonInput CompareButtonInput;
         EDirectionalInput LastDirectionalInput = ButtonInputToDirectionalInput(LastButtonInput);
         List<EDirectionalInput> DirectionalInputList = new List<EDirectionalInput>();
         DirectionalInputList.Add(LastDirectionalInput);
         for (int i = CurrentFrame; i > EndSearchFrame; --i)
         {
-            CompareButtonInput = CachedController.GetButtonInputAtFrame(i) & ValidateDirecationalInput;
+            CompareButtonInput = CachedController.GetButtonInputAtFrame(i) & ValidateDirectionalInput;
             if (CompareButtonInput != LastButtonInput)
             {
                 DirectionalInputList.Add(ButtonInputToDirectionalInput(CompareButtonInput));
                 LastButtonInput = CompareButtonInput;
             }
         }
-        int AnimationHash = DirectionalInputTree.ValidateDirectionalInput(DirectionalInputList);
+        byte  AnimationHash = DirectionalInputTree.ValidateDirectionalInput(DirectionalInputList);
         if (AnimationHash != 0)
         {
-            BeginTriggerAttackInput(AnimationHash);
+            PerformDirectionalInputEvent(AnimationHash);
         }
+    }
+
+    protected virtual bool PerformDirectionalInputEvent(byte DirectionalInputEvent)
+    {
+        switch (DirectionalInputEvent)
+        {
+            case DoubleForwardEvent:
+                AssociatedCharacter.MovementComponent.AttemptDash(false);
+                return true;
+            case DoubleBackEvent:
+                AssociatedCharacter.MovementComponent.AttemptDash(true);
+                return true;
+            case DoubleDownEvent:
+                BeginTriggerAttackInput(Anim_DoubleD);
+                return true;
+            case QuarterCircleBackEvent:
+                BeginTriggerAttackInput(Anim_QCB);
+                return true;
+            case QuarterCircleForwardEvent:
+                BeginTriggerAttackInput(Anim_QCF);
+                return true;
+        }
+        return false;
     }
 
     private EDirectionalInput ButtonInputToDirectionalInput(EHBaseController.EButtonInput ButtonInput)
@@ -205,18 +229,18 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
     protected virtual void GenerateDirectionalInputTree()
     {
         DirectionalInputTree = new InputTree();
-        DirectionalInputTree.AddDirectionalCommand(Anim_QCF, QCF_Input);
-        DirectionalInputTree.AddDirectionalCommand(Anim_QCB, QCB_Input);
-        DirectionalInputTree.AddDirectionalCommand(Anim_DoubleF, DoubleF_Input);
-        DirectionalInputTree.AddDirectionalCommand(Anim_DoubleB, DoubleB_Input);
-        DirectionalInputTree.AddDirectionalCommand(Anim_DoubleD, DoubleD_Input);
+        DirectionalInputTree.AddDirectionalCommand(QuarterCircleForwardEvent, QCF_Input);
+        DirectionalInputTree.AddDirectionalCommand(QuarterCircleBackEvent, QCB_Input);
+        DirectionalInputTree.AddDirectionalCommand(DoubleForwardEvent, DoubleF_Input);
+        DirectionalInputTree.AddDirectionalCommand(DoubleBackEvent, DoubleB_Input);
+        DirectionalInputTree.AddDirectionalCommand(DoubleDownEvent, DoubleD_Input);
     }
 
     private class InputTree
     {
         private InputNode HeadNode = new InputNode();
 
-        public void AddDirectionalCommand(int DirectionalInputId, EDirectionalInput[] DirectionalInputArray)
+        public void AddDirectionalCommand(byte DirectionalInputId, EDirectionalInput[] DirectionalInputArray)
         {
             InputNode CurrentNode = HeadNode;
             for (int i = DirectionalInputArray.Length - 1; i >= 0; --i)
@@ -232,13 +256,13 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
                     CurrentNode = CurrentNode.NodeBranches[(int)DirectionalInputArray[i]];
                 }
             }
-            CurrentNode.AnimationValue = DirectionalInputId;
+            CurrentNode.DirectionalEventId = DirectionalInputId;
         }
 
-        public int ValidateDirectionalInput(List<EDirectionalInput> DirectionalInputList)
+        public byte ValidateDirectionalInput(List<EDirectionalInput> DirectionalInputList)
         {
             InputNode CurrentNode = HeadNode;
-            int DirectionCommandId = 0;
+            byte DirectionCommandId = 0;
             for (int i = 0; i < DirectionalInputList.Count; ++i)
             {
                 CurrentNode = CurrentNode.NodeBranches[(int)DirectionalInputList[i]];
@@ -246,9 +270,9 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
                 {
                     return DirectionCommandId;
                 }
-                if (CurrentNode.AnimationValue != 0)
+                if (CurrentNode.DirectionalEventId != 0)
                 {
-                    DirectionCommandId = CurrentNode.AnimationValue;
+                    DirectionCommandId = CurrentNode.DirectionalEventId;
                 }
             }
             return 0;
@@ -256,7 +280,7 @@ public class EHCharacterInputComponent : EHBaseActorComponent, ITickable
 
         private class InputNode
         {
-            public int AnimationValue;
+            public byte DirectionalEventId;
             public InputNode[] NodeBranches = new InputNode[(int)EDirectionalInput.Size];
         }
     }

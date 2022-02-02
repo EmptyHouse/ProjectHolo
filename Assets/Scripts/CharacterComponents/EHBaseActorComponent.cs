@@ -37,11 +37,16 @@ public abstract class EHBaseActorComponent : MonoBehaviour
         return AssociatedActor.Position;
     }
 
-    public FVector2 GetActorLocalPosition()
+    public void SetActorZRotation(float ZDegrees)
     {
-        return AssociatedActor.transform.localPosition;
+        AssociatedActor.ZRotation = ZDegrees;
     }
 
+    public float GetActorZRotation()
+    {
+        return AssociatedActor.ZRotation;
+    }
+    
     public void SetActorTimeScale(float ActorTimeScale)
     {
         AssociatedActor.SetActorTimeScale(ActorTimeScale);

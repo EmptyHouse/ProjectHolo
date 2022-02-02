@@ -10,7 +10,7 @@ public class EHPlayableCharacter : EHBaseActor
     public EHPhysics2D CharacterPhysics { get; private set; }
     public EHAttackComponent AttackComponent { get; private set; }
     public EHPlayableCharacter CachedOpponent { get; private set; }
-    public EHMovementComponent CachedMovementComponent { get; private set; }
+    public EHMovementComponent MovementComponent { get; private set; }
 
     #region override methods
     protected override void Awake()
@@ -19,7 +19,7 @@ public class EHPlayableCharacter : EHBaseActor
         CharacterPhysics = GetComponent<EHPhysics2D>();
         AttackComponent = GetComponent<EHAttackComponent>();
         EHCharacterData characterDataEntry = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
-        CachedMovementComponent = GetComponent<EHMovementComponent>();
+        MovementComponent = GetComponent<EHMovementComponent>();
         if (characterDataEntry != null)
         {
             AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);
@@ -60,18 +60,18 @@ public class EHPlayableCharacter : EHBaseActor
     {
         // Might need an event to tell the animator to turn around if in a valid state
         float Offset = CachedOpponent.Position.X - Position.X;
-        if (CachedMovementComponent.IsFacingLeft)
+        if (MovementComponent.IsFacingLeft)
         {
             if (Offset > 0)
             {
-                CachedMovementComponent.SetIsFacingLeft(false, true);
+                MovementComponent.SetIsFacingLeft(false, true);
             }
         }
         else
         {
             if (Offset < 0)
             {
-                CachedMovementComponent.SetIsFacingLeft(true, true);
+                MovementComponent.SetIsFacingLeft(true, true);
             }
         }
     }

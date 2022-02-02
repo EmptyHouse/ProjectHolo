@@ -5,7 +5,7 @@ using UnityEngine;
 public class EHCharacterAttackComponent : EHAttackComponent
 {
     #region override methods
-    public override void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
+    protected override void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
     {
         base.OnAttack(HitboxComponent, OtherHitboxComponent);
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
