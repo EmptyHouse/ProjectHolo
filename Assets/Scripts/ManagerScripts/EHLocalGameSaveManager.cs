@@ -10,7 +10,7 @@ public class EHLocalGameSaveManager : EHBaseGameManager
 {
     private const string SaveGameFileName = "ProjectHoloSave.dat";
 
-    public static string SaveFilePath;
+    private static string SaveFilePath;
 
     private EHLocalSaveData LocalSaveData;
 
@@ -19,7 +19,10 @@ public class EHLocalGameSaveManager : EHBaseGameManager
     {
         SaveFilePath = Path.Combine(Application.persistentDataPath, SaveGameFileName);
         base.Initialize();
-        LoadSavedGameFile();
+        if (!LoadSavedGameFile())
+        {
+            SaveGameFile();
+        }
         EHGameInstance.Instance.OnGameClosedEvent += SaveGameFile;
     }
     #endregion override methods
@@ -97,6 +100,14 @@ public class EHLocalGameSaveManager : EHBaseGameManager
 
         public List<FGameReplay> GameReplayList = new List<FGameReplay>();
     }
+    
+    #region save functions
+
+    public void SaveCharacterSelection(FCharacterSelection characterSelection)
+    {
+        
+    }
+    #endregion save functions
 }
 
 // Our character selection for online multiplayer. We will launch a multiplayer game with these stats
@@ -114,10 +125,9 @@ public struct FGameReplay
     public FPlayerReplayData PlayerTwoReplayDate;
 }
 
-
 public struct FPlayerReplayData
 {
     public string PlayerName;
-    public List<ushort> PlayerInputs;
+    public EHBaseController.EButtonInput[] PlayerInputs;
     public FCharacterSelection SelectionData;
 }

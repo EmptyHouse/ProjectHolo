@@ -115,6 +115,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
     }
 }
 
+/// <summary>
+/// Our base state holder class. Primitive members are safe to store in our state holder, but be very careful about how you
+/// approach storing object references. References that may not exist and need to be restored or instantiated objects that
+/// may be changed over the course of the game before rollback can take place may effect the outcome of our player rollback
+/// </summary>
 [System.Serializable]
 public class EHStateHolder : ICloneable
 {

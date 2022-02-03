@@ -3,7 +3,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
 [RequireComponent(typeof(EHCharacterAnimator))]
-public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
+public class EHCharacterInputComponent : EHBaseCharacterComponent
 {
     private const EHBaseController.EButtonInput ValidateDirectionalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
     private const int BufferedInputFrames = 8;
@@ -20,6 +20,7 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
     private static readonly int Anim_MediumAttack = Animator.StringToHash("Medium");
     private static readonly int Anim_HeavyAttack = Animator.StringToHash("Heavy");
     private static readonly int Anim_SpecialAttack = Animator.StringToHash("Special");
+    private static readonly int Anim_AnyAttack = Animator.StringToHash("AnyAttack");// Event used to indicate any attack has occurred. Should help with organization in our station machine
     private static readonly int Anim_QCF = Animator.StringToHash("QCF");// Quarter Circle Forward
     private static readonly int Anim_QCB = Animator.StringToHash("QCB");// Quarter Circle Back
     private static readonly int Anim_DoubleD = Animator.StringToHash("DoubleD");// Double Tap Down
@@ -46,24 +47,9 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
         Size
     }
 
-    [System.Serializable]
-    protected struct FBufferedInput
-    {
-        public int AnimationId;
-        public int BufferEndFrame;
-    }
-
-    [System.Serializable]
-    private class EHCharacterInputState : EHStateHolder
-    {
-        public LinkedList<FBufferedInput> BufferedButtonInputs = new LinkedList<FBufferedInput>();
-    }
-
-    private EHCharacterInputState characterInputState = new EHCharacterInputState();
     private EHBaseController CachedController;
     private EHCharacterAnimator CachedAnimator;
     private InputTree DirectionalInputTree;
-    protected LinkedList<FBufferedInput> BufferedButtonInputs { get { return characterInputState.BufferedButtonInputs; } set { characterInputState.BufferedButtonInputs = value; } }
 
     #region monobehaviour methods
     protected override void Awake()
@@ -81,37 +67,14 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
     }
     #endregion monobehaviour methods
 
-    #region override methods
-    public void Tick()
-    {
-        LinkedListNode<FBufferedInput> CurrentNode = BufferedButtonInputs.First;
-        while (CurrentNode != null && CurrentNode.Value.BufferEndFrame <= EHGameInstance.Instance.GameState.CurrentFrame)
-        {
-            EndTriggerAttackInput(CurrentNode.Value.AnimationId);
-            if (CurrentNode.Next != null)
-            {
-                CurrentNode = CurrentNode.Next;
-                BufferedButtonInputs.Remove(CurrentNode.Previous);
-            }
-            else
-            {
-                BufferedButtonInputs.Remove(CurrentNode);
-                CurrentNode = null;
-            }
-        }
-    }
-
-    MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
-    #endregion override methods
-
     private void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
-
         int AnimationHash = GetAnimHashFromInput(DeltaButtonInput);
         CheckDirectionalInputs(DeltaButtonInput);
         if (AnimationHash == 0) return;
 
-        BeginTriggerAttackInput(AnimationHash);
+        AssociatedActor.CharacterAnimator.StartTriggerBuffer(AnimationHash, BufferedInputFrames);
+        AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_AnyAttack, BufferedInputFrames);
     }
 
     private void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
@@ -132,23 +95,21 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
         int EndSearchFrame = Mathf.Max(CurrentFrame - DirectionalInputBuffer, 0);
 
         EHBaseController.EButtonInput LastButtonInput = CachedController.GetButtonInputAtFrame(CurrentFrame) & ValidateDirectionalInput;
-        EHBaseController.EButtonInput CompareButtonInput;
         EDirectionalInput LastDirectionalInput = ButtonInputToDirectionalInput(LastButtonInput);
-        List<EDirectionalInput> DirectionalInputList = new List<EDirectionalInput>();
-        DirectionalInputList.Add(LastDirectionalInput);
+        List<EDirectionalInput> DirectionalInputList = new List<EDirectionalInput> {LastDirectionalInput};
         for (int i = CurrentFrame; i > EndSearchFrame; --i)
         {
-            CompareButtonInput = CachedController.GetButtonInputAtFrame(i) & ValidateDirectionalInput;
+            EHBaseController.EButtonInput CompareButtonInput = CachedController.GetButtonInputAtFrame(i) & ValidateDirectionalInput;
             if (CompareButtonInput != LastButtonInput)
             {
                 DirectionalInputList.Add(ButtonInputToDirectionalInput(CompareButtonInput));
                 LastButtonInput = CompareButtonInput;
             }
         }
-        byte  AnimationHash = DirectionalInputTree.ValidateDirectionalInput(DirectionalInputList);
-        if (AnimationHash != 0)
+        byte  DirectionInputEventId = DirectionalInputTree.ValidateDirectionalInput(DirectionalInputList);
+        if (DirectionInputEventId != 0)
         {
-            PerformDirectionalInputEvent(AnimationHash);
+            PerformDirectionalInputEvent(DirectionInputEventId);
         }
     }
 
@@ -163,13 +124,13 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
                 AssociatedCharacter.MovementComponent.AttemptDash(true);
                 return true;
             case DoubleDownEvent:
-                BeginTriggerAttackInput(Anim_DoubleD);
+                AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_DoubleD, BufferedInputFrames);
                 return true;
             case QuarterCircleBackEvent:
-                BeginTriggerAttackInput(Anim_QCB);
+                AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_QCB, BufferedInputFrames);
                 return true;
             case QuarterCircleForwardEvent:
-                BeginTriggerAttackInput(Anim_QCF);
+                AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_QCF, BufferedInputFrames);
                 return true;
         }
         return false;
@@ -189,29 +150,6 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
     {
         CachedAnimator.ResetTrigger(AnimationId);
     }
-
-    private void BeginTriggerAttackInput(int AnimationId)
-    {
-        LinkedListNode<FBufferedInput> CurrentNode = BufferedButtonInputs.First;
-        // We will remove from our buffered input list if it is already being buffered
-        while (CurrentNode != null)
-        {
-            if (CurrentNode.Value.AnimationId == AnimationId)
-            {
-                BufferedButtonInputs.Remove(CurrentNode);
-                break;
-            }
-            CurrentNode = CurrentNode.Next;
-        }
-        CachedAnimator.SetTrigger(AnimationId);
-        //Add our Buffered input to our buffer list
-        characterInputState.BufferedButtonInputs.AddLast(new FBufferedInput()
-        {
-            AnimationId = AnimationId,
-            BufferEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + BufferedInputFrames,
-        });
-    }
-
     private static int GetAnimHashFromInput(EHBaseController.EButtonInput ButtonInput)
     {
         switch (ButtonInput)
@@ -235,7 +173,8 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent, ITickable
         DirectionalInputTree.AddDirectionalCommand(DoubleBackEvent, Input_DoubleB);
         DirectionalInputTree.AddDirectionalCommand(DoubleDownEvent, Input_DoubleD);
     }
-
+    
+    // NOTE: Refactor Input
     private class InputTree
     {
         private InputNode HeadNode = new InputNode();

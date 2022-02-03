@@ -1,7 +1,5 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
 
 public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializable
 {
@@ -9,6 +7,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     private enum EPropertyType
     {
         Bool,
+        Trigger,
         Int,
         Float,
     }
@@ -17,18 +16,22 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     [System.Serializable]
     private class EHCharacterAnimatorState : EHStateHolder
     {
-        public float ScaledTime = 1;
-        public float NormalizedTime = 0;
-        public int AnimationClipID = 0;
-        public int DrawOrder = 0;
+        public float NormalizedTime;
+        public int AnimationClipID;
+        public int DrawOrder;
 
-        // May rethink this. Potentially want to add a Parameter class that holds these values so we only have one dictionary
-        public Dictionary<int, int> PropertyStateMap { get; set; } = new Dictionary<int, int>();
-        public Dictionary<int, bool> BoolStateMap { get; set; } = new Dictionary<int, bool>();
-        public Dictionary<int, int> IntStateMap { get; set; } = new Dictionary<int, int>();
-        public Dictionary<int, float> FloatStateMap { get; set; } = new Dictionary<int, float>();
+        public List<FAnimatorPropertyState> AnimatorPropertyStateList;
+        public LinkedList<FBufferedInput> BufferedButtonInputs;
 
     }
+    
+    [System.Serializable]
+    protected struct FBufferedInput
+    {
+        public int AnimationId;
+        public int BufferEndFrame;
+    }
+
     [Header("Debug Vars")]
     [SerializeField]
     private bool DebugAnimator = false;
@@ -37,7 +40,9 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
 
     private Animator CharacterAnimator;
     private SpriteRenderer CharacterSprite;
-    
+
+    private LinkedList<FBufferedInput> BufferedButtonInputs = new LinkedList<FBufferedInput>();
+
 
     #region monobehaviour methods
     protected override void Awake()
@@ -46,23 +51,6 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         CharacterAnimator = GetComponent<Animator>();
         CharacterSprite = GetComponentInChildren<SpriteRenderer>();
         CharacterAnimator.enabled = DebugAnimator;
-        foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
-        {
-            switch (parameter.type)
-            {
-                case AnimatorControllerParameterType.Bool:
-                case AnimatorControllerParameterType.Trigger:
-                    animatorState.BoolStateMap.Add(parameter.nameHash, parameter.defaultBool);
-                    break;
-                case AnimatorControllerParameterType.Int:
-                    animatorState.IntStateMap.Add(parameter.nameHash, parameter.defaultInt);
-                    break;
-                case AnimatorControllerParameterType.Float:
-                    animatorState.FloatStateMap.Add(parameter.nameHash, parameter.defaultFloat);
-                    break;
-            }
-        }
-
     }
     #endregion monobehaviour methods
 
@@ -71,13 +59,17 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     {
         if (!DebugAnimator)
             CharacterAnimator.Update(ActorDeltaTime);
+        UpdateTriggerBuffers();
     }
 
     MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
-
+    
+    // Might require a refactor later, but should be fine for now while there's not a lot going on in the game
     public EHStateHolder SaveStateHolder()
     {
         AnimatorStateInfo stateInfo = CharacterAnimator.GetCurrentAnimatorStateInfo(0);
+        List<FAnimatorPropertyState> AnimPropertyStateList = new List<FAnimatorPropertyState>();
+        
         animatorState.AnimationClipID = stateInfo.fullPathHash;
         animatorState.NormalizedTime = stateInfo.normalizedTime;
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
@@ -85,17 +77,45 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
             switch (parameter.type)
             {
                 case AnimatorControllerParameterType.Bool:
+                    AnimPropertyStateList.Add(new FAnimatorPropertyState()
+                    {
+                        PropertyType = EPropertyType.Bool,
+                        AnimPropertyHash = parameter.nameHash,
+                        BoolValue = CharacterAnimator.GetBool(parameter.nameHash),
+
+                    });
+                    break;
                 case AnimatorControllerParameterType.Trigger:
-                    animatorState.BoolStateMap[parameter.nameHash] = CharacterAnimator.GetBool(parameter.nameHash);
+                    AnimPropertyStateList.Add(new FAnimatorPropertyState()
+                    {
+                        PropertyType = EPropertyType.Trigger,
+                        AnimPropertyHash = parameter.nameHash,
+                        BoolValue = CharacterAnimator.GetBool(parameter.nameHash),
+
+                    });
                     break;
                 case AnimatorControllerParameterType.Int:
-                    animatorState.IntStateMap[parameter.nameHash] = CharacterAnimator.GetInteger(parameter.nameHash);
+                    AnimPropertyStateList.Add(new FAnimatorPropertyState()
+                    {
+                        PropertyType = EPropertyType.Int,
+                        AnimPropertyHash = parameter.nameHash,
+                        IntValue = CharacterAnimator.GetInteger(parameter.nameHash),
+
+                    });
                     break;
                 case AnimatorControllerParameterType.Float:
-                    animatorState.FloatStateMap[parameter.nameHash] = CharacterAnimator.GetFloat(parameter.nameHash);
+                    AnimPropertyStateList.Add(new FAnimatorPropertyState()
+                    {
+                        PropertyType = EPropertyType.Float,
+                        AnimPropertyHash = parameter.nameHash,
+                        FloatValue = CharacterAnimator.GetFloat(parameter.nameHash),
+
+                    });
                     break;
             }
         }
+        animatorState.AnimatorPropertyStateList = AnimPropertyStateList;
+        animatorState.BufferedButtonInputs = new LinkedList<FBufferedInput>(BufferedButtonInputs);
         return animatorState;
     }
 
@@ -106,27 +126,26 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
             return;
         }
         animatorState = (EHCharacterAnimatorState) ReloadedState;
+        SetDrawOrder(animatorState.DrawOrder);
         CharacterAnimator.Play(animatorState.AnimationClipID, 0, animatorState.NormalizedTime);
         CharacterAnimator.Update(0);
-        foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
+        foreach (FAnimatorPropertyState AnimPropertyState in animatorState.AnimatorPropertyStateList)
         {
-            switch (parameter.type)
+            switch (AnimPropertyState.PropertyType)
             {
-                case AnimatorControllerParameterType.Bool:
-                    CharacterAnimator.SetBool(parameter.nameHash, animatorState.BoolStateMap[parameter.nameHash]);
+                case EPropertyType.Bool:
+                case EPropertyType.Trigger:
+                    CharacterAnimator.SetBool(AnimPropertyState.AnimPropertyHash, AnimPropertyState.BoolValue);
                     break;
-                case AnimatorControllerParameterType.Trigger:
-                    if (animatorState.BoolStateMap[parameter.nameHash]) CharacterAnimator.SetTrigger(parameter.nameHash);
-                    else                                                CharacterAnimator.ResetTrigger(parameter.nameHash);
+                case EPropertyType.Int:
+                    CharacterAnimator.SetInteger(AnimPropertyState.AnimPropertyHash, AnimPropertyState.IntValue);
                     break;
-                case AnimatorControllerParameterType.Int:
-                    CharacterAnimator.SetInteger(parameter.nameHash, animatorState.IntStateMap[parameter.nameHash]);
-                    break;
-                case AnimatorControllerParameterType.Float:
-                    CharacterAnimator.SetFloat(parameter.nameHash, animatorState.FloatStateMap[parameter.nameHash]);
+                case EPropertyType.Float:
+                    CharacterAnimator.SetFloat(AnimPropertyState.AnimPropertyHash, AnimPropertyState.FloatValue);
                     break;
             }
         }
+        BufferedButtonInputs = animatorState.BufferedButtonInputs;
     }
     #endregion override methods
 
@@ -174,7 +193,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         return CharacterAnimator.GetBool(Id);
     }
 
-    public int GetIneger(int Id)
+    public int GetInteger(int Id)
     {
         return CharacterAnimator.GetInteger(Id);
     }
@@ -195,10 +214,56 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     {
         CharacterAnimator.Update(0);
     }
+    
+    #region buffered trigger methods
 
-    private struct FPropertyState
+    public void StartTriggerBuffer(int AnimationHash, int FramesToBuffer = 0)
+    {
+        SetTrigger(AnimationHash);
+        if (FramesToBuffer <= 0) return;
+        
+        LinkedListNode<FBufferedInput> CurrentNode = BufferedButtonInputs.First;
+        // We will remove from our buffered input list if it is already being buffered
+        while (CurrentNode != null)
+        {
+            if (CurrentNode.Value.AnimationId == AnimationHash)
+            {
+                BufferedButtonInputs.Remove(CurrentNode);
+                break;
+            }
+            CurrentNode = CurrentNode.Next;
+        }
+        //Add our Buffered input to our buffer list
+        BufferedButtonInputs.AddLast(new FBufferedInput()
+        {
+            AnimationId = AnimationHash,
+            BufferEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToBuffer,
+        });
+    }
+
+    private void UpdateTriggerBuffers()
+    {
+        LinkedListNode<FBufferedInput> CurrentNode = BufferedButtonInputs.First;
+        while (CurrentNode != null && CurrentNode.Value.BufferEndFrame <= EHGameInstance.Instance.GameState.CurrentFrame)
+        {
+            ResetTrigger(CurrentNode.Value.AnimationId);
+            if (CurrentNode.Next != null)
+            {
+                CurrentNode = CurrentNode.Next;
+                BufferedButtonInputs.Remove(CurrentNode.Previous);
+            }
+            else
+            {
+                BufferedButtonInputs.Remove(CurrentNode);
+                CurrentNode = null;
+            }
+        }
+    }
+    #endregion buffered trigger methods
+    private struct FAnimatorPropertyState
     {
         public EPropertyType PropertyType;
+        public int AnimPropertyHash;
         public float FloatValue;
         public int IntValue;
         public bool BoolValue;

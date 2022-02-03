@@ -20,7 +20,7 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
 
     #region enums
     // NOTE: May need to think of a way to add additional movement states for specific characters
-    public enum EMovementState : int
+    public enum EMovementState
     {
         Walking = 0x00,
         BackWalk = 0x01,
@@ -56,11 +56,11 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     public bool AnimCanChangeDirections;
 
     [SerializeField]
-    private EHMovementState characterMovementState = new EHMovementState();
-    public bool IsFacingLeft { get { return characterMovementState.IsFacingLeft; } set { characterMovementState.IsFacingLeft = value; } }
-    private FVector2Int PlayerInput { get { return characterMovementState.PlayerInput; }set { characterMovementState.PlayerInput = value; } }
-    private byte CurrentDoubleJumpCount { get { return characterMovementState.CurrentDoubleJumpCount;} set { characterMovementState.CurrentDoubleJumpCount = value; } }
-    private byte AirDashCount { get { return characterMovementState.AirDashCount;} set { characterMovementState.AirDashCount = value;} }
+    private EHMovementState MovementStateHolder = new EHMovementState();
+    public bool IsFacingLeft { get { return MovementStateHolder.IsFacingLeft; } set { MovementStateHolder.IsFacingLeft = value; } }
+    private FVector2Int PlayerInput { get { return MovementStateHolder.PlayerInput; }set { MovementStateHolder.PlayerInput = value; } }
+    private byte CurrentDoubleJumpCount { get { return MovementStateHolder.CurrentDoubleJumpCount;} set { MovementStateHolder.CurrentDoubleJumpCount = value; } }
+    private byte AirDashCount { get { return MovementStateHolder.AirDashCount;} set { MovementStateHolder.AirDashCount = value;} }
 
     [Header("Ground Movement")]
     [SerializeField]
@@ -127,12 +127,12 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
     public EHStateHolder SaveStateHolder()
     {
-        return characterMovementState;
+        return MovementStateHolder;
     }
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
-        characterMovementState = (EHMovementState)ReloadedState;
+        MovementStateHolder = (EHMovementState)ReloadedState;
     }
     #endregion override methods
 
@@ -187,6 +187,11 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     {
         if (IsInAir) ++CurrentDoubleJumpCount;
         CachedPhysics.Velocity = new FVector2(CachedPhysics.Velocity.X, JumpVelocity);
+    }
+
+    public void OnStandingBackDash()
+    {
+        SetAdjustedDirectionalVelocity(new FVector2(-MaxBackDashSpeed, 0));
     }
 
     public void OnAirDashForward()
