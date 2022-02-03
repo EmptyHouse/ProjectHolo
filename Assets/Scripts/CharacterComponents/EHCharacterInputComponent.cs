@@ -112,16 +112,16 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent
             PerformDirectionalInputEvent(DirectionInputEventId);
         }
     }
-
+    
     protected virtual bool PerformDirectionalInputEvent(byte DirectionalInputEvent)
     {
         switch (DirectionalInputEvent)
         {
             case DoubleForwardEvent:
-                AssociatedCharacter.MovementComponent.AttemptDash(false);
+                AssociatedCharacter.MovementComponent.AttemptDash(false, BufferedInputFrames);
                 return true;
             case DoubleBackEvent:
-                AssociatedCharacter.MovementComponent.AttemptDash(true);
+                AssociatedCharacter.MovementComponent.AttemptDash(true, BufferedInputFrames);
                 return true;
             case DoubleDownEvent:
                 AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_DoubleD, BufferedInputFrames);

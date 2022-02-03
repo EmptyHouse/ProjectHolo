@@ -217,10 +217,10 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
         return CurrentDoubleJumpCount < MaxDoubleJumps;
     }
     
-    public void AttemptDash(bool IsBackDash)
+    public void AttemptDash(bool IsBackDash, int DashBuffer)
     {
         if (IsInAir && AirDashCount >= MaxAirDashes) return;
-        AssociatedCharacter.CharacterAnimator.SetTrigger(IsBackDash ? Anim_DashBackward : Anim_DashForward);
+        AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(IsBackDash ? Anim_DashBackward : Anim_DashForward, DashBuffer);
     }
 
     public void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)
