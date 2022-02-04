@@ -55,6 +55,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
             SerializationManager.Initialize();
         }
 
+        public override void PauseGame()
+        {
+            // Don't allow pausing during networked games
+        }
+
         public override T InstantiateActor<T>(T Actor, FVector2 Position)
         {
             T NewActor = base.InstantiateActor(Actor, Position);

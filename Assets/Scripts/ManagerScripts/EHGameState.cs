@@ -1,12 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 /// <summary>
 /// Imiportant information to store about the game's current state willl be stored here
 /// </summary>
 public class EHGameState : MonoBehaviour, ISerializable
 {
-    public class EHGameStateStateHolder : EHStateHolder
+    public UnityAction<EMatchState, EMatchState> OnCurrentGameStateChanged; // Event with (NewState, OldState)
+    
+    private class EHGameStateStateHolder : EHStateHolder
     {
         public ushort CurrentFrame;
         public EMatchState CurrentMatchState;
@@ -18,6 +21,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         Intro, //Character Intros Are Playing - player input is only needed as an event to skip intros
         GameStart, //Game Start Card
         InMatch, //Players have control of the game - Player Input Matters
+        GamePaused, // Should only be allowed to transition to this state if players are in a local match
         EndRound, // Round has ended
         VictoryScreen, // Victory Screen
     }
@@ -29,12 +33,8 @@ public class EHGameState : MonoBehaviour, ISerializable
     private EHGameStateStateHolder gameStateHolder = new EHGameStateStateHolder();
     public List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
     public List<EHBaseController> PlayerControllers = new List<EHBaseController>();
-    public ushort TicksRemaining 
-    { get
-        {
-            return (ushort)(TotalTicksForMatch - CurrentFrame);
-        }
-    }
+    public ushort TicksRemaining { get { return (ushort)(TotalTicksForMatch - CurrentFrame); } }
+    
     public ushort CurrentFrame { get { return gameStateHolder.CurrentFrame; } private set { gameStateHolder.CurrentFrame = value; } }
     public ushort TotalTicksForMatch { get; private set; } = TotalSecondsInMatch * TicksPerSecond;
     public int TotalRoundsToWin { get; private set; } = 3;
@@ -42,6 +42,7 @@ public class EHGameState : MonoBehaviour, ISerializable
 
     public virtual void InitializeGameState()
     {
+        CurrentGameState = EMatchState.InMatch;
     }
 
     #region override methods

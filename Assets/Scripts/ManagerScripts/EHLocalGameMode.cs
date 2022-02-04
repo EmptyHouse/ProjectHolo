@@ -48,8 +48,11 @@ public class EHLocalGameMode : EHBaseGameMode
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
-        UpdateControllerInputs();
-        UpdateGameFrame();
+        if (EHGameInstance.Instance.GameState.CurrentGameState == EHGameState.EMatchState.InMatch)
+        {
+            UpdateControllerInputs();
+            UpdateGameFrame();
+        }
     }
 
     public void UpdateGameFrame()
@@ -95,7 +98,7 @@ public class EHLocalGameMode : EHBaseGameMode
         Debug_GameSerializationManager.Initialize();
     }
 
-    public void LoadFromMatchConfig(EHMatchConfig gameConfig)
+    private void LoadFromMatchConfig(EHMatchConfig gameConfig)
     {
         EHSpawnPoint[] SpawnPoints = FindObjectsOfType<EHSpawnPoint>();
         EHCameraSpawnPoint CameraSpawnPoint = FindObjectOfType<EHCameraSpawnPoint>();
@@ -125,6 +128,19 @@ public class EHLocalGameMode : EHBaseGameMode
             }
         }
         InstantiateActor(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
+    }
+
+    public virtual void PauseGame()
+    {
+        switch (EHGameInstance.Instance.GameState.CurrentGameState)
+        {
+            case EHGameState.EMatchState.InMatch:
+                EHGameInstance.Instance.GameState.SetGameState(EHGameState.EMatchState.GamePaused);
+                return;
+            case EHGameState.EMatchState.GamePaused:
+                EHGameInstance.Instance.GameState.SetGameState(EHGameState.EMatchState.InMatch);
+                return;
+        }
     }
 
     #region override methods

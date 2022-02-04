@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,7 +16,7 @@ public class EHPlayerController : EHBaseController
     // Important for rollback to so that we have a buffer between inputs
     private const int BUTTON_INPUT_DELAY = 3;
 
-    public const float JoystickThreshold = .45f;
+    private const float JoystickThreshold = .45f;
     private PlayerInput InGamePlayerInput;
     protected byte PlayerNum = 1;
 
@@ -29,6 +30,7 @@ public class EHPlayerController : EHBaseController
         InGamePlayerInput = GetComponent<PlayerInput>();
         InitializePlayerInputs();
     }
+
     #endregion monobehaviour methods
 
     #region override methods
@@ -74,6 +76,7 @@ public class EHPlayerController : EHBaseController
         InputAction SpecialAction = InGamePlayerInput.actions["Special"];
         SpecialAction.started += OnSpecialAction;
         SpecialAction.canceled += OnSpecialAction;
+        InGamePlayerInput.actions["Pause"].started += OnGamePaused;
 
         // Movement seems unreliable when using events. Instead we will poll it
         MoveAction = InGamePlayerInput.actions["Move"];
@@ -108,6 +111,11 @@ public class EHPlayerController : EHBaseController
         }
         UpdateCachedInput(EButtonInput.Up, AxisVal > 0);
         UpdateCachedInput(EButtonInput.Down, AxisVal < 0);
+    }
+
+    private void OnGamePaused(CallbackContext Context)
+    {
+        ((EHLocalGameMode)EHGameInstance.Instance.GameMode).PauseGame();
     }
     #endregion input action events
 }
