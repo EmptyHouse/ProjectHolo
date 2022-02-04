@@ -5,7 +5,7 @@ using EmptyHouseGames.ProjectHolo;
 public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISerializable
 {
     #region classes
-    private class EHMovementState : EHStateHolder
+    private class EHMovementStateHolder : EHStateHolder
     {
         // Whether or not our character facing left
         public bool IsFacingLeft;
@@ -56,7 +56,7 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     public bool AnimCanChangeDirections;
 
     [SerializeField]
-    private EHMovementState MovementStateHolder = new EHMovementState();
+    private EHMovementStateHolder MovementStateHolder = new EHMovementStateHolder();
     public bool IsFacingLeft { get { return MovementStateHolder.IsFacingLeft; } set { MovementStateHolder.IsFacingLeft = value; } }
     private FVector2Int PlayerInput { get { return MovementStateHolder.PlayerInput; }set { MovementStateHolder.PlayerInput = value; } }
     private byte CurrentDoubleJumpCount { get { return MovementStateHolder.CurrentDoubleJumpCount;} set { MovementStateHolder.CurrentDoubleJumpCount = value; } }
@@ -132,7 +132,7 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
-        MovementStateHolder = (EHMovementState)ReloadedState;
+        MovementStateHolder = (EHMovementStateHolder)ReloadedState;
     }
     #endregion override methods
 
