@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.Serialization;
 
 public class EHBoxCollider2D : MonoBehaviour, ISerializable
 {
@@ -19,11 +20,11 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
         [HideInInspector]
         public FRect2D PreviousRect;
     }
-    [SerializeField]
-    private EHBoxColliderState boxColliderState = new EHBoxColliderState();
+    [FormerlySerializedAs("boxColliderState")] [SerializeField]
+    private EHBoxColliderState BoxColliderStateHolder = new EHBoxColliderState();
 
-    public FRect2D BoxRect { get { return boxColliderState.BoxRect; } set { boxColliderState.BoxRect = value; }}
-    public FRect2D PreviousRect { get { return boxColliderState.PreviousRect; } set { boxColliderState.PreviousRect = value; } }
+    public FRect2D BoxRect { get { return BoxColliderStateHolder.BoxRect; } set { BoxColliderStateHolder.BoxRect = value; }}
+    public FRect2D PreviousRect { get { return BoxColliderStateHolder.PreviousRect; } set { BoxColliderStateHolder.PreviousRect = value; } }
     // NOTE: This needs to be saved and loaded to our StateHolder
     public FVector2 ColliderSize = FVector2.One;
     public FVector2 ColliderPosition = FVector2.Zero;
@@ -104,7 +105,7 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
         };
     }
 
-    public bool IsIntersetingCollider(EHBoxCollider2D OtherCollider)
+    public bool IsIntersectingCollider(EHBoxCollider2D OtherCollider)
     {
         return OtherCollider.PhysicsSweepRect.IsOverlappingRect(this.PhysicsSweepRect);
     }
@@ -112,17 +113,17 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     #region override methods
     public EHStateHolder SaveStateHolder()
     {
-        return boxColliderState;
+        return BoxColliderStateHolder;
     }
 
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
-        boxColliderState = (EHBoxColliderState)ReloadState;
+        BoxColliderStateHolder = (EHBoxColliderState)ReloadState;
     }
     #endregion override methods
 
     #region Debug Methods
-    public void DebugDrawBox2D()
+    private void DebugDrawBox2D()
     {
         if (!Application.isPlaying)
         {

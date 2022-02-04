@@ -138,9 +138,9 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
 
     private void UpdateMovement()
     {
-        if (IsInAir != (CachedPhysics.Velocity.Y != 0))
+        if (IsInAir != (GetActorPosition().Y > 0f))
         {
-            IsInAir = CachedPhysics.Velocity.Y != 0;
+            IsInAir = GetActorPosition().Y > 0f;
             if (!IsInAir)
             {
                 CurrentDoubleJumpCount = 0;
@@ -197,11 +197,13 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     public void OnAirDashForward()
     {
         SetAdjustedDirectionalVelocity(new FVector2(MaxAirDashspeed, 0));
+        ++AirDashCount;
     }
     
     public void OnAirDashBack()
     {
         SetAdjustedDirectionalVelocity(new FVector2(-MaxBackAirDashspeed, 0));
+        ++AirDashCount;
     }
     #endregion animation events
 

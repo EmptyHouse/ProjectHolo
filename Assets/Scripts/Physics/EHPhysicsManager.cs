@@ -52,7 +52,7 @@ public class EHPhysicsManager : EHBaseGameManager
     /// <param name="Collider2"></param>
     public void CalculateColliderSweeps(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
     {
-        if (Collider1.IsIntersetingCollider(Collider2))
+        if (Collider1.IsIntersectingCollider(Collider2))
         {
             if (Collider1.CachedPhysics && Collider2.CachedPhysics)
             {
