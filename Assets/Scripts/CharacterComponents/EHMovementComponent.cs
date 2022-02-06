@@ -1,5 +1,6 @@
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using Photon.Realtime;
 using UnityEngine.Serialization;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
@@ -10,8 +11,6 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     {
         // Whether or not our character facing left
         public bool IsFacingLeft;
-        // Does this need to be serialized?
-        public FVector2Int PlayerInput;
         // The number of times our character has double jumped
         public byte CurrentDoubleJumpCount;
         // Number of dashes that we have performed in the air
@@ -59,7 +58,10 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     [SerializeField]
     private EHMovementStateHolder MovementStateHolder = new EHMovementStateHolder();
     public bool IsFacingLeft { get { return MovementStateHolder.IsFacingLeft; } set { MovementStateHolder.IsFacingLeft = value; } }
-    private FVector2Int PlayerInput { get { return MovementStateHolder.PlayerInput; }set { MovementStateHolder.PlayerInput = value; } }
+    // Adjusted directional input that the player is currently holding. Sets the x value based on the character's direction
+    private FVector2Int PlayerInput;
+    // The raw direction that the player is currently holding down
+    private FVector2Int RawPlayerInput;
     private byte CurrentDoubleJumpCount { get { return MovementStateHolder.CurrentDoubleJumpCount;} set { MovementStateHolder.CurrentDoubleJumpCount = value; } }
     private byte AirDashCount { get { return MovementStateHolder.AirDashCount;} set { MovementStateHolder.AirDashCount = value;} }
 
@@ -110,14 +112,13 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
 
     private void OnValidate()
     {
-        if (!Application.isPlaying)
+        if (Application.isPlaying) return;
+        
+        if (CachedPhysics == null)
         {
-            if (CachedPhysics == null)
-            {
-                CachedPhysics = GetComponent<EHPhysics2D>();
-            }
-            AdjustGravityBasedOnJumpValues();
+            CachedPhysics = GetComponent<EHPhysics2D>();
         }
+        AdjustGravityBasedOnJumpValues();
     }
     #endregion monobehaviour methods
     
@@ -161,26 +162,24 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
             CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
         }
         EHDebugUI.Instance.PrintMessage("PlayerSpeed: " + CachedPhysics.Velocity.X);
-
-        
         AssociatedCharacter.CharacterAnimator.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
     }
 
     private void SetPlayerInput()
     {
-        int HorizontalInput = AssociatedCharacter.CharacterController.GetHorizontalAxis() * (IsFacingLeft ? -1 : 1);
-        int VerticalInput = AssociatedCharacter.CharacterController.GetVerticalAxis();
-        if (PlayerInput.X != HorizontalInput)
+        RawPlayerInput.X = AssociatedCharacter.CharacterController.GetHorizontalAxis();
+        RawPlayerInput.Y = AssociatedCharacter.CharacterController.GetVerticalAxis();
+        int AdjustedHorizontalInput = RawPlayerInput.X * (IsFacingLeft ? -1 : 1);
+        if (PlayerInput.X != AdjustedHorizontalInput)
         {
-            PlayerInput = new FVector2Int(HorizontalInput, PlayerInput.Y);
-            AssociatedCharacter.CharacterAnimator.SetInteger(Anim_HorizontalInput, HorizontalInput);
+            PlayerInput.X = AdjustedHorizontalInput;
+            AssociatedCharacter.CharacterAnimator.SetInteger(Anim_HorizontalInput, AdjustedHorizontalInput);
         }
-
-        if (PlayerInput.Y == VerticalInput) return;
+        if (PlayerInput.Y == RawPlayerInput.Y) return;
         
-        PlayerInput = new FVector2Int(PlayerInput.X, VerticalInput);
-        AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, VerticalInput);
-        if (VerticalInput > 0 && CanDoubleJump())
+        PlayerInput.Y = RawPlayerInput.Y;
+        AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, PlayerInput.Y);
+        if (PlayerInput.Y > 0 && CanDoubleJump())
             AssociatedCharacter.CharacterAnimator.SetTrigger(Anim_Jump);
         else
             AssociatedCharacter.CharacterAnimator.ResetTrigger(Anim_Jump);
@@ -190,7 +189,22 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     public void OnJump()
     {
         if (IsInAir) ++CurrentDoubleJumpCount;
-        CachedPhysics.Velocity = new FVector2(PlayerInput.X * HorizontalJumpSpeed, JumpVelocity);
+        float JumpHorizontalSpeed = RawPlayerInput.X * HorizontalJumpSpeed;
+        if (RawPlayerInput.X != 0)
+        {
+            float InputDirectionSign = Mathf.Sign(RawPlayerInput.X);
+            // If our current speed is faster than our default jump horizontal speed we will retain momentum instead
+            if (InputDirectionSign * CachedPhysics.Velocity.X > InputDirectionSign * JumpHorizontalSpeed)
+            {
+                JumpHorizontalSpeed = CachedPhysics.Velocity.X;
+            }
+        }
+        CachedPhysics.Velocity = new FVector2(JumpHorizontalSpeed, JumpVelocity);
+    }
+
+    public virtual void OnStandingForwardDash()
+    {
+        SetAdjustedDirectionalVelocity(new FVector2(MaxDashSpeed, 0));
     }
 
     public void OnStandingBackDash()
