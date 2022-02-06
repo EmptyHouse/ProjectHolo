@@ -1,279 +1,282 @@
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
-using Photon.Realtime;
 using UnityEngine.Serialization;
 
-[RequireComponent(typeof(EHPlayableCharacter))]
-public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISerializable
+namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    #region classes
-    private class EHMovementStateHolder : EHStateHolder
+    [RequireComponent(typeof(EHPlayableCharacter))]
+    public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISerializable
     {
-        // Whether or not our character facing left
-        public bool IsFacingLeft;
-        // The number of times our character has double jumped
-        public byte CurrentDoubleJumpCount;
-        // Number of dashes that we have performed in the air
-        public byte AirDashCount;
-    }
-    #endregion classes
-
-    #region enums
-    // NOTE: May need to think of a way to add additional movement states for specific characters
-    public enum EMovementState
-    {
-        Walking = 0x00,
-        BackWalk = 0x01,
-        DashForward = 0x02,
-        DashBack = 0x03,
-        AirDashForward = 0x04,
-        AirDashBack = 0x05,
-    }
-    #endregion enums
-
-    #region const values
-    // Animator controller values
-    private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
-    private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
-    private readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
-    private readonly int Anim_Jump = Animator.StringToHash("Jump");
-    private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
-    private readonly int Anim_DashForward = Animator.StringToHash("DashF");
-    private readonly int Anim_DashBackward = Animator.StringToHash("DashB");
-    #endregion const values
-
-
-    [HideInInspector]
-    // Indicates the desired horizontal speed of our character
-    public float AnimHorizontalSpeed = 0;
-    [HideInInspector]
-    // Indicates the desired Vertical speed of our character
-    public float AnimVerticalSpeed = 0;
-    [HideInInspector]
-    public EMovementState AnimMovementState;
-    // Indicates whether or not we are in a state that allows us to change directions
-    [HideInInspector]
-    public bool AnimCanChangeDirections;
-
-    [SerializeField]
-    private EHMovementStateHolder MovementStateHolder = new EHMovementStateHolder();
-    public bool IsFacingLeft { get { return MovementStateHolder.IsFacingLeft; } set { MovementStateHolder.IsFacingLeft = value; } }
-    // Adjusted directional input that the player is currently holding. Sets the x value based on the character's direction
-    private FVector2Int PlayerInput;
-    // The raw direction that the player is currently holding down
-    private FVector2Int RawPlayerInput;
-    private byte CurrentDoubleJumpCount { get { return MovementStateHolder.CurrentDoubleJumpCount;} set { MovementStateHolder.CurrentDoubleJumpCount = value; } }
-    private byte AirDashCount { get { return MovementStateHolder.AirDashCount;} set { MovementStateHolder.AirDashCount = value;} }
-
-    [Header("Ground Movement")]
-    [SerializeField]
-    protected float MaxWalkSpeed = 5;
-    [SerializeField]
-    protected float MaxBackWalkSpeed = 3;
-    [SerializeField]
-    protected float MaxDashSpeed = 10;
-    [SerializeField]
-    protected float MaxBackDashSpeed = 8;
-
-    [FormerlySerializedAs("MaxAirDashspeed")]
-    [Header("Air Movement")]
-    [SerializeField]
-    protected float MaxAirDashSpeed = 10;
-    [FormerlySerializedAs("MaxBackAirDashspeed")] [SerializeField]
-    protected float MaxBackAirDashSpeed = 8;
-    [SerializeField]
-    protected byte MaxAirDashes = 1;
-
-    [Header("Jump Variables")]
-    [SerializeField]
-    protected float JumpHeight = 1;
-    [SerializeField]
-    protected float JumpApexTime = 1;
-    [SerializeField] 
-    protected float HorizontalJumpSpeed = 5f;
-    [SerializeField, HideInInspector]
-    private float JumpVelocity = 1f;
-    [SerializeField, HideInInspector]
-    private float JumpAcceleration = 1f;
-    [SerializeField]
-    protected byte MaxDoubleJumps = 1;
-
-    public float HorizontalAcceleration = 25f;
-
-    private EHPhysics2D CachedPhysics;
-    private bool IsInAir;
-
-    #region monobehaviour methods
-    private void Start()
-    {
-        CachedPhysics = AssociatedCharacter.CharacterPhysics;
-        SetIsFacingLeft(IsFacingLeft, true);
-    }
-
-    private void OnValidate()
-    {
-        if (Application.isPlaying) return;
-        
-        if (CachedPhysics == null)
+        #region classes
+        private class EHMovementStateHolder : EHStateHolder
         {
-            CachedPhysics = GetComponent<EHPhysics2D>();
+            // Whether or not our character facing left
+            public bool IsFacingLeft;
+            // The number of times our character has double jumped
+            public byte CurrentDoubleJumpCount;
+            // Number of dashes that we have performed in the air
+            public byte AirDashCount;
         }
-        AdjustGravityBasedOnJumpValues();
-    }
-    #endregion monobehaviour methods
-    
-    #region override methods
-    public void Tick()
-    {
-        SetPlayerInput();
-        UpdateMovement();
-    }
+        #endregion classes
 
-    MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
-    public EHStateHolder SaveStateHolder()
-    {
-        return MovementStateHolder;
-    }
-
-    public void LoadStateHolder(EHStateHolder ReloadedState)
-    {
-        MovementStateHolder = (EHMovementStateHolder)ReloadedState;
-    }
-    #endregion override methods
-
-    private void UpdateMovement()
-    {
-        if (IsInAir != (GetActorPosition().Y > 0f))
+        #region enums
+        // NOTE: May need to think of a way to add additional movement states for specific characters
+        public enum EMovementState
         {
-            IsInAir = GetActorPosition().Y > 0f;
-            if (!IsInAir)
+            Walking = 0x00,
+            BackWalk = 0x01,
+            DashForward = 0x02,
+            DashBack = 0x03,
+            AirDashForward = 0x04,
+            AirDashBack = 0x05,
+        }
+        #endregion enums
+
+        #region const values
+        // Animator controller values
+        private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
+        private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
+        private readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
+        private readonly int Anim_Jump = Animator.StringToHash("Jump");
+        private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
+        private readonly int Anim_DashForward = Animator.StringToHash("DashF");
+        private readonly int Anim_DashBackward = Animator.StringToHash("DashB");
+        #endregion const values
+
+
+        [HideInInspector]
+        // Indicates the desired horizontal speed of our character
+        public float AnimHorizontalSpeed = 0;
+        [HideInInspector]
+        // Indicates the desired Vertical speed of our character
+        public float AnimVerticalSpeed = 0;
+        [HideInInspector]
+        public EMovementState AnimMovementState;
+        // Indicates whether or not we are in a state that allows us to change directions
+        [HideInInspector]
+        public bool AnimCanChangeDirections;
+
+        [SerializeField]
+        private EHMovementStateHolder MovementStateHolder = new EHMovementStateHolder();
+        public bool IsFacingLeft { get { return MovementStateHolder.IsFacingLeft; } set { MovementStateHolder.IsFacingLeft = value; } }
+        // Adjusted directional input that the player is currently holding. Sets the x value based on the character's direction
+        private FVector2Int PlayerInput;
+        // The raw direction that the player is currently holding down
+        private FVector2Int RawPlayerInput;
+        private byte CurrentDoubleJumpCount { get { return MovementStateHolder.CurrentDoubleJumpCount;} set { MovementStateHolder.CurrentDoubleJumpCount = value; } }
+        private byte AirDashCount { get { return MovementStateHolder.AirDashCount;} set { MovementStateHolder.AirDashCount = value;} }
+
+        [Header("Ground Movement")]
+        [SerializeField]
+        protected float MaxWalkSpeed = 5;
+        [SerializeField]
+        protected float MaxBackWalkSpeed = 3;
+        [SerializeField]
+        protected float MaxDashSpeed = 10;
+        [SerializeField]
+        protected float MaxBackDashSpeed = 8;
+
+        [FormerlySerializedAs("MaxAirDashspeed")]
+        [Header("Air Movement")]
+        [SerializeField]
+        protected float MaxAirDashSpeed = 10;
+        [FormerlySerializedAs("MaxBackAirDashspeed")] [SerializeField]
+        protected float MaxBackAirDashSpeed = 8;
+        [SerializeField]
+        protected byte MaxAirDashes = 1;
+
+        [Header("Jump Variables")]
+        [SerializeField]
+        protected float JumpHeight = 1;
+        [SerializeField]
+        protected float JumpApexTime = 1;
+        [SerializeField] 
+        protected float HorizontalJumpSpeed = 5f;
+        [SerializeField, HideInInspector]
+        private float JumpVelocity = 1f;
+        [SerializeField, HideInInspector]
+        private float JumpAcceleration = 1f;
+        [SerializeField]
+        protected byte MaxDoubleJumps = 1;
+
+        public float HorizontalAcceleration = 25f;
+
+        private EHPhysics2D CachedPhysics;
+        private bool IsInAir;
+
+        #region monobehaviour methods
+        private void Start()
+        {
+            CachedPhysics = AssociatedCharacter.CharacterPhysics;
+            SetIsFacingLeft(IsFacingLeft, true);
+        }
+
+        private void OnValidate()
+        {
+            if (Application.isPlaying) return;
+            
+            if (CachedPhysics == null)
             {
-                CurrentDoubleJumpCount = 0;
-                AirDashCount = 0;
+                CachedPhysics = GetComponent<EHPhysics2D>();
             }
-            AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
+            AdjustGravityBasedOnJumpValues();
         }
-
-        // May need to revisit this to figure out a better way to update movement
-        if (!IsInAir || AnimMovementState != EMovementState.Walking)
-        {
-            float XVelocity = CachedPhysics.Velocity.X;
-            XVelocity = Mathf.MoveTowards(XVelocity, GetGoalSpeedFromMovementState() * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
-            CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
-        }
-        EHDebugUI.Instance.PrintMessage("PlayerSpeed: " + CachedPhysics.Velocity.X);
-        AssociatedCharacter.CharacterAnimator.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
-    }
-
-    private void SetPlayerInput()
-    {
-        RawPlayerInput.X = AssociatedCharacter.CharacterController.GetHorizontalAxis();
-        RawPlayerInput.Y = AssociatedCharacter.CharacterController.GetVerticalAxis();
-        int AdjustedHorizontalInput = RawPlayerInput.X * (IsFacingLeft ? -1 : 1);
-        if (PlayerInput.X != AdjustedHorizontalInput)
-        {
-            PlayerInput.X = AdjustedHorizontalInput;
-            AssociatedCharacter.CharacterAnimator.SetInteger(Anim_HorizontalInput, AdjustedHorizontalInput);
-        }
-        if (PlayerInput.Y == RawPlayerInput.Y) return;
+        #endregion monobehaviour methods
         
-        PlayerInput.Y = RawPlayerInput.Y;
-        AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, PlayerInput.Y);
-        if (PlayerInput.Y > 0 && CanDoubleJump())
-            AssociatedCharacter.CharacterAnimator.SetTrigger(Anim_Jump);
-        else
-            AssociatedCharacter.CharacterAnimator.ResetTrigger(Anim_Jump);
-    }
-
-    #region animation events
-    public void OnJump()
-    {
-        if (IsInAir) ++CurrentDoubleJumpCount;
-        float JumpHorizontalSpeed = RawPlayerInput.X * HorizontalJumpSpeed;
-        if (RawPlayerInput.X != 0)
+        #region override methods
+        public void Tick()
         {
-            float InputDirectionSign = Mathf.Sign(RawPlayerInput.X);
-            // If our current speed is faster than our default jump horizontal speed we will retain momentum instead
-            if (InputDirectionSign * CachedPhysics.Velocity.X > InputDirectionSign * JumpHorizontalSpeed)
+            SetPlayerInput();
+            UpdateMovement();
+        }
+
+        MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
+        public EHStateHolder SaveStateHolder()
+        {
+            return MovementStateHolder;
+        }
+
+        public void LoadStateHolder(EHStateHolder ReloadedState)
+        {
+            MovementStateHolder = (EHMovementStateHolder)ReloadedState;
+        }
+        #endregion override methods
+
+        private void UpdateMovement()
+        {
+            if (IsInAir != (GetActorPosition().Y > 0f))
             {
-                JumpHorizontalSpeed = CachedPhysics.Velocity.X;
+                IsInAir = GetActorPosition().Y > 0f;
+                if (!IsInAir)
+                {
+                    CurrentDoubleJumpCount = 0;
+                    AirDashCount = 0;
+                }
+                AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
             }
+
+            // May need to revisit this to figure out a better way to update movement
+            if (!IsInAir || AnimMovementState != EMovementState.Walking)
+            {
+                float XVelocity = CachedPhysics.Velocity.X;
+                XVelocity = Mathf.MoveTowards(XVelocity, GetGoalSpeedFromMovementState() * AnimHorizontalSpeed * (IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
+                CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
+            }
+            EHDebugUI.Instance.PrintMessage("PlayerSpeed: " + CachedPhysics.Velocity.X);
+            AssociatedCharacter.CharacterAnimator.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
         }
-        CachedPhysics.Velocity = new FVector2(JumpHorizontalSpeed, JumpVelocity);
-    }
 
-    public virtual void OnStandingForwardDash()
-    {
-        SetAdjustedDirectionalVelocity(new FVector2(MaxDashSpeed, 0));
-    }
+        private void SetPlayerInput()
+        {
+            RawPlayerInput.X = AssociatedCharacter.CharacterController.GetHorizontalAxis();
+            RawPlayerInput.Y = AssociatedCharacter.CharacterController.GetVerticalAxis();
+            int AdjustedHorizontalInput = RawPlayerInput.X * (IsFacingLeft ? -1 : 1);
+            if (PlayerInput.X != AdjustedHorizontalInput)
+            {
+                PlayerInput.X = AdjustedHorizontalInput;
+                AssociatedCharacter.CharacterAnimator.SetInteger(Anim_HorizontalInput, AdjustedHorizontalInput);
+            }
+            if (PlayerInput.Y == RawPlayerInput.Y) return;
+            
+            PlayerInput.Y = RawPlayerInput.Y;
+            AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, PlayerInput.Y);
+            if (PlayerInput.Y > 0 && CanDoubleJump())
+                AssociatedCharacter.CharacterAnimator.SetTrigger(Anim_Jump);
+            else
+                AssociatedCharacter.CharacterAnimator.ResetTrigger(Anim_Jump);
+        }
 
-    public void OnStandingBackDash()
-    {
-        SetAdjustedDirectionalVelocity(new FVector2(-MaxBackDashSpeed, 0));
-    }
+        #region animation events
+        public void OnJump()
+        {
+            if (IsInAir) ++CurrentDoubleJumpCount;
+            float JumpHorizontalSpeed = RawPlayerInput.X * HorizontalJumpSpeed;
+            if (RawPlayerInput.X != 0)
+            {
+                float InputDirectionSign = Mathf.Sign(RawPlayerInput.X);
+                // If our current speed is faster than our default jump horizontal speed we will retain momentum instead
+                if (InputDirectionSign * CachedPhysics.Velocity.X > InputDirectionSign * JumpHorizontalSpeed)
+                {
+                    JumpHorizontalSpeed = CachedPhysics.Velocity.X;
+                }
+            }
+            CachedPhysics.Velocity = new FVector2(JumpHorizontalSpeed, JumpVelocity);
+        }
 
-    public void OnAirDashForward()
-    {
-        SetAdjustedDirectionalVelocity(new FVector2(MaxAirDashSpeed, 0));
-        ++AirDashCount;
-    }
-    
-    public void OnAirDashBack()
-    {
-        SetAdjustedDirectionalVelocity(new FVector2(-MaxBackAirDashSpeed, 0));
-        ++AirDashCount;
-    }
-    #endregion animation events
+        public virtual void OnStandingForwardDash()
+        {
+            SetAdjustedDirectionalVelocity(new FVector2(MaxDashSpeed, 0));
+        }
 
-    private void SetAdjustedDirectionalVelocity(FVector2 DesiredVelocity)
-    {
-        DesiredVelocity.X = (IsFacingLeft ? -1 : 1) * DesiredVelocity.X;
-        CachedPhysics.Velocity = DesiredVelocity;
-    }
+        public void OnStandingBackDash()
+        {
+            SetAdjustedDirectionalVelocity(new FVector2(-MaxBackDashSpeed, 0));
+        }
 
-    private bool CanDoubleJump()
-    {
-        if (!IsInAir) return false;
-        return CurrentDoubleJumpCount < MaxDoubleJumps;
-    }
-    
-    public void AttemptDash(bool IsBackDash, int DashBuffer)
-    {
-        if (IsInAir && AirDashCount >= MaxAirDashes) return;
-        AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(IsBackDash ? Anim_DashBackward : Anim_DashForward, DashBuffer);
-    }
-
-    public void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)
-    {
-        if (!ChangeImmediately && !AnimCanChangeDirections) return;
+        public void OnAirDashForward()
+        {
+            SetAdjustedDirectionalVelocity(new FVector2(MaxAirDashSpeed, 0));
+            ++AirDashCount;
+        }
         
-        this.IsFacingLeft = IsFacingLeft;
-        FVector2 LocalScale = GetActorLocalScale();
-        SetActorLocalScale(new FVector2(Mathf.Abs(LocalScale.X) * (IsFacingLeft ? -1 : 1), LocalScale.Y));
-    }
-
-    private void AdjustGravityBasedOnJumpValues()
-    {
-        if (!CachedPhysics)
+        public void OnAirDashBack()
         {
-            Debug.LogWarning("Cached Physics was null. We cannot adjust gravity value...");
-            return;
+            SetAdjustedDirectionalVelocity(new FVector2(-MaxBackAirDashSpeed, 0));
+            ++AirDashCount;
         }
-        float Gravity = (2 * JumpHeight) / Mathf.Pow(JumpApexTime, 2);
-        JumpVelocity = Mathf.Abs(Gravity * JumpApexTime);
-        JumpAcceleration = Gravity / EHPhysics2D.GravityConst;
-        CachedPhysics.GravityScale = JumpAcceleration;
-    }
+        #endregion animation events
 
-    protected virtual float GetGoalSpeedFromMovementState()
-    {
-        return AnimMovementState switch
+        private void SetAdjustedDirectionalVelocity(FVector2 DesiredVelocity)
         {
-            EMovementState.Walking => MaxWalkSpeed,
-            EMovementState.BackWalk => MaxBackWalkSpeed,
-            EMovementState.DashForward => MaxDashSpeed,
-            EMovementState.DashBack => MaxBackDashSpeed,
-            _ => MaxWalkSpeed
-        };
+            DesiredVelocity.X = (IsFacingLeft ? -1 : 1) * DesiredVelocity.X;
+            CachedPhysics.Velocity = DesiredVelocity;
+        }
+
+        private bool CanDoubleJump()
+        {
+            if (!IsInAir) return false;
+            return CurrentDoubleJumpCount < MaxDoubleJumps;
+        }
+        
+        public void AttemptDash(bool IsBackDash, int DashBuffer)
+        {
+            if (IsInAir && AirDashCount >= MaxAirDashes) return;
+            AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(IsBackDash ? Anim_DashBackward : Anim_DashForward, DashBuffer);
+        }
+
+        public void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)
+        {
+            if (!ChangeImmediately && !AnimCanChangeDirections) return;
+            
+            this.IsFacingLeft = IsFacingLeft;
+            FVector2 LocalScale = GetActorLocalScale();
+            SetActorLocalScale(new FVector2(Mathf.Abs(LocalScale.X) * (IsFacingLeft ? -1 : 1), LocalScale.Y));
+        }
+
+        private void AdjustGravityBasedOnJumpValues()
+        {
+            if (!CachedPhysics)
+            {
+                Debug.LogWarning("Cached Physics was null. We cannot adjust gravity value...");
+                return;
+            }
+            float Gravity = (2 * JumpHeight) / Mathf.Pow(JumpApexTime, 2);
+            JumpVelocity = Mathf.Abs(Gravity * JumpApexTime);
+            JumpAcceleration = Gravity / EHPhysics2D.GravityConst;
+            CachedPhysics.GravityScale = JumpAcceleration;
+        }
+
+        protected virtual float GetGoalSpeedFromMovementState()
+        {
+            return AnimMovementState switch
+            {
+                EMovementState.Walking => MaxWalkSpeed,
+                EMovementState.BackWalk => MaxBackWalkSpeed,
+                EMovementState.DashForward => MaxDashSpeed,
+                EMovementState.DashBack => MaxBackDashSpeed,
+                _ => MaxWalkSpeed
+            };
+        }
     }
 }
+

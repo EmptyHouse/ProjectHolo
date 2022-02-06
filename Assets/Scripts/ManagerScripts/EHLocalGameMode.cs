@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-using EmptyHouseGames.ProjectHolo.Core;
 using UnityEngine.InputSystem;
+
+using EmptyHouseGames.ProjectHolo.Core;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
 public class EHLocalGameMode : EHBaseGameMode
 {

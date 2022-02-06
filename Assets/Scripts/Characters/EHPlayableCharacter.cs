@@ -1,5 +1,5 @@
-using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
 public class EHPlayableCharacter : EHBaseActor
 {
