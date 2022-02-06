@@ -29,12 +29,12 @@ public class EHLocalGameSaveManager : EHBaseGameManager
 
     private bool LoadSavedGameFile()
     {
+        FileStream fs = null;
         try
         {
-            FileStream fs = new FileStream(SaveFilePath, FileMode.Open);
+            fs = new FileStream(SaveFilePath, FileMode.Open);
             BinaryFormatter formatter = new BinaryFormatter();
-            LocalSaveData = (EHLocalSaveData)formatter.Deserialize(fs);
-            fs.Close();
+            LocalSaveData = (EHLocalSaveData) formatter.Deserialize(fs);
         }
         catch (SerializationException e)
         {
@@ -43,6 +43,16 @@ public class EHLocalGameSaveManager : EHBaseGameManager
         catch (IOException e)
         {
             Debug.LogWarning("File Does Not Exist" + e);
+        }
+        finally
+        {
+            fs?.Close();
+        }
+
+        if (LocalSaveData == null)
+        {
+            LocalSaveData = new EHLocalSaveData();
+            Debug.Log("Save File Was Empty, Generating New Local Save File");
         }
         return false;
     }
@@ -85,6 +95,7 @@ public class EHLocalGameSaveManager : EHBaseGameManager
     }
     #endregion getter methods
 
+    [System.Serializable]
     // Our local save file data
     private class EHLocalSaveData
     {
@@ -110,6 +121,7 @@ public class EHLocalGameSaveManager : EHBaseGameManager
     #endregion save functions
 }
 
+[System.Serializable]
 // Our character selection for online multiplayer. We will launch a multiplayer game with these stats
 public struct FCharacterSelection
 {
@@ -118,6 +130,7 @@ public struct FCharacterSelection
 }
 
 // Save data for our game replay
+[System.Serializable]
 public struct FGameReplay
 {
     public DateTime matchDateTime;
@@ -125,6 +138,7 @@ public struct FGameReplay
     public FPlayerReplayData PlayerTwoReplayDate;
 }
 
+[System.Serializable]
 public struct FPlayerReplayData
 {
     public string PlayerName;

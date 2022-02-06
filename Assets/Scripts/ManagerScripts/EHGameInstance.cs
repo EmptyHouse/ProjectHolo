@@ -93,7 +93,7 @@ public class EHGameInstance : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        OnGameClosedEvent.Invoke();
+        OnGameClosedEvent?.Invoke();
     }
     #endregion monobehaviour methods
     public void SetGameConfig(EHMatchConfig gameConfig)

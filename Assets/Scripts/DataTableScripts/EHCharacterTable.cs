@@ -5,6 +5,13 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "CharacterTable", menuName = "ScriptableObjects/CharacterTable", order = 1)]
 public class EHCharacterTable : EHDataTable<EHCharacterData>
 {
+    #region character ids
+
+    public const string DebugLabrys = "labrys";
+    public const string DebugYukari = "yukari";
+    public const string Gura = "gura";
+    #endregion character ids
+    
     public override void InitializeTable()
     {
         base.InitializeTable();

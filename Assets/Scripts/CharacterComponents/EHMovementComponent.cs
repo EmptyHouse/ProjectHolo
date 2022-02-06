@@ -1,5 +1,6 @@
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.Serialization;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
 public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISerializable
@@ -72,11 +73,12 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     [SerializeField]
     protected float MaxBackDashSpeed = 8;
 
+    [FormerlySerializedAs("MaxAirDashspeed")]
     [Header("Air Movement")]
     [SerializeField]
-    protected float MaxAirDashspeed = 10;
-    [SerializeField]
-    protected float MaxBackAirDashspeed = 8;
+    protected float MaxAirDashSpeed = 10;
+    [FormerlySerializedAs("MaxBackAirDashspeed")] [SerializeField]
+    protected float MaxBackAirDashSpeed = 8;
     [SerializeField]
     protected byte MaxAirDashes = 1;
 
@@ -85,6 +87,8 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     protected float JumpHeight = 1;
     [SerializeField]
     protected float JumpApexTime = 1;
+    [SerializeField] 
+    protected float HorizontalJumpSpeed = 5f;
     [SerializeField, HideInInspector]
     private float JumpVelocity = 1f;
     [SerializeField, HideInInspector]
@@ -186,7 +190,7 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
     public void OnJump()
     {
         if (IsInAir) ++CurrentDoubleJumpCount;
-        CachedPhysics.Velocity = new FVector2(CachedPhysics.Velocity.X, JumpVelocity);
+        CachedPhysics.Velocity = new FVector2(PlayerInput.X * HorizontalJumpSpeed, JumpVelocity);
     }
 
     public void OnStandingBackDash()
@@ -196,13 +200,13 @@ public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISeriali
 
     public void OnAirDashForward()
     {
-        SetAdjustedDirectionalVelocity(new FVector2(MaxAirDashspeed, 0));
+        SetAdjustedDirectionalVelocity(new FVector2(MaxAirDashSpeed, 0));
         ++AirDashCount;
     }
     
     public void OnAirDashBack()
     {
-        SetAdjustedDirectionalVelocity(new FVector2(-MaxBackAirDashspeed, 0));
+        SetAdjustedDirectionalVelocity(new FVector2(-MaxBackAirDashSpeed, 0));
         ++AirDashCount;
     }
     #endregion animation events
