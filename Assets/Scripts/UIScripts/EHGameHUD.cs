@@ -3,36 +3,40 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EHGameHUD : EHBaseHUD
+namespace EmptyHouseGames.ProjectHolo.UI
 {
-    private const int FramesPerSecond = 60;
-    public EHHealthBar[] HealthBars;
-    public Text TimerText;
-
-    public override void InitializeGameHUD(EHMatchConfig gameConfig)
+    public class EHGameHUD : EHBaseHUD
     {
-        for (int i = 0; i < gameConfig.PlayerConfigs.Length; i++)
+        private const int FramesPerSecond = 60;
+        public EHPlayerUI[] PlayerUIList;
+        public Text TimerText;
+
+        public override void InitializeGameHUD(EHMatchConfig gameConfig)
         {
-            if (HealthBars.Length > i)
+            for (int i = 0; i < gameConfig.PlayerConfigs.Length; i++)
             {
-                HealthBars[i].InitializeHealthBar(EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(i).PossessedCharacter);
+                if (PlayerUIList.Length > i)
+                {
+                    PlayerUIList[i].SetupCharacterUI(EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(i).PossessedCharacter);
+                }
             }
         }
-    }
 
-    #region override methods
-    public override void TickHUD()
-    {
-        base.TickHUD();
-        UpdateTimerText();
+        #region override methods
+        public override void TickHUD()
+        {
+            base.TickHUD();
+            UpdateTimerText();
         
-    }
-    #endregion override methods
+        }
+        #endregion override methods
 
-    private void UpdateTimerText()
-    {
-        int TicksRemaining = EHGameInstance.Instance.GameState.TicksRemaining;
-        int SecondsRemaining = (TicksRemaining + FramesPerSecond - 1) / FramesPerSecond; //This equation is used to ceil our int value
-        TimerText.text = SecondsRemaining.ToString("00");
+        private void UpdateTimerText()
+        {
+            int TicksRemaining = EHGameInstance.Instance.GameState.TicksRemaining;
+            int SecondsRemaining = (TicksRemaining + FramesPerSecond - 1) / FramesPerSecond; //This equation is used to ceil our int value
+            TimerText.text = SecondsRemaining.ToString("00");
+        }
     }
 }
+

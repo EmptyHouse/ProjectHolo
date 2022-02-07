@@ -40,17 +40,23 @@ namespace EmptyHouseGames.ProjectHolo.UI
         }
         #endregion monobehaviour methods
 
-        public void SetupCharacterUI(string CharacterId)
+        public void SetupCharacterUI(EHPlayableCharacter PlayableCharacter)
         {
-            this.CachedCharacterId = CharacterId;
-            EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
-            if (CharacterId == null)
+            if (PlayableCharacter == null)
             {
-                Debug.LogWarning("Invalid Character Data. Not Found: " + CharacterId);
+                Debug.LogError("Playable Character Was Null...");
+                return;
+            }
+            this.CachedCharacterId = PlayableCharacter.GetCharacterId();
+            EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(this.CachedCharacterId);
+            if (CharacterData == null)
+            {
+                Debug.LogWarning("Invalid Character Data. Not Found: " + this.CachedCharacterId);
                 return;
             }
             CharacterPortrait.sprite = CharacterData.CharacterIcon;
             CharacterName.text = CharacterData.CharacterName;
+            HealthBarDisplay.InitializeHealthBar(PlayableCharacter);
         }
     }
 }
