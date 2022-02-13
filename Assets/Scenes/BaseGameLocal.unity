@@ -320,7 +320,7 @@ PrefabInstance:
       objectReference: {fileID: 6328532302697121507, guid: e4cb7976a58f12645acc3efb0d89e6ec, type: 3}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[0].CharacterId
-      value: gura
+      value: labrys
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[1].CharacterId
