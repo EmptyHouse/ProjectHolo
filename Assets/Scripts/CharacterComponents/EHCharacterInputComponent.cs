@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Core;
 using UnityEngine;
+
 
 [RequireComponent(typeof(EHPlayableCharacter))]
 [RequireComponent(typeof(EHCharacterAnimator))]
@@ -174,6 +177,12 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent
         DirectionalInputTree.AddDirectionalCommand(DoubleDownEvent, Input_DoubleD);
     }
     
+    public FVector2Int GetInputDirection()
+    {
+        if (CachedController == null) return FVector2Int.Zero;
+        return new FVector2Int(CachedController.GetHorizontalAxis(), CachedController.GetVerticalAxis());
+    }
+    
     // NOTE: Refactor Input
     private class InputTree
     {
@@ -204,16 +213,18 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent
             byte DirectionCommandId = 0;
             for (int i = 0; i < DirectionalInputList.Count; ++i)
             {
-                CurrentNode = CurrentNode.NodeBranches[(int)DirectionalInputList[i]];
+                CurrentNode = CurrentNode.NodeBranches[(int) DirectionalInputList[i]];
                 if (CurrentNode == null)
                 {
                     return DirectionCommandId;
                 }
+
                 if (CurrentNode.DirectionalEventId != 0)
                 {
                     DirectionCommandId = CurrentNode.DirectionalEventId;
                 }
             }
+
             return 0;
         }
 
