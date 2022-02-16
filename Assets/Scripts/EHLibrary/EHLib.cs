@@ -8,14 +8,14 @@ namespace EmptyHouseGames.ProjectHolo
     public struct FVector2
     {
         public float X, Y;
-        public FVector2 Normalized { get { return this / Magnitude; } }
+
+        public FVector2 Normalized => this / Magnitude;
         // For strictly comparison reasons. This will not be good for any kind of geometry math we may need
-        public float SqrMagnitude { get { return X * X + Y * Y; } }
-        public float Magnitude { get { return Mathf.Sqrt(X * X + Y * Y); } }
+        public float SqrMagnitude => X * X + Y * Y;
+        // Returns the magnitude of the Vector. Keep in mind this is an expensive calculation so use it sparingly if possible
+        public float Magnitude => Mathf.Sqrt(X * X + Y * Y);
 
-        public FVector2(float X) : this(X, 0) { }
-
-        public FVector2(float X, float Y)
+        public FVector2(float X, float Y = 0)
         {
             this.X = X;
             this.Y = Y;
@@ -49,12 +49,16 @@ namespace EmptyHouseGames.ProjectHolo
             => new FVector2(a.X * m, a.Y * m);
         public static FVector2 operator /(FVector2 a, float m)
             => new FVector2(a.X / m, a.Y / m);
+        public static bool operator ==(FVector2 a, FVector2 b)
+            => a.X == b.X && a.Y == b.Y;
+        public static bool operator !=(FVector2 a, FVector2 b)
+            => a.X != b.X || a.Y != b.Y;
 
-        public void Normaize()
+        public void Normalize()
         {
-            FVector2 normaizedVector = Normalized;
-            X = normaizedVector.X;
-            Y = normaizedVector.Y;
+            FVector2 NormalizedVector = Normalized;
+            X = NormalizedVector.X;
+            Y = NormalizedVector.Y;
         }
 
         public override string ToString()
@@ -101,6 +105,10 @@ namespace EmptyHouseGames.ProjectHolo
             => new FVector2Int(m * a.X, m * a.Y);
         public static FVector2Int operator *(FVector2Int a, int m)
             => new FVector2Int(m * a.X, m * a.Y);
+        public static bool operator ==(FVector2Int a, FVector2Int b)
+            => a.X == b.X && a.Y == b.Y;
+        public static bool operator !=(FVector2Int a, FVector2Int b)
+            => a.X != b.X || a.Y != b.Y;
 
         public override string ToString()
         {
@@ -168,7 +176,7 @@ namespace EmptyHouseGames.ProjectHolo.Collections
 
         internal class Node
         {
-            public T data;
+            public readonly T data;
             public Node next;
             public Node(T data)
             {
@@ -187,7 +195,7 @@ namespace EmptyHouseGames.ProjectHolo.Collections
         // current size of the heap
         private int Size;
         // A min heap will prioritise lower values at the top of the list
-        private bool IsMinHeap;
+        private readonly bool IsMinHeap;
 
         public EHPriorityQueue() : this(false, DefaultInitSize)
         {
@@ -251,14 +259,7 @@ namespace EmptyHouseGames.ProjectHolo.Collections
 
         public T Peek()
         {
-            if (IsEmpty())
-            {
-                return default(T);
-            }
-            else
-            {
-                return Arr[1];
-            }
+            return IsEmpty() ? default(T) : Arr[1];
         }
 
         public void Clear()
@@ -270,7 +271,7 @@ namespace EmptyHouseGames.ProjectHolo.Collections
             Size = 0;
         }
 
-        protected void Max_Heapify(int ElementIndex)
+        private void Max_Heapify(int ElementIndex)
         {
             int Left = ElementIndex * 2;
             int Right = ElementIndex * 2 + 1;
@@ -285,14 +286,13 @@ namespace EmptyHouseGames.ProjectHolo.Collections
                 LargestIndex = Right;
             }
 
-            if (LargestIndex != ElementIndex)
-            {
-                Swap(ElementIndex, LargestIndex);
-                Max_Heapify(LargestIndex);
-            }
+            if (LargestIndex == ElementIndex) return;
+            
+            Swap(ElementIndex, LargestIndex);
+            Max_Heapify(LargestIndex);
         }
 
-        protected void Min_Heapify(int ElementIndex)
+        private void Min_Heapify(int ElementIndex)
         {
             int Left = ElementIndex * 2;
             int Right = ElementIndex * 2 + 1;
@@ -307,14 +307,13 @@ namespace EmptyHouseGames.ProjectHolo.Collections
                 LargestIndex = Right;
             }
 
-            if (LargestIndex != ElementIndex)
-            {
-                Swap(ElementIndex, LargestIndex);
-                Max_Heapify(LargestIndex);
-            }
+            if (LargestIndex == ElementIndex) return;
+            
+            Swap(ElementIndex, LargestIndex);
+            Max_Heapify(LargestIndex);
         }
 
-        protected void Max_BubbleUp(int ElementIndex)
+        private void Max_BubbleUp(int ElementIndex)
         {
             if (ElementIndex / 2 == 0)
             {
@@ -328,18 +327,17 @@ namespace EmptyHouseGames.ProjectHolo.Collections
             }
         }
 
-        protected void Min_BubbleUp(int ElementIndex)
+        private void Min_BubbleUp(int ElementIndex)
         {
             if (ElementIndex / 2 == 0)
             {
                 return;
             }
 
-            if (Arr[ElementIndex].CompareTo(Arr[ElementIndex / 2]) < 0)
-            {
-                Swap(ElementIndex, ElementIndex / 2);
-                Max_BubbleUp(ElementIndex / 2);
-            }
+            if (Arr[ElementIndex].CompareTo(Arr[ElementIndex / 2]) >= 0) return;
+            
+            Swap(ElementIndex, ElementIndex / 2);
+            Max_BubbleUp(ElementIndex / 2);
         }
 
         public T[] ToArray()

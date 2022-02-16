@@ -17,7 +17,12 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
     }
     private EHPhysicsState physicsStateHolder = new EHPhysicsState();
 
-    public FVector2 Velocity { get { return physicsStateHolder.Velocity; } set { physicsStateHolder.Velocity = value; } }
+    public FVector2 Velocity 
+    { 
+        get => physicsStateHolder.Velocity; 
+        set => physicsStateHolder.Velocity = value;  
+    }
+    
     [Tooltip("Toggles whether or not we want to limit the fall speed of our character. If set to false, our character will continuously increase volume until they touch the ground")]
     public bool UseTerminalVelocity = false;
     [Tooltip("The maximum fall velocity our character can reach before we cap out")]
@@ -31,11 +36,6 @@ public class EHPhysics2D : EHBaseActorComponent, ISerializable
 
 
     #region monobehaviour methods
-    protected override void Awake()
-    {
-        base.Awake();
-    }
-
     private void OnEnable()
     {
         if (EHGameInstance.Instance)
