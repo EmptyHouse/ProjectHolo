@@ -15,7 +15,6 @@ public class EHAttackComponent : EHBaseActorComponent
     // Callback whenever our character has initiated an attack
     public UnityAction OnAttackEvent;
     // The draw orders for our characters upon getting and receiving hits
-    private const int AttackDrawOrder = 2;
     
     #region member variables
     [SerializeField, Tooltip("Our default hit data if there is no animation attached to our attack")]
@@ -51,11 +50,10 @@ public class EHAttackComponent : EHBaseActorComponent
 
     protected virtual void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
     {
-        if (OtherHitboxComponent.DamageableComponent)
-        {
-            CharacterAnimator.SetDrawOrder(AttackDrawOrder);
-            GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
-            OtherHitboxComponent.DamageableComponent.TakeDamage(this, CharacterHitData);
-        }
+        if (!OtherHitboxComponent.DamageableComponent) return;
+        
+        CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
+        GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
+        OtherHitboxComponent.DamageableComponent.TakeDamage(this, CharacterHitData);
     }
 }

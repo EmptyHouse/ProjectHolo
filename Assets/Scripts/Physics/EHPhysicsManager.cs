@@ -52,27 +52,24 @@ public class EHPhysicsManager : EHBaseGameManager
     /// <param name="Collider2"></param>
     public void CalculateColliderSweeps(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
     {
-        if (Collider1.IsIntersectingCollider(Collider2))
+        if (!Collider1.IsIntersectingCollider(Collider2)) return;
+        if (!Collider1.CachedPhysics || !Collider2.CachedPhysics) return;
+        
+        float X1Vel = Collider1.CachedPhysics.Velocity.X;
+        float X2Vel = Collider2.CachedPhysics.Velocity.X;
+        float VelOffset;
+        if (Mathf.Sign(X1Vel) == Mathf.Sign(X2Vel))
         {
-            if (Collider1.CachedPhysics && Collider2.CachedPhysics)
-            {
-                float X1Vel = Collider1.CachedPhysics.Velocity.X;
-                float X2Vel = Collider2.CachedPhysics.Velocity.X;
-                float VelOffset;
-                if (Mathf.Sign(X1Vel) == Mathf.Sign(X2Vel))
-                {
-                    VelOffset = Mathf.Sign(X1Vel) * Mathf.Max(Mathf.Abs(X1Vel), Mathf.Abs(X2Vel));
-                }
-                else
-                {
-                    VelOffset = X1Vel + X2Vel;
-                }
-                float OffsetX1 = (VelOffset - X1Vel) * Collider1.CachedPhysics.ActorDeltaTime;
-                float offsetX2 = (VelOffset - X2Vel) * Collider2.CachedPhysics.ActorDeltaTime;
-                Collider1.CachedPhysics.SetActorPosition(Collider1.CachedPhysics.GetActorPosition() + new FVector2(OffsetX1, 0));
-                Collider2.CachedPhysics.SetActorPosition(Collider2.CachedPhysics.GetActorPosition() + new FVector2(offsetX2, 0));
-            }
+            VelOffset = Mathf.Sign(X1Vel) * Mathf.Max(Mathf.Abs(X1Vel), Mathf.Abs(X2Vel));
         }
+        else
+        {
+            VelOffset = X1Vel + X2Vel;
+        }
+        float OffsetX1 = (VelOffset - X1Vel) * Collider1.CachedPhysics.ActorDeltaTime;
+        float offsetX2 = (VelOffset - X2Vel) * Collider2.CachedPhysics.ActorDeltaTime;
+        Collider1.CachedPhysics.SetActorPosition(Collider1.CachedPhysics.GetActorPosition() + new FVector2(OffsetX1, 0));
+        Collider2.CachedPhysics.SetActorPosition(Collider2.CachedPhysics.GetActorPosition() + new FVector2(offsetX2, 0));
     }
 
     public void AddPhysicsComponent(EHPhysics2D PhysicsComponent)
@@ -82,11 +79,10 @@ public class EHPhysicsManager : EHBaseGameManager
             Debug.LogWarning("Null or disabled physics component added to our physics manager");
             return;
         }
-        if (!PhysicsList.Add(PhysicsComponent))
-        {
-            Debug.LogWarning("PhysicsComponent was already added to our list: " + PhysicsComponent.name);
-            return;
-        }
+
+        if (PhysicsList.Add(PhysicsComponent)) return;
+        Debug.LogWarning("PhysicsComponent was already added to our list: " + PhysicsComponent.name);
+        return;
     }
 
     public void RemovePhysicsComponent(EHPhysics2D PhysicsComponent)

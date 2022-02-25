@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
-
 [CreateAssetMenu(fileName = "AttackDataTable", menuName = "ScriptableObjects/AttackTables", order = 1)]
 public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
 {
@@ -61,7 +60,7 @@ public enum EAttackHeight
 [System.Serializable]
 public class EHHitDataRow : EHTableRow
 {
-    [Tooltip("The animation clip that is associated with this attackdata")]
+    [Tooltip("The animation clip that is associated with this attack data")]
     public AnimationClip AttackClip;
     [Tooltip("The hit data information that is associated with this attack")]
     public FHitData HitData;

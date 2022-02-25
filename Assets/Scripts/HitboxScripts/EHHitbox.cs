@@ -19,7 +19,7 @@ public class EHHitbox : MonoBehaviour, ISerializable
     {
         [HideInInspector]
         public FRect2D HitboxRect;
-        // Potentially may optimize these to the base object instead of constantly saving the state
+        // Potentially may optimize these to the base object instead of constantly saving the state. (At this point this isn't being changed at any point)
         public FVector2 HitboxPosition = Vector2.zero;
         public FVector2 HitboxSize = Vector2.one;
     }
@@ -30,14 +30,27 @@ public class EHHitbox : MonoBehaviour, ISerializable
     [Tooltip("Indicates the type of hitbox we are using. This should not change after at runtime")]
     [SerializeField]
     private EHitboxType hitboxType;
-    public EHitboxType HitboxType { get { return hitboxType; } }
+    public EHitboxType HitboxType => hitboxType;
     private Transform CachedParentTransform;
     private EHHitboxComponent CachedHitboxComponent;
 
     // State referenced variables
-    private FRect2D HitboxRect { get { return HitboxState.HitboxRect; } set { HitboxState.HitboxRect = value; } }
-    private FVector2 HitboxPosition { get { return HitboxState.HitboxPosition; } set { HitboxState.HitboxPosition = value; } }
-    private FVector2 HitboxSize {  get { return HitboxState.HitboxSize; } set { HitboxState.HitboxSize = value; } }
+    private FRect2D HitboxRect
+    {
+        get => HitboxState.HitboxRect;
+        set => HitboxState.HitboxRect = value;
+    }
+
+    private FVector2 HitboxPosition 
+    { 
+        get => HitboxState.HitboxPosition;
+        set => HitboxState.HitboxPosition = value;
+    }
+    private FVector2 HitboxSize 
+    {  
+        get => HitboxState.HitboxSize;
+        set => HitboxState.HitboxSize = value;
+    }
 
     #region monobehaviour method
     private void Awake()
@@ -80,7 +93,11 @@ public class EHHitbox : MonoBehaviour, ISerializable
 
     public bool IsHitboxOverlapping(EHHitbox OtherHitbox)
     {
-        if (OtherHitbox == null) return false;
+        if (OtherHitbox == null)
+        {
+            Debug.LogWarning("Other Hitbox Is Null");
+            return false;
+        }
         return OtherHitbox.HitboxRect.IsOverlappingRect(HitboxRect);
     }
 

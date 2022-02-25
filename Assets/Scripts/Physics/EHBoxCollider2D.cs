@@ -20,11 +20,19 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
         [HideInInspector]
         public FRect2D PreviousRect;
     }
-    [FormerlySerializedAs("boxColliderState")] [SerializeField]
+    
     private EHBoxColliderState BoxColliderStateHolder = new EHBoxColliderState();
 
-    public FRect2D BoxRect { get { return BoxColliderStateHolder.BoxRect; } set { BoxColliderStateHolder.BoxRect = value; }}
-    public FRect2D PreviousRect { get { return BoxColliderStateHolder.PreviousRect; } set { BoxColliderStateHolder.PreviousRect = value; } }
+    public FRect2D BoxRect 
+    { 
+        get => BoxColliderStateHolder.BoxRect;
+        set => BoxColliderStateHolder.BoxRect = value;
+    }
+    public FRect2D PreviousRect 
+    {
+        get => BoxColliderStateHolder.PreviousRect;
+        set => BoxColliderStateHolder.PreviousRect = value;
+    }
     // NOTE: This needs to be saved and loaded to our StateHolder
     public FVector2 ColliderSize = FVector2.One;
     public FVector2 ColliderPosition = FVector2.Zero;

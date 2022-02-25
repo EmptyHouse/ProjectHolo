@@ -125,7 +125,7 @@ public class EHLocalGameMode : EHBaseGameMode
                 }
                 EHPlayableCharacter Character = InstantiateActor(CharacterData.CharacterToLoad, Controller.transform.position);
                 Character.PossessCharacter(Controller);
-                Character.GetComponent<EHCharacterAnimator>().SetDrawOrder(PlayerConfig.PlayerId);
+                Character.GetComponent<EHCharacterAnimator>().SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawLayer.TopCharacter : EDrawLayer.BottomCharacter);
                 Character.GetComponent<EHMovementComponent>().IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
             }
         }

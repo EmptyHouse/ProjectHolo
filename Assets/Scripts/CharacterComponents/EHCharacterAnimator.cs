@@ -1,8 +1,21 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum EDrawLayer
+{
+    Default,
+    TopCharacter,
+    BottomCharacter,
+}
+
 public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializable
 {
+    #region const values
+    private const int DefaultLayer = 8;
+    private const int Character1Layer = 6;
+    private const int Character2Layer = 7;
+    #endregion const values
+    
     #region enums
     private enum EPropertyType
     {
@@ -18,11 +31,10 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     {
         public float NormalizedTime;
         public int AnimationClipID;
-        public int DrawOrder;
+        public EDrawLayer DrawLayer;
 
         public List<FAnimatorPropertyState> AnimatorPropertyStateList;
         public LinkedList<FBufferedInput> BufferedButtonInputs;
-
     }
     
     [System.Serializable]
@@ -35,6 +47,16 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     [Header("Debug Vars")]
     [SerializeField]
     private bool DebugAnimator = false;
+
+    private EDrawLayer DrawLayer
+    {
+        get => animatorState.DrawLayer;
+        set
+        {
+            animatorState.DrawLayer = value;
+            CharacterSprite.gameObject.layer = DrawLayerToLayer(value);
+        }
+    }
 
     private EHCharacterAnimatorState animatorState = new EHCharacterAnimatorState();
 
@@ -62,7 +84,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         UpdateTriggerBuffers();
     }
 
-    MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
+    MonoBehaviour ITickable.BaseBehaviour => this;
     
     // Might require a refactor later, but should be fine for now while there's not a lot going on in the game
     public EHStateHolder SaveStateHolder()
@@ -126,7 +148,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
             return;
         }
         animatorState = (EHCharacterAnimatorState) ReloadedState;
-        SetDrawOrder(animatorState.DrawOrder);
+        this.DrawLayer = animatorState.DrawLayer;// We need to directly set it so that it applies to our gameObject
         CharacterAnimator.Play(animatorState.AnimationClipID, 0, animatorState.NormalizedTime);
         CharacterAnimator.Update(0);
         foreach (FAnimatorPropertyState AnimPropertyState in animatorState.AnimatorPropertyStateList)
@@ -150,17 +172,9 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     #endregion override methods
 
     #region getter/setter methods
-    public void SetDrawOrder(int DrawOrder)
+    public void SetDrawOrder(EDrawLayer DrawLayer)
     {
-        if (CharacterSprite == null)
-        {
-            return;
-        }
-        if (CharacterSprite.sortingOrder == DrawOrder)
-        {
-            return;
-        }
-        CharacterSprite.sortingOrder = DrawOrder;
+        this.DrawLayer = DrawLayer;
     }
 
     public void SetBool(int Id, bool Value)
@@ -258,6 +272,17 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
                 CurrentNode = null;
             }
         }
+    }
+
+    private int DrawLayerToLayer(EDrawLayer DrawLayer)
+    {
+        switch (DrawLayer)
+        {
+            case EDrawLayer.Default: return DefaultLayer;
+            case EDrawLayer.TopCharacter: return Character1Layer;
+            case EDrawLayer.BottomCharacter: return Character2Layer;
+        }
+        return 0;
     }
     #endregion buffered trigger methods
     private struct FAnimatorPropertyState

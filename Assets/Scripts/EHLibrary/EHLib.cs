@@ -54,6 +54,17 @@ namespace EmptyHouseGames.ProjectHolo
         public static bool operator !=(FVector2 a, FVector2 b)
             => a.X != b.X || a.Y != b.Y;
 
+        public override bool Equals(object obj)
+        {
+            if (obj is FVector2 vec) return this == vec;
+            return false;
+        }
+
+        public override int GetHashCode()
+        {
+            return base.GetHashCode();
+        }
+
         public void Normalize()
         {
             FVector2 NormalizedVector = Normalized;
@@ -109,6 +120,17 @@ namespace EmptyHouseGames.ProjectHolo
             => a.X == b.X && a.Y == b.Y;
         public static bool operator !=(FVector2Int a, FVector2Int b)
             => a.X != b.X || a.Y != b.Y;
+
+        public override bool Equals(object obj)
+        {
+            if (obj is FVector2Int vec) return this == vec;
+            return false;
+        }
+
+        public override int GetHashCode()
+        {
+            return base.GetHashCode();
+        }
 
         public override string ToString()
         {

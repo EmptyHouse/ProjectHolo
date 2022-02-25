@@ -12,8 +12,6 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
         public int CurrentHealth;
     }
 
-    private const int DamagedDrawOrder = 1;
-
     public UnityAction OnDeadEvent;
     public UnityAction<FHitData> OnHealthUpdatedEvent;
 
@@ -56,7 +54,7 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
             OnDeadEvent?.Invoke();
         }
         // NOTE: We may want draw order to be in the PlayableCharacter instead
-        CharacterAnimator.SetDrawOrder(DamagedDrawOrder);
+        CharacterAnimator.SetDrawOrder(EDrawLayer.BottomCharacter);
     }
 
     protected virtual EHDamageableState InitializeDamageableState()
