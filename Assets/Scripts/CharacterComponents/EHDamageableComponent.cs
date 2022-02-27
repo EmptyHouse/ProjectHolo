@@ -44,7 +44,8 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
     }
     #endregion override methods
 
-    public virtual void TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
+    // Returns whether or not our damageable component should receive damage. False if not
+    public virtual bool TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
     {
         Health -= HitData.Damage;
         OnHealthUpdatedEvent?.Invoke(HitData);
@@ -55,6 +56,7 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
         }
         // NOTE: We may want draw order to be in the PlayableCharacter instead
         CharacterAnimator.SetDrawOrder(EDrawLayer.BottomCharacter);
+        return true;
     }
 
     protected virtual EHDamageableState InitializeDamageableState()

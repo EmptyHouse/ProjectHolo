@@ -1,9 +1,22 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EHCharacterAttackComponent : EHAttackComponent
 {
+    
+    private class CharacterAttackState : EHStateHolder
+    {
+        
+    }
+    [Header("Grabbing")]
+    [Tooltip("The pivot point where we will hold grabbed opponents")]
+    public Transform GrabPivot;
+    // This will be active during the duration of our grab interaction with the opponent
+    public bool AnimIsGrabbing;
+    
+
     #region override methods
     protected override void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
     {
@@ -13,4 +26,12 @@ public class EHCharacterAttackComponent : EHAttackComponent
         AssociatedActor.ApplyHitFreeze(CharacterHitData.HitFreezeFrames);
     }
     #endregion override methods
+    
+    #region grabbing methods
+
+    public void OnGrabSuccess()
+    {
+        
+    }
+    #endregion grabbing methods
 }

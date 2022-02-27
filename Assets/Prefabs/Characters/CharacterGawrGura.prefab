@@ -248,6 +248,8 @@ MonoBehaviour:
     HitFreezeFrames: 0
     AttackType: 0
     AttackHeight: 0
+  GrabPivot: {fileID: 0}
+  AnimIsGrabbing: 0
 --- !u!114 &4332122987340665365
 MonoBehaviour:
   m_ObjectHideFlags: 0

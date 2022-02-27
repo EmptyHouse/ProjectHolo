@@ -72,12 +72,14 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent
 
     private void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
-        int AnimationHash = GetAnimHashFromInput(DeltaButtonInput);
+        List<int> AnimationHashes = GetAnimHashFromInput(DeltaButtonInput);
         CheckDirectionalInputs(DeltaButtonInput);
-        if (AnimationHash == 0) return;
-
-        AssociatedActor.CharacterAnimator.StartTriggerBuffer(AnimationHash, BufferedInputFrames);
+        if (AnimationHashes.Count == 0) return;
         AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_AnyAttack, BufferedInputFrames);
+        foreach (int AnimationHash in AnimationHashes)
+        {
+            AssociatedActor.CharacterAnimator.StartTriggerBuffer(AnimationHash, BufferedInputFrames);
+        }
     }
 
     private void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
@@ -153,16 +155,18 @@ public class EHCharacterInputComponent : EHBaseCharacterComponent
     {
         CachedAnimator.ResetTrigger(AnimationId);
     }
-    private static int GetAnimHashFromInput(EHBaseController.EButtonInput ButtonInput)
+    private static List<int> GetAnimHashFromInput(EHBaseController.EButtonInput ButtonInput)
     {
-        switch (ButtonInput)
-        {
-            case EHBaseController.EButtonInput.Light: return Anim_LightAttack;
-            case EHBaseController.EButtonInput.Medium: return Anim_MediumAttack;
-            case EHBaseController.EButtonInput.Heavy: return Anim_HeavyAttack;
-            case EHBaseController.EButtonInput.Special: return Anim_SpecialAttack;
-        }
-        return 0;
+        List<int> AnimHashList = new List<int>();
+        if ((ButtonInput & EHBaseController.EButtonInput.Light) != EHBaseController.EButtonInput.None)
+            AnimHashList.Add(Anim_LightAttack);
+        if ((ButtonInput & EHBaseController.EButtonInput.Medium) != EHBaseController.EButtonInput.None)
+            AnimHashList.Add(Anim_MediumAttack);
+        if ((ButtonInput & EHBaseController.EButtonInput.Heavy) != EHBaseController.EButtonInput.None)
+            AnimHashList.Add(Anim_HeavyAttack);
+        if ((ButtonInput & EHBaseController.EButtonInput.Special) != EHBaseController.EButtonInput.None)
+            AnimHashList.Add(Anim_SpecialAttack);
+        return AnimHashList;
     }
 
 

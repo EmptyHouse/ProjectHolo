@@ -12,6 +12,8 @@ public enum EAttackType : byte
 [RequireComponent(typeof(EHHitboxComponent))]
 public class EHAttackComponent : EHBaseActorComponent
 {
+    public readonly int AnimHitConfirm = Animator.StringToHash("HitConfirm");
+    
     // Callback whenever our character has initiated an attack
     public UnityAction OnAttackEvent;
     // The draw orders for our characters upon getting and receiving hits
@@ -51,7 +53,6 @@ public class EHAttackComponent : EHBaseActorComponent
     protected virtual void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
     {
         if (!OtherHitboxComponent.DamageableComponent) return;
-        
         CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
         OtherHitboxComponent.DamageableComponent.TakeDamage(this, CharacterHitData);

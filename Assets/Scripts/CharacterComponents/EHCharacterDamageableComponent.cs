@@ -11,12 +11,17 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         HitStun,
         ShieldStun,
     }
-    public readonly int Anim_Hitstun = Animator.StringToHash("HitStun");
+    
+    public readonly int AnimHitStun = Animator.StringToHash("HitStun");
+    public readonly int AnimShieldStun = Animator.StringToHash("ShieldStun");
+    public readonly int AnimWasHit = Animator.StringToHash("WasHit");
 
     public class EHCharacterDamageableState : EHDamageableState
     {
         public int RegenHealth;//The health that can be regenerated over time. 
         public int HitstunEndFrame = -1;
+        public int ShieldStunFrames = -1;
+        public bool IsGrabbed = false;
         public EHitStunType HitStunType = EHitStunType.None;
 
     }
@@ -61,7 +66,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
     public MonoBehaviour BaseBehaviour => this;
 
     #region override functions
-    public override void TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
+    public override bool TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
     {
         base.TakeDamage(AttackSource, HitData);
         AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
@@ -76,11 +81,12 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
 
         HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
-        if (HitStunFrames <= 0) return;
-        CharacterAnimator.SetInteger(Anim_Hitstun, (int)HitStunType);
+        if (HitStunFrames <= 0) return false;
+        CharacterAnimator.SetInteger(AnimHitStun, (int)HitStunType);
         CharacterAnimator.UpdateAnimator();
         HitStunEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + HitStunFrames;
         KnockBack = HitData.Knockback;
+        return true;
     }
 
     public override void LoadStateHolder(EHStateHolder ReloadedState)
@@ -91,7 +97,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
     private void OnHitStunEnd()
     {
         HitStunType = EHitStunType.None;
-        CharacterAnimator.SetInteger(Anim_Hitstun, (int)HitStunType);
+        CharacterAnimator.SetInteger(AnimHitStun, (int)HitStunType);
     }
 
     protected override EHDamageableState InitializeDamageableState()
