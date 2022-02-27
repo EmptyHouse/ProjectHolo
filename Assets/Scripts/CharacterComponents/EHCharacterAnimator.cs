@@ -24,8 +24,8 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         Int,
         Float,
     }
-
     #endregion enums
+    
     [System.Serializable]
     private class EHCharacterAnimatorState : EHStateHolder
     {
