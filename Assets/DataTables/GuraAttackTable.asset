@@ -18,11 +18,9 @@ MonoBehaviour:
     HitData:
       Damage: 0
       Knockback: {x: 0, y: 0}
-      Knockback2:
-        X: 0.63
-        Y: 0
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 0
+      ShieldStunFrames: 0
       HitFreezeFrames: 0
       AttackType: 0
       AttackHeight: 0
@@ -31,11 +29,9 @@ MonoBehaviour:
     HitData:
       Damage: 0
       Knockback: {x: 0, y: 0}
-      Knockback2:
-        X: 0
-        Y: 0
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 0
+      ShieldStunFrames: 0
       HitFreezeFrames: 0
       AttackType: 0
       AttackHeight: 0
@@ -44,11 +40,9 @@ MonoBehaviour:
     HitData:
       Damage: 0
       Knockback: {x: 0, y: 0}
-      Knockback2:
-        X: 0
-        Y: 0
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 0
+      ShieldStunFrames: 0
       HitFreezeFrames: 0
       AttackType: 0
       AttackHeight: 0
@@ -57,11 +51,20 @@ MonoBehaviour:
     HitData:
       Damage: 0
       Knockback: {x: 0, y: 0}
-      Knockback2:
-        X: 0
-        Y: 0
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 0
+      ShieldStunFrames: 0
       HitFreezeFrames: 0
       AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_SGrab
+    AttackClip: {fileID: 7400000, guid: de0a59dde70f0434b9d522d603e19a87, type: 2}
+    HitData:
+      Damage: 0
+      Knockback: {x: 0, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 0
+      ShieldStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 2
       AttackHeight: 0

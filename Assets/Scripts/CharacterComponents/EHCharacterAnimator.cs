@@ -44,7 +44,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
         public int BufferEndFrame;
     }
 
-    [Header("Debug Vars")]
+    [Header("Debug Values")]
     [SerializeField]
     private bool DebugAnimator = false;
 

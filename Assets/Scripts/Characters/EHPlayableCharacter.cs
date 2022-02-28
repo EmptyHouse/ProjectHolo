@@ -3,6 +3,13 @@ using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
 public class EHPlayableCharacter : EHBaseActor
 {
+    public const int MaxStamina = 1000;
+    public const int MaxStaminaBars = 5;
+    private class PlayableCharacterState : ActorState
+    {
+        public int TotalStamina = 0;
+    }
+    
     [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
     [SerializeField]
     private string CharacterId;
@@ -43,19 +50,33 @@ public class EHPlayableCharacter : EHBaseActor
         CheckOpponentDirection();
 
     }
-    #endregion override methods
 
+    protected override ActorState InitializeActorStateHolder()
+    {
+        return new PlayableCharacterState();
+    }
+
+    #endregion override methods
+    /**
+     * Allows the appropriate controller to possess our character
+     */
     public void PossessCharacter(EHBaseController CharacterController)
     {
         this.CharacterController = CharacterController;
         CharacterController.PossessedCharacter = this;
     }
     
+    /**
+     * Return our character Id
+     */
     public string GetCharacterId()
     {
         return CharacterId;
     }
-
+    /**
+     * Checks whether or not our character should change directions based on the orientation of our opponent.
+     * NOTE: since this only relates to the two characters on the screen, this seemed like the appropriate place to put this
+     */
     private void CheckOpponentDirection()
     {
         // Might need an event to tell the animator to turn around if in a valid state

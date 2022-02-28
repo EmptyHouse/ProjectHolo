@@ -169,7 +169,7 @@ MonoBehaviour:
   MaxBackWalkSpeed: 3.5
   MaxDashSpeed: 12
   MaxBackDashSpeed: 10
-  MaxAirDashSpeed: 12
+  MaxAirDashSpeed: 20
   MaxBackAirDashSpeed: 10
   MaxAirDashes: 1
   JumpHeight: 3.8
