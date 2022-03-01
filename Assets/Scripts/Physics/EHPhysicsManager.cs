@@ -57,6 +57,7 @@ public class EHPhysicsManager : EHBaseGameManager
         
         float X1Vel = Collider1.CachedPhysics.Velocity.X;
         float X2Vel = Collider2.CachedPhysics.Velocity.X;
+        
         float VelOffset;
         if (Mathf.Sign(X1Vel) == Mathf.Sign(X2Vel))
         {
@@ -70,6 +71,21 @@ public class EHPhysicsManager : EHBaseGameManager
         float offsetX2 = (VelOffset - X2Vel) * Collider2.CachedPhysics.ActorDeltaTime;
         Collider1.CachedPhysics.SetActorPosition(Collider1.CachedPhysics.GetActorPosition() + new FVector2(OffsetX1, 0));
         Collider2.CachedPhysics.SetActorPosition(Collider2.CachedPhysics.GetActorPosition() + new FVector2(offsetX2, 0));
+        Collider1.UpdateColliderSize();
+        Collider2.UpdateColliderSize();
+        PushOutHorizontally(Collider1, Collider2);
+    }
+
+    private void PushOutHorizontally(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
+    {
+        if (Collider1.GetActorPosition().Y > Collider2.GetActorPosition().Y)
+        {
+            Collider1.PushColliderHorizontally(Collider2);
+        }
+        else if (Collider2.GetActorPosition().Y > Collider1.GetActorPosition().Y)
+        {
+            Collider2.PushColliderHorizontally(Collider1);
+        }
     }
 
     public void AddPhysicsComponent(EHPhysics2D PhysicsComponent)

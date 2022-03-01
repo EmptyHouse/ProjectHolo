@@ -4,7 +4,7 @@ using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine.Serialization;
 
-public class EHBoxCollider2D : MonoBehaviour, ISerializable
+public class EHBoxCollider2D : EHBaseActorComponent, ISerializable
 {
     public enum EColliderType
     {
@@ -23,12 +23,13 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     
     private EHBoxColliderState BoxColliderStateHolder = new EHBoxColliderState();
 
-    public FRect2D BoxRect 
+    private FRect2D BoxRect 
     { 
         get => BoxColliderStateHolder.BoxRect;
         set => BoxColliderStateHolder.BoxRect = value;
     }
-    public FRect2D PreviousRect 
+    
+    private FRect2D PreviousRect 
     {
         get => BoxColliderStateHolder.PreviousRect;
         set => BoxColliderStateHolder.PreviousRect = value;
@@ -43,8 +44,9 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     public EHPhysics2D CachedPhysics { get; private set; }
 
     #region monobehaviour methods
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         UpdateColliderSize();
         PreviousRect = BoxRect;
         CachedPhysics = GetComponent<EHPhysics2D>();
@@ -104,8 +106,8 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
             RectSize = UpdatedColliderSize,
         };
         BoxRect = UpdateColliderRect;
-        FVector2 MinBounds = new FVector2(Mathf.Min(PreviousRect.MinBounds.X, BoxRect.MinBounds.X), Mathf.Min(PreviousRect.MinBounds.Y, BoxRect.MinBounds.Y));
-        FVector2 MaxBounds = new FVector2(Mathf.Max(PreviousRect.MaxBounds.X, BoxRect.MaxBounds.X), Mathf.Max(PreviousRect.MaxBounds.Y, BoxRect.MaxBounds.Y));
+        FVector2 MinBounds = new FVector2(Mathf.Min(PreviousRect.MinBounds.X + .01f, BoxRect.MinBounds.X), Mathf.Min(PreviousRect.MinBounds.Y, BoxRect.MinBounds.Y));
+        FVector2 MaxBounds = new FVector2(Mathf.Max(PreviousRect.MaxBounds.X - .01f, BoxRect.MaxBounds.X), Mathf.Max(PreviousRect.MaxBounds.Y, BoxRect.MaxBounds.Y));
         PhysicsSweepRect = new FRect2D()
         {
             RectPosition = MinBounds,
@@ -119,6 +121,26 @@ public class EHBoxCollider2D : MonoBehaviour, ISerializable
     }
 
     #region override methods
+
+    public void PushColliderHorizontally(EHBoxCollider2D OtherCollider)
+    {
+        float Offset = 0;
+        FVector2 MidPointOther = (OtherCollider.BoxRect.MaxBounds + OtherCollider.BoxRect.MinBounds) / 2f;
+        FVector2 MidPointThis = (BoxRect.MinBounds + BoxRect.MaxBounds) / 2f;
+        if (MidPointOther.X < MidPointThis.X)
+        {
+            Offset = BoxRect.MinBounds.X - OtherCollider.BoxRect.MaxBounds.X;
+        }
+        else
+        {
+            Offset = BoxRect.MaxBounds.X - OtherCollider.BoxRect.MinBounds.X;
+        }
+        if (Offset != 0f)
+        {
+            OtherCollider.SetActorPosition(OtherCollider.GetActorPosition() + FVector2.Right * Offset);
+        }
+    }
+    
     public EHStateHolder SaveStateHolder()
     {
         return BoxColliderStateHolder;

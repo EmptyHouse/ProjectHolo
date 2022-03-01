@@ -91,7 +91,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1081429555237270964}
-  - component: {fileID: 4829864846427242467}
+  - component: {fileID: 7578411479827724092}
   - component: {fileID: 4202108759488638239}
   - component: {fileID: 1081429555237270967}
   - component: {fileID: 1081429555237270965}
@@ -124,7 +124,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4829864846427242467
+--- !u!114 &7578411479827724092
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -133,10 +133,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1081429555237270971}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 876e79645cd8dbc4db421314fe06d4de, type: 3}
+  m_Script: {fileID: 11500000, guid: d71a40d7a7e733e4ca3845bb0c89b448, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CharacterId: gura
+  CharacterId: 
 --- !u!114 &4202108759488638239
 MonoBehaviour:
   m_ObjectHideFlags: 0
