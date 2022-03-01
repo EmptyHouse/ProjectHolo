@@ -248,7 +248,7 @@ MonoBehaviour:
     HitFreezeFrames: 0
     AttackType: 0
     AttackHeight: 0
-  GrabPivot: {fileID: 0}
+  GrabPivot: {fileID: 8468358642713545597}
   AnimIsGrabbing: 0
 --- !u!114 &4332122987340665365
 MonoBehaviour:

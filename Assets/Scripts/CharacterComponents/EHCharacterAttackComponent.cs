@@ -24,14 +24,21 @@ public class EHCharacterAttackComponent : EHAttackComponent
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
         AssociatedActor.ApplyHitFreeze(CharacterHitData.HitFreezeFrames);
+        if (CharacterHitData.AttackType == EAttackType.Grab)
+        {
+            if (OtherHitboxComponent.DamageableComponent is EHCharacterDamageableComponent EnemyDamageComponent)
+            {
+                GrabSuccess(EnemyDamageComponent);
+            }
+        }
     }
     #endregion override methods
     
     #region grabbing methods
 
-    public void OnGrabSuccess()
+    private void GrabSuccess(EHCharacterDamageableComponent OtherDamagedCharacter)
     {
-        
+        OtherDamagedCharacter.SetActorPosition(GrabPivot.position);
     }
     #endregion grabbing methods
 }

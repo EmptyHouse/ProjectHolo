@@ -11,7 +11,9 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         HitStun,
         ShieldStun,
     }
-    
+
+    public readonly int AnimHitConfirm = Animator.StringToHash("HitConfirm");
+    public readonly int AnimHitType = Animator.StringToHash("HitType");
     public readonly int AnimHitStun = Animator.StringToHash("HitStun");
     public readonly int AnimShieldStun = Animator.StringToHash("ShieldStun");
     public readonly int AnimWasHit = Animator.StringToHash("WasHit");
@@ -83,6 +85,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
         if (HitStunFrames <= 0) return false;
         CharacterAnimator.SetInteger(AnimHitStun, (int)HitStunType);
+        CharacterAnimator.SetTrigger(AnimHitConfirm);
+        CharacterAnimator.SetInteger(AnimHitType, (int)HitData.AttackType);
         CharacterAnimator.UpdateAnimator();
         HitStunEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + HitStunFrames;
         KnockBack = HitData.Knockback;
