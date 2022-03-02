@@ -32,7 +32,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
     public bool AnimCanBlock = false;
     
     protected EHCharacterDamageableState CharacterDamageState;
-    protected int HitStunEndFrame { 
+    protected int HitStunEndFrame 
+    { 
         get => CharacterDamageState.HitstunEndFrame;
         set => CharacterDamageState.HitstunEndFrame = value;
     }
@@ -41,7 +42,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         get => CharacterDamageState.HitStunType;
         set => CharacterDamageState.HitStunType = value;
     }
-    // Make sure these are added to save state if this works
+    // Make sure these are added to save state if this worksatta
     private bool HitFromLeft = false;
     private FVector2 KnockBack;
     private EHCharacterInputComponent InputComponent;
@@ -91,6 +92,11 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         HitStunEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + HitStunFrames;
         KnockBack = HitData.Knockback;
         return true;
+    }
+
+    public void OnIsGrabEnded()
+    {
+        
     }
 
     public override void LoadStateHolder(EHStateHolder ReloadedState)

@@ -17,9 +17,14 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
 
     protected EHDamageableState damageState;
     public int MaxHealth;
-    public int Health { get { return damageState.CurrentHealth; } set { damageState.CurrentHealth = value; } }
+    public int Health 
+    { 
+        get => damageState.CurrentHealth; 
+        private set => damageState.CurrentHealth = value; 
+    }
+    
     protected EHCharacterAnimator CharacterAnimator;
-    public EHPhysics2D CachedPhysics { get; private set; }
+    protected EHPhysics2D CachedPhysics { get; private set; }
 
     #region monobehaviour methods
     protected override void Awake()

@@ -23,6 +23,7 @@ public class EHAttackComponent : EHBaseActorComponent
     private EHCharacterAnimator CharacterAnimator;
     private EHHitboxComponent HitboxComponent;
     #endregion member variables
+    
     #region monobehaviour methods
     protected override void Awake()
     {
@@ -47,7 +48,7 @@ public class EHAttackComponent : EHBaseActorComponent
     {
         CachedAttackTable = AttackTable;
     }
-
+    
     protected virtual void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
     {
         if (!OtherHitboxComponent.DamageableComponent) return;

@@ -136,7 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71a40d7a7e733e4ca3845bb0c89b448, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CharacterId: 
+  CharacterId: gura
 --- !u!114 &4202108759488638239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,7 +276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b50ddfb6fa72ca4d8858273371d716b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DebugAnimator: 0
+  DebugAnimator: 1
 --- !u!95 &5275201716291962942
 Animator:
   serializedVersion: 3
