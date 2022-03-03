@@ -5,23 +5,29 @@ using UnityEngine;
 
 public class EHCharacterAttackComponent : EHAttackComponent
 {
-    
-    private class CharacterAttackState : EHStateHolder
-    {
-        
-    }
+    public readonly int AnimHitConfirm = Animator.StringToHash("HitConfirm");
+
     [Header("Grabbing")]
     [Tooltip("The pivot point where we will hold grabbed opponents")]
     public Transform GrabPivot;
     // This will be active during the duration of our grab interaction with the opponent
     public bool AnimIsGrabbing;
-    
+    protected EHPlayableCharacter CachedCharacter;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        CachedCharacter = (EHPlayableCharacter)AssociatedActor;
+    }
+
 
     #region override methods
     protected override void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
     {
         base.OnAttack(HitboxComponent, OtherHitboxComponent);
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
+        CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
+        CharacterAnimator.SetTrigger(AnimHitConfirm);
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
         AssociatedActor.ApplyHitFreeze(CharacterHitData.HitFreezeFrames);
         if (CharacterHitData.AttackType == EAttackType.Grab)
@@ -41,4 +47,19 @@ public class EHCharacterAttackComponent : EHAttackComponent
         OtherDamagedCharacter.SetActorPosition(GrabPivot.position);
     }
     #endregion grabbing methods
+    #region event functions
+    // This can be used in the case that we want to apply our hit data directly to our opponent.
+    // This can be useful in cases where our opponent is guaranteed to be hit even without interacting with our hitbox intersections
+    public void OnAttackOpponentCharacter()
+    {
+        EHPlayableCharacter OpponentCharacter = GetOpponentCharacter();
+        FHitData HitData;
+        GetHitDataFromCurrentAnimation(out HitData);
+        ApplyDamageToOpponent(OpponentCharacter.DamageComponent, HitData);
+    }
+    #endregion event functions
+    private EHPlayableCharacter GetOpponentCharacter()
+    {
+        return CachedCharacter.CachedOpponent;
+    }
 }

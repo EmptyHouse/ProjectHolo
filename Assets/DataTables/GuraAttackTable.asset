@@ -63,7 +63,7 @@ MonoBehaviour:
       Damage: 0
       Knockback: {x: 0, y: 0}
       InAirKnockback: {x: 0, y: 0}
-      HitStunFrames: 0
+      HitStunFrames: 120
       ShieldStunFrames: 0
       HitFreezeFrames: 0
       AttackType: 2

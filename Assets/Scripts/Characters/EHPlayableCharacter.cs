@@ -15,7 +15,8 @@ public class EHPlayableCharacter : EHBaseActor
     private string CharacterId;
     public EHBaseController CharacterController { get; private set; }
     public EHPhysics2D CharacterPhysics { get; private set; }
-    public EHAttackComponent AttackComponent { get; private set; }
+    public EHCharacterAttackComponent AttackComponent { get; private set; }
+    public EHCharacterDamageableComponent DamageComponent { get; private set; }
     public EHPlayableCharacter CachedOpponent { get; private set; }
     public EHMovementComponent MovementComponent { get; private set; }
 
@@ -24,7 +25,8 @@ public class EHPlayableCharacter : EHBaseActor
     {
         base.Awake();
         CharacterPhysics = GetComponent<EHPhysics2D>();
-        AttackComponent = GetComponent<EHAttackComponent>();
+        AttackComponent = GetComponent<EHCharacterAttackComponent>();
+        DamageComponent = GetComponent<EHCharacterDamageableComponent>();
         EHCharacterData characterDataEntry = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
         MovementComponent = GetComponent<EHMovementComponent>();
         if (characterDataEntry != null)
@@ -73,6 +75,7 @@ public class EHPlayableCharacter : EHBaseActor
     {
         return CharacterId;
     }
+
     /**
      * Checks whether or not our character should change directions based on the orientation of our opponent.
      * NOTE: since this only relates to the two characters on the screen, this seemed like the appropriate place to put this

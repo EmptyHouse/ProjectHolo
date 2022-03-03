@@ -59,8 +59,6 @@ public class EHDamageableComponent : EHBaseActorComponent, ISerializable
             Health = 0;
             OnDeadEvent?.Invoke();
         }
-        // NOTE: We may want draw order to be in the PlayableCharacter instead
-        CharacterAnimator.SetDrawOrder(EDrawLayer.BottomCharacter);
         return true;
     }
 

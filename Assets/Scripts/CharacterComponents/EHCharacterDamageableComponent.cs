@@ -12,7 +12,6 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         ShieldStun,
     }
 
-    public readonly int AnimHitConfirm = Animator.StringToHash("HitConfirm");
     public readonly int AnimHitType = Animator.StringToHash("HitType");
     public readonly int AnimHitStun = Animator.StringToHash("HitStun");
     public readonly int AnimShieldStun = Animator.StringToHash("ShieldStun");
@@ -23,9 +22,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         public int RegenHealth;//The health that can be regenerated over time. 
         public int HitstunEndFrame = -1;
         public int ShieldStunFrames = -1;
-        public bool IsGrabbed = false;
         public EHitStunType HitStunType = EHitStunType.None;
-
     }
 
     // Mark this value true if we can block
@@ -73,7 +70,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
     {
         base.TakeDamage(AttackSource, HitData);
         AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
-        
+
         // Apply hitstun
         HitFromLeft = AttackSource.GetActorPosition().X - GetActorPosition().X < 0;
         bool WasBlocking = false;
@@ -81,22 +78,19 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         {
             WasBlocking = ((HitFromLeft ? -1 : 1) * InputComponent.GetInputDirection().X) < 0;
         }
-
+        // NOTE: We may want draw order to be in the PlayableCharacter instead
+        CharacterAnimator.SetDrawOrder(EDrawLayer.BottomCharacter);
         HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
         if (HitStunFrames <= 0) return false;
+
         CharacterAnimator.SetInteger(AnimHitStun, (int)HitStunType);
-        CharacterAnimator.SetTrigger(AnimHitConfirm);
+        CharacterAnimator.SetTrigger(AnimWasHit);
         CharacterAnimator.SetInteger(AnimHitType, (int)HitData.AttackType);
         CharacterAnimator.UpdateAnimator();
         HitStunEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + HitStunFrames;
         KnockBack = HitData.Knockback;
         return true;
-    }
-
-    public void OnIsGrabEnded()
-    {
-        
     }
 
     public override void LoadStateHolder(EHStateHolder ReloadedState)
