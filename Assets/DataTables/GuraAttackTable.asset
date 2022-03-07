@@ -68,3 +68,14 @@ MonoBehaviour:
       HitFreezeFrames: 0
       AttackType: 2
       AttackHeight: 0
+  - Id: Gura_SGrabSuccess
+    AttackClip: {fileID: 7400000, guid: 9bff6671fcc84c14b8201a39e4c5cba0, type: 2}
+    HitData:
+      Damage: 30
+      Knockback: {x: 7, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 60
+      ShieldStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+      AttackHeight: 0

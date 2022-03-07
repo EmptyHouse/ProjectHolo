@@ -14,8 +14,8 @@ public abstract class EHBaseActorComponent : MonoBehaviour
 {
     // The associated actor. 
     protected EHBaseActor AssociatedActor;
-    public float ActorDeltaTime { get { return AssociatedActor.ActorDeltaTime; } }
-    public float ActorTimeScale { get { return AssociatedActor.ActorTimeScale;} }
+    public float ActorDeltaTime { get { return AssociatedActor.r_ActorDeltaTime; } }
+    public float ActorTimeScale { get { return AssociatedActor.r_ActorTimeScale;} }
 
     #region monobehaviour methods
     protected virtual void Awake()
@@ -30,32 +30,32 @@ public abstract class EHBaseActorComponent : MonoBehaviour
 
     public void SetActorPosition(FVector2 NewPosition)
     {
-        AssociatedActor.Position = NewPosition;
+        AssociatedActor.r_Position = NewPosition;
     }
 
     public FVector2 GetActorPosition()
     {
-        return AssociatedActor.Position;
+        return AssociatedActor.r_Position;
     }
 
     public FVector2 GetActorLocalScale()
     {
-        return AssociatedActor.LocalScale;
+        return AssociatedActor.r_Scale;
     }
 
     public void SetActorLocalScale(FVector2 LocalScale)
     {
-        AssociatedActor.LocalScale = LocalScale;
+        AssociatedActor.r_Scale = LocalScale;
     }
 
     public void SetActorZRotation(float ZDegrees)
     {
-        AssociatedActor.ZRotation = ZDegrees;
+        AssociatedActor.r_ZRotation = ZDegrees;
     }
 
     public float GetActorZRotation()
     {
-        return AssociatedActor.ZRotation;
+        return AssociatedActor.r_ZRotation;
     }
     
     public void SetActorTimeScale(float ActorTimeScale)

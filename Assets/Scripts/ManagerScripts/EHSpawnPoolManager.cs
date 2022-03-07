@@ -37,7 +37,7 @@ public class EHSpawnPoolManager : MonoBehaviour
         EHSpawnableActor NewObject = GetNextAvailablePooledObject(Prefab);
         NewObject.IsSpawned = true;
         NewObject.transform.SetParent(null);
-        NewObject.Position = Position;
+        NewObject.r_Position = Position;
         NewObject.OnSpawned();
         return (T)NewObject;
     }

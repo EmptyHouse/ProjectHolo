@@ -59,7 +59,7 @@ public class EHBaseProjectile : EHSpawnableActor
         cachedProjectileState = (ProjectileState)ReloadedState;
     }
 
-    protected override ActorState InitializeActorStateHolder()
+    protected override SceneComponentState InitializeActorStateHolder()
     {
         return new ProjectileState();
     }

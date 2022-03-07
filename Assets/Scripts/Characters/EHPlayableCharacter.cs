@@ -53,7 +53,7 @@ public class EHPlayableCharacter : EHBaseActor
 
     }
 
-    protected override ActorState InitializeActorStateHolder()
+    protected override SceneComponentState InitializeActorStateHolder()
     {
         return new PlayableCharacterState();
     }
@@ -83,7 +83,7 @@ public class EHPlayableCharacter : EHBaseActor
     private void CheckOpponentDirection()
     {
         // Might need an event to tell the animator to turn around if in a valid state
-        float Offset = CachedOpponent.Position.X - Position.X;
+        float Offset = CachedOpponent.r_Position.X - r_Position.X;
         if (MovementComponent.IsFacingLeft)
         {
             if (Offset > 0)

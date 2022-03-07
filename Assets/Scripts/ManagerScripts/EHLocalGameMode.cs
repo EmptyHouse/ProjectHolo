@@ -18,6 +18,7 @@ public class EHLocalGameMode : EHBaseGameMode
     #endregion member variables
 
     #region game managers
+    public EHFollowCamera MainGameCamera { get; private set; }
     public EHHitboxManager HitboxManager { get; private set; }
     public EHSpawnPoolManager SpawnPool { get; private set; }
     private List<ITickable> TickableActorList = new List<ITickable>();
@@ -71,6 +72,7 @@ public class EHLocalGameMode : EHBaseGameMode
         EHGameInstance.Instance.HitboxManager.TickManager();
         EHGameInstance.Instance.GameHUD.TickHUD();
         EHGameInstance.Instance.GameState.TickGameState();
+        MainGameCamera.TickCamera();
     }
 
     private void UpdateControllerInputs()
@@ -97,6 +99,7 @@ public class EHLocalGameMode : EHBaseGameMode
     public override void InitializeGameMode()
     {
         LoadFromMatchConfig(EHGameInstance.Instance.GameConfig);
+        // REMOVE THIS FOR BUILDS
         Debug_GameSerializationManager.Initialize();
     }
 
@@ -129,7 +132,8 @@ public class EHLocalGameMode : EHBaseGameMode
                 Character.GetComponent<EHMovementComponent>().IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
             }
         }
-        InstantiateActor(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
+        // Assign our camera object so we can tick it last.
+        MainGameCamera = InstantiateActor(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
     }
 
     public virtual void PauseGame()

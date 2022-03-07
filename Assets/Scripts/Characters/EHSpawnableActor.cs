@@ -23,7 +23,7 @@ public class EHSpawnableActor : EHBaseActor
     }
     #endregion monobehaviour methods
     #region override methods
-    protected override ActorState InitializeActorStateHolder()
+    protected override SceneComponentState InitializeActorStateHolder()
     {
         return new SpawnableActorState();
     }

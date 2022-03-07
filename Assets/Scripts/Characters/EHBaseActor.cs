@@ -4,7 +4,7 @@ using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 
 [RequireComponent(typeof(EHCharacterAnimator))]
-public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
+public class EHBaseActor : EHSceneComponent, ITickable
 {
     public enum EActorTimeState
     {
@@ -12,55 +12,49 @@ public class EHBaseActor : MonoBehaviour, ITickable, ISerializable
         Frozen // When an actor is hit we can set the timescale to 0.
     }
 
-    protected class ActorState : EHStateHolder
+    protected class ActorState : SceneComponentState
     {
-        public FVector2 Position;
-        public FVector2 LocalScale;
-        public float ZRotation;
         public float ActorTimeScale = 1;
-        public bool IsActive;
         public int FrozenFrames;
         public EActorTimeState CurrentState;
     }
     protected ActorState actorState;
-    public float ActorTimeScale { get { return actorState.ActorTimeScale; } set { actorState.ActorTimeScale = value; } }
-    public float ActorDeltaTime { get { return EHTime.DeltaTime * ActorTimeScale; } }
-    public FVector2 Position { get { return actorState.Position; } set { actorState.Position = value; transform.position = value; } }
-    public FVector2 LocalScale { get { return actorState.LocalScale; } set { actorState.LocalScale = value; transform.localScale = new Vector3(value.X, value.Y, 1); } }
-    public float ZRotation { get { return actorState.ZRotation; } set { actorState.ZRotation = value; transform.rotation = Quaternion.Euler(0, 0, value); }}
-    public bool IsActive { get { return actorState.IsActive;  }  set { actorState.IsActive = value; gameObject.SetActive(value); } }
+    public float r_ActorTimeScale { get { return actorState.ActorTimeScale; } set { actorState.ActorTimeScale = value; } }
+    public float r_ActorDeltaTime { get { return EHTime.DeltaTime * r_ActorTimeScale; } }
 
     public EHCharacterAnimator CharacterAnimator { get; private set; }
 
     #region monobehaviour methods
-    protected virtual void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
-        actorState = InitializeActorStateHolder();
-        Position = transform.position;
-        LocalScale = transform.localScale;
-        ZRotation = transform.eulerAngles.z;
+        actorState = (ActorState)InitializeActorStateHolder();
+        r_Position = transform.position;
+        r_Scale = transform.localScale;
+        r_ZRotation = transform.eulerAngles.z;
     }
     #endregion monobehaviour methods
 
     public void SetActorTimeScale(float ActorTimeScale)
     {
-        this.ActorTimeScale = ActorTimeScale;
+        this.r_ActorTimeScale = ActorTimeScale;
     }
     // This will default to our ActorState. If we need to save more information override this function and return a new state of type ActorState
-    protected virtual ActorState InitializeActorStateHolder()
+    protected override SceneComponentState InitializeActorStateHolder()
     {
         return new ActorState();
     }
 
     #region serialization overrides
-    public virtual EHStateHolder SaveStateHolder()
+    public override EHStateHolder SaveStateHolder()
     {
         return actorState;
     }
 
-    public virtual void LoadStateHolder(EHStateHolder ReloadedState)
+    public override void LoadStateHolder(EHStateHolder ReloadedState)
     {
+        base.LoadStateHolder(ReloadedState);
         actorState = (ActorState)ReloadedState;
         transform.position = actorState.Position;
     }

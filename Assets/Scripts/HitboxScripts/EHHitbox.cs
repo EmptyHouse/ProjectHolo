@@ -63,7 +63,7 @@ public class EHHitbox : MonoBehaviour, ISerializable
         DebugDrawHitbox();
     }
 
-    private void OnEnable()
+    protected void OnEnable()
     {
         if (CachedHitboxComponent != null)
         {

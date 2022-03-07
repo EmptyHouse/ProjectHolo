@@ -3,12 +3,35 @@ using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
-public class EHFollowCamera : MonoBehaviour, ITickable, ISerializable
+public class EHFollowCamera : EHSceneComponent
 {
+    
+    protected class FollowCameraState : EHStateHolder
+    {
+        public float ZoomValue;
+    }
+
+    private FollowCameraState followCameraState = new FollowCameraState();
+    [SerializeField, Range(0.0f, 1.0f)]
+    private float CameraFollowSpeed = 1f;
     public FVector2 CameraOffset;
     private List<EHPlayableCharacter> CachedCharacterList = new List<EHPlayableCharacter>();
+    public float r_ZoomValue
+    {
+        get => followCameraState.ZoomValue;
+        set
+        {
+            followCameraState.ZoomValue = value;
+            transform.position = new Vector3(transform.position.x, transform.position.y, value);
+        }
+    }
 
     #region monobehaviour methods
+    protected override void Awake()
+    {
+        base.Awake();
+        followCameraState.ZoomValue = transform.position.z;
+    }
 
     public void Start()
     {
@@ -20,9 +43,12 @@ public class EHFollowCamera : MonoBehaviour, ITickable, ISerializable
     #endregion monobehaviour methods
 
     #region override methods
-    public void Tick()
+    // Since our camera will be ticked after everything else has completed, we will not set it as ITickable.
+    // Instead we will manualy tick the camera in the GameMode.
+    public void TickCamera()
     {
         UpdatePosition();
+        UpdateZoom();
     }
 
     private void UpdatePosition()
@@ -30,9 +56,11 @@ public class EHFollowCamera : MonoBehaviour, ITickable, ISerializable
         Bounds bounds = new Bounds();
         foreach (EHPlayableCharacter Character in CachedCharacterList)
         {
-            bounds.Encapsulate(Character.Position);
+            bounds.Encapsulate(Character.r_Position);
         }
-        transform.position = new Vector3(CameraOffset.X, CameraOffset.Y, transform.position.z) + new Vector3(bounds.center.x, bounds.center.y);
+        FVector2 GoalPosition = new FVector2(bounds.center.x, bounds.center.y) + CameraOffset;
+        FVector2 NewPosition = FVector2.Lerp(r_Position, GoalPosition, CameraFollowSpeed);
+        r_Position = new FVector2(NewPosition.X, NewPosition.Y);
     }
 
     private void UpdateZoom()
@@ -40,14 +68,15 @@ public class EHFollowCamera : MonoBehaviour, ITickable, ISerializable
 
     }
 
-    public EHStateHolder SaveStateHolder()
+    public override EHStateHolder SaveStateHolder()
     {
-        throw new System.NotImplementedException();
+        return followCameraState;
     }
 
-    public void LoadStateHolder(EHStateHolder ReloadState)
+    public override void LoadStateHolder(EHStateHolder ReloadState)
     {
-        throw new System.NotImplementedException();
+        base.LoadStateHolder(ReloadState);
+        followCameraState = (FollowCameraState)ReloadState;
     }
 
     public MonoBehaviour BaseBehaviour { get { return this; } }

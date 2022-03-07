@@ -29,16 +29,17 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
     public bool AnimCanBlock = false;
     
     protected EHCharacterDamageableState CharacterDamageState;
-    protected int HitStunEndFrame 
+    protected int r_HitStunEndFrame 
     { 
         get => CharacterDamageState.HitstunEndFrame;
         set => CharacterDamageState.HitstunEndFrame = value;
     }
-    protected EHitStunType HitStunType
+    protected EHitStunType r_HitStunType
     {
         get => CharacterDamageState.HitStunType;
         set => CharacterDamageState.HitStunType = value;
     }
+
     // Make sure these are added to save state if this worksatta
     private bool HitFromLeft = false;
     private FVector2 KnockBack;
@@ -53,11 +54,11 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
 
     public void Tick()
     {
-        if (EHGameInstance.Instance.GameState.CurrentFrame == HitStunEndFrame)
+        if (EHGameInstance.Instance.GameState.CurrentFrame == r_HitStunEndFrame)
         {
             OnHitStunEnd();
         }
-        if (HitStunEndFrame > EHGameInstance.Instance.GameState.CurrentFrame)
+        if (r_HitStunEndFrame > EHGameInstance.Instance.GameState.CurrentFrame)
         {
             CachedPhysics.Velocity = new FVector2((HitFromLeft ? 1 : -1) * KnockBack.X, KnockBack.Y);
         }
@@ -80,15 +81,17 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         }
         // NOTE: We may want draw order to be in the PlayableCharacter instead
         CharacterAnimator.SetDrawOrder(EDrawLayer.BottomCharacter);
-        HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
+        r_HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
         if (HitStunFrames <= 0) return false;
 
-        CharacterAnimator.SetInteger(AnimHitStun, (int)HitStunType);
+        //Apply the appropriate animation events
+        CharacterAnimator.SetInteger(AnimHitStun, (int)r_HitStunType);
         CharacterAnimator.SetTrigger(AnimWasHit);
         CharacterAnimator.SetInteger(AnimHitType, (int)HitData.AttackType);
-        CharacterAnimator.UpdateAnimator();
-        HitStunEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + HitStunFrames;
+        CharacterAnimator.UpdateAnimatorZeroTime();
+
+        r_HitStunEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + HitStunFrames;
         KnockBack = HitData.Knockback;
         return true;
     }
@@ -100,8 +103,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
 
     private void OnHitStunEnd()
     {
-        HitStunType = EHitStunType.None;
-        CharacterAnimator.SetInteger(AnimHitStun, (int)HitStunType);
+        r_HitStunType = EHitStunType.None;
+        CharacterAnimator.SetInteger(AnimHitStun, (int)r_HitStunType);
     }
 
     protected override EHDamageableState InitializeDamageableState()

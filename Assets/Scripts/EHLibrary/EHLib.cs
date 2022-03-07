@@ -53,6 +53,8 @@ namespace EmptyHouseGames.ProjectHolo
             => a.X == b.X && a.Y == b.Y;
         public static bool operator !=(FVector2 a, FVector2 b)
             => a.X != b.X || a.Y != b.Y;
+        public static FVector2 Lerp(FVector2 a, FVector2 b, float t)
+            => a + (b - a) * t;
 
         public override bool Equals(object obj)
         {
