@@ -84,7 +84,7 @@ public class EHPlayableCharacter : EHBaseActor
     {
         // Might need an event to tell the animator to turn around if in a valid state
         float Offset = CachedOpponent.r_Position.X - r_Position.X;
-        if (MovementComponent.IsFacingLeft)
+        if (MovementComponent.r_IsFacingLeft)
         {
             if (Offset > 0)
             {

@@ -18,10 +18,13 @@ public class EHLocalGameMode : EHBaseGameMode
     #endregion member variables
 
     #region game managers
+
     public EHFollowCamera MainGameCamera { get; private set; }
     public EHHitboxManager HitboxManager { get; private set; }
     public EHSpawnPoolManager SpawnPool { get; private set; }
+    // A list of all our tickable actors in the game
     private List<ITickable> TickableActorList = new List<ITickable>();
+    
     private List<ITickable> PendingTickableActorList = new List<ITickable>();
     #endregion game managers
 
@@ -35,7 +38,7 @@ public class EHLocalGameMode : EHBaseGameMode
     {
         base.Start();
     }
-    // DEBUG-REMOVE LAYER
+    // DEBUG-REMOVE LATER
     private void Update()
     {
         if (Keyboard.current.rKey.wasPressedThisFrame)
@@ -102,7 +105,10 @@ public class EHLocalGameMode : EHBaseGameMode
         // REMOVE THIS FOR BUILDS
         Debug_GameSerializationManager.Initialize();
     }
-
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="gameConfig"></param>
     private void LoadFromMatchConfig(EHMatchConfig gameConfig)
     {
         EHSpawnPoint[] SpawnPoints = FindObjectsOfType<EHSpawnPoint>();
@@ -129,7 +135,7 @@ public class EHLocalGameMode : EHBaseGameMode
                 EHPlayableCharacter Character = InstantiateActor(CharacterData.CharacterToLoad, Controller.transform.position);
                 Character.PossessCharacter(Controller);
                 Character.GetComponent<EHCharacterAnimator>().SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawLayer.TopCharacter : EDrawLayer.BottomCharacter);
-                Character.GetComponent<EHMovementComponent>().IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
+                Character.GetComponent<EHMovementComponent>().r_IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
             }
         }
         // Assign our camera object so we can tick it last.
