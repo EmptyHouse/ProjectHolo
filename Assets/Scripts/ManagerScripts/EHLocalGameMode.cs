@@ -24,7 +24,6 @@ public class EHLocalGameMode : EHBaseGameMode
     public EHSpawnPoolManager SpawnPool { get; private set; }
     // A list of all our tickable actors in the game
     private List<ITickable> TickableActorList = new List<ITickable>();
-    
     private List<ITickable> PendingTickableActorList = new List<ITickable>();
     #endregion game managers
 
@@ -54,10 +53,15 @@ public class EHLocalGameMode : EHBaseGameMode
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
-        if (EHGameInstance.Instance.GameState.CurrentGameState == EHGameState.EMatchState.InMatch)
+        switch (GameState.CurrentGameState)
         {
-            UpdateControllerInputs();
-            UpdateGameFrame();
+            case EHGameState.EMatchState.InMatch:
+                UpdateControllerInputs();
+                UpdateGameFrame();
+            
+                break;
+            case EHGameState.EMatchState.GamePaused:
+                break;
         }
     }
 
@@ -80,7 +84,7 @@ public class EHLocalGameMode : EHBaseGameMode
 
     private void UpdateControllerInputs()
     {
-        foreach (EHBaseController Controller in EHGameInstance.Instance.GameState.PlayerControllers)
+        foreach (EHBaseController Controller in GameState.PlayerControllers)
         {
             Controller.TickInput();
         }
@@ -105,6 +109,7 @@ public class EHLocalGameMode : EHBaseGameMode
         // REMOVE THIS FOR BUILDS
         Debug_GameSerializationManager.Initialize();
     }
+    
     /// <summary>
     /// 
     /// </summary>
@@ -172,6 +177,12 @@ public class EHLocalGameMode : EHBaseGameMode
         return NewActor;
     }
     #endregion override methods
+
+    public virtual void StartIntro()
+    {
+        EHGameInstance.Instance.GameState.SetGameState(EHGameState.EMatchState.Intro);
+        
+    }
 
     #region debug methods
     // REMOVE THIS LATER. SHOULD ONLY BE IN NETWORKED GAME MODE

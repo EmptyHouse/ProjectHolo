@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// Imiportant information to store about the game's current state willl be stored here
+/// Important information to store about the game's current state will be stored here
 /// </summary>
 public class EHGameState : MonoBehaviour, ISerializable
 {
@@ -11,10 +11,12 @@ public class EHGameState : MonoBehaviour, ISerializable
     
     private class EHGameStateStateHolder : EHStateHolder
     {
+        // The current input frame for our game. This will start incrementing until the match starts
         public ushort CurrentFrame;
+        // The current game state
         public EMatchState CurrentMatchState;
     }
-
+    
     public enum EMatchState 
     {
         PreGame, //Game Is Loading
@@ -31,27 +33,39 @@ public class EHGameState : MonoBehaviour, ISerializable
     #endregion const values
 
     private EHGameStateStateHolder gameStateHolder = new EHGameStateStateHolder();
-    public List<EHPlayableCharacter> PlayableCharacters = new List<EHPlayableCharacter>();
-    public List<EHBaseController> PlayerControllers = new List<EHBaseController>();
-    public ushort TicksRemaining { get { return (ushort)(TotalTicksForMatch - CurrentFrame); } }
+    public List<EHPlayableCharacter> PlayableCharacters { get; set; } = new List<EHPlayableCharacter>();
+    public List<EHBaseController> PlayerControllers { get; set; } = new List<EHBaseController>();
+    public virtual ushort TicksRemaining => (ushort)(TotalTicksForMatch - CurrentFrame);
     
-    public ushort CurrentFrame { get { return gameStateHolder.CurrentFrame; } private set { gameStateHolder.CurrentFrame = value; } }
+    public ushort CurrentFrame 
+    { 
+        get => gameStateHolder.CurrentFrame;
+        private set => gameStateHolder.CurrentFrame = value; 
+    }
+    
     public ushort TotalTicksForMatch { get; private set; } = TotalSecondsInMatch * TicksPerSecond;
     public int TotalRoundsToWin { get; private set; } = 3;
-    public EMatchState CurrentGameState { get { return gameStateHolder.CurrentMatchState; } set { gameStateHolder.CurrentMatchState = value; } }
+    public EMatchState CurrentGameState 
+    {
+        get => gameStateHolder.CurrentMatchState; 
+        private set => gameStateHolder.CurrentMatchState = value;  
+    }
 
     public virtual void InitializeGameState()
     {
-        CurrentGameState = EMatchState.InMatch;
+        CurrentGameState = EMatchState.PreGame;
     }
 
     #region override methods
     public void TickGameState()
     {
-        ++CurrentFrame;
+        if (CurrentGameState == EMatchState.InMatch)
+        {
+            ++CurrentFrame;
+        }
         if (TicksRemaining <= 0)
         {
-
+            SetGameState(EMatchState.EndRound);
         }
     }
 
@@ -103,6 +117,7 @@ public class EHGameState : MonoBehaviour, ISerializable
             Debug.LogWarning("Controller list has not been initialized yet. You can not retrieve controllers at this point.");
             return null;
         }
+        
         foreach (EHBaseController OtherController in PlayerControllers)
         {
             if (OtherController != Controller)

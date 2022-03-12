@@ -35,7 +35,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         {
             int TicksRemaining = EHGameInstance.Instance.GameState.TicksRemaining;
             int SecondsRemaining = (TicksRemaining + FramesPerSecond - 1) / FramesPerSecond; //This equation is used to ceil our int value
-            TimerText.text = SecondsRemaining.ToString("00");
+            TimerText.text = (SecondsRemaining < ushort.MaxValue / 60) ? SecondsRemaining.ToString("00") : "∞";
         }
     }
 }
