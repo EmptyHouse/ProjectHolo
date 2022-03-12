@@ -1,7 +1,25 @@
 fileFormatVersion: 2
 guid: 852dbe9d4d178e34a8fc63859772c3f5
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: 1630327496662568002
+    second: GuraGetHitFrames_0
+  - first:
+      213: 1079941702316746849
+    second: GuraGetHitFrames_1
+  - first:
+      213: -4978982357230620379
+    second: GuraGetHitFrames_2
+  - first:
+      213: 103761636046134988
+    second: GuraGetHitFrames_3
+  - first:
+      213: 7184845919185454933
+    second: GuraGetHitFrames_4
+  - first:
+      213: -3386162621017769047
+    second: GuraGetHitFrames_5
   externalObjects: {}
   serializedVersion: 11
   mipmaps:
@@ -41,7 +59,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -75,9 +93,147 @@ TextureImporter:
     overridden: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: GuraGetHitFrames_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 605
+        height: 716
+      alignment: 9
+      pivot: {x: 0.47272727, y: 0.008379888}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24ccf1a683610a610800000000000000
+      internalID: 1630327496662568002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuraGetHitFrames_1
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 28
+        width: 562
+        height: 676
+      alignment: 9
+      pivot: {x: 0.49822062, y: -0.01183432}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16868b8a149bcfe00800000000000000
+      internalID: 1079941702316746849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuraGetHitFrames_2
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 50
+        width: 556
+        height: 615
+      alignment: 9
+      pivot: {x: 0.61510795, y: 0.035772357}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 521f4560de917eab0800000000000000
+      internalID: -4978982357230620379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuraGetHitFrames_3
+      rect:
+        serializedVersion: 2
+        x: 2145
+        y: 11
+        width: 529
+        height: 707
+      alignment: 9
+      pivot: {x: 0.4725898, y: 0.0028288544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cced7d188a2a07100800000000000000
+      internalID: 103761636046134988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuraGetHitFrames_4
+      rect:
+        serializedVersion: 2
+        x: 2778
+        y: 22
+        width: 617
+        height: 696
+      alignment: 9
+      pivot: {x: 0.47974068, y: 0.00862069}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 557c6faeb43b5b360800000000000000
+      internalID: 7184845919185454933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GuraGetHitFrames_5
+      rect:
+        serializedVersion: 2
+        x: 3582
+        y: 4
+        width: 430
+        height: 716
+      alignment: 9
+      pivot: {x: 0.5674419, y: -0.001396648}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9abb78e690fe101d0800000000000000
+      internalID: -3386162621017769047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
