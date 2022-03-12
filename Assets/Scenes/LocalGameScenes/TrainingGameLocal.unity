@@ -307,9 +307,13 @@ PrefabInstance:
       value: GameInstance
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: WorldSettings.GameMode
+      value: 
+      objectReference: {fileID: -5849576031975638670, guid: 939d694cfbf088a47b643145a7e7bee1, type: 3}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: WorldSettings.GameState
       value: 
-      objectReference: {fileID: 9094938580873359767, guid: 32f905581d7e1e84f9fa93732c687f94, type: 3}
+      objectReference: {fileID: -7324641617604998154, guid: 8b2fb94f63da186488f7acb37c2a4b70, type: 3}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: WorldSettings.GameWorldManager
       value: 
