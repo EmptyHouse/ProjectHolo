@@ -10,7 +10,9 @@ public class EHWorldTable : EHDataTable<EHWorldDataRow>
         
         foreach (EHWorldDataRow Row in Rows)
         {
-            Row.WorldId = (byte) (Row.Id.GetHashCode() % (byte.MaxValue + 1));
+            if (Row.Id == null) continue;
+            
+            Row.WorldId = WorldNameToId(Row.Id);
         }
     }
 
@@ -24,6 +26,11 @@ public class EHWorldTable : EHDataTable<EHWorldDataRow>
             }
         }
         return null;
+    }
+
+    public static byte WorldNameToId(string WorldName)
+    {
+        return (byte) (WorldName.GetHashCode() % (byte.MaxValue + 1));
     }
 }
 

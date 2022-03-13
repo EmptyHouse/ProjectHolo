@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: WorldSceneTable
   m_EditorClassIdentifier: 
   Rows:
-  - Id: Training
-    WorldId: 32
+  - Id: training
+    WorldId: 64
     DisplayName: Training Arena
     SceneToLoad:
       m_SceneAsset: {fileID: 102900000, guid: 898c13bb50025a543a73c4ced7ee2259, type: 3}

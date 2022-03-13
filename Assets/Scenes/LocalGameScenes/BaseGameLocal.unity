@@ -307,6 +307,10 @@ PrefabInstance:
       value: GameInstance
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: GameConfig.WorldId
+      value: training
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: WorldSettings.GameState
       value: 
       objectReference: {fileID: 9094938580873359767, guid: 32f905581d7e1e84f9fa93732c687f94, type: 3}
