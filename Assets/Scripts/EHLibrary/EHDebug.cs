@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
 using EmptyHouseGames.ProjectHolo;
+using Unity.VisualScripting;
 
 public static class EHDebug
 {
@@ -37,24 +38,34 @@ public static class EHDebug
 #endif
     }
 
-    public static void DrawPoint(Vector2 Point, float Radius = 1, float Seconds = 1)
+    public static void DrawPoint(Vector2 Point, bool FillCircle = false, float Radius = 1)
     {
-
+        DrawPoint(Point, Color.red, FillCircle, Radius);
     }
 
-    public static void DrawPoint(Vector2 Point, Color DebugColor, float Radius = 1, float Seconds = 1)
+    public static void DrawPoint(Vector2 Point, Color DebugColor, bool FillCircle = false, float Radius = 1)
     {
-
+#if UNITY_EDITOR
+        UnityEditor.Handles.color = DebugColor;
+        Vector3 VecOriginPoint = Point;
+        if (FillCircle)
+            UnityEditor.Handles.DrawSolidDisc(Point, Vector3.forward, Radius);
+        else
+            UnityEditor.Handles.DrawSolidDisc(Point, Vector3.forward, Radius);
+#endif
     }
 
-    public static void DrawLine(Vector2 Origin, Vector2 EndPoint, float Seconds = 1)
+    public static void DrawLine(Vector2 Origin, Vector2 EndPoint)
     {
-
+        DrawLine(Origin, EndPoint, Color.red);
     }
 
-    public static void DrawLine(Vector2 Origin, Vector2 EndPoint, Color DebugColor, float Seconds = 1)
+    public static void DrawLine(Vector2 Origin, Vector2 EndPoint, Color DebugColor)
     {
-
+        #if UNITY_EDITOR
+        UnityEditor.Handles.color = DebugColor;
+        UnityEditor.Handles.DrawLine(Origin, EndPoint);
+        #endif
     }
 
     public static void DebugPrintByteArray(byte[] Data, bool DisplayHex = false)
