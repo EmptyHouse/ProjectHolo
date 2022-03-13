@@ -23,10 +23,10 @@ public class EHBoxCollider2D : EHBaseActorComponent, ISerializable
     
     private EHBoxColliderState BoxColliderStateHolder = new EHBoxColliderState();
 
-    private FRect2D BoxRect 
+    public FRect2D BoxRect 
     { 
         get => BoxColliderStateHolder.BoxRect;
-        set => BoxColliderStateHolder.BoxRect = value;
+        private set => BoxColliderStateHolder.BoxRect = value;
     }
     
     private FRect2D PreviousRect 

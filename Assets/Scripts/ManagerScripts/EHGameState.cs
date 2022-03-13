@@ -53,7 +53,8 @@ public class EHGameState : MonoBehaviour, ISerializable
 
     public virtual void InitializeGameState()
     {
-        CurrentGameState = EMatchState.PreGame;
+        CurrentGameState = EMatchState.InMatch;
+        //CurrentGameState = EMatchState.PreGame;
     }
 
     #region override methods

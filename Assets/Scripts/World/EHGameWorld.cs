@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class EHGameWorld : MonoBehaviour
 {
+    public float MinBounds => -BoundsSize;
+    public float MaxBounds => BoundsSize;
     public EHSpawnPoint[] CharacterSpawnPoints;
     public EHCameraSpawnPoint CameraSpawnPoint;
     public float BoundsSize = 10;

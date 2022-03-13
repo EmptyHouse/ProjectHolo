@@ -15,10 +15,10 @@ public class EHLocalGameMode : EHBaseGameMode
     #endregion debug
 
     #region member variables
+    public EHGameWorld GameWorldSettings { get; private set; }
     #endregion member variables
 
     #region game managers
-
     public EHFollowCamera MainGameCamera { get; private set; }
     public EHHitboxManager HitboxManager { get; private set; }
     public EHSpawnPoolManager SpawnPool { get; private set; }
@@ -116,8 +116,9 @@ public class EHLocalGameMode : EHBaseGameMode
     /// <param name="gameConfig"></param>
     private void LoadFromMatchConfig(EHMatchConfig gameConfig)
     {
-        EHSpawnPoint[] SpawnPoints = FindObjectsOfType<EHSpawnPoint>();
-        EHCameraSpawnPoint CameraSpawnPoint = FindObjectOfType<EHCameraSpawnPoint>();
+        GameWorldSettings = FindObjectOfType<EHGameWorld>();
+        EHSpawnPoint[] SpawnPoints = GameWorldSettings.CharacterSpawnPoints;
+        EHCameraSpawnPoint CameraSpawnPoint = GameWorldSettings.CameraSpawnPoint;
         Dictionary<int, EHSpawnPoint> SpawnPointDictionary = new Dictionary<int, EHSpawnPoint>();
         List<EHBaseController> PlayerControllers = new List<EHBaseController>();
         foreach (EHSpawnPoint SpawnPoint in SpawnPoints)

@@ -9,10 +9,15 @@ public class EHPhysicsManager : EHBaseGameManager
     private HashSet<EHPhysics2D> PhysicsList = new HashSet<EHPhysics2D>();
     // NOTE: Make this a specific Physics collider list instead of just every type of collider. Static colliders do not need to updated every frame like physics colilders
     private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
+    // A reference to the game world. Primarily used to calculate the bounds of the world so players can not go passed them
+    private EHGameWorld CachedGameWorld;
 
     public override void Initialize()
     {
         base.Initialize();
+        if (EHGameInstance.Instance.GameMode == null || !(EHGameInstance.Instance.GameMode is EHLocalGameMode))
+            return;
+        CachedGameWorld = ((EHLocalGameMode) EHGameInstance.Instance.GameMode).GameWorldSettings;
     }
 
     // 
@@ -27,8 +32,20 @@ public class EHPhysicsManager : EHBaseGameManager
         {
             if (Collider.CachedPhysics.GetActorPosition().Y < 0)
             {
-                Collider.CachedPhysics.SetActorPosition(new FVector2(Collider.CachedPhysics.GetActorPosition().X, 0));
+                Collider.SetActorPosition(new FVector2(Collider.GetActorPosition().X, 0));
                 Collider.CachedPhysics.Velocity = new FVector2(Collider.CachedPhysics.Velocity.X, 0);
+            }
+            // Make it so that the player can not go passed the left most bounds
+            if (Collider.BoxRect.MinBounds.X < CachedGameWorld.MinBounds)
+            {
+                Collider.SetActorPosition(new FVector2(CachedGameWorld.MinBounds + Collider.ColliderSize.X / 2f
+                    , Collider.GetActorPosition().Y));
+            }
+            // make it so that the player can not go passed the right most bounds
+            if (Collider.BoxRect.MaxBounds.X > CachedGameWorld.MaxBounds)
+            {
+                Collider.SetActorPosition(new FVector2(CachedGameWorld.MaxBounds - Collider.ColliderSize.X / 2f,
+                    Collider.GetActorPosition().Y));
             }
         }
         foreach (EHBoxCollider2D boxCollider in BoxColliderList)
