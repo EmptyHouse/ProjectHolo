@@ -28,30 +28,47 @@ public class EHPhysicsManager : EHBaseGameManager
         {
             physicsComponent.UpdatePhysics();
         }
+
+        foreach (EHBoxCollider2D boxCollider2D in BoxColliderList)
+        {
+            boxCollider2D.UpdateColliderSize();
+        }
+
         foreach (EHBoxCollider2D Collider in BoxColliderList)
         {
-            if (Collider.CachedPhysics.GetActorPosition().Y < 0)
+            bool anyAdjustment = false;
+            if (Collider.GetActorPosition().Y < 0)
             {
                 Collider.SetActorPosition(new FVector2(Collider.GetActorPosition().X, 0));
                 Collider.CachedPhysics.Velocity = new FVector2(Collider.CachedPhysics.Velocity.X, 0);
+                anyAdjustment = true;
             }
+
             // Make it so that the player can not go passed the left most bounds
             if (Collider.BoxRect.MinBounds.X < CachedGameWorld.MinBounds)
             {
+
                 Collider.SetActorPosition(new FVector2(CachedGameWorld.MinBounds + Collider.ColliderSize.X / 2f
                     , Collider.GetActorPosition().Y));
+                Collider.CachedPhysics.Velocity = new FVector2(0, Collider.CachedPhysics.Velocity.Y);
+                anyAdjustment = true;
             }
+
             // make it so that the player can not go passed the right most bounds
             if (Collider.BoxRect.MaxBounds.X > CachedGameWorld.MaxBounds)
             {
                 Collider.SetActorPosition(new FVector2(CachedGameWorld.MaxBounds - Collider.ColliderSize.X / 2f,
                     Collider.GetActorPosition().Y));
+                Collider.CachedPhysics.Velocity = new FVector2(0, Collider.CachedPhysics.Velocity.Y);
+                anyAdjustment = true;
+            }
+
+            if (anyAdjustment)
+            {
+                Collider.UpdateColliderSize();
             }
         }
-        foreach (EHBoxCollider2D boxCollider in BoxColliderList)
-        {
-            boxCollider.UpdateColliderSize();
-        }
+
         for (int i = 0; i < BoxColliderList.Count - 1; ++i)
         {
             for (int j = i + 1; j < BoxColliderList.Count; ++j)
