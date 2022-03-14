@@ -1,167 +1,194 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
-using UnityEngine.Serialization;
 
-public class EHBoxCollider2D : EHBaseActorComponent, ISerializable
+namespace EmptyHouseGames.ProjectHolo.Physics
 {
-    public enum EColliderType
+    public enum EWallCollision : int
     {
-        Static,
-        Physics,
+        None = 0,
+        WallLeft = -1,
+        WallRight = 1,
     }
 
-    [System.Serializable]
-    public class EHBoxColliderState : EHStateHolder
+    /// <summary>
+    /// Box collider object that is specifically to be used for our Character in game. If we want a more generic collider we will
+    /// have to create a parent object and move base logic there in the future
+    /// </summary>
+    public class EHBoxCollider2D : EHBaseActorComponent, ISerializable
     {
-        [HideInInspector]
-        public FRect2D BoxRect;
-        [HideInInspector]
-        public FRect2D PreviousRect;
-    }
-    
-    private EHBoxColliderState BoxColliderStateHolder = new EHBoxColliderState();
-
-    public FRect2D BoxRect 
-    { 
-        get => BoxColliderStateHolder.BoxRect;
-        private set => BoxColliderStateHolder.BoxRect = value;
-    }
-    
-    private FRect2D PreviousRect 
-    {
-        get => BoxColliderStateHolder.PreviousRect;
-        set => BoxColliderStateHolder.PreviousRect = value;
-    }
-    // NOTE: This needs to be saved and loaded to our StateHolder
-    public FVector2 ColliderSize = FVector2.One;
-    public FVector2 ColliderPosition = FVector2.Zero;
-    [Tooltip("If this is marked as a character collider, the origin will be found at the base of the collider")]
-    public bool IsCharacterCollider;
-    public EColliderType ColliderType;
-    private FRect2D PhysicsSweepRect;
-    public EHPhysics2D CachedPhysics { get; private set; }
-
-    #region monobehaviour methods
-    protected override void Awake()
-    {
-        base.Awake();
-        UpdateColliderSize();
-        PreviousRect = BoxRect;
-        CachedPhysics = GetComponent<EHPhysics2D>();
-    }
-
-    private void OnEnable()
-    {
-        if (EHGameInstance.Instance)
+        public enum EColliderType
         {
-            EHGameInstance.Instance.PhysicsManager.AddColliderComponent(this);
+            Static,
+            Physics,
         }
-    }
 
-    private void OnDisable()
-    {
-        if (EHGameInstance.Instance)
+        [System.Serializable]
+        protected class EHBoxColliderState : EHStateHolder
         {
-            EHGameInstance.Instance.PhysicsManager.RemoveColliderComponent(this);
-        }
-    }
+            [HideInInspector]
+            public FRect2D BoxRect;
+            [HideInInspector]
+            public FRect2D PreviousRect;
 
-    private void OnDrawGizmos()
-    {
-        DebugDrawBox2D();
-    }
-
-    private void OnValidate()
-    {
-        if (GetComponent<EHPhysics2D>())
-        {
-            ColliderType = EColliderType.Physics;
+            public EWallCollision WallCollisionState;
         }
-        else
-        {
-            ColliderType = EColliderType.Static;
-        }
-    }
-    #endregion monobehaviour methods
 
-    public void UpdateColliderSize()
-    {
-        PreviousRect = BoxRect;
-        FVector2 OriginPoint = transform.position;
-        OriginPoint += ColliderPosition;
-        //NOTE: This is a hack. You will have to change the sprite holder for this soon
-        FVector2 UpdatedColliderSize = new FVector2(Mathf.Abs(transform.localScale.x), transform.localScale.y);
-        UpdatedColliderSize *= ColliderSize;
+        private EHBoxColliderState BoxColliderStateHolder = new EHBoxColliderState();
         
-        if (!IsCharacterCollider)
-        {
-            OriginPoint.Y -= UpdatedColliderSize.Y / 2f;
+        public FRect2D r_BoxRect 
+        { 
+            get => BoxColliderStateHolder.BoxRect;
+            private set => BoxColliderStateHolder.BoxRect = value;
         }
-        OriginPoint.X -= UpdatedColliderSize.X / 2f;
-        FRect2D UpdateColliderRect = new FRect2D()
+        
+        private FRect2D r_PreviousRect 
         {
-            RectPosition = OriginPoint,
-            RectSize = UpdatedColliderSize,
-        };
-        BoxRect = UpdateColliderRect;
-        FVector2 MinBounds = new FVector2(Mathf.Min(PreviousRect.MinBounds.X + .01f, BoxRect.MinBounds.X), Mathf.Min(PreviousRect.MinBounds.Y, BoxRect.MinBounds.Y));
-        FVector2 MaxBounds = new FVector2(Mathf.Max(PreviousRect.MaxBounds.X - .01f, BoxRect.MaxBounds.X), Mathf.Max(PreviousRect.MaxBounds.Y, BoxRect.MaxBounds.Y));
-        PhysicsSweepRect = new FRect2D()
-        {
-            RectPosition = MinBounds,
-            RectSize = MaxBounds - MinBounds,
-        };
-    }
-
-    public bool IsIntersectingCollider(EHBoxCollider2D OtherCollider)
-    {
-        return OtherCollider.PhysicsSweepRect.IsOverlappingRect(this.PhysicsSweepRect);
-    }
-
-    #region override methods
-
-    public void PushColliderHorizontally(EHBoxCollider2D OtherCollider)
-    {
-        float Offset = 0;
-        FVector2 MidPointOther = (OtherCollider.BoxRect.MaxBounds + OtherCollider.BoxRect.MinBounds) / 2f;
-        FVector2 MidPointThis = (BoxRect.MinBounds + BoxRect.MaxBounds) / 2f;
-        if (MidPointOther.X < MidPointThis.X)
-        {
-            Offset = BoxRect.MinBounds.X - OtherCollider.BoxRect.MaxBounds.X;
+            get => BoxColliderStateHolder.PreviousRect;
+            set => BoxColliderStateHolder.PreviousRect = value;
         }
-        else
-        {
-            Offset = BoxRect.MaxBounds.X - OtherCollider.BoxRect.MinBounds.X;
-        }
-        if (Offset != 0f)
-        {
-            OtherCollider.SetActorPosition(OtherCollider.GetActorPosition() + FVector2.Right * Offset);
-        }
-    }
-    
-    public EHStateHolder SaveStateHolder()
-    {
-        return BoxColliderStateHolder;
-    }
 
-    public void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        BoxColliderStateHolder = (EHBoxColliderState)ReloadState;
-    }
-    #endregion override methods
-
-    #region Debug Methods
-    private void DebugDrawBox2D()
-    {
-        if (!Application.isPlaying)
+        public EWallCollision r_WallCollisionState
         {
+            get => BoxColliderStateHolder.WallCollisionState;
+            private set => BoxColliderStateHolder.WallCollisionState = value;
+        }
+        // NOTE: This needs to be saved and loaded to our StateHolder
+        public FVector2 ColliderSize = FVector2.One;
+        public FVector2 ColliderPosition = FVector2.Zero;
+        [Tooltip("If this is marked as a character collider, the origin will be found at the base of the collider")]
+        public bool IsCharacterCollider;
+        public EColliderType ColliderType;
+        private FRect2D PhysicsSweepRect;
+        public EHPhysics2D CachedPhysics { get; private set; }
+
+        #region monobehaviour methods
+        protected override void Awake()
+        {
+            base.Awake();
             UpdateColliderSize();
+            r_PreviousRect = r_BoxRect;
+            CachedPhysics = GetComponent<EHPhysics2D>();
         }
-        Color DebugDrawColor = Color.green;
-        EHDebug.DebugDrawBox2D(PhysicsSweepRect, Color.red, false);
-        EHDebug.DebugDrawBox2D(BoxRect, DebugDrawColor, false);
+
+        private void OnEnable()
+        {
+            if (EHGameInstance.Instance)
+            {
+                EHGameInstance.Instance.PhysicsManager.AddColliderComponent(this);
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (EHGameInstance.Instance)
+            {
+                EHGameInstance.Instance.PhysicsManager.RemoveColliderComponent(this);
+            }
+        }
+
+        private void OnDrawGizmos()
+        {
+            DebugDrawBox2D();
+        }
+
+        private void OnValidate()
+        {
+            if (GetComponent<EHPhysics2D>())
+            {
+                ColliderType = EColliderType.Physics;
+            }
+            else
+            {
+                ColliderType = EColliderType.Static;
+            }
+        }
+        #endregion monobehaviour methods
+
+        public void UpdateColliderSize()
+        {
+            r_PreviousRect = r_BoxRect;
+            FVector2 OriginPoint = transform.position;
+            OriginPoint += ColliderPosition;
+            //NOTE: This is a hack. You will have to change the sprite holder for this soon
+            FVector2 UpdatedColliderSize = new FVector2(Mathf.Abs(transform.localScale.x), transform.localScale.y);
+            UpdatedColliderSize *= ColliderSize;
+            
+            if (!IsCharacterCollider)
+            {
+                OriginPoint.Y -= UpdatedColliderSize.Y / 2f;
+            }
+            OriginPoint.X -= UpdatedColliderSize.X / 2f;
+            FRect2D UpdateColliderRect = new FRect2D()
+            {
+                RectPosition = OriginPoint,
+                RectSize = UpdatedColliderSize,
+            };
+            r_BoxRect = UpdateColliderRect;
+            FVector2 MinBounds = new FVector2(Mathf.Min(r_PreviousRect.MinBounds.X + .01f, r_BoxRect.MinBounds.X), Mathf.Min(r_PreviousRect.MinBounds.Y, r_BoxRect.MinBounds.Y));
+            FVector2 MaxBounds = new FVector2(Mathf.Max(r_PreviousRect.MaxBounds.X - .01f, r_BoxRect.MaxBounds.X), Mathf.Max(r_PreviousRect.MaxBounds.Y, r_BoxRect.MaxBounds.Y));
+            PhysicsSweepRect = new FRect2D()
+            {
+                RectPosition = MinBounds,
+                RectSize = MaxBounds - MinBounds,
+            };
+        }
+
+        public bool IsIntersectingCollider(EHBoxCollider2D OtherCollider)
+        {
+            return OtherCollider.PhysicsSweepRect.IsOverlappingRect(this.PhysicsSweepRect);
+        }
+
+        // Set the wall collision state of our collider
+        public void SetWallCollisionState(EWallCollision WallCollisionState)
+        {
+            if (WallCollisionState == r_WallCollisionState) return;
+            r_WallCollisionState = WallCollisionState;
+        }
+
+        #region override methods
+
+        public void PushColliderHorizontally(EHBoxCollider2D OtherCollider)
+        {
+            float Offset = 0;
+            FVector2 MidPointOther = (OtherCollider.r_BoxRect.MaxBounds + OtherCollider.r_BoxRect.MinBounds) / 2f;
+            FVector2 MidPointThis = (r_BoxRect.MinBounds + r_BoxRect.MaxBounds) / 2f;
+            if (MidPointOther.X < MidPointThis.X)
+            {
+                Offset = r_BoxRect.MinBounds.X - OtherCollider.r_BoxRect.MaxBounds.X;
+            }
+            else
+            {
+                Offset = r_BoxRect.MaxBounds.X - OtherCollider.r_BoxRect.MinBounds.X;
+            }
+            if (Offset != 0f)
+            {
+                OtherCollider.SetActorPosition(OtherCollider.GetActorPosition() + FVector2.Right * Offset);
+            }
+        }
+        
+        public EHStateHolder SaveStateHolder()
+        {
+            return BoxColliderStateHolder;
+        }
+
+        public void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            BoxColliderStateHolder = (EHBoxColliderState)ReloadState;
+        }
+        #endregion override methods
+
+        #region Debug Methods
+        private void DebugDrawBox2D()
+        {
+            if (!Application.isPlaying)
+            {
+                UpdateColliderSize();
+            }
+            Color DebugDrawColor = Color.green;
+            EHDebug.DebugDrawBox2D(PhysicsSweepRect, Color.red, false);
+            EHDebug.DebugDrawBox2D(r_BoxRect, DebugDrawColor, false);
+        }
+        #endregion Debug Methods
     }
-    #endregion Debug Methods
 }
+

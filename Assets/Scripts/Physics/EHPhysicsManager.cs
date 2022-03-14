@@ -3,177 +3,195 @@ using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
-public class EHPhysicsManager : EHBaseGameManager
+namespace EmptyHouseGames.ProjectHolo.Physics
 {
-    // List of all physics components in our scene. 
-    private HashSet<EHPhysics2D> PhysicsList = new HashSet<EHPhysics2D>();
-    // NOTE: Make this a specific Physics collider list instead of just every type of collider. Static colliders do not need to updated every frame like physics colilders
-    private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
-    // A reference to the game world. Primarily used to calculate the bounds of the world so players can not go passed them
-    private EHGameWorld CachedGameWorld;
-
-    public override void Initialize()
+    public class EHPhysicsManager : EHBaseGameManager
     {
-        base.Initialize();
-        if (EHGameInstance.Instance.GameMode == null || !(EHGameInstance.Instance.GameMode is EHLocalGameMode))
-            return;
-        CachedGameWorld = ((EHLocalGameMode) EHGameInstance.Instance.GameMode).GameWorldSettings;
-    }
+        // List of all physics components in our scene. 
+        private HashSet<EHPhysics2D> PhysicsList = new HashSet<EHPhysics2D>();
+        // NOTE: Make this a specific Physics collider list instead of just every type of collider. Static colliders do not need to updated every frame like physics colilders
+        private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
+        // A reference to the game world. Primarily used to calculate the bounds of the world so players can not go passed them
+        private EHGameWorld CachedGameWorld;
 
-    // 
-    public override void TickManager()
-    {
-        base.TickManager();
-        foreach (EHPhysics2D physicsComponent in PhysicsList)
+        public override void Initialize()
         {
-            physicsComponent.UpdatePhysics();
+            base.Initialize();
+            if (EHGameInstance.Instance.GameMode == null || !(EHGameInstance.Instance.GameMode is EHLocalGameMode))
+                return;
+            CachedGameWorld = ((EHLocalGameMode) EHGameInstance.Instance.GameMode).GameWorldSettings;
         }
 
-        foreach (EHBoxCollider2D boxCollider2D in BoxColliderList)
+        // 
+        public override void TickManager()
         {
-            boxCollider2D.UpdateColliderSize();
-        }
-
-        foreach (EHBoxCollider2D Collider in BoxColliderList)
-        {
-            bool anyAdjustment = false;
-            if (Collider.GetActorPosition().Y < 0)
+            base.TickManager();
+            foreach (EHPhysics2D physicsComponent in PhysicsList)
             {
-                Collider.SetActorPosition(new FVector2(Collider.GetActorPosition().X, 0));
-                Collider.CachedPhysics.Velocity = new FVector2(Collider.CachedPhysics.Velocity.X, 0);
-                anyAdjustment = true;
+                physicsComponent.UpdatePhysics();
             }
 
-            // Make it so that the player can not go passed the left most bounds
-            if (Collider.BoxRect.MinBounds.X < CachedGameWorld.MinBounds)
+            foreach (EHBoxCollider2D boxCollider2D in BoxColliderList)
             {
-
-                Collider.SetActorPosition(new FVector2(CachedGameWorld.MinBounds + Collider.ColliderSize.X / 2f
-                    , Collider.GetActorPosition().Y));
-                Collider.CachedPhysics.Velocity = new FVector2(0, Collider.CachedPhysics.Velocity.Y);
-                anyAdjustment = true;
+                boxCollider2D.UpdateColliderSize();
             }
 
-            // make it so that the player can not go passed the right most bounds
-            if (Collider.BoxRect.MaxBounds.X > CachedGameWorld.MaxBounds)
+            foreach (EHBoxCollider2D Collider in BoxColliderList)
             {
-                Collider.SetActorPosition(new FVector2(CachedGameWorld.MaxBounds - Collider.ColliderSize.X / 2f,
-                    Collider.GetActorPosition().Y));
-                Collider.CachedPhysics.Velocity = new FVector2(0, Collider.CachedPhysics.Velocity.Y);
-                anyAdjustment = true;
+                bool anyEnvironmentAdjustment = false;
+                if (Collider.GetActorPosition().Y < 0)
+                {
+                    Collider.SetActorPosition(new FVector2(Collider.GetActorPosition().X, 0));
+                    Collider.CachedPhysics.Velocity = new FVector2(Collider.CachedPhysics.Velocity.X, 0);
+                    anyEnvironmentAdjustment = true;
+                }
+
+                // Make it so that the player can not go passed the left most bounds
+                if (Collider.r_BoxRect.MinBounds.X < CachedGameWorld.MinBounds)
+                {
+
+                    Collider.SetActorPosition(new FVector2(CachedGameWorld.MinBounds + Collider.ColliderSize.X / 2f
+                        , Collider.GetActorPosition().Y));
+                    Collider.CachedPhysics.Velocity = new FVector2(0, Collider.CachedPhysics.Velocity.Y);
+                    anyEnvironmentAdjustment = true;
+                    Collider.SetWallCollisionState(EWallCollision.WallLeft);
+                }
+                // make it so that the player can not go passed the right most bounds
+                else if (Collider.r_BoxRect.MaxBounds.X > CachedGameWorld.MaxBounds)
+                {
+                    Collider.SetActorPosition(new FVector2(CachedGameWorld.MaxBounds - Collider.ColliderSize.X / 2f,
+                        Collider.GetActorPosition().Y));
+                    Collider.CachedPhysics.Velocity = new FVector2(0, Collider.CachedPhysics.Velocity.Y);
+                    anyEnvironmentAdjustment = true;
+                    Collider.SetWallCollisionState(EWallCollision.WallRight);
+                }
+                else
+                {
+                    Collider.SetWallCollisionState(EWallCollision.None);
+                }
+
+                if (anyEnvironmentAdjustment)
+                {
+                    Collider.UpdateColliderSize();
+                }
             }
 
-            if (anyAdjustment)
+            for (int i = 0; i < BoxColliderList.Count - 1; ++i)
             {
-                Collider.UpdateColliderSize();
+                for (int j = i + 1; j < BoxColliderList.Count; ++j)
+                {
+                    CalculateColliderSweeps(BoxColliderList[i], BoxColliderList[j]);
+                }
+            }
+            
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Collider1"></param>
+        /// <param name="Collider2"></param>
+        public void CalculateColliderSweeps(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
+        {
+            if (!Collider1.IsIntersectingCollider(Collider2)) return;
+            if (!Collider1.CachedPhysics || !Collider2.CachedPhysics) return;
+            
+            float X1Vel = Collider1.CachedPhysics.Velocity.X;
+            float X2Vel = Collider2.CachedPhysics.Velocity.X;
+            
+            float VelOffset;
+            if (Mathf.Sign(X1Vel) == Mathf.Sign(X2Vel))
+            {
+                VelOffset = Mathf.Sign(X1Vel) * Mathf.Max(Mathf.Abs(X1Vel), Mathf.Abs(X2Vel));
+            }
+            else
+            {
+                VelOffset = X1Vel + X2Vel;
+            }
+            float OffsetX1 = (VelOffset - X1Vel) * Collider1.CachedPhysics.ActorDeltaTime;
+            float offsetX2 = (VelOffset - X2Vel) * Collider2.CachedPhysics.ActorDeltaTime;
+            Collider1.CachedPhysics.SetActorPosition(Collider1.CachedPhysics.GetActorPosition() + new FVector2(OffsetX1, 0));
+            Collider2.CachedPhysics.SetActorPosition(Collider2.CachedPhysics.GetActorPosition() + new FVector2(offsetX2, 0));
+            Collider1.UpdateColliderSize();
+            Collider2.UpdateColliderSize();
+            PushOutHorizontally(Collider1, Collider2);
+        }
+
+        private void PushOutHorizontally(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
+        {
+            if (Collider1.r_WallCollisionState != EWallCollision.None)
+            {
+                Collider1.PushColliderHorizontally(Collider2);
+            }
+            if (Collider2.r_WallCollisionState != EWallCollision.None)
+            {
+                Collider2.PushColliderHorizontally(Collider1);
+            }
+            if (Collider1.GetActorPosition().Y > Collider2.GetActorPosition().Y)
+            {
+                Collider1.PushColliderHorizontally(Collider2);
+                return;
+            }
+            if (Collider2.GetActorPosition().Y > Collider1.GetActorPosition().Y)
+            {
+                Collider2.PushColliderHorizontally(Collider1);
             }
         }
 
-        for (int i = 0; i < BoxColliderList.Count - 1; ++i)
+        public void AddPhysicsComponent(EHPhysics2D PhysicsComponent)
         {
-            for (int j = i + 1; j < BoxColliderList.Count; ++j)
+            if (!PhysicsComponent)
             {
-                CalculateColliderSweeps(BoxColliderList[i], BoxColliderList[j]);
+                Debug.LogWarning("Null or disabled physics component added to our physics manager");
+                return;
+            }
+
+            if (PhysicsList.Add(PhysicsComponent)) return;
+            Debug.LogWarning("PhysicsComponent was already added to our list: " + PhysicsComponent.name);
+            return;
+        }
+
+        public void RemovePhysicsComponent(EHPhysics2D PhysicsComponent)
+        {
+            if (PhysicsComponent == null)
+            {
+                Debug.LogWarning("The physics component that was passed in was null");
+            }
+            if (!PhysicsList.Remove(PhysicsComponent))
+            {
+                Debug.LogWarning("The physics component was not found in our list, perhaps it was deleted/removed earlier");
             }
         }
-        
-    }
 
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="Collider1"></param>
-    /// <param name="Collider2"></param>
-    public void CalculateColliderSweeps(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
-    {
-        if (!Collider1.IsIntersectingCollider(Collider2)) return;
-        if (!Collider1.CachedPhysics || !Collider2.CachedPhysics) return;
-        
-        float X1Vel = Collider1.CachedPhysics.Velocity.X;
-        float X2Vel = Collider2.CachedPhysics.Velocity.X;
-        
-        float VelOffset;
-        if (Mathf.Sign(X1Vel) == Mathf.Sign(X2Vel))
+        public void AddColliderComponent(EHBoxCollider2D BoxCollider)
         {
-            VelOffset = Mathf.Sign(X1Vel) * Mathf.Max(Mathf.Abs(X1Vel), Mathf.Abs(X2Vel));
-        }
-        else
-        {
-            VelOffset = X1Vel + X2Vel;
-        }
-        float OffsetX1 = (VelOffset - X1Vel) * Collider1.CachedPhysics.ActorDeltaTime;
-        float offsetX2 = (VelOffset - X2Vel) * Collider2.CachedPhysics.ActorDeltaTime;
-        Collider1.CachedPhysics.SetActorPosition(Collider1.CachedPhysics.GetActorPosition() + new FVector2(OffsetX1, 0));
-        Collider2.CachedPhysics.SetActorPosition(Collider2.CachedPhysics.GetActorPosition() + new FVector2(offsetX2, 0));
-        Collider1.UpdateColliderSize();
-        Collider2.UpdateColliderSize();
-        PushOutHorizontally(Collider1, Collider2);
-    }
-
-    private void PushOutHorizontally(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
-    {
-        if (Collider1.GetActorPosition().Y > Collider2.GetActorPosition().Y)
-        {
-            Collider1.PushColliderHorizontally(Collider2);
-        }
-        else if (Collider2.GetActorPosition().Y > Collider1.GetActorPosition().Y)
-        {
-            Collider2.PushColliderHorizontally(Collider1);
-        }
-    }
-
-    public void AddPhysicsComponent(EHPhysics2D PhysicsComponent)
-    {
-        if (!PhysicsComponent)
-        {
-            Debug.LogWarning("Null or disabled physics component added to our physics manager");
-            return;
+            if (BoxCollider == null)
+            {
+                Debug.LogWarning("Box Collider Was null");
+                return;
+            }
+            if (BoxColliderList.Contains(BoxCollider))
+            {
+                Debug.LogWarning("Box Collider was already added to our list: " + BoxCollider.name);
+                return;
+            }
+            BoxColliderList.Add(BoxCollider);
         }
 
-        if (PhysicsList.Add(PhysicsComponent)) return;
-        Debug.LogWarning("PhysicsComponent was already added to our list: " + PhysicsComponent.name);
-        return;
-    }
-
-    public void RemovePhysicsComponent(EHPhysics2D PhysicsComponent)
-    {
-        if (PhysicsComponent == null)
+        public void RemoveColliderComponent(EHBoxCollider2D BoxCollider)
         {
-            Debug.LogWarning("The physics component that was passed in was null");
+            if (BoxCollider == null)
+            {
+                Debug.Log("Box Collider Was Null");
+                return;
+            }
+            if (!BoxColliderList.Contains(BoxCollider))
+            {
+                Debug.LogWarning("Box Collider was not found in our list. Perhaps it wwas removed earlier: " + BoxCollider.name);
+                return;
+            }
+            BoxColliderList.Remove(BoxCollider);
         }
-        if (!PhysicsList.Remove(PhysicsComponent))
-        {
-            Debug.LogWarning("The physics component was not found in our list, perhaps it was deleted/removed earlier");
-        }
-    }
-
-    public void AddColliderComponent(EHBoxCollider2D BoxCollider)
-    {
-        if (BoxCollider == null)
-        {
-            Debug.LogWarning("Box Collider Was null");
-            return;
-        }
-        if (BoxColliderList.Contains(BoxCollider))
-        {
-            Debug.LogWarning("Box Collider was already added to our list: " + BoxCollider.name);
-            return;
-        }
-        BoxColliderList.Add(BoxCollider);
-    }
-
-    public void RemoveColliderComponent(EHBoxCollider2D BoxCollider)
-    {
-        if (BoxCollider == null)
-        {
-            Debug.Log("Box Collider Was Null");
-            return;
-        }
-        if (!BoxColliderList.Contains(BoxCollider))
-        {
-            Debug.LogWarning("Box Collider was not found in our list. Perhaps it wwas removed earlier: " + BoxCollider.name);
-            return;
-        }
-        BoxColliderList.Remove(BoxCollider);
     }
 }
+
