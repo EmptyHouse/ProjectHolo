@@ -116,7 +116,12 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             Collider2.UpdateColliderSize();
             PushOutHorizontally(Collider1, Collider2);
         }
-
+        
+        /// <summary>
+        /// Need to figure out issues with pushing character along wall while one is in the air. 
+        /// </summary>
+        /// <param name="Collider1"></param>
+        /// <param name="Collider2"></param>
         private void PushOutHorizontally(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
         {
             if (Collider1.r_WallCollisionState != EWallCollision.None)
