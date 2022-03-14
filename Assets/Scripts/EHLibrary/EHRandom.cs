@@ -4,69 +4,52 @@ using System;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
-public static class EHRandom
+
+/// <summary>
+/// Random number generator that is also able to be rolled back. By resetting the seed to a previous value, we can reset the
+/// order of randomly generated numbers
+/// </summary>
+public class EHRandom : ISerializable
 {
-    private static System.Random Rand;
-    private static Queue<int> CachedGeneratedIntValues;
-    private static bool WasRestored;
+    private float CurrentSeed;
+    private const float ScalerMultiply = 1.57f;
+    private const float ScalerAdd = 10150;
 
-    public static void InitializeRandom(int Seed)
+    private void SetCurrentSeed(float SeedValue)
     {
-        Rand = new System.Random(Seed);
-        CachedGeneratedIntValues = new Queue<int>();
-        WasRestored = false;
-    }
-
-    public static void RestoreRandom(int Count)
-    {
-        for (int i = 0; i < Count; ++i)
-        {
-            CachedGeneratedIntValues.Dequeue();
-        }
-        WasRestored = true;
-    }
-
-    public static float NextFloat()
-    {
-        return (float)GenerateInt() / (float)(int.MaxValue - 1);
-    }
-
-    public static int Next()
-    {
-        return GenerateInt();
+        
     }
     
-    // Returns a value between 0 and Max (exclusive)
-    public static int Next(int Max)
+    // Returns our current seed for rollback purposes. We will want to restore this value
+    private float GetCurrentSeed()
     {
-        return GenerateInt() % Max;
+        return CurrentSeed;
     }
 
-    // Returns a vale between Min (inclusive) and Max (exclusive)
-    public static int Next(int Min, int Max)
+    public static float RandomFloat()
     {
-        return (GenerateInt() % (Max - Min)) + Min;
+        return 0;
     }
 
-    // Returns a random unit Vector 
-    public static FVector2 GetRandomUnitVector()
+    public static int RandomRange(int min, int max)
     {
-        float Radians = 2f * NextFloat();
-        return new FVector2(Mathf.Cos(Radians), Mathf.Sin(Radians));
+        return 0;
     }
 
-    private static int GenerateInt()
+    public static float RandomRange(float min, float max)
     {
-        if (WasRestored)
-        {
-            if (CachedGeneratedIntValues.Count > 0)
-            {
-                return CachedGeneratedIntValues.Dequeue();
-            }
-            WasRestored = false;
-        }
-        int RandVal = Rand.Next();
-        CachedGeneratedIntValues.Enqueue(RandVal);
-        return RandVal;
+        return 0;
     }
+    
+    #region override methods
+    public EHStateHolder SaveStateHolder()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        throw new NotImplementedException();
+    }
+    #endregion override methods
 }
