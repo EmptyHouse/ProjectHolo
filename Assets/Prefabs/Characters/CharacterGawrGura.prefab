@@ -589,7 +589,7 @@ GameObject:
   - component: {fileID: 3566031101834040172}
   - component: {fileID: 8365990638523879182}
   m_Layer: 0
-  m_Name: Hitbox2
+  m_Name: Hitbox3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
