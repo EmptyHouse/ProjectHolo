@@ -26,6 +26,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
     }
 
     // Mark this value true if we can block
+    [HideInInspector]
     public bool AnimCanBlock = false;
     
     protected EHCharacterDamageableState CharacterDamageState;
