@@ -14,7 +14,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
 
     public readonly int AnimHitType = Animator.StringToHash("HitType");
     public readonly int AnimHitStun = Animator.StringToHash("HitStun");
-    public readonly int AnimShieldStun = Animator.StringToHash("ShieldStun");
+    //public readonly int AnimShieldStun = Animator.StringToHash("ShieldStun");
     public readonly int AnimWasHit = Animator.StringToHash("WasHit");
 
     public class EHCharacterDamageableState : EHDamageableState
@@ -35,15 +35,18 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         get => CharacterDamageState.HitstunEndFrame;
         set => CharacterDamageState.HitstunEndFrame = value;
     }
+    
     protected EHitStunType r_HitStunType
     {
         get => CharacterDamageState.HitStunType;
         set => CharacterDamageState.HitStunType = value;
     }
 
-    // Make sure these are added to save state if this worksatta
+    // Make sure these are added to save state if this workstata
     private bool HitFromLeft = false;
+    // this will also need to be added to our save state
     private FVector2 KnockBack;
+    // 
     private EHCharacterInputComponent InputComponent;
 
     protected override void Awake()
@@ -61,7 +64,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         }
         if (r_HitStunEndFrame > EHGameInstance.Instance.GameState.CurrentFrame)
         {
-            CachedPhysics.Velocity = new FVector2((HitFromLeft ? 1 : -1) * KnockBack.X, KnockBack.Y);
+            //CachedPhysics.Velocity = new FVector2((HitFromLeft ? 1 : -1) * KnockBack.X, KnockBack.Y);
         }
     }
 
@@ -86,14 +89,15 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
         if (HitStunFrames <= 0) return false;
 
-        //Apply the appropriate animation events
-        CharacterAnimator.SetInteger(AnimHitStun, (int)r_HitStunType);
+        // Apply the appropriate animation events
+        CharacterAnimator.SetInteger(AnimHitType, (int)r_HitStunType);
         CharacterAnimator.SetTrigger(AnimWasHit);
         CharacterAnimator.SetInteger(AnimHitType, (int)HitData.AttackType);
         CharacterAnimator.UpdateAnimatorZeroTime();
 
         r_HitStunEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + HitStunFrames;
-        KnockBack = HitData.Knockback;
+        CachedPhysics.Velocity = new FVector2(CachedPhysics.Velocity.X, HitData.Knockback.y);
+        KnockBack = new FVector2(HitData.Knockback.x, 0);
         return true;
     }
 

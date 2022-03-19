@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 public enum EDrawLayer
 {
@@ -195,6 +197,7 @@ public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializabl
     public void SetTrigger(int Id)
     {
         CharacterAnimator.SetTrigger(Id);
+        
     }
 
     public void ResetTrigger(int Id)

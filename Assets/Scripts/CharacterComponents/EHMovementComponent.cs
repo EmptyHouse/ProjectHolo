@@ -55,6 +55,8 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         // Indicates whether or not we are in a state that allows us to change directions
         [HideInInspector]
         public bool AnimCanChangeDirections;
+        [HideInInspector]
+        public bool AnimIgnoreMovementUpdate;
 
         [SerializeField]
         private EHMovementStateHolder MovementStateHolder = new EHMovementStateHolder();
@@ -126,11 +128,14 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         #region override methods
         public void Tick()
         {
-            SetPlayerInput();
-            UpdateMovement();
+            if (!AnimIgnoreMovementUpdate)
+            {
+                SetPlayerInput();
+                UpdateMovement();
+            }
         }
 
-        MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
+        MonoBehaviour ITickable.BaseBehaviour => this;
         public EHStateHolder SaveStateHolder()
         {
             return MovementStateHolder;
