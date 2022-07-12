@@ -45,6 +45,7 @@ TextureImporter:
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -268,6 +269,14 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      gura_crouchingblock: 4633657504433144595
+      gura_airbackdash: -3417974190543367336
+      gura_standingblock: -9175426019158779393
+      gura_grab: 8821794865251905877
+      gura_airforwarddash: -2745764359307466843
+      gura_airblock: 770409195935379511
+      gura_isgrabbed: -3882367385872240816
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

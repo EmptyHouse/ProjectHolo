@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class EHCharacterAttackComponent : EHAttackComponent
 {
-    public readonly int AnimHitConfirm = Animator.StringToHash("HitConfirm");
+    private readonly int AnimHitConfirm = Animator.StringToHash("HitConfirm");
 
     [Header("Grabbing")]
     [Tooltip("The pivot point where we will hold grabbed opponents")]
@@ -47,6 +47,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
         OtherDamagedCharacter.SetActorPosition(GrabPivot.position);
     }
     #endregion grabbing methods
+    
     #region event functions
     // This can be used in the case that we want to apply our hit data directly to our opponent.
     // This can be useful in cases where our opponent is guaranteed to be hit even without interacting with our hitbox intersections

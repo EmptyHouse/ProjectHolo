@@ -33,6 +33,7 @@ TextureImporter:
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -115,7 +116,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 5f3c0b41ffdd6e040800000000000000
-      internalID: 4676669350704366581
+      internalID: 2425135050452397281
       vertices: []
       indices: 
       edges: []
@@ -130,6 +131,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      yk611_05_0: 2425135050452397281
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

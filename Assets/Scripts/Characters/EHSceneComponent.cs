@@ -93,15 +93,9 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
     }
     #region event functions
     // NOTE: Use these functions in the case that we need a roll-back safe way to call OnEnable and OnDisable
-    protected virtual void OnActorEnabled()
-    {
+    protected virtual void OnActorEnabled() { }
 
-    }
-
-    protected void OnActorDisabled()
-    {
-
-    }
+    protected virtual void OnActorDisabled() { }
 
     public virtual EHStateHolder SaveStateHolder()
     {

@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
-using UnityEngine.SocialPlatforms;
 
 
 /// <summary>
@@ -14,8 +11,8 @@ public abstract class EHBaseActorComponent : MonoBehaviour
 {
     // The associated actor. 
     protected EHBaseActor AssociatedActor;
-    public float ActorDeltaTime { get { return AssociatedActor.r_ActorDeltaTime; } }
-    public float ActorTimeScale { get { return AssociatedActor.r_ActorTimeScale;} }
+    public float ActorDeltaTime => AssociatedActor.r_ActorDeltaTime;
+    public float ActorTimeScale => AssociatedActor.r_ActorTimeScale;
 
     #region monobehaviour methods
     protected virtual void Awake()
