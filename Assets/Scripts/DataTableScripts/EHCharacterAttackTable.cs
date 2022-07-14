@@ -52,9 +52,10 @@ public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
 
 public enum EAttackHeight
 {
-    Mid,
-    Overhead,
-    Low,
+    Mid, // Can be blocked either high or low
+    Overhead, // Can only be blocked high
+    Low, // Can only be blocked low
+    Unblockable, // can not be blocked
 }
 
 [System.Serializable]

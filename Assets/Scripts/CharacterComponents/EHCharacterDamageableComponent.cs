@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
@@ -12,10 +10,9 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         ShieldStun,
     }
 
-    public readonly int AnimHitType = Animator.StringToHash("HitType");
-    public readonly int AnimHitStun = Animator.StringToHash("HitStun");
-    //public readonly int AnimShieldStun = Animator.StringToHash("ShieldStun");
-    public readonly int AnimWasHit = Animator.StringToHash("WasHit");
+    private readonly int AnimHitType = Animator.StringToHash("HitType");
+    private readonly int AnimHitStun = Animator.StringToHash("HitStun");
+    private readonly int AnimWasHit = Animator.StringToHash("WasHit");
 
     public class EHCharacterDamageableState : EHDamageableState
     {

@@ -11,7 +11,7 @@ public abstract class EHBaseActorComponent : MonoBehaviour
 {
     // The associated actor. 
     protected EHBaseActor AssociatedActor;
-    public float ActorDeltaTime => AssociatedActor.r_ActorDeltaTime;
+    public float ActorDeltaTime => AssociatedActor.ActorDeltaTime;
     public float ActorTimeScale => AssociatedActor.r_ActorTimeScale;
 
     #region monobehaviour methods

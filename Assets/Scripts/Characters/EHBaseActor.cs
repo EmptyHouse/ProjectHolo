@@ -20,7 +20,7 @@ public class EHBaseActor : EHSceneComponent, ITickable
     }
     protected ActorState actorState;
     public float r_ActorTimeScale { get { return actorState.ActorTimeScale; } set { actorState.ActorTimeScale = value; } }
-    public float r_ActorDeltaTime { get { return EHTime.DeltaTime * r_ActorTimeScale; } }
+    public float ActorDeltaTime => EHTime.DeltaTime * r_ActorTimeScale;
 
     public EHCharacterAnimator CharacterAnimator { get; private set; }
 
@@ -61,7 +61,7 @@ public class EHBaseActor : EHSceneComponent, ITickable
     #endregion serialization overrides
 
     #region tickable overrides
-    public MonoBehaviour BaseBehaviour { get { return this; } }
+    public MonoBehaviour BaseBehaviour => this;
     public virtual void Tick()
     {
         switch(actorState.CurrentState)
@@ -76,11 +76,11 @@ public class EHBaseActor : EHSceneComponent, ITickable
     public List<ITickable> GetAllTickComponents()
     {
         List<ITickable> AllTickableComponents = new List<ITickable>();
-        foreach (MonoBehaviour component in GetComponentsInChildren<MonoBehaviour>())
+        foreach (MonoBehaviour Component in GetComponentsInChildren<MonoBehaviour>())
         {
-            if (component is ITickable tickable)
+            if (Component is ITickable Tickable)
             {
-                AllTickableComponents.Add(tickable);
+                AllTickableComponents.Add(Tickable);
             }
         }
         return AllTickableComponents;
