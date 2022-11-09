@@ -10,10 +10,10 @@ public class EHBaseProjectile : EHSpawnableActor
     [System.Serializable]
     protected class ProjectileState : SpawnableActorState
     {
-        public EHBaseActor OwningActor;
+        public EHActor OwningActor;
     }
 
-    public EHBaseActor OwningActor { get { return cachedProjectileState.OwningActor; } set { cachedProjectileState.OwningActor = value; } }
+    public EHActor OwningActor { get { return cachedProjectileState.OwningActor; } set { cachedProjectileState.OwningActor = value; } }
     public FHitData ProjectileHitData;
     public float LaunchSpeed = 5f;
     protected EHPhysics2D CachedPhysics;
@@ -75,7 +75,7 @@ public class EHBaseProjectile : EHSpawnableActor
         CachedPhysics.Velocity = LauchDirection * LaunchSpeed;
     }
 
-    public void SetOwningActor(EHBaseActor OwningActor)
+    public void SetOwningActor(EHActor OwningActor)
     {
         this.OwningActor = OwningActor;
     }

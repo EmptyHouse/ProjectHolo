@@ -4,22 +4,18 @@ using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 
 [RequireComponent(typeof(EHCharacterAnimator))]
-public class EHBaseActor : EHSceneComponent, ITickable
+public class EHActor : EHSceneComponent
 {
-    public enum EActorTimeState
-    {
-        None,
-        Frozen // When an actor is hit we can set the timescale to 0.
-    }
-
     protected class ActorState : SceneComponentState
     {
         public float ActorTimeScale = 1;
-        public int FrozenFrames;
-        public EActorTimeState CurrentState;
     }
     protected ActorState actorState;
-    public float r_ActorTimeScale { get { return actorState.ActorTimeScale; } set { actorState.ActorTimeScale = value; } }
+    public float r_ActorTimeScale 
+    { 
+        get => actorState.ActorTimeScale;
+        private set => actorState.ActorTimeScale = value;
+    }
     public float ActorDeltaTime => EHTime.DeltaTime * r_ActorTimeScale;
 
     public EHCharacterAnimator CharacterAnimator { get; private set; }
@@ -62,17 +58,6 @@ public class EHBaseActor : EHSceneComponent, ITickable
 
     #region tickable overrides
     public MonoBehaviour BaseBehaviour => this;
-    public virtual void Tick()
-    {
-        switch(actorState.CurrentState)
-        {
-            case EActorTimeState.Frozen:
-                UpdateHitFreezeLogic();
-                break;
-            default: break;
-        }
-    }
-
     public List<ITickable> GetAllTickComponents()
     {
         List<ITickable> AllTickableComponents = new List<ITickable>();
@@ -86,42 +71,6 @@ public class EHBaseActor : EHSceneComponent, ITickable
         return AllTickableComponents;
     }
     #endregion tickable overrides
-
-    public void ApplyHitFreeze(int FramesToFreeze)
-    {
-        if (FramesToFreeze == 0) return;
-        actorState.FrozenFrames = FramesToFreeze;
-        SetActorTimeState(EActorTimeState.Frozen);
-    }
-
-    private void UpdateHitFreezeLogic()
-    {
-        if (actorState.FrozenFrames <= 1)
-        {
-            --actorState.FrozenFrames;
-            SetActorTimeState(EActorTimeState.None);
-        }
-        else if (actorState.FrozenFrames > 1)
-        {
-            --actorState.FrozenFrames;
-        }
-    }
-
-    public void SetActorTimeState(EActorTimeState ActorTimeState)
-    {
-        if (actorState.CurrentState == ActorTimeState)
-        {
-            return;
-        }
-        actorState.CurrentState = ActorTimeState;
-        switch (ActorTimeState)
-        {
-            case EActorTimeState.None: actorState.ActorTimeScale = 1.0f;
-                break;
-            case EActorTimeState.Frozen: actorState.ActorTimeScale = 0.0f;
-                break;
-        }
-    }
 
     public EHWorldTimeManager GetWorldTimeManager()
     {

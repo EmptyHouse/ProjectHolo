@@ -1,7 +1,7 @@
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
-public class EHPlayableCharacter : EHBaseActor
+public class EHPlayableCharacter : EHActor, ITickable
 {
     public const int MaxStamina = 1000;
     public const int MaxStaminaBars = 5;
@@ -19,6 +19,7 @@ public class EHPlayableCharacter : EHBaseActor
     public EHCharacterDamageableComponent DamageComponent { get; private set; }
     public EHPlayableCharacter CachedOpponent { get; private set; }
     public EHMovementComponent MovementComponent { get; private set; }
+    public EHEffectManagerComponent EffectManagerComponent { get; private set; }
 
     #region override methods
     protected override void Awake()
@@ -29,6 +30,8 @@ public class EHPlayableCharacter : EHBaseActor
         DamageComponent = GetComponent<EHCharacterDamageableComponent>();
         EHCharacterData characterDataEntry = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
         MovementComponent = GetComponent<EHMovementComponent>();
+        EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
+        
         if (characterDataEntry != null)
         {
             AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);
@@ -46,11 +49,9 @@ public class EHPlayableCharacter : EHBaseActor
         CachedOpponent = OpponentController.PossessedCharacter;
     }
 
-    public override void Tick()
+    public virtual void Tick()
     {
-        base.Tick();
         CheckOpponentDirection();
-
     }
 
     protected override SceneComponentState InitializeActorStateHolder()

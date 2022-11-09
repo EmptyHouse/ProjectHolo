@@ -10,7 +10,7 @@ public enum EAttackType : byte
 }
 
 [RequireComponent(typeof(EHHitboxComponent))]
-public class EHAttackComponent : EHBaseActorComponent
+public class EHAttackComponent : EHActorComponent
 {
     // Callback whenever our character has initiated an attack
     public UnityAction OnAttackEvent;

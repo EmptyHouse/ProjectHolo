@@ -6,7 +6,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
 [RequireComponent(typeof(EHCharacterAnimator))]
-public class EHCharacterInputComponent : EHBaseCharacterComponent
+public class EHCharacterInputComponent : EhCharacterComponent
 {
     private const EHBaseController.EButtonInput ValidateDirectionalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
     private const int BufferedInputFrames = 8;

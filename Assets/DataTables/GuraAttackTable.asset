@@ -21,7 +21,7 @@ MonoBehaviour:
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 25
       ShieldStunFrames: 15
-      HitFreezeFrames: 3
+      HitFreezeFrames: 5
       AttackType: 0
       AttackHeight: 0
   - Id: Gura_SAtkMedium

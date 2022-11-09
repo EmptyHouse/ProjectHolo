@@ -11,7 +11,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
     /// </summary>
     public class EHGameSerializationManager : EHBaseGameManager
     {
-        List<ISerializable> SerializedObjectList = new List<ISerializable>();
+        private List<ISerializable> SerializedObjectList = new List<ISerializable>();
         private List<FStateHolderFrame> StateHolderFrameList = new List<FStateHolderFrame>();
 
         /// <summary>

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 [RequireComponent(typeof(EHHitboxComponent))]
-public class EHDamageableComponent : EHBaseActorComponent, ISerializable
+public class EHDamageableComponent : EHActorComponent, ISerializable
 {
     [System.Serializable]
     public class EHDamageableState : EHStateHolder

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
-public class EHPhysics2D : EHBaseActorComponent, ISerializable
+public class EHPhysics2D : EHActorComponent, ISerializable
 {
     #region const values
     public const float GravityConst = 9.8f;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class EHHitboxComponent : EHBaseActorComponent
+public class EHHitboxComponent : EHActorComponent
 {
     // Intersection events
     public UnityAction<EHHitboxComponent, EHHitboxComponent> OnHitboxEntered;

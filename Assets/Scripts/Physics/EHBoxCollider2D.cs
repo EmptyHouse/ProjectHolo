@@ -14,7 +14,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
     /// Box collider object that is specifically to be used for our Character in game. If we want a more generic collider we will
     /// have to create a parent object and move base logic there in the future
     /// </summary>
-    public class EHBoxCollider2D : EHBaseActorComponent, ISerializable
+    public class EHBoxCollider2D : EHActorComponent, ISerializable
     {
         public enum EColliderType
         {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
-public class EHProjectileLaunchComponent : EHBaseActorComponent
+public class EHProjectileLaunchComponent : EHActorComponent
 {
     [Tooltip("Transforms that will drive the launch position and angle of our projectiles")]
     public Transform[] LaunchPointTransforms;

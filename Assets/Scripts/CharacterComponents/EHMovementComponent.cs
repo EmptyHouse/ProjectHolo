@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     [RequireComponent(typeof(EHPlayableCharacter))]
-    public class EHMovementComponent : EHBaseCharacterComponent, ITickable, ISerializable
+    public class EHMovementComponent : EhCharacterComponent, ITickable, ISerializable
     {
         #region classes
         private class EHMovementStateHolder : EHStateHolder

@@ -10,7 +10,7 @@ public enum EDrawLayer
     BottomCharacter,
 }
 
-public class EHCharacterAnimator : EHBaseActorComponent, ITickable, ISerializable
+public class EHCharacterAnimator : EHActorComponent, ITickable, ISerializable
 {
     #region const values
     private const int DefaultLayer = 8;

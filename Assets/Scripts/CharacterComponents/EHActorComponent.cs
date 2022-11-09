@@ -6,18 +6,18 @@ using EmptyHouseGames.ProjectHolo;
 /// This will be a component that is attached to an EHActor. This will give us access to time scale and other components attached to
 /// the Actor
 /// </summary>
-[RequireComponent(typeof(EHBaseActor))]
-public abstract class EHBaseActorComponent : MonoBehaviour
+[RequireComponent(typeof(EHActor))]
+public abstract class EHActorComponent : MonoBehaviour
 {
     // The associated actor. 
-    protected EHBaseActor AssociatedActor;
+    protected EHActor AssociatedActor;
     public float ActorDeltaTime => AssociatedActor.ActorDeltaTime;
     public float ActorTimeScale => AssociatedActor.r_ActorTimeScale;
 
     #region monobehaviour methods
     protected virtual void Awake()
     {
-        AssociatedActor = GetComponent<EHBaseActor>();
+        AssociatedActor = GetComponent<EHActor>();
         if (AssociatedActor == null)
         {
             Debug.LogWarning("Component Missing Type Actor");
@@ -58,5 +58,10 @@ public abstract class EHBaseActorComponent : MonoBehaviour
     public void SetActorTimeScale(float ActorTimeScale)
     {
         AssociatedActor.SetActorTimeScale(ActorTimeScale);
+    }
+
+    public EHActor GetAssociatedActor()
+    {
+        return AssociatedActor;
     }
 }

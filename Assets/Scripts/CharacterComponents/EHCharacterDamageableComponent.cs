@@ -27,6 +27,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
     public bool AnimCanBlock = false;
     
     protected EHCharacterDamageableState CharacterDamageState;
+    protected EHPlayableCharacter CachedCharacter;
     protected int r_HitStunEndFrame 
     { 
         get => CharacterDamageState.HitstunEndFrame;
@@ -51,6 +52,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         base.Awake();
         InputComponent = GetComponent<EHCharacterInputComponent>();
         CharacterDamageState = (EHCharacterDamageableState)damageState;
+        CachedCharacter = (EHPlayableCharacter) AssociatedActor;
     }
 
     public void Tick()
@@ -71,7 +73,11 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
     public override bool TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
     {
         base.TakeDamage(AttackSource, HitData);
-        AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
+        
+        // AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
+        EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
+        HitFreeze.FramesRemainingForHitFreeze = HitData.HitFreezeFrames;
+        CachedCharacter.EffectManagerComponent.ApplyEffect(HitFreeze);
 
         // Apply hitstun
         HitFromLeft = AttackSource.GetActorPosition().X - GetActorPosition().X < 0;
