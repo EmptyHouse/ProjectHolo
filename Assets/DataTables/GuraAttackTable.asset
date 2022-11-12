@@ -32,7 +32,7 @@ MonoBehaviour:
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 35
       ShieldStunFrames: 20
-      HitFreezeFrames: 5
+      HitFreezeFrames: 8
       AttackType: 0
       AttackHeight: 0
   - Id: Gura_SAtkHeavy

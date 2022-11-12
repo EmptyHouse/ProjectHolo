@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,8 +8,16 @@ namespace EmptyHouseGames.ProjectHolo.UI
 {
     public class EHCharacterSelectInfo : MonoBehaviour
     {
+        private readonly int Anim_SelectChangeAnim = Animator.StringToHash("OnSelect");
         [SerializeField]
         private Text CharacterName;
+
+        private Animator CharacterSelectAnim;
+
+        private void Awake()
+        {
+            CharacterSelectAnim = GetComponent<Animator>();
+        }
 
         public void UpdateFromCharacterData(EHCharacterData CharacterData)
         {
@@ -18,6 +27,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 return;
             }
             CharacterName.text = CharacterData.CharacterName;
+            CharacterSelectAnim.
         }
     }
 }
