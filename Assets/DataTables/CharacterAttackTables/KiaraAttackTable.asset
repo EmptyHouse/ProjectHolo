@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fa85ccce2a8a7b48bfa0742f28b6e2d, type: 3}
+  m_Name: KiaraAttackTable
+  m_EditorClassIdentifier: 
+  Rows:
+  - Id: Gura_SAtkLight
+    AttackClip: {fileID: 7400000, guid: 495673c2c94a16d42aa62bb2e64ece40, type: 2}
+    HitData:
+      Damage: 1000
+      Knockback: {x: 4, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 25
+      ShieldStunFrames: 15
+      HitFreezeFrames: 5
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_SAtkMedium
+    AttackClip: {fileID: 7400000, guid: c1bdebfff762fb446b7842c62f91573c, type: 2}
+    HitData:
+      Damage: 1200
+      Knockback: {x: 5, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 35
+      ShieldStunFrames: 20
+      HitFreezeFrames: 8
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_SAtkHeavy
+    AttackClip: {fileID: 7400000, guid: 45bfcb7463127b5459ebd6d2e3bfadd7, type: 2}
+    HitData:
+      Damage: 1400
+      Knockback: {x: 25, y: 25}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 40
+      ShieldStunFrames: 20
+      HitFreezeFrames: 12
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_SAtkSpecial
+    AttackClip: {fileID: 7400000, guid: ed8f454a0c4bdac4b82d8230e288e7fd, type: 2}
+    HitData:
+      Damage: 1100
+      Knockback: {x: 5, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 35
+      ShieldStunFrames: 20
+      HitFreezeFrames: 3
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_AAtkLight
+    AttackClip: {fileID: 7400000, guid: d60d8d4610c683b4e888d7f615a5a4a5, type: 2}
+    HitData:
+      Damage: 1100
+      Knockback: {x: 5, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 30
+      ShieldStunFrames: 25
+      HitFreezeFrames: 3
+      AttackType: 0
+      AttackHeight: 2
+  - Id: Gura_CLight
+    AttackClip: {fileID: 7400000, guid: ce050f213bd9c1c4f855b9a2cb51208d, type: 2}
+    HitData:
+      Damage: 950
+      Knockback: {x: 7, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 60
+      ShieldStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_CMedium
+    AttackClip: {fileID: 7400000, guid: cecd700290d022d43bc4a5e95d76be62, type: 2}
+    HitData:
+      Damage: 1150
+      Knockback: {x: 8, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 35
+      ShieldStunFrames: 30
+      HitFreezeFrames: 5
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_CHeavy
+    AttackClip: {fileID: 7400000, guid: 17cc28dd4fb587f449cd795f04835b78, type: 2}
+    HitData:
+      Damage: 30
+      Knockback: {x: 7, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 60
+      ShieldStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_SGrab
+    AttackClip: {fileID: 7400000, guid: de0a59dde70f0434b9d522d603e19a87, type: 2}
+    HitData:
+      Damage: 0
+      Knockback: {x: 0, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 120
+      ShieldStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 2
+      AttackHeight: 0
+  - Id: Gura_SGrabSuccess
+    AttackClip: {fileID: 7400000, guid: 9bff6671fcc84c14b8201a39e4c5cba0, type: 2}
+    HitData:
+      Damage: 1600
+      Knockback: {x: 7, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 60
+      ShieldStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+      AttackHeight: 0

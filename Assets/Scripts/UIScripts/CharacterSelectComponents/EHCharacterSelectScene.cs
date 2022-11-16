@@ -1,28 +1,30 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 namespace EmptyHouseGames.ProjectHolo.UI
 {
     public class EHCharacterSelectScene : EHBaseScene
     {
+        private float EndTime;
+        [SerializeField] 
+        private TMP_Text TimeRemainingText;
+        
         [SerializeField]
         private List<EHCharacterSelectInfo> CharacterInfoList = new List<EHCharacterSelectInfo>();
-        private List<EHCharacterPreview> CharacterPreviewList = new List<EHCharacterPreview>();
 
         #region monobehaviour methods
         protected override void Awake()
         {
             base.Awake();
-            EHCharacterPreview[] WorldCharacterPreviews = GameObject.FindObjectsOfType<EHCharacterPreview>();
-            if (WorldCharacterPreviews.Length != 0)
-            {
-                CharacterPreviewList.AddRange(WorldCharacterPreviews);
-            }
-            else
-            {
-                Debug.LogWarning("Debug Preview Actors NOT Found");
-            }
+        }
+
+        private void Update()
+        {
+            float TimeRemaining = EndTime - Time.time;
+            TimeRemainingText.text = string.Format("00", TimeRemaining.ToString());
         }
         #endregion monobehaviour methods
 
@@ -30,17 +32,21 @@ namespace EmptyHouseGames.ProjectHolo.UI
         protected override void SelectUIElement(int SelectableIndex)
         {
             base.SelectUIElement(SelectableIndex);
-            SelectableIndex %= SelectableUIList.Count;
-            if (CharacterPreviewList.Count > 0)
+            SelectableIndex = EHMath.Mod(SelectableIndex, SelectableUIList.Count);
+            
+            string CharacterId = ((EHCharacterIcon)SelectableUIList[SelectableIndex]).CharacterId; ;
+            if (!string.IsNullOrEmpty(CharacterId))
             {
-                string CharacterId = ((EHCharacterIcon)SelectableUIList[SelectableIndex]).CharacterId; ;
-                if (!string.IsNullOrEmpty(CharacterId))
-                {
-                    CharacterPreviewList[0].UpdateCharacterPreview(CharacterId);
-                    EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
-                    CharacterInfoList[0].UpdateFromCharacterData(CharacterData);
-                }
+                EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
+                CharacterInfoList[0].UpdateFromCharacterData(CharacterData);
             }
+            
+        }
+
+        public override void ShowScene()
+        {
+            base.ShowScene();
+            EndTime = Time.time + 60;
         }
         #endregion override methods
     }

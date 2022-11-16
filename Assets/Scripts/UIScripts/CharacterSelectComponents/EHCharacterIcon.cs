@@ -23,6 +23,20 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 UpdateCharacterData(CharacterId);
             }
         }
+
+        private void OnValidate()
+        {
+            if (!Application.isEditor)
+            {
+                return;
+            }
+
+            if (string.IsNullOrEmpty(CharacterId))
+            {
+                return;
+            }
+            this.name = char.ToUpper(CharacterId[0]) + CharacterId.Substring(1) + "Icon";
+        }
         #endregion monobehaviour methods
 
         #region override methods

@@ -11,6 +11,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private readonly int Anim_SelectChangeAnim = Animator.StringToHash("OnSelect");
         [SerializeField]
         private Text CharacterName;
+        [SerializeField]
+        private Image CharacterPortrait;
 
         private Animator CharacterSelectAnim;
 
@@ -27,7 +29,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 return;
             }
             CharacterName.text = CharacterData.CharacterName;
-            CharacterSelectAnim.
+            CharacterPortrait.sprite = CharacterData.CharacterSelectImage;
+            CharacterSelectAnim?.Play(Anim_SelectChangeAnim, -1, 0);
         }
     }
 }

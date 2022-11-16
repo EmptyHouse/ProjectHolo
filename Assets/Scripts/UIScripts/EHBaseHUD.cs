@@ -74,7 +74,7 @@ public class EHBaseHUD : MonoBehaviour
 
     public virtual void InitializeGameHUD(EHMatchConfig GameConfig)
     {
-
+        PushScene(InitialScene);
     }
     #region scene methods
     // Adds a scene to the stack
@@ -83,9 +83,9 @@ public class EHBaseHUD : MonoBehaviour
         EHBaseScene PreviousScene = SceneStack.Count > 0 ? SceneStack.Peek() : null;
         if (PreviousScene != null && !Scene.IsPopupScene)
         {
-            PreviousScene.gameObject.SetActive(false);
+            PreviousScene.HideScene();
         }
-        Scene.gameObject.SetActive(true);
+        Scene.ShowScene();
         SceneStack.Push(Scene);
         
     }

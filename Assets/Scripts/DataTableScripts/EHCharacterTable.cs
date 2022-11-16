@@ -39,4 +39,5 @@ public class EHCharacterData  : EHTableRow
     public EHPlayableCharacter CharacterToLoad;
     public EHCharacterAttackTable CharacterAttackTable;
     public Sprite CharacterIcon;
+    public Sprite CharacterSelectImage;
 }
