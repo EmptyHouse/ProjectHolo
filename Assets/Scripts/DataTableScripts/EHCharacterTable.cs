@@ -36,6 +36,7 @@ public class EHCharacterTable : EHDataTable<EHCharacterData>
 public class EHCharacterData  : EHTableRow
 {
     public string CharacterName;
+    public bool IsLocked;
     public EHPlayableCharacter CharacterToLoad;
     public EHCharacterAttackTable CharacterAttackTable;
     public Sprite CharacterIcon;
