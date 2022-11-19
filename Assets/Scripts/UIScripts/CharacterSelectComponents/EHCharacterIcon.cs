@@ -9,8 +9,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
         [Header("UI Elements")]
         [SerializeField]
         private Image Image_CharacterPortrait;
-        [SerializeField]
-        private Image Image_Highlight;
 
         public string CharacterId;
         public EHCharacterData CachedCharacterData { get; private set; }
@@ -42,12 +40,12 @@ namespace EmptyHouseGames.ProjectHolo.UI
         #region override methods
         public override void OnSelected()
         {
-            Image_Highlight.gameObject.SetActive(true);
+            Image_CharacterPortrait.color = new Color(1, 1, 1, 1);
         }
 
         public override void OnDeselected()
         {
-            Image_Highlight.gameObject.SetActive(false);
+            Image_CharacterPortrait.color = new Color(.8f, .8f, .8f);
         }
         #endregion override methods
 
@@ -64,6 +62,13 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     }
                 }
             }
+
+            SetIsLocked(false);
+        }
+        
+        private void SetIsLocked(bool IsLocked)
+        {
+            
         }
     }
 }
