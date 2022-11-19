@@ -28,6 +28,14 @@ namespace EmptyHouseGames.ProjectHolo.Core
 
         }
 
+        /// <summary>
+        /// In order to appropriately maintain the replication order for our actors, InstantiateActor should be used
+        /// for any actor that is created at runtime 
+        /// </summary>
+        /// <param name="Actor"></param>
+        /// <param name="Position"></param>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
         public virtual T InstantiateActor<T>(T Actor, FVector2 Position) where T : MonoBehaviour
         {
             return Instantiate(Actor, new Vector3(Position.X, Position.Y, Actor.transform.position.z), Quaternion.identity);

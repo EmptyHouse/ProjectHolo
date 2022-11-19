@@ -36,16 +36,16 @@ MonoBehaviour:
     CharacterSelectImage: {fileID: -1621606886, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
   - Id: amelia
     CharacterName: Amelia Watson
-    IsLocked: 0
+    IsLocked: 1
     CharacterToLoad: {fileID: 7578411479827724092, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
-    CharacterAttackTable: {fileID: 11400000, guid: b0cf75156eaac1c47972db1b3a57b912, type: 2}
+    CharacterAttackTable: {fileID: 11400000, guid: d6d80add9369b8049b2043a192eea28d, type: 2}
     CharacterIcon: {fileID: 2117633697, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
     CharacterSelectImage: {fileID: -270160264, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
   - Id: mori
     CharacterName: Calliope Mori
-    IsLocked: 0
+    IsLocked: 1
     CharacterToLoad: {fileID: 7578411479827724092, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
-    CharacterAttackTable: {fileID: 11400000, guid: b0cf75156eaac1c47972db1b3a57b912, type: 2}
+    CharacterAttackTable: {fileID: 11400000, guid: 60293685d5c040d46ab27a33e3703437, type: 2}
     CharacterIcon: {fileID: 2117633697, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
     CharacterSelectImage: {fileID: -270160264, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
   - Id: labrys

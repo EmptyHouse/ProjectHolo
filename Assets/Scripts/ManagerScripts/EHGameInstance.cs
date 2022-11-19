@@ -186,7 +186,6 @@ public class EHGameInstance : MonoBehaviour
     {
         if (Instance.GameMode != null)
         {
-
             return Instance.GameMode.InstantiateActor<T>(Actor, Position);
         }
         return Instantiate<T>(Actor, Position, Quaternion.identity);
