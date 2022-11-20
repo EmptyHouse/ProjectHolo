@@ -182,6 +182,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7414022048611102038}
+  - component: {fileID: 2708058519297864291}
   - component: {fileID: 2832812977612625166}
   m_Layer: 5
   m_Name: Player2Input
@@ -210,6 +211,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2708058519297864291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1167808411816630059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 046fb84e2187e684a9f38a76e38497d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DelayBeforeRepeat: 0.5
+  TimeBetweenRepeat: 0.2
 --- !u!114 &2832812977612625166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361,8 +376,6 @@ MonoBehaviour:
   ScenesTable:
   - Id: SelectionScreen
     Scene: {fileID: 1796235125686190201}
-  Player1Input: {fileID: 6616764211591955481}
-  Player2Input: {fileID: 2832812977612625166}
 --- !u!1 &3376129402494220110
 GameObject:
   m_ObjectHideFlags: 0
@@ -373,6 +386,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6540368967376907648}
   - component: {fileID: 6616764211591955481}
+  - component: {fileID: 7840472601103565242}
   m_Layer: 5
   m_Name: Player1Input
   m_TagString: Untagged
@@ -430,6 +444,20 @@ MonoBehaviour:
   m_DefaultActionMap: UI
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &7840472601103565242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3376129402494220110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 046fb84e2187e684a9f38a76e38497d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DelayBeforeRepeat: 0.5
+  TimeBetweenRepeat: 0.2
 --- !u!1 &4923830642413498668
 GameObject:
   m_ObjectHideFlags: 0
@@ -569,6 +597,9 @@ MonoBehaviour:
   - {fileID: 5939879514170619460}
   - {fileID: 1586200198201519509}
   - {fileID: 3531408100397748780}
+  PlayerControllers:
+  - {fileID: 7840472601103565242}
+  - {fileID: 2708058519297864291}
   TimeRemainingText: {fileID: 1368802357}
   CharacterInfoList:
   - {fileID: 2222460281093181659}

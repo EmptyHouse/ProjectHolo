@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private Image Image_CharacterPortrait;
 
         public string CharacterId;
+
+        private TMP_Text[] PlayerText;
         public EHCharacterData CachedCharacterData { get; private set; }
 
         #region monobehaviour methods
@@ -67,6 +70,11 @@ namespace EmptyHouseGames.ProjectHolo.UI
         }
         
         private void SetIsLocked(bool IsLocked)
+        {
+            
+        }
+
+        public void OnCharacterSelectPlayerIndex(int PlayerIndex)
         {
             
         }

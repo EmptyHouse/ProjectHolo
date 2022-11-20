@@ -5,11 +5,4 @@ using UnityEngine.InputSystem;
 
 public class EHCharacterSelectHUD : EHBaseHUD
 {
-    public PlayerInput Player1Input;
-    public PlayerInput Player2Input;
-
-    public void BindPlayerInputs()
-    {
-        
-    }
 }

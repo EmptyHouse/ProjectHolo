@@ -1,14 +1,15 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine.Events;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.InputSystem;
+using static UnityEngine.InputSystem.InputAction;
 
 // Our UI controller strictly handles menus and does not need to be included in our Game Overseer tick. It is not
 // vital that our UI Controller is persisted
 public class EHUIController : MonoBehaviour
 {
-    //
+    
     [System.Serializable]
     private struct FUIButtonInput
     {
@@ -22,41 +23,126 @@ public class EHUIController : MonoBehaviour
         Cancel,
         Size,
     }
+    
+    public int Index { get; set; }
+    
+    private const float Joystick_Deadzone = .4f;
 
-    public UnityAction<FVector2Int> OnDirectionalEvent;
-    public UnityAction<EUIButtonInput> OnButtonEvent;
+    public UnityAction<FVector2Int, int> OnDirectionalEvent;
+    public UnityAction<EUIButtonInput, int> OnButtonPressedEvent;
+    public UnityAction<EUIButtonInput, int> OnButtonReleasedEvent;
 
-    [SerializeField]
-    private FUIButtonInput[] ButtonInputBindings = new FUIButtonInput[0];
     public float DelayBeforeRepeat = .5f;
     public float TimeBetweenRepeat = .2f;
+    private PlayerInput AssociatedPlayerInput;
+    private InputAction JoystickAction;
+    private Vector2Int CachedDirectionalInput;
 
     #region override methods
     private void Awake()
     {
-        
+        AssociatedPlayerInput = GetComponent<PlayerInput>();
+        InitializePlayerInput();
     }
 
     private void Update()
     {
-        
+        UpdateJoystickDirection();
     }
 
-    private void OnValidate()
+    private void InitializePlayerInput()
     {
-        if (ButtonInputBindings.Length != (int)EUIButtonInput.Size)
+        InputAction SubmitAction = AssociatedPlayerInput.actions["Submit"];
+        SubmitAction.started += OnSubmitAction;
+        SubmitAction.canceled += OnSubmitAction;
+
+        InputAction CancelAction = AssociatedPlayerInput.actions["Cancel"];
+        CancelAction.started += OnCancelAction;
+        CancelAction.canceled += OnCancelAction;
+
+        JoystickAction = AssociatedPlayerInput.actions["Move"];
+    }
+
+    private void UpdateJoystickDirection()
+    {
+        Vector2 CurrentDirection = JoystickAction.ReadValue<Vector2>();
+        Vector2Int DirectionalInput = new Vector2Int(
+            (int)Mathf.Sign(CurrentDirection.x) * (Mathf.Abs(CurrentDirection.x) > Joystick_Deadzone ? 1 : 0),
+            (int)Mathf.Sign(CurrentDirection.y) * (Mathf.Abs(CurrentDirection.y) > Joystick_Deadzone ? 1 : 0));
+        if (CachedDirectionalInput == DirectionalInput) return;
+        Vector2Int PreviousInput = CachedDirectionalInput;
+        CachedDirectionalInput = DirectionalInput;
+        if (PreviousInput == Vector2Int.zero)
         {
-            FUIButtonInput[] TempUIButtonInput = new FUIButtonInput[(int)EUIButtonInput.Size];
-            for (int i = 0; i < Mathf.Min(TempUIButtonInput.Length, ButtonInputBindings.Length); ++i)
-            {
-                TempUIButtonInput[i] = ButtonInputBindings[i];
-            }
-            for (int i = ButtonInputBindings.Length - 1; i < TempUIButtonInput.Length; ++i)
-            {
-                TempUIButtonInput[i].ButtonInput = (EUIButtonInput)i;
-            }
-            ButtonInputBindings = TempUIButtonInput;
+            StartCoroutine(OnJoystickHeldCoroutine());
         }
     }
+
+    public float GetXDirection() => CachedDirectionalInput.x;
+    public float GetYDirection() => CachedDirectionalInput.y;
     #endregion override methods
+    
+    #region button inputs
+
+    private void OnSubmitAction(CallbackContext Context)
+    {
+        if (Context.ReadValueAsButton())
+        {
+            OnButtonPressedEvent?.Invoke(EUIButtonInput.Submit, Index);
+        }
+        else
+        {
+            OnButtonReleasedEvent?.Invoke(EUIButtonInput.Submit, Index);
+        }
+    }
+
+    private void OnCancelAction(CallbackContext Context)
+    {
+        if (Context.ReadValueAsButton())
+        {
+            OnButtonPressedEvent?.Invoke(EUIButtonInput.Cancel, Index);
+        }
+        else
+        {
+            OnButtonPressedEvent?.Invoke(EUIButtonInput.Cancel, Index);
+        }
+    }
+    #endregion button inputs
+
+    
+
+    private IEnumerator OnJoystickHeldCoroutine()
+    {
+        Vector2Int InitialInput = CachedDirectionalInput;
+        OnDirectionalEvent?.Invoke(CachedDirectionalInput, Index);
+        yield return null;
+        float TimeThatHasPassed = 0;
+        while (InitialInput == CachedDirectionalInput && TimeThatHasPassed < DelayBeforeRepeat)
+        {
+            yield return null;
+            TimeThatHasPassed += Time.deltaTime;
+        }
+
+        if (InitialInput == CachedDirectionalInput)
+        {
+            OnDirectionalEvent.Invoke(CachedDirectionalInput, Index);
+        }
+        
+        TimeThatHasPassed -= DelayBeforeRepeat;
+        while (InitialInput == CachedDirectionalInput)
+        {
+            if (TimeThatHasPassed >= TimeBetweenRepeat)
+            {
+                TimeThatHasPassed -= TimeBetweenRepeat;
+            }
+
+            TimeThatHasPassed += Time.deltaTime;
+            yield return null;
+        }
+        
+        if (CachedDirectionalInput != Vector2Int.zero)
+        {
+            StartCoroutine(OnJoystickHeldCoroutine());
+        }
+    }
 }
