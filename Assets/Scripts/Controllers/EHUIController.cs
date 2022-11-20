@@ -26,7 +26,7 @@ public class EHUIController : MonoBehaviour
     
     public int Index { get; set; }
     
-    private const float Joystick_Deadzone = .4f;
+    private const float Joystick_Deadzone = .55f;
 
     public UnityAction<FVector2Int, int> OnDirectionalEvent;
     public UnityAction<EUIButtonInput, int> OnButtonPressedEvent;

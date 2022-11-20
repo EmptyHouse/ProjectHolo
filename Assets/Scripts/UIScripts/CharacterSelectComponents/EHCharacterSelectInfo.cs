@@ -9,6 +9,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
     public class EHCharacterSelectInfo : MonoBehaviour
     {
         private readonly int Anim_SelectChangeAnim = Animator.StringToHash("OnSelect");
+        private readonly int Anim_ConfirmSelection = Animator.StringToHash("OnConfirmCharacter");
+        private readonly int Anim_CancelSelection = Animator.StringToHash("Empty");
+        
         [SerializeField]
         private Text CharacterName;
         [SerializeField]
@@ -31,6 +34,16 @@ namespace EmptyHouseGames.ProjectHolo.UI
             CharacterName.text = CharacterData.CharacterName;
             CharacterPortrait.sprite = CharacterData.CharacterSelectImage;
             CharacterSelectAnim?.Play(Anim_SelectChangeAnim, -1, 0);
+        }
+
+        public void OnCharacterSelectionConfirmed()
+        {
+            CharacterSelectAnim?.Play(Anim_ConfirmSelection);
+        }
+
+        public void OnCharacterSelectionCancelled()
+        {
+            CharacterSelectAnim?.Play(Anim_CancelSelection);
         }
     }
 }

@@ -10,9 +10,11 @@ namespace EmptyHouseGames.ProjectHolo.UI
         [Header("UI Elements")]
         [SerializeField]
         private Image Image_CharacterPortrait;
+        [SerializeField]
+        private Image LockIcon;
 
         public string CharacterId;
-
+        [SerializeField]
         private TMP_Text[] PlayerText;
         public EHCharacterData CachedCharacterData { get; private set; }
 
@@ -76,7 +78,12 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
         public void OnCharacterSelectPlayerIndex(int PlayerIndex)
         {
-            
+            PlayerText[PlayerIndex].gameObject.SetActive(true);
+        }
+
+        public void OnCharacterDeselectPlayerIndex(int PlayerIndex)
+        {
+            PlayerText[PlayerIndex].gameObject.SetActive(false);
         }
     }
 }

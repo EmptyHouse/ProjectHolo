@@ -51,6 +51,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 EHUIController Controller = PlayerControllers[i];
                 Controller.Index = i;
                 Controller.OnDirectionalEvent += OnJoystickEvent;
+                Controller.OnButtonPressedEvent += OnButtonEvent;
+                SelectCharacterIndex(0, i);
             }
         }
         
@@ -65,29 +67,53 @@ namespace EmptyHouseGames.ProjectHolo.UI
             {
                 EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
                 CharacterInfoList[PlayerIndex].UpdateFromCharacterData(CharacterData);
+                PreviousIcon.OnCharacterDeselectPlayerIndex(PlayerIndex);
+                CurrentIcon.OnCharacterSelectPlayerIndex(PlayerIndex);
             }
         }
 
         protected void ConfirmCharacterSelect(int PlayerIndex)
         {
             int PlayerSelection = CurrentCharacterSelection[PlayerIndex].CharacterIndex;
-
-            string CharacterId = ((EHCharacterIcon) SelectableUIList[PlayerSelection]).CharacterId;
+            FCharacterSelectState SelectionState = CurrentCharacterSelection[PlayerIndex];
+            EHCharacterIcon CurrentCharacterIcon = (EHCharacterIcon) SelectableUIList[PlayerSelection];
+            string CharacterId = CurrentCharacterIcon.CharacterId;
             if (!string.IsNullOrEmpty((CharacterId)))
             {
-                //CharacterInfoList[PlayerIndex].
+                if (SelectionState.IsConfirmed)
+                {
+                    return;
+                }
+
+                CurrentCharacterSelection[PlayerIndex].IsConfirmed = true;
+                CharacterInfoList[PlayerIndex].OnCharacterSelectionConfirmed();
+                CurrentCharacterIcon.OnCharacterDeselectPlayerIndex(PlayerIndex);
             }
         }
 
         protected void CancelCharacterSelect(int PlayerIndex)
         {
-            
+            int PlayerSelection = CurrentCharacterSelection[PlayerIndex].CharacterIndex;
+            FCharacterSelectState SelectionState = CurrentCharacterSelection[PlayerIndex];
+            EHCharacterIcon CharacterIcon = (EHCharacterIcon) SelectableUIList[PlayerSelection];
+            string CharacterId = CharacterIcon.CharacterId;
+            if (!SelectionState.IsConfirmed)
+            {
+                // we may want to set it up so that we back out of the character select at this point
+                return;
+            }
+
+            CurrentCharacterSelection[PlayerIndex].IsConfirmed = false;
+            CharacterInfoList[PlayerIndex].OnCharacterSelectionCancelled();;
+            CharacterIcon.OnCharacterSelectPlayerIndex(PlayerIndex);
         }
 
         private void OnJoystickEvent(FVector2Int ControllerInput, int PlayerIndex)
         {
+            if (CurrentCharacterSelection[PlayerIndex].IsConfirmed) return;
+            
             if (ControllerInput.Y == 0) return;
-            int NewIndex = CurrentCharacterSelection[PlayerIndex].CharacterIndex + ControllerInput.Y;
+            int NewIndex = CurrentCharacterSelection[PlayerIndex].CharacterIndex - ControllerInput.Y;
             SelectCharacterIndex(NewIndex, PlayerIndex);
         }
 
@@ -107,7 +133,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         public override void ShowScene()
         {
             base.ShowScene();
-            EndTime = Time.time + 60;
+            EndTime = 60;
         }
         #endregion override methods
     }
