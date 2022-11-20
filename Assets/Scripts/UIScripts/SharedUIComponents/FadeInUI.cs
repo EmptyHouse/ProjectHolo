@@ -1,0 +1,42 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class FadeInUI : MonoBehaviour
+{
+    [SerializeField] 
+    private Image FadeoutImage;
+
+    private bool IsFading = false;
+
+    public void FadeIn(float TimeToFadeIn = 1)
+    {
+        StartCoroutine(FadeoutCoroutine(TimeToFadeIn, false));
+    }
+
+    public void FadeOut(float TimeToFadeOut = 1)
+    {
+        StartCoroutine(FadeoutCoroutine(TimeToFadeOut, true));
+    }
+
+    private IEnumerator FadeoutCoroutine(float TimeToComplete, bool IsFadingOut)
+    {
+        IsFading = false; // do this to cancel other fading processes
+        yield return null;
+        IsFading = true;
+        
+        float TimeThatHasPassed = 0;
+        float StartAlpha = IsFadingOut ? 1 : 0;
+        float GoalAlpha = IsFadingOut ? 0 : 1;
+        while (TimeThatHasPassed < TimeToComplete && IsFading)
+        {
+            TimeThatHasPassed += Time.deltaTime;
+            FadeoutImage.color =
+                new Color(0, 0, 0, Mathf.Lerp(StartAlpha, GoalAlpha, TimeThatHasPassed / TimeToComplete));
+            yield return null;
+        }
+
+        FadeoutImage.color = new Color(0, 0, 0, GoalAlpha);
+    }
+}

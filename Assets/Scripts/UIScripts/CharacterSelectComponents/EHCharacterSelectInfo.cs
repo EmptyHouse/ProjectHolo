@@ -16,7 +16,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private Text CharacterName;
         [SerializeField]
         private Image CharacterPortrait;
-
         private Animator CharacterSelectAnim;
 
         private void Awake()

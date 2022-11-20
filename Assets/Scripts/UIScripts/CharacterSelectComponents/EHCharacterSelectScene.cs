@@ -4,16 +4,27 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = System.Random;
 
 namespace EmptyHouseGames.ProjectHolo.UI
 {
     public class EHCharacterSelectScene : EHBaseScene
     {
+        private enum ECharacterSelectState
+        {
+            Selecting,
+            Ready,
+        }
+        
         private struct FCharacterSelectState
         {
             public int CharacterIndex;
             public bool IsConfirmed;
         }
+
+        [SerializeField] 
+        private SceneField LevelToLoad;
+        
         [SerializeField] 
         private List<EHUIController> PlayerControllers;
         private FCharacterSelectState[] CurrentCharacterSelection = new FCharacterSelectState[2];
@@ -24,11 +35,16 @@ namespace EmptyHouseGames.ProjectHolo.UI
         [SerializeField]
         private List<EHCharacterSelectInfo> CharacterInfoList = new List<EHCharacterSelectInfo>();
 
+        [SerializeField]
+        private FadeInUI FadeInUI;
+
+        private ECharacterSelectState CurrentState;
         #region monobehaviour methods
         protected override void Awake()
         {
             base.Awake();
             InitializeControllers();
+            SetCharacterSelectionState(ECharacterSelectState.Selecting);
         }
 
         private void Update()
@@ -89,6 +105,14 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 CharacterInfoList[PlayerIndex].OnCharacterSelectionConfirmed();
                 CurrentCharacterIcon.OnCharacterDeselectPlayerIndex(PlayerIndex);
             }
+            
+            // Check if all characters are ready
+            foreach (FCharacterSelectState SelectState in CurrentCharacterSelection)
+            {
+                if (!SelectState.IsConfirmed) return;
+            }
+
+            SetCharacterSelectionState(ECharacterSelectState.Ready);
         }
 
         protected void CancelCharacterSelect(int PlayerIndex)
@@ -136,5 +160,47 @@ namespace EmptyHouseGames.ProjectHolo.UI
             EndTime = 60;
         }
         #endregion override methods
+
+        private void SetCharacterSelectionState(ECharacterSelectState State)
+        {
+            if (CurrentState == State) return;
+            CurrentState = State;
+            switch (State)
+            {
+                case ECharacterSelectState.Selecting:
+
+                    break;
+                case ECharacterSelectState.Ready:
+                    StartCoroutine(TransitionFromSelectToGameCoroutine());
+                    break; 
+            }
+        }
+
+        private IEnumerator TransitionFromSelectToGameCoroutine()
+        {
+            yield return new WaitForSeconds(.6f);
+            float TimeToFadeIn = 1;
+            FadeInUI.FadeIn(TimeToFadeIn);
+            yield return new WaitForSeconds(TimeToFadeIn);
+            List<FPlayerMatchConfig> PlayerCharacterConfigs = new List<FPlayerMatchConfig>();
+            foreach (FCharacterSelectState Selection in CurrentCharacterSelection)
+            {
+                EHCharacterIcon SelectedIcon = (EHCharacterIcon)SelectableUIList[Selection.CharacterIndex];
+                PlayerCharacterConfigs.Add(new FPlayerMatchConfig()
+                {
+                    CharacterId = SelectedIcon.CharacterId,
+                    
+                });
+            }
+
+            EHMatchConfig PreviousMatchConfig = EHGameInstance.Instance.GameConfig;
+            PreviousMatchConfig.PlayerConfigs[0].CharacterId = PlayerCharacterConfigs[0].CharacterId;
+            PreviousMatchConfig.PlayerConfigs[1].CharacterId = PlayerCharacterConfigs[1].CharacterId;
+            
+            // Load in map here
+            EHGameInstance.Instance.SetGameConfig(PreviousMatchConfig);
+            
+            EHGameInstance.Instance.LoadLevel(LevelToLoad);
+        }
     }
 }

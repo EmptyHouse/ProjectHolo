@@ -23,15 +23,15 @@ MonoBehaviour:
   - Id: ina
     CharacterName: Ninomae Ina'nis
     IsLocked: 1
-    CharacterToLoad: {fileID: 7578411479827724092, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
-    CharacterAttackTable: {fileID: 11400000, guid: a2a0a83f1858e694fab28744fbaa0883, type: 2}
+    CharacterToLoad: {fileID: 4829864846427242467, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
+    CharacterAttackTable: {fileID: 11400000, guid: 1467c89acc698ad4f8ed5cd3d29717a3, type: 2}
     CharacterIcon: {fileID: 2116075170, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
     CharacterSelectImage: {fileID: -1019778523, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
   - Id: kiara
     CharacterName: Takanashi Kiara
     IsLocked: 1
-    CharacterToLoad: {fileID: 7578411479827724092, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
-    CharacterAttackTable: {fileID: 11400000, guid: 0beabd51d818a8646a87d53dfcc9bcf4, type: 2}
+    CharacterToLoad: {fileID: 340745638387294851, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
+    CharacterAttackTable: {fileID: 11400000, guid: a58afa1ee4b70f149ad967ac076a9fe8, type: 2}
     CharacterIcon: {fileID: 1797604562, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
     CharacterSelectImage: {fileID: -1621606886, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
   - Id: amelia
@@ -48,17 +48,3 @@ MonoBehaviour:
     CharacterAttackTable: {fileID: 11400000, guid: 60293685d5c040d46ab27a33e3703437, type: 2}
     CharacterIcon: {fileID: 2117633697, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
     CharacterSelectImage: {fileID: -270160264, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
-  - Id: labrys
-    CharacterName: Labrys
-    IsLocked: 0
-    CharacterToLoad: {fileID: 340745638387294851, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
-    CharacterAttackTable: {fileID: 11400000, guid: a58afa1ee4b70f149ad967ac076a9fe8, type: 2}
-    CharacterIcon: {fileID: 7377901127976686782, guid: d4e5728892fc39d43a91edc578d0f673, type: 3}
-    CharacterSelectImage: {fileID: 0}
-  - Id: yukari
-    CharacterName: Yukari
-    IsLocked: 0
-    CharacterToLoad: {fileID: 4829864846427242467, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
-    CharacterAttackTable: {fileID: 11400000, guid: 1467c89acc698ad4f8ed5cd3d29717a3, type: 2}
-    CharacterIcon: {fileID: 5247499845737297813, guid: 75a23ece72dee95468a2af316373e7d7, type: 3}
-    CharacterSelectImage: {fileID: 0}

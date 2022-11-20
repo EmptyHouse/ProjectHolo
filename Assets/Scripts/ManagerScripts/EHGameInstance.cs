@@ -146,7 +146,7 @@ public class EHGameInstance : MonoBehaviour
     }
 
     // Load a new world
-    public void LoadLevel(SceneField Scene, FWorldSettings WorldSettings)
+    public void LoadLevel(SceneField Scene)
     {
         StartCoroutine(AsyncLoadScene(Scene, true));
     }

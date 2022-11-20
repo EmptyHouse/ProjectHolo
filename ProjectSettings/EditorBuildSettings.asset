@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MultiplayerScenes/BaseGameNetworked.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/LocalGameScenes/BaseGameLocal.unity
+    guid: 683f18f1b58dfb4409da3dd36604d251
   m_configObjects: {}
