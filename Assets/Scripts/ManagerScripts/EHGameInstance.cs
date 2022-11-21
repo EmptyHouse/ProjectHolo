@@ -87,8 +87,7 @@ public class EHGameInstance : MonoBehaviour
         DataTableManager.Initialize();
         GameSaveManager.Initialize();
 
-        HitboxManager.Initialize();
-        PhysicsManager.Initialize();
+        
     }
 
     private void OnApplicationQuit()
@@ -143,6 +142,8 @@ public class EHGameInstance : MonoBehaviour
         GameMode?.InitializeGameMode();
         GameState.InitializeGameState();
         GameHUD.InitializeGameHUD(GameConfig);
+        HitboxManager.Initialize();
+        PhysicsManager.Initialize();
     }
 
     // Load a new world

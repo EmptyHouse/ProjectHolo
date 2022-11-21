@@ -37,7 +37,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             }
 
             foreach (EHBoxCollider2D Collider in BoxColliderList)
-            {
+            { 
                 bool anyEnvironmentAdjustment = false;
                 if (Collider.GetActorPosition().Y < 0)
                 {
