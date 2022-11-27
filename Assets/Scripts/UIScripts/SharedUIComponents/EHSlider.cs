@@ -10,17 +10,14 @@ public class EHSlider : MonoBehaviour
     [SerializeField]
     private int MaxValue = 1000;
     [SerializeField]
-    private Slider UISlider;
+    private Image FillImage;
     [SerializeField]
     private int Value;
 
     #region monobehaviour methods
     private void OnValidate()
     {
-        if (UISlider == null) return;
-        UISlider.wholeNumbers = true;
-        UISlider.minValue = MinValue;
-        UISlider.maxValue = MaxValue;
+        if (FillImage == null) return;
         SetValue(Value);
     }
     #endregion monobehaviour methods
@@ -28,18 +25,17 @@ public class EHSlider : MonoBehaviour
     public void SetMaxValue(int MaxValue)
     {
         this.MaxValue = MaxValue;
-        UISlider.maxValue = MaxValue;
     }
 
     public void SetMinValue(int MinValue)
     {
         this.MinValue = MinValue;
-        UISlider.minValue = MinValue;
     }
 
     public void SetValue(int Value)
     {
         this.Value = Mathf.Clamp(Value, MinValue, MaxValue);
-        UISlider.value = this.Value;
+        float ImageFillValue = (float)this.Value / (MaxValue - MinValue);
+        FillImage.fillAmount = ImageFillValue;
     }    
 }

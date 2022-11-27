@@ -42,8 +42,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         private readonly int Anim_DashForward = Animator.StringToHash("DashF");
         private readonly int Anim_DashBackward = Animator.StringToHash("DashB");
         #endregion const values
-
-
+        
         [HideInInspector]
         // Indicates the desired horizontal speed of our character
         public float AnimHorizontalSpeed = 0;
@@ -167,7 +166,6 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                 XVelocity = Mathf.MoveTowards(XVelocity, GetGoalSpeedFromMovementState() * AnimHorizontalSpeed * (r_IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
                 CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
             }
-            EHDebugUI.Instance.PrintMessage("PlayerSpeed: " + CachedPhysics.Velocity.X);
             AssociatedCharacter.CharacterAnimator.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
         }
 

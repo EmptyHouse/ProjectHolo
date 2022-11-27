@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using TMPro.EditorUtilities;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,7 +15,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         [SerializeField]
         private Image CharacterPortrait;
         [SerializeField]
-        private Text CharacterName;
+        private TMP_Text CharacterName;
         [SerializeField]
         private EHHealthBar HealthBarDisplay;
         [SerializeField] 
@@ -35,7 +37,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             Vector3 LocalScale = IsFlipped ? new Vector3(-1, 1, 1) : Vector3.one;
             rectTransform.localScale = LocalScale;
             CharacterName.rectTransform.localScale = LocalScale;
-            CharacterName.alignment = IsFlipped ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
+            CharacterName.alignment = IsFlipped ? TextAlignmentOptions.BottomRight : TextAlignmentOptions.BottomLeft;
 
         }
         #endregion monobehaviour methods

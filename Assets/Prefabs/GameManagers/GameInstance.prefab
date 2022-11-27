@@ -64,3 +64,4 @@ MonoBehaviour:
     MatchRandomSeed: 0
   DataTableManager:
     CharacterDataTable: {fileID: 11400000, guid: 1137fe1ed9f654640bf3181a6df61995, type: 2}
+    WorldDataTable: {fileID: 11400000, guid: d0bef30d0e321bb4f94601a344db717c, type: 2}

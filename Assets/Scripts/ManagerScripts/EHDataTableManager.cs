@@ -8,6 +8,9 @@ public class EHDataTableManager : EHBaseGameManager
     [SerializeField]
     private EHCharacterTable CharacterDataTable;
 
+    [SerializeField] 
+    private EHWorldTable WorldDataTable;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -19,15 +22,22 @@ public class EHDataTableManager : EHBaseGameManager
         {
             Debug.LogWarning("Character Data Table is Null");
         }
+
+        if (WorldDataTable != null)
+        {
+            WorldDataTable.InitializeTable();
+        }
+        else
+        {
+            Debug.LogWarning("World Data Table is NULL");
+        }
     }
 
-    public EHCharacterTable GetCharacterDataTable()
-    {
-        return CharacterDataTable;
-    }
+    public EHCharacterTable GetCharacterDataTable() => CharacterDataTable;
 
-    public EHCharacterData GetCharacterDataById(string CharacterId)
-    {
-        return CharacterDataTable.FindRow(CharacterId);
-    }
+    public EHCharacterData GetCharacterDataById(string CharacterId) => CharacterDataTable.FindRow(CharacterId);
+
+    public EHWorldTable GetWorldDataTable() => WorldDataTable;
+
+    public EHWorldDataRow GetWorldDataById(string WorldId) => WorldDataTable.FindRow(WorldId);
 }

@@ -658,6 +658,7 @@ MonoBehaviour:
   LevelToLoad:
     m_SceneAsset: {fileID: 102900000, guid: 683f18f1b58dfb4409da3dd36604d251, type: 3}
     m_SceneName: BaseGameLocal
+  BackgroundSceneId: training
   PlayerControllers:
   - {fileID: 7840472601103565242}
   - {fileID: 2708058519297864291}

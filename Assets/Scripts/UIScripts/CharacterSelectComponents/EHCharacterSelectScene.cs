@@ -24,6 +24,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
         [SerializeField] 
         private SceneField LevelToLoad;
+        [SerializeField]
+        private string BackgroundSceneId;
         
         [SerializeField] 
         private List<EHUIController> PlayerControllers;
@@ -43,8 +45,13 @@ namespace EmptyHouseGames.ProjectHolo.UI
         protected override void Awake()
         {
             base.Awake();
-            InitializeControllers();
             SetCharacterSelectionState(ECharacterSelectState.Selecting);
+            FadeInUI.FadeOut(1);
+        }
+
+        protected void Start()
+        {
+            InitializeControllers();
         }
 
         private void Update()
@@ -199,8 +206,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
             
             // Load in map here
             EHGameInstance.Instance.SetGameConfig(PreviousMatchConfig);
-            
-            EHGameInstance.Instance.LoadLevel(LevelToLoad);
+            EHWorldDataRow BackgroundData = EHGameInstance.Instance.DataTableManager.GetWorldDataById(BackgroundSceneId);
+            EHGameInstance.Instance.LoadLevel(LevelToLoad, BackgroundData.SceneToLoad);
         }
     }
 }

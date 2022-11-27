@@ -147,14 +147,14 @@ public class EHGameInstance : MonoBehaviour
     }
 
     // Load a new world
-    public void LoadLevel(SceneField Scene)
+    public void LoadLevel(SceneField Scene, SceneField BackgroundScene = null)
     {
-        StartCoroutine(AsyncLoadScene(Scene, true));
+        StartCoroutine(AsyncLoadScene(Scene, BackgroundScene));
     }
 
     public void LoadBackgroundLevel(SceneField Scene)
     {
-        StartCoroutine(AsyncLoadScene(Scene, false));
+        // StartCoroutine(AsyncLoadScene(Scene, false));
     }
 
     public void UnloadAllCurrentScenes()
@@ -173,12 +173,22 @@ public class EHGameInstance : MonoBehaviour
         Debug.Log(Scene.SceneName + " Completed Load");
     }
 
-    private IEnumerator AsyncLoadScene(SceneField Scene, bool IsActiveScene)
+    private IEnumerator AsyncLoadScene(SceneField Scene, SceneField BackgroundScene = null)
     {
         AsyncOperation LoadLevelTask = SceneManager.LoadSceneAsync(Scene.SceneName, LoadSceneMode.Single);
         while (!LoadLevelTask.isDone)
         {
             yield return null;
+        }
+
+        if (BackgroundScene != null)
+        {
+            AsyncOperation BackgroundLevelTask =
+                SceneManager.LoadSceneAsync(BackgroundScene.SceneName, LoadSceneMode.Additive);
+            while (!BackgroundLevelTask.isDone)
+            {
+                yield return null;
+            }
         }
         OnLoadLevelComplete(Scene);
     }

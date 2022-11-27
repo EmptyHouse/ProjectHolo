@@ -7,7 +7,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
 {
     public class EHRoundIcon : MonoBehaviour
     {
-        private bool CachedPlayerWonRoun;
+        [SerializeField]
+        private bool CachedPlayerWonRound;
         [SerializeField]
         private Sprite WinIcon;
         [SerializeField]
@@ -19,15 +20,28 @@ namespace EmptyHouseGames.ProjectHolo.UI
         {
             RoundImage = GetComponent<Image>();
         }
-        #endregion monobehaviour methods
-        public void SetRoundIconOn(bool PlayerWonRound)
+        
+        private void OnValidate()
         {
-            this.CachedPlayerWonRoun = PlayerWonRound;
+            if (!Application.isPlaying)
+            {
+                if (!RoundImage)
+                {
+                    RoundImage = GetComponent<Image>();
+                }
+                UpdateRoundIconDisplay();
+            }
+        }
+        #endregion monobehaviour methods
+        public void SetRoundIconWon(bool PlayerWonRound)
+        {
+            this.CachedPlayerWonRound = PlayerWonRound;
+            UpdateRoundIconDisplay();
         }
 
         private void UpdateRoundIconDisplay()
         {
-            RoundImage.sprite = CachedPlayerWonRoun ? WinIcon : LoseIcon;
+            RoundImage.sprite = CachedPlayerWonRound ? WinIcon : LoseIcon;
         }
     }
 }

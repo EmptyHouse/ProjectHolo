@@ -27,6 +27,7 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6320788624299818878}
   - {fileID: 6320788623516839286}
@@ -77,27 +78,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -165,11 +166,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
---- !u!224 &6320788623516839286 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
-  m_PrefabInstance: {fileID: 7921903592947857650}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &6320788623516839285 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4199521556864505223, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
@@ -181,6 +177,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 001559a93f251b145a753b04e0d9e77e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!224 &6320788623516839286 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
+  m_PrefabInstance: {fileID: 7921903592947857650}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7921903594318162682
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -206,27 +207,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -306,11 +307,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
---- !u!224 &6320788624299818878 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
-  m_PrefabInstance: {fileID: 7921903594318162682}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &6320788624299818877 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4199521556864505223, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
@@ -322,3 +318,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 001559a93f251b145a753b04e0d9e77e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!224 &6320788624299818878 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4199521556864505220, guid: 7069a563f778c334b8a30fe06ef8a5bc, type: 3}
+  m_PrefabInstance: {fileID: 7921903594318162682}
+  m_PrefabAsset: {fileID: 0}

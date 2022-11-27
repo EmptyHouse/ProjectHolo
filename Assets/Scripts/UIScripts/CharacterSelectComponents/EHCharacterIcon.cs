@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,6 +20,12 @@ namespace EmptyHouseGames.ProjectHolo.UI
         public EHCharacterData CachedCharacterData { get; private set; }
 
         #region monobehaviour methods
+
+        protected void Awake()
+        {
+            Image_CharacterPortrait.color = new Color(.8f, .8f, .8f);
+        }
+
         protected void Start()
         {
             if (!string.IsNullOrEmpty(CharacterId))
@@ -45,12 +52,10 @@ namespace EmptyHouseGames.ProjectHolo.UI
         #region override methods
         public override void OnSelected()
         {
-            Image_CharacterPortrait.color = new Color(1, 1, 1, 1);
         }
 
         public override void OnDeselected()
         {
-            Image_CharacterPortrait.color = new Color(.8f, .8f, .8f);
         }
         #endregion override methods
 
@@ -79,11 +84,17 @@ namespace EmptyHouseGames.ProjectHolo.UI
         public void OnCharacterSelectPlayerIndex(int PlayerIndex)
         {
             PlayerText[PlayerIndex].gameObject.SetActive(true);
+            Image_CharacterPortrait.color = new Color(1, 1, 1, 1);
         }
 
         public void OnCharacterDeselectPlayerIndex(int PlayerIndex)
         {
             PlayerText[PlayerIndex].gameObject.SetActive(false);
+            foreach (var PText in PlayerText)
+            {
+                if (PText.gameObject.activeSelf) return;
+            }
+            Image_CharacterPortrait.color = new Color(.8f, .8f, .8f);
         }
     }
 }
