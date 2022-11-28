@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+using TMPro;
 
 namespace EmptyHouseGames.ProjectHolo.UI
 {
@@ -9,7 +6,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
     {
         private const int FramesPerSecond = 60;
         public EHPlayerUI[] PlayerUIList;
-        public Text TimerText;
+        public TMP_Text TimerText;
 
         public override void InitializeGameHUD(EHMatchConfig gameConfig)
         {
