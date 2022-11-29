@@ -47,6 +47,18 @@ public class EHPlayableCharacter : EHActor, ITickable
             return;
         }
         CachedOpponent = OpponentController.PossessedCharacter;
+        
+        // Setup the character's shadow
+        EHCharacterShadow CharacterShadow = GetComponentInChildren<EHCharacterShadow>();
+        if (CharacterShadow)
+        {
+            CharacterShadow.AssociatedCharacter = this;
+            CharacterShadow.transform.SetParent(null);
+        }
+        else
+        {
+            Debug.LogWarning("No Character Shadow was set up for " + name);
+        }
     }
 
     public virtual void Tick()

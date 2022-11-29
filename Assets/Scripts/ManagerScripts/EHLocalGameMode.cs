@@ -28,18 +28,11 @@ public class EHLocalGameMode : EHBaseGameMode
     #endregion game managers
 
     #region monobehaviour methods
-    protected override void Awake()
-    {
-        base.Awake();
-    }
-
-    protected override void Start()
-    {
-        base.Start();
-    }
     // DEBUG-REMOVE LATER
+#if UNITY_EDITOR
     private void Update()
     {
+        
         if (Keyboard.current.rKey.wasPressedThisFrame)
         {
             SaveGameState();
@@ -49,6 +42,8 @@ public class EHLocalGameMode : EHBaseGameMode
             ReloadGameState();
         }
     }
+#endif
+
 
     protected override void FixedUpdate()
     {
