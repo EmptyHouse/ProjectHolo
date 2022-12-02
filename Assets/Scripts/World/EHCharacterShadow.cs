@@ -8,11 +8,7 @@ public class EHCharacterShadow : MonoBehaviour
 {
     private const float MaxHeight = 8;
     public EHPlayableCharacter AssociatedCharacter { get; set; }
-
-    private void Awake()
-    {
-    }
-
+    
     public void LateUpdate()
     {
         transform.position = new Vector2(AssociatedCharacter.r_Position.X, 0);

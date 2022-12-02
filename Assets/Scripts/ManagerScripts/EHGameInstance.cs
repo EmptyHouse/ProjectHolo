@@ -211,4 +211,5 @@ public struct FWorldSettings
     public EHGameState GameState;
     public EHBaseHUD GameHUD;
     public EHGameWorldManager GameWorldManager;
+    public EHPlayerState PlayerState;
 }
