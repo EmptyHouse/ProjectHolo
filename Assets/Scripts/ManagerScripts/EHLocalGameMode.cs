@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 using EmptyHouseGames.ProjectHolo.Core;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using TMPro.SpriteAssetUtilities;
 
 public class EHLocalGameMode : EHBaseGameMode
 {
@@ -16,6 +17,14 @@ public class EHLocalGameMode : EHBaseGameMode
 
     #region member variables
     public EHGameWorld GameWorldSettings { get; private set; }
+    
+    [Header("Match State Times")]
+    [SerializeField]
+    private int IntroFrameCount = 90;
+    [SerializeField]
+    private int RoundStartFrameCount = 60;
+
+    private int FramesPassed = 0;
     #endregion member variables
 
     #region game managers
@@ -50,10 +59,27 @@ public class EHLocalGameMode : EHBaseGameMode
         base.FixedUpdate();
         switch (GameState.CurrentGameState)
         {
+            case EHGameState.EMatchState.Intro:
+                UpdateGameFrame();
+                if (FramesPassed++ >= IntroFrameCount)
+                {
+                    GameState.SetMatchState(EHGameState.EMatchState.RoundStart);
+                    FramesPassed = 0;
+                }
+                break;
+            case EHGameState.EMatchState.RoundStart:
+                UpdateGameFrame();
+                if (FramesPassed++ >= RoundStartFrameCount)
+                {
+                    GameState.SetMatchState(EHGameState.EMatchState.InMatch);
+                }
+                break;
+            case EHGameState.EMatchState.EndRound:
+                UpdateGameFrame();
+                break;
             case EHGameState.EMatchState.InMatch:
                 UpdateControllerInputs();
                 UpdateGameFrame();
-            
                 break;
             case EHGameState.EMatchState.GamePaused:
                 break;
@@ -148,10 +174,10 @@ public class EHLocalGameMode : EHBaseGameMode
         switch (EHGameInstance.Instance.GameState.CurrentGameState)
         {
             case EHGameState.EMatchState.InMatch:
-                EHGameInstance.Instance.GameState.SetGameState(EHGameState.EMatchState.GamePaused);
+                EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.GamePaused);
                 return;
             case EHGameState.EMatchState.GamePaused:
-                EHGameInstance.Instance.GameState.SetGameState(EHGameState.EMatchState.InMatch);
+                EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.InMatch);
                 return;
         }
     }
@@ -176,7 +202,7 @@ public class EHLocalGameMode : EHBaseGameMode
 
     public virtual void StartIntro()
     {
-        EHGameInstance.Instance.GameState.SetGameState(EHGameState.EMatchState.Intro);
+        EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.Intro);
         
     }
 
@@ -197,6 +223,11 @@ public class EHLocalGameMode : EHBaseGameMode
         EHDebugUI.Instance.PrintMessage("Game Reloaded", 3);
     }
     #endregion debug methods
+
+    private void OnMatchStateChanged(EHGameState.EMatchState MatchState)
+    {
+        
+    }
 }
 
 /// <summary>

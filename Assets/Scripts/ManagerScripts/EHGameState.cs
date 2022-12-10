@@ -21,10 +21,11 @@ public class EHGameState : MonoBehaviour, ISerializable
     {
         PreGame, //Game Is Loading
         Intro, //Character Intros Are Playing - player input is only needed as an event to skip intros
-        GameStart, //Game Start Card
+        RoundStart, //Game Start Card
         InMatch, //Players have control of the game - Player Input Matters
         GamePaused, // Should only be allowed to transition to this state if players are in a local match
         EndRound, // Round has ended
+        EndRoundTransition, //
         VictoryScreen, // Victory Screen
     }
     #region const values
@@ -66,7 +67,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         }
         if (TicksRemaining <= 0)
         {
-            SetGameState(EMatchState.EndRound);
+            SetMatchState(EMatchState.EndRound);
         }
     }
 
@@ -82,7 +83,7 @@ public class EHGameState : MonoBehaviour, ISerializable
     #endregion override methods
 
     // Set a new game state. will send an event to notify that the state has changed
-    public void SetGameState(EMatchState NewGameState)
+    public void SetMatchState(EMatchState NewGameState)
     {
         if (CurrentGameState == NewGameState)
         {
