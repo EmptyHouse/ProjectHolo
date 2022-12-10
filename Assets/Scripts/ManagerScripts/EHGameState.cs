@@ -94,6 +94,7 @@ public class EHGameState : MonoBehaviour, ISerializable
     public void AddPlayerController(EHBaseController PlayerController)
     {
         PlayerControllers.Add(PlayerController);
+        PlayerController.PlayerNum = (byte)PlayerControllers.Count;
     }
 
     /// <summary>

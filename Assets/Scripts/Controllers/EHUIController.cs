@@ -42,7 +42,6 @@ public class EHUIController : MonoBehaviour
     private void Awake()
     {
         AssociatedPlayerInput = GetComponent<PlayerInput>();
-        InitializePlayerInput();
     }
 
     private void Update()
@@ -50,8 +49,10 @@ public class EHUIController : MonoBehaviour
         UpdateJoystickDirection();
     }
 
-    private void InitializePlayerInput()
+    public void InitializePlayerInput(InputDevice PlayerDevice)
     {
+        if (PlayerDevice == null) return;
+        AssociatedPlayerInput.SwitchCurrentControlScheme(new InputDevice[] {PlayerDevice});
         InputAction SubmitAction = AssociatedPlayerInput.actions["Submit"];
         SubmitAction.started += OnSubmitAction;
         SubmitAction.canceled += OnSubmitAction;
@@ -61,6 +62,22 @@ public class EHUIController : MonoBehaviour
         CancelAction.canceled += OnCancelAction;
 
         JoystickAction = AssociatedPlayerInput.actions["Move"];
+        enabled = true;
+    }
+
+    public void UnregisterPlayerInput()
+    {
+        CachedDirectionalInput = Vector2Int.zero;
+        InputAction SubmitAction = AssociatedPlayerInput.actions["Submit"];
+        SubmitAction.started -= OnSubmitAction;
+        SubmitAction.canceled -= OnSubmitAction;
+
+        InputAction CancelAction = AssociatedPlayerInput.actions["Cancel"];
+        CancelAction.started -= OnCancelAction;
+        CancelAction.canceled -= OnCancelAction;
+
+        JoystickAction = null;
+        enabled = false;
     }
 
     private void UpdateJoystickDirection()

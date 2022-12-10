@@ -45,7 +45,6 @@ public class EHDebugUI : MonoBehaviour
     }
     #endregion monobehaviour methods
 
-
     public void PrintMessage(string Message, float Seconds = 0)
     {
         MessageNodes.Add(new MessageNode()

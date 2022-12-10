@@ -18,7 +18,6 @@ public class EHPlayerController : EHBaseController
 
     private const float JoystickThreshold = .45f;
     private PlayerInput InGamePlayerInput;
-    protected byte PlayerNum = 1;
 
     // Since this is on an event system we will cache the values and update on every tick to the base controller
     private InputAction MoveAction;
@@ -28,6 +27,10 @@ public class EHPlayerController : EHBaseController
     {
         base.Awake();
         InGamePlayerInput = GetComponent<PlayerInput>();
+    }
+
+    protected void Start()
+    {
         InitializePlayerInputs();
     }
 
@@ -64,6 +67,16 @@ public class EHPlayerController : EHBaseController
     #region input action events
     private void InitializePlayerInputs()
     {
+        InputDevice PlayerDevice = PlayerNum == 1
+            ? EHGameInstance.Instance.Player1InputDevice
+            : EHGameInstance.Instance.Player2InputDevice;
+        List<InputDevice> DeviceList = new List<InputDevice>();
+        if (PlayerDevice != null) DeviceList.Add(PlayerDevice);
+        if (!InGamePlayerInput.SwitchCurrentControlScheme(DeviceList.ToArray()))
+        {
+            Debug.LogWarning("Invalid Input Device Assigned");
+        }
+        
         InputAction LightAction = InGamePlayerInput.actions["Light"];
         LightAction.started += OnLightAction;
         LightAction.canceled += OnLightAction;

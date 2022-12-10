@@ -6,10 +6,15 @@ using UnityEngine.UI;
 
 public class EHButton : EHSelectableUI
 {
+    
     [SerializeField]
     private string ButtonText = "Button";
     [Tooltip("Events that will be invoked after clicking the button")]
     public UnityEvent OnButtonPressedEvent;
+
+    public UnityEvent OnButtonSelected;
+    public UnityEvent OnButtonDeselected;
+    
     [SerializeField]
     private Image UI_ButtonImage;
     [SerializeField]
@@ -19,6 +24,8 @@ public class EHButton : EHSelectableUI
     public Color DefaultColor = Color.white;
     public Color SelectedColor = Color.white;
     public Color PressedColor = Color.gray;
+    
+    public bool IsSelected { get; private set; }
     
 
     #region monobehaviour methods
@@ -47,6 +54,12 @@ public class EHButton : EHSelectableUI
         {
             UI_ButtonImage.color = SelectedColor;
         }
+
+        if (!IsSelected)
+        {
+            IsSelected = true;
+            OnButtonSelected?.Invoke();;
+        }
     }
 
     public override void OnDeselected()
@@ -54,6 +67,12 @@ public class EHButton : EHSelectableUI
         if (UI_ButtonImage)
         {
             UI_ButtonImage.color = DefaultColor;
+        }
+
+        if (IsSelected)
+        {
+            IsSelected = false;
+            OnButtonDeselected?.Invoke();
         }
     }
 

@@ -20,8 +20,6 @@ public class EHBaseScene : MonoBehaviour
     protected virtual void Awake()
     {
         AssociatedHUD = GetComponentInParent<EHBaseHUD>();
-        AssociatedHUD.OnDirectionalInput += OnDirectionalInput;
-        AssociatedHUD.OnSubmitPressed += SubmitPressed;
         DeselectAllElements();
         SelectUIElement(0);
     }
@@ -41,12 +39,12 @@ public class EHBaseScene : MonoBehaviour
     }
 
     #region scene methods
-    public virtual void ShowScene()
+    public virtual void OnShowScene()
     {
         this.gameObject.SetActive(true);
     }
 
-    public virtual void HideScene()
+    public virtual void OnHideScene()
     {
         this.gameObject.SetActive(false);
     }
@@ -91,7 +89,7 @@ public class EHBaseScene : MonoBehaviour
         }
     }
 
-    private void SubmitPressed()
+    public virtual void SubmitPressed()
     {
         if (CurrentSelectableIndex >= 0)
         {
@@ -99,8 +97,13 @@ public class EHBaseScene : MonoBehaviour
         }
     }
 
-    private void OnDirectionalInput(FVector2Int InputDirection)
+    public void OnDirectionalInput(FVector2Int InputDirection)
     {
         SelectUIElement(CurrentSelectableIndex + InputDirection.Y);
+    }
+
+    public virtual void OnBackButtonPressed()
+    {
+        
     }
 }

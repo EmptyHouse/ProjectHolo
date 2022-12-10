@@ -218,7 +218,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1167808411816630059}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 046fb84e2187e684a9f38a76e38497d8, type: 3}
   m_Name: 
@@ -589,7 +589,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3376129402494220110}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 046fb84e2187e684a9f38a76e38497d8, type: 3}
   m_Name: 
@@ -658,6 +658,9 @@ MonoBehaviour:
   LevelToLoad:
     m_SceneAsset: {fileID: 102900000, guid: 683f18f1b58dfb4409da3dd36604d251, type: 3}
     m_SceneName: BaseGameLocal
+  OnBackLevelToLoad:
+    m_SceneAsset: {fileID: 102900000, guid: f33f0a1d02697d54b9296728e5fe9822, type: 3}
+    m_SceneName: MainMenuScene
   BackgroundSceneId: training
   PlayerControllers:
   - {fileID: 7840472601103565242}

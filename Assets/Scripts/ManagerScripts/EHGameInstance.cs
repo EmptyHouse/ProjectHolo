@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +8,8 @@ using UnityEngine.Events;
 using EmptyHouseGames.ProjectHolo.Core;
 using EmptyHouseGames.ProjectHolo.Physics;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.InputSystem;
+using UnityEngine.SocialPlatforms.GameCenter;
 
 /// <summary>
 /// Our game instance will be active during the entire lifetime of the game. If there are things that need to be persisted between various scenes, this is likely the place to do it
@@ -64,9 +67,13 @@ public class EHGameInstance : MonoBehaviour
     public float SceneLoadProgress { get; private set; }
     private SceneField ActiveScene { get; set; }
     private List<SceneField> BackgroundScenes { get; set; }
+
+    public InputDevice Player1InputDevice { get; set; }
+    public InputDevice Player2InputDevice { get; set; }
     #endregion scene loading members
 
     #region monobehaviour methods
+
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -76,10 +83,36 @@ public class EHGameInstance : MonoBehaviour
             Destroy(this.gameObject);
             return;
         }
+
         InitializeFromWorldSettings(ref WorldSettings);
         InitializeManagers();
         instance = this;
         DontDestroyOnLoad(this.gameObject);
+        InitializeControllerOrder();
+
+    }
+
+    private void InitializeControllerOrder()
+    {
+        if (Gamepad.all.Count > 1)
+        {
+            Player1InputDevice = Gamepad.all[0];
+            Player2InputDevice = Gamepad.all[1];
+        }
+        else if (Gamepad.all.Count > 0)
+        {
+            Player1InputDevice = Gamepad.all[0];
+            Player2InputDevice = Keyboard.current;
+        }
+        else
+        {
+            Player1InputDevice = Keyboard.current;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        
     }
 
     private void InitializeManagers()
@@ -200,6 +233,21 @@ public class EHGameInstance : MonoBehaviour
             return Instance.GameMode.InstantiateActor<T>(Actor, Position);
         }
         return Instantiate<T>(Actor, Position, Quaternion.identity);
+    }
+
+    public static InputDevice[] GetAllValidDevices()
+    {
+        List<InputDevice> AllValidInputDevices = new List<InputDevice>();
+        foreach (InputDevice GamePadDevice in Gamepad.all)
+        {
+            AllValidInputDevices.Add(GamePadDevice);
+        }
+
+        if (Keyboard.current != null)
+        {
+            AllValidInputDevices.Add(Keyboard.current);
+        }
+        return AllValidInputDevices.ToArray();
     }
 }
 

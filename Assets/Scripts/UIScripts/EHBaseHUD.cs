@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Events;
@@ -42,6 +43,20 @@ public class EHBaseHUD : MonoBehaviour
     [SerializeField]
     private List<FSceneTableRow> ScenesTable = new List<FSceneTableRow>();
 
+    public EHBaseScene ActiveScene
+    {
+        get
+        {
+            if (SceneStack.TryPeek(out EHBaseScene outScene))
+            {
+                return outScene;
+            }
+
+            return null;
+        }
+    }
+    
+
     #region monobehaviour methods
     protected virtual void Awake()
     {
@@ -52,12 +67,16 @@ public class EHBaseHUD : MonoBehaviour
                 TickableUIComponents.Add((ITickable)Child);
             }
         }
-
         foreach (FSceneTableRow Row in ScenesTable)
         {
             Row.Scene.SetAssociatedHUD(this);
         }
         SetupUIController();
+    }
+
+    protected void OnDestroy()
+    {
+        UnbindUIController();
     }
 
     public virtual void TickHUD()
@@ -74,6 +93,8 @@ public class EHBaseHUD : MonoBehaviour
 
     public virtual void InitializeGameHUD(EHMatchConfig GameConfig)
     {
+        if (!InitialScene) return;
+        
         PushScene(InitialScene);
     }
     #region scene methods
@@ -83,11 +104,10 @@ public class EHBaseHUD : MonoBehaviour
         EHBaseScene PreviousScene = SceneStack.Count > 0 ? SceneStack.Peek() : null;
         if (PreviousScene != null && !Scene.IsPopupScene)
         {
-            PreviousScene.HideScene();
+            PreviousScene.OnHideScene();
         }
-        Scene.ShowScene();
+        Scene.OnShowScene();
         SceneStack.Push(Scene);
-        
     }
 
     // Removes a scene from the stack
@@ -97,6 +117,10 @@ public class EHBaseHUD : MonoBehaviour
         {
             Scene.gameObject.SetActive(false);
             SceneStack.Pop();
+            if (SceneStack.TryPeek(out EHBaseScene outScene))
+            {
+                outScene.OnShowScene();
+            }
         }
     }
 
@@ -153,10 +177,24 @@ public class EHBaseHUD : MonoBehaviour
         {
             return;
         }
+
+        if (!UIPlayerController.SwitchCurrentControlScheme(EHGameInstance.GetAllValidDevices()))
+        {
+            Debug.LogWarning("Error assigning controllers...");
+        }
         MoveAction = UIPlayerController.actions[MoveActionName];
         MoveAction.performed += OnMoveAction;
         UIPlayerController.actions[SubmitActionName].started += OnSubmitAction;
         UIPlayerController.actions[CancelActionName].started += OnCancelAction;
+    }
+
+    protected virtual void UnbindUIController()
+    {
+        if (UIPlayerController == null) return;
+
+        MoveAction.performed -= OnMoveAction;
+        UIPlayerController.actions[SubmitActionName].started -= OnSubmitAction;
+        UIPlayerController.actions[CancelActionName].started -= OnCancelAction;
     }
 
     private void OnMoveAction(CallbackContext Context)
@@ -174,6 +212,7 @@ public class EHBaseHUD : MonoBehaviour
         if (Context.ReadValueAsButton())
         {
             OnSubmitPressed?.Invoke();
+            ActiveScene?.SubmitPressed();
         }
     }
 
@@ -182,6 +221,7 @@ public class EHBaseHUD : MonoBehaviour
         if (Context.ReadValueAsButton())
         {
             OnCanceledPressed?.Invoke();
+            ActiveScene?.OnBackButtonPressed();
         }
     }
 
@@ -190,6 +230,7 @@ public class EHBaseHUD : MonoBehaviour
     {
         if (IsScrolling) yield break;
         OnDirectionalInput?.Invoke(OriginalDirection);
+        ActiveScene?.OnDirectionalInput(OriginalDirection);
         IsScrolling = true;
         float TimeRemaining = WaitTimeBeforeAutoScroll;
         Vector2Int JoystickDirection;
@@ -205,6 +246,7 @@ public class EHBaseHUD : MonoBehaviour
             }
         }
         OnDirectionalInput?.Invoke(OriginalDirection);
+        ActiveScene?.OnDirectionalInput(OriginalDirection);
         TimeRemaining = WaitTimeAutoScroll;
         do
         {
