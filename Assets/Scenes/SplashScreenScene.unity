@@ -174,7 +174,7 @@ GameObject:
   - component: {fileID: 349096934}
   - component: {fileID: 349096933}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: RoundNumText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
