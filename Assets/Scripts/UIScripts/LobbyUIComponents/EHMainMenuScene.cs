@@ -16,12 +16,12 @@ public class EHMainMenuScene : EHBaseScene
 
     public void OnNetworkedGamePressed()
     {
-        
+        AssociatedHUD.PushScene("Multiplayer");
     }
 
     public void OnSettingsPressed()
     {
-        
+        AssociatedHUD.PushScene("Settings");
     }
 
     public void OnExitGamePressed()
