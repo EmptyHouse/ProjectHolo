@@ -66,4 +66,10 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     {
         return new EHDamageableState();
     }
+
+    public void ResetDamageComponent()
+    {
+        Health = MaxHealth;
+        OnHealthUpdatedEvent?.Invoke(new FHitData());
+    }
 }

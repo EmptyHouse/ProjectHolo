@@ -4,7 +4,7 @@ using UnityEngine;
 /// BaseCharacterComponent is a component behaviour that requires a PlayableCharacter class to be attached to the gameObject
 /// </summary>
 [RequireComponent(typeof(EHPlayableCharacter))]
-public class EhCharacterComponent : EHActorComponent
+public class EHCharacterComponent : EHActorComponent
 {
     public EHPlayableCharacter AssociatedCharacter { get; private set; }
     

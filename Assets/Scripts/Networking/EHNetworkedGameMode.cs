@@ -48,9 +48,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
             SerializationManager.ClearStatesAtFrame(FrameToClear);
         }
 
-        public override void InitializeGameMode()
+        public override void InitializeGameMode(FWorldSettings WorldSettings)
         {
-            base.InitializeGameMode();
+            base.InitializeGameMode(WorldSettings);
             SerializationManager = new EHGameSerializationManager();
             SerializationManager.Initialize();
         }

@@ -1,12 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-using UnityEngine.InputSystem;
 
 using EmptyHouseGames.ProjectHolo.Core;
 using EmptyHouseGames.ProjectHolo;
-using EmptyHouseGames.ProjectHolo.CharacterComponent;
-using TMPro.SpriteAssetUtilities;
 
 public class EHLocalGameMode : EHBaseGameMode
 {
@@ -17,12 +14,18 @@ public class EHLocalGameMode : EHBaseGameMode
 
     #region member variables
     public EHGameWorld GameWorldSettings { get; private set; }
-    
-    [Header("Match State Times")]
+
+    [Header("Match State Times")] 
+    [SerializeField]
+    private int PregameFrameCount = 300;
     [SerializeField]
     private int IntroFrameCount = 90;
     [SerializeField]
     private int RoundStartFrameCount = 60;
+    [SerializeField] 
+    private int EndRoundFrameCount = 60;
+    [SerializeField] 
+    private int EndRoundTransitionFrameCount = 60;
 
     private int FramesPassed = 0;
     #endregion member variables
@@ -37,34 +40,38 @@ public class EHLocalGameMode : EHBaseGameMode
     #endregion game managers
 
     #region monobehaviour methods
-    // DEBUG-REMOVE LATER
 #if UNITY_EDITOR
-    private void Update()
-    {
-        
-        if (Keyboard.current.rKey.wasPressedThisFrame)
-        {
-            SaveGameState();
-        }
-        if (Keyboard.current.tKey.wasPressedThisFrame)
-        {
-            ReloadGameState();
-        }
-    }
+    // private void Update()
+    // {
+    //     if (Keyboard.current.rKey.wasPressedThisFrame)
+    //     {
+    //         SaveGameState();
+    //     }
+    //     if (Keyboard.current.tKey.wasPressedThisFrame)
+    //     {
+    //         ReloadGameState();
+    //     }
+    // }
 #endif
-
+    
 
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
-        switch (GameState.CurrentGameState)
+        switch (GameState.CurrentMatchState)
         {
+            case EHGameState.EMatchState.PreGame:
+                UpdateGameFrame();
+                if (FramesPassed++ >= PregameFrameCount)
+                {
+                    GameState.SetMatchState(EHGameState.EMatchState.Intro);
+                }
+                break;
             case EHGameState.EMatchState.Intro:
                 UpdateGameFrame();
                 if (FramesPassed++ >= IntroFrameCount)
                 {
                     GameState.SetMatchState(EHGameState.EMatchState.RoundStart);
-                    FramesPassed = 0;
                 }
                 break;
             case EHGameState.EMatchState.RoundStart:
@@ -75,11 +82,36 @@ public class EHLocalGameMode : EHBaseGameMode
                 }
                 break;
             case EHGameState.EMatchState.EndRound:
-                UpdateGameFrame();
+                if (FramesPassed % 2 == 0)
+                    UpdateGameFrame();
+                if (FramesPassed++ >= EndRoundFrameCount)
+                {
+                    GameState.SetMatchState(EHGameState.EMatchState.EndRoundTransition);
+                }
+                break;
+            case EHGameState.EMatchState.EndRoundTransition:
+                if (FramesPassed % 2 == 0)
+                    UpdateGameFrame();
+                if (FramesPassed++ >= EndRoundTransitionFrameCount)
+                {
+                    GameState.SetMatchState(EHGameState.EMatchState.RoundStart);
+                }
+
+                if (FramesPassed == EndRoundFrameCount / 2)
+                {
+                    ResetCharactersForRound();
+                }
+                break;
+            case EHGameState.EMatchState.EndMatch:
+
                 break;
             case EHGameState.EMatchState.InMatch:
                 UpdateControllerInputs();
                 UpdateGameFrame();
+                if (GameState.TicksRemaining < 0)
+                {
+                    OnRoundEnded();
+                }
                 break;
             case EHGameState.EMatchState.GamePaused:
                 break;
@@ -124,9 +156,11 @@ public class EHLocalGameMode : EHBaseGameMode
     }
     #endregion monobehaviour methods
 
-    public override void InitializeGameMode()
+    public override void InitializeGameMode(FWorldSettings WorldSettings)
     {
-        LoadFromMatchConfig(EHGameInstance.Instance.GameConfig);
+        base.InitializeGameMode(WorldSettings);
+        LoadFromMatchConfig(EHGameInstance.Instance.GameConfig, WorldSettings);
+        GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
         // REMOVE THIS FOR BUILDS
         Debug_GameSerializationManager.Initialize();
     }
@@ -135,43 +169,48 @@ public class EHLocalGameMode : EHBaseGameMode
     /// 
     /// </summary>
     /// <param name="gameConfig"></param>
-    private void LoadFromMatchConfig(EHMatchConfig gameConfig)
+    private void LoadFromMatchConfig(EHMatchConfig gameConfig, FWorldSettings WorldSettings)
     {
         GameWorldSettings = FindObjectOfType<EHGameWorld>();
         EHSpawnPoint[] SpawnPoints = GameWorldSettings.CharacterSpawnPoints;
         EHCameraSpawnPoint CameraSpawnPoint = GameWorldSettings.CameraSpawnPoint;
-        Dictionary<int, EHSpawnPoint> SpawnPointDictionary = new Dictionary<int, EHSpawnPoint>();
-        List<EHBaseController> PlayerControllers = new List<EHBaseController>();
-        foreach (EHSpawnPoint SpawnPoint in SpawnPoints)
-        {
-            SpawnPointDictionary.Add(SpawnPoint.PlayerControllerId, SpawnPoint);
-        }
+        int index = 0;
         foreach (FPlayerMatchConfig PlayerConfig in gameConfig.PlayerConfigs)
         {
             if (PlayerConfig.CharacterController != null)
             {
-                EHSpawnPoint CharacterSpawnPoint = SpawnPointDictionary[PlayerConfig.PlayerId];
+                EHSpawnPoint CharacterSpawnPoint = GameWorldSettings.CharacterSpawnPoints[index];
                 EHBaseController Controller = InstantiateActor(PlayerConfig.CharacterController, CharacterSpawnPoint.transform.position);
-                PlayerControllers.Add(Controller);
-                EHGameInstance.Instance.GameState.AddPlayerController(Controller);
                 EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(PlayerConfig.CharacterId);
                 if (CharacterData == null)
                 {
                     Debug.LogError("Could not find " + PlayerConfig.CharacterId + " in our DataTable");
                 }
                 EHPlayableCharacter Character = InstantiateActor(CharacterData.CharacterToLoad, Controller.transform.position);
+                EHPlayerState PlayerState = InstantiateActor(WorldSettings.PlayerState, Vector2.zero);
                 Character.PossessCharacter(Controller);
-                Character.GetComponent<EHCharacterAnimator>().SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawLayer.TopCharacter : EDrawLayer.BottomCharacter);
-                Character.GetComponent<EHMovementComponent>().r_IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
+                Controller.PlayerState = PlayerState;
+                Character.CharacterAnimator.SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawLayer.TopCharacter : EDrawLayer.BottomCharacter);
+                Character.DamageComponent.OnHealthUpdatedEvent += OnCharacterHealthUpdate;
+                Character.MovementComponent.r_IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
+                if (PlayerConfig.ColorPalette >= 0 && CharacterData.ColorPalettes.Count > PlayerConfig.ColorPalette)
+                {
+                    Character.CharacterPalette.AssignColorPalette(CharacterData.ColorPalettes[0], 
+                        CharacterData.ColorPalettes[PlayerConfig.ColorPalette]);
+                }
+                EHGameInstance.Instance.GameState.AddPlayerController(Controller);
             }
+
+            index++;
         }
         // Assign our camera object so we can tick it last.
         MainGameCamera = InstantiateActor(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
+        StartIntro();
     }
 
     public virtual void PauseGame()
     {
-        switch (EHGameInstance.Instance.GameState.CurrentGameState)
+        switch (EHGameInstance.Instance.GameState.CurrentMatchState)
         {
             case EHGameState.EMatchState.InMatch:
                 EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.GamePaused);
@@ -202,7 +241,7 @@ public class EHLocalGameMode : EHBaseGameMode
 
     public virtual void StartIntro()
     {
-        EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.Intro);
+        EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.PreGame);
         
     }
 
@@ -226,7 +265,57 @@ public class EHLocalGameMode : EHBaseGameMode
 
     private void OnMatchStateChanged(EHGameState.EMatchState MatchState)
     {
+        FramesPassed = 0;
+    }
+
+    private void ResetCharactersForRound()
+    {
+        MainGameCamera.r_Position = GameWorldSettings.CameraSpawnPoint.transform.position;
+        for (int i = 0; i < GameState.PlayerControllers.Count; ++i)
+        {
+            
+            EHPlayableCharacter Character = GameState.PlayerControllers[i].PossessedCharacter;
+            Character.ResetPlayerCharacter();
+            EHSpawnPoint spawnPoint = GameWorldSettings.CharacterSpawnPoints[i];
+            Character.r_Position = spawnPoint.transform.position;
+            Character.MovementComponent.SetIsFacingLeft(spawnPoint.IsFacingLeft);
+        }
+    }
+
+    private void OnCharacterHealthUpdate(FHitData HitData)
+    {
+        if (GameState.CurrentMatchState != EHGameState.EMatchState.InMatch) return;
+        for (int i = 0; i < GameState.PlayerControllers.Count; ++i)
+        {
+            if (GameState.PlayerControllers[i].PossessedCharacter.DamageComponent.Health < 0)
+            {
+                OnRoundEnded();
+            }
+        }
+    }
+
+    private void OnRoundEnded()
+    {
+        int MaxPlayerIndex = -1;
+        int MaxPlayerHealth = 0;
+        int PlayerIndex = 0;
+        foreach (EHPlayerController PlayerController in GameState.PlayerControllers)
+        {
+            int PlayerHealth = PlayerController.PossessedCharacter.DamageComponent.Health;
+            if (PlayerHealth > MaxPlayerHealth)
+            {
+                MaxPlayerIndex = PlayerIndex;
+                MaxPlayerHealth = PlayerHealth;
+            }
+            ++PlayerIndex;
+            PlayerController.ResetController();
+        }
         
+        GameState.SetMatchState(EHGameState.EMatchState.EndRound);
+        if (MaxPlayerIndex >= 0)
+        {
+            GameState.PlayerControllers[MaxPlayerIndex].PlayerState.IncrementPlayerWonRound();
+        }
     }
 }
 

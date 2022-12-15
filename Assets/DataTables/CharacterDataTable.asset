@@ -20,6 +20,10 @@ MonoBehaviour:
     CharacterAttackTable: {fileID: 11400000, guid: b0cf75156eaac1c47972db1b3a57b912, type: 2}
     CharacterIcon: {fileID: 2117633697, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
     CharacterSelectImage: {fileID: -270160264, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
+    ColorPalettes:
+    - {fileID: 2800000, guid: cee1695535653a947b41d781aaaf4d65, type: 3}
+    - {fileID: 2800000, guid: c400b220a6bfcfa43b42de766115ae6b, type: 3}
+    - {fileID: 2800000, guid: 0cc42c8d192b4ce43813a2214f1dfe5f, type: 3}
   - Id: ina
     CharacterName: Ninomae Ina'nis
     IsLocked: 1
@@ -27,6 +31,7 @@ MonoBehaviour:
     CharacterAttackTable: {fileID: 11400000, guid: 1467c89acc698ad4f8ed5cd3d29717a3, type: 2}
     CharacterIcon: {fileID: 2116075170, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
     CharacterSelectImage: {fileID: -1019778523, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
+    ColorPalettes: []
   - Id: kiara
     CharacterName: Takanashi Kiara
     IsLocked: 1
@@ -34,6 +39,7 @@ MonoBehaviour:
     CharacterAttackTable: {fileID: 11400000, guid: a58afa1ee4b70f149ad967ac076a9fe8, type: 2}
     CharacterIcon: {fileID: 1797604562, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
     CharacterSelectImage: {fileID: -1621606886, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
+    ColorPalettes: []
   - Id: amelia
     CharacterName: Amelia Watson
     IsLocked: 1
@@ -41,6 +47,7 @@ MonoBehaviour:
     CharacterAttackTable: {fileID: 11400000, guid: d6d80add9369b8049b2043a192eea28d, type: 2}
     CharacterIcon: {fileID: 2117633697, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
     CharacterSelectImage: {fileID: -270160264, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
+    ColorPalettes: []
   - Id: mori
     CharacterName: Calliope Mori
     IsLocked: 1
@@ -48,3 +55,4 @@ MonoBehaviour:
     CharacterAttackTable: {fileID: 11400000, guid: 60293685d5c040d46ab27a33e3703437, type: 2}
     CharacterIcon: {fileID: 2117633697, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
     CharacterSelectImage: {fileID: -270160264, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
+    ColorPalettes: []

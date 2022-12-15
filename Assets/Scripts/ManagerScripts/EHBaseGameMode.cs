@@ -23,7 +23,7 @@ namespace EmptyHouseGames.ProjectHolo.Core
         {
         }
 
-        public virtual void InitializeGameMode()
+        public virtual void InitializeGameMode(FWorldSettings WorldSettings)
         {
 
         }

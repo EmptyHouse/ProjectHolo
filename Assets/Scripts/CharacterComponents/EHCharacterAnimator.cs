@@ -231,6 +231,11 @@ public class EHCharacterAnimator : EHActorComponent, ITickable, ISerializable
     {
         CharacterAnimator.Update(0);
     }
+
+    public void ResetToIdle()
+    {
+        CharacterAnimator.SetTrigger("Reset");
+    }
     
     #region buffered trigger methods
 

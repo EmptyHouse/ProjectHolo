@@ -7,6 +7,6 @@ public class EHTrainingGameState : EHGameState
     public override void InitializeGameState()
     {
         base.InitializeGameState();
-        SetMatchState(EMatchState.InMatch);
+        SetMatchState(EMatchState.Intro);
     }
 }

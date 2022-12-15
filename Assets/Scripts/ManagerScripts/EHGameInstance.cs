@@ -172,7 +172,7 @@ public class EHGameInstance : MonoBehaviour
             SpawnPoolManager = GameWorldManager.SpawnPoolManager;
             WorldTimeManager = GameWorldManager.WorldTimeManager;
         }
-        GameMode?.InitializeGameMode();
+        GameMode?.InitializeGameMode(WorldSettings);
         GameState.InitializeGameState();
         GameHUD.InitializeGameHUD(GameConfig);
         HitboxManager.Initialize();

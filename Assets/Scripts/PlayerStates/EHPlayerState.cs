@@ -8,10 +8,12 @@ public class EHPlayerState : MonoBehaviour
 {
     #region events
     public UnityAction OnMeterUpdated;
+    public UnityAction<int> OnRoundWonEvent;
     #endregion events
     
     public const int MaxMeterBars = 4;
     public const int MeterIncrements = 100;
+    public int RoundsWon { get; private set; }
     public int TotalMeter { get; set; }
 
     public void IncrementMeter(int MeterToAdd)
@@ -32,5 +34,11 @@ public class EHPlayerState : MonoBehaviour
         }
 
         return false;
+    }
+    
+    public int IncrementPlayerWonRound()
+    {
+        OnRoundWonEvent?.Invoke(++RoundsWon);
+        return RoundsWon;
     }
 }

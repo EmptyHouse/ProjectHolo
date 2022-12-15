@@ -41,6 +41,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
         private void UpdateRoundIconDisplay()
         {
+            if (!RoundImage) return;
             RoundImage.sprite = CachedPlayerWonRound ? WinIcon : LoseIcon;
         }
     }

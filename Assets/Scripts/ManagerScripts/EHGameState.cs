@@ -7,7 +7,7 @@ using UnityEngine.Events;
 /// </summary>
 public class EHGameState : MonoBehaviour, ISerializable
 {
-    public UnityAction<EMatchState, EMatchState> OnCurrentGameStateChanged; // Event with (NewState, OldState)
+    public UnityAction<EMatchState> OnCurrentGameStateChanged; // Event with (NewState, OldState)
     
     private class EHGameStateStateHolder : EHStateHolder
     {
@@ -26,6 +26,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         GamePaused, // Should only be allowed to transition to this state if players are in a local match
         EndRound, // Round has ended
         EndRoundTransition, //
+        EndMatch,
         VictoryScreen, // Victory Screen
     }
     #region const values
@@ -34,7 +35,6 @@ public class EHGameState : MonoBehaviour, ISerializable
     #endregion const values
 
     private EHGameStateStateHolder gameStateHolder = new EHGameStateStateHolder();
-    public List<EHPlayableCharacter> PlayableCharacters { get; set; } = new List<EHPlayableCharacter>();
     public List<EHBaseController> PlayerControllers { get; set; } = new List<EHBaseController>();
     public virtual ushort TicksRemaining => (ushort)(TotalTicksForMatch - CurrentFrame);
     
@@ -45,8 +45,9 @@ public class EHGameState : MonoBehaviour, ISerializable
     }
     
     public ushort TotalTicksForMatch { get; private set; } = TotalSecondsInMatch * TicksPerSecond;
-    public int TotalRoundsToWin { get; private set; } = 3;
-    public EMatchState CurrentGameState 
+    public int TotalRoundsToWin { get; private set; } = 2;
+    public int CurrentMatchRound { get; private set; }
+    public EMatchState CurrentMatchState 
     {
         get => gameStateHolder.CurrentMatchState; 
         private set => gameStateHolder.CurrentMatchState = value;  
@@ -54,20 +55,14 @@ public class EHGameState : MonoBehaviour, ISerializable
 
     public virtual void InitializeGameState()
     {
-        CurrentGameState = EMatchState.InMatch;
-        //CurrentGameState = EMatchState.PreGame;
     }
 
     #region override methods
     public void TickGameState()
     {
-        if (CurrentGameState == EMatchState.InMatch)
+        if (CurrentMatchState == EMatchState.InMatch)
         {
             ++CurrentFrame;
-        }
-        if (TicksRemaining <= 0)
-        {
-            SetMatchState(EMatchState.EndRound);
         }
     }
 
@@ -85,11 +80,12 @@ public class EHGameState : MonoBehaviour, ISerializable
     // Set a new game state. will send an event to notify that the state has changed
     public void SetMatchState(EMatchState NewGameState)
     {
-        if (CurrentGameState == NewGameState)
+        if (CurrentMatchState == NewGameState)
         {
             return;
         }
-        CurrentGameState = NewGameState;
+        CurrentMatchState = NewGameState;
+        OnCurrentGameStateChanged?.Invoke(NewGameState);
     }
 
     public void AddPlayerController(EHBaseController PlayerController)
@@ -131,6 +127,10 @@ public class EHGameState : MonoBehaviour, ISerializable
         return null;
     }
 
+    public void IncrementTotalRounds()
+    {
+        CurrentMatchRound++;
+    }
     #region override methods
 
     #endregion override methods

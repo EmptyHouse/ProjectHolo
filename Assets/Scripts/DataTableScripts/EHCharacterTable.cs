@@ -41,4 +41,5 @@ public class EHCharacterData  : EHTableRow
     public EHCharacterAttackTable CharacterAttackTable;
     public Sprite CharacterIcon;
     public Sprite CharacterSelectImage;
+    public List<Texture2D> ColorPalettes;
 }

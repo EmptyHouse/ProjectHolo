@@ -20,6 +20,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     public EHPlayableCharacter CachedOpponent { get; private set; }
     public EHMovementComponent MovementComponent { get; private set; }
     public EHEffectManagerComponent EffectManagerComponent { get; private set; }
+    public EHCharacterPalette CharacterPalette { get; private set; }
 
     #region override methods
     protected override void Awake()
@@ -31,6 +32,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         EHCharacterData characterDataEntry = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
         MovementComponent = GetComponent<EHMovementComponent>();
         EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
+        CharacterPalette = GetComponent<EHCharacterPalette>();
         
         if (characterDataEntry != null)
         {
@@ -111,5 +113,12 @@ public class EHPlayableCharacter : EHActor, ITickable
                 MovementComponent.SetIsFacingLeft(true, false);
             }
         }
+    }
+
+    public void ResetPlayerCharacter()
+    {
+        CharacterAnimator.ResetToIdle();
+        CharacterPhysics.Velocity = Vector2.zero;
+        DamageComponent.ResetDamageComponent();
     }
 }

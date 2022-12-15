@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEngine;
 
 namespace EmptyHouseGames.ProjectHolo.UI
 {
@@ -7,6 +8,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private const int FramesPerSecond = 60;
         public EHPlayerUI[] PlayerUIList;
         public TMP_Text TimerText;
+        [SerializeField] 
+        private EHUIOverlay UIOverlay;
 
         public override void InitializeGameHUD(EHMatchConfig gameConfig)
         {
@@ -17,6 +20,10 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     PlayerUIList[i].SetupCharacterUI(EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(i).PossessedCharacter);
                 }
             }
+
+            UIOverlay.transform.SetParent(null);
+            OnMatchStateChanged(EHGameInstance.Instance.GameState.CurrentMatchState);
+            EHGameInstance.Instance.GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
         }
 
         #region override methods
@@ -33,6 +40,11 @@ namespace EmptyHouseGames.ProjectHolo.UI
             int TicksRemaining = EHGameInstance.Instance.GameState.TicksRemaining;
             int SecondsRemaining = (TicksRemaining + FramesPerSecond - 1) / FramesPerSecond; //This equation is used to ceil our int value
             TimerText.text = (SecondsRemaining < ushort.MaxValue / 60) ? SecondsRemaining.ToString("00") : "∞";
+        }
+
+        private void OnMatchStateChanged(EHGameState.EMatchState MatchState)
+        {
+            UIOverlay.OnMatchStateChanged(MatchState);
         }
     }
 }

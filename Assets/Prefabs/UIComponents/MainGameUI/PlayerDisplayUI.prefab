@@ -59,6 +59,7 @@ MonoBehaviour:
   CharacterName: {fileID: 6481537325874259210}
   HealthBarDisplay: {fileID: 8880851328522811850}
   IsFlipped: 0
+  RoundIconContainer: {fileID: 4289338230866166295}
 --- !u!1 &1621266755853739527
 GameObject:
   m_ObjectHideFlags: 0

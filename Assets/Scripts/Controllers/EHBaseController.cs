@@ -26,6 +26,7 @@ public class EHBaseController : MonoBehaviour, ITickable
     public const int InputButtonDelay = 3;
     // The character that our controller will possess
     public EHPlayableCharacter PossessedCharacter { get; set; }
+    public EHPlayerState PlayerState { get; set; }
     // The input history throuhout one round
     protected EButtonInput[] InputHistory = new EButtonInput[InputHistorySize];
     protected ushort CurrentFrame { get { return EHGameInstance.Instance.GameState.CurrentFrame; } }
@@ -147,6 +148,11 @@ public class EHBaseController : MonoBehaviour, ITickable
         {
             InputHistory[EndFrame - i] = (EButtonInput)Inputs[i];
         }
+    }
+
+    public void ResetController()
+    {
+        InputHistory = new EButtonInput[InputHistorySize];// this should be saved in the future when we change rounds...
     }
 }
 [System.Serializable]

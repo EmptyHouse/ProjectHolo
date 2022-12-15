@@ -19,6 +19,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private EHHealthBar HealthBarDisplay;
         [SerializeField] 
         private bool IsFlipped;
+        [SerializeField] 
+        private EHRoundIconContainer RoundIconContainer;
         
         private string CachedCharacterId;
         private RectTransform rectTransform;
@@ -58,6 +60,12 @@ namespace EmptyHouseGames.ProjectHolo.UI
             CharacterPortrait.sprite = CharacterData.CharacterIcon;
             CharacterName.text = CharacterData.CharacterName;
             HealthBarDisplay.InitializeHealthBar(PlayableCharacter);
+            PlayableCharacter.CharacterController.PlayerState.OnRoundWonEvent += OnRoundWinsUpdated;
+        }
+
+        private void OnRoundWinsUpdated(int RoundsWon)
+        {
+            RoundIconContainer.SetRoundsWon(RoundsWon);
         }
     }
 }
