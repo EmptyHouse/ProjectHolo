@@ -27,6 +27,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         EndRound, // Round has ended
         EndRoundTransition, //
         EndMatch,
+        EndMatchTransition,
         VictoryScreen, // Victory Screen
     }
     #region const values
@@ -130,6 +131,12 @@ public class EHGameState : MonoBehaviour, ISerializable
     public void IncrementTotalRounds()
     {
         CurrentMatchRound++;
+        CurrentMatchRound = Mathf.Clamp(CurrentMatchRound, 0, 99);
+    }
+
+    public void ResetForRound()
+    {
+        CurrentFrame = 0;
     }
     #region override methods
 

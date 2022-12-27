@@ -26,8 +26,17 @@ public class EHLocalGameMode : EHBaseGameMode
     private int EndRoundFrameCount = 60;
     [SerializeField] 
     private int EndRoundTransitionFrameCount = 60;
+    [SerializeField] 
+    private int EndMatchFrameCount = 120;
+    [SerializeField]
+    private int EndMatchTransitionFrameCount = 180;
 
     private int FramesPassed = 0;
+    
+    // DEBUG remove this later...
+    [SerializeField]
+    private SceneField CharacterSelectReturnToScene;
+
     #endregion member variables
 
     #region game managers
@@ -99,11 +108,16 @@ public class EHLocalGameMode : EHBaseGameMode
 
                 if (FramesPassed == EndRoundFrameCount / 2)
                 {
-                    ResetCharactersForRound();
+                    ResetGameForRound();
                 }
                 break;
             case EHGameState.EMatchState.EndMatch:
-
+                if (FramesPassed % 3 == 0)
+                    UpdateGameFrame();
+                if (FramesPassed++ >= EndMatchFrameCount)
+                {
+                    GameState.SetMatchState(EHGameState.EMatchState.EndMatchTransition);
+                }
                 break;
             case EHGameState.EMatchState.InMatch:
                 UpdateControllerInputs();
@@ -111,6 +125,13 @@ public class EHLocalGameMode : EHBaseGameMode
                 if (GameState.TicksRemaining < 0)
                 {
                     OnRoundEnded();
+                }
+                break;
+            case EHGameState.EMatchState.EndMatchTransition:
+                UpdateGameFrame();
+                if (FramesPassed++ >= EndMatchTransitionFrameCount)
+                {
+                    EHGameInstance.Instance.LoadLevel(CharacterSelectReturnToScene);
                 }
                 break;
             case EHGameState.EMatchState.GamePaused:
@@ -268,12 +289,12 @@ public class EHLocalGameMode : EHBaseGameMode
         FramesPassed = 0;
     }
 
-    private void ResetCharactersForRound()
+    private void ResetGameForRound()
     {
         MainGameCamera.r_Position = GameWorldSettings.CameraSpawnPoint.transform.position;
+        GameState.ResetForRound();
         for (int i = 0; i < GameState.PlayerControllers.Count; ++i)
         {
-            
             EHPlayableCharacter Character = GameState.PlayerControllers[i].PossessedCharacter;
             Character.ResetPlayerCharacter();
             EHSpawnPoint spawnPoint = GameWorldSettings.CharacterSpawnPoints[i];
@@ -310,12 +331,17 @@ public class EHLocalGameMode : EHBaseGameMode
             ++PlayerIndex;
             PlayerController.ResetController();
         }
-        
-        GameState.SetMatchState(EHGameState.EMatchState.EndRound);
+        GameState.IncrementTotalRounds();
         if (MaxPlayerIndex >= 0)
         {
-            GameState.PlayerControllers[MaxPlayerIndex].PlayerState.IncrementPlayerWonRound();
+            int TotalWins = GameState.PlayerControllers[MaxPlayerIndex].PlayerState.IncrementPlayerWonRound();
+            if (TotalWins == GameState.TotalRoundsToWin)
+            {
+                GameState.SetMatchState(EHGameState.EMatchState.EndMatch);
+                return;
+            }
         }
+        GameState.SetMatchState(EHGameState.EMatchState.EndRound);
     }
 }
 

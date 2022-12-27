@@ -62,3 +62,8 @@ MonoBehaviour:
   RoundStartFrameCount: 45
   EndRoundFrameCount: 120
   EndRoundTransitionFrameCount: 65
+  EndMatchFrameCount: 120
+  EndMatchTransitionFrameCount: 180
+  CharacterSelectReturnToScene:
+    m_SceneAsset: {fileID: 102900000, guid: d52e4f4c4b1889c46a91c1c5510b7816, type: 3}
+    m_SceneName: CharacterSelectScreen

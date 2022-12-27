@@ -9,7 +9,6 @@ using EmptyHouseGames.ProjectHolo.Core;
 using EmptyHouseGames.ProjectHolo.Physics;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine.InputSystem;
-using UnityEngine.SocialPlatforms.GameCenter;
 
 /// <summary>
 /// Our game instance will be active during the entire lifetime of the game. If there are things that need to be persisted between various scenes, this is likely the place to do it

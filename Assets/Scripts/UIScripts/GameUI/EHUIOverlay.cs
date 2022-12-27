@@ -16,6 +16,8 @@ public class EHUIOverlay : MonoBehaviour
     private readonly int Anim_RoundStart = Animator.StringToHash("RoundStart_Overlay");
     private readonly int Anim_RoundEnd = Animator.StringToHash("RoundEnd_Overlay");
     private readonly int Anim_RoundEndTransition = Animator.StringToHash("RoundTransition_Overlay");
+    private readonly int Anim_EndMatch = Animator.StringToHash("EndMatch_Overlay");
+    
     private Animator anim;
 
     private void Awake()
@@ -31,6 +33,7 @@ public class EHUIOverlay : MonoBehaviour
                 anim.Play(Anim_MatchStart);
                 return;
             case EHGameState.EMatchState.RoundStart:
+                RoundCountText.text = (EHGameInstance.Instance.GameState.CurrentMatchRound + 1).ToString();
                 anim.Play(Anim_RoundStart);
                 return;
             case EHGameState.EMatchState.EndRound:
@@ -39,6 +42,9 @@ public class EHUIOverlay : MonoBehaviour
             case EHGameState.EMatchState.EndRoundTransition:
                 anim.Play(Anim_RoundEndTransition);
                 return;
+            case EHGameState.EMatchState.EndMatch:
+                anim.Play(Anim_EndMatch);
+                return;;
         }
     }
 }

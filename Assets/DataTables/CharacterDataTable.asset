@@ -27,8 +27,8 @@ MonoBehaviour:
   - Id: ina
     CharacterName: Ninomae Ina'nis
     IsLocked: 1
-    CharacterToLoad: {fileID: 4829864846427242467, guid: 82a455c5c61e15340b8537252b1e229b, type: 3}
-    CharacterAttackTable: {fileID: 11400000, guid: 1467c89acc698ad4f8ed5cd3d29717a3, type: 2}
+    CharacterToLoad: {fileID: -3000044378801930686, guid: cb340aebd4cd8da44a40a32c54d099b1, type: 3}
+    CharacterAttackTable: {fileID: 11400000, guid: a2a0a83f1858e694fab28744fbaa0883, type: 2}
     CharacterIcon: {fileID: 2116075170, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
     CharacterSelectImage: {fileID: -1019778523, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
     ColorPalettes: []
