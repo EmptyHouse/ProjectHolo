@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
@@ -66,7 +67,6 @@ public class EHCharacterAnimator : EHActorComponent, ITickable, ISerializable
     private SpriteRenderer CharacterSprite;
 
     private LinkedList<FBufferedInput> BufferedButtonInputs = new LinkedList<FBufferedInput>();
-
 
     #region monobehaviour methods
     protected override void Awake()

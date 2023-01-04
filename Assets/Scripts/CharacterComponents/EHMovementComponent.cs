@@ -227,6 +227,11 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             SetAdjustedDirectionalVelocity(new FVector2(-MaxBackAirDashSpeed, 0));
             ++r_AirDashCount;
         }
+
+        public void OnAirStopMovement()
+        {
+            SetAdjustedDirectionalVelocity(FVector2.Zero);
+        }
         #endregion animation events
 
         private void SetAdjustedDirectionalVelocity(FVector2 DesiredVelocity)

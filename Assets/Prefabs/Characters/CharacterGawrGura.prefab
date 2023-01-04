@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 5275201716291962942}
   - component: {fileID: 5913226922918960416}
   - component: {fileID: 2102872708357629399}
+  - component: {fileID: 2315231980627581270}
   m_Layer: 0
   m_Name: CharacterGawrGura
   m_TagString: Untagged
@@ -127,6 +128,7 @@ Transform:
   - {fileID: 1081429554301860643}
   - {fileID: 6353844427402936127}
   - {fileID: 3889822090120230096}
+  - {fileID: 1285919759174888535}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -328,6 +330,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca59a7ac46701904ebbd0c85a9b7bb26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2315231980627581270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081429555237270971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a04121ae10d91ee4a89c8f6054a71af2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LaunchPointTransforms:
+  - {fileID: 1285919759174888535}
+  ValidProjectilePrefabs:
+  - {fileID: 8840709384603431016, guid: fb70178b158fd504f83c33659c45701f, type: 3}
 --- !u!1 &2285911123252230978
 GameObject:
   m_ObjectHideFlags: 0
@@ -414,6 +432,37 @@ MonoBehaviour:
       X: 1
       Y: 1
   hitboxType: 1
+--- !u!1 &3605652674376263421
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1285919759174888535}
+  m_Layer: 0
+  m_Name: LaunchPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1285919759174888535
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3605652674376263421}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1081429555237270964}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3923268723406993932
 GameObject:
   m_ObjectHideFlags: 0

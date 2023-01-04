@@ -19,9 +19,13 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private const byte QuarterCircleForwardEvent = 4;
     private const byte QuarterCircleBackEvent = 5;
 
+    private static readonly int Anim_LightAttackPress = Animator.StringToHash("LightPress");
     private static readonly int Anim_LightAttack = Animator.StringToHash("Light");
+    private static readonly int Anim_MediumAttackPress = Animator.StringToHash("MediumPress");
     private static readonly int Anim_MediumAttack = Animator.StringToHash("Medium");
+    private static readonly int Anim_HeavyAttackPress = Animator.StringToHash("HeavyPress");
     private static readonly int Anim_HeavyAttack = Animator.StringToHash("Heavy");
+    private static readonly int Anim_SpecialAttackPress = Animator.StringToHash("SpecialPress");
     private static readonly int Anim_SpecialAttack = Animator.StringToHash("Special");
     private static readonly int Anim_AnyAttack = Animator.StringToHash("AnyAttack");// Event used to indicate any attack has occurred. Should help with organization in our station machine
     private static readonly int Anim_QCF = Animator.StringToHash("QCF");// Quarter Circle Forward
@@ -72,19 +76,17 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
     private void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
-        List<int> AnimationHashes = GetAnimHashFromInput(DeltaButtonInput);
         CheckDirectionalInputs(DeltaButtonInput);
-        if (AnimationHashes.Count == 0) return;
-        AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_AnyAttack, BufferedInputFrames);
-        foreach (int AnimationHash in AnimationHashes)
+        if (UpdateButtonInputsForAnimator(DeltaButtonInput, true))
         {
-            AssociatedActor.CharacterAnimator.StartTriggerBuffer(AnimationHash, BufferedInputFrames);
+            AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_AnyAttack, BufferedInputFrames);
         }
     }
 
     private void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
         CheckDirectionalInputs(DeltaButtonInput);
+        UpdateButtonInputsForAnimator(DeltaButtonInput, false);
     }
 
     private void CheckDirectionalInputs(EHBaseController.EButtonInput DeltaButtonInput)
@@ -155,18 +157,45 @@ public class EHCharacterInputComponent : EHCharacterComponent
     {
         CachedAnimator.ResetTrigger(AnimationId);
     }
-    private static List<int> GetAnimHashFromInput(EHBaseController.EButtonInput ButtonInput)
+    private bool UpdateButtonInputsForAnimator(EHBaseController.EButtonInput ButtonInput, bool PressedEvent)
     {
-        List<int> AnimHashList = new List<int>();
+        List<int> PressedTriggerHash = new List<int>();
+        List<int> HeldButtonHash = new List<int>();
         if ((ButtonInput & EHBaseController.EButtonInput.Light) != EHBaseController.EButtonInput.None)
-            AnimHashList.Add(Anim_LightAttack);
+        {
+            PressedTriggerHash.Add(Anim_LightAttackPress);
+            HeldButtonHash.Add(Anim_LightAttack);
+        }
         if ((ButtonInput & EHBaseController.EButtonInput.Medium) != EHBaseController.EButtonInput.None)
-            AnimHashList.Add(Anim_MediumAttack);
+        {
+            PressedTriggerHash.Add(Anim_MediumAttackPress);
+            HeldButtonHash.Add(Anim_MediumAttack);
+        }
         if ((ButtonInput & EHBaseController.EButtonInput.Heavy) != EHBaseController.EButtonInput.None)
-            AnimHashList.Add(Anim_HeavyAttack);
+        {
+            PressedTriggerHash.Add(Anim_HeavyAttackPress);
+            HeldButtonHash.Add(Anim_HeavyAttack);
+        }
         if ((ButtonInput & EHBaseController.EButtonInput.Special) != EHBaseController.EButtonInput.None)
-            AnimHashList.Add(Anim_SpecialAttack);
-        return AnimHashList;
+        {
+            PressedTriggerHash.Add(Anim_SpecialAttackPress);
+            HeldButtonHash.Add(Anim_SpecialAttack);
+        }
+
+        foreach (int Hash in PressedTriggerHash)
+        {
+            if (PressedEvent)
+                AssociatedCharacter.CharacterAnimator.SetTrigger(Hash);
+            else
+                AssociatedActor.CharacterAnimator.ResetTrigger(Hash);
+        }
+
+        foreach (int Hash in HeldButtonHash)
+        {
+            AssociatedActor.CharacterAnimator.SetBool(Hash, PressedEvent);
+        }
+
+        return HeldButtonHash.Count > 0;
     }
 
 
