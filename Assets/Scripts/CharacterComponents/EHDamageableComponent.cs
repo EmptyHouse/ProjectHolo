@@ -16,11 +16,11 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     public UnityAction<FHitData> OnHealthUpdatedEvent;
 
     protected EHDamageableState damageState;
-    public int MaxHealth;
+    public int MaxHealth = 100;
     public int Health 
     { 
         get => damageState.CurrentHealth; 
-        private set => damageState.CurrentHealth = value; 
+        protected set => damageState.CurrentHealth = value; 
     }
     
     protected EHCharacterAnimator CharacterAnimator;

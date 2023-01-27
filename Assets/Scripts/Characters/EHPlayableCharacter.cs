@@ -1,14 +1,33 @@
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
+using System.Collections.Generic;
+using UnityEngine.Events;
+
+public struct FCharacterStatData
+{
+    public int Value;
+}
+
 public class EHPlayableCharacter : EHActor, ITickable
 {
+    public UnityAction<byte, int> OnStatChangedEvent;
+    
+    public enum ECharacterStats : byte
+    {
+        Health,
+        MaxHealth,
+        Stamina,
+        End,
+    }
     public const int MaxStamina = 1000;
     public const int MaxStaminaBars = 5;
     private class PlayableCharacterState : ActorState
     {
-        public int TotalStamina = 0;
+        public FCharacterStatData[] CharacterStats;
     }
+
+    private PlayableCharacterState CharacterState;
     
     [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
     [SerializeField]
@@ -21,6 +40,11 @@ public class EHPlayableCharacter : EHActor, ITickable
     public EHMovementComponent MovementComponent { get; private set; }
     public EHEffectManagerComponent EffectManagerComponent { get; private set; }
     public EHCharacterPalette CharacterPalette { get; private set; }
+    public FCharacterStatData[] r_CharacterStats
+    {
+        get => CharacterState.CharacterStats;
+        set => CharacterState.CharacterStats = value;
+    }
 
     #region override methods
     protected override void Awake()
@@ -33,13 +57,13 @@ public class EHPlayableCharacter : EHActor, ITickable
         MovementComponent = GetComponent<EHMovementComponent>();
         EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
         CharacterPalette = GetComponent<EHCharacterPalette>();
-        
+        CharacterState = (PlayableCharacterState) actorState;
         if (characterDataEntry != null)
         {
             AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);
         }
     }
-
+    
     protected virtual void Start()
     {
         EHBaseController OpponentController = EHGameInstance.Instance.GameState.GetOpponentController(CharacterController);
@@ -114,6 +138,36 @@ public class EHPlayableCharacter : EHActor, ITickable
             }
         }
     }
+
+    public int GetCharacterStatInt(byte CharacterStat)
+    {
+        if (CharacterStat < 0 || CharacterStat >= r_CharacterStats.Length)
+        {
+            Debug.LogWarning("Invalid stat was passed in");
+            return 0;
+        }
+
+        return r_CharacterStats[CharacterStat].Value;
+    }
+
+    public void SetCharacterStatInt(byte CharacterStat, int Value)
+    {
+        if (CharacterStat < 0 || CharacterStat >= r_CharacterStats.Length)
+        {
+            Debug.LogWarning("Invalid Stat was passed in");
+            return;
+        }
+
+        r_CharacterStats[CharacterStat].Value = Value;
+        OnStatChangedEvent.Invoke(CharacterStat, Value);
+    }
+
+    public int GetHealth() => r_CharacterStats[(int) ECharacterStats.Health].Value;
+    public void SetHealth(int Value) => SetCharacterStatInt((byte) ECharacterStats.Health, Value);
+    public int GetMaxHealth() => r_CharacterStats[(int) ECharacterStats.MaxHealth].Value;
+    public void SetMaxHealth(int Value) => SetCharacterStatInt((byte) ECharacterStats.MaxHealth, Value);
+    public int GetStamina() => r_CharacterStats[(int) ECharacterStats.Stamina].Value;
+    public void SetStamina(int Value) => SetCharacterStatInt((byte) ECharacterStats.Stamina, Value);
 
     public void ResetPlayerCharacter()
     {

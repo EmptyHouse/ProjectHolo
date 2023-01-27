@@ -1,5 +1,6 @@
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using Steamworks.Data;
 
 public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
 {
@@ -53,6 +54,13 @@ public class EHCharacterDamageableComponent : EHDamageableComponent, ITickable
         InputComponent = GetComponent<EHCharacterInputComponent>();
         CharacterDamageState = (EHCharacterDamageableState)damageState;
         CachedCharacter = (EHPlayableCharacter) AssociatedActor;
+        if (CachedCharacter != null)
+        {
+            EHCharacterStats Stats =
+                EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CachedCharacter.GetCharacterId()).CharacterStats;
+            MaxHealth = Stats.MaxHealth;
+            Health = MaxHealth;
+        }
     }
 
     public void Tick()

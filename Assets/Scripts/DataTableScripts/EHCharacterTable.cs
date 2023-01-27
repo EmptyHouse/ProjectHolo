@@ -36,10 +36,17 @@ public class EHCharacterTable : EHDataTable<EHCharacterData>
 public class EHCharacterData  : EHTableRow
 {
     public string CharacterName;
+    public EHCharacterStats CharacterStats;
     public bool IsLocked;
     public EHPlayableCharacter CharacterToLoad;
     public EHCharacterAttackTable CharacterAttackTable;
     public Sprite CharacterIcon;
     public Sprite CharacterSelectImage;
     public List<Texture2D> ColorPalettes;
+}
+
+[System.Serializable]
+public class EHCharacterStats
+{
+    public int MaxHealth = 10000;
 }
