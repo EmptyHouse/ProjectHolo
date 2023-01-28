@@ -262,8 +262,8 @@ public class EHLocalGameMode : EHBaseGameMode
 
     public virtual void StartIntro()
     {
-        EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.PreGame);
-        
+        EHGameInstance.Instance.GameState.SetMatchState(EHCheatComponent.SkipMatchIntro ? EHGameState.EMatchState.InMatch 
+            : EHGameState.EMatchState.PreGame);
     }
 
     #region debug methods

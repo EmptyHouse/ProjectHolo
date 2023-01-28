@@ -118,8 +118,6 @@ public class EHGameInstance : MonoBehaviour
     {
         DataTableManager.Initialize();
         GameSaveManager.Initialize();
-
-        
     }
 
     private void OnApplicationQuit()

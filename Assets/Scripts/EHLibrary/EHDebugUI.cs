@@ -82,4 +82,19 @@ public class EHDebugUI : MonoBehaviour
         public string Message;
         public float SecondsRemaining;
     }
+
+    public void ToggleDebugSetting(string Setting)
+    {
+        
+    }
+
+    public bool GetIsDebugSettingOn(string Setting)
+    {
+        return false;
+    }
+
+    public void UpdateToggledDebugSettings()
+    {
+        
+    }
 }

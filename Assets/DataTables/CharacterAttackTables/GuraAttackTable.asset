@@ -16,7 +16,7 @@ MonoBehaviour:
   - Id: Gura_SAtkLight
     AttackClip: {fileID: 7400000, guid: 495673c2c94a16d42aa62bb2e64ece40, type: 2}
     HitData:
-      Damage: 1000
+      Damage: 150
       Knockback: {x: 4, y: 0}
       InAirKnockback: {x: 0, y: 0}
       HitStunFrames: 25
@@ -46,7 +46,7 @@ MonoBehaviour:
       HitFreezeFrames: 12
       AttackType: 0
       AttackHeight: 0
-  - Id: Gura_SAtkSpecial
+  - Id: Gura_SAtkSpecial_End
     AttackClip: {fileID: 7400000, guid: ed8f454a0c4bdac4b82d8230e288e7fd, type: 2}
     HitData:
       Damage: 1100
@@ -68,6 +68,28 @@ MonoBehaviour:
       HitFreezeFrames: 3
       AttackType: 0
       AttackHeight: 2
+  - Id: Gura_AAtkMedium
+    AttackClip: {fileID: 7400000, guid: ce23d54d6235c1544b31ef6a8ce0862a, type: 2}
+    HitData:
+      Damage: 1600
+      Knockback: {x: 7, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 60
+      ShieldStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+      AttackHeight: 0
+  - Id: Gura_AAtkHeavy
+    AttackClip: {fileID: 7400000, guid: 17d10769f0d6c2643808f5d82d821c22, type: 2}
+    HitData:
+      Damage: 1600
+      Knockback: {x: 7, y: 0}
+      InAirKnockback: {x: 0, y: 0}
+      HitStunFrames: 60
+      ShieldStunFrames: 0
+      HitFreezeFrames: 0
+      AttackType: 0
+      AttackHeight: 0
   - Id: Gura_CLight
     AttackClip: {fileID: 7400000, guid: ce050f213bd9c1c4f855b9a2cb51208d, type: 2}
     HitData:
