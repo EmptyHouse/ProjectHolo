@@ -28,21 +28,21 @@ public class EHCharacterAttackComponent : EHAttackComponent
         EHEffectManagerComponent EffectManager = CachedCharacter.EffectManagerComponent;
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
         CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
-        CharacterAnimator.SetTrigger(AnimHitConfirm);
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
-        
+        CharacterAnimator.StartTriggerBuffer(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
+
         // apply hitstun
-        EHHitFreezeEffect HitStun = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
-        HitStun.FramesRemainingForHitFreeze = CharacterHitData.HitFreezeFrames;
-        EffectManager.ApplyEffect(HitStun);
+        EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
+        HitFreeze.FramesRemainingForHitFreeze = CharacterHitData.HitFreezeFrames;
+        EffectManager.ApplyEffect(HitFreeze);
         
-        if (CharacterHitData.AttackType == EAttackType.Grab)
-        {
-            if (OtherHitboxComponent.DamageableComponent is EHCharacterDamageableComponent EnemyDamageComponent)
-            {
-                GrabSuccess(EnemyDamageComponent);
-            }
-        }
+        // if (CharacterHitData.AttackType == EAttackType.Grab)
+        // {
+        //     if (OtherHitboxComponent.DamageableComponent is EHCharacterDamageableComponent EnemyDamageComponent)
+        //     {
+        //         GrabSuccess(EnemyDamageComponent);
+        //     }
+        // }
     }
     #endregion override methods
     
@@ -53,6 +53,13 @@ public class EHCharacterAttackComponent : EHAttackComponent
         OtherDamagedCharacter.SetActorPosition(GrabPivot.position);
     }
     #endregion grabbing methods
+
+    protected void ApplyKnockback(EHPlayableCharacter Character, ref FHitData HitData)
+    {
+        Vector3 v = new(1, 2, 3);
+        Vector3 v1 = new();
+        EHPlayableCharacter c = new();
+    }
     
     #region event functions
     // This can be used in the case that we want to apply our hit data directly to our opponent.

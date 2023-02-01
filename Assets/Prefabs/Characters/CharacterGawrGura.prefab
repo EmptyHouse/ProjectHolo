@@ -202,7 +202,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ColliderSize:
     X: 1.05
-    Y: 3
+    Y: 3.5
   ColliderPosition:
     X: 0
     Y: 0

@@ -81,7 +81,7 @@ public class EHCharacterAnimator : EHActorComponent, ITickable, ISerializable
     #region override methods
     public void Tick()
     {
-        if (!DebugAnimator)
+        if (!DebugAnimator && ActorDeltaTime > 0f)
             CharacterAnimator.Update(ActorDeltaTime);
         UpdateTriggerBuffers();
     }

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 929173332138921836}
   - component: {fileID: 929173332138921839}
+  - component: {fileID: 1079614438}
   m_Layer: 0
   m_Name: GameInstance
   m_TagString: Untagged
@@ -49,19 +50,33 @@ MonoBehaviour:
     GameState: {fileID: 9094938580873359767, guid: 32f905581d7e1e84f9fa93732c687f94, type: 3}
     GameHUD: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
     GameWorldManager: {fileID: -7431255390353930055, guid: e4cb7976a58f12645acc3efb0d89e6ec, type: 3}
+    PlayerState: {fileID: 4491977332001787260, guid: 4317346fbdb5d8f4a8610d14eebf4c89, type: 3}
   GameConfig:
-    WorldId: 
+    WorldId: training
     WinRounds: 0
     PlayerConfigs:
     - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
       PlayerId: 1
-      CharacterId: labrys
+      CharacterId: gura
       ColorPalette: 0
     - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
       PlayerId: 2
-      CharacterId: yukari
-      ColorPalette: 0
+      CharacterId: gura
+      ColorPalette: 1
     MatchRandomSeed: 0
   DataTableManager:
     CharacterDataTable: {fileID: 11400000, guid: 1137fe1ed9f654640bf3181a6df61995, type: 2}
     WorldDataTable: {fileID: 11400000, guid: d0bef30d0e321bb4f94601a344db717c, type: 2}
+--- !u!114 &1079614438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929173332138921838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c4a352d57fbd8947b35760888a50bad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skipMatchIntro: 1

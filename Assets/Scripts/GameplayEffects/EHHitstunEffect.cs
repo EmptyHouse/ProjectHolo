@@ -4,10 +4,16 @@ using UnityEngine;
 [Serializable]
 public class EHHitstunEffect : EHEffect
 {
-    private readonly int Anim_Hitstun = Animator.StringToHash("Hitstun");
+    private readonly int Anim_Hitstun = Animator.StringToHash("HitStun");
     // Serialize
     public int FramesRemainingForHitstun;
 
+    public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
+    {
+        base.InitializeEffect(EffectManagerComponentComponent);
+        shouldReplaceEffect = true;
+        EffectType = EEffectType.HitStun;
+    }
 
     public override void OnBeginEffect()
     {

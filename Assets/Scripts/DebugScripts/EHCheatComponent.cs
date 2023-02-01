@@ -5,12 +5,21 @@ using UnityEngine;
 
 public class EHCheatComponent : MonoBehaviour
 {
+    private static EHCheatComponent Instance
+    {
+        get
+        {
+            if (instance) return instance;
+            instance = GameObject.FindObjectOfType<EHCheatComponent>();
+            return instance;
+        }
+    }
     private static EHCheatComponent instance;
     
     [SerializeField, Tooltip("Skips the intro sequence to test out in game mechanics faster")]
     private bool skipMatchIntro = false;
 
-    public static bool SkipMatchIntro => instance && instance.skipMatchIntro;
+    public static bool SkipMatchIntro => Instance && instance.skipMatchIntro;
 
     private void Awake()
     {

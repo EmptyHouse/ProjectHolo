@@ -132,6 +132,8 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                 SetPlayerInput();
                 UpdateMovement();
             }
+
+            EHDebugUI.Instance.PrintMessage(CachedPhysics.Velocity.ToString());
         }
 
         MonoBehaviour ITickable.BaseBehaviour => this;
@@ -157,6 +159,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                     r_AirDashCount = 0;
                 }
                 AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
+                AssociatedActor.CharacterAnimator.ResetTrigger(Anim_Jump);
             }
 
             // May need to revisit this to figure out a better way to update movement

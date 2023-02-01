@@ -9,13 +9,8 @@ public class EHHitFreezeEffect : EHEffect
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
     {
         base.InitializeEffect(EffectManagerComponentComponent);
-        foreach (EHEffect Effect in EffectManagerComponentComponent.GetActiveEffects())
-        {
-            if (Effect is EHHitFreezeEffect && Effect != this)
-            {
-                EffectManagerComponentComponent.RemoveEffect(Effect);
-            }
-        }
+        shouldReplaceEffect = true;
+        EffectType = EEffectType.HitFreeze;
     }
 
     public override void OnBeginEffect()

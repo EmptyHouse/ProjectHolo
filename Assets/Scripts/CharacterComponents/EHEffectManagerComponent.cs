@@ -10,13 +10,21 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
     public void ApplyEffect(EHEffect Effect)
     {
         Effect.InitializeEffect(this);
-        ActiveEffects.Add(Effect);
         Effect.OnBeginEffect();
 
-        if (ActiveEffects.Count > 0)
+        if (ActiveEffects.Count > 0 && Effect.ShouldReplaceEffect)
         {
-            
+            for (int i = 0; i < ActiveEffects.Count; ++i)
+            {
+                EHEffect OtherEffect = ActiveEffects[i];
+                if (Effect.IsEffectSameType(OtherEffect))
+                {
+                    ActiveEffects[i] = Effect;
+                    return;
+                }
+            }
         }
+        ActiveEffects.Add(Effect);
     }
 
     public void RemoveEffect(EHEffect Effect, bool IgnoreEndEffect = false)
@@ -49,7 +57,6 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
                 RemoveEffect(Effect);
                 continue;
             }
-
             Effect.TickEffect();
         }
     }
