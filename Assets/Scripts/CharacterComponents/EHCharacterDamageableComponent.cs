@@ -76,6 +76,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         HitstunEffect.FramesRemainingForHitstun = HitStunFrames;
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
         CachedPhysics.Velocity = new FVector2(HitData.Knockback.x, HitData.Knockback.y);
+        EHDebugUI.Instance.PrintMessage(CachedPhysics.Velocity.ToString(), 2);
         return true;
     }
 

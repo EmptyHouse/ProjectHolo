@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -22,9 +23,9 @@ public class EHCharacterAttackComponent : EHAttackComponent
 
 
     #region override methods
-    protected override void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
+    protected override void OnAttack(EHHitbox OurHitbox, EHHitbox OtherHurtbox)
     {
-        base.OnAttack(HitboxComponent, OtherHitboxComponent);
+        base.OnAttack(OurHitbox, OtherHurtbox);
         EHEffectManagerComponent EffectManager = CachedCharacter.EffectManagerComponent;
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
         CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
@@ -35,7 +36,11 @@ public class EHCharacterAttackComponent : EHAttackComponent
         EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
         HitFreeze.FramesRemainingForHitFreeze = CharacterHitData.HitFreezeFrames;
         EffectManager.ApplyEffect(HitFreeze);
-        
+
+        FVector2 HitPosition = OurHitbox.GetOverlappingPoint(OtherHurtbox);
+        EHHitFX hitFX = EHGameInstance.InstantiateActor(CachedAttackTable.HitConfirmFX, HitPosition);
+        hitFX?.StartHitFX(EHitFXType.HitConfirm);
+
         // if (CharacterHitData.AttackType == EAttackType.Grab)
         // {
         //     if (OtherHitboxComponent.DamageableComponent is EHCharacterDamageableComponent EnemyDamageComponent)

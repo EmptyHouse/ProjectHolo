@@ -32,7 +32,7 @@ public class EHHitbox : MonoBehaviour, ISerializable
     private EHitboxType hitboxType;
     public EHitboxType HitboxType => hitboxType;
     private Transform CachedParentTransform;
-    private EHHitboxComponent CachedHitboxComponent;
+    public EHHitboxComponent CachedHitboxComponent { get; private set; }
 
     // State referenced variables
     private FRect2D HitboxRect
@@ -99,6 +99,11 @@ public class EHHitbox : MonoBehaviour, ISerializable
             return false;
         }
         return OtherHitbox.HitboxRect.IsOverlappingRect(HitboxRect);
+    }
+
+    public FVector2 GetOverlappingPoint(EHHitbox OtherHitbox)
+    {
+        return FRect2D.GetOverlappingRect(HitboxRect, OtherHitbox.HitboxRect).GetCenterPoint();
     }
 
     #region override methods

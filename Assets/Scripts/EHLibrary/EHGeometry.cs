@@ -19,6 +19,19 @@ public struct FRect2D
         return true;
     }
 
+    public static FRect2D GetOverlappingRect(FRect2D R1, FRect2D R2)
+    {
+        float MaxX = Mathf.Min(R1.MaxBounds.X, R2.MaxBounds.X);
+        float MinX = Mathf.Max(R1.MinBounds.X, R2.MinBounds.X);
+        float MaxY = Mathf.Min(R1.MaxBounds.Y, R2.MaxBounds.Y);
+        float MinY = Mathf.Max(R1.MinBounds.Y, R2.MinBounds.Y);
+        return new FRect2D()
+        {
+            RectPosition = new FVector2(MinX, MinY),
+            RectSize = new FVector2(MaxX - MinX, MaxY - MinY),
+        };
+    }
+
     public override string ToString()
     {
         return "RectPos: [X: " + RectPosition.X + " Y: " + RectPosition.Y + "] Size: [X: " + RectSize.X + " Y: " + RectSize.Y + "]"; 
@@ -28,6 +41,11 @@ public struct FRect2D
     {
         MinBounds = new FVector2(Mathf.Min(rectPosition.X, rectPosition.X + rectSize.X), Mathf.Min(rectPosition.Y, rectPosition.Y + rectSize.Y));
         MaxBounds = new FVector2(Mathf.Max(rectPosition.X, rectPosition.X + rectSize.X), Mathf.Max(rectPosition.Y, rectPosition.Y + rectSize.Y));
+    }
+
+    public FVector2 GetCenterPoint()
+    {
+        return (MinBounds + MaxBounds) / 2;
     }
 }
 

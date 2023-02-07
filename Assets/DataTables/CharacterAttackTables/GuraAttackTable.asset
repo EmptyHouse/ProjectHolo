@@ -145,3 +145,4 @@ MonoBehaviour:
       HitFreezeFrames: 0
       AttackType: 0
       AttackHeight: 0
+  HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}

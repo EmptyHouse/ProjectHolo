@@ -232,6 +232,17 @@ public class EHGameInstance : MonoBehaviour
         return Instantiate<T>(Actor, Position, Quaternion.identity);
     }
 
+    public static void DestroyActor(MonoBehaviour Actor)
+    {
+        if (Instance.GameMode != null)
+        {
+            Instance.GameMode.DestroyActor(Actor);
+            return;
+        }
+
+        Destroy(Actor.gameObject);
+    }
+
     public static InputDevice[] GetAllValidDevices()
     {
         List<InputDevice> AllValidInputDevices = new List<InputDevice>();

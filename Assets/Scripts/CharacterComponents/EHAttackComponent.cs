@@ -48,8 +48,9 @@ public class EHAttackComponent : EHActorComponent
         CachedAttackTable = AttackTable;
     }
     
-    protected virtual void OnAttack(EHHitboxComponent HitboxComponent, EHHitboxComponent OtherHitboxComponent)
+    protected virtual void OnAttack(EHHitbox Hitbox, EHHitbox OtherHitbox)
     {
+        EHHitboxComponent OtherHitboxComponent = OtherHitbox.CachedHitboxComponent;
         if (!OtherHitboxComponent.DamageableComponent) return;
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
         ApplyDamageToOpponent(OtherHitboxComponent.DamageableComponent, CharacterHitData);

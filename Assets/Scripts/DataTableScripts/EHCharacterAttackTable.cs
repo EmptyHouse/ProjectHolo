@@ -5,8 +5,9 @@ using EmptyHouseGames.ProjectHolo;
 [CreateAssetMenu(fileName = "AttackDataTable", menuName = "ScriptableObjects/AttackTables", order = 1)]
 public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
 {
+    public EHHitFX HitConfirmFX;
     private Dictionary<int, EHHitDataRow> AttackTableDictionary = new Dictionary<int, EHHitDataRow>();
-
+    
     #region monobehaviour methods
     private void OnValidate()
     {

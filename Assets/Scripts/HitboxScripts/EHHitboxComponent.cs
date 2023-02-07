@@ -6,7 +6,7 @@ using UnityEngine.Events;
 public class EHHitboxComponent : EHActorComponent
 {
     // Intersection events
-    public UnityAction<EHHitboxComponent, EHHitboxComponent> OnHitboxEntered;
+    public UnityAction<EHHitbox, EHHitbox> OnHitboxEntered;
 
     // 
     private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
@@ -65,15 +65,18 @@ public class EHHitboxComponent : EHActorComponent
         {
             return;
         }
-        if (IsAttackingHitboxComponent(EnemyHitboxComponent))
+        if (IsAttackingHitboxComponent(EnemyHitboxComponent, out EHHitbox ourHitbox, out EHHitbox otherHurtbox))
         {
             AttackedHitboxComponents.Add(EnemyHitboxComponent);
-            OnHitboxEntered?.Invoke(this, EnemyHitboxComponent);
+            OnHitboxEntered?.Invoke(ourHitbox, otherHurtbox);
         }
     }
 
-    public bool IsAttackingHitboxComponent(EHHitboxComponent EnemyHitboxComponent)
+    public bool IsAttackingHitboxComponent(EHHitboxComponent EnemyHitboxComponent, out EHHitbox OurHitbox, out EHHitbox OtherHurtbox)
     {
+        OurHitbox = null;
+        OtherHurtbox = null;
+        
         if (EnemyHitboxComponent != null && EnemyHitboxComponent.OwnerCharacter == OwnerCharacter)
         {
             return false;
@@ -85,6 +88,8 @@ public class EHHitboxComponent : EHActorComponent
             {
                 if (Hitbox.IsHitboxOverlapping(EnemyHurtbox))
                 {
+                    OurHitbox = Hitbox;
+                    OtherHurtbox = EnemyHurtbox;
                     return true;
                 }
             }

@@ -29,12 +29,6 @@ public class EHHitboxManager : EHBaseGameManager
         }
     }
     #endregion override methods
-
-    public void CalculateHitboxInteractions()
-    {
-
-    }
-
     public void AddHitboxComponent(EHHitboxComponent HitboxComponent)
     {
         if (HitboxComponent == null)

@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Core;
 using UnityEngine;
 
 [RequireComponent(typeof(EHCharacterAnimator))]
@@ -30,6 +32,7 @@ public class EHActor : EHSceneComponent
         r_Scale = transform.localScale;
         r_ZRotation = transform.eulerAngles.z;
     }
+
     #endregion monobehaviour methods
 
     public void SetActorTimeScale(float ActorTimeScale)

@@ -46,6 +46,7 @@ public class EHLocalGameMode : EHBaseGameMode
     // A list of all our tickable actors in the game
     private List<ITickable> TickableActorList = new List<ITickable>();
     private List<ITickable> PendingTickableActorList = new List<ITickable>();
+    private List<ITickable> PendingRemoveTickableActorList = new List<ITickable>();
     #endregion game managers
 
     #region monobehaviour methods
@@ -142,6 +143,7 @@ public class EHLocalGameMode : EHBaseGameMode
     public void UpdateGameFrame()
     {
         AddPendingTickableComponents();
+        RemovePendingTickableComponents();
         foreach (ITickable Tickable in TickableActorList)
         {
             if (Tickable.BaseBehaviour.isActiveAndEnabled)
@@ -166,14 +168,26 @@ public class EHLocalGameMode : EHBaseGameMode
 
     private void AddPendingTickableComponents()
     {
+        if (PendingTickableActorList.Count <= 0)
+        {
+            return;
+        }
         foreach (ITickable Tickable in PendingTickableActorList)
         {
             TickableActorList.Add(Tickable);
         }
-        if (PendingTickableActorList.Count > 0)
+        PendingTickableActorList.Clear();
+    }
+
+    private void RemovePendingTickableComponents()
+    {
+        if (PendingRemoveTickableActorList.Count <= 0) return;
+
+        foreach (ITickable Tickable in PendingRemoveTickableActorList)
         {
-            PendingTickableActorList.Clear();
+            TickableActorList.Remove(Tickable);
         }
+        PendingRemoveTickableActorList.Clear();
     }
     #endregion monobehaviour methods
 
@@ -257,6 +271,21 @@ public class EHLocalGameMode : EHBaseGameMode
             Debug_GameSerializationManager.AddSerializable(Serializable);
         }
         return NewActor;
+    }
+
+    public override void DestroyActor(MonoBehaviour Actor)
+    {
+        base.DestroyActor(Actor);
+        foreach (ITickable TickComponent in Actor.GetComponentsInChildren<ITickable>())
+        {
+            PendingRemoveTickableActorList.Add(TickComponent);
+        }
+
+        // Debug... remove when done
+        foreach (ISerializable Serializable in Actor.GetComponentsInChildren<ISerializable>())
+        {
+            Debug_GameSerializationManager.RemoveSerializable(Serializable);
+        }
     }
     #endregion override methods
 

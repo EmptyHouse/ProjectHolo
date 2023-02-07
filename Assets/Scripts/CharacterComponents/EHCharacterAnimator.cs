@@ -263,6 +263,16 @@ public class EHCharacterAnimator : EHActorComponent, ITickable, ISerializable
         });
     }
 
+    public void PlayClip(AnimationClip Clip)
+    {
+        CharacterAnimator.Play(Clip.name);
+    }
+
+    public void PlayClipByHash(int AnimationHash)
+    {
+        CharacterAnimator.Play(AnimationHash);
+    }
+
     private void UpdateTriggerBuffers()
     {
         LinkedListNode<FBufferedInput> CurrentNode = BufferedButtonInputs.First;
