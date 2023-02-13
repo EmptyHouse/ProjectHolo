@@ -149,7 +149,7 @@ MonoBehaviour:
     HitFreezeFrames: 0
     AttackType: 0
     AttackHeight: 0
-  LaunchSpeed: 50
+  LaunchSpeed: 30
   MaxRedirects: 1
 --- !u!114 &8840709384603431018
 MonoBehaviour:

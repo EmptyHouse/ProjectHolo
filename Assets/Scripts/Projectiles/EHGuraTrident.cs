@@ -34,7 +34,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         TimesRedirected = 0;
     }
 
-    public void RedirectArrow()
+    public void RedirectTrident()
     {
         if (TimesRedirected >= MaxRedirects)
         {
@@ -52,6 +52,8 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
                 FVector2 TargetPosition = OpponentCharacter.BoxCollider2D.GetCenterPosition();
                 FVector2 TargetVector = TargetPosition - r_Position;
                 r_ZRotation = Mathf.Atan2(TargetVector.Y, TargetVector.X) * Mathf.Rad2Deg;
+                CachedPhysics.Velocity = LaunchSpeed * FVector2.FromRadians(Mathf.Deg2Rad * r_ZRotation);
+                ++TimesRedirected;
             }
         }
     }
@@ -60,8 +62,8 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     {
         base.OnDespawned();
         OwningGuraCharacter.CharacterAnimator.SetBool(AnimTridentActiveHash, false);
+        OwningGuraCharacter.GuraTrident = null;
         OwningGuraCharacter = null;
-        EHDebugUI.Instance.PrintMessage("I was Despawned", 2f);
     }
 
     public override void SetOwningActor(EHActor OwningActor)
@@ -69,6 +71,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         base.SetOwningActor(OwningActor);
         OwningGuraCharacter = (EHGawrGura) OwningActor;
         OwningGuraCharacter.CharacterAnimator.SetBool(AnimTridentActiveHash, true);
+        OwningGuraCharacter.GuraTrident = this;
     }
 
     #endregion override functions

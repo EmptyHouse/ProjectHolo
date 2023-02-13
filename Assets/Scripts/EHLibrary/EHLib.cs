@@ -56,6 +56,9 @@ namespace EmptyHouseGames.ProjectHolo
         public static FVector2 Lerp(FVector2 a, FVector2 b, float t)
             => a + (b - a) * t;
 
+        public static FVector2 FromRadians(float r)
+            => new FVector2(Mathf.Cos(r), Mathf.Sin(r));
+
         public override bool Equals(object obj)
         {
             if (obj is FVector2 vec) return this == vec;

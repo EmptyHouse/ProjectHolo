@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Core;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 
 
 [RequireComponent(typeof(EHPlayableCharacter))]
@@ -54,6 +56,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         Size
     }
 
+    public UnityAction<EHBaseController.EButtonInput> OnButtonInputPressed;
     private EHBaseController CachedController;
     private EHCharacterAnimator CachedAnimator;
     private InputTree DirectionalInputTree;
@@ -165,24 +168,27 @@ public class EHCharacterInputComponent : EHCharacterComponent
         {
             PressedTriggerHash.Add(Anim_LightAttackPress);
             HeldButtonHash.Add(Anim_LightAttack);
-            OnLightButtonPressed();
+            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Light);
         }
         if ((ButtonInput & EHBaseController.EButtonInput.Medium) != EHBaseController.EButtonInput.None)
         {
             PressedTriggerHash.Add(Anim_MediumAttackPress);
             HeldButtonHash.Add(Anim_MediumAttack);
+            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Medium);
             OnMediumButtonPressed();
         }
         if ((ButtonInput & EHBaseController.EButtonInput.Heavy) != EHBaseController.EButtonInput.None)
         {
             PressedTriggerHash.Add(Anim_HeavyAttackPress);
             HeldButtonHash.Add(Anim_HeavyAttack);
+            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Heavy);
             OnHeavyButtonPressed();
         }
         if ((ButtonInput & EHBaseController.EButtonInput.Special) != EHBaseController.EButtonInput.None)
         {
             PressedTriggerHash.Add(Anim_SpecialAttackPress);
             HeldButtonHash.Add(Anim_SpecialAttack);
+            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Special);
             OnSpecialButtonPressed();
         }
 

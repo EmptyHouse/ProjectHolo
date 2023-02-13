@@ -41,6 +41,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     public EHPlayableCharacter CachedOpponent { get; private set; }
     public EHMovementComponent MovementComponent { get; private set; }
     public EHCharacterPalette CharacterPalette { get; private set; }
+    public EHCharacterInputComponent CharacterInputComponent { get; private set; }
     public FCharacterStatData[] r_CharacterStats
     {
         get => CharacterState.CharacterStats;
@@ -58,6 +59,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         EHCharacterData characterDataEntry = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
         MovementComponent = GetComponent<EHMovementComponent>();
         CharacterPalette = GetComponent<EHCharacterPalette>();
+        CharacterInputComponent = GetComponent<EHCharacterInputComponent>();
         CharacterState = (PlayableCharacterState) actorState;
         if (characterDataEntry != null)
         {
