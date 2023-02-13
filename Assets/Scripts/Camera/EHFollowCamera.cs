@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
@@ -16,13 +15,15 @@ public class EHFollowCamera : EHSceneComponent
     private float CameraFollowSpeed = 1f;
     public FVector2 CameraOffset;
     private List<EHPlayableCharacter> CachedCharacterList = new List<EHPlayableCharacter>();
+    private Camera AssociatedCamera;
+    private float DefaultOrthographicSize;
     public float r_ZoomValue
     {
         get => followCameraState.ZoomValue;
         set
         {
             followCameraState.ZoomValue = value;
-            transform.position = new Vector3(transform.position.x, transform.position.y, value);
+            AssociatedCamera.orthographicSize = DefaultOrthographicSize * value;
         }
     }
 
@@ -31,6 +32,8 @@ public class EHFollowCamera : EHSceneComponent
     {
         base.Awake();
         followCameraState.ZoomValue = transform.position.z;
+        AssociatedCamera = GetComponent<Camera>();
+        DefaultOrthographicSize = AssociatedCamera.orthographicSize;
     }
 
     public void Start()
@@ -80,6 +83,19 @@ public class EHFollowCamera : EHSceneComponent
     }
 
     public MonoBehaviour BaseBehaviour { get { return this; } }
+
+    public FRect2D GetCameraBounds()
+    {
+        float AspectRatio = AssociatedCamera.aspect;
+        float Size = AssociatedCamera.orthographicSize * 2f;
+        FVector2 BoundsSize = new FVector2(Size * AspectRatio, Size);
+        FRect2D Bounds = new FRect2D();
+
+        Bounds.RectPosition = r_Position - BoundsSize / 2f;
+        Bounds.RectSize = BoundsSize;
+        
+        return Bounds;
+    }
 
     #endregion override methods
 }

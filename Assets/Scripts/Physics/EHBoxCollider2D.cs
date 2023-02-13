@@ -145,6 +145,11 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             r_WallCollisionState = WallCollisionState;
         }
 
+        public FVector2 GetCenterPosition()
+        {
+            return r_BoxRect.GetCenterPoint();
+        }
+
         #region override methods
 
         public void PushColliderHorizontally(EHBoxCollider2D OtherCollider)

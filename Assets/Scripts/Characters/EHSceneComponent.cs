@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Core;
 
 
 /// <summary>
@@ -111,5 +112,21 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
         sceneComponentState.IsActive = reloadedState.IsActive;
         
     }
+    
+    public EHGameInstance GetGameInstance() => EHGameInstance.Instance;
+
+    public T GetGameMode<T>() where T : EHBaseGameMode
+    {
+        return (T) EHGameInstance.Instance.GameMode;
+    }
+
+    public T GetGameState<T>() where T : EHGameState
+    {
+        return (T) EHGameInstance.Instance.GameState;
+    }
+
+    
+    
+
     #endregion event functions
 }

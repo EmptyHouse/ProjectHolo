@@ -9,9 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7340599602798176368}
+  - component: {fileID: 4850815579498418228}
   - component: {fileID: 8840709384603431018}
   - component: {fileID: 8840709384603431017}
-  - component: {fileID: 8840709384603431016}
   - component: {fileID: 5368101936033200472}
   - component: {fileID: 1980716201632390819}
   - component: {fileID: 2751035525146975928}
@@ -38,6 +38,29 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4850815579498418228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5016916193068845628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972e85836f857c419c8516988e8c905, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ProjectileHitData:
+    Damage: 0
+    Knockback: {x: 0, y: 0}
+    InAirKnockback: {x: 0, y: 0}
+    HitStunFrames: 0
+    ShieldStunFrames: 0
+    HitFreezeFrames: 0
+    AttackType: 0
+    AttackHeight: 0
+  LaunchSpeed: 50
+  MaxRedirects: 1
 --- !u!114 &8840709384603431018
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67,28 +90,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DebugAnimator: 0
---- !u!114 &8840709384603431016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5016916193068845628}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c90592972149d3842915983cf0a3f088, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ProjectileHitData:
-    Damage: 0
-    Knockback: {x: 0, y: 0}
-    InAirKnockback: {x: 0, y: 0}
-    HitStunFrames: 0
-    ShieldStunFrames: 0
-    HitFreezeFrames: 0
-    AttackType: 0
-    AttackHeight: 0
-  LaunchSpeed: 50
 --- !u!114 &5368101936033200472
 MonoBehaviour:
   m_ObjectHideFlags: 0

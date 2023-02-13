@@ -165,21 +165,25 @@ public class EHCharacterInputComponent : EHCharacterComponent
         {
             PressedTriggerHash.Add(Anim_LightAttackPress);
             HeldButtonHash.Add(Anim_LightAttack);
+            OnLightButtonPressed();
         }
         if ((ButtonInput & EHBaseController.EButtonInput.Medium) != EHBaseController.EButtonInput.None)
         {
             PressedTriggerHash.Add(Anim_MediumAttackPress);
             HeldButtonHash.Add(Anim_MediumAttack);
+            OnMediumButtonPressed();
         }
         if ((ButtonInput & EHBaseController.EButtonInput.Heavy) != EHBaseController.EButtonInput.None)
         {
             PressedTriggerHash.Add(Anim_HeavyAttackPress);
             HeldButtonHash.Add(Anim_HeavyAttack);
+            OnHeavyButtonPressed();
         }
         if ((ButtonInput & EHBaseController.EButtonInput.Special) != EHBaseController.EButtonInput.None)
         {
             PressedTriggerHash.Add(Anim_SpecialAttackPress);
             HeldButtonHash.Add(Anim_SpecialAttack);
+            OnSpecialButtonPressed();
         }
 
         foreach (int Hash in PressedTriggerHash)
@@ -197,9 +201,28 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
         return HeldButtonHash.Count > 0;
     }
+    #region override button events
+    protected virtual void OnSpecialButtonPressed()
+    {
+    }
 
+    protected virtual void OnLightButtonPressed()
+    {
+    }
 
+    protected virtual void OnMediumButtonPressed()
+    {
+    }
 
+    protected virtual void OnHeavyButtonPressed()
+    {
+    }
+
+    protected virtual void OnSpecialButtonReleased()
+    {
+    }
+
+    #endregion override button events
     protected virtual void GenerateDirectionalInputTree()
     {
         DirectionalInputTree = new InputTree();

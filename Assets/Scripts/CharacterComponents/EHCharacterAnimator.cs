@@ -6,7 +6,7 @@ using Debug = UnityEngine.Debug;
 
 public enum EDrawLayer
 {
-    Default,
+    Default, // Anything in the default layer will be drawn under the main characters
     TopCharacter,
     BottomCharacter,
 }

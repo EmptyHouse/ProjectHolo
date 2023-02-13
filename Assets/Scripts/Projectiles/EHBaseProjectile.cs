@@ -75,7 +75,7 @@ public class EHBaseProjectile : EHSpawnableActor
         CachedPhysics.Velocity = LauchDirection * LaunchSpeed;
     }
 
-    public void SetOwningActor(EHActor OwningActor)
+    public virtual void SetOwningActor(EHActor OwningActor)
     {
         this.OwningActor = OwningActor;
     }

@@ -19,6 +19,12 @@ public struct FRect2D
         return true;
     }
 
+    public bool IsPointInsideRect(FVector2 Point)
+    {
+        return Point.X >= MinBounds.X && Point.X <= MaxBounds.X && Point.Y >= MinBounds.Y
+               && Point.Y <= MaxBounds.Y;
+    }
+
     public static FRect2D GetOverlappingRect(FRect2D R1, FRect2D R2)
     {
         float MaxX = Mathf.Min(R1.MaxBounds.X, R2.MaxBounds.X);
@@ -31,7 +37,7 @@ public struct FRect2D
             RectSize = new FVector2(MaxX - MinX, MaxY - MinY),
         };
     }
-
+    
     public override string ToString()
     {
         return "RectPos: [X: " + RectPosition.X + " Y: " + RectPosition.Y + "] Size: [X: " + RectSize.X + " Y: " + RectSize.Y + "]"; 

@@ -2,6 +2,7 @@ using UnityEngine;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine.Events;
 
 public struct FCharacterStatData
@@ -34,6 +35,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     private string CharacterId;
     public EHBaseController CharacterController { get; private set; }
     public EHPhysics2D CharacterPhysics { get; private set; }
+    public EHBoxCollider2D BoxCollider2D { get; private set; }
     public EHCharacterAttackComponent AttackComponent { get; private set; }
     public EHCharacterDamageableComponent DamageComponent { get; private set; }
     public EHPlayableCharacter CachedOpponent { get; private set; }
@@ -51,6 +53,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     {
         base.Awake();
         CharacterPhysics = GetComponent<EHPhysics2D>();
+        BoxCollider2D = GetComponent<EHBoxCollider2D>();
         AttackComponent = GetComponent<EHCharacterAttackComponent>();
         DamageComponent = GetComponent<EHCharacterDamageableComponent>();
         EHCharacterData characterDataEntry = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
