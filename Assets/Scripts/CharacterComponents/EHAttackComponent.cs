@@ -1,3 +1,4 @@
+using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -12,6 +13,8 @@ public enum EAttackType : byte
 [RequireComponent(typeof(EHHitboxComponent))]
 public class EHAttackComponent : EHActorComponent
 {
+    [SerializeField]
+    protected EHHitFX DefaultHitFX;
     // Callback whenever our character has initiated an attack
     public UnityAction OnAttackEvent;
     // The draw orders for our characters upon getting and receiving hits
@@ -54,6 +57,16 @@ public class EHAttackComponent : EHActorComponent
         if (!OtherHitboxComponent.DamageableComponent) return;
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
         ApplyDamageToOpponent(OtherHitboxComponent.DamageableComponent, CharacterHitData);
+        EHEffectManagerComponent EffectManager = AssociatedActor.EffectManagerComponent;
+        EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
+        HitFreeze.FramesRemainingForHitFreeze = CharacterHitData.HitFreezeFrames;
+        EffectManager?.ApplyEffect(HitFreeze);
+
+        FVector2 HitPosition = Hitbox.GetOverlappingPoint(OtherHitbox);
+        EHHitFX PrefabHitFX = CachedAttackTable != null ? CachedAttackTable.HitConfirmFX : DefaultHitFX;
+        EHHitFX hitFX = AssociatedActor.SpawnActor(PrefabHitFX, HitPosition);
+        hitFX?.StartHitFX(EHitFXType.HitConfirm);
+
     }
 
     public virtual void ApplyDamageToOpponent(EHDamageableComponent DamageComponent, FHitData CharacterHitData)

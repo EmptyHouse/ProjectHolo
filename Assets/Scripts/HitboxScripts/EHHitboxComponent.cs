@@ -5,28 +5,28 @@ using UnityEngine.Events;
 
 public class EHHitboxComponent : EHActorComponent
 {
+    [SerializeField, Tooltip("Mark this true, if you do not want hitboxes to interact with friendly owners")]
+    private bool IgnoreFriendlyOwner;
     // Intersection events
     public UnityAction<EHHitbox, EHHitbox> OnHitboxEntered;
-
     // 
     private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
     // List of Owned Hitboxes. This number should not fluctuate after first initialized
     private EHHitbox[] HitboxList;
     // Adding a set of hitbox components that we have already hit so that we do not hit the same component multiple times
     private HashSet<EHHitboxComponent> AttackedHitboxComponents = new HashSet<EHHitboxComponent>();
-    private EHPlayableCharacter OwnerCharacter { get; set; }
     private EHAttackComponent AttackComponent { get; set; }
     public EHDamageableComponent DamageableComponent { get; private set; }
 
     #region monobehaviour methods
     protected override void Awake()
     {
+        base.Awake();
         HitboxList = GetComponentsInChildren<EHHitbox>(true);
         for (int i = 0; i < (int)EHHitbox.EHitboxType.Size; ++i)
         {
             HitboxDictionary.Add((EHHitbox.EHitboxType)i, new HashSet<EHHitbox>());
         }
-        OwnerCharacter = GetComponent<EHPlayableCharacter>();
         AttackComponent = GetComponent<EHAttackComponent>();
         DamageableComponent = GetComponent<EHDamageableComponent>();
     }
@@ -77,7 +77,7 @@ public class EHHitboxComponent : EHActorComponent
         OurHitbox = null;
         OtherHurtbox = null;
         
-        if (EnemyHitboxComponent != null && EnemyHitboxComponent.OwnerCharacter == OwnerCharacter)
+        if (EnemyHitboxComponent == null || (IgnoreFriendlyOwner && EnemyHitboxComponent.GetActorOwner() == GetActorOwner()))
         {
             return false;
         }

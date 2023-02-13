@@ -60,9 +60,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
             // Don't allow pausing during networked games
         }
 
-        public override T InstantiateActor<T>(T Actor, FVector2 Position)
+        public override T InstantiateObject<T>(T Actor, FVector2 Position)
         {
-            T NewActor = base.InstantiateActor(Actor, Position);
+            T NewActor = base.InstantiateObject(Actor, Position);
             foreach(ISerializable SerializableComponent in NewActor.GetComponentsInChildren<ISerializable>())
             {
                 SerializationManager.AddSerializable(SerializableComponent);

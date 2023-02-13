@@ -26,20 +26,13 @@ public class EHCharacterAttackComponent : EHAttackComponent
     protected override void OnAttack(EHHitbox OurHitbox, EHHitbox OtherHurtbox)
     {
         base.OnAttack(OurHitbox, OtherHurtbox);
-        EHEffectManagerComponent EffectManager = CachedCharacter.EffectManagerComponent;
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
         CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
         CharacterAnimator.StartTriggerBuffer(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
 
         // apply hitstun
-        EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
-        HitFreeze.FramesRemainingForHitFreeze = CharacterHitData.HitFreezeFrames;
-        EffectManager.ApplyEffect(HitFreeze);
-
-        FVector2 HitPosition = OurHitbox.GetOverlappingPoint(OtherHurtbox);
-        EHHitFX hitFX = EHGameInstance.InstantiateActor(CachedAttackTable.HitConfirmFX, HitPosition);
-        hitFX?.StartHitFX(EHitFXType.HitConfirm);
+        
 
         // if (CharacterHitData.AttackType == EAttackType.Grab)
         // {

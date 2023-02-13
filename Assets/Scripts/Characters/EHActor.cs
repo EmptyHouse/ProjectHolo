@@ -18,15 +18,23 @@ public class EHActor : EHSceneComponent
         get => actorState.ActorTimeScale;
         private set => actorState.ActorTimeScale = value;
     }
+    
+    // Set upon character creation. Does not need to be serialized
+    private EHActor Owner;
+    
     public float ActorDeltaTime => EHTime.DeltaTime * r_ActorTimeScale;
 
     public EHCharacterAnimator CharacterAnimator { get; private set; }
+    public EHEffectManagerComponent EffectManagerComponent { get; private set; }
+
 
     #region monobehaviour methods
     protected override void Awake()
     {
         base.Awake();
+        Owner = this;
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
+        EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
         actorState = (ActorState)InitializeActorStateHolder();
         r_Position = transform.position;
         r_Scale = transform.localScale;
@@ -57,6 +65,14 @@ public class EHActor : EHSceneComponent
         actorState = (ActorState)ReloadedState;
         transform.position = actorState.Position;
     }
+
+    public EHActor GetOwner() => Owner;
+
+    // This should only be set upon actor creation
+    public void SetOwner(EHActor Owner)
+    {
+        this.Owner = Owner;
+    }
     #endregion serialization overrides
 
     #region tickable overrides
@@ -73,13 +89,25 @@ public class EHActor : EHSceneComponent
         }
         return AllTickableComponents;
     }
+    
+    // Creates a new actor and sets this actor as the owner
+    public T CreateActor<T>(T Actor, FVector2 Position) where T : EHActor
+    {
+        return EHGameInstance.InstantiateActor<T>(Actor, Position, this);
+    }
+    
+    // Spawns a new actor and sets this actor as the owner
+    public T SpawnActor<T>(T Actor, FVector2 Position) where T : EHSpawnableActor
+    {
+        return EHGameInstance.Instance.SpawnPoolManager.SpawnObject<T>(Actor, Position, this);
+    }
     #endregion tickable overrides
 
     public EHWorldTimeManager GetWorldTimeManager()
     {
         if (EHGameInstance.Instance.GameMode)
         {
-
+            
         }
         return null;
     }

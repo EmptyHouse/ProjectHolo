@@ -64,4 +64,10 @@ public abstract class EHActorComponent : MonoBehaviour
     {
         return AssociatedActor;
     }
+
+    public EHActor GetActorOwner()
+    {
+        return AssociatedActor.GetOwner();
+    }
+
 }

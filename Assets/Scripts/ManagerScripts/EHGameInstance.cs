@@ -153,19 +153,19 @@ public class EHGameInstance : MonoBehaviour
         HitboxManager = new EHHitboxManager();
         if (WorldSettings.GameMode)
         {
-            GameMode = InstantiateActor(WorldSettings.GameMode, Vector3.zero);
+            GameMode = InstantiateObject(WorldSettings.GameMode, FVector2.Zero);
         }
         if (WorldSettings.GameState != null)
         {
-            GameState = InstantiateActor(WorldSettings.GameState, Vector3.zero);
+            GameState = InstantiateObject(WorldSettings.GameState, FVector2.Zero);
         }
         if (WorldSettings.GameHUD)
         {
-            GameHUD = InstantiateActor(WorldSettings.GameHUD, Vector3.zero);
+            GameHUD = InstantiateObject(WorldSettings.GameHUD, FVector2.Zero);
         }
         if (WorldSettings.GameWorldManager)
         {
-            EHGameWorldManager GameWorldManager = InstantiateActor(WorldSettings.GameWorldManager, Vector3.zero);
+            EHGameWorldManager GameWorldManager = InstantiateObject(WorldSettings.GameWorldManager, FVector2.Zero);
             SpawnPoolManager = GameWorldManager.SpawnPoolManager;
             WorldTimeManager = GameWorldManager.WorldTimeManager;
         }
@@ -223,13 +223,27 @@ public class EHGameInstance : MonoBehaviour
         OnLoadLevelComplete(Scene);
     }
 
-    public static T InstantiateActor<T>(T Actor, FVector2 Position) where T : MonoBehaviour
+    public static T InstantiateObject<T>(T Actor, FVector2 Position) where T : MonoBehaviour
     {
+        T NewActor = null;
         if (Instance.GameMode != null)
         {
-            return Instance.GameMode.InstantiateActor<T>(Actor, Position);
+            NewActor = Instance.GameMode.InstantiateObject<T>(Actor, Position);
+            
         }
-        return Instantiate<T>(Actor, Position, Quaternion.identity);
+        else
+        {
+            NewActor = Instantiate<T>(Actor, Position, Quaternion.identity);
+        }
+
+        return NewActor;
+    }
+
+    public static T InstantiateActor<T>(T Actor, FVector2 Position, EHActor Owner = null) where T : EHActor
+    {
+        T NewActor = InstantiateObject(Actor, Position);
+        NewActor.SetOwner(Owner);
+        return NewActor;
     }
 
     public static void DestroyActor(MonoBehaviour Actor)

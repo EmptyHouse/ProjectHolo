@@ -40,7 +40,6 @@ public class EHPlayableCharacter : EHActor, ITickable
     public EHCharacterDamageableComponent DamageComponent { get; private set; }
     public EHPlayableCharacter CachedOpponent { get; private set; }
     public EHMovementComponent MovementComponent { get; private set; }
-    public EHEffectManagerComponent EffectManagerComponent { get; private set; }
     public EHCharacterPalette CharacterPalette { get; private set; }
     public FCharacterStatData[] r_CharacterStats
     {
@@ -58,7 +57,6 @@ public class EHPlayableCharacter : EHActor, ITickable
         DamageComponent = GetComponent<EHCharacterDamageableComponent>();
         EHCharacterData characterDataEntry = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
         MovementComponent = GetComponent<EHMovementComponent>();
-        EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
         CharacterPalette = GetComponent<EHCharacterPalette>();
         CharacterState = (PlayableCharacterState) actorState;
         if (characterDataEntry != null)

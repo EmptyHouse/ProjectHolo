@@ -11,7 +11,7 @@ public enum EHitFXType
     HitBlocked,
 }
 
-public class EHHitFX : EHActor
+public class EHHitFX : EHSpawnableActor
 {
     [SerializeField]
     private List<FAnimProperties> FXClips = new List<FAnimProperties>();

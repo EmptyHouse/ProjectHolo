@@ -27,7 +27,7 @@ public class EHSpawnPoolManager : MonoBehaviour
         }
     }
 
-    public T SpawnObject<T>(EHSpawnableActor Prefab, FVector2 Position) where T : EHSpawnableActor
+    public T SpawnObject<T>(EHSpawnableActor Prefab, FVector2 Position, EHActor Owner = null) where T : EHSpawnableActor
     {
         if (Prefab == null)
         {
@@ -39,6 +39,7 @@ public class EHSpawnPoolManager : MonoBehaviour
         NewObject.transform.SetParent(null);
         NewObject.r_Position = Position;
         NewObject.OnSpawned();
+        NewObject.SetOwner(Owner);
         return (T)NewObject;
     }
 

@@ -215,14 +215,14 @@ public class EHLocalGameMode : EHBaseGameMode
             if (PlayerConfig.CharacterController != null)
             {
                 EHSpawnPoint CharacterSpawnPoint = GameWorldSettings.CharacterSpawnPoints[index];
-                EHBaseController Controller = InstantiateActor(PlayerConfig.CharacterController, CharacterSpawnPoint.transform.position);
+                EHBaseController Controller = InstantiateObject(PlayerConfig.CharacterController, CharacterSpawnPoint.transform.position);
                 EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(PlayerConfig.CharacterId);
                 if (CharacterData == null)
                 {
                     Debug.LogError("Could not find " + PlayerConfig.CharacterId + " in our DataTable");
                 }
-                EHPlayableCharacter Character = InstantiateActor(CharacterData.CharacterToLoad, Controller.transform.position);
-                EHPlayerState PlayerState = InstantiateActor(WorldSettings.PlayerState, Vector2.zero);
+                EHPlayableCharacter Character = InstantiateObject(CharacterData.CharacterToLoad, Controller.transform.position);
+                EHPlayerState PlayerState = InstantiateObject(WorldSettings.PlayerState, Vector2.zero);
                 Character.PossessCharacter(Controller);
                 Controller.PlayerState = PlayerState;
                 Character.CharacterAnimator.SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawLayer.TopCharacter : EDrawLayer.BottomCharacter);
@@ -239,7 +239,7 @@ public class EHLocalGameMode : EHBaseGameMode
             index++;
         }
         // Assign our camera object so we can tick it last.
-        MainGameCamera = InstantiateActor(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
+        MainGameCamera = InstantiateObject(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
         StartIntro();
     }
 
@@ -257,9 +257,9 @@ public class EHLocalGameMode : EHBaseGameMode
     }
 
     #region override methods
-    public override T InstantiateActor<T>(T Actor, FVector2 Position)
+    public override T InstantiateObject<T>(T Actor, FVector2 Position)
     {
-        T NewActor =  base.InstantiateActor(Actor, Position);
+        T NewActor =  base.InstantiateObject(Actor, Position);
         foreach (ITickable TickComponent in NewActor.GetComponentsInChildren<ITickable>())
         {
             PendingTickableActorList.Add(TickComponent);

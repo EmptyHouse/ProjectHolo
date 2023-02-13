@@ -7,6 +7,8 @@ public class EHSpawnableActor : EHActor
     protected class SpawnableActorState : ActorState
     {
         public bool IsSpawned = false;
+        // In the case of normal actors we can assume that they can only have one owner, but in the case of spawnable actors it may change
+        public EHActor Owner;
     }
 
     public bool IsSpawned { get { return CachedSpawnableActorState.IsSpawned; } set { CachedSpawnableActorState.IsSpawned = value; this.gameObject.SetActive(value); } }
@@ -28,11 +30,18 @@ public class EHSpawnableActor : EHActor
         return new SpawnableActorState();
     }
 
+    public override EHStateHolder SaveStateHolder()
+    {
+        CachedSpawnableActorState.Owner = GetOwner();
+        return base.SaveStateHolder();
+    }
+
     public override void LoadStateHolder(EHStateHolder ReloadedState)
     {
         base.LoadStateHolder(ReloadedState);
         bool PreviousIsSpawned = IsSpawned;
-        CachedSpawnableActorState = (SpawnableActorState)ReloadedState;
+        CachedSpawnableActorState = (SpawnableActorState) ReloadedState;
+        SetOwner(CachedSpawnableActorState.Owner);
         if (IsSpawned != PreviousIsSpawned)
         {
             if (IsSpawned)

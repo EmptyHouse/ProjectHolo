@@ -11,6 +11,12 @@ public enum EDrawLayer
     BottomCharacter,
 }
 
+
+/// <summary>
+/// Essentially acts as a wrapper to the unity standard controller, but allows for determinism, by saving the
+/// normalized time of the animation every frame. Also adds functionality to buffer triggers. If you set a trigger you can
+/// also pass in the number of frames to buffer
+/// </summary>
 public class EHCharacterAnimator : EHActorComponent, ITickable, ISerializable
 {
     #region const values
