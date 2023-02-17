@@ -232,6 +232,11 @@ public class EHCharacterAnimator : EHActorComponent, ITickable, ISerializable
         return stateInfo.shortNameHash;
     }
 
+    public void GetCurrentAnimationStateInfo(out AnimatorStateInfo StateInfo)
+    {
+        StateInfo = CharacterAnimator.GetCurrentAnimatorStateInfo(0);
+    }
+
     // Updates the animator without advancing time. Good to show a new animation state without progressing in the animator
     public void UpdateAnimatorZeroTime()
     {

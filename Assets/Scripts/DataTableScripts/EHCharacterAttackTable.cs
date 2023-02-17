@@ -34,17 +34,24 @@ public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
     #endregion override methods
     // Returns the hit data associated with the attack clip that was passed in.
     // NOTE: We may also want to include a list of hit data for multihit moves in the future.
-    public bool GetHitDataFromAnimation(AnimationClip animClip, out FHitData HitData)
+    public bool GetHitDataFromAnimation(AnimationClip animClip, float NormalizedTime, out FHitData HitData)
     {
-        return GetHitDataFromAnimationId(animClip.GetInstanceID(), out HitData);
+        return GetHitDataFromAnimationId(animClip.GetInstanceID(), NormalizedTime, out HitData);
     }
 
-    public bool GetHitDataFromAnimationId(int AnimationId, out FHitData HitData)
+    public bool GetHitDataFromAnimationId(int AnimationId, float NormalizedTime, out FHitData HitData)
     {
         if (AttackTableDictionary.ContainsKey(AnimationId))
         {
-            HitData = AttackTableDictionary[AnimationId].HitData;
-            return true;
+            EHHitDataRow Row = AttackTableDictionary[AnimationId];
+            for (int i = Row.HitDataList.Length - 1; i >= 0; --i)
+            {
+                if (NormalizedTime > Row.HitDataList[i].NormalizeTimeForHit)
+                {
+                    HitData = Row.HitDataList[i].HitData;
+                    return true;
+                }
+            }
         }
         HitData = default;
         return false;
@@ -64,7 +71,14 @@ public class EHHitDataRow : EHTableRow
 {
     [Tooltip("The animation clip that is associated with this attack data")]
     public AnimationClip AttackClip;
-    [Tooltip("The hit data information that is associated with this attack")]
+    [Tooltip("")]
+    public FHitDataTime[] HitDataList;
+}
+
+[System.Serializable]
+public struct FHitDataTime
+{
+    public float NormalizeTimeForHit;
     public FHitData HitData;
 }
 

@@ -210,9 +210,9 @@ MonoBehaviour:
     Damage: 100
     Knockback: {x: 8, y: 0}
     InAirKnockback: {x: 0, y: 0}
-    HitStunFrames: 100
-    ShieldStunFrames: 50
-    HitFreezeFrames: 12
+    HitStunFrames: 15
+    ShieldStunFrames: 12
+    HitFreezeFrames: 8
     AttackType: 0
     AttackHeight: 0
 --- !u!95 &2751035525146975928

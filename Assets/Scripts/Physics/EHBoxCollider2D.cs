@@ -152,19 +152,31 @@ namespace EmptyHouseGames.ProjectHolo.Physics
 
         #region override methods
 
-        public void PushColliderHorizontally(EHBoxCollider2D OtherCollider)
+        public void PushColliderHorizontally(EHBoxCollider2D OtherCollider, EWallCollision ForcedCollisionPush = EWallCollision.None)
         {
             float Offset = 0;
             FVector2 MidPointOther = (OtherCollider.r_BoxRect.MaxBounds + OtherCollider.r_BoxRect.MinBounds) / 2f;
             FVector2 MidPointThis = (r_BoxRect.MinBounds + r_BoxRect.MaxBounds) / 2f;
-            if (MidPointOther.X < MidPointThis.X)
+            if (ForcedCollisionPush == EWallCollision.None)
             {
-                Offset = r_BoxRect.MinBounds.X - OtherCollider.r_BoxRect.MaxBounds.X;
+                if (MidPointOther.X < MidPointThis.X)
+                {
+                    Offset = r_BoxRect.MinBounds.X - OtherCollider.r_BoxRect.MaxBounds.X;
+                }
+                else
+                {
+                    Offset = r_BoxRect.MaxBounds.X - OtherCollider.r_BoxRect.MinBounds.X;
+                }
             }
-            else
+            else if (ForcedCollisionPush == EWallCollision.WallLeft)
             {
                 Offset = r_BoxRect.MaxBounds.X - OtherCollider.r_BoxRect.MinBounds.X;
             }
+            else
+            {
+                Offset = r_BoxRect.MinBounds.X - OtherCollider.r_BoxRect.MaxBounds.X;
+            }
+            
             if (Offset != 0f)
             {
                 OtherCollider.SetActorPosition(OtherCollider.GetActorPosition() + FVector2.Right * Offset);

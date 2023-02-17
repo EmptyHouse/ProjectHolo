@@ -43,7 +43,10 @@ public class EHAttackComponent : EHActorComponent
             outHitData = DefaultHitData;
             return;
         }
-        CachedAttackTable.GetHitDataFromAnimationId(CharacterAnimator.GetCurrentAnimationId(), out outHitData);
+
+        AnimatorStateInfo StateInfo;
+        CharacterAnimator.GetCurrentAnimationStateInfo(out StateInfo);
+        CachedAttackTable.GetHitDataFromAnimationId(StateInfo.shortNameHash, StateInfo.normalizedTime, out outHitData);
     }
 
     public void SetCharacterAttackTable(EHCharacterAttackTable AttackTable)

@@ -47,7 +47,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                 }
 
                 // Make it so that the player can not go passed the left most bounds
-                if (Collider.r_BoxRect.MinBounds.X < CachedGameWorld.MinBounds)
+                if (Collider.r_BoxRect.MinBounds.X <= CachedGameWorld.MinBounds)
                 {
 
                     Collider.SetActorPosition(new FVector2(CachedGameWorld.MinBounds + Collider.ColliderSize.X / 2f
@@ -57,7 +57,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                     Collider.SetWallCollisionState(EWallCollision.WallLeft);
                 }
                 // make it so that the player can not go passed the right most bounds
-                else if (Collider.r_BoxRect.MaxBounds.X > CachedGameWorld.MaxBounds)
+                else if (Collider.r_BoxRect.MaxBounds.X >= CachedGameWorld.MaxBounds)
                 {
                     Collider.SetActorPosition(new FVector2(CachedGameWorld.MaxBounds - Collider.ColliderSize.X / 2f,
                         Collider.GetActorPosition().Y));
@@ -119,19 +119,37 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         
         /// <summary>
         /// Need to figure out issues with pushing character along wall while one is in the air. 
-        /// </summary>
+        /// </summary>aaaa
         /// <param name="Collider1"></param>
         /// <param name="Collider2"></param>
         private void PushOutHorizontally(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
         {
+            if (Collider1.r_WallCollisionState != EWallCollision.None &&
+                Collider2.r_WallCollisionState != EWallCollision.None)
+            {
+                if (Collider1.GetActorPosition().Y > Collider2.GetActorPosition().Y)
+                {
+                    Collider2.PushColliderHorizontally(Collider1, Collider2.r_WallCollisionState);
+                    return;
+                }
+                else
+                {
+                    Collider1.PushColliderHorizontally(Collider2, Collider1.r_WallCollisionState);
+                    return;
+                }
+            }
+            
             if (Collider1.r_WallCollisionState != EWallCollision.None)
             {
                 Collider1.PushColliderHorizontally(Collider2);
+                return;
             }
-            if (Collider2.r_WallCollisionState != EWallCollision.None)
+            else if (Collider2.r_WallCollisionState != EWallCollision.None)
             {
                 Collider2.PushColliderHorizontally(Collider1);
+                return;
             }
+            
             if (Collider1.GetActorPosition().Y > Collider2.GetActorPosition().Y)
             {
                 Collider1.PushColliderHorizontally(Collider2);
@@ -140,6 +158,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             if (Collider2.GetActorPosition().Y > Collider1.GetActorPosition().Y)
             {
                 Collider2.PushColliderHorizontally(Collider1);
+                return;
             }
         }
 
