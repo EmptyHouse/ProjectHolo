@@ -72,7 +72,6 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         CharacterAnimator.SetDrawOrder(EDrawLayer.BottomCharacter);
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
         // Apply the appropriate animation events
-        CharacterAnimator.UpdateAnimatorZeroTime();
         float KnockbackSign = Mathf.Sign(GetActorPosition().X - AttackSource.GetActorPosition().X);
 
         EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();

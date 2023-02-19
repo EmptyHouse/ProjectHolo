@@ -20,6 +20,7 @@ public class EHHitstunEffect : EHEffect
         base.OnBeginEffect();
         EHActor AssociatedActor = EffectManagerComponentComponent.GetAssociatedActor();
         AssociatedActor?.CharacterAnimator?.SetBool(Anim_Hitstun, true);
+        AssociatedActor?.CharacterAnimator?.UpdateAnimatorZeroTime();
         readyToRemove = false;
     }
 

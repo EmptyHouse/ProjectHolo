@@ -58,11 +58,11 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 150
-        Knockback: {x: 1.2, y: 0}
+        Knockback: {x: 1.2, y: 8}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 15
         ShieldStunFrames: 15
-        HitFreezeFrames: 6
+        HitFreezeFrames: 12
         AttackType: 0
         AttackHeight: 2
   - Id: Gura_AAtkMedium
@@ -70,12 +70,22 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 1600
-        Knockback: {x: 7, y: 0}
+        Damage: 120
+        Knockback: {x: -0.75, y: 1}
         InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 60
+        HitStunFrames: 5
         ShieldStunFrames: 0
-        HitFreezeFrames: 0
+        HitFreezeFrames: 6
+        AttackType: 0
+        AttackHeight: 0
+    - NormalizeTimeForHit: 0.5555556
+      HitData:
+        Damage: 240
+        Knockback: {x: 5, y: 5}
+        InAirKnockback: {x: 0, y: 0}
+        HitStunFrames: 5
+        ShieldStunFrames: 0
+        HitFreezeFrames: 9
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_AAtkHeavy
@@ -123,7 +133,7 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 50
-        Knockback: {x: -12, y: 0}
+        Knockback: {x: -1, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 60
         ShieldStunFrames: 0
@@ -132,8 +142,8 @@ MonoBehaviour:
         AttackHeight: 2
     - NormalizeTimeForHit: 0.62222224
       HitData:
-        Damage: 250
-        Knockback: {x: 7, y: 15}
+        Damage: 600
+        Knockback: {x: 2, y: 28.5}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 60
         ShieldStunFrames: 0

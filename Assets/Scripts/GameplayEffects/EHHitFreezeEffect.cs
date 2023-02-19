@@ -20,6 +20,7 @@ public class EHHitFreezeEffect : EHEffect
         base.OnBeginEffect();
         EHActor AssociatedActor = EffectManagerComponentComponent.GetAssociatedActor();
         AssociatedActor.SetActorTimeScale(0);
+        // Update the animation to the next frame
     }
 
     public override void TickEffect()

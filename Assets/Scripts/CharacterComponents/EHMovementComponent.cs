@@ -207,6 +207,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                 }
             }
             CachedPhysics.Velocity = new FVector2(JumpHorizontalSpeed, JumpVelocity);
+            AssociatedCharacter.CharacterAnimator.ResetTrigger(Anim_Jump);
         }
 
         public virtual void OnStandingForwardDash()
@@ -245,7 +246,6 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         private bool CanDoubleJump()
         {
-            if (!IsInAir) return false;
             return r_CurrentDoubleJumpCount < MaxDoubleJumps;
         }
         
@@ -273,7 +273,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             }
             float Gravity = (2 * JumpHeight) / Mathf.Pow(JumpApexTime, 2);
             JumpVelocity = Mathf.Abs(Gravity * JumpApexTime);
-            JumpAcceleration = Gravity / EHPhysics2D.GravityConst;
+                JumpAcceleration = Gravity / EHPhysics2D.GravityConst;
             CachedPhysics.GravityScale = JumpAcceleration;
         }
 
