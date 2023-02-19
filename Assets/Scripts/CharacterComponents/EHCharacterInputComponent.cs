@@ -286,7 +286,6 @@ public class EHCharacterInputComponent : EHCharacterComponent
                     DirectionCommandId = CurrentNode.DirectionalEventId;
                 }
             }
-
             return 0;
         }
 

@@ -236,6 +236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6972fb4c25c1d0945af0f1536f1bed5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IgnoreFriendlyOwner: 0
 --- !u!114 &5128253847418879992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248,6 +249,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e803ac38d2b6b45b59e224a02b5e71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DefaultHitFX: {fileID: 0}
   DefaultHitData:
     Damage: 0
     Knockback: {x: 0, y: 0}

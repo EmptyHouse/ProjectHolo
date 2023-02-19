@@ -26,6 +26,7 @@ public class EHActor : EHSceneComponent
 
     public EHCharacterAnimator CharacterAnimator { get; private set; }
     public EHEffectManagerComponent EffectManagerComponent { get; private set; }
+    public SpriteRenderer SpriteComponent { get; private set; }
 
 
     #region monobehaviour methods
@@ -35,6 +36,7 @@ public class EHActor : EHSceneComponent
         Owner = this;
         CharacterAnimator = GetComponent<EHCharacterAnimator>();
         EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
+        SpriteComponent = GetComponentInChildren<SpriteRenderer>();
         actorState = (ActorState)InitializeActorStateHolder();
         r_Position = transform.position;
         r_Scale = transform.localScale;

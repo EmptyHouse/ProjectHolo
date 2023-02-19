@@ -5,6 +5,8 @@ using UnityEngine;
 public class EHHitFreezeEffect : EHEffect
 {
     public int FramesRemainingForHitFreeze;
+    public bool ShakeCharacter;
+    private const float OffsetCharacterShake = .1f;
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
     {
@@ -23,7 +25,15 @@ public class EHHitFreezeEffect : EHEffect
     public override void TickEffect()
     {
         base.TickEffect();
+        
         --FramesRemainingForHitFreeze;
+        if (ShakeCharacter)
+        {
+            EHActor AssociatedActor = EffectManagerComponentComponent.GetAssociatedActor();
+            AssociatedActor.SpriteComponent.transform.localPosition = Vector2.right * 
+                        Mathf.Sin(FramesRemainingForHitFreeze * Mathf.PI / 2f + (Mathf.PI / 2f)) * OffsetCharacterShake;
+        }
+        
         if (FramesRemainingForHitFreeze <= 0)
         {
             readyToRemove = true;

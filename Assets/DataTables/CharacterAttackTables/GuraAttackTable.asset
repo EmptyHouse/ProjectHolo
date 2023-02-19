@@ -18,12 +18,12 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 150
+        Damage: 300
         Knockback: {x: 1.5, y: 0}
         InAirKnockback: {x: 5, y: 5}
-        HitStunFrames: 15
+        HitStunFrames: 20
         ShieldStunFrames: 12
-        HitFreezeFrames: 10
+        HitFreezeFrames: 11
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_SAtkMedium
@@ -31,12 +31,12 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 1200
+        Damage: 500
         Knockback: {x: 2, y: 0}
         InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 35
-        ShieldStunFrames: 20
-        HitFreezeFrames: 8
+        HitStunFrames: 23
+        ShieldStunFrames: 0
+        HitFreezeFrames: 13
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_SAtkSpecial_End
@@ -130,7 +130,7 @@ MonoBehaviour:
         HitFreezeFrames: 0
         AttackType: 0
         AttackHeight: 2
-    - NormalizeTimeForHit: 0.5
+    - NormalizeTimeForHit: 0.62222224
       HitData:
         Damage: 250
         Knockback: {x: 7, y: 15}

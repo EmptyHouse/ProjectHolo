@@ -57,6 +57,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         // AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
         EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
         HitFreeze.FramesRemainingForHitFreeze = HitData.HitFreezeFrames;
+        HitFreeze.ShakeCharacter = true;
+        
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitFreeze);
 
         // Apply hitstun
