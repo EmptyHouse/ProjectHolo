@@ -1,9 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class EHEffectManagerComponent : EHActorComponent, ITickable
 {
+    public UnityAction<EEffectType> OnEffectAdded;
+    public UnityAction<EEffectType> OnEffectRemoved;
     // Serialize
     private List<EHEffect> ActiveEffects = new List<EHEffect>();
 
@@ -19,8 +22,18 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
                 EHEffect OtherEffect = ActiveEffects[i];
                 if (Effect.IsEffectSameType(OtherEffect))
                 {
-                    ActiveEffects[i] = Effect;
-                    return;
+                    switch (Effect.StackType)
+                    {
+                        case EStackType.Multiple:
+                            break;
+                        case EStackType.SingleCount:
+                            ActiveEffects[i] = Effect;
+                            return;
+                        case EStackType.Stackable:
+                            ((EHStackableEffect) OtherEffect).IncrementStack();
+                            return;
+                    }
+                    
                 }
             }
         }
@@ -38,6 +51,7 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
         if (!IgnoreEndEffect)
         {
             Effect.OnEndEffect();
+            OnEffectRemoved?.Invoke(Effect.EffectType);
         }
 
         if (ActiveEffects.Count == 0)

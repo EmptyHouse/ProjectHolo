@@ -1,15 +1,26 @@
 using System;
 using UnityEngine;
 
+
+public enum EEffectType
+{
+    Default,
+    HitFreeze,
+    HitStun,
+    Combo,
+}
+
+public enum EStackType
+{
+    SingleCount,
+    Multiple,
+    Stackable,
+}
+
 [Serializable]
 public class EHEffect : ScriptableObject
 {
-    protected enum EEffectType
-    {
-        Default,
-        HitFreeze,
-        HitStun,
-    }
+    
 
     protected EHEffectManagerComponent EffectManagerComponentComponent;
     // Serialize
@@ -19,7 +30,8 @@ public class EHEffect : ScriptableObject
     public bool ShouldReplaceEffect => shouldReplaceEffect;
 
     protected bool shouldReplaceEffect = false;
-    protected EEffectType EffectType = EEffectType.Default;
+    public EEffectType EffectType { get; protected set; } = EEffectType.Default;
+    public EStackType StackType { get; protected set; } = EStackType.SingleCount;
 
     public virtual void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
     {
