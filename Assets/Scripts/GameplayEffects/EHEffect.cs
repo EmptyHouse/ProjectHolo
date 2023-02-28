@@ -7,6 +7,7 @@ public enum EEffectType
     Default,
     HitFreeze,
     HitStun,
+    Knockback,
     Combo,
 }
 
@@ -17,35 +18,55 @@ public enum EStackType
     Stackable,
 }
 
+// TO-DO implement this to function for Instant effects
+public enum EEffectDuration
+{
+    Instant,  // Calls BeginEffect, OnEndEffect and is removed from the manager in the same frame  
+    Duration, // Will be removed after duration (in frames) is reached
+    Infinite, // Must be manually removed
+}
+
 [Serializable]
 public class EHEffect : ScriptableObject
 {
-    
-
-    protected EHEffectManagerComponent EffectManagerComponentComponent;
+    protected EHEffectManagerComponent EffectManagerComponent;
     // Serialize
     public bool ReadyToRemove => readyToRemove;
     protected bool readyToRemove;
 
-    public bool ShouldReplaceEffect => shouldReplaceEffect;
-
-    protected bool shouldReplaceEffect = false;
     public EEffectType EffectType { get; protected set; } = EEffectType.Default;
     public EStackType StackType { get; protected set; } = EStackType.SingleCount;
+    public EEffectDuration DurationType { get; protected set; } = EEffectDuration.Infinite;
+    protected int DurationFrames;
 
-    public virtual void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
+    public virtual void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
     {
-        this.EffectManagerComponentComponent = EffectManagerComponentComponent;
+        this.EffectManagerComponent = EffectManagerComponent;
     }
 
     public virtual void OnBeginEffect() { }
 
     public virtual void OnEndEffect() { }
 
-    public virtual void TickEffect() { }
+    public virtual void TickEffect()
+    {
+        switch (DurationType)
+        {
+            case EEffectDuration.Duration:
+                --DurationFrames;
+                if (DurationFrames <= 0) 
+                    readyToRemove = true;
+                break;
+        }
+    }
 
     public bool IsEffectSameType(EHEffect Effect)
     {
         return this.EffectType == Effect.EffectType;
+    }
+
+    public void SetDurationFrames(int DurationFrames)
+    {
+        this.DurationFrames = DurationFrames;
     }
 }

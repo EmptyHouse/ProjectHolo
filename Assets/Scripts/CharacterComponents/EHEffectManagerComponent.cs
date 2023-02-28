@@ -15,7 +15,7 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
         Effect.InitializeEffect(this);
         Effect.OnBeginEffect();
 
-        if (ActiveEffects.Count > 0 && Effect.ShouldReplaceEffect)
+        if (ActiveEffects.Count > 0)
         {
             for (int i = 0; i < ActiveEffects.Count; ++i)
             {
@@ -25,18 +25,25 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
                     switch (Effect.StackType)
                     {
                         case EStackType.Multiple:
+                            
                             break;
                         case EStackType.SingleCount:
+                            // If an effect of the same type is found we will replace it with the new effect
                             ActiveEffects[i] = Effect;
-                            return;
+                            break;
                         case EStackType.Stackable:
-                            ((EHStackableEffect) OtherEffect).IncrementStack();
-                            return;
+                            // If an effect of the same type is found we will increment the stack count
+                            ((EHStackableEffect)OtherEffect).IncrementStack();
+                            break;
                     }
-                    
                 }
             }
         }
+        AddEffect(Effect);
+    }
+
+    private void AddEffect(EHEffect Effect)
+    {
         ActiveEffects.Add(Effect);
     }
 

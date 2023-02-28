@@ -34,8 +34,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
             }
         }
 
-        private void OnValidate()
+        protected override void OnValidate()
         {
+            base.OnValidate();
             if (!Application.isEditor)
             {
                 return;

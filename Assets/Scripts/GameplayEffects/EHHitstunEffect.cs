@@ -11,14 +11,13 @@ public class EHHitstunEffect : EHEffect
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
     {
         base.InitializeEffect(EffectManagerComponentComponent);
-        shouldReplaceEffect = true;
         EffectType = EEffectType.HitStun;
     }
 
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
-        EHActor AssociatedActor = EffectManagerComponentComponent.GetAssociatedActor();
+        EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
         AssociatedActor?.CharacterAnimator?.SetBool(Anim_Hitstun, true);
         AssociatedActor?.CharacterAnimator?.UpdateAnimatorZeroTime();
         readyToRemove = false;
@@ -37,7 +36,7 @@ public class EHHitstunEffect : EHEffect
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        EHActor AssociatedActor = EffectManagerComponentComponent.GetAssociatedActor();
+        EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
         AssociatedActor?.CharacterAnimator?.SetBool(Anim_Hitstun, false);
     }
 }

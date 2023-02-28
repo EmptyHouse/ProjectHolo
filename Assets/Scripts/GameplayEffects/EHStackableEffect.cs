@@ -1,9 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class EHStackableEffect : EHEffect
 {
+    public UnityAction<int> OnStackCountUpdatedDel;
     public int StackCount { get; private set; }
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManager)
@@ -32,6 +32,6 @@ public class EHStackableEffect : EHEffect
 
     public virtual void OnStackCountUpdated()
     {
-        
+        OnStackCountUpdatedDel?.Invoke(StackCount);
     }
 }

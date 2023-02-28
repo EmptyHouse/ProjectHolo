@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class EHComboEffect : EHStackableEffect
 {
-
     public override void InitializeEffect(EHEffectManagerComponent EffectManager)
     {
         base.InitializeEffect(EffectManager);
@@ -19,7 +18,8 @@ public class EHComboEffect : EHStackableEffect
 
     public void OnHitstunEffectRemoved(EEffectType EffectType)
     {
-        if (EffectType == EEffectType.Combo)
+        // If a character is no longer in hitstun, it should no longer be considered a true combo
+        if (EffectType == EEffectType.HitStun)
         {
             ResetStack();
         }

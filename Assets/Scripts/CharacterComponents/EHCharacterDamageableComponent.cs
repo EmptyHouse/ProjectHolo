@@ -73,12 +73,13 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
         // Apply the appropriate animation events
         float KnockbackSign = Mathf.Sign(GetActorPosition().X - AttackSource.GetActorPosition().X);
-
         EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
         HitstunEffect.FramesRemainingForHitstun = HitStunFrames;
+        EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
+        KnockbackEffect.KnockbackVelocity = new FVector2(KnockbackSign * HitData.Knockback.x, HitData.Knockback.y);
+        KnockbackEffect.SetDurationFrames(HitStunFrames);
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
-        CachedPhysics.Velocity = new FVector2(KnockbackSign * HitData.Knockback.x, HitData.Knockback.y);
-        EHDebugUI.Instance.PrintMessage(CachedPhysics.Velocity.ToString(), 2);
+        CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         return true;
     }
 

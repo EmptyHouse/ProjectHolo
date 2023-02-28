@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Physics;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -30,9 +31,19 @@ public class EHCharacterAttackComponent : EHAttackComponent
         CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
         CharacterAnimator.StartTriggerBuffer(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
-
-        // apply hitstun
+        EHPlayableCharacter Character = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent.GetAssociatedActor();
         
+        // If the opponent is along a wall knockback will also be applied to our character
+        if (Character && Character.BoxCollider2D.r_WallCollisionState != EWallCollision.None)
+        {
+            EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
+            KnockbackEffect.KnockbackVelocity = new FVector2(Mathf.Sign(-GetActorLocalScale().X) * CharacterHitData.Knockback.x, 
+                CachedCharacter.CharacterPhysics.Velocity.Y);
+            KnockbackEffect.SetDurationFrames(CharacterHitData.HitStunFrames);
+            CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
+        }
+        // apply hitstun
+
 
         // if (CharacterHitData.AttackType == EAttackType.Grab)
         // {
@@ -54,9 +65,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
 
     protected void ApplyKnockback(EHPlayableCharacter Character, ref FHitData HitData)
     {
-        Vector3 v = new(1, 2, 3);
-        Vector3 v1 = new();
-        EHPlayableCharacter c = new();
+        
     }
     
     #region event functions
