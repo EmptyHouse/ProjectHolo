@@ -8,7 +8,7 @@ using static UnityEngine.InputSystem.InputAction;
 
 /// <summary>
 /// This is our human input controller script. Nothing in this script will need to be rolledback
-/// All player controllers should be local, therefore should not chnage based on the state of the game 
+/// All player controllers should be local, therefore should not change based on the state of the game 
 /// </summary>
 public class EHPlayerController : EHBaseController
 {

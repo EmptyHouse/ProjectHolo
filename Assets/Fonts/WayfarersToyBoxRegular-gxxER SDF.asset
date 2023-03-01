@@ -125,9 +125,9 @@ MonoBehaviour:
   material: {fileID: -1796021131773159119}
   materialHashCode: 948877279
   m_Version: 1.1.0
-  m_SourceFontFileGUID: ddf5444e37a80594b9eb62508f3faba4
-  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: ddf5444e37a80594b9eb62508f3faba4, type: 3}
-  m_SourceFontFile: {fileID: 12800000, guid: ddf5444e37a80594b9eb62508f3faba4, type: 3}
+  m_SourceFontFileGUID: fe38b3ebc7ee5234b821bd0a9d658d7d
+  m_SourceFontFile_EditorRef: {fileID: 12800000, guid: fe38b3ebc7ee5234b821bd0a9d658d7d, type: 3}
+  m_SourceFontFile: {fileID: 12800000, guid: fe38b3ebc7ee5234b821bd0a9d658d7d, type: 3}
   m_AtlasPopulationMode: 1
   m_FaceInfo:
     m_FaceIndex: 0
@@ -585,6 +585,20 @@ MonoBehaviour:
       m_Height: 90
     m_Scale: 1
     m_AtlasIndex: 0
+  - m_Index: 58
+    m_Metrics:
+      m_Width: 90
+      m_Height: 90
+      m_HorizontalBearingX: 0
+      m_HorizontalBearingY: 90
+      m_HorizontalAdvance: 102.859375
+    m_GlyphRect:
+      m_X: 300
+      m_Y: 589
+      m_Width: 90
+      m_Height: 90
+    m_Scale: 1
+    m_AtlasIndex: 0
   - m_Index: 60
     m_Metrics:
       m_Width: 90
@@ -907,20 +921,6 @@ MonoBehaviour:
       m_Height: 26
     m_Scale: 1
     m_AtlasIndex: 0
-  - m_Index: 58
-    m_Metrics:
-      m_Width: 90
-      m_Height: 90
-      m_HorizontalBearingX: 0
-      m_HorizontalBearingY: 90
-      m_HorizontalAdvance: 102.859375
-    m_GlyphRect:
-      m_X: 300
-      m_Y: 589
-      m_Width: 90
-      m_Height: 90
-    m_Scale: 1
-    m_AtlasIndex: 0
   m_CharacterTable:
   - m_ElementType: 1
     m_Unicode: 32
@@ -1047,6 +1047,10 @@ MonoBehaviour:
     m_GlyphIndex: 56
     m_Scale: 1
   - m_ElementType: 1
+    m_Unicode: 87
+    m_GlyphIndex: 58
+    m_Scale: 1
+  - m_ElementType: 1
     m_Unicode: 89
     m_GlyphIndex: 60
     m_Scale: 1
@@ -1137,10 +1141,6 @@ MonoBehaviour:
   - m_ElementType: 1
     m_Unicode: 8230
     m_GlyphIndex: 208
-    m_Scale: 1
-  - m_ElementType: 1
-    m_Unicode: 87
-    m_GlyphIndex: 58
     m_Scale: 1
   m_AtlasTextures:
   - {fileID: 1540618379660789043}

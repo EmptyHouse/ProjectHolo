@@ -7,7 +7,7 @@ using UnityEngine.Events;
 
 
 [RequireComponent(typeof(EHPlayableCharacter))]
-[RequireComponent(typeof(EHCharacterAnimator))]
+[RequireComponent(typeof(EHAnimator))]
 public class EHCharacterInputComponent : EHCharacterComponent
 {
     private const EHBaseController.EButtonInput ValidateDirectionalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
@@ -58,7 +58,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
     public UnityAction<EHBaseController.EButtonInput> OnButtonInputPressed;
     private EHBaseController CachedController;
-    private EHCharacterAnimator CachedAnimator;
+    private EHAnimator CachedAnimator;
     private InputTree DirectionalInputTree;
 
     #region monobehaviour methods

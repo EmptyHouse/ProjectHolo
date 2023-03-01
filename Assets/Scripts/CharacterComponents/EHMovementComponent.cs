@@ -132,10 +132,6 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                 SetPlayerInput();
                 UpdateMovement();
             }
-            else
-            {
-                EHDebugUI.Instance.PrintMessage(name + " Movement Ignored");
-            }
         }
 
         MonoBehaviour ITickable.BaseBehaviour => this;

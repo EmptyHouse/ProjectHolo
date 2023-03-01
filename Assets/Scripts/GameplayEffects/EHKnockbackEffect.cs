@@ -27,7 +27,6 @@ public class EHKnockbackEffect : EHEffect
         base.OnEndEffect();
         EHPlayableCharacter Actor = (EHPlayableCharacter) EffectManagerComponent.GetAssociatedActor();
         Actor.MovementComponent.AnimIgnoreMovementUpdate = false;
-        EHDebugUI.Instance.PrintMessage("Knockback Ended", 1);
     }
     
     public override void TickEffect()

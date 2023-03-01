@@ -22,7 +22,7 @@ public class EHAttackComponent : EHActorComponent
     [SerializeField, Tooltip("Our default hit data if there is no animation attached to our attack")]
     protected FHitData DefaultHitData;
     protected EHCharacterAttackTable CachedAttackTable;
-    protected EHCharacterAnimator CharacterAnimator;
+    protected EHAnimator CharacterAnimator;
     protected EHHitboxComponent HitboxComponent;
     #endregion member variables
     
@@ -32,7 +32,7 @@ public class EHAttackComponent : EHActorComponent
         base.Awake();
         HitboxComponent = GetComponent<EHHitboxComponent>();
         HitboxComponent.OnHitboxEntered += OnAttack;
-        CharacterAnimator = GetComponent<EHCharacterAnimator>();
+        CharacterAnimator = GetComponent<EHAnimator>();
     }
     #endregion monobehaiour methods
 

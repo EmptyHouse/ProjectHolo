@@ -23,7 +23,7 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
         protected set => damageState.CurrentHealth = value; 
     }
     
-    protected EHCharacterAnimator CharacterAnimator;
+    protected EHAnimator CharacterAnimator;
     protected EHPhysics2D CachedPhysics { get; private set; }
 
     #region monobehaviour methods
@@ -32,7 +32,7 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
         base.Awake();
         damageState = InitializeDamageableState();
         Health = MaxHealth;
-        CharacterAnimator = GetComponent<EHCharacterAnimator>();
+        CharacterAnimator = GetComponent<EHAnimator>();
         CachedPhysics = GetComponent<EHPhysics2D>();
     }
     #endregion monobehaviour methods

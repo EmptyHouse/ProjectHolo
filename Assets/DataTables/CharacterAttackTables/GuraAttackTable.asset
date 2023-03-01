@@ -21,7 +21,7 @@ MonoBehaviour:
         Damage: 300
         Knockback: {x: 1.5, y: 0}
         InAirKnockback: {x: 5, y: 5}
-        HitStunFrames: 20
+        HitStunFrames: 40
         ShieldStunFrames: 12
         HitFreezeFrames: 11
         AttackType: 0

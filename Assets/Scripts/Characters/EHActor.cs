@@ -5,7 +5,6 @@ using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Core;
 using UnityEngine;
 
-[RequireComponent(typeof(EHCharacterAnimator))]
 public class EHActor : EHSceneComponent
 {
     protected class ActorState : SceneComponentState
@@ -24,7 +23,7 @@ public class EHActor : EHSceneComponent
     
     public float ActorDeltaTime => EHTime.DeltaTime * r_ActorTimeScale;
 
-    public EHCharacterAnimator CharacterAnimator { get; private set; }
+    public EHAnimator CharacterAnimator { get; private set; }
     public EHEffectManagerComponent EffectManagerComponent { get; private set; }
     public SpriteRenderer SpriteComponent { get; private set; }
 
@@ -34,7 +33,7 @@ public class EHActor : EHSceneComponent
     {
         base.Awake();
         Owner = this;
-        CharacterAnimator = GetComponent<EHCharacterAnimator>();
+        CharacterAnimator = GetComponent<EHAnimator>();
         EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
         SpriteComponent = GetComponentInChildren<SpriteRenderer>();
         actorState = (ActorState)InitializeActorStateHolder();

@@ -22,7 +22,6 @@ public class EHGawrGura : EHPlayableCharacter
                 if (GuraTrident)
                 {
                     GuraTrident.RedirectTrident();
-                    EHDebugUI.Instance.PrintMessage("I Made It Here");
                 }
                 return;
         }

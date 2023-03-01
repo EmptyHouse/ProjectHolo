@@ -1,6 +1,4 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
+
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,6 +19,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private bool IsFlipped;
         [SerializeField] 
         private EHRoundIconContainer RoundIconContainer;
+        [SerializeField] 
+        private EHComboCounter ComboCounter;
         
         private string CachedCharacterId;
         private RectTransform rectTransform;
@@ -61,6 +61,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             CharacterName.text = CharacterData.CharacterName;
             HealthBarDisplay.InitializeHealthBar(PlayableCharacter);
             PlayableCharacter.CharacterController.PlayerState.OnRoundWonEvent += OnRoundWinsUpdated;
+            ComboCounter.InitializeBindToCharacter(PlayableCharacter);
         }
 
         private void OnRoundWinsUpdated(int RoundsWon)

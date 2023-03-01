@@ -17,7 +17,7 @@ public enum EDrawLayer
 /// normalized time of the animation every frame. Also adds functionality to buffer triggers. If you set a trigger you can
 /// also pass in the number of frames to buffer
 /// </summary>
-public class EHCharacterAnimator : EHActorComponent, ITickable, ISerializable
+public class EHAnimator : EHActorComponent, ITickable, ISerializable
 {
     #region const values
     private const int DefaultLayer = 8;

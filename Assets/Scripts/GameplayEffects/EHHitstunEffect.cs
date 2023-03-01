@@ -38,5 +38,11 @@ public class EHHitstunEffect : EHEffect
         base.OnEndEffect();
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
         AssociatedActor?.CharacterAnimator?.SetBool(Anim_Hitstun, false);
+        EHPlayableCharacter PlayableCharacter = (EHPlayableCharacter) AssociatedActor;
+        if (PlayableCharacter)
+        {
+            EHBaseController opponentController = EHGameInstance.Instance.GameState.GetOpponentController(PlayableCharacter.CharacterController);
+            opponentController.PlayerState.ResetComboCount();
+        }
     }
 }

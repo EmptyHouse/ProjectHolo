@@ -30,11 +30,11 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
                         case EStackType.SingleCount:
                             // If an effect of the same type is found we will replace it with the new effect
                             ActiveEffects[i] = Effect;
-                            break;
+                            return;
                         case EStackType.Stackable:
                             // If an effect of the same type is found we will increment the stack count
                             ((EHStackableEffect)OtherEffect).IncrementStack();
-                            break;
+                            return;
                     }
                 }
             }
@@ -85,6 +85,19 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
     public MonoBehaviour BaseBehaviour => this;
 
     public List<EHEffect> GetActiveEffects() => ActiveEffects;
+
+    public EHEffect GetFirstEffectOfType(EEffectType EffectType)
+    {
+        foreach (EHEffect Effect in ActiveEffects)
+        {
+            if (Effect.EffectType == EffectType)
+            {
+                return Effect;
+            }
+        }
+
+        return null;
+    }
 
     #endregion override methods
 }

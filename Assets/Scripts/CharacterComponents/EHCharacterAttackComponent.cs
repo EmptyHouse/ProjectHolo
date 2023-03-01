@@ -42,6 +42,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
             KnockbackEffect.SetDurationFrames(CharacterHitData.HitStunFrames);
             CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         }
+        CachedCharacter.CharacterController.PlayerState.IncrementComboCount();
         // apply hitstun
 
 
@@ -69,15 +70,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
     }
     
     #region event functions
-    // This can be used in the case that we want to apply our hit data directly to our opponent.
-    // This can be useful in cases where our opponent is guaranteed to be hit even without interacting with our hitbox intersections
-    public void OnAttackOpponentCharacter()
-    {
-        EHPlayableCharacter OpponentCharacter = GetOpponentCharacter();
-        FHitData HitData;
-        GetHitDataFromCurrentAnimation(out HitData);
-        ApplyDamageToOpponent(OpponentCharacter.DamageComponent, HitData);
-    }
+    
     #endregion event functions
     private EHPlayableCharacter GetOpponentCharacter()
     {

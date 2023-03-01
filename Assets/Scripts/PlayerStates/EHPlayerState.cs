@@ -9,12 +9,16 @@ public class EHPlayerState : MonoBehaviour
     #region events
     public UnityAction OnMeterUpdated;
     public UnityAction<int> OnRoundWonEvent;
+    public UnityAction<int> OnComboCountUpdated;
     #endregion events
     
     public const int MaxMeterBars = 4;
     public const int MeterIncrements = 100;
     public int RoundsWon { get; private set; }
     public int TotalMeter { get; set; }
+
+    public int ComboCount { get; private set; }
+    
 
     public void IncrementMeter(int MeterToAdd)
     {
@@ -40,5 +44,24 @@ public class EHPlayerState : MonoBehaviour
     {
         OnRoundWonEvent?.Invoke(++RoundsWon);
         return RoundsWon;
+    }
+
+    public void ResetComboCount()
+    {
+        SetComboCount(0);
+        EHDebugUI.Instance.PrintMessage("ComboReset: " + ComboCount, 1);
+    }
+
+    public void IncrementComboCount()
+    {
+        SetComboCount(ComboCount + 1);
+        EHDebugUI.Instance.PrintMessage("ComboIncrement: " + ComboCount, 1);
+
+    }
+
+    private void SetComboCount(int NewComboCount)
+    {
+        ComboCount = NewComboCount;
+        OnComboCountUpdated?.Invoke(ComboCount);
     }
 }
