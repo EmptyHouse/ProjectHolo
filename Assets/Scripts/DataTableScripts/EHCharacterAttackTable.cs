@@ -87,6 +87,8 @@ public struct FHitData
 {
     [Tooltip("Damage that will be applied to the opponent when hit")]
     public int Damage;
+    [Tooltip("")] 
+    public int MeterToAdd;
     [Tooltip("The direction and force that knockback will be applied to our opponent when hit")]
     public Vector2 Knockback;
     [Tooltip("Knockback that will be applied if the opponent we hit is in the air")]

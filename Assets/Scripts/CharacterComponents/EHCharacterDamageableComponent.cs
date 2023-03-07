@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 using Steamworks.Data;
@@ -71,13 +72,19 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         // NOTE: We may want draw order to be in the PlayableCharacter instead
         CharacterAnimator.SetDrawOrder(EDrawLayer.BottomCharacter);
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
+        HitStunFrames += HitData.HitFreezeFrames;
+        
         // Apply the appropriate animation events
         float KnockbackSign = Mathf.Sign(GetActorPosition().X - AttackSource.GetActorPosition().X);
         EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
         HitstunEffect.FramesRemainingForHitstun = HitStunFrames;
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
-        KnockbackEffect.KnockbackVelocity = new FVector2(KnockbackSign * HitData.Knockback.x, HitData.Knockback.y);
+        bool IsInAir = CachedCharacter.MovementComponent.IsInAir;
+        
+        Vector2 KnockbackVel = IsInAir ? HitData.InAirKnockback : HitData.Knockback;
+        KnockbackEffect.KnockbackVelocity = new FVector2(KnockbackSign * KnockbackVel.x, KnockbackVel.y);
         KnockbackEffect.SetDurationFrames(HitStunFrames);
+        
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
         CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         return true;
@@ -88,4 +95,9 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         return new EHCharacterDamageableState();
     }
     #endregion override functions
+
+    public void ResetHealth()
+    {
+        Health = MaxHealth;
+    }
 }

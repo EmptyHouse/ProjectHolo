@@ -35,6 +35,6 @@ public class EHKnockbackEffect : EHEffect
         EHPlayableCharacter Actor = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
         FVector2 UpdatedVelocity = Actor.CharacterPhysics.Velocity;
         UpdatedVelocity.X = KnockbackVelocity.X;
-        Actor.CharacterPhysics.Velocity = KnockbackVelocity;
+        Actor.CharacterPhysics.Velocity = UpdatedVelocity;
     }
 }

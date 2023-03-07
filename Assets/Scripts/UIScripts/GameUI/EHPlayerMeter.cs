@@ -27,9 +27,9 @@ public class EHPlayerMeter : MonoBehaviour
     }
     #endregion monobehaviour methods
 
-    public void Initialize()
+    public void InitializeBindCharacter(EHPlayableCharacter PlayableCharacter)
     {
-        
+        PlayableCharacter.CharacterController.PlayerState.OnMeterUpdated += SetMeterProgress;
     }
 
     private void SetMeterLevel(int MeterLevel)

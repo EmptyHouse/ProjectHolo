@@ -3,13 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-
+public struct FComboData
+{
+    public int ComboCount;
+    public int ComboDamage;
+}
 public class EHPlayerState : MonoBehaviour
 {
     #region events
-    public UnityAction OnMeterUpdated;
+    public UnityAction<int> OnMeterUpdated;
     public UnityAction<int> OnRoundWonEvent;
-    public UnityAction<int> OnComboCountUpdated;
+    public UnityAction<FComboData> OnComboCountUpdated;
     #endregion events
     
     public const int MaxMeterBars = 4;
@@ -17,13 +21,13 @@ public class EHPlayerState : MonoBehaviour
     public int RoundsWon { get; private set; }
     public int TotalMeter { get; set; }
 
-    public int ComboCount { get; private set; }
+    public FComboData ComboData { get; private set; }
     
 
     public void IncrementMeter(int MeterToAdd)
     {
         TotalMeter = Mathf.Clamp(TotalMeter + MeterToAdd, 0, MaxMeterBars * MeterIncrements);
-        OnMeterUpdated?.Invoke();
+        OnMeterUpdated?.Invoke(TotalMeter);
     }
 
     public bool AttemptUseMeter(int RequiredBars)
@@ -33,7 +37,7 @@ public class EHPlayerState : MonoBehaviour
         if ((TotalMeter / MeterIncrements) >= RequiredBars)
         {
             TotalMeter -= (RequiredBars * MeterIncrements);
-            OnMeterUpdated?.Invoke();
+            OnMeterUpdated?.Invoke(TotalMeter);
             return true;
         }
 
@@ -48,20 +52,22 @@ public class EHPlayerState : MonoBehaviour
 
     public void ResetComboCount()
     {
-        SetComboCount(0);
-        EHDebugUI.Instance.PrintMessage("ComboReset: " + ComboCount, 1);
+        SetComboCount(0, 0);
     }
 
-    public void IncrementComboCount()
+    public void IncrementComboCount(int AttackDamage)
     {
-        SetComboCount(ComboCount + 1);
-        EHDebugUI.Instance.PrintMessage("ComboIncrement: " + ComboCount, 1);
+        SetComboCount(ComboData.ComboCount + 1, ComboData.ComboDamage + AttackDamage);
 
     }
 
-    private void SetComboCount(int NewComboCount)
+    private void SetComboCount(int NewComboCount, int NewComboDamage)
     {
-        ComboCount = NewComboCount;
-        OnComboCountUpdated?.Invoke(ComboCount);
+        ComboData = new FComboData()
+        {
+            ComboCount = NewComboCount,
+            ComboDamage = NewComboDamage
+        };
+        OnComboCountUpdated?.Invoke(ComboData);
     }
 }

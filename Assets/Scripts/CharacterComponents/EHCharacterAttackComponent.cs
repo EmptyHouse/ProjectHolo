@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Physics;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class EHCharacterAttackComponent : EHAttackComponent
@@ -30,19 +27,21 @@ public class EHCharacterAttackComponent : EHAttackComponent
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
         CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
+        // CharacterHitData.Damage = //Adjust damage here...
         CharacterAnimator.StartTriggerBuffer(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
-        EHPlayableCharacter Character = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent.GetAssociatedActor();
+        EHPlayableCharacter OtherCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent.GetAssociatedActor();
         
         // If the opponent is along a wall knockback will also be applied to our character
-        if (Character && Character.BoxCollider2D.r_WallCollisionState != EWallCollision.None)
+        if (OtherCharacter && OtherCharacter.BoxCollider2D.r_WallCollisionState != EWallCollision.None && !CachedCharacter.MovementComponent.IsInAir)
         {
             EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
             KnockbackEffect.KnockbackVelocity = new FVector2(Mathf.Sign(-GetActorLocalScale().X) * CharacterHitData.Knockback.x, 
                 CachedCharacter.CharacterPhysics.Velocity.Y);
-            KnockbackEffect.SetDurationFrames(CharacterHitData.HitStunFrames);
+            KnockbackEffect.SetDurationFrames(CharacterHitData.HitStunFrames + CharacterHitData.HitFreezeFrames);
             CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         }
-        CachedCharacter.CharacterController.PlayerState.IncrementComboCount();
+        CachedCharacter.CharacterController.PlayerState.IncrementComboCount(CharacterHitData.Damage);
+        CachedCharacter.CharacterController.PlayerState.IncrementMeter(CharacterHitData.MeterToAdd);
         // apply hitstun
 
 

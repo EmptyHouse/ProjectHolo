@@ -5,6 +5,8 @@ using UnityEngine;
 public class EHHitstunEffect : EHEffect
 {
     private readonly int Anim_Hitstun = Animator.StringToHash("HitStun");
+
+    private readonly int Anim_WasHit = Animator.StringToHash("WasHit");
     // Serialize
     public int FramesRemainingForHitstun;
 
@@ -18,8 +20,9 @@ public class EHHitstunEffect : EHEffect
     {
         base.OnBeginEffect();
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
+        AssociatedActor?.CharacterAnimator?.SetTrigger(Anim_WasHit);
         AssociatedActor?.CharacterAnimator?.SetBool(Anim_Hitstun, true);
-        AssociatedActor?.CharacterAnimator?.UpdateAnimatorZeroTime();
+        AssociatedActor?.CharacterAnimator.UpdateAnimatorZeroTime();
         readyToRemove = false;
     }
 

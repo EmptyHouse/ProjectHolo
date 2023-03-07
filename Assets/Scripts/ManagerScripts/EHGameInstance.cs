@@ -21,10 +21,10 @@ public class EHGameInstance : MonoBehaviour
     {
         get
         {
-            if (instance == null)
-            {
-                instance = GameObject.FindObjectOfType<EHGameInstance>();
-            }
+            // if (instance == null)
+            // {
+            //     instance = GameObject.FindObjectOfType<EHGameInstance>();
+            // }
             return instance;
         }
     }
@@ -36,6 +36,10 @@ public class EHGameInstance : MonoBehaviour
     #endregion game instance events
 
     #region game config members
+    [SerializeField]
+    private float[] attackScalingList = new float[0];
+    public float[] AttackScalingList => attackScalingList;
+    
     // NOTE: this will not be serialized in the final version. This is for testing.
     // A refernece to our game config when we enter a match. Tells us the character, stage, mode etc...
     public EHMatchConfig GameConfig;
@@ -75,17 +79,17 @@ public class EHGameInstance : MonoBehaviour
 
     private void Awake()
     {
+        
         if (instance != null && instance != this)
         {
-            //Debug.LogWarning("There is already an instance of our game instance in the world. Destroying this instance");
             instance.InitializeFromWorldSettings(ref WorldSettings);
             Destroy(this.gameObject);
             return;
         }
-
+        instance = this;
+        
         InitializeFromWorldSettings(ref WorldSettings);
         InitializeManagers();
-        instance = this;
         DontDestroyOnLoad(this.gameObject);
         InitializeControllerOrder();
 
@@ -108,12 +112,7 @@ public class EHGameInstance : MonoBehaviour
             Player1InputDevice = Keyboard.current;
         }
     }
-
-    private void OnDestroy()
-    {
-        
-    }
-
+    
     private void InitializeManagers()
     {
         DataTableManager.Initialize();
@@ -125,6 +124,7 @@ public class EHGameInstance : MonoBehaviour
         OnGameClosedEvent?.Invoke();
     }
     #endregion monobehaviour methods
+    
     public void SetGameConfig(EHMatchConfig gameConfig)
     {
         this.GameConfig = gameConfig;

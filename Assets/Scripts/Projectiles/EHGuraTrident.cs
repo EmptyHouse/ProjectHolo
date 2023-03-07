@@ -5,8 +5,6 @@ using UnityEngine;
 
 public class EHGuraTrident : EHBaseProjectile, ITickable
 {
-    public readonly int AnimTridentActiveHash = Animator.StringToHash("TridentActive");
-    
     [SerializeField]
     private int MaxRedirects = 1;
     public int TimesRedirected { get; private set; }
@@ -61,7 +59,6 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     public override void OnDespawned()
     {
         base.OnDespawned();
-        OwningGuraCharacter.CharacterAnimator.SetBool(AnimTridentActiveHash, false);
         OwningGuraCharacter.GuraTrident = null;
         OwningGuraCharacter = null;
     }
@@ -70,7 +67,6 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     {
         base.SetOwningActor(OwningActor);
         OwningGuraCharacter = (EHGawrGura) OwningActor;
-        OwningGuraCharacter.CharacterAnimator.SetBool(AnimTridentActiveHash, true);
         OwningGuraCharacter.GuraTrident = this;
     }
 

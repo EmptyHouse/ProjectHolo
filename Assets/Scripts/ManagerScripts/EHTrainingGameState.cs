@@ -8,5 +8,18 @@ public class EHTrainingGameState : EHGameState
     {
         base.InitializeGameState();
         SetMatchState(EMatchState.Intro);
+        foreach (EHBaseController Controller in PlayerControllers)
+        {
+            Controller.PlayerState.OnComboCountUpdated += OnComboCountUpdated;
+        }
+    }
+
+    private void OnComboCountUpdated(FComboData comboData)
+    {
+        if (comboData.ComboCount == 0)
+        foreach (EHBaseController Controller in PlayerControllers)
+        {
+            Controller.PossessedCharacter.DamageComponent.ResetHealth();
+        }
     }
 }

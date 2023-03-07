@@ -9,7 +9,8 @@ public class EHComboCounter : MonoBehaviour
     private Animator Anim;
     [SerializeField]
     private TMP_Text ComboCountText;
-    
+    [SerializeField] 
+    private TMP_Text DamageText;
     #region monobehaviour methods
 
     private void Awake()
@@ -23,11 +24,12 @@ public class EHComboCounter : MonoBehaviour
         Character.CharacterController.PlayerState.OnComboCountUpdated += OnComboCountUpdated;
     }
 
-    private void OnComboCountUpdated(int ComboCount)
+    private void OnComboCountUpdated(FComboData ComboData)
     {
-        if (ComboCount <= 1) return;
+        if (ComboData.ComboCount <= 1) return;
 
-        ComboCountText.text = ComboCount.ToString();
+        ComboCountText.text = ComboData.ComboCount.ToString();
+        DamageText.text = ComboData.ComboDamage.ToString();
         
         Anim.Play(Anim_HitComboAnimation, -1, 0f);
     }

@@ -51,6 +51,17 @@ MonoBehaviour:
     GameHUD: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
     GameWorldManager: {fileID: -7431255390353930055, guid: e4cb7976a58f12645acc3efb0d89e6ec, type: 3}
     PlayerState: {fileID: 4491977332001787260, guid: 4317346fbdb5d8f4a8610d14eebf4c89, type: 3}
+  attackScalingList:
+  - 1
+  - 1
+  - 0.9
+  - 0.8
+  - 0.7
+  - 0.6
+  - 0.5
+  - 0.4
+  - 0.3
+  - 0.25
   GameConfig:
     WorldId: training
     WinRounds: 0

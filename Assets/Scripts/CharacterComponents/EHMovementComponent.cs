@@ -103,7 +103,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         public float HorizontalAcceleration = 25f;
 
         private EHPhysics2D CachedPhysics;
-        private bool IsInAir;
+        public bool IsInAir { get; private set; }
 
         #region monobehaviour methods
         private void Start()
@@ -127,6 +127,18 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         #region override methods
         public void Tick()
         {
+            if (IsInAir != (GetActorPosition().Y > 0f))
+            {
+                IsInAir = GetActorPosition().Y > 0f;
+                if (!IsInAir)
+                {
+                    r_CurrentDoubleJumpCount = 0;
+                    r_AirDashCount = 0;
+                }
+                AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
+                AssociatedActor.CharacterAnimator.ResetTrigger(Anim_Jump);
+            }
+            
             if (!AnimIgnoreMovementUpdate)
             {
                 SetPlayerInput();
@@ -148,18 +160,6 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         private void UpdateMovement()
         {
-            if (IsInAir != (GetActorPosition().Y > 0f))
-            {
-                IsInAir = GetActorPosition().Y > 0f;
-                if (!IsInAir)
-                {
-                    r_CurrentDoubleJumpCount = 0;
-                    r_AirDashCount = 0;
-                }
-                AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
-                AssociatedActor.CharacterAnimator.ResetTrigger(Anim_Jump);
-            }
-
             // May need to revisit this to figure out a better way to update movement
             if (!IsInAir || AnimMovementState != EMovementState.Walking)
             {
@@ -185,9 +185,9 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             PlayerInput.Y = RawPlayerInput.Y;
             AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, PlayerInput.Y);
             if (PlayerInput.Y > 0 && CanDoubleJump())
-                AssociatedCharacter.CharacterAnimator.SetTrigger(Anim_Jump);
-            else
-                AssociatedCharacter.CharacterAnimator.ResetTrigger(Anim_Jump);
+                AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(Anim_Jump, EHCharacterInputComponent.BufferedInputFrames);
+            // else
+            //     AssociatedCharacter.CharacterAnimator.ResetTrigger(Anim_Jump);
         }
 
         #region animation events

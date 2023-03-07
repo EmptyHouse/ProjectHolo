@@ -19,9 +19,10 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 300
-        Knockback: {x: 1.5, y: 0}
-        InAirKnockback: {x: 5, y: 5}
-        HitStunFrames: 40
+        MeterToAdd: 25
+        Knockback: {x: 3, y: 0}
+        InAirKnockback: {x: 4, y: 5}
+        HitStunFrames: 11
         ShieldStunFrames: 12
         HitFreezeFrames: 11
         AttackType: 0
@@ -32,11 +33,26 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 500
-        Knockback: {x: 2, y: 0}
-        InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 23
+        MeterToAdd: 25
+        Knockback: {x: 2.5, y: 0}
+        InAirKnockback: {x: 3, y: 5}
+        HitStunFrames: 20
         ShieldStunFrames: 0
-        HitFreezeFrames: 13
+        HitFreezeFrames: 11
+        AttackType: 0
+        AttackHeight: 0
+  - Id: Gura_SAtkHeavy
+    AttackClip: {fileID: 7400000, guid: 45bfcb7463127b5459ebd6d2e3bfadd7, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 700
+        MeterToAdd: 25
+        Knockback: {x: 1.2, y: 0}
+        InAirKnockback: {x: 0, y: 0}
+        HitStunFrames: 25
+        ShieldStunFrames: 0
+        HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_SAtkSpecial_End
@@ -45,6 +61,7 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1100
+        MeterToAdd: 25
         Knockback: {x: 5, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 35
@@ -57,35 +74,38 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 150
-        Knockback: {x: 1.2, y: 8}
-        InAirKnockback: {x: 0, y: 0}
+        Damage: 250
+        MeterToAdd: 25
+        Knockback: {x: 1.4, y: 0}
+        InAirKnockback: {x: 1.4, y: 12}
         HitStunFrames: 15
         ShieldStunFrames: 15
         HitFreezeFrames: 12
         AttackType: 0
-        AttackHeight: 2
+        AttackHeight: 1
   - Id: Gura_AAtkMedium
     AttackClip: {fileID: 7400000, guid: ce23d54d6235c1544b31ef6a8ce0862a, type: 2}
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 120
-        Knockback: {x: -0.75, y: 1}
-        InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 5
+        MeterToAdd: 25
+        Knockback: {x: -0.75, y: 0}
+        InAirKnockback: {x: -1, y: 2.5}
+        HitStunFrames: 10
         ShieldStunFrames: 0
-        HitFreezeFrames: 6
+        HitFreezeFrames: 5
         AttackType: 0
         AttackHeight: 0
     - NormalizeTimeForHit: 0.5555556
       HitData:
         Damage: 240
-        Knockback: {x: 5, y: 5}
-        InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 5
+        MeterToAdd: 0
+        Knockback: {x: 5, y: 0}
+        InAirKnockback: {x: 5, y: 20}
+        HitStunFrames: 20
         ShieldStunFrames: 0
-        HitFreezeFrames: 9
+        HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_AAtkHeavy
@@ -94,6 +114,7 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1600
+        MeterToAdd: 25
         Knockback: {x: 7, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 60
@@ -107,11 +128,12 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 150
-        Knockback: {x: 10, y: 0}
+        MeterToAdd: 25
+        Knockback: {x: 3.5, y: 0}
         InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 15
+        HitStunFrames: 20
         ShieldStunFrames: 10
-        HitFreezeFrames: 9
+        HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 2
   - Id: Gura_CMedium
@@ -120,8 +142,9 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1150
-        Knockback: {x: 8, y: 0}
-        InAirKnockback: {x: 0, y: 0}
+        MeterToAdd: 25
+        Knockback: {x: 3, y: 0}
+        InAirKnockback: {x: 3, y: 30}
         HitStunFrames: 35
         ShieldStunFrames: 30
         HitFreezeFrames: 5
@@ -132,22 +155,24 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 50
+        Damage: 150
+        MeterToAdd: 25
         Knockback: {x: -1, y: 0}
         InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 60
+        HitStunFrames: 12
         ShieldStunFrames: 0
-        HitFreezeFrames: 0
+        HitFreezeFrames: 6
         AttackType: 0
         AttackHeight: 2
-    - NormalizeTimeForHit: 0.62222224
+    - NormalizeTimeForHit: 0.6136364
       HitData:
-        Damage: 600
-        Knockback: {x: 2, y: 28.5}
-        InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 60
+        Damage: 500
+        MeterToAdd: 25
+        Knockback: {x: 2, y: 30}
+        InAirKnockback: {x: 2, y: 25}
+        HitStunFrames: 25
         ShieldStunFrames: 0
-        HitFreezeFrames: 0
+        HitFreezeFrames: 12
         AttackType: 1
         AttackHeight: 0
   - Id: Gura_SGrab
@@ -156,6 +181,7 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 0
+        MeterToAdd: 0
         Knockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 120
@@ -169,20 +195,8 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1600
+        MeterToAdd: 0
         Knockback: {x: 7, y: 0}
-        InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 60
-        ShieldStunFrames: 0
-        HitFreezeFrames: 0
-        AttackType: 0
-        AttackHeight: 0
-  - Id: Gura_SAtkHeavy
-    AttackClip: {fileID: 7400000, guid: 45bfcb7463127b5459ebd6d2e3bfadd7, type: 2}
-    HitDataList:
-    - NormalizeTimeForHit: 0
-      HitData:
-        Damage: 500
-        Knockback: {x: 12, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 60
         ShieldStunFrames: 0

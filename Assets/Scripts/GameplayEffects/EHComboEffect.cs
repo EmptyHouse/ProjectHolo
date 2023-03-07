@@ -11,11 +11,6 @@ public class EHComboEffect : EHStackableEffect
         EffectManager.OnEffectRemoved += OnHitstunEffectRemoved;
     }
 
-    public override void OnStackCountUpdated()
-    {
-        Debug.Log("Combo Stack Count: " + StackCount);
-    }
-
     public void OnHitstunEffectRemoved(EEffectType EffectType)
     {
         // If a character is no longer in hitstun, it should no longer be considered a true combo

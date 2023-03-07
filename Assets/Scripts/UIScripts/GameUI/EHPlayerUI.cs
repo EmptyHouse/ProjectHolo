@@ -21,6 +21,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private EHRoundIconContainer RoundIconContainer;
         [SerializeField] 
         private EHComboCounter ComboCounter;
+        [SerializeField] 
+        private EHPlayerMeter PlayerMeter;
         
         private string CachedCharacterId;
         private RectTransform rectTransform;
@@ -62,6 +64,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             HealthBarDisplay.InitializeHealthBar(PlayableCharacter);
             PlayableCharacter.CharacterController.PlayerState.OnRoundWonEvent += OnRoundWinsUpdated;
             ComboCounter.InitializeBindToCharacter(PlayableCharacter);
+            PlayerMeter.InitializeBindCharacter(PlayableCharacter);
         }
 
         private void OnRoundWinsUpdated(int RoundsWon)

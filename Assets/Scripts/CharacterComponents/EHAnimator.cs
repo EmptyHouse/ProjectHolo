@@ -43,11 +43,11 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
         public EDrawLayer DrawLayer;
 
         public List<FAnimatorPropertyState> AnimatorPropertyStateList;
-        public LinkedList<FBufferedInput> BufferedButtonInputs;
+        public LinkedList<EHBufferedInput> BufferedButtonInputs;
     }
     
     [System.Serializable]
-    protected struct FBufferedInput
+    protected class EHBufferedInput
     {
         public int AnimationId;
         public int BufferEndFrame;
@@ -72,7 +72,7 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
     private Animator CharacterAnimator;
     private SpriteRenderer CharacterSprite;
 
-    private LinkedList<FBufferedInput> BufferedButtonInputs = new LinkedList<FBufferedInput>();
+    private LinkedList<EHBufferedInput> BufferedButtonInputs = new LinkedList<EHBufferedInput>();
 
     #region monobehaviour methods
     protected override void Awake()
@@ -87,8 +87,11 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
     #region override methods
     public void Tick()
     {
-        if (!DebugAnimator && ActorDeltaTime > 0f)
-            CharacterAnimator.Update(ActorDeltaTime);
+        if (ActorDeltaTime > 0f)
+        {
+            if (!DebugAnimator)
+                CharacterAnimator.Update(ActorDeltaTime);
+        }
         UpdateTriggerBuffers();
     }
 
@@ -145,7 +148,7 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
             }
         }
         animatorState.AnimatorPropertyStateList = AnimPropertyStateList;
-        animatorState.BufferedButtonInputs = new LinkedList<FBufferedInput>(BufferedButtonInputs);
+        animatorState.BufferedButtonInputs = new LinkedList<EHBufferedInput>(BufferedButtonInputs);
         return animatorState;
     }
 
@@ -203,7 +206,6 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
     public void SetTrigger(int Id)
     {
         CharacterAnimator.SetTrigger(Id);
-        
     }
 
     public void ResetTrigger(int Id)
@@ -255,22 +257,22 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
         SetTrigger(AnimationHash);
         if (FramesToBuffer <= 0) return;
         
-        LinkedListNode<FBufferedInput> CurrentNode = BufferedButtonInputs.First;
+        LinkedListNode<EHBufferedInput> CurrentNode = BufferedButtonInputs.First;
         // We will remove from our buffered input list if it is already being buffered
         while (CurrentNode != null)
         {
             if (CurrentNode.Value.AnimationId == AnimationHash)
             {
-                BufferedButtonInputs.Remove(CurrentNode);
-                break;
+                CurrentNode.Value.BufferEndFrame = FramesToBuffer;
+                return;
             }
             CurrentNode = CurrentNode.Next;
         }
         //Add our Buffered input to our buffer list
-        BufferedButtonInputs.AddLast(new FBufferedInput()
+        BufferedButtonInputs.AddLast(new EHBufferedInput()
         {
             AnimationId = AnimationHash,
-            BufferEndFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToBuffer,
+            BufferEndFrame = FramesToBuffer,
         });
     }
 
@@ -286,19 +288,26 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
 
     private void UpdateTriggerBuffers()
     {
-        LinkedListNode<FBufferedInput> CurrentNode = BufferedButtonInputs.First;
-        while (CurrentNode != null && CurrentNode.Value.BufferEndFrame <= EHGameInstance.Instance.GameState.CurrentFrame)
+        LinkedListNode<EHBufferedInput> CurrentNode = BufferedButtonInputs.First;
+        while (CurrentNode != null)
         {
-            ResetTrigger(CurrentNode.Value.AnimationId);
-            if (CurrentNode.Next != null)
+            if (CurrentNode.Value.BufferEndFrame-- <= 0)
             {
-                CurrentNode = CurrentNode.Next;
-                BufferedButtonInputs.Remove(CurrentNode.Previous);
+                ResetTrigger(CurrentNode.Value.AnimationId);
+                if (CurrentNode.Next != null)
+                {
+                    CurrentNode = CurrentNode.Next;
+                    BufferedButtonInputs.Remove(CurrentNode.Previous);
+                }
+                else
+                {
+                    BufferedButtonInputs.Remove(CurrentNode);
+                    CurrentNode = null;
+                }
             }
             else
             {
-                BufferedButtonInputs.Remove(CurrentNode);
-                CurrentNode = null;
+                CurrentNode = CurrentNode.Next;
             }
         }
     }

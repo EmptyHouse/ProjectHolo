@@ -252,6 +252,7 @@ MonoBehaviour:
   DefaultHitFX: {fileID: 0}
   DefaultHitData:
     Damage: 0
+    MeterToAdd: 0
     Knockback: {x: 0, y: 0}
     InAirKnockback: {x: 0, y: 0}
     HitStunFrames: 0
@@ -290,7 +291,7 @@ MonoBehaviour:
   DebugAnimator: 0
 --- !u!95 &5275201716291962942
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -307,7 +308,7 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
 --- !u!114 &5913226922918960416
 MonoBehaviour:
   m_ObjectHideFlags: 0
