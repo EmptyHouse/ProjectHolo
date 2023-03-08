@@ -139,11 +139,12 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                 AssociatedActor.CharacterAnimator.ResetTrigger(Anim_Jump);
             }
             
+            SetPlayerInput();
             if (!AnimIgnoreMovementUpdate)
             {
-                SetPlayerInput();
                 UpdateMovement();
             }
+            EHDebugUI.Instance.PrintMessage("VInput: " + PlayerInput.Y);
         }
 
         MonoBehaviour ITickable.BaseBehaviour => this;
@@ -185,15 +186,17 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             PlayerInput.Y = RawPlayerInput.Y;
             AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, PlayerInput.Y);
             if (PlayerInput.Y > 0 && CanDoubleJump())
+            {
                 AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(Anim_Jump, EHCharacterInputComponent.BufferedInputFrames);
-            // else
-            //     AssociatedCharacter.CharacterAnimator.ResetTrigger(Anim_Jump);
+                EHDebugUI.Instance.PrintMessage("I was called: " + name, 1);
+            }
         }
 
         #region animation events
         public void OnJump()
         {
             if (IsInAir) ++r_CurrentDoubleJumpCount;
+            EHDebugUI.Instance.PrintMessage(name + "JumpCount: " + r_CurrentDoubleJumpCount, 1f);
             float JumpHorizontalSpeed = RawPlayerInput.X * HorizontalJumpSpeed;
             if (RawPlayerInput.X != 0)
             {

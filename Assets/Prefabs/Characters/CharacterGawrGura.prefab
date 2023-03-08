@@ -254,6 +254,7 @@ MonoBehaviour:
     Damage: 0
     MeterToAdd: 0
     Knockback: {x: 0, y: 0}
+    BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 0, y: 0}
     HitStunFrames: 0
     ShieldStunFrames: 0
@@ -288,7 +289,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b50ddfb6fa72ca4d8858273371d716b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DebugAnimator: 0
+  DebugAnimator: 1
 --- !u!95 &5275201716291962942
 Animator:
   serializedVersion: 5

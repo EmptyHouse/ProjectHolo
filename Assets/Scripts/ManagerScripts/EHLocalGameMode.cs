@@ -349,7 +349,7 @@ public class EHLocalGameMode : EHBaseGameMode
         int MaxPlayerIndex = -1;
         int MaxPlayerHealth = 0;
         int PlayerIndex = 0;
-        foreach (EHPlayerController PlayerController in GameState.PlayerControllers)
+        foreach (EHBaseController PlayerController in GameState.PlayerControllers)
         {
             int PlayerHealth = PlayerController.PossessedCharacter.DamageComponent.Health;
             if (PlayerHealth > MaxPlayerHealth)

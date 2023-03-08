@@ -106,6 +106,9 @@ AnimatorStateTransition:
     m_ConditionEvent: VInput
     m_EventTreshold: 0
   - m_ConditionMode: 1
+    m_ConditionEvent: HitConfirm
+    m_EventTreshold: 0
+  - m_ConditionMode: 1
     m_ConditionEvent: HeavyPress
     m_EventTreshold: 0
   - m_ConditionMode: 1
@@ -1505,16 +1508,19 @@ AnimatorStateMachine:
   m_ChildStateMachines:
   - serializedVersion: 1
     m_StateMachine: {fileID: 5422507814533558526}
-    m_Position: {x: 270, y: -20, z: 0}
+    m_Position: {x: 340, y: 100, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: 8530281481425608474}
-    m_Position: {x: 270, y: -120, z: 0}
+    m_Position: {x: 340, y: 0, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: -612478667214022924}
-    m_Position: {x: 270, y: 80, z: 0}
+    m_Position: {x: 340, y: 200, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: -669761528956905202}
     m_Position: {x: 0, y: -20, z: 0}
+  - serializedVersion: 1
+    m_StateMachine: {fileID: -2377184290395566231}
+    m_Position: {x: 250, y: -220, z: 0}
   m_AnyStateTransitions:
   - {fileID: 8517382357028976565}
   - {fileID: -7149510024597316491}
@@ -1522,10 +1528,10 @@ AnimatorStateMachine:
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
   m_AnyStatePosition: {x: 20, y: -120, z: 0}
-  m_EntryPosition: {x: -180, y: 130, z: 0}
+  m_EntryPosition: {x: 20, y: 100, z: 0}
   m_ExitPosition: {x: 790, y: -100, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
-  m_DefaultState: {fileID: -6106131171897430663}
+  m_DefaultState: {fileID: 4543309290856703713}
 --- !u!1102 &-3583320458421114928
 AnimatorState:
   serializedVersion: 6
@@ -1988,6 +1994,25 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!1107 &-2377184290395566231
+AnimatorStateMachine:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CharacterStances
+  m_ChildStates: []
+  m_ChildStateMachines: []
+  m_AnyStateTransitions: []
+  m_EntryTransitions: []
+  m_StateMachineTransitions: {}
+  m_StateMachineBehaviours: []
+  m_AnyStatePosition: {x: 50, y: 20, z: 0}
+  m_EntryPosition: {x: 50, y: 120, z: 0}
+  m_ExitPosition: {x: 800, y: 120, z: 0}
+  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
+  m_DefaultState: {fileID: 0}
 --- !u!1102 &-2251997913842067155
 AnimatorState:
   serializedVersion: 6
@@ -4848,6 +4873,9 @@ AnimatorStateTransition:
   - m_ConditionMode: 1
     m_ConditionEvent: AnyAttack
     m_EventTreshold: 0
+  - m_ConditionMode: 3
+    m_ConditionEvent: VInput
+    m_EventTreshold: -1
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 7704257971783727229}
   m_Solo: 0

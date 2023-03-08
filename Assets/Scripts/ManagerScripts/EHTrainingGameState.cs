@@ -1,25 +1,74 @@
 using System;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
-public class EHTrainingGameState : EHGameState
+namespace EmptyHouse.Training
 {
-    public override ushort TicksRemaining => UInt16.MaxValue;
-
-    public override void InitializeGameState()
+    public enum EOpponentBlock
     {
-        base.InitializeGameState();
-        SetMatchState(EMatchState.Intro);
-        foreach (EHBaseController Controller in PlayerControllers)
-        {
-            Controller.PlayerState.OnComboCountUpdated += OnComboCountUpdated;
-        }
+        None,
+        BlockAll,
+        BlockRandom,
     }
 
-    private void OnComboCountUpdated(FComboData comboData)
+    public enum EOpponentStanceType
     {
-        if (comboData.ComboCount == 0)
-        foreach (EHBaseController Controller in PlayerControllers)
+        None,
+        Crouching,
+        Jumping,
+        Count,
+    }
+
+    public class EHTrainingGameState : EHGameState
+    {
+        public UnityAction OnTrainingSettingsUpdated;
+        
+        // Training Settings
+        public EOpponentBlock BlockType { get; private set; }
+        public EOpponentStanceType StanceType { get; private set; }
+        
+        public override ushort TicksRemaining => UInt16.MaxValue;
+
+        private void Update()
         {
-            Controller.PossessedCharacter.DamageComponent.ResetHealth();
+            if (Gamepad.current.selectButton.wasPressedThisFrame)
+            {
+                int StanceValue = ((int) StanceType) + 1;
+                StanceValue %= ((int) EOpponentStanceType.Count);
+                UpdateOpponentStanceType((EOpponentStanceType)StanceValue);
+            }
+        }
+
+        public override void InitializeGameState()
+        {
+            base.InitializeGameState();
+            SetMatchState(EMatchState.InMatch);
+            foreach (EHBaseController Controller in PlayerControllers)
+            {
+                Controller.PlayerState.OnComboCountUpdated += OnComboCountUpdated;
+            }
+        }
+
+        private void OnComboCountUpdated(FComboData comboData)
+        {
+            if (comboData.ComboCount == 0)
+            {
+                foreach (EHBaseController Controller in PlayerControllers)
+                {
+                    Controller.PossessedCharacter.DamageComponent.ResetHealth();
+                }
+            }
+        }
+
+        public void UpdateOpponentStanceType(EOpponentStanceType StanceType)
+        {
+            if (this.StanceType == StanceType) return;
+            this.StanceType = StanceType;
+            OnTrainingSettingsUpdated?.Invoke();
         }
     }
 }
+
+

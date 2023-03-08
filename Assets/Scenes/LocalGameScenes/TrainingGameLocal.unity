@@ -237,6 +237,10 @@ PrefabInstance:
       propertyPath: GameConfig.PlayerConfigs.Array.data[1].CharacterId
       value: gura
       objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: GameConfig.PlayerConfigs.Array.data[1].CharacterController
+      value: 
+      objectReference: {fileID: 7954415127048511292, guid: f66e04b6768f0084ebfe110abdfa7d5b, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3698635276042724c9734d4f01dad24a, type: 3}
 --- !u!1001 &1995271013

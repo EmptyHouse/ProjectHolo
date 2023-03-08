@@ -87,7 +87,6 @@ public class EHCharacterInputComponent : EHCharacterComponent
         if (UpdateButtonInputsForAnimator(DeltaButtonInput, true))
         {
             AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_AnyAttack, BufferedInputFrames);
-            EHDebugUI.Instance.PrintMessage("AnyAttackUsed", 1);
         }
     }
 
@@ -196,7 +195,6 @@ public class EHCharacterInputComponent : EHCharacterComponent
         foreach (int Hash in PressedTriggerHash)
         {
             AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(Hash, BufferedInputFrames);
-            EHDebugUI.Instance.PrintMessage("Hash Pressed");
         }
 
         foreach (int Hash in HeldButtonHash)

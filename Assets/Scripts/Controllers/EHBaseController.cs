@@ -1,3 +1,4 @@
+using System;
 using UnityEngine.Events;
 using UnityEngine;
 
@@ -43,9 +44,10 @@ public class EHBaseController : MonoBehaviour, ITickable
     #endregion events
 
     #region override methods
+
     protected virtual void Awake()
     {
-
+        
     }
 
     public virtual void Tick()

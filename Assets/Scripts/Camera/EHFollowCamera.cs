@@ -38,7 +38,7 @@ public class EHFollowCamera : EHSceneComponent
 
     public void Start()
     {
-        foreach (EHPlayerController Character in EHGameInstance.Instance.GameState.PlayerControllers)
+        foreach (EHBaseController Character in EHGameInstance.Instance.GameState.PlayerControllers)
         {
             CachedCharacterList.Add(Character.PossessedCharacter);
         }

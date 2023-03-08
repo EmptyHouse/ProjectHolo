@@ -21,6 +21,7 @@ MonoBehaviour:
         Damage: 300
         MeterToAdd: 25
         Knockback: {x: 3, y: 0}
+        BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 4, y: 5}
         HitStunFrames: 11
         ShieldStunFrames: 12
@@ -35,6 +36,7 @@ MonoBehaviour:
         Damage: 500
         MeterToAdd: 25
         Knockback: {x: 2.5, y: 0}
+        BlockedKnockback: {x: 2.5, y: 0}
         InAirKnockback: {x: 3, y: 5}
         HitStunFrames: 20
         ShieldStunFrames: 0
@@ -49,24 +51,11 @@ MonoBehaviour:
         Damage: 700
         MeterToAdd: 25
         Knockback: {x: 1.2, y: 0}
+        BlockedKnockback: {x: 1.2, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 25
         ShieldStunFrames: 0
         HitFreezeFrames: 15
-        AttackType: 0
-        AttackHeight: 0
-  - Id: Gura_SAtkSpecial_End
-    AttackClip: {fileID: 7400000, guid: ed8f454a0c4bdac4b82d8230e288e7fd, type: 2}
-    HitDataList:
-    - NormalizeTimeForHit: 0
-      HitData:
-        Damage: 1100
-        MeterToAdd: 25
-        Knockback: {x: 5, y: 0}
-        InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 35
-        ShieldStunFrames: 20
-        HitFreezeFrames: 3
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_AAtkLight
@@ -77,6 +66,7 @@ MonoBehaviour:
         Damage: 250
         MeterToAdd: 25
         Knockback: {x: 1.4, y: 0}
+        BlockedKnockback: {x: 1.4, y: 0}
         InAirKnockback: {x: 1.4, y: 12}
         HitStunFrames: 15
         ShieldStunFrames: 15
@@ -91,6 +81,7 @@ MonoBehaviour:
         Damage: 120
         MeterToAdd: 25
         Knockback: {x: -0.75, y: 0}
+        BlockedKnockback: {x: -0.75, y: 0}
         InAirKnockback: {x: -1, y: 2.5}
         HitStunFrames: 10
         ShieldStunFrames: 0
@@ -102,6 +93,7 @@ MonoBehaviour:
         Damage: 240
         MeterToAdd: 0
         Knockback: {x: 5, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 5, y: 20}
         HitStunFrames: 20
         ShieldStunFrames: 0
@@ -116,8 +108,9 @@ MonoBehaviour:
         Damage: 1600
         MeterToAdd: 25
         Knockback: {x: 7, y: 0}
-        InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 60
+        BlockedKnockback: {x: 6, y: 0}
+        InAirKnockback: {x: 7, y: 0}
+        HitStunFrames: 30
         ShieldStunFrames: 0
         HitFreezeFrames: 0
         AttackType: 0
@@ -130,6 +123,7 @@ MonoBehaviour:
         Damage: 150
         MeterToAdd: 25
         Knockback: {x: 3.5, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 20
         ShieldStunFrames: 10
@@ -144,6 +138,7 @@ MonoBehaviour:
         Damage: 1150
         MeterToAdd: 25
         Knockback: {x: 3, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 3, y: 30}
         HitStunFrames: 35
         ShieldStunFrames: 30
@@ -158,6 +153,7 @@ MonoBehaviour:
         Damage: 150
         MeterToAdd: 25
         Knockback: {x: -1, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 12
         ShieldStunFrames: 0
@@ -169,6 +165,7 @@ MonoBehaviour:
         Damage: 500
         MeterToAdd: 25
         Knockback: {x: 2, y: 30}
+        BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 2, y: 25}
         HitStunFrames: 25
         ShieldStunFrames: 0
@@ -183,6 +180,7 @@ MonoBehaviour:
         Damage: 0
         MeterToAdd: 0
         Knockback: {x: 0, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 120
         ShieldStunFrames: 0
@@ -197,6 +195,7 @@ MonoBehaviour:
         Damage: 1600
         MeterToAdd: 0
         Knockback: {x: 7, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 60
         ShieldStunFrames: 0
