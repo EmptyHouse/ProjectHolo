@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Gura_CHit
+  m_Name: Gura_HitC
   serializedVersion: 6
   m_Legacy: 0
   m_Compressed: 0
@@ -20,11 +20,11 @@ AnimationClip:
   m_PPtrCurves:
   - curve:
     - time: 0
-      value: {fileID: -2055863988, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
+      value: {fileID: 1599112636, guid: 7d48a45b568353942bdd14470ba44ac3, type: 3}
     - time: 0.016666668
-      value: {fileID: -1117383012, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
-    - time: 0.05
-      value: {fileID: -1117383012, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
+      value: {fileID: 1977753760, guid: 7d48a45b568353942bdd14470ba44ac3, type: 3}
+    - time: 0.033333335
+      value: {fileID: 1977753760, guid: 7d48a45b568353942bdd14470ba44ac3, type: 3}
     attribute: m_Sprite
     path: Sprite
     classID: 212
@@ -44,15 +44,15 @@ AnimationClip:
       customType: 23
       isPPtrCurve: 1
     pptrCurveMapping:
-    - {fileID: -2055863988, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
-    - {fileID: -1117383012, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
-    - {fileID: -1117383012, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
+    - {fileID: 1599112636, guid: 7d48a45b568353942bdd14470ba44ac3, type: 3}
+    - {fileID: 1977753760, guid: 7d48a45b568353942bdd14470ba44ac3, type: 3}
+    - {fileID: 1977753760, guid: 7d48a45b568353942bdd14470ba44ac3, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.06666667
+    m_StopTime: 0.050000004
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

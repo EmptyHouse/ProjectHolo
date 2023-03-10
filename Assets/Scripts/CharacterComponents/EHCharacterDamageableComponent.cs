@@ -78,12 +78,14 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         float KnockbackSign = Mathf.Sign(GetActorPosition().X - AttackSource.GetActorPosition().X);
         EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
         HitstunEffect.FramesRemainingForHitstun = HitStunFrames;
+        HitstunEffect.HitData = HitData;
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
         bool IsInAir = CachedCharacter.MovementComponent.IsInAir;
         
         Vector2 KnockbackVel = IsInAir ? HitData.InAirKnockback : HitData.Knockback;
         KnockbackEffect.KnockbackVelocity = new FVector2(KnockbackSign * KnockbackVel.x, KnockbackVel.y);
         KnockbackEffect.SetDurationFrames(HitStunFrames);
+        AssociatedActor.ActorPhysics.Velocity = KnockbackVel;
         
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
         CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);

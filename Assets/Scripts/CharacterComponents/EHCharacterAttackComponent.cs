@@ -36,7 +36,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
         {
             EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
             KnockbackEffect.KnockbackVelocity = new FVector2(Mathf.Sign(-GetActorLocalScale().X) * CharacterHitData.Knockback.x, 
-                CachedCharacter.CharacterPhysics.Velocity.Y);
+                CachedCharacter.ActorPhysics.Velocity.Y);
             KnockbackEffect.SetDurationFrames(CharacterHitData.HitStunFrames + CharacterHitData.HitFreezeFrames);
             CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         }

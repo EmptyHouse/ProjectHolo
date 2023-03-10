@@ -1,14 +1,16 @@
 using System;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using UnityEngine;
 
 [Serializable]
 public class EHHitstunEffect : EHEffect
 {
     private readonly int Anim_Hitstun = Animator.StringToHash("HitStun");
-
+    private readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
     private readonly int Anim_WasHit = Animator.StringToHash("WasHit");
     // Serialize
     public int FramesRemainingForHitstun;
+    public FHitData HitData;
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
     {
@@ -22,6 +24,10 @@ public class EHHitstunEffect : EHEffect
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
         AssociatedActor?.CharacterAnimator?.SetTrigger(Anim_WasHit);
         AssociatedActor?.CharacterAnimator?.SetBool(Anim_Hitstun, true);
+        if (HitData.AttackType == EAttackType.Launcher && AssociatedActor.ActorPhysics != null)
+        {
+            AssociatedActor?.CharacterAnimator.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);
+        }
         AssociatedActor?.CharacterAnimator.UpdateAnimatorZeroTime();
         readyToRemove = false;
     }

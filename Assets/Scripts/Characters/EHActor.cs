@@ -24,6 +24,7 @@ public class EHActor : EHSceneComponent
     public float ActorDeltaTime => EHTime.DeltaTime * r_ActorTimeScale;
 
     public EHAnimator CharacterAnimator { get; private set; }
+    public EHPhysics2D ActorPhysics { get; private set; }
     public EHEffectManagerComponent EffectManagerComponent { get; private set; }
     public SpriteRenderer SpriteComponent { get; private set; }
 
@@ -36,6 +37,8 @@ public class EHActor : EHSceneComponent
         CharacterAnimator = GetComponent<EHAnimator>();
         EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
         SpriteComponent = GetComponentInChildren<SpriteRenderer>();
+        ActorPhysics = GetComponent<EHPhysics2D>();
+
         actorState = (ActorState)InitializeActorStateHolder();
         r_Position = transform.position;
         r_Scale = transform.localScale;

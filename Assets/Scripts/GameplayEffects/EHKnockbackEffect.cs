@@ -18,7 +18,7 @@ public class EHKnockbackEffect : EHEffect
     {
         base.OnBeginEffect();
         EHPlayableCharacter Actor = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
-        Actor.CharacterPhysics.Velocity = KnockbackVelocity;
+        Actor.ActorPhysics.Velocity = KnockbackVelocity;
         Actor.MovementComponent.AnimIgnoreMovementUpdate = true;
     }
 
@@ -33,8 +33,8 @@ public class EHKnockbackEffect : EHEffect
     {
         base.TickEffect();
         EHPlayableCharacter Actor = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
-        FVector2 UpdatedVelocity = Actor.CharacterPhysics.Velocity;
+        FVector2 UpdatedVelocity = Actor.ActorPhysics.Velocity;
         UpdatedVelocity.X = KnockbackVelocity.X;
-        Actor.CharacterPhysics.Velocity = UpdatedVelocity;
+        Actor.ActorPhysics.Velocity = UpdatedVelocity;
     }
 }

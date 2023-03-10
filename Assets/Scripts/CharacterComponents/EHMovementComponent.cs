@@ -108,7 +108,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         #region monobehaviour methods
         private void Start()
         {
-            CachedPhysics = AssociatedCharacter.CharacterPhysics;
+            CachedPhysics = AssociatedCharacter.ActorPhysics;
             SetIsFacingLeft(r_IsFacingLeft, true);
         }
 
@@ -144,7 +144,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             {
                 UpdateMovement();
             }
-            EHDebugUI.Instance.PrintMessage("VInput: " + PlayerInput.Y);
+            AssociatedCharacter.CharacterAnimator.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
         }
 
         MonoBehaviour ITickable.BaseBehaviour => this;
@@ -168,7 +168,6 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                 XVelocity = Mathf.MoveTowards(XVelocity, GetGoalSpeedFromMovementState() * AnimHorizontalSpeed * (r_IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
                 CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
             }
-            AssociatedCharacter.CharacterAnimator.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
         }
 
         private void SetPlayerInput()
@@ -188,7 +187,6 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             if (PlayerInput.Y > 0 && CanDoubleJump())
             {
                 AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(Anim_Jump, EHCharacterInputComponent.BufferedInputFrames);
-                EHDebugUI.Instance.PrintMessage("I was called: " + name, 1);
             }
         }
 
@@ -196,7 +194,6 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         public void OnJump()
         {
             if (IsInAir) ++r_CurrentDoubleJumpCount;
-            EHDebugUI.Instance.PrintMessage(name + "JumpCount: " + r_CurrentDoubleJumpCount, 1f);
             float JumpHorizontalSpeed = RawPlayerInput.X * HorizontalJumpSpeed;
             if (RawPlayerInput.X != 0)
             {

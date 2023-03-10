@@ -33,7 +33,7 @@ namespace EmptyHouse.Training
 
         private void Update()
         {
-            if (Gamepad.current.selectButton.wasPressedThisFrame)
+            if (Gamepad.current.leftShoulder.wasPressedThisFrame)
             {
                 int StanceValue = ((int) StanceType) + 1;
                 StanceValue %= ((int) EOpponentStanceType.Count);

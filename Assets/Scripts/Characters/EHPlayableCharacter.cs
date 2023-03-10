@@ -34,7 +34,6 @@ public class EHPlayableCharacter : EHActor, ITickable
     [SerializeField]
     private string CharacterId;
     public EHBaseController CharacterController { get; private set; }
-    public EHPhysics2D CharacterPhysics { get; private set; }
     public EHBoxCollider2D BoxCollider2D { get; private set; }
     public EHCharacterAttackComponent AttackComponent { get; private set; }
     public EHCharacterDamageableComponent DamageComponent { get; private set; }
@@ -52,7 +51,6 @@ public class EHPlayableCharacter : EHActor, ITickable
     protected override void Awake()
     {
         base.Awake();
-        CharacterPhysics = GetComponent<EHPhysics2D>();
         BoxCollider2D = GetComponent<EHBoxCollider2D>();
         AttackComponent = GetComponent<EHCharacterAttackComponent>();
         DamageComponent = GetComponent<EHCharacterDamageableComponent>();
@@ -175,7 +173,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     public void ResetPlayerCharacter()
     {
         CharacterAnimator.ResetToIdle();
-        CharacterPhysics.Velocity = Vector2.zero;
+        ActorPhysics.Velocity = Vector2.zero;
         DamageComponent.ResetDamageComponent();
     }
 }
