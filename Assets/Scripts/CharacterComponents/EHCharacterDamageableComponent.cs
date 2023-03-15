@@ -56,11 +56,6 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     {
         OnCharacterWasHit?.Invoke(HitData);
         // AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
-        EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
-        HitFreeze.FramesRemainingForHitFreeze = HitData.HitFreezeFrames;
-        HitFreeze.ShakeCharacter = true;
-        
-        CachedCharacter.EffectManagerComponent.ApplyEffect(HitFreeze);
 
         // Apply hitstun
         HitFromLeft = AttackSource.GetActorPosition().X - GetActorPosition().X < 0;
@@ -71,6 +66,10 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             WasBlocking = ((HitFromLeft ? -1 : 1) * InputDirection.X) < 0;
             WasBlocking = WasBlocking && (HitData.AttackHeight != EAttackHeight.Low || InputDirection.Y < 0);
         }
+        
+        EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
+        HitFreeze.FramesRemainingForHitFreeze = HitData.HitFreezeFrames;
+        HitFreeze.ShakeCharacter = !WasBlocking;
 
         if (!WasBlocking)
         {
@@ -96,6 +95,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         KnockbackEffect.SetDurationFrames(HitStunFrames);
         AssociatedActor.ActorPhysics.Velocity = KnockbackVel;
         
+        CachedCharacter.EffectManagerComponent.ApplyEffect(HitFreeze);
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
         CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         return WasBlocking;

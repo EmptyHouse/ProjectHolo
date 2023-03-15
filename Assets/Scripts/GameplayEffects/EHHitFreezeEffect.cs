@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class EHHitFreezeEffect : EHEffect
 {
-    public int FramesRemainingForHitFreeze;
-    public bool ShakeCharacter;
-    private const float OffsetCharacterShake = .1f;
+    public int FramesRemainingForHitFreeze = 0;
+    public bool ShakeCharacter = false;
+    private const float OffsetCharacterShake = .08f;
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
     {
