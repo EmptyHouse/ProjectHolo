@@ -171,6 +171,20 @@ public class EHBaseController : MonoBehaviour, ITickable
     {
         return EHGameInstance.Instance.GameState.GetOpponentController(this);
     }
+
+    public bool WasInputPressedWithinFrames(EButtonInput ButtonInput, int FramesAhead)
+    {
+        EButtonInput Input = GetButtonInputAtFrame(CurrentFrame-1);
+        if ((Input & ButtonInput) != 0) return false;
+        
+        for (int i = 0; i < FramesAhead; ++i)
+        {
+            Input = GetButtonInputAtFrame(CurrentFrame + i);
+            if ((Input & ButtonInput) != 0) return true;
+        }
+        
+        return false;
+    }
 }
 [System.Serializable]
 public struct FButtonNetworkData

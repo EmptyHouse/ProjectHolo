@@ -33,6 +33,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private static readonly int Anim_SpecialAttackPress = Animator.StringToHash("SpecialPress");
     private static readonly int Anim_SpecialAttack = Animator.StringToHash("Special");
     private static readonly int Anim_SpecialAttackRelease = Animator.StringToHash("SpecialRelease");
+    private static readonly int Anim_GrabInputPress = Animator.StringToHash("Grab");
     private static readonly int Anim_AnyAttack = Animator.StringToHash("AnyAttack");// Event used to indicate any attack has occurred. Should help with organization in our station machine
     private static readonly int Anim_QCF = Animator.StringToHash("QCF");// Quarter Circle Forward
     private static readonly int Anim_QCB = Animator.StringToHash("QCB");// Quarter Circle Back
@@ -171,6 +172,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
             PressedTriggerHash.Add(PressedEvent ? Anim_LightAttackPress : Anim_LightAttackRelease);
             HeldButtonHash.Add(Anim_LightAttack);
             OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Light);
+            OnLightButtonPressed();
         }
         if ((ButtonInput & EHBaseController.EButtonInput.Medium) != EHBaseController.EButtonInput.None)
         {
@@ -210,10 +212,22 @@ public class EHCharacterInputComponent : EHCharacterComponent
     #region override button events
     protected virtual void OnSpecialButtonPressed()
     {
+        // Check for grab input
+        if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Light,
+                EHBaseController.InputButtonDelay))
+        {
+            AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_GrabInputPress, BufferedInputFrames);
+        }
     }
 
     protected virtual void OnLightButtonPressed()
     {
+        // Check for grab input
+        if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Special, 
+                EHBaseController.InputButtonDelay))
+        {
+            AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_GrabInputPress, BufferedInputFrames);
+        }
     }
 
     protected virtual void OnMediumButtonPressed()
@@ -226,6 +240,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
     protected virtual void OnSpecialButtonReleased()
     {
+        
     }
 
     #endregion override button events
