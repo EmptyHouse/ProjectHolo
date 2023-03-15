@@ -40,12 +40,6 @@ public class EHCharacterAttackComponent : EHAttackComponent
             KnockbackEffect.SetDurationFrames(CharacterHitData.HitStunFrames + CharacterHitData.HitFreezeFrames);
             CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         }
-
-        if (!WasHit)
-        {
-            CachedCharacter.CharacterController.PlayerState.IncrementComboCount(CharacterHitData.Damage);
-            CachedCharacter.CharacterController.PlayerState.IncrementMeter(CharacterHitData.MeterToAdd);
-        }
         // apply hitstun
 
 

@@ -14,6 +14,7 @@ public class EHHitstunEffect : EHEffect
     public int FramesRemainingForHitstun;
     public EHCharacterDamageableComponent.EHitStunType HitStunType;
     public FHitData HitData;
+    public bool WasBlocked;
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
     {
@@ -34,6 +35,17 @@ public class EHHitstunEffect : EHEffect
         }
         AssociatedActor?.CharacterAnimator.UpdateAnimatorZeroTime();
         readyToRemove = false;
+        EHPlayableCharacter AssociatedCharacter = (EHPlayableCharacter) AssociatedActor;
+        if (!WasBlocked)
+        {
+            EHBaseController OpponentController =
+                EHGameInstance.Instance.GameState.GetOpponentController(AssociatedCharacter.CharacterController);
+            if (OpponentController != null)
+            {
+                OpponentController.PlayerState.IncrementComboCount(HitData.Damage);
+                OpponentController.PlayerState.IncrementMeter(HitData.MeterToAdd);
+            }
+        }
     }
 
     public override void TickEffect()
