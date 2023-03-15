@@ -4,13 +4,13 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-namespace EmptyHouse.Training
+namespace EmptyHouseGames.Training
 {
     public enum EOpponentBlock
     {
         None,
         BlockAll,
-        BlockRandom,
+        Count,
     }
 
     public enum EOpponentStanceType
@@ -33,11 +33,18 @@ namespace EmptyHouse.Training
 
         private void Update()
         {
-            if (Gamepad.current.leftShoulder.wasPressedThisFrame)
+            if (Gamepad.current.leftShoulder.wasPressedThisFrame || Keyboard.current.sKey.wasPressedThisFrame)
             {
                 int StanceValue = ((int) StanceType) + 1;
                 StanceValue %= ((int) EOpponentStanceType.Count);
                 UpdateOpponentStanceType((EOpponentStanceType)StanceValue);
+            }
+
+            if (Gamepad.current.rightShoulder.wasPressedThisFrame || Keyboard.current.bKey.wasPressedThisFrame)
+            {
+                int BlockValue = ((int) BlockType) + 1;
+                BlockValue %= ((int) EOpponentBlock.Count);
+                UpdateBlockingType((EOpponentBlock)BlockValue);
             }
         }
 
@@ -66,6 +73,17 @@ namespace EmptyHouse.Training
         {
             if (this.StanceType == StanceType) return;
             this.StanceType = StanceType;
+            OnTrainingSettingsUpdated?.Invoke();
+        }
+
+        public void UpdateBlockingType(EOpponentBlock BlockType)
+        {
+            if (this.BlockType == BlockType)
+            {
+                return;
+            }
+            EHDebugUI.Instance.PrintMessage("BlockType Set: " + BlockType.ToString(), 2f);
+            this.BlockType = BlockType;
             OnTrainingSettingsUpdated?.Invoke();
         }
     }

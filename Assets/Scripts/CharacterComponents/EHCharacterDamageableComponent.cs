@@ -1,18 +1,19 @@
 using System;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.Events;
 using Steamworks.Data;
 
 public class EHCharacterDamageableComponent : EHDamageableComponent
 {
+    public UnityAction<FHitData> OnCharacterWasHit;
+    
     public enum EHitStunType
     {
         None,
         HitStun,
         ShieldStun,
     }
-
-    private readonly int AnimHitType = Animator.StringToHash("HitType");
 
     public class EHCharacterDamageableState : EHDamageableState
     {
@@ -53,8 +54,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     #region override functions
     public override bool TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
     {
-        base.TakeDamage(AttackSource, HitData);
-        
+        OnCharacterWasHit?.Invoke(HitData);
         // AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
         EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
         HitFreeze.FramesRemainingForHitFreeze = HitData.HitFreezeFrames;
@@ -67,8 +67,16 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         bool WasBlocking = false;
         if (AnimCanBlock)
         {
-            WasBlocking = ((HitFromLeft ? -1 : 1) * InputComponent.GetInputDirection().X) < 0;
+            FVector2Int InputDirection = InputComponent.GetInputDirection();
+            WasBlocking = ((HitFromLeft ? -1 : 1) * InputDirection.X) < 0;
+            WasBlocking = WasBlocking && (HitData.AttackHeight != EAttackHeight.Low || InputDirection.Y < 0);
         }
+
+        if (!WasBlocking)
+        {
+            base.TakeDamage(AttackSource, HitData);
+        }
+
         // NOTE: We may want draw order to be in the PlayableCharacter instead
         CharacterAnimator.SetDrawOrder(EDrawLayer.BottomCharacter);
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
@@ -79,6 +87,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
         HitstunEffect.FramesRemainingForHitstun = HitStunFrames;
         HitstunEffect.HitData = HitData;
+        HitstunEffect.HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
         bool IsInAir = CachedCharacter.MovementComponent.IsInAir;
         
@@ -89,7 +98,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
         CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
-        return true;
+        return WasBlocking;
     }
 
     protected override EHDamageableState InitializeDamageableState()

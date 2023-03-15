@@ -106,6 +106,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     {
         this.CharacterController = CharacterController;
         CharacterController.PossessedCharacter = this;
+        CharacterController.OnCharacterWasPossessed();;
     }
     
     /**

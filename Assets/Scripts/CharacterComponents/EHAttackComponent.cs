@@ -31,7 +31,7 @@ public class EHAttackComponent : EHActorComponent
     {
         base.Awake();
         HitboxComponent = GetComponent<EHHitboxComponent>();
-        HitboxComponent.OnHitboxEntered += OnAttack;
+        HitboxComponent.OnHitboxEntered += OnHitboxEntered;
         CharacterAnimator = GetComponent<EHAnimator>();
     }
     #endregion monobehaiour methods
@@ -53,13 +53,18 @@ public class EHAttackComponent : EHActorComponent
     {
         CachedAttackTable = AttackTable;
     }
-    
-    protected virtual void OnAttack(EHHitbox Hitbox, EHHitbox OtherHitbox)
+
+    private void OnHitboxEntered(EHHitbox Hitbox, EHHitbox OtherHitbox)
+    {
+        OnAttack(Hitbox, OtherHitbox);
+    }
+
+    protected virtual bool OnAttack(EHHitbox Hitbox, EHHitbox OtherHitbox)
     {
         EHHitboxComponent OtherHitboxComponent = OtherHitbox.CachedHitboxComponent;
-        if (!OtherHitboxComponent.DamageableComponent) return;
+        if (!OtherHitboxComponent.DamageableComponent) return false;
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
-        ApplyDamageToOpponent(OtherHitboxComponent.DamageableComponent, CharacterHitData);
+        bool WasBlocked = ApplyDamageToOpponent(OtherHitboxComponent.DamageableComponent, CharacterHitData);
         EHEffectManagerComponent EffectManager = AssociatedActor.EffectManagerComponent;
         EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
         HitFreeze.FramesRemainingForHitFreeze = CharacterHitData.HitFreezeFrames;
@@ -68,12 +73,13 @@ public class EHAttackComponent : EHActorComponent
         FVector2 HitPosition = Hitbox.GetOverlappingPoint(OtherHitbox);
         EHHitFX PrefabHitFX = CachedAttackTable != null ? CachedAttackTable.HitConfirmFX : DefaultHitFX;
         EHHitFX hitFX = AssociatedActor.SpawnActor(PrefabHitFX, HitPosition);
-        hitFX?.StartHitFX(EHitFXType.HitConfirm);
+        hitFX?.StartHitFX(WasBlocked ? EHitFXType.HitBlocked : EHitFXType.HitConfirm);
 
+        return !WasBlocked;
     }
 
-    public virtual void ApplyDamageToOpponent(EHDamageableComponent DamageComponent, FHitData CharacterHitData)
+    public virtual bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, FHitData CharacterHitData)
     {
-        DamageComponent.TakeDamage(this, CharacterHitData);
+        return DamageComponent.TakeDamage(this, CharacterHitData);
     }
 }

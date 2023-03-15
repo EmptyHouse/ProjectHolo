@@ -63,7 +63,12 @@ public class EHBaseController : MonoBehaviour, ITickable
     /// </summary>
     public void TickInput()
     {
-        AssignButtonInputAtFrame(CurrentFrame, GetCurrentInputState());
+        AssignTrueButtonInputAtFrame(CurrentFrame, GetCurrentInputState());
+    }
+
+    public virtual void OnCharacterWasPossessed()
+    {
+        
     }
 
     protected virtual void UpdateControllerState()
@@ -88,6 +93,11 @@ public class EHBaseController : MonoBehaviour, ITickable
         return InputHistory[EHMath.Mod(GameFrame, InputHistorySize)];
     }
 
+    public void AssignButtonInputAtFrame(int GameFrame, EButtonInput ButtonInput)
+    {
+        InputHistory[EHMath.Mod(GameFrame, InputHistory.Length)] = ButtonInput;
+    }
+
     protected virtual EButtonInput GetCurrentInputState()
     {
         // By default, the base controller will add the 
@@ -104,7 +114,7 @@ public class EHBaseController : MonoBehaviour, ITickable
         return InputHistory[GameFrame + InputButtonDelay];
     }
 
-    public void AssignButtonInputAtFrame(int GameFrame, EButtonInput ButtonInput)
+    public void AssignTrueButtonInputAtFrame(int GameFrame, EButtonInput ButtonInput)
     {
         InputHistory[EHMath.Mod(GameFrame + InputButtonDelay, InputHistory.Length)] = ButtonInput;
     }
@@ -155,6 +165,11 @@ public class EHBaseController : MonoBehaviour, ITickable
     public void ResetController()
     {
         InputHistory = new EButtonInput[InputHistorySize];// this should be saved in the future when we change rounds...
+    }
+
+    public EHBaseController GetOpponentController()
+    {
+        return EHGameInstance.Instance.GameState.GetOpponentController(this);
     }
 }
 [System.Serializable]

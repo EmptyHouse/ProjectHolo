@@ -37,6 +37,8 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private static readonly int Anim_QCF = Animator.StringToHash("QCF");// Quarter Circle Forward
     private static readonly int Anim_QCB = Animator.StringToHash("QCB");// Quarter Circle Back
     private static readonly int Anim_DoubleD = Animator.StringToHash("DoubleD");// Double Tap Down
+    private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
+
 
     #region const directional inputs
     private readonly EDirectionalInput[] Input_DoubleF = { EDirectionalInput.Forward, EDirectionalInput.Neutral, EDirectionalInput.Forward };
@@ -81,7 +83,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     }
     #endregion monobehaviour methods
 
-    private void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
+    public void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
         CheckDirectionalInputs(DeltaButtonInput);
         if (UpdateButtonInputsForAnimator(DeltaButtonInput, true))
@@ -90,7 +92,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         }
     }
 
-    private void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
+    public void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
         CheckDirectionalInputs(DeltaButtonInput);
         UpdateButtonInputsForAnimator(DeltaButtonInput, false);
@@ -201,6 +203,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         {
             AssociatedActor.CharacterAnimator.SetBool(Hash, PressedEvent);
         }
+        AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, GetInputDirection().Y);
 
         return HeldButtonHash.Count > 0;
     }

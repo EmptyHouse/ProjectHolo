@@ -656,8 +656,8 @@ MonoBehaviour:
   - {fileID: 1586200198201519509}
   - {fileID: 3531408100397748780}
   LevelToLoad:
-    m_SceneAsset: {fileID: 102900000, guid: 683f18f1b58dfb4409da3dd36604d251, type: 3}
-    m_SceneName: BaseGameLocal
+    m_SceneAsset: {fileID: 102900000, guid: 7a07f2b8c24580c4f9fa1d3e3749ab91, type: 3}
+    m_SceneName: TrainingGameLocal
   OnBackLevelToLoad:
     m_SceneAsset: {fileID: 102900000, guid: f33f0a1d02697d54b9296728e5fe9822, type: 3}
     m_SceneName: MainMenuScene

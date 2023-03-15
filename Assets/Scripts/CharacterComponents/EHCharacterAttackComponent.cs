@@ -21,9 +21,9 @@ public class EHCharacterAttackComponent : EHAttackComponent
 
 
     #region override methods
-    protected override void OnAttack(EHHitbox OurHitbox, EHHitbox OtherHurtbox)
+    protected override bool OnAttack(EHHitbox OurHitbox, EHHitbox OtherHurtbox)
     {
-        base.OnAttack(OurHitbox, OtherHurtbox);
+        bool WasHit = base.OnAttack(OurHitbox, OtherHurtbox);
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
         CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
@@ -40,8 +40,12 @@ public class EHCharacterAttackComponent : EHAttackComponent
             KnockbackEffect.SetDurationFrames(CharacterHitData.HitStunFrames + CharacterHitData.HitFreezeFrames);
             CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         }
-        CachedCharacter.CharacterController.PlayerState.IncrementComboCount(CharacterHitData.Damage);
-        CachedCharacter.CharacterController.PlayerState.IncrementMeter(CharacterHitData.MeterToAdd);
+
+        if (!WasHit)
+        {
+            CachedCharacter.CharacterController.PlayerState.IncrementComboCount(CharacterHitData.Damage);
+            CachedCharacter.CharacterController.PlayerState.IncrementMeter(CharacterHitData.MeterToAdd);
+        }
         // apply hitstun
 
 
@@ -52,6 +56,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
         //         GrabSuccess(EnemyDamageComponent);
         //     }
         // }
+        return WasHit;
     }
     #endregion override methods
     

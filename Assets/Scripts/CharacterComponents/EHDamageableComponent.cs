@@ -59,7 +59,7 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
             Health = 0;
             OnDeadEvent?.Invoke();
         }
-        return true;
+        return false;
     }
 
     protected virtual EHDamageableState InitializeDamageableState()

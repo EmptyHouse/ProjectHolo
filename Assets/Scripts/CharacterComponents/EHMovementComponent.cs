@@ -35,7 +35,6 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         #region const values
         // Animator controller values
         private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
-        private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
         private readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
         private readonly int Anim_Jump = Animator.StringToHash("Jump");
         private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
@@ -183,7 +182,6 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             if (PlayerInput.Y == RawPlayerInput.Y) return;
             
             PlayerInput.Y = RawPlayerInput.Y;
-            AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, PlayerInput.Y);
             if (PlayerInput.Y > 0 && CanDoubleJump())
             {
                 AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(Anim_Jump, EHCharacterInputComponent.BufferedInputFrames);

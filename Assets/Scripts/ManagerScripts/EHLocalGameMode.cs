@@ -204,11 +204,12 @@ public class EHLocalGameMode : EHBaseGameMode
     /// 
     /// </summary>
     /// <param name="gameConfig"></param>
-    private void LoadFromMatchConfig(EHMatchConfig gameConfig, FWorldSettings WorldSettings)
+    protected virtual void LoadFromMatchConfig(EHMatchConfig gameConfig, FWorldSettings WorldSettings)
     {
         GameWorldSettings = FindObjectOfType<EHGameWorld>();
         EHSpawnPoint[] SpawnPoints = GameWorldSettings.CharacterSpawnPoints;
         EHCameraSpawnPoint CameraSpawnPoint = GameWorldSettings.CameraSpawnPoint;
+        
         int index = 0;
         foreach (FPlayerMatchConfig PlayerConfig in gameConfig.PlayerConfigs)
         {

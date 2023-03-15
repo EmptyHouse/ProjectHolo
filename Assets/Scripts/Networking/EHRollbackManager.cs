@@ -55,13 +55,13 @@ namespace EmptyHouseGames.ProjectHolo.Network
             for (int i = 0; i < Inputs.Length; ++i)
             {
                 EHBaseController.EButtonInput ButtonInput = Controller.GetTrueButtonInputAtFrame(StartFrame + i);
-                Controller.AssignButtonInputAtFrame(StartFrame + i, (EHBaseController.EButtonInput)Inputs[i]);
+                Controller.AssignTrueButtonInputAtFrame(StartFrame + i, (EHBaseController.EButtonInput)Inputs[i]);
             }
             EHNetworkedGameMode GameMode = (EHNetworkedGameMode)EHGameInstance.Instance.GameMode;
             int CurrentGameFrame = EHGameInstance.Instance.GameState.CurrentFrame;
             for (int i = EndFrame + 1; i <= CurrentGameFrame+1; ++i)
             {
-                Controller.AssignButtonInputAtFrame(i, Controller.GetTrueButtonInputAtFrame(i - 1));// Assign all inputs up to the game's current frame to be the last known input
+                Controller.AssignTrueButtonInputAtFrame(i, Controller.GetTrueButtonInputAtFrame(i - 1));// Assign all inputs up to the game's current frame to be the last known input
             }
             
             // if our rollback frame plus input buffer is greater than the current frame we do not need to rollback

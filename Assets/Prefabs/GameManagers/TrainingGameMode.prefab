@@ -27,6 +27,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -56,3 +57,14 @@ MonoBehaviour:
       CharacterId: labrys
       ColorPalette: 0
     MatchRandomSeed: 0
+  PregameFrameCount: 300
+  IntroFrameCount: 90
+  RoundStartFrameCount: 60
+  EndRoundFrameCount: 60
+  EndRoundTransitionFrameCount: 60
+  EndMatchFrameCount: 120
+  EndMatchTransitionFrameCount: 180
+  CharacterSelectReturnToScene:
+    m_SceneAsset: {fileID: 102900000, guid: d52e4f4c4b1889c46a91c1c5510b7816, type: 3}
+    m_SceneName: CharacterSelectScreen
+  TrainingController: {fileID: 7954415127048511292, guid: f66e04b6768f0084ebfe110abdfa7d5b, type: 3}

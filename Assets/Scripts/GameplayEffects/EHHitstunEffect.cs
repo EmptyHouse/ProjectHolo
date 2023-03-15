@@ -5,11 +5,14 @@ using UnityEngine;
 [Serializable]
 public class EHHitstunEffect : EHEffect
 {
-    private readonly int Anim_Hitstun = Animator.StringToHash("HitStun");
-    private readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
-    private readonly int Anim_WasHit = Animator.StringToHash("WasHit");
+    private static readonly int Anim_Hitstun = Animator.StringToHash("HitStun");
+    private static readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
+    private static readonly int Anim_WasHit = Animator.StringToHash("WasHit");
+    private static readonly int Anim_HitStunType = Animator.StringToHash("HitType");
+    
     // Serialize
     public int FramesRemainingForHitstun;
+    public EHCharacterDamageableComponent.EHitStunType HitStunType;
     public FHitData HitData;
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
@@ -22,6 +25,7 @@ public class EHHitstunEffect : EHEffect
     {
         base.OnBeginEffect();
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
+        AssociatedActor?.CharacterAnimator.SetInteger(Anim_HitStunType, (int) HitStunType);
         AssociatedActor?.CharacterAnimator?.SetTrigger(Anim_WasHit);
         AssociatedActor?.CharacterAnimator?.SetBool(Anim_Hitstun, true);
         if (HitData.AttackType == EAttackType.Launcher && AssociatedActor.ActorPhysics != null)
