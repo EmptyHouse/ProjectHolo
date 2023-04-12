@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 4629600454363217580}
   - component: {fileID: 5275201716291962942}
   - component: {fileID: 5913226922918960416}
+  - component: {fileID: 2861260852726824295}
   m_Layer: 0
   m_Name: CharacterIna
   m_TagString: Untagged
@@ -234,6 +235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6972fb4c25c1d0945af0f1536f1bed5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IgnoreFriendlyOwner: 0
 --- !u!114 &5128253847418879992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -246,9 +248,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0e803ac38d2b6b45b59e224a02b5e71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  DefaultHitFX: {fileID: 0}
   DefaultHitData:
     Damage: 0
+    MeterToAdd: 0
     Knockback: {x: 0, y: 0}
+    BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 0, y: 0}
     HitStunFrames: 0
     ShieldStunFrames: 0
@@ -286,7 +291,7 @@ MonoBehaviour:
   DebugAnimator: 0
 --- !u!95 &5275201716291962942
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -303,7 +308,7 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
 --- !u!114 &5913226922918960416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,6 +321,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: def71c1e0886e104494a81cca2f229a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2861260852726824295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081429555237270971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df86f67e3c2f90a438fa311cd1ae9f89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ColorSelectionText: {fileID: 0}
 --- !u!1 &2285911123252230978
 GameObject:
   m_ObjectHideFlags: 0

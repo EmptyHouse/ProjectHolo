@@ -130,6 +130,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1079614438, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: skipMatchIntro
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_RootOrder
       value: 1

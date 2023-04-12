@@ -22,7 +22,6 @@ public class EHLobbyButton : MonoBehaviour
     private void OnButtonSelected()
     {
         AssociatedAnimator.SetBool(Anim_Selected, true);
-
     }
 
     private void OnButtonDeselected()

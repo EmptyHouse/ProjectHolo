@@ -15,25 +15,34 @@ MonoBehaviour:
   Rows:
   - Id: gura
     CharacterName: Gawr Gura
+    CharacterStats:
+      MaxHealth: 10000
     IsLocked: 0
     CharacterToLoad: {fileID: 7578411479827724092, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: b0cf75156eaac1c47972db1b3a57b912, type: 2}
     CharacterIcon: {fileID: 2117633697, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
     CharacterSelectImage: {fileID: -270160264, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
     ColorPalettes:
-    - {fileID: 2800000, guid: cee1695535653a947b41d781aaaf4d65, type: 3}
-    - {fileID: 2800000, guid: c400b220a6bfcfa43b42de766115ae6b, type: 3}
-    - {fileID: 2800000, guid: 0cc42c8d192b4ce43813a2214f1dfe5f, type: 3}
+    - {fileID: 2800000, guid: 167363c9e0ef47d4e93777ac65ae856d, type: 3}
+    - {fileID: 2800000, guid: 62969dcffae8a174aa2ba6a836049058, type: 3}
+    - {fileID: 2800000, guid: cec1ebc02513fc541a96aba7cc3a7f67, type: 3}
+    - {fileID: 2800000, guid: a650138f65571a4408a16b07d3ba30a3, type: 3}
   - Id: ina
     CharacterName: Ninomae Ina'nis
+    CharacterStats:
+      MaxHealth: 10000
     IsLocked: 1
     CharacterToLoad: {fileID: -3000044378801930686, guid: cb340aebd4cd8da44a40a32c54d099b1, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: a2a0a83f1858e694fab28744fbaa0883, type: 2}
     CharacterIcon: {fileID: 2116075170, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
     CharacterSelectImage: {fileID: -1019778523, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
-    ColorPalettes: []
+    ColorPalettes:
+    - {fileID: 2800000, guid: eb17ee188ba4df24abcecd834619aa3d, type: 3}
+    - {fileID: 2800000, guid: 30594f69d658d1c4abc1bb81e8135a8c, type: 3}
   - Id: kiara
     CharacterName: Takanashi Kiara
+    CharacterStats:
+      MaxHealth: 10000
     IsLocked: 1
     CharacterToLoad: {fileID: 340745638387294851, guid: 1d98f39645cd38b4eb89dfe487b9711b, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: a58afa1ee4b70f149ad967ac076a9fe8, type: 2}
@@ -42,6 +51,8 @@ MonoBehaviour:
     ColorPalettes: []
   - Id: amelia
     CharacterName: Amelia Watson
+    CharacterStats:
+      MaxHealth: 10000
     IsLocked: 1
     CharacterToLoad: {fileID: 7578411479827724092, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: d6d80add9369b8049b2043a192eea28d, type: 2}
@@ -50,6 +61,8 @@ MonoBehaviour:
     ColorPalettes: []
   - Id: mori
     CharacterName: Calliope Mori
+    CharacterStats:
+      MaxHealth: 10000
     IsLocked: 1
     CharacterToLoad: {fileID: 7578411479827724092, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: 60293685d5c040d46ab27a33e3703437, type: 2}

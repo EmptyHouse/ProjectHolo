@@ -21,7 +21,6 @@ public class EHBaseScene : MonoBehaviour
     {
         AssociatedHUD = GetComponentInParent<EHBaseHUD>();
         DeselectAllElements();
-        SelectUIElement(0);
     }
     #endregion monobehaviour methods
 
@@ -42,6 +41,11 @@ public class EHBaseScene : MonoBehaviour
     public virtual void OnShowScene()
     {
         this.gameObject.SetActive(true);
+        if (CurrentSelectableIndex < 0 && SelectableUIList.Count > 0)
+        {
+            CurrentSelectableIndex = 0;
+        }
+        SelectUIElement(CurrentSelectableIndex, true);
     }
 
     public virtual void OnHideScene()
@@ -66,11 +70,11 @@ public class EHBaseScene : MonoBehaviour
         return AssociatedHUD.IsSceneInStack(this);
     }
     #endregion scene methods
-    protected virtual void SelectUIElement(int SelectableIndex)
+    protected virtual void SelectUIElement(int SelectableIndex, bool ForceSelect = false)
     {
         if (SelectableUIList.Count == 0) return;
         int AdjustedIndex = (SelectableIndex + SelectableUIList.Count) % SelectableUIList.Count;
-        if (AdjustedIndex != CurrentSelectableIndex)
+        if (AdjustedIndex != CurrentSelectableIndex || ForceSelect)
         {
             if (CurrentSelectableIndex >= 0)
             {

@@ -78,6 +78,7 @@ public class EHUIController : MonoBehaviour
 
         JoystickAction = null;
         enabled = false;
+        AssociatedPlayerInput.SwitchCurrentControlScheme(new InputDevice[]{});
     }
 
     private void UpdateJoystickDirection()
@@ -121,7 +122,7 @@ public class EHUIController : MonoBehaviour
         }
         else
         {
-            OnButtonPressedEvent?.Invoke(EUIButtonInput.Cancel, Index);
+            OnButtonReleasedEvent?.Invoke(EUIButtonInput.Cancel, Index);
         }
     }
     #endregion button inputs

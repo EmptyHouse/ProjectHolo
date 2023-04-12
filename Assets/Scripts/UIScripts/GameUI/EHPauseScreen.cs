@@ -2,17 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHPauseScreen : MonoBehaviour
+public class EHPauseScreen : EHBaseScene
 {
-    // Start is called before the first frame update
-    void Start()
+    
+    
+    public void OnResumePressed()
     {
-        
+        EHLocalGameMode LocalGameMode = (EHLocalGameMode) EHGameInstance.Instance.GameMode;
+        LocalGameMode.PauseGame();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnQuitPressed()
     {
-        
+        //EHGameInstance.Instance.LoadLevel();
     }
 }

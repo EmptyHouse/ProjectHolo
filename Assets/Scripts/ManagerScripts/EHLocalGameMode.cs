@@ -229,15 +229,10 @@ public class EHLocalGameMode : EHBaseGameMode
                 Character.CharacterAnimator.SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawLayer.TopCharacter : EDrawLayer.BottomCharacter);
                 Character.DamageComponent.OnHealthUpdatedEvent += OnCharacterHealthUpdate;
                 Character.MovementComponent.r_IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
-                if (PlayerConfig.ColorPalette >= 0 && CharacterData.ColorPalettes.Count > PlayerConfig.ColorPalette)
-                {
-                    Character.CharacterPalette.AssignColorPalette(CharacterData.ColorPalettes[0], 
-                        CharacterData.ColorPalettes[PlayerConfig.ColorPalette]);
-                }
+                Character.CharacterPalette.AssignColorPalette(CharacterData.Id, PlayerConfig.ColorPalette);
                 EHGameInstance.Instance.GameState.AddPlayerController(Controller);
             }
-
-            index++;
+            ++index;
         }
         // Assign our camera object so we can tick it last.
         MainGameCamera = InstantiateObject(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
@@ -250,9 +245,11 @@ public class EHLocalGameMode : EHBaseGameMode
         {
             case EHGameState.EMatchState.InMatch:
                 EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.GamePaused);
+                EHGameInstance.Instance.GameHUD.PushScene("PauseMenu");
                 return;
             case EHGameState.EMatchState.GamePaused:
                 EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.InMatch);
+                EHGameInstance.Instance.GameHUD.PopScene("PauseMenu");
                 return;
         }
     }

@@ -347,11 +347,17 @@ MonoBehaviour:
   OnButtonPressedEvent:
     m_PersistentCalls:
       m_Calls: []
+  OnButtonSelected:
+    m_PersistentCalls:
+      m_Calls: []
+  OnButtonDeselected:
+    m_PersistentCalls:
+      m_Calls: []
   UI_ButtonImage: {fileID: 0}
   UI_ButtonText: {fileID: 0}
   DefaultColor: {r: 1, g: 1, b: 1, a: 1}
   SelectedColor: {r: 1, g: 1, b: 1, a: 1}
-  PressedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  PressedColor: {r: 0.36078432, g: 0.36078432, b: 0.36078432, a: 1}
   Image_CharacterPortrait: {fileID: 7622219077340315208}
   LockIcon: {fileID: 0}
   CharacterId: 

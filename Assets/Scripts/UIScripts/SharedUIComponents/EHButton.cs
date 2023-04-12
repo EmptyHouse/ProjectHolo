@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using TMPro;
 
 public class EHButton : EHSelectableUI
 {
@@ -18,7 +19,7 @@ public class EHButton : EHSelectableUI
     [SerializeField]
     private Image UI_ButtonImage;
     [SerializeField]
-    private Text UI_ButtonText;
+    private TMP_Text UI_ButtonText;
     
     [Header("Button Visuals")]
     public Color DefaultColor = Color.white;

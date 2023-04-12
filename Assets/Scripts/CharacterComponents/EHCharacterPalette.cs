@@ -6,8 +6,14 @@ public class EHCharacterPalette : MonoBehaviour
 {
     private Texture2D AltColorPalette;
 
-    public void AssignColorPalette(Texture2D DefaultTexture, Texture2D ColorPalette)
+    public void AssignColorPalette(string CharacterId, int Index)
     {
+        if (!GetColorPalettesForCharacter(CharacterId, Index, out Texture2D DefaultTexture, out Texture2D ColorPalette))
+        {
+            Debug.LogWarning("Invalid color palette data for CharacterId: " + CharacterId + " Index: " + Index);
+            return;
+        }
+
         if (DefaultTexture == null || ColorPalette == null)
         {
             Debug.LogWarning("No Default or Alt Texture Set...");
@@ -54,5 +60,27 @@ public class EHCharacterPalette : MonoBehaviour
         swapTexture.Apply();
         SpriteRenderer CharacterRenderer = GetComponentInChildren<SpriteRenderer>();
         CharacterRenderer.material.SetTexture("_SwapTex", swapTexture);
+    }
+
+    private bool GetColorPalettesForCharacter(string CharacterId, int Index, out Texture2D DefaultTexture, out Texture2D AltTexture)
+    {
+        EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
+        if (CharacterData == null)
+        {
+            DefaultTexture = null;
+            AltTexture = null;
+            return false;
+        }
+
+        if (Index < 0 || Index >= CharacterData.ColorPalettes.Count)
+        {
+            DefaultTexture = null;
+            AltTexture = null;
+            return false;
+        }
+        DefaultTexture = CharacterData.ColorPalettes[0];
+        AltTexture = CharacterData.ColorPalettes[Index];
+        
+        return true;
     }
 }

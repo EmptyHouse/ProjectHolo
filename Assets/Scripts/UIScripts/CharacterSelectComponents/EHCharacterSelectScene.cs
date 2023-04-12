@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Random = System.Random;
 
 namespace EmptyHouseGames.ProjectHolo.UI
 {
@@ -15,13 +14,24 @@ namespace EmptyHouseGames.ProjectHolo.UI
             Selecting,
             Ready,
         }
+
+        public enum EPlayerSelectionState
+        {
+            NotSelected,
+            ColorSelection,
+            Confirmed,
+        }
         
         private struct FCharacterSelectState
         {
             public int CharacterIndex;
-            public bool IsConfirmed;
+            public byte ColorIndex;
+            public EPlayerSelectionState PlayerSelectionState;
+            public FVector2Int PreviousControllerInput;
         }
-
+        [SerializeField]
+        private float CountDownTime = 60;
+        [Header("UI Elements")]
         [SerializeField] 
         private SceneField LevelToLoad;
         [SerializeField] 
@@ -41,12 +51,11 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
         [SerializeField]
         private FadeInUI FadeInUI;
-
         private ECharacterSelectState CurrentState;
-
         private int PlayerCount = 0;
         private InputDevice PrimaryPlayerInput;
         private int SelectedCount = 0;
+        
         #region monobehaviour methods
         protected override void Awake()
         {
@@ -57,6 +66,16 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
         protected void Start()
         {
+            foreach (EHCharacterPreview Preview in GameObject.FindObjectsOfType<EHCharacterPreview>())
+            {
+                if (Preview.PlayerIndex < 0 || Preview.PlayerIndex >= CharacterInfoList.Count)
+                {
+                    continue;
+                }
+
+                CharacterInfoList[Preview.PlayerIndex].SetPreviewCharacter(Preview);
+            }
+            
             InitializeControllers();
         }
 
@@ -66,13 +85,24 @@ namespace EmptyHouseGames.ProjectHolo.UI
             TimeRemainingText.text = EndTime.ToString("00");
             if (EndTime <= 0)
             {
-                EHDebugUI.Instance.PrintMessage("Time Has Ended");
+                SetCharacterSelectionState(ECharacterSelectState.Ready);
             }
         }
+
+        private void OnDestroy()
+        {
+            for (int i = 0; i < PlayerControllers.Count; ++i)
+            {
+                EHUIController Controller = PlayerControllers[i];
+                Controller.Index = i;
+                Controller.OnDirectionalEvent -= OnJoystickEvent;
+                Controller.OnButtonPressedEvent -= OnButtonEvent;
+            }
+        }
+
         #endregion monobehaviour methods
 
         #region override methods
-
         private void InitializeControllers()
         {
             for (int i = 0; i < PlayerControllers.Count; ++i)
@@ -81,7 +111,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 Controller.Index = i;
                 Controller.OnDirectionalEvent += OnJoystickEvent;
                 Controller.OnButtonPressedEvent += OnButtonEvent;
-                SelectCharacterIndex(0, i);
+                SelectCharacterIndex(-1, i, false);
+                CurrentCharacterSelection[i].PreviousControllerInput = FVector2Int.Zero;
             }
 
             PlayerCount = 1;
@@ -91,16 +122,20 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 PlayerControllers[0].InitializePlayerInput(EHGameInstance.Instance.Player1InputDevice);
                 PlayerControllers[1].InitializePlayerInput(EHGameInstance.Instance.Player2InputDevice);
                 PlayerCount = 2;
+                SelectCharacterIndex(0, 0);
+                SelectCharacterIndex(0, 1);
             }
             else if (EHGameInstance.Instance.Player1InputDevice != null)
             {
                 PrimaryPlayerInput = EHGameInstance.Instance.Player1InputDevice;
                 PlayerControllers[0].InitializePlayerInput(PrimaryPlayerInput);
+                SelectCharacterIndex(0, 0);
             }
             else if (EHGameInstance.Instance.Player2InputDevice != null)
             {
                 PrimaryPlayerInput = EHGameInstance.Instance.Player2InputDevice;
                 PlayerControllers[1].InitializePlayerInput(PrimaryPlayerInput);
+                SelectCharacterIndex(0, 1);
             }
             else
             {
@@ -108,21 +143,33 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 PlayerControllers[0].InitializePlayerInput(PrimaryPlayerInput);
             }
         }
-        
-        protected void SelectCharacterIndex(int SelectableIndex, int PlayerIndex)
+
+        protected void SelectCharacterIndex(int CharacterIndex, int PlayerIndex, bool AllowRollover = true)
         {
-            EHCharacterIcon PreviousIcon = (EHCharacterIcon) SelectableUIList[CurrentCharacterSelection[PlayerIndex].CharacterIndex];
-            SelectableIndex = EHMath.Mod(SelectableIndex, SelectableUIList.Count);
-            CurrentCharacterSelection[PlayerIndex].CharacterIndex = SelectableIndex;
-            EHCharacterIcon CurrentIcon = (EHCharacterIcon)SelectableUIList[SelectableIndex];
-            string CharacterId = CurrentIcon.CharacterId; ;
-            if (!string.IsNullOrEmpty(CharacterId))
+            int PreviousSelectionIndex = CurrentCharacterSelection[PlayerIndex].CharacterIndex;
+            if (PreviousSelectionIndex >= 0 && PreviousSelectionIndex < CurrentCharacterSelection.Length)
             {
-                EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
-                CharacterInfoList[PlayerIndex].UpdateFromCharacterData(CharacterData);
+                EHCharacterIcon PreviousIcon = (EHCharacterIcon) SelectableUIList[PreviousSelectionIndex];
                 PreviousIcon.OnCharacterDeselectPlayerIndex(PlayerIndex);
-                CurrentIcon.OnCharacterSelectPlayerIndex(PlayerIndex);
             }
+            
+            if (AllowRollover)
+                CharacterIndex = EHMath.Mod(CharacterIndex, SelectableUIList.Count);
+            
+            string CharacterId = null;
+            EHCharacterIcon CurrentIcon = null;
+            CurrentCharacterSelection[PlayerIndex].CharacterIndex = CharacterIndex;
+            if (CharacterIndex >= 0 && CharacterIndex < CurrentCharacterSelection.Length)
+            {
+                CurrentIcon = (EHCharacterIcon)SelectableUIList[CharacterIndex];
+                CharacterId = CurrentIcon.CharacterId;
+            }
+            
+            EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
+            CharacterInfoList[PlayerIndex].UpdateFromCharacterData(CharacterData);
+            CurrentIcon?.OnCharacterSelectPlayerIndex(PlayerIndex);
+            byte ColorIndex = GetNextAvailableColorSelectionIndex(PlayerIndex, 0);
+            SetColorSelection(PlayerIndex, ColorIndex);
         }
 
         protected void ConfirmCharacterSelect(int PlayerIndex)
@@ -133,34 +180,53 @@ namespace EmptyHouseGames.ProjectHolo.UI
             string CharacterId = CurrentCharacterIcon.CharacterId;
             if (!string.IsNullOrEmpty((CharacterId)))
             {
-                if (SelectionState.IsConfirmed)
+                if (SelectionState.PlayerSelectionState == EPlayerSelectionState.Confirmed)
                 {
                     return;
                 }
 
-                CurrentCharacterSelection[PlayerIndex].IsConfirmed = true;
-                CharacterInfoList[PlayerIndex].OnCharacterSelectionConfirmed();
-                CurrentCharacterIcon.OnCharacterDeselectPlayerIndex(PlayerIndex);
-                ++SelectedCount;
-            }
-            
-            // Check if all characters are ready
-            foreach (FCharacterSelectState SelectState in CurrentCharacterSelection)
-            {
-                if (!SelectState.IsConfirmed)
+                switch (SelectionState.PlayerSelectionState)
                 {
-                    if (PlayerCount == 1)
-                    {
-                        PlayerControllers[PlayerIndex].UnregisterPlayerInput();
-                        PlayerControllers[(PlayerIndex + 1) % PlayerControllers.Count].InitializePlayerInput(PrimaryPlayerInput);
-                    }
+                    case EPlayerSelectionState.NotSelected:
+                        SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.ColorSelection);
+                        CurrentCharacterIcon.OnCharacterDeselectPlayerIndex(PlayerIndex);
+                        break;
+                    case EPlayerSelectionState.ColorSelection:
+                        SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.Confirmed);
+                        // Check if all characters are ready
+                        if (SelectedCount >= 2)
+                        {
+                            SetCharacterSelectionState(ECharacterSelectState.Ready);
+                        }
+                        else
+                        {
+                            foreach (FCharacterSelectState SelectState in CurrentCharacterSelection)
+                            {
+                                if (SelectionState.PlayerSelectionState != EPlayerSelectionState.Confirmed)
+                                {
+                                    if (PlayerCount == 1)
+                                    {
+                                        PlayerControllers[PlayerIndex].UnregisterPlayerInput();
+                                        int NewPlayerIndex = (PlayerIndex + 1) % PlayerControllers.Count;
+                                        SelectCharacterIndex(0, NewPlayerIndex);
+                                        PlayerControllers[NewPlayerIndex].InitializePlayerInput(PrimaryPlayerInput);
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    case EPlayerSelectionState.Confirmed:
+                        break;
                 }
             }
+        }
 
-            if (SelectedCount >= 2)
-            {
-                SetCharacterSelectionState(ECharacterSelectState.Ready);
-            }
+        private string GetCharacterIdBySelectionIndex(int CharacterIndex)
+        {
+            if (CharacterIndex < 0 || CharacterIndex >= SelectableUIList.Count) return null;
+            
+            EHCharacterIcon Icon = (EHCharacterIcon) SelectableUIList[CharacterIndex];
+            return Icon.CharacterId;
         }
 
         protected void CancelCharacterSelect(int PlayerIndex)
@@ -168,37 +234,120 @@ namespace EmptyHouseGames.ProjectHolo.UI
             int PlayerSelection = CurrentCharacterSelection[PlayerIndex].CharacterIndex;
             FCharacterSelectState SelectionState = CurrentCharacterSelection[PlayerIndex];
             EHCharacterIcon CharacterIcon = (EHCharacterIcon) SelectableUIList[PlayerSelection];
-            string CharacterId = CharacterIcon.CharacterId;
-            if (!SelectionState.IsConfirmed)
+            switch (SelectionState.PlayerSelectionState)
             {
-                if (PlayerCount > 1 || SelectedCount <= 0)
-                {
-                    EHGameInstance.Instance.LoadLevel(OnBackLevelToLoad);
-                    // we may want to set it up so that we back out of the character select at this point
-                    return;
-                }
+                case EPlayerSelectionState.NotSelected:
+                    if (PlayerCount > 1 || SelectedCount <= 0)
+                    {
+                        EHGameInstance.Instance.LoadLevel(OnBackLevelToLoad);
+                        // we may want to set it up so that we back out of the character select at this point
+                    }
+                    else if (PlayerCount == 1)
+                    {
+                        int NewPlayerIndex = (PlayerIndex + 1) % PlayerControllers.Count;
+                        PlayerControllers[PlayerIndex].UnregisterPlayerInput();
+                        PlayerControllers[NewPlayerIndex].InitializePlayerInput(PrimaryPlayerInput);
+                        if (SelectedCount <= 0)
+                        {
+                            EHGameInstance.Instance.LoadLevel(OnBackLevelToLoad);
+                        }
+                        SelectCharacterIndex(-1, PlayerIndex, false);
+                        SelectCharacterIndex(0, NewPlayerIndex);
+                        SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.NotSelected);
+                        SetPlayerSelectionState(NewPlayerIndex, EPlayerSelectionState.NotSelected);
+                    }
+                    break;
+                case EPlayerSelectionState.ColorSelection:
+                    SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.NotSelected);
+                    SelectCharacterIndex(SelectionState.CharacterIndex, PlayerIndex);
+                    break;
+                case EPlayerSelectionState.Confirmed:
+                    CharacterInfoList[PlayerIndex].OnCharacterSelectionCancelled();;
+                    CharacterIcon.OnCharacterSelectPlayerIndex(PlayerIndex);
+                    SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.ColorSelection);
+                    break;
             }
+
             
-            --SelectedCount;
-            CurrentCharacterSelection[PlayerIndex].IsConfirmed = false;
-            CharacterInfoList[PlayerIndex].OnCharacterSelectionCancelled();;
-            CharacterIcon.OnCharacterSelectPlayerIndex(PlayerIndex);
-            if (PlayerCount == 1)
+        }
+
+        private void SetPlayerSelectionState(int PlayerIndex, EPlayerSelectionState PlayerSelectionState)
+        {
+            FCharacterSelectState SelectionState = CurrentCharacterSelection[PlayerIndex];
+            if (SelectionState.PlayerSelectionState == PlayerSelectionState)
             {
-                PlayerControllers[PlayerIndex].UnregisterPlayerInput();
-                PlayerControllers[(PlayerIndex + 1) % PlayerControllers.Count]
-                    .InitializePlayerInput(PrimaryPlayerInput);
+                return;
             }
+
+            SelectionState.PlayerSelectionState = PlayerSelectionState;
+            CurrentCharacterSelection[PlayerIndex] = SelectionState;
+            CharacterInfoList[PlayerIndex].UpdatePlayerSelectionState(PlayerSelectionState);
+            // Update the total selected count
+            SelectedCount = 0; 
+            for (int i = 0; i < CurrentCharacterSelection.Length; ++i)
+            {
+                if (CurrentCharacterSelection[i].PlayerSelectionState == EPlayerSelectionState.Confirmed)
+                    ++SelectedCount;
+            }
+        }
+
+        private EPlayerSelectionState GetPlayerSelectionState(int PlayerIndex)
+        {
+            FCharacterSelectState SelectionState = CurrentCharacterSelection[PlayerIndex];
+            return SelectionState.PlayerSelectionState;
         }
 
         private void OnJoystickEvent(FVector2Int ControllerInput, int PlayerIndex)
         {
-            if (CurrentCharacterSelection[PlayerIndex].IsConfirmed) return;
-            
-            if (ControllerInput.Y == 0) return;
-            int NewIndex = CurrentCharacterSelection[PlayerIndex].CharacterIndex - ControllerInput.Y;
-            SelectCharacterIndex(NewIndex, PlayerIndex);
+            EPlayerSelectionState PlayerSelectionState = GetPlayerSelectionState(PlayerIndex);
+            FVector2Int PreviousInput = CurrentCharacterSelection[PlayerIndex].PreviousControllerInput;
+            CurrentCharacterSelection[PlayerIndex].PreviousControllerInput = ControllerInput;
+            if (PlayerSelectionState == EPlayerSelectionState.Confirmed) return;
+            switch (PlayerSelectionState)
+            {
+                case EPlayerSelectionState.NotSelected:
+                    if (ControllerInput.Y == 0 || ControllerInput.Y == PreviousInput.Y) return;
+                    int NewIndex = CurrentCharacterSelection[PlayerIndex].CharacterIndex - ControllerInput.Y;
+                    CurrentCharacterSelection[PlayerIndex].ColorIndex = 0;
+                    SelectCharacterIndex(NewIndex, PlayerIndex);
+                    break;
+                case EPlayerSelectionState.ColorSelection:
+                    if (ControllerInput.X == 0 || ControllerInput.X == PreviousInput.X) return;
+                    byte UpdateColorIndex = GetNextAvailableColorSelectionIndex(PlayerIndex, ControllerInput.X);
+                    SetColorSelection(PlayerIndex, UpdateColorIndex);
+                    break;
+            }
         }
+        
+        private byte GetNextAvailableColorSelectionIndex(int PlayerIndex, int InputOffset)
+        {
+            FCharacterSelectState SelectionState = CurrentCharacterSelection[PlayerIndex];
+            FCharacterSelectState OpponentSelectState = CurrentCharacterSelection[GetOpponentPlayerIndex(PlayerIndex)];
+            EHCharacterData CharacterData =
+                EHGameInstance.Instance.DataTableManager.GetCharacterDataById(
+                    GetCharacterIdBySelectionIndex(SelectionState.CharacterIndex));
+            if (CharacterData == null) return 0;
+
+            int UpdatedIndex = EHMath.Mod(SelectionState.ColorIndex + InputOffset, CharacterData.ColorPalettes.Count);
+            InputOffset = InputOffset >= 0 ? 1 : -1;
+            if (OpponentSelectState.CharacterIndex == SelectionState.CharacterIndex && 
+                OpponentSelectState.ColorIndex == UpdatedIndex)
+            {
+                UpdatedIndex = EHMath.Mod(UpdatedIndex + InputOffset, CharacterData.ColorPalettes.Count);
+            }
+            return (byte)UpdatedIndex;
+        }
+
+        private void SetColorSelection(int PlayerIndex, byte ColorIndex)
+        {
+            FCharacterSelectState CharacterSelectState = CurrentCharacterSelection[PlayerIndex];
+            CharacterSelectState.ColorIndex = ColorIndex;
+            CurrentCharacterSelection[PlayerIndex] = CharacterSelectState;
+            CharacterInfoList[PlayerIndex].UpdateCharacterColorSelection(ColorIndex);
+        }
+
+        private int GetOpponentPlayerIndex(int PlayerIndex) => EHMath.Mod(PlayerIndex + 1, 2);
+
 
         private void OnButtonEvent(EHUIController.EUIButtonInput ButtonInput, int PlayerIndex)
         {
@@ -216,7 +365,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         public override void OnShowScene()
         {
             base.OnShowScene();
-            EndTime = 60;
+            EndTime = CountDownTime;
         }
         #endregion override methods
 
@@ -242,19 +391,19 @@ namespace EmptyHouseGames.ProjectHolo.UI
             FadeInUI.FadeIn(TimeToFadeIn);
             yield return new WaitForSeconds(TimeToFadeIn);
             List<FPlayerMatchConfig> PlayerCharacterConfigs = new List<FPlayerMatchConfig>();
+            byte playerId = 0;
+            EHMatchConfig PreviousMatchConfig = EHGameInstance.Instance.GameConfig;
             foreach (FCharacterSelectState Selection in CurrentCharacterSelection)
             {
                 EHCharacterIcon SelectedIcon = (EHCharacterIcon)SelectableUIList[Selection.CharacterIndex];
-                PlayerCharacterConfigs.Add(new FPlayerMatchConfig()
-                {
-                    CharacterId = SelectedIcon.CharacterId,
-                    
-                });
+                FPlayerMatchConfig MatchConfig = PreviousMatchConfig.PlayerConfigs[playerId++];
+                MatchConfig.CharacterId = SelectedIcon.CharacterId;
+                MatchConfig.ColorPalette = Selection.ColorIndex;
+                PlayerCharacterConfigs.Add(MatchConfig);
             }
-
-            EHMatchConfig PreviousMatchConfig = EHGameInstance.Instance.GameConfig;
-            PreviousMatchConfig.PlayerConfigs[0].CharacterId = PlayerCharacterConfigs[0].CharacterId;
-            PreviousMatchConfig.PlayerConfigs[1].CharacterId = PlayerCharacterConfigs[1].CharacterId;
+            
+            PreviousMatchConfig.PlayerConfigs[0] = PlayerCharacterConfigs[0];
+            PreviousMatchConfig.PlayerConfigs[1] = PlayerCharacterConfigs[1];
             
             // Load in map here
             EHGameInstance.Instance.SetGameConfig(PreviousMatchConfig);
@@ -267,6 +416,4 @@ namespace EmptyHouseGames.ProjectHolo.UI
             EHGameInstance.Instance.LoadLevel(OnBackLevelToLoad);
         }
     }
-    
-    
 }

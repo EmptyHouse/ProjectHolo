@@ -36,8 +36,6 @@ Shader "Custom/CharacterSprite6Shader"
 
             sampler2D _MainTex;
             sampler2D _SwapTex;
-            sampler2D _AlphaTex;
-            float _AlphaSplitEnabled;
             float4 _MainTex_ST;
             fixed4 _Color;
 
@@ -53,8 +51,6 @@ Shader "Custom/CharacterSprite6Shader"
             fixed4 SampleSpriteTexture(float2 uv)
             {
                 fixed4 color = tex2D(_MainTex, uv);
-                if (_AlphaSplitEnabled)
-                    color.a = tex2D(_AlphaTex, uv).r;
                 return color;
             }
 
