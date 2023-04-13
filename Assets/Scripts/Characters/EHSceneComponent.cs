@@ -129,4 +129,13 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
     
 
     #endregion event functions
+    
+    #region getters/setters
+
+    public FVector2 GetLocation() => r_Position;
+    public FVector2 GetScale() => r_Scale;
+    public float GetRotation() => r_ZRotation;
+    
+
+    #endregion
 }

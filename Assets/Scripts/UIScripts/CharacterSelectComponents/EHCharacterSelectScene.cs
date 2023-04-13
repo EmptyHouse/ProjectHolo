@@ -29,6 +29,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             public EPlayerSelectionState PlayerSelectionState;
             public FVector2Int PreviousControllerInput;
         }
+        
         [SerializeField]
         private float CountDownTime = 60;
         [Header("UI Elements")]
@@ -347,7 +348,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
         }
 
         private int GetOpponentPlayerIndex(int PlayerIndex) => EHMath.Mod(PlayerIndex + 1, 2);
-
 
         private void OnButtonEvent(EHUIController.EUIButtonInput ButtonInput, int PlayerIndex)
         {

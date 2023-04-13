@@ -151,6 +151,7 @@ public class EHLocalGameMode : EHBaseGameMode
                 Tickable.Tick();
             }
         }
+        
         EHGameInstance.Instance.PhysicsManager.TickManager();
         EHGameInstance.Instance.HitboxManager.TickManager();
         EHGameInstance.Instance.GameHUD.TickHUD();

@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 
-public class EHFollowCamera : EHSceneComponent
+public class EHFollowCamera : EHActor
 {
-    
     protected class FollowCameraState : EHStateHolder
     {
         public float ZoomValue;
+        public FVector2 LocalCameraOffset;
     }
 
     private FollowCameraState followCameraState = new FollowCameraState();
@@ -15,7 +15,11 @@ public class EHFollowCamera : EHSceneComponent
     private float CameraFollowSpeed = 1f;
     public FVector2 CameraOffset;
     private List<EHPlayableCharacter> CachedCharacterList = new List<EHPlayableCharacter>();
+    [SerializeField]
     private Camera AssociatedCamera;
+    [SerializeField]
+    private Transform cameraContainer;
+    public Transform CameraContainer => cameraContainer;
     private float DefaultOrthographicSize;
     public float r_ZoomValue
     {
@@ -32,7 +36,6 @@ public class EHFollowCamera : EHSceneComponent
     {
         base.Awake();
         followCameraState.ZoomValue = transform.position.z;
-        AssociatedCamera = GetComponent<Camera>();
         DefaultOrthographicSize = AssociatedCamera.orthographicSize;
     }
 
@@ -80,6 +83,7 @@ public class EHFollowCamera : EHSceneComponent
     {
         base.LoadStateHolder(ReloadState);
         followCameraState = (FollowCameraState)ReloadState;
+        cameraContainer.localPosition = followCameraState.LocalCameraOffset;
     }
 
     public MonoBehaviour BaseBehaviour { get { return this; } }
@@ -96,6 +100,11 @@ public class EHFollowCamera : EHSceneComponent
         
         return Bounds;
     }
-
     #endregion override methods
+
+    public void SetLocalCameraOffset(FVector2 LocalOffset)
+    {
+        followCameraState.LocalCameraOffset = LocalOffset;
+        cameraContainer.localPosition = LocalOffset;
+    }
 }

@@ -22,6 +22,7 @@ public class EHPlayerController : EHBaseController
     // Since this is on an event system we will cache the values and update on every tick to the base controller
     private InputAction MoveAction;
     private EButtonInput CachedButtonInput;
+    
     #region monobehaivour methods
     protected override void Awake()
     {
@@ -33,7 +34,6 @@ public class EHPlayerController : EHBaseController
     {
         InitializePlayerInputs();
     }
-
     #endregion monobehaviour methods
 
     #region override methods

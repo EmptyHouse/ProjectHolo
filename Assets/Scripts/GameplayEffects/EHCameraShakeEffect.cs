@@ -1,0 +1,30 @@
+using System.Collections;
+using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo;
+using UnityEngine;
+
+public class EHCameraShakeEffect : EHEffect
+{
+    public float ShakeIntensity;
+
+    private EHFollowCamera CameraActor;
+
+    #region override methods
+    public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
+    {
+        base.InitializeEffect(EffectManagerComponent);
+        DurationType = EEffectDuration.Duration;
+        CameraActor = (EHFollowCamera)EffectManagerComponent.GetAssociatedActor();
+    }
+
+    public override void TickEffect()
+    {
+        base.TickEffect();
+        // Not Rollback friendly... will need to make a deterministic random generator later, but this is purely visual so its k for now
+        float X = Random.Range(-1f, 1f);
+        float Y = Random.Range(-1f, 1f);
+        FVector2 Offset = new FVector2(X, Y) * ShakeIntensity;
+        CameraActor.SetLocalCameraOffset(Offset);
+    }
+    #endregion override methods
+}

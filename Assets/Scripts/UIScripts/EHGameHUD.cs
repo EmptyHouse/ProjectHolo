@@ -8,6 +8,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private const int FramesPerSecond = 60;
         public EHPlayerUI[] PlayerUIList;
         public TMP_Text TimerText;
+        
         [SerializeField] 
         private EHUIOverlay UIOverlay;
 
