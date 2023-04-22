@@ -946,6 +946,22 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1076724383989575004, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+      propertyPath: m_RootOrder
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3131681420097393335, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+      propertyPath: m_RootOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3420191504915640714, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3637518765793081892, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+      propertyPath: m_RootOrder
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 8354434754699164321, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
       propertyPath: m_Name
       value: GameHUDTraining

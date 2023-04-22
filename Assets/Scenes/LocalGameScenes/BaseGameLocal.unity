@@ -189,7 +189,7 @@ PrefabInstance:
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: WorldSettings.GameHUD
       value: 
-      objectReference: {fileID: 2961799466307696417, guid: 55e57a8c777a0e04abc9d4e7155d10a1, type: 3}
+      objectReference: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3698635276042724c9734d4f01dad24a, type: 3}
 --- !u!1001 &8206481078974711180

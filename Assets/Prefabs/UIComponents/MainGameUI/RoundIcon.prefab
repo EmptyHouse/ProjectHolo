@@ -60,8 +60,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CachedPlayerWonRound: 0
-  WinIcon: {fileID: -1856198055, guid: 0b7e9a79e7952ce4081e31eaf20d96c8, type: 3}
-  LoseIcon: {fileID: 1782478634, guid: 0b7e9a79e7952ce4081e31eaf20d96c8, type: 3}
+  WinIcon: {fileID: 430329430, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  LoseIcon: {fileID: 990993713, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
 --- !u!114 &5570490543284932419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82,7 +82,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1782478634, guid: 0b7e9a79e7952ce4081e31eaf20d96c8, type: 3}
+  m_Sprite: {fileID: 990993713, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

@@ -58,10 +58,10 @@ MonoBehaviour:
       ColorPalette: 0
     MatchRandomSeed: 0
   PregameFrameCount: 60
-  IntroFrameCount: 120
-  RoundStartFrameCount: 45
+  IntroFrameCount: 180
+  RoundStartFrameCount: 165
   EndRoundFrameCount: 120
-  EndRoundTransitionFrameCount: 65
+  EndRoundTransitionFrameCount: 140
   EndMatchFrameCount: 120
   EndMatchTransitionFrameCount: 180
   CharacterSelectReturnToScene:

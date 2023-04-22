@@ -152,6 +152,7 @@ public class EHUIController : MonoBehaviour
             if (TimeThatHasPassed >= TimeBetweenRepeat)
             {
                 TimeThatHasPassed -= TimeBetweenRepeat;
+                OnDirectionalEvent.Invoke(CachedDirectionalInput, Index);
             }
 
             TimeThatHasPassed += Time.deltaTime;
@@ -161,6 +162,10 @@ public class EHUIController : MonoBehaviour
         if (CachedDirectionalInput != Vector2Int.zero)
         {
             StartCoroutine(OnJoystickHeldCoroutine());
+        }
+        else
+        {
+            OnDirectionalEvent.Invoke(FVector2Int.Zero, Index);
         }
     }
 }

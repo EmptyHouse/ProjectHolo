@@ -313,7 +313,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     SelectCharacterIndex(NewIndex, PlayerIndex);
                     break;
                 case EPlayerSelectionState.ColorSelection:
-                    if (ControllerInput.X == 0 || ControllerInput.X == PreviousInput.X) return;
+                    if (ControllerInput.X == 0) return;
                     byte UpdateColorIndex = GetNextAvailableColorSelectionIndex(PlayerIndex, ControllerInput.X);
                     SetColorSelection(PlayerIndex, UpdateColorIndex);
                     break;
