@@ -67,6 +67,24 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
         }
     }
 
+    public void RemoveEffectByType(EEffectType EffectType)
+    {
+        EHEffect EffectToRemove = null;
+        foreach (EHEffect Effect in ActiveEffects)
+        {
+            if (Effect.EffectType == EffectType)
+            {
+                EffectToRemove = Effect;
+                break;
+            }
+        }
+
+        if (EffectToRemove != null)
+        {
+            RemoveEffect(EffectToRemove);
+        }
+    }
+
     #region override methods
     public void Tick()
     {

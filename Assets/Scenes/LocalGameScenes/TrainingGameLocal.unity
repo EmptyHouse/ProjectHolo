@@ -132,7 +132,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1079614438, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: skipMatchIntro
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_RootOrder

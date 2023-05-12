@@ -281,7 +281,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1079614438, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: skipMatchIntro
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1079614438, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: displayPositions
@@ -334,6 +334,10 @@ PrefabInstance:
     - target: {fileID: 929173332138921838, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_Name
       value: GameInstance
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: GameConfig.WorldId
+      value: atlantis
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: WorldSettings.GameHUD

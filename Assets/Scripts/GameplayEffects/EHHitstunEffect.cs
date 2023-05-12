@@ -29,7 +29,7 @@ public class EHHitstunEffect : EHEffect
         AssociatedActor?.CharacterAnimator.SetInteger(Anim_HitStunType, (int) HitStunType);
         AssociatedActor?.CharacterAnimator?.SetTrigger(Anim_WasHit);
         AssociatedActor?.CharacterAnimator?.SetBool(Anim_Hitstun, true);
-        if (HitData.AttackType == EAttackType.Launcher && AssociatedActor.ActorPhysics != null)
+        if (AssociatedActor.ActorPhysics != null)
         {
             AssociatedActor?.CharacterAnimator.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);
         }

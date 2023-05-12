@@ -7,11 +7,24 @@ namespace EmptyHouseGames.Training
     public class EHTrainingController : EHBaseController
     {
         private EButtonInput ButtonInput;
+        [SerializeField] 
+        private int FramesToWaitForBurst = 60;
+        private int BurstFrame = -1;
         
         protected void Start()
         {
             OnTrainingSettingsSet();
             ((EHTrainingGameState)EHGameInstance.Instance.GameState).OnTrainingSettingsUpdated += OnTrainingSettingsSet;
+        }
+
+        public override void Tick()
+        {
+            base.Tick();
+            ushort GameFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+            if (BurstFrame == GameFrame)
+            {
+                AssignButtonInputAtFrame(GameFrame + 1, EHCharacterInputComponent.AttackInputCheck);
+            }
         }
 
         public override void OnCharacterWasPossessed()
@@ -39,6 +52,10 @@ namespace EmptyHouseGames.Training
 
         public void OnCharacterWasHit(FHitData HitData)
         {
+            if (BurstFrame < EHGameInstance.Instance.GameState.CurrentFrame)
+            {
+                BurstFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToWaitForBurst;
+            }
             if (((EHTrainingGameState) EHGameInstance.Instance.GameState).BlockType == EOpponentBlock.None) return;
             EHBaseController OpponentController = GetOpponentController();
             if (!OpponentController)
@@ -59,6 +76,8 @@ namespace EmptyHouseGames.Training
             }
             AssignButtonInputAtFrame(CurrentFrame, ButtonInput);
             PossessedCharacter.CharacterInputComponent.OnPressedInputEvent(ButtonInput);
+
+            
         }
 
         protected override EButtonInput GetCurrentInputState()

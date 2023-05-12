@@ -37,9 +37,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private SceneField LevelToLoad;
         [SerializeField] 
         private SceneField OnBackLevelToLoad;
-        [SerializeField]
-        private string BackgroundSceneId;
-        
+
         [SerializeField] 
         private List<EHUIController> PlayerControllers;
         private FCharacterSelectState[] CurrentCharacterSelection = new FCharacterSelectState[2];
@@ -391,23 +389,22 @@ namespace EmptyHouseGames.ProjectHolo.UI
             FadeInUI.FadeIn(TimeToFadeIn);
             yield return new WaitForSeconds(TimeToFadeIn);
             List<FPlayerMatchConfig> PlayerCharacterConfigs = new List<FPlayerMatchConfig>();
-            byte playerId = 0;
             EHMatchConfig PreviousMatchConfig = EHGameInstance.Instance.GameConfig;
             foreach (FCharacterSelectState Selection in CurrentCharacterSelection)
             {
                 EHCharacterIcon SelectedIcon = (EHCharacterIcon)SelectableUIList[Selection.CharacterIndex];
-                FPlayerMatchConfig MatchConfig = PreviousMatchConfig.PlayerConfigs[playerId++];
+                FPlayerMatchConfig MatchConfig = new FPlayerMatchConfig();
                 MatchConfig.CharacterId = SelectedIcon.CharacterId;
                 MatchConfig.ColorPalette = Selection.ColorIndex;
+                MatchConfig.CharacterController = EHGameInstance.Instance.ControllerCollection.PlayerController;
                 PlayerCharacterConfigs.Add(MatchConfig);
             }
-            
-            PreviousMatchConfig.PlayerConfigs[0] = PlayerCharacterConfigs[0];
-            PreviousMatchConfig.PlayerConfigs[1] = PlayerCharacterConfigs[1];
+
+            PreviousMatchConfig.PlayerConfigs = PlayerCharacterConfigs.ToArray();
             
             // Load in map here
             EHGameInstance.Instance.SetGameConfig(PreviousMatchConfig);
-            EHWorldDataRow BackgroundData = EHGameInstance.Instance.DataTableManager.GetWorldDataById(BackgroundSceneId);
+            EHWorldDataRow BackgroundData = EHGameInstance.Instance.DataTableManager.GetWorldDataById(EHGameInstance.Instance.GameConfig.WorldId);
             EHGameInstance.Instance.LoadLevel(LevelToLoad, BackgroundData.SceneToLoad);
         }
 

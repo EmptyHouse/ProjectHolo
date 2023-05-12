@@ -45,4 +45,6 @@ public class EHWorldDataRow : EHTableRow
     public SceneField SceneToLoad;
     [Tooltip("The preview icon that will appear in the world selection UI")]
     public Sprite PreviewIcon;
+    [Tooltip("Determines if the world is allowed to be selected")]
+    public bool IsSceneValid;
 }

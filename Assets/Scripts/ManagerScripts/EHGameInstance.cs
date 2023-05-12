@@ -73,6 +73,11 @@ public class EHGameInstance : MonoBehaviour
 
     public InputDevice Player1InputDevice { get; set; }
     public InputDevice Player2InputDevice { get; set; }
+
+    public EHControlllerCollection ControllerCollection;
+
+    [Header("Global Assets")] 
+    public EHHitFX VisualFX;
     #endregion scene loading members
 
     #region monobehaviour methods

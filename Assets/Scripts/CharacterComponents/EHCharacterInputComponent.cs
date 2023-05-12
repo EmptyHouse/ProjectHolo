@@ -39,6 +39,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private static readonly int Anim_QCB = Animator.StringToHash("QCB");// Quarter Circle Back
     private static readonly int Anim_DoubleD = Animator.StringToHash("DoubleD");// Double Tap Down
     private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
+    private readonly int Anim_Burst = Animator.StringToHash("Burst");
 
 
     #region const directional inputs
@@ -47,6 +48,16 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private readonly EDirectionalInput[] Input_DoubleD = { EDirectionalInput.Down, EDirectionalInput.Neutral, EDirectionalInput.Down };
     private readonly EDirectionalInput[] Input_QCF = { EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward };
     private readonly EDirectionalInput[] Input_QCB = { EDirectionalInput.Down, EDirectionalInput.DownBack, EDirectionalInput.Back };
+
+    private const EHBaseController.EButtonInput DirectionalInputCheck = EHBaseController.EButtonInput.Down |
+                                                                  EHBaseController.EButtonInput.Up |
+                                                                  EHBaseController.EButtonInput.Right |
+                                                                  EHBaseController.EButtonInput.Left;
+
+    public const EHBaseController.EButtonInput AttackInputCheck = EHBaseController.EButtonInput.Light |
+                                                             EHBaseController.EButtonInput.Medium |
+                                                             EHBaseController.EButtonInput.Heavy |
+                                                             EHBaseController.EButtonInput.Special;
     #endregion const directional inputs
 
     private enum EDirectionalInput : byte
@@ -91,6 +102,8 @@ public class EHCharacterInputComponent : EHCharacterComponent
         {
             AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_AnyAttack, BufferedInputFrames);
         }
+
+        CheckForBurstInput(DeltaButtonInput);
     }
 
     public void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
@@ -254,10 +267,26 @@ public class EHCharacterInputComponent : EHCharacterComponent
         DirectionalInputTree.AddDirectionalCommand(DoubleDownEvent, Input_DoubleD);
     }
     
+    private void CheckForBurstInput(EHBaseController.EButtonInput DeltaInput)
+    {
+        if ((DeltaInput & AttackInputCheck) == 0) return;
+        EHBaseController.EButtonInput CurrentInput = GetCurrentInput();
+        if ((CurrentInput & AttackInputCheck) == AttackInputCheck && AssociatedCharacter.CanCharacterBurst())
+        {
+            AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_Burst, BufferedInputFrames);
+        }
+    }
+    
     public FVector2Int GetInputDirection()
     {
         if (CachedController == null) return FVector2Int.Zero;
         return new FVector2Int(CachedController.GetHorizontalAxis(), CachedController.GetVerticalAxis());
+    }
+
+    private EHBaseController.EButtonInput GetCurrentInput()
+    {
+        EHGameState GameState = EHGameInstance.Instance.GameState;
+        return CachedController.GetButtonInputAtFrame(GameState.CurrentFrame);
     }
     
     // NOTE: Refactor Input
@@ -303,6 +332,8 @@ public class EHCharacterInputComponent : EHCharacterComponent
             }
             return 0;
         }
+
+        
 
         private class InputNode
         {

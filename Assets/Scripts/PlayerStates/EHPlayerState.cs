@@ -8,20 +8,23 @@ public struct FComboData
     public int ComboCount;
     public int ComboDamage;
 }
-public class EHPlayerState : MonoBehaviour
+public class EHPlayerState : MonoBehaviour, ITickable
 {
     #region events
     public UnityAction<int> OnMeterUpdated;
     public UnityAction<int> OnRoundWonEvent;
+    public UnityAction<float> OnBurstUpdated;
     public UnityAction<FComboData> OnComboCountUpdated;
     #endregion events
     
     public const int MaxMeterBars = 4;
     public const int MeterIncrements = 100;
+    public const float MaxBurst = 1000;
     public int RoundsWon { get; private set; }
     public int TotalMeter { get; set; }
-
+    public float TotalBurst { get; set; }
     public FComboData ComboData { get; private set; }
+    private int NumberOfFramesToFillBurst = 60;
     
 
     public void IncrementMeter(int MeterToAdd)
@@ -70,4 +73,32 @@ public class EHPlayerState : MonoBehaviour
         };
         OnComboCountUpdated?.Invoke(ComboData);
     }
+
+    public bool IsBurstAvailable()
+    {
+        return TotalBurst >= MaxBurst;
+    }
+
+    public void ResetBurst()
+    {
+        SetBurstValue(0);
+    }
+
+    public void SetBurstValue(float NewBurstValue)
+    {
+        float PreviousBurstValue = TotalBurst;
+        TotalBurst = NewBurstValue;
+        if (PreviousBurstValue != TotalBurst) OnBurstUpdated?.Invoke(TotalBurst);
+    }
+    #region override functions
+
+    public void Tick()
+    {
+        float PreviousBurstValue = TotalBurst;
+        SetBurstValue(Mathf.Clamp(TotalBurst + MaxBurst / NumberOfFramesToFillBurst, 0, MaxBurst));
+    }
+
+    public MonoBehaviour BaseBehaviour => this;
+
+    #endregion override functions
 }

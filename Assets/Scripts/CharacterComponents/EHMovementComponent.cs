@@ -99,6 +99,12 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         [SerializeField]
         protected byte MaxDoubleJumps = 1;
 
+        [Header("Tech Variables")] 
+        [SerializeField, Tooltip("The direction that our character will be pushed when performing a tech")]
+        private FVector2 TechVelocity = new FVector2(10, 10);
+        [SerializeField]
+        private FVector2 BackTechVelocity = new FVector2(10, 10);
+
         public float HorizontalAcceleration = 25f;
 
         private EHPhysics2D CachedPhysics;
@@ -231,6 +237,30 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         public void OnAirStopMovement()
         {
             SetAdjustedDirectionalVelocity(FVector2.Zero);
+        }
+
+        public void OnCharacterTech()
+        {
+            FVector2 TechKnockbackDirection = PlayerInput.X > 0 ? TechVelocity : BackTechVelocity;
+            if (PlayerInput.X == 0)
+            {
+                TechKnockbackDirection.X = 0;
+                if (IsInAir) 
+                    TechKnockbackDirection.Y = 0;
+            }
+            else
+            {
+                TechKnockbackDirection.X *= Mathf.Sign(RawPlayerInput.X);
+            }
+            CachedPhysics.Velocity = TechKnockbackDirection;
+            
+            EHHitFX VisualFX = AssociatedActor.SpawnActor(EHGameInstance.Instance.VisualFX, GetActorPosition());
+            VisualFX?.StartHitFX(EHitFXType.TechEffect);
+        }
+
+        public void OnCharacterEndTech()
+        {
+           // CachedPhysics.Velocity = new FVector2(0, CachedPhysics.Velocity.Y);
         }
         #endregion animation events
 

@@ -177,4 +177,16 @@ public class EHPlayableCharacter : EHActor, ITickable
         ActorPhysics.Velocity = Vector2.zero;
         DamageComponent.ResetDamageComponent();
     }
+
+    public void OnCharacterBurst()
+    {
+        MovementComponent.OnAirStopMovement();
+        EffectManagerComponent.RemoveEffectByType(EEffectType.Knockback);
+        CharacterController.PlayerState.ResetBurst();
+    }
+
+    public bool CanCharacterBurst()
+    {
+        return CharacterController.PlayerState.IsBurstAvailable();
+    }
 }

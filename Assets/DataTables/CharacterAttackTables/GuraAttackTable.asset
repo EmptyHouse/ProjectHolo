@@ -82,7 +82,7 @@ MonoBehaviour:
         MeterToAdd: 25
         Knockback: {x: -0.75, y: 0}
         BlockedKnockback: {x: -0.75, y: 0}
-        InAirKnockback: {x: -1, y: 2.5}
+        InAirKnockback: {x: -1, y: 5}
         HitStunFrames: 10
         ShieldStunFrames: 0
         HitFreezeFrames: 5
@@ -200,6 +200,21 @@ MonoBehaviour:
         HitStunFrames: 60
         ShieldStunFrames: 0
         HitFreezeFrames: 0
+        AttackType: 0
+        AttackHeight: 0
+  - Id: Gura_Burst
+    AttackClip: {fileID: 7400000, guid: ad5a88f8c3e05a14e8029f99859393de, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        MeterToAdd: 0
+        Knockback: {x: 8, y: 0}
+        BlockedKnockback: {x: 8, y: 0}
+        InAirKnockback: {x: 8, y: 20}
+        HitStunFrames: 25
+        ShieldStunFrames: 10
+        HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
   HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}

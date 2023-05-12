@@ -9,6 +9,7 @@ public enum EHitFXType
 {
     HitConfirm,
     HitBlocked,
+    TechEffect,
 }
 
 public class EHHitFX : EHSpawnableActor

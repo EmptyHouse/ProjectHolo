@@ -302,7 +302,7 @@ TextureImporter:
         width: 85
         height: 11
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -310,6 +310,48 @@ TextureImporter:
       bones: []
       spriteID: fe37d2178097aab43beea191cf6db154
       internalID: -1072805360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BurstMeter_P1
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 95
+        width: 33
+        height: 3
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e6d37dcad2a62b43b57fb882ea1ba84
+      internalID: 753100821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BurstMeter_P2
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 95
+        width: 33
+        height: 3
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e404de6cfbefb4644ba0c5500cc48b15
+      internalID: -431753779
       vertices: []
       indices: 
       edges: []
@@ -325,6 +367,8 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
+      BurstMeter_P1: 753100821
+      BurstMeter_P2: -431753779
       HealthBarFrame: 154685123
       P1_HealthBar: 1337202882
       P1_RegenHealthBar: 1284751917

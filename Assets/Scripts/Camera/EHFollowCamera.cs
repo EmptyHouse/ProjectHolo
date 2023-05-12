@@ -86,8 +86,6 @@ public class EHFollowCamera : EHActor
         cameraContainer.localPosition = followCameraState.LocalCameraOffset;
     }
 
-    public MonoBehaviour BaseBehaviour { get { return this; } }
-
     public FRect2D GetCameraBounds()
     {
         float AspectRatio = AssociatedCamera.aspect;

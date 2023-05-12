@@ -6,7 +6,6 @@ using UnityEngine;
 public class EHCharacterTable : EHDataTable<EHCharacterData>
 {
     #region character ids
-
     public const string DebugLabrys = "labrys";
     public const string DebugYukari = "yukari";
     public const string Gura = "gura";

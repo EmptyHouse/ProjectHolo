@@ -23,7 +23,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private EHComboCounter ComboCounter;
         [SerializeField] 
         private EHPlayerMeter PlayerMeter;
-        
+
         private string CachedCharacterId;
         private RectTransform rectTransform;
         
