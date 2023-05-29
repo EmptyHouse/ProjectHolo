@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace EmptyHouseGames.ProjectHolo.UI
 {
@@ -30,18 +31,15 @@ namespace EmptyHouseGames.ProjectHolo.UI
             public FVector2Int PreviousControllerInput;
         }
         
-        [SerializeField]
-        private float CountDownTime = 60;
         [Header("UI Elements")]
-        [SerializeField] 
-        private SceneField LevelToLoad;
+        [SerializeField]
+        private Canvas CharacterInfoCanvas;
         [SerializeField] 
         private SceneField OnBackLevelToLoad;
 
         [SerializeField] 
         private List<EHUIController> PlayerControllers;
         private FCharacterSelectState[] CurrentCharacterSelection = new FCharacterSelectState[2];
-        private float EndTime;
         [SerializeField] 
         private TMP_Text TimeRemainingText;
         
@@ -61,31 +59,25 @@ namespace EmptyHouseGames.ProjectHolo.UI
             base.Awake();
             SetCharacterSelectionState(ECharacterSelectState.Selecting);
             FadeInUI.FadeOut(1);
-        }
-
-        protected void Start()
-        {
+            
             foreach (EHCharacterPreview Preview in GameObject.FindObjectsOfType<EHCharacterPreview>())
             {
                 if (Preview.PlayerIndex < 0 || Preview.PlayerIndex >= CharacterInfoList.Count)
                 {
                     continue;
                 }
-
                 CharacterInfoList[Preview.PlayerIndex].SetPreviewCharacter(Preview);
             }
-            
-            InitializeControllers();
         }
 
-        private void Update()
+        protected void Start()
         {
-            EndTime -= Time.deltaTime;
-            TimeRemainingText.text = EndTime.ToString("00");
-            if (EndTime <= 0)
-            {
-                SetCharacterSelectionState(ECharacterSelectState.Ready);
-            }
+            GetComponentInParent<Canvas>().worldCamera = Camera.main;
+            CharacterInfoCanvas.transform.SetParent(null);
+            CharacterInfoCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            CanvasScaler Scaler = CharacterInfoCanvas.GetComponent<CanvasScaler>();
+            Scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            Scaler.referenceResolution = new Vector2(1920, 1080);
         }
 
         private void OnDestroy()
@@ -94,8 +86,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             {
                 EHUIController Controller = PlayerControllers[i];
                 Controller.Index = i;
-                Controller.OnDirectionalEvent -= OnJoystickEvent;
-                Controller.OnButtonPressedEvent -= OnButtonEvent;
+                Controller.UninitializePlayerInput();
             }
         }
 
@@ -104,6 +95,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
         #region override methods
         private void InitializeControllers()
         {
+            // Detach devices from HUD to allow us to use them per player
+            AssociatedHUD.UninitializeAllPlayerDevices();
+            
             for (int i = 0; i < PlayerControllers.Count; ++i)
             {
                 EHUIController Controller = PlayerControllers[i];
@@ -118,8 +112,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
             if (EHGameInstance.Instance.Player1InputDevice != null &&
                 EHGameInstance.Instance.Player2InputDevice != null)
             {
-                PlayerControllers[0].InitializePlayerInput(EHGameInstance.Instance.Player1InputDevice);
-                PlayerControllers[1].InitializePlayerInput(EHGameInstance.Instance.Player2InputDevice);
+                PlayerControllers[0].InitializePlayerInput(new InputDevice[] {EHGameInstance.Instance.Player1InputDevice});
+                PlayerControllers[1].InitializePlayerInput(new InputDevice[] {EHGameInstance.Instance.Player2InputDevice});
                 PlayerCount = 2;
                 SelectCharacterIndex(0, 0);
                 SelectCharacterIndex(0, 1);
@@ -127,19 +121,19 @@ namespace EmptyHouseGames.ProjectHolo.UI
             else if (EHGameInstance.Instance.Player1InputDevice != null)
             {
                 PrimaryPlayerInput = EHGameInstance.Instance.Player1InputDevice;
-                PlayerControllers[0].InitializePlayerInput(PrimaryPlayerInput);
+                PlayerControllers[0].InitializePlayerInput(new InputDevice[] {PrimaryPlayerInput});
                 SelectCharacterIndex(0, 0);
             }
             else if (EHGameInstance.Instance.Player2InputDevice != null)
             {
                 PrimaryPlayerInput = EHGameInstance.Instance.Player2InputDevice;
-                PlayerControllers[1].InitializePlayerInput(PrimaryPlayerInput);
+                PlayerControllers[1].InitializePlayerInput(new InputDevice[]{PrimaryPlayerInput});
                 SelectCharacterIndex(0, 1);
             }
             else
             {
                 PrimaryPlayerInput = null;
-                PlayerControllers[0].InitializePlayerInput(PrimaryPlayerInput);
+                PlayerControllers[0].InitializePlayerInput(new InputDevice[]{PrimaryPlayerInput});
             }
         }
 
@@ -188,10 +182,12 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 {
                     case EPlayerSelectionState.NotSelected:
                         SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.ColorSelection);
+                        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
                         CurrentCharacterIcon.OnCharacterDeselectPlayerIndex(PlayerIndex);
                         break;
                     case EPlayerSelectionState.ColorSelection:
                         SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.Confirmed);
+                        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
                         // Check if all characters are ready
                         if (SelectedCount >= 2)
                         {
@@ -205,10 +201,10 @@ namespace EmptyHouseGames.ProjectHolo.UI
                                 {
                                     if (PlayerCount == 1)
                                     {
-                                        PlayerControllers[PlayerIndex].UnregisterPlayerInput();
+                                        PlayerControllers[PlayerIndex].UninitializePlayerInput();
                                         int NewPlayerIndex = (PlayerIndex + 1) % PlayerControllers.Count;
                                         SelectCharacterIndex(0, NewPlayerIndex);
-                                        PlayerControllers[NewPlayerIndex].InitializePlayerInput(PrimaryPlayerInput);
+                                        PlayerControllers[NewPlayerIndex].InitializePlayerInput(new InputDevice[] {PrimaryPlayerInput});
                                     }
                                 }
                             }
@@ -244,8 +240,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     else if (PlayerCount == 1)
                     {
                         int NewPlayerIndex = (PlayerIndex + 1) % PlayerControllers.Count;
-                        PlayerControllers[PlayerIndex].UnregisterPlayerInput();
-                        PlayerControllers[NewPlayerIndex].InitializePlayerInput(PrimaryPlayerInput);
+                        PlayerControllers[PlayerIndex].UninitializePlayerInput();
+                        PlayerControllers[NewPlayerIndex].InitializePlayerInput(new InputDevice[]{PrimaryPlayerInput});
                         if (SelectedCount <= 0)
                         {
                             EHGameInstance.Instance.LoadLevel(OnBackLevelToLoad);
@@ -254,16 +250,19 @@ namespace EmptyHouseGames.ProjectHolo.UI
                         SelectCharacterIndex(0, NewPlayerIndex);
                         SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.NotSelected);
                         SetPlayerSelectionState(NewPlayerIndex, EPlayerSelectionState.NotSelected);
+                        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
                     }
                     break;
                 case EPlayerSelectionState.ColorSelection:
                     SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.NotSelected);
                     SelectCharacterIndex(SelectionState.CharacterIndex, PlayerIndex);
+                    AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
                     break;
                 case EPlayerSelectionState.Confirmed:
                     CharacterInfoList[PlayerIndex].OnCharacterSelectionCancelled();;
                     CharacterIcon.OnCharacterSelectPlayerIndex(PlayerIndex);
                     SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.ColorSelection);
+                    AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
                     break;
             }
 
@@ -309,11 +308,13 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     int NewIndex = CurrentCharacterSelection[PlayerIndex].CharacterIndex - ControllerInput.Y;
                     CurrentCharacterSelection[PlayerIndex].ColorIndex = 0;
                     SelectCharacterIndex(NewIndex, PlayerIndex);
+                    AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Select);
                     break;
                 case EPlayerSelectionState.ColorSelection:
                     if (ControllerInput.X == 0) return;
                     byte UpdateColorIndex = GetNextAvailableColorSelectionIndex(PlayerIndex, ControllerInput.X);
                     SetColorSelection(PlayerIndex, UpdateColorIndex);
+                    AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Select);
                     break;
             }
         }
@@ -363,7 +364,12 @@ namespace EmptyHouseGames.ProjectHolo.UI
         public override void OnShowScene()
         {
             base.OnShowScene();
-            EndTime = CountDownTime;
+            for (int i = 0; i < CurrentCharacterSelection.Length; ++i)
+            {
+                SetPlayerSelectionState(i, EPlayerSelectionState.NotSelected);
+            }
+            SetCharacterSelectionState(ECharacterSelectState.Selecting);
+            InitializeControllers();
         }
         #endregion override methods
 
@@ -381,36 +387,59 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     break; 
             }
         }
-
+        
         private IEnumerator TransitionFromSelectToGameCoroutine()
         {
             yield return new WaitForSeconds(.6f);
-            float TimeToFadeIn = 1;
-            FadeInUI.FadeIn(TimeToFadeIn);
-            yield return new WaitForSeconds(TimeToFadeIn);
+            // float TimeToFadeIn = 1;
+            // FadeInUI.FadeIn(TimeToFadeIn);
+            // yield return new WaitForSeconds(TimeToFadeIn);
             List<FPlayerMatchConfig> PlayerCharacterConfigs = new List<FPlayerMatchConfig>();
             EHMatchConfig PreviousMatchConfig = EHGameInstance.Instance.GameConfig;
+            int PlayerIndex = 0;
             foreach (FCharacterSelectState Selection in CurrentCharacterSelection)
             {
                 EHCharacterIcon SelectedIcon = (EHCharacterIcon)SelectableUIList[Selection.CharacterIndex];
                 FPlayerMatchConfig MatchConfig = new FPlayerMatchConfig();
                 MatchConfig.CharacterId = SelectedIcon.CharacterId;
                 MatchConfig.ColorPalette = Selection.ColorIndex;
-                MatchConfig.CharacterController = EHGameInstance.Instance.ControllerCollection.PlayerController;
+                if ((PlayerIndex == 0 && EHGameInstance.Instance.Player1InputDevice != null) || 
+                    (PlayerIndex == 1 && EHGameInstance.Instance.Player2InputDevice != null))
+                {
+                    MatchConfig.CharacterController = EHGameInstance.Instance.ControllerCollection.PlayerController;
+                }
+                else
+                {
+                    MatchConfig.CharacterController = EHGameInstance.Instance.ControllerCollection.DefaultController;
+                }
+                ++PlayerIndex;
                 PlayerCharacterConfigs.Add(MatchConfig);
             }
 
+            foreach (EHCharacterSelectInfo InfoPanel in CharacterInfoList) InfoPanel.UpdateFromCharacterData(null);
             PreviousMatchConfig.PlayerConfigs = PlayerCharacterConfigs.ToArray();
             
-            // Load in map here
-            EHGameInstance.Instance.SetGameConfig(PreviousMatchConfig);
-            EHWorldDataRow BackgroundData = EHGameInstance.Instance.DataTableManager.GetWorldDataById(EHGameInstance.Instance.GameConfig.WorldId);
-            EHGameInstance.Instance.LoadLevel(LevelToLoad, BackgroundData.SceneToLoad);
+            foreach (EHUIController Controller in PlayerControllers)
+            {
+                Controller.UninitializePlayerInput();
+            }
+
+            List<InputDevice> InputDevices = new List<InputDevice>();
+            if (EHGameInstance.Instance.Player1InputDevice != null)
+                InputDevices.Add(EHGameInstance.Instance.Player1InputDevice);
+            if (EHGameInstance.Instance.Player2InputDevice != null)
+                InputDevices.Add(EHGameInstance.Instance.Player2InputDevice);
+            
+            AssociatedHUD.InitializePlayerDevices(InputDevices.ToArray());
+            AssociatedHUD.PushScene("StageSelect");
         }
 
-        public override void OnBackButtonPressed()
+        public override void OnBackButtonPressed(bool IsDown)
         {
-            EHGameInstance.Instance.LoadLevel(OnBackLevelToLoad);
+            if (IsDown)
+            {
+                EHGameInstance.Instance.LoadLevel(OnBackLevelToLoad);
+            }
         }
     }
 }

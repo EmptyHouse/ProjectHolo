@@ -63,6 +63,7 @@ MonoBehaviour:
   - 0.3
   - 0.25
   GameConfig:
+    GameModeType: local
     WorldId: atlantis
     WinRounds: 0
     PlayerConfigs:
@@ -78,6 +79,7 @@ MonoBehaviour:
   DataTableManager:
     CharacterDataTable: {fileID: 11400000, guid: 1137fe1ed9f654640bf3181a6df61995, type: 2}
     WorldDataTable: {fileID: 11400000, guid: d0bef30d0e321bb4f94601a344db717c, type: 2}
+    GameModeTable: {fileID: 11400000, guid: 4cfc077167f464646ba6ae8f7309575d, type: 2}
   ControllerCollection: {fileID: 11400000, guid: 4539666b26fad244ab85001ba5c9bae1, type: 2}
   VisualFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}
 --- !u!114 &1079614438

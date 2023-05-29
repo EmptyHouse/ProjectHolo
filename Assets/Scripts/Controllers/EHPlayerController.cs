@@ -72,6 +72,7 @@ public class EHPlayerController : EHBaseController
             : EHGameInstance.Instance.Player2InputDevice;
         List<InputDevice> DeviceList = new List<InputDevice>();
         if (PlayerDevice != null) DeviceList.Add(PlayerDevice);
+        
         if (!InGamePlayerInput.SwitchCurrentControlScheme(DeviceList.ToArray()))
         {
             Debug.LogWarning("Invalid Input Device Assigned");

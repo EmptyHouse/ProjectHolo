@@ -8,4 +8,6 @@ public class EHControlllerCollection : ScriptableObject
 {
     public EHPlayerController PlayerController;
     public EHTrainingController TrainingController;
+    public EHUIController UIController;
+    public EHBaseController DefaultController;
 }

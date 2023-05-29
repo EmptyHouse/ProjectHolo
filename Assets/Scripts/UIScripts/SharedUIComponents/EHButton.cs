@@ -17,14 +17,20 @@ public class EHButton : EHSelectableUI
     public UnityEvent OnButtonDeselected;
     
     [SerializeField]
-    private Image UI_ButtonImage;
+    protected Image UI_ButtonImage;
+    [SerializeField] 
+    protected Image UI_ButtonFrame;
     [SerializeField]
-    private TMP_Text UI_ButtonText;
+    protected TMP_Text UI_ButtonText;
     
     [Header("Button Visuals")]
     public Color DefaultColor = Color.white;
     public Color SelectedColor = Color.white;
     public Color PressedColor = Color.gray;
+    [SerializeField] 
+    private Sprite SelectedFrame;
+    [SerializeField] 
+    private Sprite DeselectedFrame;
     
     public bool IsSelected { get; private set; }
     
@@ -56,6 +62,11 @@ public class EHButton : EHSelectableUI
             UI_ButtonImage.color = SelectedColor;
         }
 
+        if (UI_ButtonFrame && SelectedFrame)
+        {
+            UI_ButtonFrame.sprite = SelectedFrame;
+        }
+
         if (!IsSelected)
         {
             IsSelected = true;
@@ -70,6 +81,11 @@ public class EHButton : EHSelectableUI
             UI_ButtonImage.color = DefaultColor;
         }
 
+        if (UI_ButtonFrame && DeselectedFrame)
+        {
+            UI_ButtonFrame.sprite = DeselectedFrame;
+        }
+
         if (IsSelected)
         {
             IsSelected = false;
@@ -80,7 +96,7 @@ public class EHButton : EHSelectableUI
     public override void OnPressed()
     {
         OnButtonPressedEvent?.Invoke();
-        Debug.Log("Button: " + name + " was pressed");
+        // Debug.Log("Button: " + name + " was pressed");
     }
 
     public override void SetDisabled(bool IsDisabled)

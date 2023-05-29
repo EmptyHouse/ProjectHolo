@@ -82,6 +82,7 @@ public class EHBaseScene : MonoBehaviour
             }
             CurrentSelectableIndex = AdjustedIndex;
             SelectableUIList[CurrentSelectableIndex].OnSelected();
+            if (!ForceSelect) AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Select);
         }
     }
 
@@ -93,12 +94,17 @@ public class EHBaseScene : MonoBehaviour
         }
     }
 
-    public virtual void SubmitPressed()
+    public virtual void OnSubmitButtonPressed(bool IsDown)
     {
-        if (CurrentSelectableIndex >= 0)
+        if (IsDown && CurrentSelectableIndex >= 0)
         {
             SelectableUIList[CurrentSelectableIndex].OnPressed();
+            AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
         }
+    }
+    
+    public virtual void OnBackButtonPressed(bool IsDown)
+    {
     }
 
     public void OnDirectionalInput(FVector2Int InputDirection)
@@ -106,8 +112,12 @@ public class EHBaseScene : MonoBehaviour
         SelectUIElement(CurrentSelectableIndex + InputDirection.Y);
     }
 
-    public virtual void OnBackButtonPressed()
+    
+
+    public EHSelectableUI GetCurrentlySelectedUI()
     {
-        
+        if (CurrentSelectableIndex < 0 || CurrentSelectableIndex >= SelectableUIList.Count) return null;
+
+        return SelectableUIList[CurrentSelectableIndex];
     }
 }

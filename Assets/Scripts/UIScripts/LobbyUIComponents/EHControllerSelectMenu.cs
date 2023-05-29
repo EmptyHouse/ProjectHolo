@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class EHControllerSelectMenu : EHBaseScene
 {
@@ -17,12 +18,17 @@ public class EHControllerSelectMenu : EHBaseScene
     private RectTransform ControllerStartingPivot;
     [SerializeField] 
     private SceneField CharacterSelectSceneToLoad;
+    [SerializeField] 
+    private FadeInUI fadeInUI;
     private List<EHControllerIcon> AllControllerIcons = new List<EHControllerIcon>();
     
     private List<InputDevice> AllAvailableControllers;
     private InputDevice Player1Device;
     private InputDevice Player2Device;
     private PlayerInput AllPlayerInput;
+
+    private bool IsTransitioning;
+    
 
 
     protected override void Awake()
@@ -49,6 +55,8 @@ public class EHControllerSelectMenu : EHBaseScene
 
     private void OnMoveController(InputAction.CallbackContext Context)
     {
+        if (IsTransitioning) return;
+        
         Vector2 Direction = Context.ReadValue<Vector2>();
         if (Mathf.Abs(Direction.x) < ControllerDeadzone) return;
         for (int i = 0; i < AllAvailableControllers.Count; ++i)
@@ -128,6 +136,7 @@ public class EHControllerSelectMenu : EHBaseScene
         PlayerPanels[PlayerIndex].SetIsOccupied(true);
         AllControllerIcons[ControllerIndex].SetSelectedPlayerNumber(PlayerIndex + 1);
         AllControllerIcons[ControllerIndex].MoveToPosition(PlayerPanels[PlayerIndex].GetControllerPosition());
+        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Select);
     }
 
     private void SetPlayerUnoccupied(int PlayerIndex, int ControllerIndex)
@@ -135,20 +144,41 @@ public class EHControllerSelectMenu : EHBaseScene
         PlayerPanels[PlayerIndex].SetIsOccupied(false);
         AllControllerIcons[ControllerIndex].SetSelectedPlayerNumber(0);
         AllControllerIcons[ControllerIndex].MoveToPosition(ControllerStartingPivot.anchoredPosition + (ControllerIndex * 25 * Vector2.down));
+        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Select);
     }
 
-    public override void OnBackButtonPressed()
+    public override void OnBackButtonPressed(bool IsDown)
     {
-        base.OnBackButtonPressed();
-        PopMe();
-    }
-
-    public override void SubmitPressed()
-    {
-        base.SubmitPressed();
+        if (IsTransitioning) return;
         
+        base.OnBackButtonPressed(IsDown);
+        if (IsDown)
+        {
+            PopMe();
+        }
+    }
+
+    public override void OnSubmitButtonPressed(bool IsDown)
+    {
+        base.OnSubmitButtonPressed(IsDown);
+        if (!IsDown || IsTransitioning) return;
+        
+        if (Player1Device == null && Player2Device == null)
+        {
+            return;
+        }
+
+        StartCoroutine(BeginTransitionToCharacterSelect());
+    }
+
+    private IEnumerator BeginTransitionToCharacterSelect()
+    {
+        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
+        IsTransitioning = true;
         EHGameInstance.Instance.Player1InputDevice = Player1Device;
         EHGameInstance.Instance.Player2InputDevice = Player2Device;
+        fadeInUI.FadeIn(.5f);
+        yield return new WaitForSeconds(.5f);
         
         EHGameInstance.Instance.LoadLevel(CharacterSelectSceneToLoad);
     }

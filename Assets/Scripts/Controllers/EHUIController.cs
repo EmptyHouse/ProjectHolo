@@ -49,10 +49,10 @@ public class EHUIController : MonoBehaviour
         UpdateJoystickDirection();
     }
 
-    public void InitializePlayerInput(InputDevice PlayerDevice)
+    public bool InitializePlayerInput(InputDevice[] PlayerDevices)
     {
-        if (PlayerDevice == null) return;
-        AssociatedPlayerInput.SwitchCurrentControlScheme(new InputDevice[] {PlayerDevice});
+        if (PlayerDevices == null) return false;
+        bool WasSwitched = AssociatedPlayerInput.SwitchCurrentControlScheme(PlayerDevices);
         InputAction SubmitAction = AssociatedPlayerInput.actions["Submit"];
         SubmitAction.started += OnSubmitAction;
         SubmitAction.canceled += OnSubmitAction;
@@ -63,9 +63,10 @@ public class EHUIController : MonoBehaviour
 
         JoystickAction = AssociatedPlayerInput.actions["Move"];
         enabled = true;
+        return WasSwitched;
     }
 
-    public void UnregisterPlayerInput()
+    public void UninitializePlayerInput()
     {
         CachedDirectionalInput = Vector2Int.zero;
         InputAction SubmitAction = AssociatedPlayerInput.actions["Submit"];
@@ -78,7 +79,7 @@ public class EHUIController : MonoBehaviour
 
         JoystickAction = null;
         enabled = false;
-        AssociatedPlayerInput.SwitchCurrentControlScheme(new InputDevice[]{});
+        // AssociatedPlayerInput.SwitchCurrentControlScheme(new InputDevice[]{});
     }
 
     private void UpdateJoystickDirection()
@@ -98,6 +99,8 @@ public class EHUIController : MonoBehaviour
 
     public float GetXDirection() => CachedDirectionalInput.x;
     public float GetYDirection() => CachedDirectionalInput.y;
+
+    public FVector2 GetDirectionalInput() => new FVector2(CachedDirectionalInput.x, CachedDirectionalInput.y);
     #endregion override methods
     
     #region button inputs

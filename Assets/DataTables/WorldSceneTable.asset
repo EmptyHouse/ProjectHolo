@@ -19,7 +19,8 @@ MonoBehaviour:
     SceneToLoad:
       m_SceneAsset: {fileID: 102900000, guid: 898c13bb50025a543a73c4ced7ee2259, type: 3}
       m_SceneName: TrainingScene
-    PreviewIcon: {fileID: 0}
+    PreviewIcon: {fileID: 21300000, guid: 6872bf6bd46a4c64a8283927537a3227, type: 3}
+    PreviewIconLarge: {fileID: 21300000, guid: 0c70e60f2caba694e985511bd7d84c0d, type: 3}
     IsSceneValid: 1
   - Id: atlantis
     WorldId: 130
@@ -27,5 +28,15 @@ MonoBehaviour:
     SceneToLoad:
       m_SceneAsset: {fileID: 102900000, guid: 3851f78f8d848df48af61a2cc6a0e7b2, type: 3}
       m_SceneName: AtlantisScene
-    PreviewIcon: {fileID: 0}
+    PreviewIcon: {fileID: 21300000, guid: 1bacd2f9f87455a46b80469533fbb2a4, type: 3}
+    PreviewIconLarge: {fileID: 21300000, guid: 84e8e512f0a19524db97b2bb7816826e, type: 3}
+    IsSceneValid: 1
+  - Id: random
+    WorldId: 247
+    DisplayName: Random
+    SceneToLoad:
+      m_SceneAsset: {fileID: 0}
+      m_SceneName: AtlantisScene
+    PreviewIcon: {fileID: 21300000, guid: 167ee90e79861614dbe934a932292de7, type: 3}
+    PreviewIconLarge: {fileID: 21300000, guid: a953c33fa7e5e084893c8175a2777497, type: 3}
     IsSceneValid: 1

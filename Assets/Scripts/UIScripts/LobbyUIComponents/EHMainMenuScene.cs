@@ -30,8 +30,13 @@ public class EHMainMenuScene : EHBaseScene
     }
     #endregion button events
 
-    public override void OnBackButtonPressed()
+    public override void OnBackButtonPressed(bool IsDown)
     {
-        EHGameInstance.Instance.LoadLevel(OnBackScene);
+        base.OnBackButtonPressed(IsDown);
+        
+        if (IsDown)
+        {
+            EHGameInstance.Instance.LoadLevel(OnBackScene);
+        }
     }
 }

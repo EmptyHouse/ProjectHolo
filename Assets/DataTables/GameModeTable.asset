@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2d854c8dce137d4aa7b006c177d7e13, type: 3}
+  m_Name: GameModeTable
+  m_EditorClassIdentifier: 
+  Rows:
+  - Id: local
+    GameSceneToLoad:
+      m_SceneAsset: {fileID: 102900000, guid: 683f18f1b58dfb4409da3dd36604d251, type: 3}
+      m_SceneName: BaseGameLocal
+  - Id: training
+    GameSceneToLoad:
+      m_SceneAsset: {fileID: 102900000, guid: 7a07f2b8c24580c4f9fa1d3e3749ab91, type: 3}
+      m_SceneName: TrainingGameLocal
+  - Id: online
+    GameSceneToLoad:
+      m_SceneAsset: {fileID: 102900000, guid: 2cda990e2423bbf4892e6590ba056729, type: 3}
+      m_SceneName: BaseGameNetworked

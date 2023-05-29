@@ -10,7 +10,7 @@ using EmptyHouseGames.ProjectHolo;
 
 public class EHBaseHUD : MonoBehaviour
 {
-
+    
     #region const values
     private const float JoystickThreshold = .5f;
     private const float WaitTimeBeforeAutoScroll = .35f;
@@ -20,21 +20,23 @@ public class EHBaseHUD : MonoBehaviour
     private const string SubmitActionName = "Submit";
     private const string CancelActionName = "Cancel";
 
+    protected const string AudioSelect = "Select";
+    protected const string AudioSubmit = "Submit";
+    protected const string AudioCancel = "Cancel";
     #endregion const values
 
-    public UnityAction OnSubmitPressed;
-    public UnityAction OnCanceledPressed;
-    public UnityAction<FVector2Int> OnDirectionalInput;
+    public UnityAction OnSubmitButtonDel;
+    public UnityAction OnCanceledButtonDel;
+    public UnityAction<FVector2Int> OnDirectionalInputDel;
 
     // Controller variables
-    public PlayerInput UIPlayerController;
+    public EHUIController UIPlayerController;
 
     private InputAction MoveAction;
     private InputAction SubmitAction;
     private InputAction CancelAction;
 
     private FVector2Int CurrentDirectionalInput;
-    private bool IsScrolling = false;
 
     public EHBaseScene InitialScene;
     // Scene our HUD UI is going to have to tick at the very end of a frame, we will instead have the HUD keep track of all tickable components
@@ -42,6 +44,7 @@ public class EHBaseHUD : MonoBehaviour
     private Stack<EHBaseScene> SceneStack = new Stack<EHBaseScene>();
     [SerializeField]
     private List<FSceneTableRow> ScenesTable = new List<FSceneTableRow>();
+    protected EHAudioComponent AudioComponent;
 
     public EHBaseScene ActiveScene
     {
@@ -71,13 +74,55 @@ public class EHBaseHUD : MonoBehaviour
         {
             Row.Scene.SetAssociatedHUD(this);
         }
-        SetupUIController();
+        UIPlayerController.OnButtonPressedEvent += OnUIButtonPressed;
+        UIPlayerController.OnDirectionalEvent += OnDirectionalInput;
+        AudioComponent = GetComponent<EHAudioComponent>();
     }
 
     protected void OnDestroy()
     {
-        UnbindUIController();
+        UninitializeAllPlayerDevices();
     }
+
+    private void OnUIButtonPressed(EHUIController.EUIButtonInput ButtonInput, int Index)
+    {
+        switch (ButtonInput)
+        {
+            case EHUIController.EUIButtonInput.Submit:
+                OnSubmitButtonDel?.Invoke();
+                ActiveScene?.OnSubmitButtonPressed(true);
+                break;
+            case EHUIController.EUIButtonInput.Cancel:
+                OnCanceledButtonDel?.Invoke();
+                ActiveScene?.OnBackButtonPressed(true);
+                break;
+        }
+    }
+
+    private void OnDirectionalInput(FVector2Int InputDirection, int Index)
+    {
+        if (InputDirection != FVector2Int.Zero)
+        {
+            InputDirection.Y = -InputDirection.Y;
+            OnDirectionalInputDel?.Invoke(InputDirection);
+            ActiveScene?.OnDirectionalInput(InputDirection);
+        }
+    }
+
+    private void OnUIButtonReleased(EHUIController.EUIButtonInput ButtonInput, int Index)
+    {
+        switch (ButtonInput)
+        {
+            case EHUIController.EUIButtonInput.Submit:
+
+                break;
+            case EHUIController.EUIButtonInput.Cancel:
+
+                break;
+        }
+    }
+
+   
 
     public virtual void TickHUD()
     {
@@ -93,8 +138,8 @@ public class EHBaseHUD : MonoBehaviour
 
     public virtual void InitializeGameHUD(EHMatchConfig GameConfig)
     {
+        InitializePlayerDevices(EHGameInstance.GetAllValidDevices());
         if (!InitialScene) return;
-        
         PushScene(InitialScene);
     }
     #region scene methods
@@ -171,96 +216,18 @@ public class EHBaseHUD : MonoBehaviour
     }
     #endregion scene methods
 
-    protected virtual void SetupUIController()
-    {
-        if (UIPlayerController == null)
-        {
-            return;
-        }
-
-        if (!UIPlayerController.SwitchCurrentControlScheme(EHGameInstance.GetAllValidDevices()))
-        {
-            Debug.LogWarning("Error assigning controllers...");
-        }
-        MoveAction = UIPlayerController.actions[MoveActionName];
-        MoveAction.performed += OnMoveAction;
-        UIPlayerController.actions[SubmitActionName].started += OnSubmitAction;
-        UIPlayerController.actions[CancelActionName].started += OnCancelAction;
-    }
-
-    protected virtual void UnbindUIController()
+    public virtual void InitializePlayerDevices(InputDevice[] PlayerDevices)
     {
         if (UIPlayerController == null) return;
-
-        MoveAction.performed -= OnMoveAction;
-        UIPlayerController.actions[SubmitActionName].started -= OnSubmitAction;
-        UIPlayerController.actions[CancelActionName].started -= OnCancelAction;
+        UIPlayerController.InitializePlayerInput(PlayerDevices);
     }
 
-    private void OnMoveAction(CallbackContext Context)
+    public virtual void UninitializeAllPlayerDevices()
     {
-        if (IsScrolling) return;
-        Vector2Int JoystickInput = GetAdjustedPlayerInput(Context.ReadValue<Vector2>());
-        if (JoystickInput != Vector2Int.zero)
-        {
-            StartCoroutine(HoldDirection(JoystickInput));
-        }
+        if (UIPlayerController == null) return;
+        UIPlayerController.UninitializePlayerInput();
     }
 
-    private void OnSubmitAction(CallbackContext Context)
-    {
-        if (Context.ReadValueAsButton())
-        {
-            OnSubmitPressed?.Invoke();
-            ActiveScene?.SubmitPressed();
-        }
-    }
-
-    private void OnCancelAction(CallbackContext Context)
-    {
-        if (Context.ReadValueAsButton())
-        {
-            OnCanceledPressed?.Invoke();
-            ActiveScene?.OnBackButtonPressed();
-        }
-    }
-
-    // Coroutine to hold our directional input for scroling through options
-    private IEnumerator HoldDirection(Vector2Int OriginalDirection)
-    {
-        if (IsScrolling) yield break;
-        OnDirectionalInput?.Invoke(OriginalDirection);
-        ActiveScene?.OnDirectionalInput(OriginalDirection);
-        IsScrolling = true;
-        float TimeRemaining = WaitTimeBeforeAutoScroll;
-        Vector2Int JoystickDirection;
-        while (TimeRemaining > 0)
-
-        {
-            yield return null;
-            JoystickDirection = GetAdjustedPlayerInput(MoveAction.ReadValue<Vector2>());
-            if (JoystickDirection != OriginalDirection)
-            {
-                IsScrolling = false;
-                yield break;
-            }
-        }
-        OnDirectionalInput?.Invoke(OriginalDirection);
-        ActiveScene?.OnDirectionalInput(OriginalDirection);
-        TimeRemaining = WaitTimeAutoScroll;
-        do
-        {
-            yield return null;
-            JoystickDirection = GetAdjustedPlayerInput(MoveAction.ReadValue<Vector2>());
-            if (TimeRemaining <= 0)
-            {
-                OnDirectionalInput?.Invoke(OriginalDirection);
-                TimeRemaining += WaitTimeAutoScroll;
-            }
-        }
-        while (JoystickDirection == OriginalDirection) ;
-        IsScrolling = false;
-    }
 
     private Vector2Int GetAdjustedPlayerInput(Vector2 RawInput)
     {
@@ -268,6 +235,48 @@ public class EHBaseHUD : MonoBehaviour
         int Y = Mathf.Abs(RawInput.y) > JoystickThreshold ? 1 : 0;
         return new Vector2Int(X * (int)Mathf.Sign(RawInput.x), -Y * (int)Mathf.Sign(RawInput.y));
     }
+    
+    #region audio
+
+    public enum EAudioType
+    {
+        Select,
+        Submit, 
+        Cancel,
+    }
+
+    public virtual void PlayAudio(EAudioType Type)
+    {
+        if (AudioComponent == null)
+        {
+            Debug.LogWarning("No Audio Component has been set up for this HUD: " + name);
+            return;
+        }
+        switch (Type)
+        {
+            case EAudioType.Submit:
+                AudioComponent.PlaySoundFX(AudioSubmit);
+                break;
+            case EAudioType.Select:
+                AudioComponent.PlaySoundFX(AudioSelect);
+                break;
+            case EAudioType.Cancel:
+                AudioComponent.PlaySoundFX(AudioCancel);
+                break;
+        }
+    }
+
+    public void PlayAudio(string AudioId)
+    {
+        if (AudioComponent == null)
+        {
+            Debug.LogWarning("No Audio Component Has been set up for this HUD: " + name);
+            return;
+        }
+        
+        AudioComponent.PlaySoundFX(AudioId);
+    }
+    #endregion audio
 }
 
 [System.Serializable]

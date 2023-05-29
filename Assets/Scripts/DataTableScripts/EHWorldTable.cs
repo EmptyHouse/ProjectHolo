@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 [CreateAssetMenu(fileName = "WorldTable", menuName = "ScriptableObjects/WorldTable", order = 1)]
 public class EHWorldTable : EHDataTable<EHWorldDataRow>
@@ -32,6 +34,20 @@ public class EHWorldTable : EHDataTable<EHWorldDataRow>
     {
         return (byte) (WorldName.GetHashCode() % (byte.MaxValue + 1));
     }
+
+    public EHWorldDataRow GetRandomValidStage()
+    {
+        List<EHWorldDataRow> ValidStages = new List<EHWorldDataRow>();
+        foreach (EHWorldDataRow Row in Rows)
+        {
+            if (Row.IsSceneValid)
+            {
+                ValidStages.Add(Row);
+            }
+        }
+
+        return ValidStages[Random.Range(0, ValidStages.Count)];
+    }
 }
 
 [System.Serializable]
@@ -45,6 +61,8 @@ public class EHWorldDataRow : EHTableRow
     public SceneField SceneToLoad;
     [Tooltip("The preview icon that will appear in the world selection UI")]
     public Sprite PreviewIcon;
+    [Tooltip("Larger Icon Display for Stage Selector")]
+    public Sprite PreviewIconLarge;
     [Tooltip("Determines if the world is allowed to be selected")]
     public bool IsSceneValid;
 }

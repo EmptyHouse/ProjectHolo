@@ -4,8 +4,12 @@ using UnityEngine;
 
 public class EHSettingsMenu : EHBaseScene
 {
-    public override void OnBackButtonPressed()
+    public override void OnBackButtonPressed(bool IsDown)
     {
-        PopMe();
+        base.OnBackButtonPressed(IsDown);
+        if (IsDown)
+        {
+            PopMe();
+        }
     }
 }

@@ -379,6 +379,7 @@ public class EHLocalGameMode : EHBaseGameMode
 [System.Serializable]
 public class EHMatchConfig
 {
+    public string GameModeType = "local";
     // Id for the background world that will be loaded in
     public string WorldId;
     // Number of rounds for a player to win

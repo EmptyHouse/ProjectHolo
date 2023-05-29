@@ -14,6 +14,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
         public override void InitializeGameHUD(EHMatchConfig gameConfig)
         {
+            base.InitializeGameHUD(gameConfig);
             for (int i = 0; i < gameConfig.PlayerConfigs.Length; i++)
             {
                 if (PlayerUIList.Length > i)

@@ -27,6 +27,8 @@ public class EHActor : EHSceneComponent
     public EHPhysics2D ActorPhysics { get; private set; }
     public EHEffectManagerComponent EffectManagerComponent { get; private set; }
     public SpriteRenderer SpriteComponent { get; private set; }
+    public EHAudioActorComponent AudioActorComponent { get; private set; }
+
 
 
     #region monobehaviour methods
@@ -38,6 +40,7 @@ public class EHActor : EHSceneComponent
         EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
         SpriteComponent = GetComponentInChildren<SpriteRenderer>();
         ActorPhysics = GetComponent<EHPhysics2D>();
+        AudioActorComponent = GetComponentInChildren<EHAudioActorComponent>();
 
         actorState = (ActorState)InitializeActorStateHolder();
         r_Position = transform.position;
@@ -115,4 +118,17 @@ public class EHActor : EHSceneComponent
         }
         return null;
     }
+    
+    #region audio methods
+
+    public void OnPlayAudioById(string AudioId)
+    {
+        AudioActorComponent?.PlayAudioClipById(AudioId);
+    }
+
+    public void OnStopAudio()
+    {
+        AudioActorComponent?.StopAudio();
+    }
+    #endregion audio methods
 }

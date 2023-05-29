@@ -15,7 +15,7 @@ public class EHSplashScreenHUD : EHBaseHUD
     protected override void Awake()
     {
         base.Awake();
-        OnSubmitPressed += BeginLoadMainMenu;
+        OnSubmitButtonDel += BeginLoadMainMenu;
         FadeIn = GetComponentInChildren<FadeInUI>();
     }
 
@@ -26,6 +26,7 @@ public class EHSplashScreenHUD : EHBaseHUD
 
     private IEnumerator BeginLoadMainMenuCoroutine()
     {
+        AudioComponent.PlaySoundFX(AudioSubmit);
         StartButtonAnimator.Play("SplashStartLoad");
         yield return new WaitForSeconds(.3f);
         FadeIn.FadeIn(.5f);

@@ -10,6 +10,9 @@ public class EHDataTableManager : EHBaseGameManager
 
     [SerializeField] 
     private EHWorldTable WorldDataTable;
+    
+    [SerializeField]
+    private EHGameModeTable GameModeTable;
 
     public override void Initialize()
     {
@@ -40,4 +43,8 @@ public class EHDataTableManager : EHBaseGameManager
     public EHWorldTable GetWorldDataTable() => WorldDataTable;
 
     public EHWorldDataRow GetWorldDataById(string WorldId) => WorldDataTable.FindRow(WorldId);
+
+    public EHGameModeTable GetGameModeDataTable() => GameModeTable;
+
+    public EHGameModeDataRow GetGameModeSceneFromId(string GameModeId) => GameModeTable.FindRow(GameModeId);
 }
