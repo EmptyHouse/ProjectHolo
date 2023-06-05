@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioId: Select
   AudioClipList:
-  - Clip: {fileID: 8300000, guid: ef51de505d8b4044d8f3950ef24cec2a, type: 3}
+  - Clip: {fileID: 8300000, guid: e0a8b645096e09e448498afcbde73e46, type: 3}
     Frequency: 0
   MinVolume: 1
   MaxVolume: 1

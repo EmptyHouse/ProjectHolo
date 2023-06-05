@@ -5,10 +5,35 @@ using UnityEngine.UI;
 
 public class FadeInUI : MonoBehaviour
 {
+    private enum EOnAwakeBehavior
+    {
+        None,
+        Fade_In,
+        Fade_Out,
+    }
     [SerializeField] 
     private Image FadeoutImage;
 
+    [SerializeField]
+    private EOnAwakeBehavior OnAwakeBehavior;
+
+    [SerializeField] 
+    private float TimeForFadeInSeconds = 1;
+
     private bool IsFading = false;
+
+    private void Awake()
+    {
+        switch (OnAwakeBehavior)
+        {
+            case EOnAwakeBehavior.Fade_In:
+                FadeIn(TimeForFadeInSeconds);
+                break;
+            case EOnAwakeBehavior.Fade_Out:
+                FadeOut(TimeForFadeInSeconds);
+                break;
+        }
+    }
 
     public void FadeIn(float TimeToFadeIn = 1)
     {
@@ -23,6 +48,7 @@ public class FadeInUI : MonoBehaviour
     private IEnumerator FadeoutCoroutine(float TimeToComplete, bool IsFadingOut)
     {
         IsFading = false; // do this to cancel other fading processes
+        FadeoutImage.color = new Color(0, 0, 0, IsFadingOut ? 1 : 0);
         yield return null;
         IsFading = true;
         

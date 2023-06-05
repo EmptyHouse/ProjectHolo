@@ -11,6 +11,7 @@ public class EHSplashScreenHUD : EHBaseHUD
     [SerializeField] 
     private SceneField MainMenuScene;
     private FadeInUI FadeIn;
+    private bool IsTransitioning;
 
     protected override void Awake()
     {
@@ -21,11 +22,13 @@ public class EHSplashScreenHUD : EHBaseHUD
 
     private void BeginLoadMainMenu()
     {
+        if (IsTransitioning) return;
         StartCoroutine(BeginLoadMainMenuCoroutine());
     }
 
     private IEnumerator BeginLoadMainMenuCoroutine()
     {
+        IsTransitioning = true;
         AudioComponent.PlaySoundFX(AudioSubmit);
         StartButtonAnimator.Play("SplashStartLoad");
         yield return new WaitForSeconds(.3f);

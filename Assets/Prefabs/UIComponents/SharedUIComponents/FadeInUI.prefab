@@ -127,3 +127,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FadeoutImage: {fileID: 2692014113428755542}
+  OnAwakeBehavior: 0

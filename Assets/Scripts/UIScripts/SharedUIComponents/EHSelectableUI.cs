@@ -18,6 +18,11 @@ public abstract class EHSelectableUI : MonoBehaviour
     public abstract void OnSelected();
     public abstract void OnDeselected();
     public abstract void OnPressed();
+
+    public virtual void OnHorizontalDirectionChanged(int XInput)
+    {
+    }
+
     public virtual void SetDisabled(bool IsDisabled)
     {
         this.IsDisabled = IsDisabled;

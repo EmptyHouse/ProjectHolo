@@ -14,6 +14,9 @@ public class EHDataTableManager : EHBaseGameManager
     [SerializeField]
     private EHGameModeTable GameModeTable;
 
+    [SerializeField] 
+    private EHGameUserSettingsTable UserSettingTable;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -47,4 +50,8 @@ public class EHDataTableManager : EHBaseGameManager
     public EHGameModeTable GetGameModeDataTable() => GameModeTable;
 
     public EHGameModeDataRow GetGameModeSceneFromId(string GameModeId) => GameModeTable.FindRow(GameModeId);
+
+    public EHGameUserSettingsTable GetGameUserSettingsTable() => UserSettingTable;
+
+    public EHGameUserSettingRow GetUserSettingByRow(string UserSettingId) => UserSettingTable.FindRow(UserSettingId);
 }

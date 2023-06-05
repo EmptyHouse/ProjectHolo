@@ -23,6 +23,7 @@ public class EHBaseHUD : MonoBehaviour
     protected const string AudioSelect = "Select";
     protected const string AudioSubmit = "Submit";
     protected const string AudioCancel = "Cancel";
+    protected const string AudioScrollTick = "Scroll";
     #endregion const values
 
     public UnityAction OnSubmitButtonDel;
@@ -241,8 +242,9 @@ public class EHBaseHUD : MonoBehaviour
     public enum EAudioType
     {
         Select,
-        Submit, 
+        Submit,
         Cancel,
+        Scroll,
     }
 
     public virtual void PlayAudio(EAudioType Type)
@@ -262,6 +264,9 @@ public class EHBaseHUD : MonoBehaviour
                 break;
             case EAudioType.Cancel:
                 AudioComponent.PlaySoundFX(AudioCancel);
+                break;
+            case EAudioType.Scroll:
+                AudioComponent.PlaySoundFX(AudioScrollTick);
                 break;
         }
     }

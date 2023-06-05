@@ -15,6 +15,7 @@ public class EHBaseScene : MonoBehaviour
     protected List<EHSelectableUI> SelectableUIList;
     protected int CurrentSelectableIndex = -1;
     public bool IsPopupScene { get { return isPopupScene; } }
+    private FVector2Int PrevioudsInput = FVector2Int.Zero;
 
     #region monobehaviour methods
     protected virtual void Awake()
@@ -51,6 +52,7 @@ public class EHBaseScene : MonoBehaviour
     public virtual void OnHideScene()
     {
         this.gameObject.SetActive(false);
+        PrevioudsInput = FVector2Int.Zero;
     }
 
     public virtual void PushMe()
@@ -110,6 +112,13 @@ public class EHBaseScene : MonoBehaviour
     public void OnDirectionalInput(FVector2Int InputDirection)
     {
         SelectUIElement(CurrentSelectableIndex + InputDirection.Y);
+        EHSelectableUI CurrentSelectedUI = GetCurrentlySelectedUI();
+        if (CurrentSelectedUI != null)
+        {
+            CurrentSelectedUI.OnHorizontalDirectionChanged(InputDirection.X);
+        }
+
+        PrevioudsInput = InputDirection;
     }
 
     

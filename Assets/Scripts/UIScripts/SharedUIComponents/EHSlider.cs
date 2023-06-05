@@ -1,10 +1,14 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class EHSlider : MonoBehaviour
 {
+    public UnityEvent<int> OnValueChanged;
+    
     [SerializeField]
     private int MinValue = 0;
     [SerializeField]
@@ -15,21 +19,32 @@ public class EHSlider : MonoBehaviour
     private int Value;
 
     #region monobehaviour methods
+
+    private void Start()
+    {
+        SetValue(Value);
+    }
+
     private void OnValidate()
     {
         if (FillImage == null) return;
-        SetValue(Value);
+        if (!Application.isPlaying)
+        {
+            SetValue(Value);
+        }
     }
     #endregion monobehaviour methods
 
     public void SetMaxValue(int MaxValue)
     {
         this.MaxValue = MaxValue;
+        SetValue(Value);
     }
 
     public void SetMinValue(int MinValue)
     {
         this.MinValue = MinValue;
+        SetValue(Value);
     }
 
     public void SetValue(int Value)
@@ -37,5 +52,8 @@ public class EHSlider : MonoBehaviour
         this.Value = Mathf.Clamp(Value, MinValue, MaxValue);
         float ImageFillValue = (float)this.Value / (MaxValue - MinValue);
         FillImage.fillAmount = ImageFillValue;
-    }    
+        OnValueChanged?.Invoke(Value);
+    }
+
+    public int GetValue() => Value;
 }

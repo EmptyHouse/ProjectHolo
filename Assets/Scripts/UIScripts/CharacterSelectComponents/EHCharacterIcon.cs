@@ -13,6 +13,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private Image Image_CharacterPortrait;
         [SerializeField]
         private Image LockIcon;
+        [SerializeField]
+        private Image HighlightIcon;
 
         public string CharacterId;
         [SerializeField]
@@ -86,6 +88,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         {
             PlayerText[PlayerIndex].gameObject.SetActive(true);
             Image_CharacterPortrait.color = new Color(1, 1, 1, 1);
+            HighlightIcon.gameObject.SetActive(true);
         }
 
         public void OnCharacterDeselectPlayerIndex(int PlayerIndex)
@@ -96,6 +99,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 if (PText.gameObject.activeSelf) return;
             }
             Image_CharacterPortrait.color = new Color(.8f, .8f, .8f);
+            HighlightIcon.gameObject.SetActive(false);
         }
     }
 }

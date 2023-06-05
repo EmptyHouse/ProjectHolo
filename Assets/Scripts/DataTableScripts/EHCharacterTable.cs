@@ -9,6 +9,7 @@ public class EHCharacterTable : EHDataTable<EHCharacterData>
     public const string DebugLabrys = "labrys";
     public const string DebugYukari = "yukari";
     public const string Gura = "gura";
+    public const string Ina = "ina";
     #endregion character ids
     
     public override void InitializeTable()

@@ -78,6 +78,8 @@ public class EHGameInstance : MonoBehaviour
 
     [Header("Global Assets")] 
     public EHHitFX VisualFX;
+    [SerializeField]
+    private EHGameUserSettings GameUserSettings;
     #endregion scene loading members
 
     #region monobehaviour methods
@@ -93,11 +95,16 @@ public class EHGameInstance : MonoBehaviour
         }
         instance = this;
         
+        
         InitializeFromWorldSettings(ref WorldSettings);
         InitializeManagers();
         DontDestroyOnLoad(this.gameObject);
         InitializeControllerOrder();
+    }
 
+    private void Start()
+    {
+        GameUserSettings.LoadGameSettings();
     }
 
     private void InitializeControllerOrder()
@@ -127,9 +134,12 @@ public class EHGameInstance : MonoBehaviour
     private void OnApplicationQuit()
     {
         OnGameClosedEvent?.Invoke();
+        GameUserSettings.SaveGameSettings();
     }
     #endregion monobehaviour methods
-    
+
+    public EHGameUserSettings GetGameUserSettings() => GameUserSettings;
+
     public void SetGameConfig(EHMatchConfig gameConfig)
     {
         this.GameConfig = gameConfig;

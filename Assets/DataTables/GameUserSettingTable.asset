@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb2d596f21ec7d5499a1ac932c886f0d, type: 3}
+  m_Name: GameUserSettingTable
+  m_EditorClassIdentifier: 
+  Rows:
+  - Id: IsFullScreen
+    SettingName: Full Screen
+    SettingDescription: Toggle if screen is windowed of full screen
+    SettingType: 1
+    DefaultInt: 1
+    MinIntValue: 0
+    MaxIntValue: 0
+  - Id: MasterVolume
+    SettingName: Mstr Vol
+    SettingDescription: 
+    SettingType: 0
+    DefaultInt: 10
+    MinIntValue: 0
+    MaxIntValue: 10
