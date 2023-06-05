@@ -40,7 +40,7 @@ public class EHActor : EHSceneComponent
         EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
         SpriteComponent = GetComponentInChildren<SpriteRenderer>();
         ActorPhysics = GetComponent<EHPhysics2D>();
-        AudioActorComponent = GetComponentInChildren<EHAudioActorComponent>();
+        AudioActorComponent = GetComponent<EHAudioActorComponent>();
 
         actorState = (ActorState)InitializeActorStateHolder();
         r_Position = transform.position;

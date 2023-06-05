@@ -14,9 +14,9 @@ public class EHAudioSoundFX : ScriptableObject
     private float MinVolume = 1f;
     [SerializeField, Range(0f, 1f)]
     private float MaxVolume = 1f;
-    [SerializeField, Range(0f, 1f)] 
+    [SerializeField, Range(0f, 3f)] 
     private float MinPitch = 1f;
-    [SerializeField, Range(0f, 1f)] 
+    [SerializeField, Range(0f, 3f)] 
     private float MaxPitch = 1f;
     [SerializeField]
     private bool IsLooping;
