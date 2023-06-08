@@ -75,6 +75,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         {
             base.TakeDamage(AttackSource, HitData);
         }
+        
+        AssociatedActor.OnPlayAudioById(WasBlocking ? EHAudioActorComponent.HitBlockSoundFX : EHAudioActorComponent.HitConfirmSoundFX);
 
         // NOTE: We may want draw order to be in the PlayableCharacter instead
         CharacterAnimator.SetDrawOrder(EDrawLayer.BottomCharacter);

@@ -8,6 +8,14 @@ using UnityEngine;
 /// </summary>
 public class EHAudioActorComponent : EHActorComponent, ISerializable
 {
+    #region const variales
+    public const string DashSoundFX = "Dash";
+    public const string HitConfirmSoundFX = "HitConfirm";
+    public const string HitBlockSoundFX = "HitBlock";
+    public const string JumpSoundFX = "Jump";
+    #endregion const variables
+    
+    
     private AudioSource AssociatedAudioSource;
     [SerializeField] 
     private List<EHAudioSoundFX> SoundFXList;
@@ -50,6 +58,16 @@ public class EHAudioActorComponent : EHActorComponent, ISerializable
             EHAudioSoundFX SoundFXObj = SoundFXList[i];
             if (SoundFXObj != null)
             {
+                if (LookUpAudioDictionary.ContainsKey(SoundFXObj.AudioId))
+                {
+                    Debug.LogWarning("There is a duplicated Id: " + SoundFXObj.AudioId);
+                    continue;
+                }
+
+                if (string.IsNullOrEmpty(SoundFXObj.AudioId))
+                {
+                    Debug.LogWarning("Invalid Id: " + SoundFXObj.AudioId);
+                }
                 LookUpAudioDictionary.Add(SoundFXObj.AudioId, i);
             }
         }

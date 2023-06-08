@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56417d2019b68164a9a9e32ad7209564, type: 3}
+  m_Name: GuraStandingLight
+  m_EditorClassIdentifier: 
+  audioId: SLight
+  AudioClipList:
+  - Clip: {fileID: 8300000, guid: 074e6af44314b214c8b9042822da0fbf, type: 3}
+    Frequency: 0
+  MinVolume: 0.8
+  MaxVolume: 0.85
+  MinPitch: 1.1
+  MaxPitch: 1.15
+  IsLooping: 0

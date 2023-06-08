@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 [CreateAssetMenu(fileName = "AudioFX", menuName = "ScriptableObjects/AudioFX", order = 1)]
 public class EHAudioSoundFX : ScriptableObject
@@ -20,6 +22,14 @@ public class EHAudioSoundFX : ScriptableObject
     private float MaxPitch = 1f;
     [SerializeField]
     private bool IsLooping;
+
+    private void OnValidate()
+    {
+        if (MinVolume > MaxVolume) MinVolume = MaxVolume;
+        if (MaxVolume < MinVolume) MaxVolume = MinVolume;
+        if (MinPitch > MaxPitch) MinPitch = MaxPitch;
+        if (MaxPitch < MinPitch) MaxPitch = MinPitch;
+    }
 
     public FAudioData GetAudioData()
     {

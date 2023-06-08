@@ -18,6 +18,6 @@ MonoBehaviour:
     Frequency: 0
   MinVolume: 0.9
   MaxVolume: 1
-  MinPitch: 1
+  MinPitch: 0.9
   MaxPitch: 1
   IsLooping: 0
