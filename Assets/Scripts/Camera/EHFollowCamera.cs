@@ -105,4 +105,12 @@ public class EHFollowCamera : EHActor
         followCameraState.LocalCameraOffset = LocalOffset;
         cameraContainer.localPosition = LocalOffset;
     }
+
+    public void StartCameraShake()
+    {
+        EHCameraShakeEffect CameraShakeEffect = new EHCameraShakeEffect();
+        CameraShakeEffect.ShakeIntensity = .1f;
+        CameraShakeEffect.SetDurationFrames(10);
+        EffectManagerComponent.ApplyEffect(CameraShakeEffect);
+    }
 }

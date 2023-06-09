@@ -189,4 +189,10 @@ public class EHPlayableCharacter : EHActor, ITickable
     {
         return CharacterController.PlayerState.IsBurstAvailable();
     }
+
+    public void OnHardLanding()
+    {
+        EHLocalGameMode LocalGameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
+        LocalGameMode.MainGameCamera.StartCameraShake();
+    }
 }

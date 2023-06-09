@@ -16,8 +16,8 @@ MonoBehaviour:
   AudioClipList:
   - Clip: {fileID: 8300000, guid: 42bd9ea7e1e469745905325fc2af4f44, type: 3}
     Frequency: 0
-  MinVolume: 0.9
-  MaxVolume: 1
-  MinPitch: 0.75
-  MaxPitch: 0.8
+  MinVolume: 0.4
+  MaxVolume: 0.5
+  MinPitch: 0.8
+  MaxPitch: 0.85
   IsLooping: 0

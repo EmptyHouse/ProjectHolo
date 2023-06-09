@@ -14,7 +14,7 @@ public class EHCameraShakeEffect : EHEffect
     {
         base.InitializeEffect(EffectManagerComponent);
         DurationType = EEffectDuration.Duration;
-        CameraActor = (EHFollowCamera)EffectManagerComponent.GetAssociatedActor();
+        CameraActor = (EHFollowCamera) EffectManagerComponent.GetAssociatedActor();
     }
 
     public override void TickEffect()
@@ -26,5 +26,12 @@ public class EHCameraShakeEffect : EHEffect
         FVector2 Offset = new FVector2(X, Y) * ShakeIntensity;
         CameraActor.SetLocalCameraOffset(Offset);
     }
+
+    public override void OnEndEffect()
+    {
+        base.OnEndEffect();
+        CameraActor.SetLocalCameraOffset(FVector2.Zero);
+    }
+
     #endregion override methods
 }
