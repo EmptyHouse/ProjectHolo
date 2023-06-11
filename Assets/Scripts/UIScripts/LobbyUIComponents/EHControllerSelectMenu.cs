@@ -1,13 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
+using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
+using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
-using UnityEngine.UIElements;
 
 public class EHControllerSelectMenu : EHBaseScene
 {
+    private class EHInputDeviceInfo
+    {
+        public FVector2Int PreviousInput;
+        public InputDevice Device;
+    }
     private const float ControllerDeadzone = .6f;
     [SerializeField]
     private EHControllerIcon ControllerTemplate;
@@ -22,7 +26,7 @@ public class EHControllerSelectMenu : EHBaseScene
     private FadeInUI fadeInUI;
     private List<EHControllerIcon> AllControllerIcons = new List<EHControllerIcon>();
     
-    private List<InputDevice> AllAvailableControllers;
+    private List<EHInputDeviceInfo> AllAvailableControllers;
     private InputDevice Player1Device;
     private InputDevice Player2Device;
     private PlayerInput AllPlayerInput;
@@ -34,7 +38,7 @@ public class EHControllerSelectMenu : EHBaseScene
     protected override void Awake()
     {
         base.Awake();
-        AllAvailableControllers = new List<InputDevice>();
+        AllAvailableControllers = new List<EHInputDeviceInfo>();
         AllPlayerInput = GetComponent<PlayerInput>();
     }
 
@@ -58,12 +62,17 @@ public class EHControllerSelectMenu : EHBaseScene
         if (IsTransitioning) return;
         
         Vector2 Direction = Context.ReadValue<Vector2>();
-        if (Mathf.Abs(Direction.x) < ControllerDeadzone) return;
+        FVector2Int CurrentDirection = new FVector2Int((int)Mathf.Sign(Direction.x), 0);
         for (int i = 0; i < AllAvailableControllers.Count; ++i)
         {
-            if (Context.control.device == AllAvailableControllers[i])
+            if (Context.control.device == AllAvailableControllers[i].Device)
             {
-                if (Direction.x < 0)
+                if (Mathf.Abs(Direction.x) < ControllerDeadzone)
+                {
+                    AllAvailableControllers[i].PreviousInput = FVector2Int.Zero;
+                    return;
+                }
+                if (Direction.x < 0 && CurrentDirection.X != AllAvailableControllers[i].PreviousInput.X)
                 {
                     if (Context.control.device == Player2Device)
                     {
@@ -78,17 +87,22 @@ public class EHControllerSelectMenu : EHBaseScene
                 }
                 else
                 {
-                    if (Context.control.device == Player1Device)
+                    if (Direction.x > 0 && CurrentDirection.X != AllAvailableControllers[i].PreviousInput.X)
                     {
-                        SetPlayerUnoccupied(0, i);
-                        Player1Device = null;
-                    }
-                    else if (Player2Device == null)
-                    {
-                        Player2Device = Context.control.device;
-                        SetPlayerOccupied(1, i);
+                        if (Context.control.device == Player1Device)
+                        {
+                            SetPlayerUnoccupied(0, i);
+                            Player1Device = null;
+                        }
+                        else if (Player2Device == null)
+                        {
+                            Player2Device = Context.control.device;
+                            SetPlayerOccupied(1, i);
+                        }
                     }
                 }
+                AllAvailableControllers[i].PreviousInput = CurrentDirection;
+                return;
             }
         }
     }
@@ -114,15 +128,25 @@ public class EHControllerSelectMenu : EHBaseScene
         int index = 0;
         foreach (InputDevice PadDevice in Gamepad.all)
         {
-            AllAvailableControllers.Add(PadDevice);
+            AllAvailableControllers.Add(new EHInputDeviceInfo()
+            {
+                PreviousInput = FVector2Int.Zero,
+                Device = PadDevice
+            });
         }
         if (Keyboard.current != null)
         {
-            AllAvailableControllers.Add(Keyboard.current);
+            AllAvailableControllers.Add(new EHInputDeviceInfo()
+            {
+                PreviousInput = FVector2Int.Zero,
+                Device = Keyboard.current,
+            });
         }
 
-        AllPlayerInput.SwitchCurrentControlScheme(AllAvailableControllers.ToArray());
-        foreach (InputDevice Device in AllAvailableControllers)
+        List<InputDevice> AllInputDevices = new List<InputDevice>();
+        foreach (EHInputDeviceInfo DeviceInfo in AllAvailableControllers) AllInputDevices.Add(DeviceInfo.Device);
+        AllPlayerInput.SwitchCurrentControlScheme(AllInputDevices.ToArray());
+        foreach (EHInputDeviceInfo Device in AllAvailableControllers)
         {
             EHControllerIcon Controller = Instantiate(ControllerTemplate, this.transform);
             Controller.SetControllerNumber(index + 1);
