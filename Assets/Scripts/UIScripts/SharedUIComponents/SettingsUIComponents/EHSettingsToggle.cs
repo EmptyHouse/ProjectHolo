@@ -22,9 +22,9 @@ public class EHSettingsToggle : EHSelectableSettingsUI
         Button.OnButtonPressedEvent.AddListener(OnButtonPressed);
     }
 
-    private void OnValidate()
+    protected override void OnValidate()
     {
-        
+        base.OnValidate();
     }
 
     #region override functions

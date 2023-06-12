@@ -786,6 +786,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3c1e212fbadb5604fb20a2b747e0ed00, type: 2}
   - {fileID: 11400000, guid: a8d1ff56e148bab4c96f4992f9668b92, type: 2}
   - {fileID: 11400000, guid: de0c45f958c574248bf7cbdd250f53f7, type: 2}
+  - {fileID: 11400000, guid: 1300718a8188e8d47ab838760b36607f, type: 2}
 --- !u!1 &7492978099031283374
 GameObject:
   m_ObjectHideFlags: 0
@@ -1995,7 +1996,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 252903879955778105, guid: 506364bdd0640ea4d944d082625745ca, type: 3}
       propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnLocalGamePressed
+      value: OnTrainingGamePressed
       objectReference: {fileID: 0}
     - target: {fileID: 252903879955778105, guid: 506364bdd0640ea4d944d082625745ca, type: 3}
       propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName

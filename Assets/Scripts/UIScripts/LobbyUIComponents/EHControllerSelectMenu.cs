@@ -48,6 +48,7 @@ public class EHControllerSelectMenu : EHBaseScene
         InitializeControllers();
         InputAction MoveAction = AllPlayerInput.actions["Move"];
         MoveAction.performed += OnMoveController;
+        MoveAction.canceled += OnMoveController;
     }
 
     public override void OnHideScene()
@@ -55,6 +56,7 @@ public class EHControllerSelectMenu : EHBaseScene
         base.OnHideScene();
         InputAction MoveAction = AllPlayerInput.actions["Move"];
         MoveAction.performed -= OnMoveController;
+        MoveAction.canceled += OnMoveController;
     }
 
     private void OnMoveController(InputAction.CallbackContext Context)
@@ -160,7 +162,7 @@ public class EHControllerSelectMenu : EHBaseScene
         PlayerPanels[PlayerIndex].SetIsOccupied(true);
         AllControllerIcons[ControllerIndex].SetSelectedPlayerNumber(PlayerIndex + 1);
         AllControllerIcons[ControllerIndex].MoveToPosition(PlayerPanels[PlayerIndex].GetControllerPosition());
-        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Select);
+        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Move);
     }
 
     private void SetPlayerUnoccupied(int PlayerIndex, int ControllerIndex)
@@ -168,7 +170,7 @@ public class EHControllerSelectMenu : EHBaseScene
         PlayerPanels[PlayerIndex].SetIsOccupied(false);
         AllControllerIcons[ControllerIndex].SetSelectedPlayerNumber(0);
         AllControllerIcons[ControllerIndex].MoveToPosition(ControllerStartingPivot.anchoredPosition + (ControllerIndex * 25 * Vector2.down));
-        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Select);
+        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Move);
     }
 
     public override void OnBackButtonPressed(bool IsDown)
@@ -179,6 +181,7 @@ public class EHControllerSelectMenu : EHBaseScene
         if (IsDown)
         {
             PopMe();
+            AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
         }
     }
 

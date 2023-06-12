@@ -11,17 +11,11 @@ namespace EmptyHouseGames.ProjectHolo.UI
 {
     public class EHCharacterSelectInfo : MonoBehaviour
     {
-        private readonly int Anim_SelectChangeAnim = Animator.StringToHash("OnSelect");
-        private readonly int Anim_ConfirmSelection = Animator.StringToHash("OnConfirmCharacter");
-        private readonly int Anim_CancelSelection = Animator.StringToHash("Empty");
-
         [SerializeField]
         private TMP_Text CharacterName;
-        [SerializeField]
-        private Image CharacterPortrait;
         private EHCharacterPreview PreviewCharacter;
-        [FormerlySerializedAs("CharacterSelectAnim")] [SerializeField]
-        private Animator CharacterPortraitAnim;
+        [SerializeField] 
+        private EHCharacterPortrait CharacterPortraitGroup;
         [SerializeField] 
         private EHCharacterColorSelect CharacterColorSelect;
         private bool IsActive = true;
@@ -34,8 +28,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 return;
             }
             CharacterName.text = CharacterData.CharacterName;
-            CharacterPortrait.sprite = CharacterData.CharacterSelectImage;
-            CharacterPortraitAnim?.Play(Anim_SelectChangeAnim, -1, 0);
+            CharacterPortraitGroup.UpdateFromCharacterData(CharacterData);
             PreviewCharacter?.UpdateCharacterPreview(CharacterData.Id);
         }
 
@@ -49,7 +42,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             this.IsActive = IsActive;
             PreviewCharacter.gameObject.SetActive(IsActive);
             gameObject.SetActive(IsActive);
-            CharacterPortrait.gameObject.SetActive(IsActive);
+            CharacterPortraitGroup.gameObject.SetActive(IsActive);
             CharacterName.gameObject.SetActive(IsActive);
         }
         
@@ -61,12 +54,12 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
         private void OnCharacterSelectionConfirmed()
         {
-            CharacterPortraitAnim?.Play(Anim_ConfirmSelection);
+            CharacterPortraitGroup.ConfirmCharacterSelection();
         }
 
         public void OnCharacterSelectionCancelled()
         {
-            CharacterPortraitAnim?.Play(Anim_CancelSelection);
+            CharacterPortraitGroup.CancelCharacterSelection();
         }
 
         public void SetPreviewCharacter(EHCharacterPreview PreviewCharacter)

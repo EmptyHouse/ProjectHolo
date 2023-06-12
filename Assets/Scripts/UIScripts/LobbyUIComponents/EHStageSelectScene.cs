@@ -43,8 +43,8 @@ public class EHStageSelectScene : EHBaseScene
 
     public override void OnSubmitButtonPressed(bool IsDown)
     {
-        base.OnSubmitButtonPressed(IsDown);
         if (IsTransitioning) return;
+        base.OnSubmitButtonPressed(IsDown);
         if (IsDown)
         {
             StartCoroutine(TransitionFromSelectToGameCoroutine());
@@ -52,16 +52,15 @@ public class EHStageSelectScene : EHBaseScene
     }
     
     public override void OnBackButtonPressed(bool IsDown)
-    {
-        base.OnBackButtonPressed(IsDown);
+    {        
         if (IsTransitioning) return;
+        base.OnBackButtonPressed(IsDown);
         PopMe();
     }
     
     private IEnumerator TransitionFromSelectToGameCoroutine()
     {
         IsTransitioning = true;
-        yield return new WaitForSeconds(.6f);
         float TimeToFadeIn = 1;
         FadeInUI.FadeIn(TimeToFadeIn);
         yield return new WaitForSeconds(TimeToFadeIn);

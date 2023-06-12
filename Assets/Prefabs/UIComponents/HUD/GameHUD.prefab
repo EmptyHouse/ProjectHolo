@@ -1216,6 +1216,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player1DisplayUI
       objectReference: {fileID: 0}
+    - target: {fileID: 622932572156918387, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1005767387178988861, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4281545633
@@ -1357,6 +1361,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 8354434754699164332}
     m_Modifications:
+    - target: {fileID: 1999883853755605446, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5548795818844790833, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1614,6 +1622,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player2DisplayUI
       objectReference: {fileID: 0}
+    - target: {fileID: 622932572156918387, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1005767387178988861, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4281545633
@@ -1725,6 +1737,18 @@ PrefabInstance:
     - target: {fileID: 3725408178928539923, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
       propertyPath: m_LocalScale.x
       value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904705996051765990, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
+      propertyPath: m_Pivot.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904705996051765990, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904705996051765990, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4717711512752475839, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
       propertyPath: m_AnchorMax.x

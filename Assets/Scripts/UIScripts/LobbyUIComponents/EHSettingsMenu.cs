@@ -48,6 +48,7 @@ public class EHSettingsMenu : EHBaseScene
         if (IsDown)
         {
             PopMe();
+            AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
         }
     }
 }

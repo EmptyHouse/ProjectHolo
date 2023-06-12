@@ -12,6 +12,13 @@ public class EHMainMenuScene : EHBaseScene
     public void OnLocalGamePressed()
     {
         AssociatedHUD.PushScene("ControllerSelect");
+        EHGameInstance.Instance.GameConfig.GameModeType = "local";
+    }
+
+    public void OnTrainingGamePressed()
+    {
+        AssociatedHUD.PushScene("ControllerSelect");
+        EHGameInstance.Instance.GameConfig.GameModeType = "training";
     }
 
     public void OnNetworkedGamePressed()

@@ -1679,7 +1679,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!114 &5548795820239543370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2646,6 +2646,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4606890555751478165, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+      propertyPath: Highlight
+      value: 
+      objectReference: {fileID: 7731724596988420747}
+    - target: {fileID: 4606890555751478165, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: isPopupScene
       value: 1
       objectReference: {fileID: 0}
@@ -2671,6 +2675,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+--- !u!114 &7731724596988420747 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3124202525842021257, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+  m_PrefabInstance: {fileID: 4618440501020080386}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &9061523854651606515 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4456031202811903217, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}

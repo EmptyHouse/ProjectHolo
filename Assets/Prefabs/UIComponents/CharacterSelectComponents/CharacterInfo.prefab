@@ -498,7 +498,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -175, y: 550}
+  m_AnchoredPosition: {x: -100, y: 525}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4937893516566801677
@@ -779,6 +779,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CharacterName: {fileID: 2605349280702573717}
-  CharacterPortrait: {fileID: 0}
-  CharacterPortraitAnim: {fileID: 0}
+  CharacterPortraitGroup: {fileID: 0}
   CharacterColorSelect: {fileID: 4937893516566801677}
