@@ -12,6 +12,13 @@ using static UnityEngine.InputSystem.InputAction;
 /// </summary>
 public class EHPlayerController : EHBaseController
 {
+    private const string LightActionName = "Light";
+    private const string MediumActionName = "Medium";
+    private const string HeavyActionName = "Heavy";
+    private const string SpecialActionName = "Special";
+    private const string PauseActionName = "Pause";
+    private const string MoveActionName = "Move";
+    
     // The delay between pressing an input and the action being performed
     // Important for rollback to so that we have a buffer between inputs
     private const int BUTTON_INPUT_DELAY = 3;
@@ -20,7 +27,7 @@ public class EHPlayerController : EHBaseController
     private PlayerInput InGamePlayerInput;
 
     // Since this is on an event system we will cache the values and update on every tick to the base controller
-    private InputAction MoveAction;
+    private InputAction MoveInputAction;
     private EButtonInput CachedButtonInput;
     
     #region monobehaivour methods
@@ -34,12 +41,18 @@ public class EHPlayerController : EHBaseController
     {
         InitializePlayerInputs();
     }
+
+    private void OnDestroy()
+    {
+        UninitializePlayerInputs();
+    }
+
     #endregion monobehaviour methods
 
     #region override methods
     protected override EButtonInput GetCurrentInputState()
     {
-        Vector2 PlayerAxis = MoveAction.ReadValue<Vector2>();
+        Vector2 PlayerAxis = MoveInputAction.ReadValue<Vector2>();
         UpdateHorizontalInput(PlayerAxis.x);
         UpdateVerticalInput(PlayerAxis.y);
         return CachedButtonInput;
@@ -77,23 +90,42 @@ public class EHPlayerController : EHBaseController
         {
             Debug.LogWarning("Invalid Input Device Assigned");
         }
-        
-        InputAction LightAction = InGamePlayerInput.actions["Light"];
+        InputAction LightAction = InGamePlayerInput.actions[LightActionName];
         LightAction.started += OnLightAction;
         LightAction.canceled += OnLightAction;
-        InputAction MediumAction = InGamePlayerInput.actions["Medium"];
+        InputAction MediumAction = InGamePlayerInput.actions[MediumActionName];
         MediumAction.started += OnMediumAction;
         MediumAction.canceled += OnMediumAction;
-        InputAction HeavyAction = InGamePlayerInput.actions["Heavy"];
+        InputAction HeavyAction = InGamePlayerInput.actions[HeavyActionName];
         HeavyAction.started += OnHeavyAction;
         HeavyAction.canceled += OnHeavyAction;
-        InputAction SpecialAction = InGamePlayerInput.actions["Special"];
+        InputAction SpecialAction = InGamePlayerInput.actions[SpecialActionName];
         SpecialAction.started += OnSpecialAction;
         SpecialAction.canceled += OnSpecialAction;
-        InGamePlayerInput.actions["Pause"].started += OnGamePaused;
+        InGamePlayerInput.actions[PauseActionName].started += OnGamePaused;
 
         // Movement seems unreliable when using events. Instead we will poll it
-        MoveAction = InGamePlayerInput.actions["Move"];
+        MoveInputAction = InGamePlayerInput.actions[MoveActionName];
+    }
+
+    private void UninitializePlayerInputs()
+    {
+        if (InGamePlayerInput)
+        {
+            InputAction LightAction = InGamePlayerInput.actions[LightActionName];
+            LightAction.started -= OnLightAction;
+            LightAction.canceled -= OnLightAction;
+            InputAction MediumAction = InGamePlayerInput.actions[MediumActionName];
+            MediumAction.started -= OnMediumAction;
+            MediumAction.canceled -= OnMediumAction;
+            InputAction HeavyAction = InGamePlayerInput.actions[HeavyActionName];
+            HeavyAction.started -= OnHeavyAction;
+            HeavyAction.canceled -= OnHeavyAction;
+            InputAction SpecialAction = InGamePlayerInput.actions[SpecialActionName];
+            SpecialAction.started -= OnSpecialAction;
+            SpecialAction.canceled -= OnSpecialAction;
+            InGamePlayerInput.actions[PauseActionName].started -= OnGamePaused;
+        }
     }
 
     // Should be fine to have these be event based. Assumedly this should be called immediately when the button is pressed, so caching them shouldn't effect the order. 
@@ -129,7 +161,10 @@ public class EHPlayerController : EHBaseController
 
     private void OnGamePaused(CallbackContext Context)
     {
-        ((EHLocalGameMode)EHGameInstance.Instance.GameMode).PauseGame();
+        if (Context.ReadValueAsButton())
+        {
+            ((EHLocalGameMode)EHGameInstance.Instance.GameMode).PauseGame();
+        }
     }
     #endregion input action events
 }

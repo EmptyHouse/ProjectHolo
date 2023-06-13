@@ -109,6 +109,10 @@ public class EHBaseScene : MonoBehaviour
     {
     }
 
+    public virtual void OnConfirmButtonPressed(bool IsDown)
+    {
+    }
+
     public void OnDirectionalInput(FVector2Int InputDirection)
     {
         SelectUIElement(CurrentSelectableIndex + InputDirection.Y);

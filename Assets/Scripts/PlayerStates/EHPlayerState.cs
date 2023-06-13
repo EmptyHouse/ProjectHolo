@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -24,7 +25,7 @@ public class EHPlayerState : MonoBehaviour, ITickable
     public int TotalMeter { get; set; }
     public float TotalBurst { get; set; }
     public FComboData ComboData { get; private set; }
-    private int NumberOfFramesToFillBurst = 60;
+    private int NumberOfFramesToFillBurst = 3600;
     
 
     public void IncrementMeter(int MeterToAdd)
@@ -91,6 +92,11 @@ public class EHPlayerState : MonoBehaviour, ITickable
         if (PreviousBurstValue != TotalBurst) OnBurstUpdated?.Invoke(TotalBurst);
     }
     #region override functions
+
+    protected void Awake()
+    {
+        SetBurstValue(MaxBurst);
+    }
 
     public void Tick()
     {

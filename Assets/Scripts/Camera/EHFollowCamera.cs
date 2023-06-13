@@ -108,7 +108,7 @@ public class EHFollowCamera : EHActor
 
     public void StartCameraShake()
     {
-        EHCameraShakeEffect CameraShakeEffect = new EHCameraShakeEffect();
+        EHCameraShakeEffect CameraShakeEffect = ScriptableObject.CreateInstance<EHCameraShakeEffect>();
         CameraShakeEffect.ShakeIntensity = .1f;
         CameraShakeEffect.SetDurationFrames(10);
         EffectManagerComponent.ApplyEffect(CameraShakeEffect);

@@ -1585,6 +1585,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9221412328392559255, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+      propertyPath: SettingsScene
+      value: 
+      objectReference: {fileID: 9147428454863536779}
+    - target: {fileID: 9221412328392559255, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+      propertyPath: MainMenuScene.m_SceneName
+      value: MainMenuScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 9221412328392559255, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+      propertyPath: MainMenuScene.m_SceneAsset
+      value: 
+      objectReference: {fileID: 102900000, guid: f33f0a1d02697d54b9296728e5fe9822, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
 --- !u!224 &1076724383989575004 stripped
@@ -1612,6 +1624,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b43feab77a6c1064abe780ab6cabbec6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &9147428454863536779 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4396132054737023898, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+  m_PrefabInstance: {fileID: 4895416613316063505}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4576c670e5fc46459cb476ab1e2a95e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &8015027655232842020

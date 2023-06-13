@@ -9,6 +9,10 @@ using static UnityEngine.InputSystem.InputAction;
 // vital that our UI Controller is persisted
 public class EHUIController : MonoBehaviour
 {
+    private const string MoveActionName = "Move";
+    private const string SubmitActionName = "Submit";
+    private const string CancelActionName = "Cancel";
+    private const string ConfirmActionName = "Confirm";
     
     [System.Serializable]
     private struct FUIButtonInput
@@ -21,6 +25,7 @@ public class EHUIController : MonoBehaviour
     {
         Submit,
         Cancel,
+        Confirm,
         Size,
     }
     
@@ -53,15 +58,19 @@ public class EHUIController : MonoBehaviour
     {
         if (PlayerDevices == null) return false;
         bool WasSwitched = AssociatedPlayerInput.SwitchCurrentControlScheme(PlayerDevices);
-        InputAction SubmitAction = AssociatedPlayerInput.actions["Submit"];
+        InputAction SubmitAction = AssociatedPlayerInput.actions[SubmitActionName];
         SubmitAction.started += OnSubmitAction;
         SubmitAction.canceled += OnSubmitAction;
 
-        InputAction CancelAction = AssociatedPlayerInput.actions["Cancel"];
+        InputAction CancelAction = AssociatedPlayerInput.actions[CancelActionName];
         CancelAction.started += OnCancelAction;
         CancelAction.canceled += OnCancelAction;
 
-        JoystickAction = AssociatedPlayerInput.actions["Move"];
+        InputAction ConfirmAction = AssociatedPlayerInput.actions[ConfirmActionName];
+        ConfirmAction.started += OnConfirmAction;
+        ConfirmAction.canceled += OnConfirmAction;
+
+        JoystickAction = AssociatedPlayerInput.actions[MoveActionName];
         enabled = true;
         return WasSwitched;
     }
@@ -69,14 +78,18 @@ public class EHUIController : MonoBehaviour
     public void UninitializePlayerInput()
     {
         CachedDirectionalInput = Vector2Int.zero;
-        InputAction SubmitAction = AssociatedPlayerInput.actions["Submit"];
+        InputAction SubmitAction = AssociatedPlayerInput.actions[SubmitActionName];
         SubmitAction.started -= OnSubmitAction;
         SubmitAction.canceled -= OnSubmitAction;
 
-        InputAction CancelAction = AssociatedPlayerInput.actions["Cancel"];
+        InputAction CancelAction = AssociatedPlayerInput.actions[CancelActionName];
         CancelAction.started -= OnCancelAction;
         CancelAction.canceled -= OnCancelAction;
 
+        InputAction ConfirmAction = AssociatedPlayerInput.actions[ConfirmActionName];
+        ConfirmAction.started -= OnConfirmAction;
+        ConfirmAction.canceled -= OnConfirmAction;
+        
         JoystickAction = null;
         enabled = false;
         // AssociatedPlayerInput.SwitchCurrentControlScheme(new InputDevice[]{});
@@ -126,6 +139,18 @@ public class EHUIController : MonoBehaviour
         else
         {
             OnButtonReleasedEvent?.Invoke(EUIButtonInput.Cancel, Index);
+        }
+    }
+
+    private void OnConfirmAction(CallbackContext Context)
+    {
+        if (Context.ReadValueAsButton())
+        {
+            OnButtonPressedEvent?.Invoke(EUIButtonInput.Confirm, Index);
+        }
+        else
+        {
+            OnButtonReleasedEvent?.Invoke(EUIButtonInput.Confirm, Index);
         }
     }
     #endregion button inputs

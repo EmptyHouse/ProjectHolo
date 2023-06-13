@@ -16,9 +16,7 @@ public class EHBaseHUD : MonoBehaviour
     private const float WaitTimeBeforeAutoScroll = .35f;
     private const float WaitTimeAutoScroll = .1f;
 
-    private const string MoveActionName = "Move";
-    private const string SubmitActionName = "Submit";
-    private const string CancelActionName = "Cancel";
+    
 
     protected const string AudioSelect = "Select";
     protected const string AudioSubmit = "Submit";
@@ -29,6 +27,7 @@ public class EHBaseHUD : MonoBehaviour
 
     public UnityAction OnSubmitButtonDel;
     public UnityAction OnCanceledButtonDel;
+    public UnityAction OnConfirmButtonDel;
     public UnityAction<FVector2Int> OnDirectionalInputDel;
 
     // Controller variables
@@ -98,6 +97,10 @@ public class EHBaseHUD : MonoBehaviour
                 OnCanceledButtonDel?.Invoke();
                 ActiveScene?.OnBackButtonPressed(true);
                 break;
+            case EHUIController.EUIButtonInput.Confirm:
+                OnConfirmButtonDel?.Invoke();
+                ActiveScene?.OnConfirmButtonPressed(true);
+                break;
         }
     }
 
@@ -163,6 +166,7 @@ public class EHBaseHUD : MonoBehaviour
         if (SceneStack.Contains(Scene))
         {
             Scene.gameObject.SetActive(false);
+            Scene.OnHideScene();
             SceneStack.Pop();
             if (SceneStack.TryPeek(out EHBaseScene outScene))
             {

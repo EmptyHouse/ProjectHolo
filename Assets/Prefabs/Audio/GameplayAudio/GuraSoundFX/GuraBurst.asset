@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56417d2019b68164a9a9e32ad7209564, type: 3}
+  m_Name: GuraBurst
+  m_EditorClassIdentifier: 
+  audioId: Burst
+  AudioClipList:
+  - Clip: {fileID: 8300000, guid: e0818f9a64b1c1b4d8e1519500997d15, type: 3}
+    Frequency: 0
+  MinVolume: 0.95
+  MaxVolume: 1
+  MinPitch: 0.95
+  MaxPitch: 1.05
+  IsLooping: 0
