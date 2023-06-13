@@ -101,7 +101,6 @@ public class EHBaseScene : MonoBehaviour
         if (IsDown && CurrentSelectableIndex >= 0)
         {
             SelectableUIList[CurrentSelectableIndex].OnPressed();
-            AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
         }
     }
     

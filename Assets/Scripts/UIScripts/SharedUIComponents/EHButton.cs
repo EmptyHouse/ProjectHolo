@@ -96,6 +96,7 @@ public class EHButton : EHSelectableUI
     public override void OnPressed()
     {
         OnButtonPressedEvent?.Invoke();
+        EHGameInstance.Instance.GameHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
         // Debug.Log("Button: " + name + " was pressed");
     }
 

@@ -178,12 +178,22 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     return;
                 }
 
+                EHCharacterData CharacterData =
+                    EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
+                
                 switch (SelectionState.PlayerSelectionState)
                 {
                     case EPlayerSelectionState.NotSelected:
-                        SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.ColorSelection);
-                        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
-                        CurrentCharacterIcon.OnCharacterDeselectPlayerIndex(PlayerIndex);
+                        if (CharacterData.IsLocked)
+                        {
+                            AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Error);
+                        }
+                        else
+                        {
+                            SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.ColorSelection);
+                            AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
+                            CurrentCharacterIcon.OnCharacterDeselectPlayerIndex(PlayerIndex);
+                        }
                         break;
                     case EPlayerSelectionState.ColorSelection:
                         SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.Confirmed);

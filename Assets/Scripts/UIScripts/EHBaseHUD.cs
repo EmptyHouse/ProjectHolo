@@ -23,6 +23,7 @@ public class EHBaseHUD : MonoBehaviour
     protected const string AudioCancel = "Cancel";
     protected const string AudioScrollTick = "Scroll";
     protected const string AudioCursorMove = "Move";
+    protected const string AudioError = "Error";
     #endregion const values
 
     public UnityAction OnSubmitButtonDel;
@@ -251,6 +252,7 @@ public class EHBaseHUD : MonoBehaviour
         Cancel,
         Scroll,
         Move,
+        Error,
     }
 
     public virtual void PlayAudio(EAudioType Type)
@@ -276,6 +278,9 @@ public class EHBaseHUD : MonoBehaviour
                 break;
             case EAudioType.Move:
                 AudioComponent.PlaySoundFX(AudioCursorMove);
+                break;
+            case EAudioType.Error:
+                AudioComponent.PlaySoundFX(AudioError);
                 break;
         }
     }
