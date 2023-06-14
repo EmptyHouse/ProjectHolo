@@ -1109,6 +1109,8 @@ MonoBehaviour:
   ScenesTable:
   - Id: PauseMenu
     Scene: {fileID: 4326000869305809798}
+  - Id: Settings
+    Scene: {fileID: 6702081839464799662}
   PlayerUIList:
   - {fileID: 8827208974438084491}
   - {fileID: 404012501651837436}
@@ -1585,10 +1587,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8980052327660005081, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9221412328392559255, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
       propertyPath: SettingsScene
       value: 
-      objectReference: {fileID: 9147428454863536779}
+      objectReference: {fileID: 0}
     - target: {fileID: 9221412328392559255, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
       propertyPath: MainMenuScene.m_SceneName
       value: MainMenuScene
@@ -1626,9 +1632,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b43feab77a6c1064abe780ab6cabbec6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &9147428454863536779 stripped
+--- !u!114 &6702081839464799662 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4396132054737023898, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+  m_CorrespondingSourceObject: {fileID: 2230003737422376127, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
   m_PrefabInstance: {fileID: 4895416613316063505}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}

@@ -8,7 +8,13 @@ public class EHSettingsMenu : EHBaseScene
 {
     [SerializeField]
     private Image HighlightImage;
-    
+
+    protected override void Awake()
+    {
+        base.Awake();
+        gameObject.SetActive(false);
+    }
+
     public override void OnShowScene()
     {
         base.OnShowScene();

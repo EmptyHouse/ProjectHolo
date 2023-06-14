@@ -68,7 +68,7 @@ public class EHPauseScreen : EHBaseScene
 
     public void OnSettingsPressed()
     {
-        AssociatedHUD.PushScene(SettingsScene);
+        AssociatedHUD.PushScene("Settings");
     }
 
     public void OnQuitPressed()

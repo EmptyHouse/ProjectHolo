@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine.Events;
-using Steamworks.Data;
 
 public class EHCharacterDamageableComponent : EHDamageableComponent
 {

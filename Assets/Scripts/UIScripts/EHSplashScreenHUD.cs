@@ -17,6 +17,7 @@ public class EHSplashScreenHUD : EHBaseHUD
     {
         base.Awake();
         OnSubmitButtonDel += BeginLoadMainMenu;
+        OnConfirmButtonDel += BeginLoadMainMenu;
         FadeIn = GetComponentInChildren<FadeInUI>();
     }
 
