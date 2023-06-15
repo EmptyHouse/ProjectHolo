@@ -19,7 +19,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         Health,
         MaxHealth,
         Stamina,
-        End,
+        Size,
     }
     public const int MaxStamina = 1000;
     public const int MaxStaminaBars = 5;
@@ -164,8 +164,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         OnStatChangedEvent.Invoke(CharacterStat, Value);
     }
 
-    public int GetHealth() => r_CharacterStats[(int) ECharacterStats.Health].Value;
-    public void SetHealth(int Value) => SetCharacterStatInt((byte) ECharacterStats.Health, Value);
+    public int GetHealth() => DamageComponent.Health;
     public int GetMaxHealth() => r_CharacterStats[(int) ECharacterStats.MaxHealth].Value;
     public void SetMaxHealth(int Value) => SetCharacterStatInt((byte) ECharacterStats.MaxHealth, Value);
     public int GetStamina() => r_CharacterStats[(int) ECharacterStats.Stamina].Value;

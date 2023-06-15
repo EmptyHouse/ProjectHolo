@@ -123,7 +123,7 @@ public class EHLocalGameMode : EHBaseGameMode
             case EHGameState.EMatchState.InMatch:
                 UpdateControllerInputs();
                 UpdateGameFrame();
-                if (GameState.TicksRemaining < 0)
+                if (GameState.TicksRemaining <= 0)
                 {
                     OnRoundEnded();
                 }
@@ -157,6 +157,7 @@ public class EHLocalGameMode : EHBaseGameMode
         EHGameInstance.Instance.GameHUD.TickHUD();
         EHGameInstance.Instance.GameState.TickGameState();
         MainGameCamera.TickCamera();
+        
     }
 
     private void UpdateControllerInputs()
@@ -348,22 +349,26 @@ public class EHLocalGameMode : EHBaseGameMode
         int MaxPlayerIndex = -1;
         int MaxPlayerHealth = 0;
         int PlayerIndex = 0;
-        foreach (EHBaseController PlayerController in GameState.PlayerControllers)
+        
+        EHPlayerState PlayerState1 = GameState.GetPlayerControllerByIndex(0).PlayerState;
+        EHPlayerState PlayerState2 = GameState.GetPlayerControllerByIndex(1).PlayerState;
+        EHPlayableCharacter Character1 = GameState.GetPlayerControllerByIndex(0).PossessedCharacter;
+        EHPlayableCharacter Character2 = GameState.GetPlayerControllerByIndex(1).PossessedCharacter;
+        int HealthPlayer1 = Character1.GetHealth();
+        int HealthPlayer2 = Character2.GetHealth();
+        
+        if (HealthPlayer1 > HealthPlayer2) PlayerState1.IncrementPlayerWonRound();
+        else if (HealthPlayer2 > HealthPlayer1) PlayerState2.IncrementPlayerWonRound();
+        else
         {
-            int PlayerHealth = PlayerController.PossessedCharacter.DamageComponent.Health;
-            if (PlayerHealth > MaxPlayerHealth)
-            {
-                MaxPlayerIndex = PlayerIndex;
-                MaxPlayerHealth = PlayerHealth;
-            }
-            ++PlayerIndex;
-            PlayerController.ResetController();
+            PlayerState1.IncrementPlayerWonRound();
+            PlayerState2.IncrementPlayerWonRound();
         }
+        
         GameState.IncrementTotalRounds();
-        if (MaxPlayerIndex >= 0)
+        foreach (EHBaseController Controller in GameState.PlayerControllers)
         {
-            int TotalWins = GameState.PlayerControllers[MaxPlayerIndex].PlayerState.IncrementPlayerWonRound();
-            if (TotalWins == GameState.TotalRoundsToWin)
+            if (Controller.PlayerState.RoundsWon >= GameState.TotalRoundsToWin)
             {
                 GameState.SetMatchState(EHGameState.EMatchState.EndMatch);
                 return;

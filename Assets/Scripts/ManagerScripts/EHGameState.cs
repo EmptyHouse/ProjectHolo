@@ -31,7 +31,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         VictoryScreen, // Victory Screen
     }
     #region const values
-    public const int TotalSecondsInMatch = 99;
+    public const int TotalSecondsInMatch = 5;
     public const int TicksPerSecond = 60;
     #endregion const values
 
