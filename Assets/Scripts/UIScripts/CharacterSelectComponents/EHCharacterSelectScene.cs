@@ -410,7 +410,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             foreach (FCharacterSelectState Selection in CurrentCharacterSelection)
             {
                 EHCharacterIcon SelectedIcon = (EHCharacterIcon)SelectableUIList[Selection.CharacterIndex];
-                FPlayerMatchConfig MatchConfig = new FPlayerMatchConfig();
+                FPlayerMatchConfig MatchConfig = default;
                 MatchConfig.CharacterId = SelectedIcon.CharacterId;
                 MatchConfig.ColorPalette = Selection.ColorIndex;
                 if ((PlayerIndex == 0 && EHGameInstance.Instance.Player1InputDevice != null) || 
@@ -420,7 +420,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 }
                 else
                 {
-                    MatchConfig.CharacterController = EHGameInstance.Instance.ControllerCollection.DefaultController;
+                    MatchConfig.CharacterController = EHGameInstance.Instance.ControllerCollection.AIController;
                 }
                 ++PlayerIndex;
                 PlayerCharacterConfigs.Add(MatchConfig);

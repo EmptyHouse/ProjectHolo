@@ -16,3 +16,4 @@ MonoBehaviour:
   TrainingController: {fileID: 7954415127048511292, guid: f66e04b6768f0084ebfe110abdfa7d5b, type: 3}
   UIController: {fileID: 7461884497845862678, guid: 3f18686503b103f40a0d8a8f0638c463, type: 3}
   DefaultController: {fileID: 3683371233084558621, guid: 1e1ed7838c5c5694a9df4da075b1c290, type: 3}
+  AIController: {fileID: -792155387622815589, guid: dd0020ffb9ed39b4893596a26fe7c3ce, type: 3}

@@ -10,4 +10,5 @@ public class EHControlllerCollection : ScriptableObject
     public EHTrainingController TrainingController;
     public EHUIController UIController;
     public EHBaseController DefaultController;
+    public EHAIController AIController;
 }
