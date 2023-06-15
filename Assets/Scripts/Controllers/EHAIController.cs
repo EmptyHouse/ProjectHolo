@@ -52,6 +52,66 @@ public class EHAIController : EHBaseController
         CurrentAIState.OnStateBegin();
     }
     #endregion
+    
+    #region actions
+    private void PerformLightAttack()
+    {
+        
+    }
+
+    private void PerformMediumAttack()
+    {
+
+    }
+
+    private void PerformHeavyAttack()
+    {
+        
+    }
+
+    private void PerformSpecialAttack()
+    {
+        
+    }
+
+    private void PerformBlock()
+    {
+        
+    }
+
+    private void PerformDashForward()
+    {
+        float XPosition = OpponentCharacter.GetLocation().X - PossessedCharacter.GetLocation().X;
+        EButtonInput DashDirection = XPosition > 0 ? EButtonInput.Right : EButtonInput.Left;
+        
+        PerformActionForFrames(DashDirection);
+        PerformActionForFrames(DashDirection, 1, 2);
+    }
+
+    private void PerformDashBack()
+    {
+        float XPosition = OpponentCharacter.GetLocation().X - PossessedCharacter.GetLocation().X;
+        EButtonInput DashDirection = XPosition > 0 ? EButtonInput.Left : EButtonInput.Right;
+        
+        PerformActionForFrames(DashDirection);
+        PerformActionForFrames(DashDirection, 1, 2);
+    }
+
+    private void PerformJump()
+    {
+        PerformActionForFrames(EButtonInput.Up);
+    }
+
+    private void PerformActionForFrames(EButtonInput ActionToPerform, ushort Frames = 1, ushort DelayFrames = 0)
+    {
+        EButtonInput CurrentInput = GetCurrentInputState();
+        CurrentInput = CurrentInput | ActionToPerform;
+        AssignButtonInputAtFrame(EHGameInstance.Instance.GameState.CurrentFrame - DelayFrames, CurrentInput);
+        EButtonInput CancelJumpInput = EButtonInput.All ^ ActionToPerform;
+        CurrentInput &= CancelJumpInput;
+        AssignButtonInputAtFrame(EHGameInstance.Instance.GameState.CurrentFrame - DelayFrames - Frames, CurrentInput);
+    }
+    #endregion actions
 
     private enum EAIState
     {

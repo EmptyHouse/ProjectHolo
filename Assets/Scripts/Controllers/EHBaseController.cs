@@ -16,6 +16,7 @@ public class EHBaseController : MonoBehaviour, ITickable
         Medium = 0x20,
         Heavy = 0x40,
         Special = 0x80,
+        All = 0xff,
     }
 
     #region const values
@@ -113,7 +114,8 @@ public class EHBaseController : MonoBehaviour, ITickable
     {
         return InputHistory[GameFrame + InputButtonDelay];
     }
-
+    
+    // 
     public void AssignTrueButtonInputAtFrame(int GameFrame, EButtonInput ButtonInput)
     {
         InputHistory[EHMath.Mod(GameFrame + InputButtonDelay, InputHistory.Length)] = ButtonInput;
