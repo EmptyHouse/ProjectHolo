@@ -100,6 +100,7 @@ public class EHGameInstance : MonoBehaviour
         InitializeManagers();
         DontDestroyOnLoad(this.gameObject);
         InitializeControllerOrder();
+        Cursor.visible = false;
     }
 
     private void Start()
