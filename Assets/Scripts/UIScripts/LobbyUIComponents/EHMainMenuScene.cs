@@ -1,27 +1,32 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine.UI;
 using UnityEngine;
 
 public class EHMainMenuScene : EHBaseScene
 {
-    [SerializeField, Tooltip("The icons that will appear in the main menu when specific option is selected.")]
-    private Sprite[] SelectableIconList;
-    
+    [SerializeField]
+    private EHMainMenuOptionData[] SelectableOptionData;
+    [SerializeField]
+    private TMP_Text SelectionDescText;
+
     [SerializeField]
     private Image OptionIcon;
     
     [SerializeField]
     private SceneField OnBackScene;
-    
+
     #region button events
 
     protected override void SelectUIElement(int SelectableIndex, bool ForceSelect = false)
     {
         base.SelectUIElement(SelectableIndex, ForceSelect);
-        if (SelectableIndex >= 0 && SelectableIndex < SelectableIconList.Length)
+        if (CurrentSelectableIndex >= 0 && CurrentSelectableIndex < SelectableOptionData.Length)
         {
-            OptionIcon.sprite = SelectableIconList[SelectableIndex];
+            OptionIcon.sprite = SelectableOptionData[CurrentSelectableIndex].OptionImage;
+            SelectionDescText.text = SelectableOptionData[CurrentSelectableIndex].OptionDescription;
         }
     }
 
@@ -61,5 +66,12 @@ public class EHMainMenuScene : EHBaseScene
         {
             EHGameInstance.Instance.LoadLevel(OnBackScene);
         }
+    }
+    
+    [System.Serializable]
+    private struct EHMainMenuOptionData
+    {
+        public string OptionDescription;
+        public Sprite OptionImage;
     }
 }
