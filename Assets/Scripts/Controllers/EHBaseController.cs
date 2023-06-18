@@ -62,7 +62,7 @@ public class EHBaseController : MonoBehaviour, ITickable
     /// Call this method when we want to update the input array with the current input at this frame.
     /// NOTE: do not call this method when perfroming rollback
     /// </summary>
-    public void TickInput()
+    public virtual void TickInput()
     {
         AssignTrueButtonInputAtFrame(CurrentFrame, GetCurrentInputState());
     }

@@ -30,6 +30,7 @@ public class EHAIController : EHBaseController
         StateDictionary.Add(EAIState.MoveToward, new MoveTowardState(this));
         StateDictionary.Add(EAIState.Combat, new CombatState(this));
         StateDictionary.Add(EAIState.Hitstunned, new HitStunnedState(this));
+        StateDictionary.Add(EAIState.LongRangeAttack, new LongRangeAttack(this));
         PossessedCharacter.EffectManagerComponent.OnEffectAdded += OnEffectAdded;
         PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnEffectRemoved;
         SetNewState(EAIState.Idle);
@@ -41,6 +42,11 @@ public class EHAIController : EHBaseController
         base.Tick();
         CurrentAIState.OnStateTick();
         EHDebugUI.Instance.PrintMessage("Current State: " + CurrentStateType);
+    }
+
+    public override void TickInput()
+    {
+        
     }
 
     private void SetNewState(EAIState AIState)
@@ -118,40 +124,45 @@ public class EHAIController : EHBaseController
         PerformActionForFrames(ButtonInput, 2);
     }
 
-    private void PerformDashForward()
+    private void PerformDashForward(int Delay = 0)
     {
         float XPosition = OpponentCharacter.GetLocation().X - PossessedCharacter.GetLocation().X;
         EButtonInput DashDirection = XPosition > 0 ? EButtonInput.Right : EButtonInput.Left;
 
-        PerformActionForFrames(EButtonInput.None);
-        PerformActionForFrames(DashDirection, 1);
-        PerformActionForFrames(EButtonInput.None, 2);
-        PerformActionForFrames(DashDirection, 3);
+        PerformActionForFrames(EButtonInput.None, Delay);
+        PerformActionForFrames(DashDirection, Delay + 1);
+        PerformActionForFrames(EButtonInput.None, Delay + 2);
+        PerformActionForFrames(DashDirection, Delay + 3);
     }
 
-    private void PerformDashBack()
+    private void PerformDashBack(int Delay = 0)
     {
         float XPosition = OpponentCharacter.GetLocation().X - PossessedCharacter.GetLocation().X;
         EButtonInput DashDirection = XPosition > 0 ? EButtonInput.Left : EButtonInput.Right;
         
-        PerformActionForFrames(DashDirection);
-        PerformActionForFrames(DashDirection, 2);
+        PerformActionForFrames(DashDirection, Delay);
+        PerformActionForFrames(DashDirection, Delay + 2);
     }
     
     private void ResetControllerInput()
     {
-        AssignButtonInputAtFrame(EHGameInstance.Instance.GameState.CurrentFrame, EButtonInput.None);
+        AssignButtonInputAtFrame(CurrentFrame, EButtonInput.None);
     }
 
-    private void PerformJump()
+    private void PerformJump(int Delay = 0)
     {
-        PerformActionForFrames(EButtonInput.Up);
+        PerformActionForFrames(EButtonInput.Up, Delay);
     }
 
-    private void PerformActionForFrames(EButtonInput ActionToPerform, ushort DelayFrames = 0)
+    private void PerformBurst(int Delay = 0)
     {
-        EButtonInput CurrentInput = GetCurrentInputState();
-        AssignButtonInputAtFrame(EHGameInstance.Instance.GameState.CurrentFrame + DelayFrames, ActionToPerform);
+        EButtonInput BurstInput = EButtonInput.Light | EButtonInput.Medium | EButtonInput.Heavy | EButtonInput.Special;
+        PerformActionForFrames(BurstInput, Delay);
+    }
+
+    private void PerformActionForFrames(EButtonInput ActionToPerform, int DelayFrames = 0)
+    {
+        AssignButtonInputAtFrame(CurrentFrame + DelayFrames, ActionToPerform);
     }
 
     private bool IsOpponentOnLeft()
@@ -166,6 +177,7 @@ public class EHAIController : EHBaseController
         None,
         Idle,
         Combat,
+        LongRangeAttack,
         MoveToward,
         Hitstunned,
     }
@@ -176,7 +188,7 @@ public class EHAIController : EHBaseController
         protected EHAIController Controller;
         protected EHPlayableCharacter Character;
         protected EHCharacterInputComponent InputComponent;
-        
+        protected int DelayStateTimer = -1;
         public AIState(EHAIController AIController)
         {
             Controller = AIController;
@@ -195,6 +207,10 @@ public class EHAIController : EHBaseController
 
         public virtual void OnStateTick()
         {
+            if (DelayStateTimer >= 0 && --DelayStateTimer == 0)
+            {
+                Controller.SetNewState(EAIState.Combat);
+            }
         }
     }
 
@@ -277,6 +293,18 @@ public class EHAIController : EHBaseController
             
         }
 
+        public override void OnStateBegin()
+        {
+            base.OnStateBegin();
+            if (Controller.PlayerState.IsBurstAvailable())
+            {
+                if (Random.Range(0, 10) >= 4)
+                {
+                    Controller.PerformBurst(Random.Range(10, 30));
+                }
+            }
+        }
+
         public override void OnStateEnd()
         {
             base.OnStateEnd();
@@ -286,6 +314,25 @@ public class EHAIController : EHBaseController
             else if (RandomDirection == 2) Direction = EButtonInput.Left;
             Direction |= EButtonInput.Light;
             Controller.PerformActionForFrames(Direction, 1);
+        }
+    }
+
+    private class LongRangeAttack : AIState
+    {
+        public LongRangeAttack(EHAIController Controller) : base(Controller)
+        {
+            
+        }
+
+        public override void OnStateBegin()
+        {
+            base.OnStateBegin();
+            DelayStateTimer = 40;
+            if (Random.Range(0, 10) > 7)
+            {
+                Controller.PerformJump();
+                Controller.PerformActionForFrames(EButtonInput.Special);
+            }
         }
     }
 }
