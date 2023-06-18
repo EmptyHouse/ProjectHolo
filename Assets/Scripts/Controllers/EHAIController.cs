@@ -5,6 +5,7 @@ public class EHAIController : EHBaseController
 {
     private EHBaseController OpponentController;
     private EHPlayableCharacter OpponentCharacter;
+    private EAIState CurrentStateType = EAIState.None;
     private AIState CurrentAIState;
 
     private Dictionary<EAIState, AIState> StateDictionary = new Dictionary<EAIState, AIState>();
@@ -26,8 +27,11 @@ public class EHAIController : EHBaseController
     private void InitializeStates()
     {
         StateDictionary.Add(EAIState.Idle, new IdleState(this));
+        StateDictionary.Add(EAIState.MoveToward, new MoveTowardState(this));
         StateDictionary.Add(EAIState.Combat, new CombatState(this));
         StateDictionary.Add(EAIState.Hitstunned, new HitStunnedState(this));
+        PossessedCharacter.EffectManagerComponent.OnEffectAdded += OnEffectAdded;
+        PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnEffectRemoved;
         SetNewState(EAIState.Idle);
     }
     #region override methods
@@ -36,6 +40,7 @@ public class EHAIController : EHBaseController
     {
         base.Tick();
         CurrentAIState.OnStateTick();
+        EHDebugUI.Instance.PrintMessage("Current State: " + CurrentStateType);
     }
 
     private void SetNewState(EAIState AIState)
@@ -52,31 +57,59 @@ public class EHAIController : EHBaseController
         CurrentAIState.OnStateBegin();
     }
     #endregion
+
+    private void OnEffectAdded(EEffectType EffectType)
+    {
+        if (EffectType == EEffectType.HitStun)
+        {
+            SetNewState(EAIState.Hitstunned);
+        }
+    }
+
+    private void OnEffectRemoved(EEffectType EffectType)
+    {
+        if (EffectType == EEffectType.HitStun && IsCurrentStateType(EAIState.Hitstunned))
+        {
+            SetNewState(EAIState.Combat);
+        }
+    }
+
+    private bool IsCurrentStateType(EAIState StateType)
+    {
+        if (!StateDictionary.ContainsKey(StateType))
+        {
+            return false;
+        }
+
+        return CurrentAIState == StateDictionary[StateType];
+    }
     
     #region actions
-    private void PerformLightAttack()
+    private void PerformLightAttack(int Delay = 0)
     {
-        
+        PerformActionForFrames(EButtonInput.Light);
     }
 
     private void PerformMediumAttack()
     {
-
+        PerformActionForFrames(EButtonInput.Medium);
     }
 
     private void PerformHeavyAttack()
     {
-        
+        PerformActionForFrames(EButtonInput.Heavy);
     }
 
     private void PerformSpecialAttack()
     {
-        
+        EButtonInput SpecialAttack = EButtonInput.Special;
+        PerformActionForFrames(SpecialAttack);
     }
 
-    private void PerformBlock()
+    private void PerformBlock(bool EndBlock = false)
     {
-        
+        EButtonInput ButtonInput = IsOpponentOnLeft() ? EButtonInput.Left : EButtonInput.Right;
+        PerformActionForFrames(ButtonInput, 2, 2);
     }
 
     private void PerformDashForward()
@@ -111,17 +144,24 @@ public class EHAIController : EHBaseController
         CurrentInput &= CancelJumpInput;
         AssignButtonInputAtFrame(EHGameInstance.Instance.GameState.CurrentFrame - DelayFrames - Frames, CurrentInput);
     }
+
+    private bool IsOpponentOnLeft()
+    {
+        float XPosition = OpponentCharacter.GetLocation().X - PossessedCharacter.GetLocation().X;
+        return XPosition < 0f;
+    }
     #endregion actions
 
     private enum EAIState
     {
+        None,
         Idle,
         Combat,
+        MoveToward,
         Hitstunned,
     }
 
-    
-    
+
     private class AIState
     {
         protected EHAIController Controller;
@@ -150,9 +190,20 @@ public class EHAIController : EHBaseController
 
     private class IdleState : AIState
     {
+        public EHGameState.EMatchState CurrentMatchState;
+        
         public IdleState(EHAIController Controller) : base(Controller)
         {
             
+        }
+
+        public override void OnStateTick()
+        {
+            base.OnStateTick();
+            if (EHGameInstance.Instance.GameState.CurrentMatchState == EHGameState.EMatchState.InMatch)
+            {
+                Controller.SetNewState(EAIState.Combat);
+            }
         }
     }
 
@@ -162,13 +213,58 @@ public class EHAIController : EHBaseController
         {
             
         }
+        
+        
+    }
+
+    private class MoveTowardState : AIState
+    {
+        public MoveTowardState(EHAIController Controller) : base(Controller)
+        {
+            
+        }
+
+        public override void OnStateBegin()
+        {
+            base.OnStateBegin();
+            Controller.PerformDashForward();
+        }
+
+        public override void OnStateTick()
+        {
+            base.OnStateTick();
+            EHPlayableCharacter PlayableCharacter = Controller.OpponentCharacter;
+            float XDistance =
+                Mathf.Abs(PlayableCharacter.GetLocation().X - Controller.PossessedCharacter.GetLocation().X);
+            if (XDistance < 1.5f)
+            {
+                Controller.SetNewState(EAIState.Combat);
+            }
+        }
     }
 
     private class HitStunnedState : AIState
     {
+        public int TapAttackDelay;
+        
         public HitStunnedState(EHAIController Controller) : base(Controller)
         {
             
+        }
+
+        public override void OnStateEnd()
+        {
+            base.OnStateEnd();
+            if (--TapAttackDelay < 0)
+            {
+                TapAttackDelay = 3;
+                int RandomDirection = Random.Range(0, 3);
+                EButtonInput Direction = EButtonInput.None;
+                if (RandomDirection == 1) Direction = EButtonInput.Right;
+                else if (RandomDirection == 2) Direction = EButtonInput.Left;
+                Direction |= EButtonInput.Light;
+                Controller.PerformActionForFrames(Direction);
+            }
         }
     }
 }

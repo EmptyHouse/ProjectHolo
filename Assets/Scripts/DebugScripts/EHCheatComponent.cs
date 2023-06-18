@@ -39,7 +39,7 @@ public class EHCheatComponent : MonoBehaviour
 
     private void Update()
     {
-        if ((Gamepad.current[GamepadButton.Select].wasPressedThisFrame))
+        if (Gamepad.current != null && (Gamepad.current[GamepadButton.Select].wasPressedThisFrame))
         {
             Debug.Break();
         }
