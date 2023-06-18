@@ -137,6 +137,11 @@ public class EHAIController : EHBaseController
         PerformActionForFrames(DashDirection);
         PerformActionForFrames(DashDirection, 2);
     }
+    
+    private void ResetControllerInput()
+    {
+        AssignButtonInputAtFrame(EHGameInstance.Instance.GameState.CurrentFrame, EButtonInput.None);
+    }
 
     private void PerformJump()
     {
@@ -181,6 +186,7 @@ public class EHAIController : EHBaseController
 
         public virtual void OnStateBegin()
         {
+            //Controller.ResetControllerInput();
         }
 
         public virtual void OnStateEnd()
@@ -213,15 +219,25 @@ public class EHAIController : EHBaseController
 
     private class CombatState : AIState
     {
+        private int RandomDelayDecision;
         public CombatState(EHAIController Controller) : base(Controller)
         {
             
         }
 
+        public override void OnStateBegin()
+        {
+            base.OnStateBegin();
+            RandomDelayDecision = Random.Range(5, 30);
+        }
+
         public override void OnStateTick()
         {
             base.OnStateTick();
-            Controller.SetNewState(EAIState.MoveToward);
+            if (RandomDelayDecision-- <= 0)
+            {
+                Controller.SetNewState(EAIState.MoveToward);
+            }
         }
     }
 
@@ -256,8 +272,6 @@ public class EHAIController : EHBaseController
 
     private class HitStunnedState : AIState
     {
-        public int TapAttackDelay;
-        
         public HitStunnedState(EHAIController Controller) : base(Controller)
         {
             
@@ -266,16 +280,12 @@ public class EHAIController : EHBaseController
         public override void OnStateEnd()
         {
             base.OnStateEnd();
-            if (--TapAttackDelay < 0)
-            {
-                TapAttackDelay = 3;
-                int RandomDirection = Random.Range(0, 3);
-                EButtonInput Direction = EButtonInput.None;
-                if (RandomDirection == 1) Direction = EButtonInput.Right;
-                else if (RandomDirection == 2) Direction = EButtonInput.Left;
-                Direction |= EButtonInput.Light;
-                Controller.PerformActionForFrames(Direction);
-            }
+            int RandomDirection = Random.Range(0, 3);
+            EButtonInput Direction = EButtonInput.None;
+            if (RandomDirection == 1) Direction = EButtonInput.Right;
+            else if (RandomDirection == 2) Direction = EButtonInput.Left;
+            Direction |= EButtonInput.Light;
+            Controller.PerformActionForFrames(Direction, 1);
         }
     }
 }

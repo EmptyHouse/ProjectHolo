@@ -45,6 +45,7 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
     private void AddEffect(EHEffect Effect)
     {
         ActiveEffects.Add(Effect);
+        OnEffectAdded?.Invoke(Effect.EffectType);
     }
 
     public void RemoveEffect(EHEffect Effect, bool IgnoreEndEffect = false)
