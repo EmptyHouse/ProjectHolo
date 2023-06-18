@@ -45,6 +45,11 @@ public class EHAIController : EHBaseController
 
     private void SetNewState(EAIState AIState)
     {
+        if (!StateDictionary.ContainsKey(AIState))
+        {
+            Debug.LogWarning("Could not find state of type: " + AIState);
+            return;
+        }
         AIState NewAIState = StateDictionary[AIState];
         if (CurrentAIState == NewAIState) return;
 
@@ -54,6 +59,7 @@ public class EHAIController : EHBaseController
         }
 
         CurrentAIState = NewAIState;
+        CurrentStateType = AIState;
         CurrentAIState.OnStateBegin();
     }
     #endregion
@@ -108,17 +114,19 @@ public class EHAIController : EHBaseController
 
     private void PerformBlock(bool EndBlock = false)
     {
-        EButtonInput ButtonInput = IsOpponentOnLeft() ? EButtonInput.Left : EButtonInput.Right;
-        PerformActionForFrames(ButtonInput, 2, 2);
+        EButtonInput ButtonInput = IsOpponentOnLeft() ? EButtonInput.Right : EButtonInput.Left;
+        PerformActionForFrames(ButtonInput, 2);
     }
 
     private void PerformDashForward()
     {
         float XPosition = OpponentCharacter.GetLocation().X - PossessedCharacter.GetLocation().X;
         EButtonInput DashDirection = XPosition > 0 ? EButtonInput.Right : EButtonInput.Left;
-        
-        PerformActionForFrames(DashDirection);
-        PerformActionForFrames(DashDirection, 1, 2);
+
+        PerformActionForFrames(EButtonInput.None);
+        PerformActionForFrames(DashDirection, 1);
+        PerformActionForFrames(EButtonInput.None, 2);
+        PerformActionForFrames(DashDirection, 3);
     }
 
     private void PerformDashBack()
@@ -127,7 +135,7 @@ public class EHAIController : EHBaseController
         EButtonInput DashDirection = XPosition > 0 ? EButtonInput.Left : EButtonInput.Right;
         
         PerformActionForFrames(DashDirection);
-        PerformActionForFrames(DashDirection, 1, 2);
+        PerformActionForFrames(DashDirection, 2);
     }
 
     private void PerformJump()
@@ -135,14 +143,10 @@ public class EHAIController : EHBaseController
         PerformActionForFrames(EButtonInput.Up);
     }
 
-    private void PerformActionForFrames(EButtonInput ActionToPerform, ushort Frames = 1, ushort DelayFrames = 0)
+    private void PerformActionForFrames(EButtonInput ActionToPerform, ushort DelayFrames = 0)
     {
         EButtonInput CurrentInput = GetCurrentInputState();
-        CurrentInput = CurrentInput | ActionToPerform;
-        AssignButtonInputAtFrame(EHGameInstance.Instance.GameState.CurrentFrame - DelayFrames, CurrentInput);
-        EButtonInput CancelJumpInput = EButtonInput.All ^ ActionToPerform;
-        CurrentInput &= CancelJumpInput;
-        AssignButtonInputAtFrame(EHGameInstance.Instance.GameState.CurrentFrame - DelayFrames - Frames, CurrentInput);
+        AssignButtonInputAtFrame(EHGameInstance.Instance.GameState.CurrentFrame + DelayFrames, ActionToPerform);
     }
 
     private bool IsOpponentOnLeft()
@@ -213,8 +217,12 @@ public class EHAIController : EHBaseController
         {
             
         }
-        
-        
+
+        public override void OnStateTick()
+        {
+            base.OnStateTick();
+            Controller.SetNewState(EAIState.MoveToward);
+        }
     }
 
     private class MoveTowardState : AIState
@@ -236,10 +244,13 @@ public class EHAIController : EHBaseController
             EHPlayableCharacter PlayableCharacter = Controller.OpponentCharacter;
             float XDistance =
                 Mathf.Abs(PlayableCharacter.GetLocation().X - Controller.PossessedCharacter.GetLocation().X);
-            if (XDistance < 1.5f)
+            if (XDistance < 3f)
             {
                 Controller.SetNewState(EAIState.Combat);
             }
+
+            Controller.PerformActionForFrames(Controller.IsOpponentOnLeft() ? EButtonInput.Left : EButtonInput.Right,
+                3);
         }
     }
 
