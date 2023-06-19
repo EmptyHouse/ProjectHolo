@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioId: Dash
   AudioClipList:
-  - Clip: {fileID: 8300000, guid: 42bd9ea7e1e469745905325fc2af4f44, type: 3}
+  - Clip: {fileID: 8300000, guid: fcbd0c6f7678b9c4fb4d141cb1ec6df2, type: 3}
     Frequency: 0
   MinVolume: 0.4
   MaxVolume: 0.5

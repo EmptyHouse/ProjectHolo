@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioId: HitBlock
   AudioClipList:
-  - Clip: {fileID: 8300000, guid: adbd12b7aad21c647b0e07f3b337c4ae, type: 3}
+  - Clip: {fileID: 8300000, guid: e5f36d0fa5f20ac43932d0d70f0c6025, type: 3}
     Frequency: 0
   MinVolume: 0.9
   MaxVolume: 1

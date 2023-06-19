@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioId: CMedium
   AudioClipList:
-  - Clip: {fileID: 8300000, guid: 11dac3e2dbfa8eb4690f3bb03e09280f, type: 3}
+  - Clip: {fileID: 8300000, guid: 6712d914baf2f9f45ae2f3c70c06c401, type: 3}
     Frequency: 0
   MinVolume: 0.9
   MaxVolume: 1

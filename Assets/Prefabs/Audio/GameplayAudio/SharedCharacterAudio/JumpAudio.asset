@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioId: Jump
   AudioClipList:
-  - Clip: {fileID: 8300000, guid: 59aa1feaaa87f064baae46208b8e3cfe, type: 3}
+  - Clip: {fileID: 8300000, guid: d652f51a270604348b4cddd42cc04cdc, type: 3}
     Frequency: 0
   MinVolume: 0.9
   MaxVolume: 1

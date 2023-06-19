@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioId: SHeavy
   AudioClipList:
-  - Clip: {fileID: 8300000, guid: eec6dac8d64ab2c4a998d425f718ac64, type: 3}
+  - Clip: {fileID: 8300000, guid: 9036d1b16d69d80449b650851661f096, type: 3}
     Frequency: 0
   MinVolume: 0.6
   MaxVolume: 0.7

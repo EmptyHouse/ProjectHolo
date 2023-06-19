@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioId: HitConfirm
   AudioClipList:
-  - Clip: {fileID: 8300000, guid: 0d3cde7f775710e439fb375ec1cbdd17, type: 3}
+  - Clip: {fileID: 8300000, guid: 96ded9b1c16f3564da86dba2a3144bf6, type: 3}
     Frequency: 0
   MinVolume: 0.9
   MaxVolume: 1

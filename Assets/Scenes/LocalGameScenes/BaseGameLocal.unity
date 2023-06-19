@@ -167,6 +167,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OverlayUI
       objectReference: {fileID: 0}
+    - target: {fileID: 5548795820239543371, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5548795820239543373, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -286,7 +290,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1079614438, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: skipMatchIntro
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1079614438, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: displayPositions

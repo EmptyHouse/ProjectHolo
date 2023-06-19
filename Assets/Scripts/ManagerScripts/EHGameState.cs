@@ -87,6 +87,15 @@ public class EHGameState : MonoBehaviour, ISerializable
         }
         CurrentMatchState = NewGameState;
         OnCurrentGameStateChanged?.Invoke(NewGameState);
+        UpdateControllersOnMatchState();
+    }
+
+    private void UpdateControllersOnMatchState()
+    {
+        foreach (EHBaseController Controller in PlayerControllers)
+        {
+            Controller.AssignButtonInputAtFrame(CurrentFrame, EHBaseController.EButtonInput.None);
+        }
     }
 
     public void AddPlayerController(EHBaseController PlayerController)

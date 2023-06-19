@@ -31,8 +31,11 @@ public class EHAIController : EHBaseController
         StateDictionary.Add(EAIState.Combat, new CombatState(this));
         StateDictionary.Add(EAIState.Hitstunned, new HitStunnedState(this));
         StateDictionary.Add(EAIState.LongRangeAttack, new LongRangeAttack(this));
+        StateDictionary.Add(EAIState.ShortRangeAttack, new ShortRangeAttack(this));
         PossessedCharacter.EffectManagerComponent.OnEffectAdded += OnEffectAdded;
         PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnEffectRemoved;
+        EHGameInstance.Instance.GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
+        PossessedCharacter.DamageComponent.OnCharacterWasHit += OnCharacterWasHit;
         SetNewState(EAIState.Idle);
     }
     #region override methods
@@ -86,6 +89,32 @@ public class EHAIController : EHBaseController
         }
     }
 
+    private void OnMatchStateChanged(EHGameState.EMatchState NewMatchState)
+    {
+        if (NewMatchState != EHGameState.EMatchState.InMatch)
+        {
+            SetNewState(EAIState.Idle);
+        }
+    }
+
+    private void OnCharacterWasHit(FHitData HitData)
+    {
+        int BlockChance = Random.Range(0, 100);
+        if (BlockChance > 10)
+        {
+            bool IsOpponentOnLeft = this.IsOpponentOnLeft();
+            EButtonInput ButtonInput = CurrentInput;
+            ButtonInput |= IsOpponentOnLeft ? EButtonInput.Right : EButtonInput.Left;
+            if (HitData.AttackHeight == EAttackHeight.Low)
+                ButtonInput |= EButtonInput.Down;
+            if (CurrentInput == ButtonInput)
+            {
+                return;
+            }
+            AssignButtonInputAtFrame(CurrentFrame, ButtonInput);
+        }
+    }
+
     private bool IsCurrentStateType(EAIState StateType)
     {
         if (!StateDictionary.ContainsKey(StateType))
@@ -99,23 +128,23 @@ public class EHAIController : EHBaseController
     #region actions
     private void PerformLightAttack(int Delay = 0)
     {
-        PerformActionForFrames(EButtonInput.Light);
+        PerformActionForFrames(EButtonInput.Light, Delay);
     }
 
-    private void PerformMediumAttack()
+    private void PerformMediumAttack(int Delay = 0)
     {
-        PerformActionForFrames(EButtonInput.Medium);
+        PerformActionForFrames(EButtonInput.Medium, Delay);
     }
 
-    private void PerformHeavyAttack()
+    private void PerformHeavyAttack(int Delay = 0)
     {
-        PerformActionForFrames(EButtonInput.Heavy);
+        PerformActionForFrames(EButtonInput.Heavy, Delay);
     }
 
-    private void PerformSpecialAttack()
+    private void PerformSpecialAttack(int Delay = 0)
     {
         EButtonInput SpecialAttack = EButtonInput.Special;
-        PerformActionForFrames(SpecialAttack);
+        PerformActionForFrames(SpecialAttack, Delay);
     }
 
     private void PerformBlock(bool EndBlock = false)
@@ -149,9 +178,15 @@ public class EHAIController : EHBaseController
         AssignButtonInputAtFrame(CurrentFrame, EButtonInput.None);
     }
 
-    private void PerformJump(int Delay = 0)
+    private void PerformJump(int Delay = 0, bool TowardOpponent = false)
     {
-        PerformActionForFrames(EButtonInput.Up, Delay);
+        EButtonInput Action = EButtonInput.Up;
+        if (TowardOpponent)
+        {
+            bool IsOpponentLeft = IsOpponentOnLeft();
+            Action |= (IsOpponentLeft ? EButtonInput.Left : EButtonInput.Right);
+        }
+        PerformActionForFrames(Action, Delay);
     }
 
     private void PerformBurst(int Delay = 0)
@@ -178,6 +213,7 @@ public class EHAIController : EHBaseController
         Idle,
         Combat,
         LongRangeAttack,
+        ShortRangeAttack,
         MoveToward,
         Hitstunned,
     }
@@ -212,6 +248,12 @@ public class EHAIController : EHBaseController
                 Controller.SetNewState(EAIState.Combat);
             }
         }
+
+        protected float GetDistanceBetweenOpponent()
+        {
+            return Mathf.Abs(Controller.OpponentCharacter.GetLocation().X -
+                             Controller.PossessedCharacter.GetLocation().X);
+        }
     }
 
     private class IdleState : AIState
@@ -244,7 +286,7 @@ public class EHAIController : EHBaseController
         public override void OnStateBegin()
         {
             base.OnStateBegin();
-            RandomDelayDecision = Random.Range(5, 30);
+            RandomDelayDecision = Random.Range(5, 15);
         }
 
         public override void OnStateTick()
@@ -252,7 +294,23 @@ public class EHAIController : EHBaseController
             base.OnStateTick();
             if (RandomDelayDecision-- <= 0)
             {
-                Controller.SetNewState(EAIState.MoveToward);
+                float XDistance = GetDistanceBetweenOpponent();
+                if (XDistance < 2.5f)
+                {
+                    Controller.SetNewState(EAIState.ShortRangeAttack);
+                    return;
+                }
+                int RandomState = Random.Range(0, 100);
+                EAIState NewState;
+                if (RandomState > 50)
+                {
+                    NewState = EAIState.LongRangeAttack;
+                }
+                else
+                {
+                    NewState = EAIState.MoveToward;
+                }
+                Controller.SetNewState(NewState);
             }
         }
     }
@@ -267,16 +325,19 @@ public class EHAIController : EHBaseController
         public override void OnStateBegin()
         {
             base.OnStateBegin();
-            Controller.PerformDashForward();
+            float XDistance = GetDistanceBetweenOpponent();
+            if (XDistance > 6)
+            {
+                Controller.PerformDashForward();
+            }
         }
 
         public override void OnStateTick()
         {
             base.OnStateTick();
             EHPlayableCharacter PlayableCharacter = Controller.OpponentCharacter;
-            float XDistance =
-                Mathf.Abs(PlayableCharacter.GetLocation().X - Controller.PossessedCharacter.GetLocation().X);
-            if (XDistance < 3f)
+            float XDistance = GetDistanceBetweenOpponent();
+            if (XDistance < 2.25f)
             {
                 Controller.SetNewState(EAIState.Combat);
             }
@@ -327,11 +388,84 @@ public class EHAIController : EHBaseController
         public override void OnStateBegin()
         {
             base.OnStateBegin();
-            DelayStateTimer = 40;
+            DelayStateTimer = 60;
             if (Random.Range(0, 10) > 7)
             {
-                Controller.PerformJump();
-                Controller.PerformActionForFrames(EButtonInput.Special);
+                Controller.PerformJump(5);
+                Controller.PerformSpecialAttack(Random.Range(15, 40));
+            }
+            else
+            {
+                Controller.PerformSpecialAttack(Random.Range(5, 15));
+            }
+        }
+    }
+
+    private class ShortRangeAttack : AIState
+    {
+        private int DelayBetweenAttack;
+        public ShortRangeAttack(EHAIController Controller) : base(Controller)
+        {
+            
+        }
+
+        public override void OnStateBegin()
+        {
+            base.OnStateBegin();
+            bool IsOpponentInAir = Controller.OpponentCharacter.MovementComponent.IsInAir;
+            if (IsOpponentInAir)
+            {
+                int ShouldJump = Random.Range(0, 10);
+                if (ShouldJump > 7)
+                {
+                    Controller.PerformJump();
+                }
+                else
+                {
+                    Controller.PerformActionForFrames(EButtonInput.Down | EButtonInput.Medium);
+                }
+            }
+        }
+
+        public override void OnStateTick()
+        {
+            base.OnStateTick();
+
+            float XDistance = GetDistanceBetweenOpponent();
+            if (XDistance > 3f)
+            {
+                Controller.SetNewState(EAIState.Combat);
+            }
+
+            if (--DelayBetweenAttack <= 0)
+            {
+                DelayBetweenAttack = Random.Range(10, 25);
+                int AttackToPerform = Random.Range(0, 3);
+                bool bIsOpponentInAir = Controller.OpponentCharacter.MovementComponent.IsInAir;
+
+                if (bIsOpponentInAir)
+                {
+                    if (Random.Range(0, 10) > 6)
+                    {
+                        Controller.PerformJump(1, true);
+                        Controller.PerformLightAttack(3);
+                    }
+                }
+                else
+                {
+                    EButtonInput AttackButton = EButtonInput.None;
+                    if (AttackToPerform == 0) AttackButton = EButtonInput.Light;
+                    if (AttackToPerform == 1) AttackButton = EButtonInput.Medium;
+                    if (AttackToPerform == 2) AttackButton = EButtonInput.Heavy;
+                    if (Random.Range(0, 4) > 1)
+                    {
+                        Controller.PerformActionForFrames(EButtonInput.Down, 1);
+                        AttackButton |= EButtonInput.Down;
+                    }
+                    Controller.PerformActionForFrames(AttackButton, 2);
+
+                }
+                
             }
         }
     }

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioId: ALight
   AudioClipList:
-  - Clip: {fileID: 8300000, guid: 074e6af44314b214c8b9042822da0fbf, type: 3}
+  - Clip: {fileID: 8300000, guid: 23280e72e6f40874ebc8008ab55ce64d, type: 3}
     Frequency: 0
   MinVolume: 0.6
   MaxVolume: 0.7

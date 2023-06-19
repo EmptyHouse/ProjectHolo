@@ -76,8 +76,6 @@ namespace EmptyHouseGames.Training
             }
             AssignButtonInputAtFrame(CurrentFrame, ButtonInput);
             PossessedCharacter.CharacterInputComponent.OnPressedInputEvent(ButtonInput);
-
-            
         }
 
         protected override EButtonInput GetCurrentInputState()

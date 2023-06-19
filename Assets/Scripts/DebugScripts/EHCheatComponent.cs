@@ -24,7 +24,7 @@ public class EHCheatComponent : MonoBehaviour
     [SerializeField] 
     private bool displayPositions = false;
 
-    public static bool SkipMatchIntro => Instance && instance.skipMatchIntro;
+    public static bool SkipMatchIntro => instance && instance.skipMatchIntro;
 
     private void Awake()
     {

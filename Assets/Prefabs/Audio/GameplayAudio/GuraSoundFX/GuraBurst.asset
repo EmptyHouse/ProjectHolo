@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   audioId: Burst
   AudioClipList:
-  - Clip: {fileID: 8300000, guid: e0818f9a64b1c1b4d8e1519500997d15, type: 3}
+  - Clip: {fileID: 8300000, guid: 2111636dace3e5b48ae9871e35109e07, type: 3}
     Frequency: 0
   MinVolume: 0.95
   MaxVolume: 1

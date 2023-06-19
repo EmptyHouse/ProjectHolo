@@ -91,8 +91,11 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         HitstunEffect.WasBlocked = WasBlocking;
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
         bool IsInAir = CachedCharacter.MovementComponent.IsInAir;
-        
         Vector2 KnockbackVel = IsInAir ? HitData.InAirKnockback : HitData.Knockback;
+        if (WasBlocking)
+        {
+            KnockbackVel = HitData.BlockedKnockback;
+        }
         KnockbackEffect.KnockbackVelocity = new FVector2(KnockbackSign * KnockbackVel.x, KnockbackVel.y);
         KnockbackEffect.SetDurationFrames(HitStunFrames);
         AssociatedActor.ActorPhysics.Velocity = KnockbackVel;
