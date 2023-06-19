@@ -44,7 +44,6 @@ public class EHAIController : EHBaseController
     {
         base.Tick();
         CurrentAIState.OnStateTick();
-        EHDebugUI.Instance.PrintMessage("Current State: " + CurrentStateType);
     }
 
     public override void TickInput()
