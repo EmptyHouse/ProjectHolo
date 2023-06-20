@@ -4,10 +4,10 @@ using UnityEngine.Events;
 
 public enum EAttackType : byte
 {
-    Normal,
-    Launcher,
-    Grab,
-    KnockDown,
+    Normal = 0,
+    Launcher = 1,
+    Grab = 2,
+    KnockDown = 3,
 }
 
 [RequireComponent(typeof(EHHitboxComponent))]

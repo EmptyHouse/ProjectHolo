@@ -7,6 +7,8 @@ using UnityEngine.Events;
 [RequireComponent(typeof(EHHitboxComponent))]
 public class EHDamageableComponent : EHActorComponent, ISerializable
 {
+    private static readonly int Anim_IsDead = Animator.StringToHash("IsDead");
+    
     [System.Serializable]
     public class EHDamageableState : EHStateHolder
     {
@@ -53,14 +55,20 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     // Returns whether or not our damageable component should receive damage. False if not
     public virtual bool TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
     {
-        Health -= HitData.Damage;
+        SetHealth(Health - HitData.Damage);
         OnHealthUpdatedEvent?.Invoke(HitData);
         if (Health <= 0)
         {
-            Health = 0;
+            SetHealth(0);
             OnDeadEvent?.Invoke();
         }
         return false;
+    }
+
+    protected void SetHealth(int Health)
+    {
+        this.Health = Health;
+        CharacterAnimator.SetBool(Anim_IsDead, this.Health <= 0);
     }
 
     protected virtual EHDamageableState InitializeDamageableState()
