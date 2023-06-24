@@ -78,19 +78,24 @@ public class EHGameUserSettings : ScriptableObject
         {
             SetMasterVolume(MasterVolume);
         }
+
+        if (GetBoolValue(FullScreenKey, out bool IsFullScreen))
+        {
+            SetFullScreen(IsFullScreen);
+        }
     }
 
     #region getter functions
     public bool GetIntValue(string Key, out int Value)
     {
-        EHSettingValue Settingvalue = GetSettingValueByKey(Key);
-        if (Settingvalue == null)
+        EHSettingValue SettingValue = GetSettingValueByKey(Key);
+        if (SettingValue == null)
         {
             Value = 0;
             return false;
         }
 
-        Value = Settingvalue.IntValue;
+        Value = SettingValue.IntValue;
         return true;
     }
 
@@ -183,7 +188,38 @@ public class EHGameUserSettings : ScriptableObject
             SoundMixer.SetFloat(MasterVolumeKey, Volume);
         }
     }
-    
+
+    public void SetFullScreen(bool Value)
+    {
+        SetBoolValue(FullScreenKey, Value);
+        if (GetBoolValue(FullScreenKey, out bool FullScreenOn))
+        {
+            GetResolution(FullScreenOn, out int ScreenWidth, out int ScreenHeight);
+            Screen.SetResolution(ScreenWidth, ScreenHeight, FullScreenOn);
+        }
+    }
+
+    public void GetResolution(bool IsFullScreen, out int Width, out int Height)
+    {
+#if UNITY_WEBGL
+        if (IsFullScreen)
+        {
+            Width = Display.main.systemWidth;
+            Height = Display.main.systemHeight;
+            return;
+        }
+        Width = 1920 / 2;
+        Height = 1920 / 2;
+#else
+        if (IsFullScreen)
+        {
+            Width = Display.main.systemWidth;
+            Height = Display.main.systemHeight;
+            return;
+        }
+        Width = 1280;
+        Height = 720;
+#endif
+    }
     // NOTE: Move this to a data table. The only thing we should need to save is the int value and the id...
-    
 }

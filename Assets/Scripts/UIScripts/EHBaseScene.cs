@@ -21,6 +21,10 @@ public class EHBaseScene : MonoBehaviour
     protected virtual void Awake()
     {
         AssociatedHUD = GetComponentInParent<EHBaseHUD>();
+        if (!AssociatedHUD)
+        {
+            AssociatedHUD = EHGameInstance.Instance.GameHUD;
+        }
         DeselectAllElements();
     }
     #endregion monobehaviour methods
