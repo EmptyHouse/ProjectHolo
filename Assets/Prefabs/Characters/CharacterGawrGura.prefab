@@ -232,6 +232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CharacterId: gura
+  GuraTridentHoldEffect: {fileID: 11400000, guid: 7e39a4659165ab1468444f537edf1153, type: 2}
 --- !u!114 &4202108759488638239
 MonoBehaviour:
   m_ObjectHideFlags: 0

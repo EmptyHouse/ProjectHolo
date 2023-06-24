@@ -29,6 +29,7 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
                             break;
                         case EStackType.SingleCount:
                             // If an effect of the same type is found we will replace it with the new effect
+                            Destroy(ActiveEffects[i]);
                             ActiveEffects[i] = Effect;
                             return;
                         case EStackType.Stackable:

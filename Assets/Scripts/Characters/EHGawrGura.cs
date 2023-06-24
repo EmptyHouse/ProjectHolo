@@ -7,6 +7,8 @@ using UnityEngine;
 public class EHGawrGura : EHPlayableCharacter
 {
     public EHGuraTrident GuraTrident { get; set; }
+    [SerializeField]
+    private EHTridentHoldEffect GuraTridentHoldEffect;
 
     protected override void Awake()
     {
@@ -25,5 +27,11 @@ public class EHGawrGura : EHPlayableCharacter
                 }
                 return;
         }
+    }
+
+    public void OnTridentAttackStart()
+    {
+        EHTridentHoldEffect TridentHoldEffect = Instantiate(GuraTridentHoldEffect);
+        EffectManagerComponent.ApplyEffect(TridentHoldEffect);
     }
 }

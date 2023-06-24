@@ -9,6 +9,9 @@ public enum EEffectType
     HitStun,
     Knockback,
     Combo,
+    
+    // Gura Specific
+    GuraTridentHold,
 }
 
 public enum EStackType
@@ -37,6 +40,7 @@ public class EHEffect : ScriptableObject
     public EEffectType EffectType { get; protected set; } = EEffectType.Default;
     public EStackType StackType { get; protected set; } = EStackType.SingleCount;
     public EEffectDuration DurationType { get; protected set; } = EEffectDuration.Infinite;
+    [SerializeField]
     protected int DurationFrames;
 
     public virtual void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
