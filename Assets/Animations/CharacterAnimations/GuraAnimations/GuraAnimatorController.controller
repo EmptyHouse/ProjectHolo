@@ -3362,6 +3362,7 @@ AnimatorStateMachine:
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions:
+  - {fileID: -58949086376122948}
   - {fileID: -6967846791193222262}
   - {fileID: -1084553743193191937}
   - {fileID: -4916622868075330236}
@@ -3369,7 +3370,6 @@ AnimatorStateMachine:
   - {fileID: -7956395886973478251}
   - {fileID: -776196726914249965}
   - {fileID: -7139235708500862897}
-  - {fileID: -58949086376122948}
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
   m_AnyStatePosition: {x: 50, y: 20, z: 0}

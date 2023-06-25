@@ -96,11 +96,14 @@ public class EHCharacterAttackComponent : EHAttackComponent
     }
     #endregion grabbing methods
 
-    protected void ApplyKnockback(EHPlayableCharacter Character, ref FHitData HitData)
+    public override bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, FHitData CharacterHitData)
     {
-        
+        int ComboCount = CachedCharacter.CharacterController.PlayerState.ComboData.ComboCount;
+        CharacterHitData.Damage = (int)(EHGameInstance.Instance.GetScaledDamageAtIndex(ComboCount) * CharacterHitData.Damage);
+        return base.ApplyDamageToOpponent(DamageComponent, CharacterHitData);
     }
-    
+
+
     #region event functions
     
     #endregion event functions

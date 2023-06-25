@@ -18,7 +18,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 400
+        Damage: 1000
         MeterToAdd: 25
         Knockback: {x: 4, y: 0}
         BlockedKnockback: {x: 3, y: 0}
@@ -33,7 +33,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 600
+        Damage: 1200
         MeterToAdd: 25
         Knockback: {x: 3, y: 0}
         BlockedKnockback: {x: 2, y: 0}
@@ -48,7 +48,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 700
+        Damage: 1500
         MeterToAdd: 25
         Knockback: {x: 1.2, y: 0}
         BlockedKnockback: {x: 1.2, y: 0}
@@ -63,7 +63,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 250
+        Damage: 1100
         MeterToAdd: 25
         Knockback: {x: 1.4, y: 0}
         BlockedKnockback: {x: 1.4, y: 0}
@@ -78,7 +78,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 120
+        Damage: 400
         MeterToAdd: 25
         Knockback: {x: -0.75, y: 0}
         BlockedKnockback: {x: -0.75, y: 0}
@@ -90,7 +90,7 @@ MonoBehaviour:
         AttackHeight: 0
     - NormalizeTimeForHit: 0.5555556
       HitData:
-        Damage: 240
+        Damage: 500
         MeterToAdd: 0
         Knockback: {x: 5, y: 0}
         BlockedKnockback: {x: 0, y: 0}
@@ -120,7 +120,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 150
+        Damage: 1000
         MeterToAdd: 25
         Knockback: {x: 3.5, y: 0}
         BlockedKnockback: {x: 0, y: 0}
@@ -150,7 +150,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 150
+        Damage: 600
         MeterToAdd: 25
         Knockback: {x: -3, y: 0}
         BlockedKnockback: {x: -2, y: 0}
@@ -162,7 +162,7 @@ MonoBehaviour:
         AttackHeight: 2
     - NormalizeTimeForHit: 0.6136364
       HitData:
-        Damage: 500
+        Damage: 750
         MeterToAdd: 25
         Knockback: {x: 2, y: 30}
         BlockedKnockback: {x: 2, y: 0}

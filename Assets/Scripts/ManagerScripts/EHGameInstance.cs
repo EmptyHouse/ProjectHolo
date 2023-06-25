@@ -287,6 +287,21 @@ public class EHGameInstance : MonoBehaviour
         }
         return AllValidInputDevices.ToArray();
     }
+
+    public float GetScaledDamageAtIndex(int Index)
+    {
+        if (Index >= attackScalingList.Length)
+        {
+            Index = attackScalingList.Length - 1;
+        }
+
+        if (Index < 0)
+        {
+            Index = 0;
+        }
+
+        return attackScalingList[Index];
+    }
 }
 
 // The 
