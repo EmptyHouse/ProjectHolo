@@ -196,6 +196,11 @@ public class EHGameUserSettings : ScriptableObject
 
     public void SetFullScreen(bool Value)
     {
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+        {
+            return;
+        }
+
         SetBoolValue(FullScreenKey, Value);
         if (GetBoolValue(FullScreenKey, out bool FullScreenOn))
         {
@@ -214,7 +219,7 @@ public class EHGameUserSettings : ScriptableObject
             return;
         }
         Width = 1920 / 2;
-        Height = 1920 / 2;
+        Height = 1080 / 2;
 #else
         if (IsFullScreen)
         {

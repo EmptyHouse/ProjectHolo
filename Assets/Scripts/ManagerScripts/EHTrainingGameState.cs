@@ -33,14 +33,14 @@ namespace EmptyHouseGames.Training
 
         private void Update()
         {
-            if (Gamepad.current.leftShoulder.wasPressedThisFrame || Keyboard.current.sKey.wasPressedThisFrame)
+            if (Gamepad.current.leftShoulder.wasPressedThisFrame || Keyboard.current.digit1Key.wasPressedThisFrame)
             {
                 int StanceValue = ((int) StanceType) + 1;
                 StanceValue %= ((int) EOpponentStanceType.Count);
                 UpdateOpponentStanceType((EOpponentStanceType)StanceValue);
             }
 
-            if (Gamepad.current.rightShoulder.wasPressedThisFrame || Keyboard.current.bKey.wasPressedThisFrame)
+            if (Gamepad.current.rightShoulder.wasPressedThisFrame || Keyboard.current.digit2Key.wasPressedThisFrame)
             {
                 int BlockValue = ((int) BlockType) + 1;
                 BlockValue %= ((int) EOpponentBlock.Count);
