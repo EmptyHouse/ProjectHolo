@@ -2,6 +2,7 @@ using UnityEngine;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine.Events;
 
@@ -162,6 +163,12 @@ public class EHPlayableCharacter : EHActor, ITickable
 
         r_CharacterStats[CharacterStat].Value = Value;
         OnStatChangedEvent.Invoke(CharacterStat, Value);
+    }
+    
+    public void SetLocationIgnoreSweep(FVector2 Location)
+    {
+        r_Position = Location;
+        BoxCollider2D?.UpdateColliderSize();
     }
 
     public int GetHealth() => DamageComponent.Health;

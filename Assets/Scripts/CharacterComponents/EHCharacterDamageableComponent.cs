@@ -12,6 +12,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         None,
         HitStun,
         ShieldStun,
+        Grab,
     }
 
     public class EHCharacterDamageableState : EHDamageableState

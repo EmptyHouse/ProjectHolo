@@ -135,7 +135,10 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
     public FVector2 GetLocation() => r_Position;
     public FVector2 GetScale() => r_Scale;
     public float GetRotation() => r_ZRotation;
-    
 
+    public void SetLocation(FVector2 Location)
+    {
+        r_Position = Location;
+    }
     #endregion
 }

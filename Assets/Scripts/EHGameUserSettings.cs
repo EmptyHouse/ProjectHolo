@@ -62,6 +62,11 @@ public class EHGameUserSettings : ScriptableObject
 
                 CurrentSettings = Formatter.Deserialize(Stream) as List<EHSettingValue>;
                 Stream.Close();
+                if (CurrentSettings.Count == 0)
+                {
+                    CurrentSettings = EHGameInstance.Instance.DataTableManager.GetGameUserSettingsTable()
+                        .GetDefaultSettingsList();
+                }
             }
             catch (Exception e)
             {

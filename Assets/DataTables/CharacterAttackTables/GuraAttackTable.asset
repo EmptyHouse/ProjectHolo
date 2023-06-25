@@ -172,8 +172,8 @@ MonoBehaviour:
         HitFreezeFrames: 12
         AttackType: 1
         AttackHeight: 0
-  - Id: Gura_SGrab
-    AttackClip: {fileID: 7400000, guid: de0a59dde70f0434b9d522d603e19a87, type: 2}
+  - Id: Gura_GrabStart
+    AttackClip: {fileID: 7400000, guid: e65af2c7db07af742a84bfb40323396f, type: 2}
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
@@ -182,24 +182,24 @@ MonoBehaviour:
         Knockback: {x: 0, y: 0}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 120
+        HitStunFrames: 0
         ShieldStunFrames: 0
         HitFreezeFrames: 0
         AttackType: 2
         AttackHeight: 0
-  - Id: Gura_SGrabSuccess
-    AttackClip: {fileID: 7400000, guid: 9bff6671fcc84c14b8201a39e4c5cba0, type: 2}
+  - Id: Gura_GrabSuccess
+    AttackClip: {fileID: 7400000, guid: 54b59bf7c2785ee4eb82d08f099cebb1, type: 2}
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 1600
+        Damage: 2500
         MeterToAdd: 0
-        Knockback: {x: 7, y: 0}
+        Knockback: {x: 3, y: 32}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 60
         ShieldStunFrames: 0
-        HitFreezeFrames: 0
+        HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_Burst

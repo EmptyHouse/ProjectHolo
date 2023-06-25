@@ -23,10 +23,14 @@ public class EHCharacterAttackComponent : EHAttackComponent
     #region override methods
     protected override bool OnAttack(EHHitbox OurHitbox, EHHitbox OtherHurtbox)
     {
+        GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
+        if (VerifyGrab(CharacterHitData, OtherHurtbox, out bool WasGrabbed))
+        {
+            return WasGrabbed;
+        }
         bool WasHit = base.OnAttack(OurHitbox, OtherHurtbox);
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
         CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
-        GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
         // CharacterHitData.Damage = //Adjust damage here...
         CharacterAnimator.StartTriggerBuffer(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
         EHPlayableCharacter OtherCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent.GetAssociatedActor();
@@ -53,6 +57,36 @@ public class EHCharacterAttackComponent : EHAttackComponent
         return WasHit;
     }
     #endregion override methods
+
+    private bool VerifyGrab(FHitData HitData, EHHitbox OtherHurtbox, out bool WasGrabbed)
+    {
+        WasGrabbed = false;
+        if (HitData.AttackType != EAttackType.Grab) return false;
+        if (OtherHurtbox.CachedHitboxComponent.GetAssociatedActor() is EHPlayableCharacter)
+        {
+            EHPlayableCharacter OpponentCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent
+                .GetAssociatedActor();
+            if (!OpponentCharacter.MovementComponent.IsInAir)
+            {
+                int HorizontalInput = CachedCharacter.CharacterController.GetHorizontalAxis();
+                if (HorizontalInput != 0)
+                {
+                    CachedCharacter.MovementComponent.SetIsFacingLeft(HorizontalInput < 0, true);
+                    OpponentCharacter.MovementComponent.SetIsFacingLeft(
+                        !CachedCharacter.MovementComponent.r_IsFacingLeft, true);
+                }
+                CachedCharacter.CharacterAnimator.StartTriggerBuffer(AnimHitConfirm, 5);
+                WasGrabbed = true;
+                OpponentCharacter.SetLocationIgnoreSweep(GrabPivot.position);
+                EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
+                HitstunEffect.HitData = HitData;
+                HitstunEffect.WasBlocked = false;
+                HitstunEffect.HitStunType = EHCharacterDamageableComponent.EHitStunType.Grab;
+                OpponentCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
+            }
+        }
+        return true;
+    }
     
     #region grabbing methods
 

@@ -28,6 +28,11 @@ public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
         //Set up our Row into a dictionary to faster searching
         foreach (EHHitDataRow Row in Rows)
         {
+            if (Row.AttackClip == null)
+            {
+                Debug.LogError(string.Format("Null Clip for Row: {0}", Row.Id));
+                continue;;
+            }
             AttackTableDictionary.Add(Animator.StringToHash(Row.AttackClip.name), Row);
         }
     }
