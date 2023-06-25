@@ -76,6 +76,8 @@ public class EHCharacterAttackComponent : EHAttackComponent
                         !CachedCharacter.MovementComponent.r_IsFacingLeft, true);
                 }
                 CachedCharacter.CharacterAnimator.StartTriggerBuffer(AnimHitConfirm, 5);
+                CachedCharacter.ActorPhysics.Velocity = FVector2.Zero;
+                OpponentCharacter.ActorPhysics.Velocity = FVector2.Zero;
                 WasGrabbed = true;
                 OpponentCharacter.SetLocationIgnoreSweep(GrabPivot.position);
                 EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
