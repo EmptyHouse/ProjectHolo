@@ -16,8 +16,10 @@ public class EHGawrGura : EHPlayableCharacter
         CharacterInputComponent.OnButtonInputPressed += OnButtonInputPressed;
     }
 
-    private void OnButtonInputPressed(EHBaseController.EButtonInput ButtonInput)
+    private void OnButtonInputPressed(EHBaseController.EButtonInput ButtonInput, bool PressedEvent)
     {
+        if (!PressedEvent) return;
+        
         switch (ButtonInput)
         {
             case EHBaseController.EButtonInput.Special:

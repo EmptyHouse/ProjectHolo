@@ -74,7 +74,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         Size
     }
 
-    public UnityAction<EHBaseController.EButtonInput> OnButtonInputPressed;
+    public UnityAction<EHBaseController.EButtonInput, bool> OnButtonInputPressed;
     private EHBaseController CachedController;
     private EHAnimator CachedAnimator;
     private InputTree DirectionalInputTree;
@@ -184,28 +184,28 @@ public class EHCharacterInputComponent : EHCharacterComponent
         {
             PressedTriggerHash.Add(PressedEvent ? Anim_LightAttackPress : Anim_LightAttackRelease);
             HeldButtonHash.Add(Anim_LightAttack);
-            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Light);
+            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Light, PressedEvent);
             OnLightButtonPressed();
         }
         if ((ButtonInput & EHBaseController.EButtonInput.Medium) != EHBaseController.EButtonInput.None)
         {
             PressedTriggerHash.Add(PressedEvent ? Anim_MediumAttackPress : Anim_MediumAttackRelease);
             HeldButtonHash.Add(Anim_MediumAttack);
-            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Medium);
+            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Medium, PressedEvent);
             OnMediumButtonPressed();
         }
         if ((ButtonInput & EHBaseController.EButtonInput.Heavy) != EHBaseController.EButtonInput.None)
         {
             PressedTriggerHash.Add(PressedEvent ? Anim_HeavyAttackPress : Anim_HeavyAttackRelease);
             HeldButtonHash.Add(Anim_HeavyAttack);
-            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Heavy);
+            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Heavy, PressedEvent);
             OnHeavyButtonPressed();
         }
         if ((ButtonInput & EHBaseController.EButtonInput.Special) != EHBaseController.EButtonInput.None)
         {
             PressedTriggerHash.Add(PressedEvent ? Anim_SpecialAttackPress : Anim_SpecialAttackRelease);
             HeldButtonHash.Add(Anim_SpecialAttack);
-            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Special);
+            OnButtonInputPressed.Invoke(EHBaseController.EButtonInput.Special, PressedEvent);
             OnSpecialButtonPressed();
         }
 
