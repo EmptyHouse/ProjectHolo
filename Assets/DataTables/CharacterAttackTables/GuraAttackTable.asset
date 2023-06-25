@@ -122,9 +122,9 @@ MonoBehaviour:
       HitData:
         Damage: 1000
         MeterToAdd: 25
-        Knockback: {x: 3.5, y: 0}
-        BlockedKnockback: {x: 0, y: 0}
-        InAirKnockback: {x: 0, y: 0}
+        Knockback: {x: 4, y: 0}
+        BlockedKnockback: {x: 3, y: 0}
+        InAirKnockback: {x: 3, y: 5}
         HitStunFrames: 20
         ShieldStunFrames: 10
         HitFreezeFrames: 10
@@ -138,7 +138,7 @@ MonoBehaviour:
         Damage: 1150
         MeterToAdd: 25
         Knockback: {x: 3, y: 0}
-        BlockedKnockback: {x: 0, y: 0}
+        BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 3, y: 30}
         HitStunFrames: 35
         ShieldStunFrames: 30
