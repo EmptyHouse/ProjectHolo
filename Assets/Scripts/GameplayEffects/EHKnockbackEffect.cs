@@ -33,6 +33,10 @@ public class EHKnockbackEffect : EHEffect
     {
         base.TickEffect();
         EHPlayableCharacter Actor = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
+        if (Actor.MovementComponent.IsInAir)
+        {
+            return;
+        }
         FVector2 UpdatedVelocity = Actor.ActorPhysics.Velocity;
         UpdatedVelocity.X = KnockbackVelocity.X;
         Actor.ActorPhysics.Velocity = UpdatedVelocity;

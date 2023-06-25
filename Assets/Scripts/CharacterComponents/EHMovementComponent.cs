@@ -234,6 +234,11 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             ++r_AirDashCount;
         }
 
+        public void OnWalkBack()
+        {
+            SetAdjustedDirectionalVelocity(new FVector2(-MaxBackWalkSpeed, 0));
+        }
+
         public void OnAirStopMovement()
         {
             SetAdjustedDirectionalVelocity(FVector2.Zero);
