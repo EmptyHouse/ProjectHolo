@@ -278,8 +278,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6540335781444719191}
-  - {fileID: 5277585306529994162}
   - {fileID: 1519746980755722777}
+  - {fileID: 5277585306529994162}
   - {fileID: 5766069834828252167}
   - {fileID: 3036859900981875065}
   m_Father: {fileID: 3847074310462978557}
@@ -288,7 +288,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 100, y: 118}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!1 &3314958722448989293
 GameObject:
@@ -808,7 +808,7 @@ MonoBehaviour:
   - Id: MainMenu
     Scene: {fileID: 8713923400875666181}
   - Id: Multiplayer
-    Scene: {fileID: 6196680631709130901}
+    Scene: {fileID: 0}
   - Id: Settings
     Scene: {fileID: 7308905929932370408}
   VersionText: {fileID: 2346850773553538609}
@@ -1193,12 +1193,15 @@ MonoBehaviour:
   isPopupScene: 0
   SelectableUIList:
   - {fileID: 8246623567646371194}
+  - {fileID: 4442006219532397876}
   - {fileID: 7030025642895583903}
   - {fileID: 8698462138243463978}
   - {fileID: 186621422364274260}
   SelectableOptionData:
   - OptionDescription: Play 1v1 against a player or cpu!
     OptionImage: {fileID: 21300000, guid: 38405c9d70d7dde489352980464e82fc, type: 3}
+  - OptionDescription: Play Online Against Other Players
+    OptionImage: {fileID: 21300000, guid: 1e3779dacd07c314aab79f6e2c51f5e0, type: 3}
   - OptionDescription: Practice combos with no time limit!
     OptionImage: {fileID: 21300000, guid: 32b9a83c0a8119b43bcbe01b7ca8c6bc, type: 3}
   - OptionDescription: Toggle various game settings
@@ -1219,7 +1222,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4738169668629724671}
-  - component: {fileID: 6196680631709130901}
+  - component: {fileID: 3468844796836060583}
   m_Layer: 5
   m_Name: Multiplayer
   m_TagString: Untagged
@@ -1249,7 +1252,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &6196680631709130901
+--- !u!114 &3468844796836060583
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1258,12 +1261,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8539517067412166462}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4576c670e5fc46459cb476ab1e2a95e, type: 3}
+  m_Script: {fileID: 11500000, guid: 39d7bfc11ee6e6a4e861c57a7772399b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isPopupScene: 0
-  SelectableUIList: []
-  HighlightImage: {fileID: 0}
 --- !u!1 &8838246844115194885
 GameObject:
   m_ObjectHideFlags: 0
@@ -1919,7 +1919,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3112104378932278548, guid: 506364bdd0640ea4d944d082625745ca, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 50
+      value: 75
       objectReference: {fileID: 0}
     - target: {fileID: 3112104378932278548, guid: 506364bdd0640ea4d944d082625745ca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1939,7 +1939,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3813516513289621288, guid: 506364bdd0640ea4d944d082625745ca, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5946741638223878056, guid: 506364bdd0640ea4d944d082625745ca, type: 3}
       propertyPath: m_text
@@ -1957,6 +1957,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3112104378932278548, guid: 506364bdd0640ea4d944d082625745ca, type: 3}
   m_PrefabInstance: {fileID: 4478640310000871181}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4442006219532397876 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 252903879955778105, guid: 506364bdd0640ea4d944d082625745ca, type: 3}
+  m_PrefabInstance: {fileID: 4478640310000871181}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e020327f8698fa44681088906ac41c8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &4496679457133860072
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2536,7 +2547,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3112104378932278548, guid: 506364bdd0640ea4d944d082625745ca, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 75
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 3112104378932278548, guid: 506364bdd0640ea4d944d082625745ca, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

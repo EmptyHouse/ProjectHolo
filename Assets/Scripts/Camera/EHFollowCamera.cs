@@ -30,6 +30,7 @@ public class EHFollowCamera : EHActor
             AssociatedCamera.orthographicSize = DefaultOrthographicSize * value;
         }
     }
+    private float ZOffset;
 
     #region monobehaviour methods
     protected override void Awake()
@@ -38,6 +39,7 @@ public class EHFollowCamera : EHActor
         followCameraState = (FollowCameraState)actorState;
         followCameraState.ZoomValue = transform.position.z;
         DefaultOrthographicSize = AssociatedCamera.orthographicSize;
+        ZOffset = transform.position.z;
     }
 
     public void Start()
@@ -90,6 +92,9 @@ public class EHFollowCamera : EHActor
     {
         base.LoadStateHolder(ReloadState);
         followCameraState = (FollowCameraState)ReloadState;
+        Vector3 Position = transform.position;
+        Position.z = ZOffset;
+        transform.position = Position;
         cameraContainer.localPosition = followCameraState.LocalCameraOffset;
     }
 
@@ -110,7 +115,7 @@ public class EHFollowCamera : EHActor
     public void SetLocalCameraOffset(FVector2 LocalOffset)
     {
         followCameraState.LocalCameraOffset = LocalOffset;
-        cameraContainer.localPosition = LocalOffset;
+        cameraContainer.localPosition = followCameraState.LocalCameraOffset;
     }
 
     public void StartCameraShake()

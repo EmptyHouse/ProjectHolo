@@ -84,6 +84,20 @@ namespace EmptyHouseGames.ProjectHolo
     }
 
     [System.Serializable]
+    public struct FVector3
+    {
+        public float X, Y, Z;
+        
+        public static implicit operator Vector3(FVector3 v)
+            => new Vector3(v.X, v.Y, v.Z);
+
+        public override string ToString()
+        {
+            return string.Format("[X: {0} Y: {1} Z: {2}]", X.ToString(), Y.ToString(), Z.ToString());
+        }
+    }
+
+    [System.Serializable]
     public struct FVector2Int
     {
         public int X, Y;
