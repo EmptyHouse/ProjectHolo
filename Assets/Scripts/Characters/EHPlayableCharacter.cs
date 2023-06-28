@@ -29,7 +29,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         public FCharacterStatData[] CharacterStats;
     }
 
-    private PlayableCharacterState CharacterState;
+    private PlayableCharacterState playableCharacterState;
     
     [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
     [SerializeField]
@@ -44,8 +44,8 @@ public class EHPlayableCharacter : EHActor, ITickable
     public EHCharacterInputComponent CharacterInputComponent { get; private set; }
     public FCharacterStatData[] r_CharacterStats
     {
-        get => CharacterState.CharacterStats;
-        set => CharacterState.CharacterStats = value;
+        get => playableCharacterState.CharacterStats;
+        set => playableCharacterState.CharacterStats = value;
     }
 
     #region override methods
@@ -59,7 +59,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         MovementComponent = GetComponent<EHMovementComponent>();
         CharacterPalette = GetComponent<EHCharacterPalette>();
         CharacterInputComponent = GetComponent<EHCharacterInputComponent>();
-        CharacterState = (PlayableCharacterState) actorState;
+        playableCharacterState = (PlayableCharacterState)actorState;
         if (characterDataEntry != null)
         {
             AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);

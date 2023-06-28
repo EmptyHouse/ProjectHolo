@@ -6,7 +6,7 @@ using UnityEngine;
 /// <summary>
 /// Use this audio component for in gameplay soundfx. This will manage sounds for rollback as well
 /// </summary>
-public class EHAudioActorComponent : EHActorComponent, ISerializable
+public class EHAudioActorComponent : EHActorComponent
 {
     #region const variales
     public const string DashSoundFX = "Dash";
@@ -76,14 +76,5 @@ public class EHAudioActorComponent : EHActorComponent, ISerializable
     private EHAudioSoundFX GetAudioSoundFX(string AudioId)
     {
         return LookUpAudioDictionary.ContainsKey(AudioId) ? SoundFXList[LookUpAudioDictionary[AudioId]] : null;
-    }
-    
-    public EHStateHolder SaveStateHolder()
-    {
-        return null;
-    }
-
-    public void LoadStateHolder(EHStateHolder ReloadState)
-    {
     }
 }

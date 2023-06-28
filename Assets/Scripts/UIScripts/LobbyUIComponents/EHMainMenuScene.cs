@@ -41,10 +41,10 @@ public class EHMainMenuScene : EHBaseScene
         AssociatedHUD.PushScene("ControllerSelect");
         EHGameInstance.Instance.GameConfig.GameModeType = "training";
     }
-
     public void OnNetworkedGamePressed()
     {
         AssociatedHUD.PushScene("Multiplayer");
+        EHGameInstance.Instance.GameConfig.GameModeType = "networked";
     }
 
     public void OnSettingsPressed()

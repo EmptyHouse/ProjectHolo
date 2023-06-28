@@ -42,7 +42,7 @@ public class EHActor : EHSceneComponent
         ActorPhysics = GetComponent<EHPhysics2D>();
         AudioActorComponent = GetComponent<EHAudioActorComponent>();
 
-        actorState = (ActorState)InitializeActorStateHolder();
+        actorState = (ActorState)sceneComponentState;
         r_Position = transform.position;
         r_Scale = transform.localScale;
         r_ZRotation = transform.eulerAngles.z;

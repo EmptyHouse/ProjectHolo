@@ -4,13 +4,13 @@ using EmptyHouseGames.ProjectHolo;
 
 public class EHFollowCamera : EHActor
 {
-    protected class FollowCameraState : EHStateHolder
+    protected class FollowCameraState : ActorState
     {
         public float ZoomValue;
         public FVector2 LocalCameraOffset;
     }
 
-    private FollowCameraState followCameraState = new FollowCameraState();
+    private FollowCameraState followCameraState;
     [SerializeField, Range(0.0f, 1.0f)]
     private float CameraFollowSpeed = 1f;
     public FVector2 CameraOffset;
@@ -35,6 +35,7 @@ public class EHFollowCamera : EHActor
     protected override void Awake()
     {
         base.Awake();
+        followCameraState = (FollowCameraState)actorState;
         followCameraState.ZoomValue = transform.position.z;
         DefaultOrthographicSize = AssociatedCamera.orthographicSize;
     }
@@ -49,6 +50,12 @@ public class EHFollowCamera : EHActor
     #endregion monobehaviour methods
 
     #region override methods
+
+    protected override SceneComponentState InitializeActorStateHolder()
+    {
+        return new FollowCameraState();
+    }
+
     // Since our camera will be ticked after everything else has completed, we will not set it as ITickable.
     // Instead we will manualy tick the camera in the GameMode.
     public void TickCamera()

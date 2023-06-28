@@ -45,7 +45,7 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
 
         EHPlayerState AssociatedPlayerState = Character.CharacterController.PlayerState;
         BurstSlider.SetMaxValue((int)EHPlayerState.MaxBurst);
-        BurstSlider.SetValue((int)AssociatedPlayerState.TotalBurst);
+        BurstSlider.SetValue((int)AssociatedPlayerState.r_TotalBurst);
         AssociatedPlayerState.OnBurstUpdated += OnBurstMeterUpdated;
     }
 

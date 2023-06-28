@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 
 using EmptyHouseGames.ProjectHolo.Core;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.InputSystem;
 
 public class EHLocalGameMode : EHBaseGameMode
 {
@@ -41,7 +43,6 @@ public class EHLocalGameMode : EHBaseGameMode
 
     #region game managers
     public EHFollowCamera MainGameCamera { get; private set; }
-    public EHHitboxManager HitboxManager { get; private set; }
     public EHSpawnPoolManager SpawnPool { get; private set; }
     // A list of all our tickable actors in the game
     private List<ITickable> TickableActorList = new List<ITickable>();
@@ -140,6 +141,19 @@ public class EHLocalGameMode : EHBaseGameMode
         }
     }
 
+    private void LateUpdate()
+    {
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+        {
+            SaveGameState();
+        }
+
+        if (Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            ReloadGameState();
+        }
+    }
+
     public void UpdateGameFrame()
     {
         AddPendingTickableComponents();
@@ -157,7 +171,6 @@ public class EHLocalGameMode : EHBaseGameMode
         EHGameInstance.Instance.GameHUD.TickHUD();
         EHGameInstance.Instance.GameState.TickGameState();
         MainGameCamera.TickCamera();
-        
     }
 
     private void UpdateControllerInputs()
@@ -368,7 +381,7 @@ public class EHLocalGameMode : EHBaseGameMode
         GameState.IncrementTotalRounds();
         foreach (EHBaseController Controller in GameState.PlayerControllers)
         {
-            if (Controller.PlayerState.RoundsWon >= GameState.TotalRoundsToWin)
+            if (Controller.PlayerState.r_RoundsWon >= GameState.TotalRoundsToWin)
             {
                 GameState.SetMatchState(EHGameState.EMatchState.EndMatch);
                 return;

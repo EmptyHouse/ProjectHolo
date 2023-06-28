@@ -9,8 +9,16 @@ public struct FComboData
     public int ComboCount;
     public int ComboDamage;
 }
-public class EHPlayerState : MonoBehaviour, ITickable
+public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
 {
+    private class EHPlayerStateStateHolder : EHStateHolder
+    {
+        public int RoundsWon;
+        public int TotalMeter;
+        public float TotalBurst;
+        public FComboData ComboData;
+    }
+    
     #region events
     public UnityAction<int> OnMeterUpdated;
     public UnityAction<int> OnRoundWonEvent;
@@ -21,27 +29,48 @@ public class EHPlayerState : MonoBehaviour, ITickable
     public const int MaxMeterBars = 4;
     public const int MeterIncrements = 100;
     public const float MaxBurst = 1000;
-    public int RoundsWon { get; private set; }
-    public int TotalMeter { get; set; }
-    public float TotalBurst { get; set; }
-    public FComboData ComboData { get; private set; }
+
+    public int r_RoundsWon
+    {
+        get => PlayerStateStateHolder.RoundsWon;
+        private set => PlayerStateStateHolder.RoundsWon = value;
+    }
+
+    public int r_TotalMeter
+    {
+        get => PlayerStateStateHolder.TotalMeter;
+        private set => PlayerStateStateHolder.TotalMeter = value;
+    }
+
+    public float r_TotalBurst
+    {
+        get => PlayerStateStateHolder.TotalBurst;
+        private set => PlayerStateStateHolder.TotalBurst = value;
+    }
+
+    public FComboData ComboData
+    {
+        get => PlayerStateStateHolder.ComboData;
+        private set => PlayerStateStateHolder.ComboData = value;
+    }
+    private EHPlayerStateStateHolder PlayerStateStateHolder = new EHPlayerStateStateHolder();
     private int NumberOfFramesToFillBurst = 3600;
     
 
     public void IncrementMeter(int MeterToAdd)
     {
-        TotalMeter = Mathf.Clamp(TotalMeter + MeterToAdd, 0, MaxMeterBars * MeterIncrements);
-        OnMeterUpdated?.Invoke(TotalMeter);
+        r_TotalMeter = Mathf.Clamp(r_TotalMeter + MeterToAdd, 0, MaxMeterBars * MeterIncrements);
+        OnMeterUpdated?.Invoke(r_TotalMeter);
     }
 
     public bool AttemptUseMeter(int RequiredBars)
     {
         if (RequiredBars <= 0) return false;
 
-        if ((TotalMeter / MeterIncrements) >= RequiredBars)
+        if ((r_TotalMeter / MeterIncrements) >= RequiredBars)
         {
-            TotalMeter -= (RequiredBars * MeterIncrements);
-            OnMeterUpdated?.Invoke(TotalMeter);
+            r_TotalMeter -= (RequiredBars * MeterIncrements);
+            OnMeterUpdated?.Invoke(r_TotalMeter);
             return true;
         }
 
@@ -50,8 +79,8 @@ public class EHPlayerState : MonoBehaviour, ITickable
     
     public int IncrementPlayerWonRound()
     {
-        OnRoundWonEvent?.Invoke(++RoundsWon);
-        return RoundsWon;
+        OnRoundWonEvent?.Invoke(++r_RoundsWon);
+        return r_RoundsWon;
     }
 
     public void ResetComboCount()
@@ -77,7 +106,7 @@ public class EHPlayerState : MonoBehaviour, ITickable
 
     public bool IsBurstAvailable()
     {
-        return TotalBurst >= MaxBurst;
+        return r_TotalBurst >= MaxBurst;
     }
 
     public void ResetBurst()
@@ -87,9 +116,9 @@ public class EHPlayerState : MonoBehaviour, ITickable
 
     public void SetBurstValue(float NewBurstValue)
     {
-        float PreviousBurstValue = TotalBurst;
-        TotalBurst = NewBurstValue;
-        if (PreviousBurstValue != TotalBurst) OnBurstUpdated?.Invoke(TotalBurst);
+        float PreviousBurstValue = r_TotalBurst;
+        r_TotalBurst = NewBurstValue;
+        if (PreviousBurstValue != r_TotalBurst) OnBurstUpdated?.Invoke(r_TotalBurst);
     }
     #region override functions
 
@@ -100,11 +129,20 @@ public class EHPlayerState : MonoBehaviour, ITickable
 
     public void Tick()
     {
-        float PreviousBurstValue = TotalBurst;
-        SetBurstValue(Mathf.Clamp(TotalBurst + MaxBurst / NumberOfFramesToFillBurst, 0, MaxBurst));
+        float PreviousBurstValue = r_TotalBurst;
+        SetBurstValue(Mathf.Clamp(r_TotalBurst + MaxBurst / NumberOfFramesToFillBurst, 0, MaxBurst));
     }
 
     public MonoBehaviour BaseBehaviour => this;
 
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        PlayerStateStateHolder = (EHPlayerStateStateHolder) ReloadState;
+    }
+
+    public EHStateHolder SaveStateHolder()
+    {
+        return PlayerStateStateHolder;
+    }
     #endregion override functions
 }

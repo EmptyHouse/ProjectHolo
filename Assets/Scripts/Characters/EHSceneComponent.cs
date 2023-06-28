@@ -106,11 +106,10 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
     public virtual void LoadStateHolder(EHStateHolder ReloadState)
     {
         SceneComponentState reloadedState = (SceneComponentState)ReloadState;
-        sceneComponentState.Position = reloadedState.Position;
-        sceneComponentState.Scale = reloadedState.Scale;
-        sceneComponentState.ZRotation = reloadedState.ZRotation;
-        sceneComponentState.IsActive = reloadedState.IsActive;
-        
+        r_Position = reloadedState.Position;
+        r_Scale = reloadedState.Scale;
+        r_ZRotation = reloadedState.ZRotation;
+        r_IsActive = reloadedState.IsActive;
     }
     
     public EHGameInstance GetGameInstance() => EHGameInstance.Instance;
@@ -124,9 +123,6 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
     {
         return (T) EHGameInstance.Instance.GameState;
     }
-
-    
-    
 
     #endregion event functions
     
