@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.rlabrecque.steamworks.net": {
+      "version": "https://github.com/rlabrecque/Steamworks.NET.git?path=/com.rlabrecque.steamworks.net",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "a3fe8091f7237eef3f38becc3faa29b2dc6f9ce9"
+    },
     "com.unity.2d.common": {
       "version": "8.0.1",
       "depth": 1,
@@ -178,6 +185,13 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       },
       "url": "https://packages.unity.com"
+    },
+    "unityggpo.plugin": {
+      "version": "https://github.com/nykwil/UnityGGPO.git?path=/Unity/Packages/UnityGGPO",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "59108ef52f1c839bb1daed7675c33a45e91dec11"
     },
     "com.unity.modules.ai": {
       "version": "1.0.0",
