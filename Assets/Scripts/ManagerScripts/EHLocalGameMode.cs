@@ -313,7 +313,6 @@ public class EHLocalGameMode : EHBaseGameMode
     private EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager Debug_GameSerializationManager = new EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager();
     private void SaveGameState()
     {
-        Debug_GameSerializationManager.ClearStatesAtFrame(EHGameInstance.Instance.GameState.CurrentFrame);
         Debug_GameSerializationManager.SaveGameState();
         EHDebugUI.Instance.PrintMessage("Game Saved", 3);
     }
@@ -321,7 +320,6 @@ public class EHLocalGameMode : EHBaseGameMode
     private void ReloadGameState()
     {
         Debug_GameSerializationManager.ReloadLastSavedGameState();
-        SaveGameState();//
         EHDebugUI.Instance.PrintMessage("Game Reloaded", 3);
     }
     #endregion debug methods

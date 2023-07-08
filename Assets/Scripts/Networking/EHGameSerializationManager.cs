@@ -58,7 +58,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 return;
             }
             ReloadSavedGameStateAtFrame(StateHolderFrameList[0].Frame);
-            
         }
 
         public void ReloadSavedGameStateAtFrame(int Frame)
@@ -71,7 +70,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
                     {
                         if (i < SavedFrame.StateHolderList.Length)
                         {
-                            SerializedObjectList[i].LoadStateHolder(SavedFrame.StateHolderList[i]);
+                            SerializedObjectList[i].LoadStateHolder((EHStateHolder)SavedFrame.StateHolderList[i].Clone());
                         }
                         else
                         {

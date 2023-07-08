@@ -36,7 +36,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
         EHPlayableCharacter OtherCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent.GetAssociatedActor();
         
         // If the opponent is along a wall knockback will also be applied to our character
-        if (OtherCharacter && OtherCharacter.BoxCollider2D.r_WallCollisionState != EWallCollision.None && !CachedCharacter.MovementComponent.IsInAir)
+        if (OtherCharacter && OtherCharacter.BoxCollider2D.r_WallCollisionState != EWallCollision.None && !CachedCharacter.MovementComponent.r_IsInAir)
         {
             EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
             KnockbackEffect.KnockbackVelocity = new FVector2(Mathf.Sign(-GetActorLocalScale().X) * CharacterHitData.Knockback.x, 
@@ -66,7 +66,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
         {
             EHPlayableCharacter OpponentCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent
                 .GetAssociatedActor();
-            if (!OpponentCharacter.MovementComponent.IsInAir)
+            if (!OpponentCharacter.MovementComponent.r_IsInAir)
             {
                 int HorizontalInput = CachedCharacter.CharacterController.GetHorizontalAxis();
                 if (HorizontalInput != 0)

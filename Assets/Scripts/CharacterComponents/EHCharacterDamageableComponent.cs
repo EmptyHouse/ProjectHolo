@@ -96,7 +96,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         HitstunEffect.HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
         HitstunEffect.WasBlocked = WasBlocking;
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
-        bool IsInAir = CachedCharacter.MovementComponent.IsInAir;
+        bool IsInAir = CachedCharacter.MovementComponent.r_IsInAir;
         Vector2 KnockbackVel = IsInAir ? HitData.InAirKnockback : HitData.Knockback;
         if (WasBlocking)
         {

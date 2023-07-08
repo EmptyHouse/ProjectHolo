@@ -16,6 +16,9 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             public byte CurrentDoubleJumpCount;
             // Number of dashes that we have performed in the air
             public byte AirDashCount;
+            public FVector2Int PlayerInput;
+            public FVector2Int RawPlayerInput;
+            public bool IsInAir;
         }
         #endregion classes
 
@@ -62,9 +65,9 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         private byte r_CurrentDoubleJumpCount { get { return MovementStateHolder.CurrentDoubleJumpCount; } set { MovementStateHolder.CurrentDoubleJumpCount = value; } }
         private byte r_AirDashCount { get { return MovementStateHolder.AirDashCount; } set { MovementStateHolder.AirDashCount = value; } }
         // Adjusted directional input that the player is currently holding. Sets the x value based on the character's direction
-        private FVector2Int PlayerInput;
+        private FVector2Int r_PlayerInput { get => MovementStateHolder.PlayerInput; set => MovementStateHolder.PlayerInput = value; }
         // The raw direction that the player is currently holding down
-        private FVector2Int RawPlayerInput;
+        private FVector2Int r_RawPlayerInput { get => MovementStateHolder.RawPlayerInput; set => MovementStateHolder.RawPlayerInput = value; }
         
 
         [Header("Ground Movement")]
@@ -104,11 +107,11 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         private FVector2 TechVelocity = new FVector2(10, 10);
         [SerializeField]
         private FVector2 BackTechVelocity = new FVector2(10, 10);
-
-        public float HorizontalAcceleration = 25f;
+        [SerializeField]
+        private float HorizontalAcceleration = 25f;
 
         private EHPhysics2D CachedPhysics;
-        public bool IsInAir { get; private set; }
+        public bool r_IsInAir { get => MovementStateHolder.IsInAir; private set => MovementStateHolder.IsInAir = value; }
 
         #region monobehaviour methods
         private void Start()
@@ -132,15 +135,15 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         #region override methods
         public void Tick()
         {
-            if (IsInAir != (GetActorPosition().Y > 0f))
+            if (r_IsInAir != (GetActorPosition().Y > 0f))
             {
-                IsInAir = GetActorPosition().Y > 0f;
-                if (!IsInAir)
+                r_IsInAir = GetActorPosition().Y > 0f;
+                if (!r_IsInAir)
                 {
                     r_CurrentDoubleJumpCount = 0;
                     r_AirDashCount = 0;
                 }
-                AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, IsInAir);
+                AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, r_IsInAir);
                 AssociatedActor.CharacterAnimator.ResetTrigger(Anim_Jump);
             }
             
@@ -167,7 +170,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         private void UpdateMovement()
         {
             // May need to revisit this to figure out a better way to update movement
-            if (!IsInAir || AnimMovementState != EMovementState.Walking)
+            if (!r_IsInAir || AnimMovementState != EMovementState.Walking)
             {
                 float XVelocity = CachedPhysics.Velocity.X;
                 XVelocity = Mathf.MoveTowards(XVelocity, GetGoalSpeedFromMovementState() * AnimHorizontalSpeed * (r_IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
@@ -177,18 +180,20 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         private void SetPlayerInput()
         {
-            RawPlayerInput.X = AssociatedCharacter.CharacterController.GetHorizontalAxis();
-            RawPlayerInput.Y = AssociatedCharacter.CharacterController.GetVerticalAxis();
-            int AdjustedHorizontalInput = RawPlayerInput.X * (r_IsFacingLeft ? -1 : 1);
-            if (PlayerInput.X != AdjustedHorizontalInput)
+            int X = AssociatedCharacter.CharacterController.GetHorizontalAxis();
+            int Y = AssociatedCharacter.CharacterController.GetVerticalAxis();
+            r_RawPlayerInput = new FVector2Int(X, Y);
+            
+            int AdjustedHorizontalInput = r_RawPlayerInput.X * (r_IsFacingLeft ? -1 : 1);
+            if (r_PlayerInput.X != AdjustedHorizontalInput)
             {
-                PlayerInput.X = AdjustedHorizontalInput;
+                r_PlayerInput = new FVector2Int(AdjustedHorizontalInput, r_PlayerInput.Y);
                 AssociatedCharacter.CharacterAnimator.SetInteger(Anim_HorizontalInput, AdjustedHorizontalInput);
             }
-            if (PlayerInput.Y == RawPlayerInput.Y) return;
+            if (r_PlayerInput.Y == r_RawPlayerInput.Y) return;
             
-            PlayerInput.Y = RawPlayerInput.Y;
-            if (PlayerInput.Y > 0 && CanDoubleJump())
+            r_PlayerInput = new FVector2Int(r_PlayerInput.X, r_RawPlayerInput.Y);
+            if (r_PlayerInput.Y > 0 && CanDoubleJump())
             {
                 AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(Anim_Jump, EHCharacterInputComponent.BufferedInputFrames);
             }
@@ -197,11 +202,11 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         #region animation events
         public void OnJump()
         {
-            if (IsInAir) ++r_CurrentDoubleJumpCount;
-            float JumpHorizontalSpeed = RawPlayerInput.X * HorizontalJumpSpeed;
-            if (RawPlayerInput.X != 0)
+            if (r_IsInAir) ++r_CurrentDoubleJumpCount;
+            float JumpHorizontalSpeed = r_RawPlayerInput.X * HorizontalJumpSpeed;
+            if (r_RawPlayerInput.X != 0)
             {
-                float InputDirectionSign = Mathf.Sign(RawPlayerInput.X);
+                float InputDirectionSign = Mathf.Sign(r_RawPlayerInput.X);
                 // If our current speed is faster than our default jump horizontal speed we will retain momentum instead
                 if (InputDirectionSign * CachedPhysics.Velocity.X > InputDirectionSign * JumpHorizontalSpeed)
                 {
@@ -246,16 +251,16 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         public void OnCharacterTech()
         {
-            FVector2 TechKnockbackDirection = PlayerInput.X > 0 ? TechVelocity : BackTechVelocity;
-            if (PlayerInput.X == 0)
+            FVector2 TechKnockbackDirection = r_PlayerInput.X > 0 ? TechVelocity : BackTechVelocity;
+            if (r_PlayerInput.X == 0)
             {
                 TechKnockbackDirection.X = 0;
-                if (IsInAir) 
+                if (r_IsInAir) 
                     TechKnockbackDirection.Y = 0;
             }
             else
             {
-                TechKnockbackDirection.X *= Mathf.Sign(RawPlayerInput.X);
+                TechKnockbackDirection.X *= Mathf.Sign(r_RawPlayerInput.X);
             }
             CachedPhysics.Velocity = TechKnockbackDirection;
             
@@ -282,7 +287,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         
         public void AttemptDash(bool IsBackDash, int DashBuffer)
         {
-            if (IsInAir && r_AirDashCount >= MaxAirDashes) return;
+            if (r_IsInAir && r_AirDashCount >= MaxAirDashes) return;
             AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(IsBackDash ? Anim_DashBackward : Anim_DashForward, DashBuffer);
         }
 

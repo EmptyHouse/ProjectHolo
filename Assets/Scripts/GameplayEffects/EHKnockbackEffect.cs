@@ -33,7 +33,7 @@ public class EHKnockbackEffect : EHEffect
     {
         base.TickEffect();
         EHPlayableCharacter Actor = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
-        if (Actor.MovementComponent.IsInAir)
+        if (Actor.MovementComponent.r_IsInAir)
         {
             return;
         }

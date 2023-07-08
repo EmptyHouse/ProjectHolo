@@ -411,7 +411,7 @@ public class EHAIController : EHBaseController
         public override void OnStateBegin()
         {
             base.OnStateBegin();
-            bool IsOpponentInAir = Controller.OpponentCharacter.MovementComponent.IsInAir;
+            bool IsOpponentInAir = Controller.OpponentCharacter.MovementComponent.r_IsInAir;
             if (IsOpponentInAir)
             {
                 int ShouldJump = Random.Range(0, 10);
@@ -440,7 +440,7 @@ public class EHAIController : EHBaseController
             {
                 DelayBetweenAttack = Random.Range(10, 25);
                 int AttackToPerform = Random.Range(0, 3);
-                bool bIsOpponentInAir = Controller.OpponentCharacter.MovementComponent.IsInAir;
+                bool bIsOpponentInAir = Controller.OpponentCharacter.MovementComponent.r_IsInAir;
 
                 if (bIsOpponentInAir)
                 {
