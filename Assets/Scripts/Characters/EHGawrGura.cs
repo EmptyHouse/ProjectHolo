@@ -1,12 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 
 
 public class EHGawrGura : EHPlayableCharacter
 {
-    public Material TestMat;
+    public EHSpecialEffect TestEffect;
     public EHGuraTrident GuraTrident { get; set; }
     [SerializeField]
     private EHTridentHoldEffect GuraTridentHoldEffect;
@@ -15,10 +16,12 @@ public class EHGawrGura : EHPlayableCharacter
     {
         base.Awake();
         CharacterInputComponent.OnButtonInputPressed += OnButtonInputPressed;
-        List<Material> allMaterials = new List<Material>();
-        SpriteComponent.GetMaterials(allMaterials);
-        allMaterials.Add(TestMat);
-        SpriteComponent.SetMaterials(allMaterials);
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        EffectManagerComponent.ApplyEffect(Instantiate(TestEffect));
     }
 
     private void OnButtonInputPressed(EHBaseController.EButtonInput ButtonInput, bool PressedEvent)

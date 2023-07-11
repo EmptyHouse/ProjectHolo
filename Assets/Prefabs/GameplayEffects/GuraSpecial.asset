@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a308c94e5f4ca4a819209862b10128, type: 3}
+  m_Name: GuraSpecial
+  m_EditorClassIdentifier: 
+  DurationFrames: 0
+  OutlineMat: {fileID: 2100000, guid: 82ed38e49b63f2f478d8ad594aca605e, type: 2}
+  SpriteRef: {fileID: 3375763842772031837, guid: 2f1850e08836d3741bc061109e28077a, type: 3}
+  DelayBetweenSprites: 3
+  FollowSprites: []
+  ShowOutline: 1
+  ShowFadedAfterEffect: 1
+  OutlineColor: {r: 0, g: 0.9505162, b: 1, a: 1}
