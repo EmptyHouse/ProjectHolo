@@ -46,6 +46,12 @@ public class EHActor : EHSceneComponent
         r_Position = transform.position;
         r_Scale = transform.localScale;
         r_ZRotation = transform.eulerAngles.z;
+
+        if (SpriteComponent)
+        {
+            Debug.Log(SpriteComponent.materials.Length);
+            Debug.Log(SpriteComponent.material);
+        }
     }
 
     #endregion monobehaviour methods

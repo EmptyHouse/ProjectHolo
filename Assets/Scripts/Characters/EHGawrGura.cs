@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class EHGawrGura : EHPlayableCharacter
 {
+    public Material TestMat;
     public EHGuraTrident GuraTrident { get; set; }
     [SerializeField]
     private EHTridentHoldEffect GuraTridentHoldEffect;
@@ -14,6 +15,10 @@ public class EHGawrGura : EHPlayableCharacter
     {
         base.Awake();
         CharacterInputComponent.OnButtonInputPressed += OnButtonInputPressed;
+        List<Material> allMaterials = new List<Material>();
+        SpriteComponent.GetMaterials(allMaterials);
+        allMaterials.Add(TestMat);
+        SpriteComponent.SetMaterials(allMaterials);
     }
 
     private void OnButtonInputPressed(EHBaseController.EButtonInput ButtonInput, bool PressedEvent)

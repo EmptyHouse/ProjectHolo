@@ -4,7 +4,7 @@ Shader "Custom/CharacterSprite6Shader"
     {
         [PerRendererData] _MainTex ("Texture", 2D) = "white" {}
         _SwapTex("ColorData", 2D) = "transparent" {}
-        _Color("Tint", Color) = (1, 1, 1, 1)
+        _Color("Color", Color) = (1, 1, 1, 1)
     }
     SubShader
     {
@@ -48,15 +48,9 @@ Shader "Custom/CharacterSprite6Shader"
                 return o;
             }
 
-            fixed4 SampleSpriteTexture(float2 uv)
-            {
-                fixed4 color = tex2D(_MainTex, uv);
-                return color;
-            }
-
             fixed4 frag(v2f IN) : SV_Target
             {
-                fixed4 col = SampleSpriteTexture(IN.uv);
+                fixed4 col = tex2D(_MainTex, IN.uv);
                 fixed4 swapCol = tex2D(_SwapTex, float2(col.r, col.g));
                 fixed4 final = lerp(col, swapCol, swapCol.a);
                 final *= _Color;

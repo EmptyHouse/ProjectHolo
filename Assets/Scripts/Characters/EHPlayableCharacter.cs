@@ -64,6 +64,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         {
             AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);
         }
+        DamageComponent.OnDeadEvent += OnCharacterDeadEvent;
     }
     
     protected virtual void Start()
@@ -180,6 +181,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     public void ResetPlayerCharacter()
     {
         CharacterAnimator.ResetToIdle();
+        SpriteComponent.material.SetColor("Color", new Color(1, 1, 1, 1));
         ActorPhysics.Velocity = Vector2.zero;
         DamageComponent.ResetDamageComponent();
     }
@@ -200,5 +202,10 @@ public class EHPlayableCharacter : EHActor, ITickable
     {
         EHLocalGameMode LocalGameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
         LocalGameMode.MainGameCamera.StartCameraShake();
+    }
+
+    private void OnCharacterDeadEvent()
+    {
+        SpriteComponent.material.SetColor("Color", new Color(.5f, .5f, .5f, 1));
     }
 }
