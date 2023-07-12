@@ -7,6 +7,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SpecialEffect", menuName = "GameplayEffects/SpecialEffect", order = 1)]
 public class EHSpecialEffect : EHEffect
 {
+    [SerializeField, Tooltip("If this animations is not null and the animation clip is not currently playing it will end the effect")]
+    private AnimationClip ListenAnimation;
     [SerializeField]
     private Material OutlineMat;
 
@@ -29,11 +31,22 @@ public class EHSpecialEffect : EHEffect
     private FVector2[] PositionList;
 
     private SpriteRenderer AssociatedSpriteRenderer;
+    private EHAnimator CachedAnimator;
+    private int AnimationClipHash = 0;
+    
+    private void Awake()
+    {
+        if (ListenAnimation)
+        {
+            AnimationClipHash = Animator.StringToHash(ListenAnimation.name);
+        }
+    }
 
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
         AssociatedSpriteRenderer = EffectManagerComponent.GetAssociatedActor().SpriteComponent;
+        CachedAnimator = EffectManagerComponent.GetAssociatedActor().CharacterAnimator;
         AfterEffectSprites = new List<SpriteRenderer>();
         if (ShowFadedAfterEffect)
         {
@@ -68,11 +81,31 @@ public class EHSpecialEffect : EHEffect
             AfterEffectSprites[i].transform.position = PositionList[Offset];
             AfterEffectSprites[i].transform.localScale = EffectManagerComponent.GetActorLocalScale();
         }
+        if (AnimationClipHash != 0 &&AnimationClipHash != CachedAnimator.GetCurrentAnimationId())
+        {
+            readyToRemove = true;
+        }
     }
 
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        
+        if (ShowFadedAfterEffect)
+        {
+            for (int i = 0; i < AfterEffectSprites.Count; ++i)
+            {
+                Destroy(AfterEffectSprites[i].gameObject);
+                AfterEffectSprites[i] = null;
+            }
+            AfterEffectSprites.Clear();
+        }
+
+        if (ShowOutline)
+        {
+            List<Material> MaterialList = new List<Material>();
+            AssociatedSpriteRenderer.GetMaterials(MaterialList);
+            MaterialList.Remove(OutlineMat);
+            AssociatedSpriteRenderer.SetMaterials(MaterialList);
+        }
     }
 }

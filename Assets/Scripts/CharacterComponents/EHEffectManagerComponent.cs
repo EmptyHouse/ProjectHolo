@@ -49,6 +49,15 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
         OnEffectAdded?.Invoke(Effect.EffectType);
     }
 
+    public void RemoveAllEffects()
+    {
+        foreach (EHEffect Effect in ActiveEffects)
+        {
+            Effect.OnEndEffect();
+        }
+        ActiveEffects.Clear();
+    }
+
     public void RemoveEffect(EHEffect Effect, bool IgnoreEndEffect = false)
     {
         if (ActiveEffects.Contains(Effect))

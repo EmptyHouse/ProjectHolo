@@ -184,6 +184,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         SpriteComponent.material.SetColor("Color", new Color(1, 1, 1, 1));
         ActorPhysics.Velocity = Vector2.zero;
         DamageComponent.ResetDamageComponent();
+        EffectManagerComponent.RemoveAllEffects();
     }
 
     public void OnCharacterBurst()
