@@ -234,6 +234,7 @@ MonoBehaviour:
   CharacterId: gura
   TestEffect: {fileID: 11400000, guid: c6cc979ea4629c44aa0946e7ebe90ff4, type: 2}
   GuraTridentHoldEffect: {fileID: 11400000, guid: 7e39a4659165ab1468444f537edf1153, type: 2}
+  MaxDodgeRollSpeed: 19
 --- !u!114 &4202108759488638239
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -32,6 +32,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             DashBack = 0x03,
             AirDashForward = 0x04,
             AirDashBack = 0x05,
+            Custom = 0x06,
         }
         #endregion enums
 
@@ -112,6 +113,8 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         private EHPhysics2D CachedPhysics;
         public bool r_IsInAir { get => MovementStateHolder.IsInAir; private set => MovementStateHolder.IsInAir = value; }
+
+        private float MaxCustomSpeed;
 
         #region monobehaviour methods
         private void Start()
@@ -323,8 +326,14 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                 EMovementState.DashBack => MaxBackDashSpeed,
                 EMovementState.AirDashForward => MaxAirDashSpeed,
                 EMovementState.AirDashBack => MaxBackAirDashSpeed,
+                EMovementState.Custom => MaxCustomSpeed,
                 _ => MaxWalkSpeed
             };
+        }
+
+        public void SetMaxCustomSpeed(float MaxCustomSpeed)
+        {
+            this.MaxCustomSpeed = MaxCustomSpeed;
         }
     }
 }

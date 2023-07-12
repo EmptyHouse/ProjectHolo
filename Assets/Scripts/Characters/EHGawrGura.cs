@@ -1,6 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
+using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 
 
@@ -11,6 +9,8 @@ public class EHGawrGura : EHPlayableCharacter
     public EHGuraTrident GuraTrident { get; set; }
     [SerializeField]
     private EHTridentHoldEffect GuraTridentHoldEffect;
+    [SerializeField]
+    private float MaxDodgeRollSpeed = 10;
 
     protected override void Awake()
     {
@@ -43,5 +43,11 @@ public class EHGawrGura : EHPlayableCharacter
     {
         EHTridentHoldEffect TridentHoldEffect = Instantiate(GuraTridentHoldEffect);
         EffectManagerComponent.ApplyEffect(TridentHoldEffect);
+    }
+    
+    public void OnBeginDodgeRoll()
+    {
+        MovementComponent.SetMaxCustomSpeed(MaxDodgeRollSpeed);
+        ActorPhysics.Velocity = new FVector2(MaxDodgeRollSpeed, ActorPhysics.Velocity.Y);
     }
 }
