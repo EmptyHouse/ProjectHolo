@@ -7,6 +7,13 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SpecialEffect", menuName = "GameplayEffects/SpecialEffect", order = 1)]
 public class EHSpecialEffect : EHEffect
 {
+    private struct FAfterEffectTrailingData
+    {
+        public FVector2 LocalScale;
+        public FVector2 Position;
+        public Sprite Sprite;
+    }
+    
     [SerializeField, Tooltip("If this animations is not null and the animation clip is not currently playing it will end the effect")]
     private AnimationClip ListenAnimation;
     [SerializeField]
@@ -30,7 +37,7 @@ public class EHSpecialEffect : EHEffect
     [SerializeField] 
     private Color OutlineColor;
     private List<SpriteRenderer> AfterEffectSprites;
-    private FVector2[] PositionList;
+    private FAfterEffectTrailingData[] AfterEffectTrailingData;
 
     private SpriteRenderer AssociatedSpriteRenderer;
     private EHAnimator CachedAnimator;
@@ -60,8 +67,14 @@ public class EHSpecialEffect : EHEffect
                 AfterEffectSprites[i].flipX = AssociatedSpriteRenderer.flipX;
             }
 
-            PositionList = new FVector2[(AfterEffectSprites.Count + 1) * DelayBetweenSprites];
-            Array.Fill(PositionList, EffectManagerComponent.GetActorPosition());
+            AfterEffectTrailingData = new FAfterEffectTrailingData[(AfterEffectSprites.Count + 1) * DelayBetweenSprites];
+            FAfterEffectTrailingData OriginalData = new FAfterEffectTrailingData()
+            {
+                LocalScale = EffectManagerComponent.GetActorLocalScale(),
+                Position = EffectManagerComponent.GetActorPosition(),
+                Sprite = AssociatedSpriteRenderer.sprite,
+            };
+            Array.Fill(AfterEffectTrailingData, OriginalData);
         }
         if (ShowOutline)
         {
@@ -78,13 +91,22 @@ public class EHSpecialEffect : EHEffect
     {
         base.TickEffect();
         int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
-        PositionList[CurrentFrame % PositionList.Length] = EffectManagerComponent.GetActorPosition();
+        
+        FAfterEffectTrailingData TrailingData = new FAfterEffectTrailingData()
+        {
+            LocalScale = EffectManagerComponent.GetActorLocalScale(),
+            Position = EffectManagerComponent.GetActorPosition(),
+            Sprite = AssociatedSpriteRenderer.sprite,
+        };
+        AfterEffectTrailingData[CurrentFrame % AfterEffectTrailingData.Length] = TrailingData;
+        
         for (int i = 0; i < AfterEffectSprites.Count; ++i)
         {
-            AfterEffectSprites[i].sprite = AssociatedSpriteRenderer.sprite;
-            int Offset = EHMath.Mod(CurrentFrame - DelayBetweenSprites * (i + 1), PositionList.Length);
-            AfterEffectSprites[i].transform.position = PositionList[Offset];
-            AfterEffectSprites[i].transform.localScale = EffectManagerComponent.GetActorLocalScale();
+            int Offset = EHMath.Mod(CurrentFrame - DelayBetweenSprites * (i + 1), AfterEffectTrailingData.Length);
+
+            AfterEffectSprites[i].sprite = AfterEffectTrailingData[Offset].Sprite;
+            AfterEffectSprites[i].transform.position = AfterEffectTrailingData[Offset].Position;
+            AfterEffectSprites[i].transform.localScale = AfterEffectTrailingData[Offset].LocalScale;
         }
 
         OutlineSprite.sprite = AssociatedSpriteRenderer.sprite;
