@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: GuraSpecial
   m_EditorClassIdentifier: 
   DurationFrames: 0
+  ListenAnimation: {fileID: 7400000, guid: 1feb225dae672484890a51a178324f51, type: 2}
   OutlineMat: {fileID: 2100000, guid: 82ed38e49b63f2f478d8ad594aca605e, type: 2}
+  SolidColorMat: {fileID: 2100000, guid: 06e111032d43ae545b94d21ef40d8399, type: 2}
   SpriteRef: {fileID: 3375763842772031837, guid: 2f1850e08836d3741bc061109e28077a, type: 3}
   DelayBetweenSprites: 3
-  FollowSprites: []
   ShowOutline: 1
   ShowFadedAfterEffect: 1
   OutlineColor: {r: 0, g: 0.9505162, b: 1, a: 1}

@@ -80,7 +80,11 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             {
                 for (int j = i + 1; j < BoxColliderList.Count; ++j)
                 {
-                    CalculateColliderSweeps(BoxColliderList[i], BoxColliderList[j]);
+                    if (!UnityEngine.Physics.GetIgnoreLayerCollision(BoxColliderList[i].AnimLayer,
+                            BoxColliderList[j].AnimLayer))
+                    {
+                        CalculateColliderSweeps(BoxColliderList[i], BoxColliderList[j]);
+                    }
                 }
             }
             
@@ -122,7 +126,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         /// </summary>aaaa
         /// <param name="Collider1"></param>
         /// <param name="Collider2"></param>
-        private void PushOutHorizontally(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
+        public void PushOutHorizontally(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2, bool ForcePush = false)
         {
             if (Collider1.r_WallCollisionState != EWallCollision.None &&
                 Collider2.r_WallCollisionState != EWallCollision.None)
@@ -159,6 +163,11 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             {
                 Collider2.PushColliderHorizontally(Collider1);
                 return;
+            }
+
+            if (ForcePush)
+            {
+                Collider1.PushColliderHorizontally(Collider2);
             }
         }
 

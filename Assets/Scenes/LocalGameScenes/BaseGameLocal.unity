@@ -196,6 +196,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: GameConfig.PlayerConfigs.Array.data[0].ColorPalette
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[1].CharacterController
       value: 
       objectReference: {fileID: 3683371233084558621, guid: 1e1ed7838c5c5694a9df4da075b1c290, type: 3}

@@ -1,11 +1,12 @@
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
-
+using UnityEngine.Serialization;
 
 
 public class EHGawrGura : EHPlayableCharacter
 {
-    public EHSpecialEffect TestEffect;
+    [FormerlySerializedAs("TestEffect")] 
+    public EHSpecialEffect GuraDodgeEffect;
     public EHGuraTrident GuraTrident { get; set; }
     [SerializeField]
     private EHTridentHoldEffect GuraTridentHoldEffect;
@@ -17,13 +18,7 @@ public class EHGawrGura : EHPlayableCharacter
         base.Awake();
         CharacterInputComponent.OnButtonInputPressed += OnButtonInputPressed;
     }
-
-    protected override void Start()
-    {
-        base.Start();
-        EffectManagerComponent.ApplyEffect(Instantiate(TestEffect));
-    }
-
+    
     private void OnButtonInputPressed(EHBaseController.EButtonInput ButtonInput, bool PressedEvent)
     {
         if (!PressedEvent) return;
@@ -48,6 +43,20 @@ public class EHGawrGura : EHPlayableCharacter
     public void OnBeginDodgeRoll()
     {
         MovementComponent.SetMaxCustomSpeed(MaxDodgeRollSpeed);
-        ActorPhysics.Velocity = new FVector2(MaxDodgeRollSpeed, ActorPhysics.Velocity.Y);
+        ActorPhysics.Velocity = new FVector2(Mathf.Sign(GetScale().X) * MaxDodgeRollSpeed, ActorPhysics.Velocity.Y);
+        EHEffect Effect = Instantiate(GuraDodgeEffect);
+        EffectManagerComponent.ApplyEffect(Effect);
+    }
+
+    public void OnEndDodgeRoll()
+    {
+        EHBaseController OpponentController = CharacterController.GetOpponentController();
+        EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
+        if (OpponentCharacter.BoxCollider2D.IsIntersectingCollider(BoxCollider2D))
+        {
+            EHGameInstance.Instance.PhysicsManager.PushOutHorizontally(OpponentCharacter.BoxCollider2D, BoxCollider2D, true);
+        }
+
+        ActorPhysics.Velocity = FVector2.Zero;
     }
 }

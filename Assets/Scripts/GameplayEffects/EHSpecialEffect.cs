@@ -12,12 +12,14 @@ public class EHSpecialEffect : EHEffect
     [SerializeField]
     private Material OutlineMat;
 
+    [SerializeField] 
+    private Material SolidColorMat;
+
     [SerializeField] private SpriteRenderer SpriteRef;
 
     [SerializeField] private int DelayBetweenSprites = 10;
 
-    [SerializeField] 
-    private List<Sprite> FollowSprites;
+    private SpriteRenderer OutlineSprite;
     
     [SerializeField]
     private bool ShowOutline;
@@ -53,7 +55,8 @@ public class EHSpecialEffect : EHEffect
             for (int i = 0; i < 2; ++i)
             {
                 AfterEffectSprites.Add(Instantiate<SpriteRenderer>(SpriteRef));
-                AfterEffectSprites[i].color = new Color(1, 1, 1, 1f - (1 + i) * .25f);
+                AfterEffectSprites[i].material = SolidColorMat;
+                AfterEffectSprites[i].material.SetColor("_Color", new Color(0, 1, 1, 1f - (1 + i) * .25f));
                 AfterEffectSprites[i].flipX = AssociatedSpriteRenderer.flipX;
             }
 
@@ -62,10 +65,12 @@ public class EHSpecialEffect : EHEffect
         }
         if (ShowOutline)
         {
-            List<Material> MaterialsList = new List<Material>();
-            AssociatedSpriteRenderer.GetMaterials(MaterialsList);
-            MaterialsList.Add(OutlineMat);
-            AssociatedSpriteRenderer.SetMaterials(MaterialsList);
+            OutlineSprite = Instantiate(SpriteRef);
+            OutlineSprite.flipX = AssociatedSpriteRenderer.flipX;
+            OutlineSprite.transform.SetParent(AssociatedSpriteRenderer.transform);
+            OutlineSprite.transform.localPosition = FVector2.Zero;
+            OutlineSprite.transform.localScale = FVector2.One;
+            OutlineSprite.material = OutlineMat;
         }
     }
 
@@ -81,6 +86,8 @@ public class EHSpecialEffect : EHEffect
             AfterEffectSprites[i].transform.position = PositionList[Offset];
             AfterEffectSprites[i].transform.localScale = EffectManagerComponent.GetActorLocalScale();
         }
+
+        OutlineSprite.sprite = AssociatedSpriteRenderer.sprite;
         if (AnimationClipHash != 0 &&AnimationClipHash != CachedAnimator.GetCurrentAnimationId())
         {
             readyToRemove = true;
@@ -102,10 +109,7 @@ public class EHSpecialEffect : EHEffect
 
         if (ShowOutline)
         {
-            List<Material> MaterialList = new List<Material>();
-            AssociatedSpriteRenderer.GetMaterials(MaterialList);
-            MaterialList.Remove(OutlineMat);
-            AssociatedSpriteRenderer.SetMaterials(MaterialList);
+            Destroy(OutlineSprite.gameObject);
         }
     }
 }

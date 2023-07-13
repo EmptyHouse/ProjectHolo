@@ -46,6 +46,8 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             get => BoxColliderStateHolder.PreviousRect;
             set => BoxColliderStateHolder.PreviousRect = value;
         }
+        [Tooltip("Defines the layer of our collider. Can be controlled by our animator")]
+        public int AnimLayer;
 
         public EWallCollision r_WallCollisionState
         {
