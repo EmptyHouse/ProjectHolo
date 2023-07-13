@@ -808,7 +808,7 @@ MonoBehaviour:
   - Id: MainMenu
     Scene: {fileID: 8713923400875666181}
   - Id: Multiplayer
-    Scene: {fileID: 0}
+    Scene: {fileID: 3468844796836060583}
   - Id: Settings
     Scene: {fileID: 7308905929932370408}
   VersionText: {fileID: 2346850773553538609}
@@ -1264,6 +1264,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39d7bfc11ee6e6a4e861c57a7772399b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isPopupScene: 0
+  SelectableUIList: []
 --- !u!1 &8838246844115194885
 GameObject:
   m_ObjectHideFlags: 0
