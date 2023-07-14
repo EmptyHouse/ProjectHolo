@@ -139,7 +139,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         byte  DirectionInputEventId = DirectionalInputTree.ValidateDirectionalInput(DirectionalInputList);
         if (DirectionInputEventId != 0)
         {
-            PerformDirectionalInputEvent(DirectionInputEventId);
+             PerformDirectionalInputEvent(DirectionInputEventId);
         }
     }
     
@@ -330,7 +330,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
                     DirectionCommandId = CurrentNode.DirectionalEventId;
                 }
             }
-            return 0;
+            return DirectionCommandId;
         }
 
         

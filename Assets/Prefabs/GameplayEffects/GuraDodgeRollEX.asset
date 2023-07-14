@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13a308c94e5f4ca4a819209862b10128, type: 3}
-  m_Name: GuraSpecial
+  m_Name: GuraDodgeRollEX
   m_EditorClassIdentifier: 
   DurationFrames: 0
-  ListenAnimation: {fileID: 7400000, guid: 1feb225dae672484890a51a178324f51, type: 2}
+  ListenAnimation: {fileID: 7400000, guid: 7a009b6e66417fb4d8104f68ea51436f, type: 2}
   OutlineMat: {fileID: 2100000, guid: 82ed38e49b63f2f478d8ad594aca605e, type: 2}
   SolidColorMat: {fileID: 2100000, guid: 06e111032d43ae545b94d21ef40d8399, type: 2}
   SpriteRef: {fileID: 3375763842772031837, guid: 2f1850e08836d3741bc061109e28077a, type: 3}

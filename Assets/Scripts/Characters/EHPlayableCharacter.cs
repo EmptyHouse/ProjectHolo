@@ -22,8 +22,8 @@ public class EHPlayableCharacter : EHActor, ITickable
         Stamina,
         Size,
     }
-    public const int MaxStamina = 1000;
-    public const int MaxStaminaBars = 5;
+
+    private readonly int Anim_MeterCount = Animator.StringToHash("EXBars");
     private class PlayableCharacterState : ActorState
     {
         public FCharacterStatData[] CharacterStats;
@@ -108,7 +108,8 @@ public class EHPlayableCharacter : EHActor, ITickable
     {
         this.CharacterController = CharacterController;
         CharacterController.PossessedCharacter = this;
-        CharacterController.OnCharacterWasPossessed();;
+        CharacterController.OnCharacterWasPossessed();
+        CharacterController.PlayerState.OnMeterUpdated += OnMeterUpdated;
     }
     
     /**
@@ -208,5 +209,10 @@ public class EHPlayableCharacter : EHActor, ITickable
     private void OnCharacterDeadEvent()
     {
         SpriteComponent.material.SetColor("Color", new Color(.5f, .5f, .5f, 1));
+    }
+
+    private void OnMeterUpdated(int CurrentMeter)
+    {
+        CharacterAnimator.SetInteger(Anim_MeterCount, EHPlayerState.MeterToBars(CurrentMeter));
     }
 }

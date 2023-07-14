@@ -67,7 +67,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     {
         if (RequiredBars <= 0) return false;
 
-        if ((r_TotalMeter / MeterIncrements) >= RequiredBars)
+        if (MeterToBars(r_TotalMeter) >= RequiredBars)
         {
             r_TotalMeter -= (RequiredBars * MeterIncrements);
             OnMeterUpdated?.Invoke(r_TotalMeter);
@@ -75,6 +75,11 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         }
 
         return false;
+    }
+
+    public static int MeterToBars(int Meter)
+    {
+        return Meter / MeterIncrements;
     }
     
     public int IncrementPlayerWonRound()

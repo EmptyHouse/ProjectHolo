@@ -44,8 +44,13 @@ public class EHGawrGura : EHPlayableCharacter
     {
         MovementComponent.SetMaxCustomSpeed(MaxDodgeRollSpeed);
         ActorPhysics.Velocity = new FVector2(Mathf.Sign(GetScale().X) * MaxDodgeRollSpeed, ActorPhysics.Velocity.Y);
+    }
+
+    public void OnBeginDodgeRollEX()
+    {
         EHEffect Effect = Instantiate(GuraDodgeEffect);
         EffectManagerComponent.ApplyEffect(Effect);
+        OnBeginDodgeRoll();
     }
 
     public void OnEndDodgeRoll()

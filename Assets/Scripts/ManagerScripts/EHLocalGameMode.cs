@@ -239,8 +239,8 @@ public class EHLocalGameMode : EHBaseGameMode
                 }
                 EHPlayableCharacter Character = InstantiateObject(CharacterData.CharacterToLoad, Controller.transform.position);
                 EHPlayerState PlayerState = InstantiateObject(WorldSettings.PlayerState, Vector2.zero);
-                Character.PossessCharacter(Controller);
                 Controller.PlayerState = PlayerState;
+                Character.PossessCharacter(Controller);
                 Character.CharacterAnimator.SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawLayer.TopCharacter : EDrawLayer.BottomCharacter);
                 Character.DamageComponent.OnHealthUpdatedEvent += OnCharacterHealthUpdate;
                 Character.MovementComponent.r_IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
