@@ -49,6 +49,7 @@ public class EHGawrGura : EHPlayableCharacter
     public void OnBeginDodgeRollEX()
     {
         EHEffect Effect = Instantiate(GuraDodgeEffect);
+        CharacterController.PlayerState.AttemptUseMeter(1);
         EffectManagerComponent.ApplyEffect(Effect);
         OnBeginDodgeRoll();
     }

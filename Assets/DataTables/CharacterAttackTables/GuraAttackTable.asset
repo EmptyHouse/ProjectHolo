@@ -217,4 +217,34 @@ MonoBehaviour:
         HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
+  - Id: Gura_QCBRollEX
+    AttackClip: {fileID: 7400000, guid: 7a009b6e66417fb4d8104f68ea51436f, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        MeterToAdd: 0
+        Knockback: {x: 15, y: 0}
+        BlockedKnockback: {x: 5, y: 0}
+        InAirKnockback: {x: 15, y: 10}
+        HitStunFrames: 30
+        ShieldStunFrames: 20
+        HitFreezeFrames: 8
+        AttackType: 0
+        AttackHeight: 0
+  - Id: Gura_QCBRollMedAttack
+    AttackClip: {fileID: 7400000, guid: b009decdc16086541a93540fbbd512dc, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        MeterToAdd: 0
+        Knockback: {x: 10, y: 0}
+        BlockedKnockback: {x: 3, y: 0}
+        InAirKnockback: {x: 10, y: 10}
+        HitStunFrames: 15
+        ShieldStunFrames: 10
+        HitFreezeFrames: 8
+        AttackType: 0
+        AttackHeight: 0
   HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}
