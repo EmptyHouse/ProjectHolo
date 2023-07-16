@@ -168,9 +168,9 @@ public class EHLocalGameMode : EHBaseGameMode
         
         EHGameInstance.Instance.PhysicsManager.TickManager();
         EHGameInstance.Instance.HitboxManager.TickManager();
-        EHGameInstance.Instance.GameHUD.TickHUD();
         EHGameInstance.Instance.GameState.TickGameState();
         MainGameCamera.TickCamera();
+        EHGameInstance.Instance.GameHUD.TickHUD();
     }
 
     private void UpdateControllerInputs()

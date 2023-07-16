@@ -50,8 +50,12 @@ MonoBehaviour:
   CameraOffset:
     X: 0
     Y: 3.2
-  AssociatedCamera: {fileID: 8846248992150644597}
+  AssociatedCameras:
+  - {fileID: 8846248992150644597}
+  - {fileID: 5871515115742618656}
   cameraContainer: {fileID: 2107083379104087565}
+  BeginZoomDistance: 6
+  MinZoom: 0.8
 --- !u!114 &8754795372653438060
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.Serialization;
 
 public class EHFollowCamera : EHActor
 {
@@ -16,7 +17,8 @@ public class EHFollowCamera : EHActor
     public FVector2 CameraOffset;
     private List<EHPlayableCharacter> CachedCharacterList = new List<EHPlayableCharacter>();
     [SerializeField]
-    private Camera AssociatedCamera;
+    private List<Camera> AssociatedCameras;
+    private Camera CachedMainCamera;
     [SerializeField]
     private Transform cameraContainer;
     public Transform CameraContainer => cameraContainer;
@@ -27,7 +29,7 @@ public class EHFollowCamera : EHActor
         set
         {
             followCameraState.ZoomValue = value;
-            AssociatedCamera.orthographicSize = DefaultOrthographicSize * value;
+            foreach (Camera Cam in AssociatedCameras) Cam.orthographicSize = DefaultOrthographicSize * value;
         }
     }
     private float ZOffset;
@@ -38,7 +40,8 @@ public class EHFollowCamera : EHActor
         base.Awake();
         followCameraState = (FollowCameraState)actorState;
         followCameraState.ZoomValue = transform.position.z;
-        DefaultOrthographicSize = AssociatedCamera.orthographicSize;
+        CachedMainCamera = AssociatedCameras[0];
+        DefaultOrthographicSize = CachedMainCamera.orthographicSize;
         ZOffset = transform.position.z;
     }
 
@@ -80,7 +83,17 @@ public class EHFollowCamera : EHActor
 
     private void UpdateZoom()
     {
-
+        // EHGameState GameState = EHGameInstance.Instance.GameState;
+        // float Player1X = GameState.PlayerControllers[0].PossessedCharacter.GetLocation().X;
+        // float Player2X = GameState.PlayerControllers[1].PossessedCharacter.GetLocation().X;
+        // float Distance = Mathf.Abs(Player1X - Player2X);
+        // float GoalZoom = 1;
+        // if (Distance <= BeginZoomDistance)
+        // {
+        //     GoalZoom = Mathf.Lerp(MinZoom, 1f, Distance / BeginZoomDistance);
+        // }
+        // if (r_ZoomValue != GoalZoom)
+        //     r_ZoomValue = GoalZoom;
     }
 
     public override EHStateHolder SaveStateHolder()
@@ -100,8 +113,8 @@ public class EHFollowCamera : EHActor
 
     public FRect2D GetCameraBounds()
     {
-        float AspectRatio = AssociatedCamera.aspect;
-        float Size = AssociatedCamera.orthographicSize * 2f;
+        float AspectRatio = CachedMainCamera.aspect;
+        float Size = CachedMainCamera.orthographicSize * 2f;
         FVector2 BoundsSize = new FVector2(Size * AspectRatio, Size);
         FRect2D Bounds = new FRect2D();
 

@@ -26,6 +26,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         public override void TickManager()
         {
             base.TickManager();
+            GetMinMaxBoundsOfWorld(out float MinX, out float MaxX);
             foreach (EHPhysics2D physicsComponent in PhysicsList)
             {
                 physicsComponent.UpdatePhysics();
@@ -47,19 +48,18 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                 }
 
                 // Make it so that the player can not go passed the left most bounds
-                if (Collider.r_BoxRect.MinBounds.X <= CachedGameWorld.MinBounds)
+                if (Collider.r_BoxRect.MinBounds.X <= MinX)
                 {
-
-                    Collider.SetActorPosition(new FVector2(CachedGameWorld.MinBounds + Collider.ColliderSize.X / 2f
+                    Collider.SetActorPosition(new FVector2(MinX + Collider.ColliderSize.X / 2f
                         , Collider.GetActorPosition().Y));
                     Collider.CachedPhysics.Velocity = new FVector2(0, Collider.CachedPhysics.Velocity.Y);
                     anyEnvironmentAdjustment = true;
                     Collider.SetWallCollisionState(EWallCollision.WallLeft);
                 }
                 // make it so that the player can not go passed the right most bounds
-                else if (Collider.r_BoxRect.MaxBounds.X >= CachedGameWorld.MaxBounds)
+                else if (Collider.r_BoxRect.MaxBounds.X >= MaxX)
                 {
-                    Collider.SetActorPosition(new FVector2(CachedGameWorld.MaxBounds - Collider.ColliderSize.X / 2f,
+                    Collider.SetActorPosition(new FVector2(MaxX - Collider.ColliderSize.X / 2f,
                         Collider.GetActorPosition().Y));
                     Collider.CachedPhysics.Velocity = new FVector2(0, Collider.CachedPhysics.Velocity.Y);
                     anyEnvironmentAdjustment = true;
@@ -220,10 +220,28 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             }
             if (!BoxColliderList.Contains(BoxCollider))
             {
-                Debug.LogWarning("Box Collider was not found in our list. Perhaps it wwas removed earlier: " + BoxCollider.name);
+                Debug.LogWarning("Box Collider was not found in our list. Perhaps it was removed earlier: " + BoxCollider.name);
                 return;
             }
             BoxColliderList.Remove(BoxCollider);
+        }
+        
+        private const float HalfMaxDistance = 6.75f;
+        private void GetMinMaxBoundsOfWorld(out float MinX, out float MaxX)
+        {
+            MinX = CachedGameWorld.MinBounds;
+            MaxX = CachedGameWorld.MaxBounds;
+            
+            EHGameState GameState = EHGameInstance.Instance.GameState;
+            if (GameState.PlayerControllers.Count < 2)
+            {
+                return;
+            }
+            float Player1X = GameState.PlayerControllers[0].PossessedCharacter.GetLocation().X;
+            float Player2X = GameState.PlayerControllers[1].PossessedCharacter.GetLocation().X;
+            float Mid = (Player1X + Player2X) * 0.5f;
+            MaxX = Mathf.Min(Mid + HalfMaxDistance, MaxX);
+            MinX = Mathf.Max(Mid - HalfMaxDistance, MinX);
         }
     }
 }

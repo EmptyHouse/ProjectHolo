@@ -43,9 +43,9 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
 
     #region const directional inputs
-    private readonly EDirectionalInput[] Input_DoubleF = { EDirectionalInput.Forward, EDirectionalInput.Neutral, EDirectionalInput.Forward };
-    private readonly EDirectionalInput[] Input_DoubleB = { EDirectionalInput.Back, EDirectionalInput.Neutral, EDirectionalInput.Back };
-    private readonly EDirectionalInput[] Input_DoubleD = { EDirectionalInput.Down, EDirectionalInput.Neutral, EDirectionalInput.Down };
+    private readonly EDirectionalInput[] Input_DoubleF = { EDirectionalInput.Neutral, EDirectionalInput.Forward, EDirectionalInput.Neutral, EDirectionalInput.Forward };
+    private readonly EDirectionalInput[] Input_DoubleB = { EDirectionalInput.Neutral, EDirectionalInput.Back, EDirectionalInput.Neutral, EDirectionalInput.Back };
+    private readonly EDirectionalInput[] Input_DoubleD = { EDirectionalInput.Neutral, EDirectionalInput.Down, EDirectionalInput.Neutral, EDirectionalInput.Down };
     private readonly EDirectionalInput[] Input_QCF = { EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward };
     private readonly EDirectionalInput[] Input_QCB = { EDirectionalInput.Down, EDirectionalInput.DownBack, EDirectionalInput.Back };
 
