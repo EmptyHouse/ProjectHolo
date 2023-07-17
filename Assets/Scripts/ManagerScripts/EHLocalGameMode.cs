@@ -329,10 +329,10 @@ public class EHLocalGameMode : EHBaseGameMode
         FramesPassed = 0;
     }
 
-    private void ResetGameForRound()
+    public void ResetGameForRound(bool IgnoreResetGameState = false)
     {
         MainGameCamera.r_Position = GameWorldSettings.CameraSpawnPoint.transform.position;
-        GameState.ResetForRound();
+        if (!IgnoreResetGameState) GameState.ResetForRound();
         for (int i = 0; i < GameState.PlayerControllers.Count; ++i)
         {
             EHPlayableCharacter Character = GameState.PlayerControllers[i].PossessedCharacter;

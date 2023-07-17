@@ -222,6 +222,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
         return HeldButtonHash.Count > 0;
     }
+    
     #region override button events
     protected virtual void OnSpecialButtonPressed()
     {
@@ -245,10 +246,26 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
     protected virtual void OnMediumButtonPressed()
     {
+        if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Heavy,
+                EHBaseController.InputButtonDelay))
+        {
+            int HorizontalAxis = CachedController.GetHorizontalAxis();
+            bool IsFacingLeft = AssociatedCharacter.MovementComponent.r_IsFacingLeft;
+            HorizontalAxis *= IsFacingLeft ? -1 : 1;
+            AssociatedCharacter.MovementComponent.AttemptDash(HorizontalAxis < 0, BufferedInputFrames);
+        }
     }
 
     protected virtual void OnHeavyButtonPressed()
     {
+        if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Medium, 
+            EHBaseController.InputButtonDelay))
+        {
+            int HorizontalAxis = CachedController.GetHorizontalAxis();
+            bool IsFacingLeft = AssociatedCharacter.MovementComponent.r_IsFacingLeft;
+            HorizontalAxis *= IsFacingLeft ? -1 : 1;
+            AssociatedCharacter.MovementComponent.AttemptDash(HorizontalAxis < 0, BufferedInputFrames);
+        }
     }
 
     protected virtual void OnSpecialButtonReleased()
@@ -257,6 +274,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     }
 
     #endregion override button events
+    
     protected virtual void GenerateDirectionalInputTree()
     {
         DirectionalInputTree = new InputTree();

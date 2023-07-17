@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: ControllerCollection
   m_EditorClassIdentifier: 
   PlayerController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
+  PlayerControllerTraining: {fileID: 8936839697443052031, guid: d371a3b7bbee0a04ab0526a445066a08, type: 3}
   TrainingController: {fileID: 7954415127048511292, guid: f66e04b6768f0084ebfe110abdfa7d5b, type: 3}
   UIController: {fileID: 7461884497845862678, guid: 3f18686503b103f40a0d8a8f0638c463, type: 3}
   DefaultController: {fileID: 3683371233084558621, guid: 1e1ed7838c5c5694a9df4da075b1c290, type: 3}

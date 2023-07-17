@@ -80,6 +80,33 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Dash"",
+                    ""type"": ""Button"",
+                    ""id"": ""f9da13d7-22ab-4cd0-a256-6c159b5f9855"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Grab"",
+                    ""type"": ""Button"",
+                    ""id"": ""7052b5de-25cf-42e1-a45d-565a3f948bd7"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TrainingReset"",
+                    ""type"": ""Button"",
+                    ""id"": ""9d9def1a-9d3a-4467-8bbf-67956eca8af7"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -269,6 +296,39 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e2245e0e-8260-459b-ab3d-1e258fe38a48"",
+                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Dash"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f8acddaa-66c9-49ac-b8f2-825f6323d9a9"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Grab"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""106cb11f-cff5-4de9-82d4-6d6ff359fb34"",
+                    ""path"": ""<Gamepad>/select"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TrainingReset"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -306,6 +366,9 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
         m_Player_Heavy = m_Player.FindAction("Heavy", throwIfNotFound: true);
         m_Player_Special = m_Player.FindAction("Special", throwIfNotFound: true);
         m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
+        m_Player_Dash = m_Player.FindAction("Dash", throwIfNotFound: true);
+        m_Player_Grab = m_Player.FindAction("Grab", throwIfNotFound: true);
+        m_Player_TrainingReset = m_Player.FindAction("TrainingReset", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -373,6 +436,9 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Heavy;
     private readonly InputAction m_Player_Special;
     private readonly InputAction m_Player_Pause;
+    private readonly InputAction m_Player_Dash;
+    private readonly InputAction m_Player_Grab;
+    private readonly InputAction m_Player_TrainingReset;
     public struct PlayerActions
     {
         private @HoloGameInput m_Wrapper;
@@ -383,6 +449,9 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
         public InputAction @Heavy => m_Wrapper.m_Player_Heavy;
         public InputAction @Special => m_Wrapper.m_Player_Special;
         public InputAction @Pause => m_Wrapper.m_Player_Pause;
+        public InputAction @Dash => m_Wrapper.m_Player_Dash;
+        public InputAction @Grab => m_Wrapper.m_Player_Grab;
+        public InputAction @TrainingReset => m_Wrapper.m_Player_TrainingReset;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -410,6 +479,15 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
             @Pause.started += instance.OnPause;
             @Pause.performed += instance.OnPause;
             @Pause.canceled += instance.OnPause;
+            @Dash.started += instance.OnDash;
+            @Dash.performed += instance.OnDash;
+            @Dash.canceled += instance.OnDash;
+            @Grab.started += instance.OnGrab;
+            @Grab.performed += instance.OnGrab;
+            @Grab.canceled += instance.OnGrab;
+            @TrainingReset.started += instance.OnTrainingReset;
+            @TrainingReset.performed += instance.OnTrainingReset;
+            @TrainingReset.canceled += instance.OnTrainingReset;
         }
 
         private void UnregisterCallbacks(IPlayerActions instance)
@@ -432,6 +510,15 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
             @Pause.started -= instance.OnPause;
             @Pause.performed -= instance.OnPause;
             @Pause.canceled -= instance.OnPause;
+            @Dash.started -= instance.OnDash;
+            @Dash.performed -= instance.OnDash;
+            @Dash.canceled -= instance.OnDash;
+            @Grab.started -= instance.OnGrab;
+            @Grab.performed -= instance.OnGrab;
+            @Grab.canceled -= instance.OnGrab;
+            @TrainingReset.started -= instance.OnTrainingReset;
+            @TrainingReset.performed -= instance.OnTrainingReset;
+            @TrainingReset.canceled -= instance.OnTrainingReset;
         }
 
         public void RemoveCallbacks(IPlayerActions instance)
@@ -475,5 +562,8 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
         void OnHeavy(InputAction.CallbackContext context);
         void OnSpecial(InputAction.CallbackContext context);
         void OnPause(InputAction.CallbackContext context);
+        void OnDash(InputAction.CallbackContext context);
+        void OnGrab(InputAction.CallbackContext context);
+        void OnTrainingReset(InputAction.CallbackContext context);
     }
 }

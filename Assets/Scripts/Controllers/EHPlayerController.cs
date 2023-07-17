@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
@@ -18,17 +19,22 @@ public class EHPlayerController : EHBaseController
     private const string SpecialActionName = "Special";
     private const string PauseActionName = "Pause";
     private const string MoveActionName = "Move";
+    private const string DashActionName = "Dash";
+    private const string GrabActionName = "Grab";
+    
     
     // The delay between pressing an input and the action being performed
     // Important for rollback to so that we have a buffer between inputs
     private const int BUTTON_INPUT_DELAY = 3;
 
     private const float JoystickThreshold = .45f;
-    private PlayerInput InGamePlayerInput;
+    protected PlayerInput InGamePlayerInput;
 
     // Since this is on an event system we will cache the values and update on every tick to the base controller
     private InputAction MoveInputAction;
     private EButtonInput CachedButtonInput;
+    private EButtonInput ClearNextFrame;
+    private EButtonInput ClearThisFrame;
     
     #region monobehaivour methods
     protected override void Awake()
@@ -55,6 +61,19 @@ public class EHPlayerController : EHBaseController
         Vector2 PlayerAxis = MoveInputAction.ReadValue<Vector2>();
         UpdateHorizontalInput(PlayerAxis.x);
         UpdateVerticalInput(PlayerAxis.y);
+        
+        if (ClearThisFrame != EButtonInput.None)
+        {
+            UpdateCachedInput(ClearThisFrame, false);
+            ClearThisFrame = EButtonInput.None;
+        }
+
+        if (ClearNextFrame != EButtonInput.None)
+        {
+            ClearThisFrame = ClearNextFrame;
+            ClearNextFrame = EButtonInput.None;
+        }
+        
         return CachedButtonInput;
     }
     #endregion override methods
@@ -78,7 +97,7 @@ public class EHPlayerController : EHBaseController
     }
 
     #region input action events
-    private void InitializePlayerInputs()
+    protected virtual void InitializePlayerInputs()
     {
         InputDevice PlayerDevice = PlayerNum == 1
             ? EHGameInstance.Instance.Player1InputDevice
@@ -103,7 +122,11 @@ public class EHPlayerController : EHBaseController
         SpecialAction.started += OnSpecialAction;
         SpecialAction.canceled += OnSpecialAction;
         InGamePlayerInput.actions[PauseActionName].started += OnGamePaused;
-
+        InputAction DashAction = InGamePlayerInput.actions[DashActionName];
+        DashAction.started += OnDashActionPressed;
+        InputAction GrabAction = InGamePlayerInput.actions[GrabActionName];
+        GrabAction.started += OnGrabActionPressed;
+        
         // Movement seems unreliable when using events. Instead we will poll it
         MoveInputAction = InGamePlayerInput.actions[MoveActionName];
     }
@@ -124,6 +147,10 @@ public class EHPlayerController : EHBaseController
             InputAction SpecialAction = InGamePlayerInput.actions[SpecialActionName];
             SpecialAction.started -= OnSpecialAction;
             SpecialAction.canceled -= OnSpecialAction;
+            InputAction DashAction = InGamePlayerInput.actions[DashActionName];
+            DashAction.started -= OnDashActionPressed;
+            InputAction GrabAction = InGamePlayerInput.actions[GrabActionName];
+            GrabAction.started -= OnGrabActionPressed;
             InGamePlayerInput.actions[PauseActionName].started -= OnGamePaused;
         }
     }
@@ -157,6 +184,20 @@ public class EHPlayerController : EHBaseController
         }
         UpdateCachedInput(EButtonInput.Up, AxisVal > 0);
         UpdateCachedInput(EButtonInput.Down, AxisVal < 0);
+    }
+
+    private void OnDashActionPressed(CallbackContext Context)
+    {
+        EButtonInput DashInput = EButtonInput.Medium | EButtonInput.Heavy;
+        UpdateCachedInput(DashInput, true);
+        ClearNextFrame |= DashInput;
+    }
+
+    private void OnGrabActionPressed(CallbackContext context)
+    {
+        EButtonInput GrabInput = EButtonInput.Light | EButtonInput.Special;
+        UpdateCachedInput(GrabInput, true);
+        ClearNextFrame |= GrabInput;
     }
 
     private void OnGamePaused(CallbackContext Context)

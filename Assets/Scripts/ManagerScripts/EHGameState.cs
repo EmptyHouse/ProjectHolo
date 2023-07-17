@@ -90,7 +90,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         UpdateControllersOnMatchState();
     }
 
-    private void UpdateControllersOnMatchState()
+    public void UpdateControllersOnMatchState()
     {
         foreach (EHBaseController Controller in PlayerControllers)
         {

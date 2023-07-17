@@ -7,6 +7,7 @@ using UnityEngine;
 public class EHControlllerCollection : ScriptableObject
 {
     public EHPlayerController PlayerController;
+    public EHPlayerControllerTraining PlayerControllerTraining;
     public EHTrainingController TrainingController;
     public EHUIController UIController;
     public EHBaseController DefaultController;
