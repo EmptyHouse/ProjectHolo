@@ -1,5 +1,6 @@
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.Assertions.Must;
 using UnityEngine.Serialization;
 
 namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
@@ -334,6 +335,13 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         public void SetMaxCustomSpeed(float MaxCustomSpeed)
         {
             this.MaxCustomSpeed = MaxCustomSpeed;
+        }
+
+        public void OnSetVelocityImmediate()
+        {
+            float XVelocity = GetGoalSpeedFromMovementState(); 
+            XVelocity *= AnimHorizontalSpeed * (r_IsFacingLeft ? -1f : 1f);
+            CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
         }
     }
 }

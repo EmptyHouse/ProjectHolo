@@ -222,7 +222,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 0
+        Damage: 3000
         MeterToAdd: 0
         Knockback: {x: 15, y: 0}
         BlockedKnockback: {x: 5, y: 0}
@@ -237,7 +237,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 0
+        Damage: 2000
         MeterToAdd: 0
         Knockback: {x: 10, y: 0}
         BlockedKnockback: {x: 3, y: 0}

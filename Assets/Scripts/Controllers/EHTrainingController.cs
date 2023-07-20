@@ -7,8 +7,8 @@ namespace EmptyHouseGames.Training
     public class EHTrainingController : EHBaseController
     {
         private EButtonInput ButtonInput;
-        [SerializeField] 
-        private int FramesToWaitForBurst = 60;
+        // [SerializeField] 
+        // private int FramesToWaitForBurst = 60;
         private int BurstFrame = -1;
         
         protected void Start()
@@ -52,10 +52,10 @@ namespace EmptyHouseGames.Training
 
         public void OnCharacterWasHit(FHitData HitData)
         {
-            if (BurstFrame < EHGameInstance.Instance.GameState.CurrentFrame)
-            {
-                BurstFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToWaitForBurst;
-            }
+            // if (BurstFrame < EHGameInstance.Instance.GameState.CurrentFrame)
+            // {
+            //     BurstFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToWaitForBurst;
+            // }
             if (((EHTrainingGameState) EHGameInstance.Instance.GameState).BlockType == EOpponentBlock.None) return;
             EHBaseController OpponentController = GetOpponentController();
             if (!OpponentController)

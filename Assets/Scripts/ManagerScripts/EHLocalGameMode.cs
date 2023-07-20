@@ -357,10 +357,6 @@ public class EHLocalGameMode : EHBaseGameMode
 
     private void OnRoundEnded()
     {
-        int MaxPlayerIndex = -1;
-        int MaxPlayerHealth = 0;
-        int PlayerIndex = 0;
-        
         EHPlayerState PlayerState1 = GameState.GetPlayerControllerByIndex(0).PlayerState;
         EHPlayerState PlayerState2 = GameState.GetPlayerControllerByIndex(1).PlayerState;
         EHPlayableCharacter Character1 = GameState.GetPlayerControllerByIndex(0).PossessedCharacter;

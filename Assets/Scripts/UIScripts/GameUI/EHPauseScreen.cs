@@ -21,13 +21,6 @@ public class EHPauseScreen : EHBaseScene
         gameObject.SetActive(false);
     }
 
-    protected virtual void SelectUIElement(int SelectableIndex, bool ForceSelect = false)
-    {
-        base.SelectUIElement(SelectableIndex, ForceSelect);
-        Highlight.rectTransform.position = GetCurrentlySelectedUI().transform.position;
-        AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Move);
-    }
-
     public override void OnShowScene()
     {
         base.OnShowScene();

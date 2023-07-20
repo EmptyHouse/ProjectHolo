@@ -11,12 +11,6 @@ public class EHSelectableSlider : EHSelectableUI
     [SerializeField]
     private EHSlider Slider;
 
-    [SerializeField] 
-    private int MinValue = 0;
-
-    [SerializeField] 
-    private int MaxValue = 100;
-    
     #region monobehaviour methods
 
     protected void Awake()

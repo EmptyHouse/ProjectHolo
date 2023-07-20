@@ -124,7 +124,7 @@ public class EHPlayableCharacter : EHActor, ITickable
      * Checks whether or not our character should change directions based on the orientation of our opponent.
      * NOTE: since this only relates to the two characters on the screen, this seemed like the appropriate place to put this
      */
-    private void CheckOpponentDirection()
+    public void CheckOpponentDirection(bool ForceChangeDirection = false)
     {
         // Might need an event to tell the animator to turn around if in a valid state
         float Offset = CachedOpponent.r_Position.X - r_Position.X;
@@ -132,14 +132,14 @@ public class EHPlayableCharacter : EHActor, ITickable
         {
             if (Offset > 0)
             {
-                MovementComponent.SetIsFacingLeft(false, false);
+                MovementComponent.SetIsFacingLeft(false, ForceChangeDirection);
             }
         }
         else
         {
             if (Offset < 0)
             {
-                MovementComponent.SetIsFacingLeft(true, false);
+                MovementComponent.SetIsFacingLeft(true, ForceChangeDirection);
             }
         }
     }
