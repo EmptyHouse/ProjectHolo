@@ -202,10 +202,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   UI_ButtonImage: {fileID: 0}
+  UI_ButtonFrame: {fileID: 0}
   UI_ButtonText: {fileID: 0}
   DefaultColor: {r: 1, g: 1, b: 1, a: 1}
   SelectedColor: {r: 1, g: 1, b: 1, a: 1}
   PressedColor: {r: 1, g: 1, b: 1, a: 1}
+  SelectedFrame: {fileID: 0}
+  DeselectedFrame: {fileID: 0}
 --- !u!95 &1976370283828010408
 Animator:
   serializedVersion: 5
@@ -226,6 +229,7 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &2349976642427421382
 MonoBehaviour:
   m_ObjectHideFlags: 0

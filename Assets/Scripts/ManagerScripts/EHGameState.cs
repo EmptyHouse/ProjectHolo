@@ -27,6 +27,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         EndRound, // Round has ended
         EndRoundTransition, //
         EndMatch,
+        EndWinPose, // Characters will perform their win pose at the end of a match victory
         EndMatchTransition,
         VictoryScreen, // Victory Screen
     }

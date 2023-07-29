@@ -29,7 +29,7 @@ public class EHBaseHUD : MonoBehaviour
     public UnityAction OnSubmitButtonDel;
     public UnityAction OnCanceledButtonDel;
     public UnityAction OnConfirmButtonDel;
-    public UnityAction<FVector2Int> OnDirectionalInputDel;
+    public UnityAction<FVector2Int, int> OnDirectionalInputDel;
 
     // Controller variables
     public EHUIController UIPlayerController;
@@ -92,15 +92,15 @@ public class EHBaseHUD : MonoBehaviour
         {
             case EHUIController.EUIButtonInput.Submit:
                 OnSubmitButtonDel?.Invoke();
-                ActiveScene?.OnSubmitButtonPressed(true);
+                ActiveScene?.OnSubmitButtonPressed(true, Index);
                 break;
             case EHUIController.EUIButtonInput.Cancel:
                 OnCanceledButtonDel?.Invoke();
-                ActiveScene?.OnBackButtonPressed(true);
+                ActiveScene?.OnBackButtonPressed(true, Index);
                 break;
             case EHUIController.EUIButtonInput.Confirm:
                 OnConfirmButtonDel?.Invoke();
-                ActiveScene?.OnConfirmButtonPressed(true);
+                ActiveScene?.OnConfirmButtonPressed(true, Index);
                 break;
         }
     }
@@ -110,8 +110,8 @@ public class EHBaseHUD : MonoBehaviour
         if (InputDirection != FVector2Int.Zero)
         {
             InputDirection.Y = -InputDirection.Y;
-            OnDirectionalInputDel?.Invoke(InputDirection);
-            ActiveScene?.OnDirectionalInput(InputDirection);
+            OnDirectionalInputDel?.Invoke(InputDirection, Index);
+            ActiveScene?.OnDirectionalInput(InputDirection, Index);
         }
     }
 

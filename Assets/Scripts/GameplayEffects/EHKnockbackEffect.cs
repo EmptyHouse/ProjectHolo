@@ -33,11 +33,15 @@ public class EHKnockbackEffect : EHEffect
     {
         base.TickEffect();
         EHPlayableCharacter Actor = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
-        if (Actor.MovementComponent.r_IsInAir)
+        EHBaseController OpponentController = Actor.CharacterController.GetOpponentController();
+        EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
+        if (Actor.MovementComponent.r_IsInAir || OpponentCharacter.MovementComponent.r_IsInAir)
         {
+            readyToRemove = true;
             return;
         }
         FVector2 UpdatedVelocity = Actor.ActorPhysics.Velocity;
+        EHDebugUI.Instance.PrintMessage("I AM PUSHING: " + UpdatedVelocity);
         UpdatedVelocity.X = KnockbackVelocity.X;
         Actor.ActorPhysics.Velocity = UpdatedVelocity;
     }

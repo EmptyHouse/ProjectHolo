@@ -92,6 +92,7 @@ public class EHUIController : MonoBehaviour
         
         JoystickAction = null;
         enabled = false;
+
         // AssociatedPlayerInput.SwitchCurrentControlScheme(new InputDevice[]{});
     }
 
@@ -193,7 +194,7 @@ public class EHUIController : MonoBehaviour
         }
         else
         {
-            OnDirectionalEvent.Invoke(FVector2Int.Zero, Index);
+            OnDirectionalEvent?.Invoke(FVector2Int.Zero, Index);
         }
     }
 }

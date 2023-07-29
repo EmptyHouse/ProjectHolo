@@ -56,12 +56,12 @@ public class EHGawrGura : EHPlayableCharacter
 
     public void OnEndDodgeRoll()
     {
-        EHBaseController OpponentController = CharacterController.GetOpponentController();
-        EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
-        if (OpponentCharacter.BoxCollider2D.IsIntersectingCollider(BoxCollider2D))
-        {
-            EHGameInstance.Instance.PhysicsManager.PushOutHorizontally(OpponentCharacter.BoxCollider2D, BoxCollider2D, true);
-        }
+        // EHBaseController OpponentController = CharacterController.GetOpponentController();
+        // EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
+        // if (OpponentCharacter.BoxCollider2D.IsIntersectingCollider(BoxCollider2D))
+        // {
+        //     EHGameInstance.Instance.PhysicsManager.PushOutHorizontally(OpponentCharacter.BoxCollider2D, BoxCollider2D, true);
+        // }
 
         ActorPhysics.Velocity = FVector2.Zero;
     }

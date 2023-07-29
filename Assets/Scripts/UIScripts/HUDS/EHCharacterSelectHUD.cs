@@ -6,10 +6,4 @@ using UnityEngine.InputSystem;
 public class EHCharacterSelectHUD : EHBaseHUD
 {
     
-    
-    protected override void Awake()
-    {
-        base.Awake();
-       
-    }
 }

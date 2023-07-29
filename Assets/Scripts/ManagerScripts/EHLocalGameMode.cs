@@ -5,7 +5,9 @@ using UnityEngine;
 
 using EmptyHouseGames.ProjectHolo.Core;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class EHLocalGameMode : EHBaseGameMode
 {
@@ -30,6 +32,8 @@ public class EHLocalGameMode : EHBaseGameMode
     private int EndRoundTransitionFrameCount = 60;
     [SerializeField] 
     private int EndMatchFrameCount = 120;
+    [FormerlySerializedAs("EndMatchWinPose")] [SerializeField]
+    private int EndMatchWinPoseFrameCount = 150;
     [SerializeField]
     private int EndMatchTransitionFrameCount = 180;
 
@@ -117,6 +121,13 @@ public class EHLocalGameMode : EHBaseGameMode
                 if (FramesPassed % 3 == 0)
                     UpdateGameFrame();
                 if (FramesPassed++ >= EndMatchFrameCount)
+                {
+                    GameState.SetMatchState(EHGameState.EMatchState.EndWinPose);
+                }
+                break;
+            case EHGameState.EMatchState.EndWinPose:
+                UpdateGameFrame();
+                if (FramesPassed++ >= EndMatchWinPoseFrameCount)
                 {
                     GameState.SetMatchState(EHGameState.EMatchState.EndMatchTransition);
                 }
@@ -327,6 +338,19 @@ public class EHLocalGameMode : EHBaseGameMode
     private void OnMatchStateChanged(EHGameState.EMatchState MatchState)
     {
         FramesPassed = 0;
+        switch (MatchState)
+        {
+            case EHGameState.EMatchState.EndWinPose:
+                foreach (EHBaseController Controller in GameState.PlayerControllers)
+                {
+                    if (Controller.PlayerState.r_RoundsWon >= GameState.TotalRoundsToWin)
+                    {
+                        // Since this only ever happens once per match, we will hardcode
+                        Controller.PossessedCharacter.CharacterAnimator.SetTrigger(Animator.StringToHash("Win"));
+                    }
+                }
+                return;
+        }
     }
 
     public void ResetGameForRound(bool IgnoreResetGameState = false)

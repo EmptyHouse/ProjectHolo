@@ -186,8 +186,8 @@ public class EHGameInstance : MonoBehaviour
             WorldTimeManager = GameWorldManager.WorldTimeManager;
         }
         GameMode?.InitializeGameMode(WorldSettings);
-        GameState.InitializeGameState();
-        GameHUD.InitializeGameHUD(GameConfig);
+        GameState?.InitializeGameState();
+        GameHUD?.InitializeGameHUD(GameConfig);
         HitboxManager.Initialize();
         PhysicsManager.Initialize();
     }

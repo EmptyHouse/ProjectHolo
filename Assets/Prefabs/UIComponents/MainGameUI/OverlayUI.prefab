@@ -1630,7 +1630,7 @@ RectTransform:
   - {fileID: 54400311918072967}
   - {fileID: 9074054202008235913}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -1682,7 +1682,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &5548795820239543370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1734,6 +1734,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   RoundCountText: {fileID: 5548795820339162069}
+  FadeUI: {fileID: 2293282706295730884}
 --- !u!1 &5548795820339162067
 GameObject:
   m_ObjectHideFlags: 0
@@ -2643,6 +2644,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 41c664e882bc94c44a21c00abf0b6361, type: 3}
+--- !u!114 &2293282706295730884 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1091847721243519219, guid: 41c664e882bc94c44a21c00abf0b6361, type: 3}
+  m_PrefabInstance: {fileID: 1221713339257166391}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16aa8a5a73a5da74d88c8de5de285040, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &9074054202008235913 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7861563076675433918, guid: 41c664e882bc94c44a21c00abf0b6361, type: 3}

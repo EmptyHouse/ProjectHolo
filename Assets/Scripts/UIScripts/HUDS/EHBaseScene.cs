@@ -100,7 +100,7 @@ public class EHBaseScene : MonoBehaviour
         }
     }
 
-    public virtual void OnSubmitButtonPressed(bool IsDown)
+    public virtual void OnSubmitButtonPressed(bool IsDown, int Index)
     {
         if (IsDown && CurrentSelectableIndex >= 0)
         {
@@ -108,15 +108,15 @@ public class EHBaseScene : MonoBehaviour
         }
     }
     
-    public virtual void OnBackButtonPressed(bool IsDown)
+    public virtual void OnBackButtonPressed(bool IsDown, int Index)
     {
     }
 
-    public virtual void OnConfirmButtonPressed(bool IsDown)
+    public virtual void OnConfirmButtonPressed(bool IsDown, int Index)
     {
     }
 
-    public void OnDirectionalInput(FVector2Int InputDirection)
+    public virtual void OnDirectionalInput(FVector2Int InputDirection, int Index)
     {
         SelectUIElement(CurrentSelectableIndex + InputDirection.Y);
         EHSelectableUI CurrentSelectedUI = GetCurrentlySelectedUI();

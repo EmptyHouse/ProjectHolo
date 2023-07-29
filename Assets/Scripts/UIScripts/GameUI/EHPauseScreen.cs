@@ -33,16 +33,16 @@ public class EHPauseScreen : EHBaseScene
         AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
     }
 
-    public override void OnBackButtonPressed(bool IsDown)
+    public override void OnBackButtonPressed(bool IsDown, int Index)
     {
-        base.OnBackButtonPressed(IsDown);
+        base.OnBackButtonPressed(IsDown, Index);
         OnResumePressed();
     }
 
-    public override void OnConfirmButtonPressed(bool IsDown)
+    public override void OnConfirmButtonPressed(bool IsDown, int Index)
     {
         if (CantUnpause) return;
-        base.OnConfirmButtonPressed(IsDown);
+        base.OnConfirmButtonPressed(IsDown, Index);
         OnResumePressed();
     }
 

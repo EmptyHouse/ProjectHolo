@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.Serialization;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
 {
@@ -31,6 +33,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             public FRect2D PreviousRect;
 
             public EWallCollision WallCollisionState;
+            [FormerlySerializedAs("r_WallCollisionFrame")] public int WallCollisionFrame;
         }
 
         private EHBoxColliderState BoxColliderStateHolder = new EHBoxColliderState();
@@ -46,6 +49,8 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             get => BoxColliderStateHolder.PreviousRect;
             set => BoxColliderStateHolder.PreviousRect = value;
         }
+        public int PreviousAnimLayer { get; set; }
+        
         [Tooltip("Defines the layer of our collider. Can be controlled by our animator")]
         public int AnimLayer;
 
@@ -53,6 +58,12 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         {
             get => BoxColliderStateHolder.WallCollisionState;
             private set => BoxColliderStateHolder.WallCollisionState = value;
+        }
+
+        public int r_WallCollisionFrame
+        {
+            get => BoxColliderStateHolder.WallCollisionFrame;
+            set => BoxColliderStateHolder.WallCollisionFrame = value;
         }
         // NOTE: This needs to be saved and loaded to our StateHolder
         public FVector2 ColliderSize = FVector2.One;
@@ -145,6 +156,9 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         {
             if (WallCollisionState == r_WallCollisionState) return;
             r_WallCollisionState = WallCollisionState;
+            
+            r_WallCollisionFrame = WallCollisionState == EWallCollision.None ? 
+                Int32.MaxValue : EHGameInstance.Instance.GameState.CurrentFrame;
         }
 
         public FVector2 GetCenterPosition()

@@ -10,6 +10,8 @@ public class EHUIOverlay : MonoBehaviour
     [Header("UI Members")] 
     [SerializeField]
     private TMP_Text RoundCountText;
+    [SerializeField]
+    private FadeInUI FadeUI;
     
     
     private readonly int Anim_MatchStart = Animator.StringToHash("GameIntro_Overlay");
@@ -45,6 +47,9 @@ public class EHUIOverlay : MonoBehaviour
             case EHGameState.EMatchState.EndMatch:
                 anim.Play(Anim_EndMatch);
                 return;;
+            case EHGameState.EMatchState.EndMatchTransition:
+                FadeUI.FadeIn(1);
+                return;
         }
     }
 }

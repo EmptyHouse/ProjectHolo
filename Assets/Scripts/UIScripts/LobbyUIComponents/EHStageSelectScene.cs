@@ -41,20 +41,20 @@ public class EHStageSelectScene : EHBaseScene
         StageNameText.text = StageData.DisplayName;
     }
 
-    public override void OnSubmitButtonPressed(bool IsDown)
+    public override void OnSubmitButtonPressed(bool IsDown, int Index)
     {
         if (IsTransitioning) return;
-        base.OnSubmitButtonPressed(IsDown);
+        base.OnSubmitButtonPressed(IsDown, Index);
         if (IsDown)
         {
             StartCoroutine(TransitionFromSelectToGameCoroutine());
         }
     }
     
-    public override void OnBackButtonPressed(bool IsDown)
+    public override void OnBackButtonPressed(bool IsDown, int Index)
     {        
         if (IsTransitioning) return;
-        base.OnBackButtonPressed(IsDown);
+        base.OnBackButtonPressed(IsDown, Index);
         PopMe();
     }
     

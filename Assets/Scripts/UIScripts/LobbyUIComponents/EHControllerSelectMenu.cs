@@ -173,11 +173,11 @@ public class EHControllerSelectMenu : EHBaseScene
         AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Move);
     }
 
-    public override void OnBackButtonPressed(bool IsDown)
+    public override void OnBackButtonPressed(bool IsDown, int Index)
     {
         if (IsTransitioning) return;
         
-        base.OnBackButtonPressed(IsDown);
+        base.OnBackButtonPressed(IsDown, Index);
         if (IsDown)
         {
             PopMe();
@@ -185,9 +185,9 @@ public class EHControllerSelectMenu : EHBaseScene
         }
     }
 
-    public override void OnSubmitButtonPressed(bool IsDown)
+    public override void OnSubmitButtonPressed(bool IsDown, int Index)
     {
-        base.OnSubmitButtonPressed(IsDown);
+        base.OnSubmitButtonPressed(IsDown, Index);
         if (!IsDown || IsTransitioning) return;
         
         if (Player1Device == null && Player2Device == null)

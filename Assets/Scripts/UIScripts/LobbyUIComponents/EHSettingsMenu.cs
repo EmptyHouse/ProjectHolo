@@ -42,9 +42,9 @@ public class EHSettingsMenu : EHBaseScene
         GameUserSettings.SetMasterVolume(Value);
     }
     
-    public override void OnBackButtonPressed(bool IsDown)
+    public override void OnBackButtonPressed(bool IsDown, int Index)
     {
-        base.OnBackButtonPressed(IsDown);
+        base.OnBackButtonPressed(IsDown, Index);
         if (IsDown)
         {
             PopMe();

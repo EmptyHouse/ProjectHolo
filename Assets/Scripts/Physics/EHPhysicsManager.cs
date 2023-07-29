@@ -87,7 +87,11 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                     }
                 }
             }
-            
+
+            for (int i = 0; i < BoxColliderList.Count; ++i)
+            {
+                BoxColliderList[i].PreviousAnimLayer = BoxColliderList[i].AnimLayer;
+            }
         }
 
         /// <summary>
@@ -118,7 +122,9 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             Collider2.CachedPhysics.SetActorPosition(Collider2.CachedPhysics.GetActorPosition() + new FVector2(offsetX2, 0));
             Collider1.UpdateColliderSize();
             Collider2.UpdateColliderSize();
-            PushOutHorizontally(Collider1, Collider2);
+            PushOutHorizontally(Collider1, Collider2,
+                Collider1.PreviousAnimLayer != Collider1.AnimLayer ||
+                Collider2.PreviousAnimLayer != Collider2.AnimLayer);
         }
         
         /// <summary>
@@ -136,9 +142,14 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                     Collider2.PushColliderHorizontally(Collider1, Collider2.r_WallCollisionState);
                     return;
                 }
-                else
+                else if (Collider1.r_WallCollisionFrame < Collider2.r_WallCollisionFrame)
                 {
                     Collider1.PushColliderHorizontally(Collider2, Collider1.r_WallCollisionState);
+                    return;
+                }
+                else
+                {
+                    Collider2.PushColliderHorizontally(Collider1, Collider2.r_WallCollisionState);
                     return;
                 }
             }
@@ -167,7 +178,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
 
             if (ForcePush)
             {
-                Collider1.PushColliderHorizontally(Collider2);
+                Collider1.PushColliderHorizontally(Collider2, Collider1.r_WallCollisionState);
             }
         }
 

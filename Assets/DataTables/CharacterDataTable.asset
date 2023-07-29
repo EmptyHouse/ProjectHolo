@@ -16,7 +16,7 @@ MonoBehaviour:
   - Id: gura
     CharacterName: Gawr Gura
     CharacterStats:
-      MaxHealth: 20000
+      MaxHealth: 10
     IsLocked: 0
     CharacterToLoad: {fileID: 7578411479827724092, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: b0cf75156eaac1c47972db1b3a57b912, type: 2}

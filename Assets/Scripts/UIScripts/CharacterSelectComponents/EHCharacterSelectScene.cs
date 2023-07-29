@@ -52,6 +52,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private int PlayerCount = 0;
         private InputDevice PrimaryPlayerInput;
         private int SelectedCount = 0;
+        private int SinglePlayerIndex = 0;
         
         #region monobehaviour methods
         protected override void Awake()
@@ -123,12 +124,14 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 PrimaryPlayerInput = EHGameInstance.Instance.Player1InputDevice;
                 PlayerControllers[0].InitializePlayerInput(new InputDevice[] {PrimaryPlayerInput});
                 SelectCharacterIndex(0, 0);
+                SinglePlayerIndex = 0;
             }
             else if (EHGameInstance.Instance.Player2InputDevice != null)
             {
                 PrimaryPlayerInput = EHGameInstance.Instance.Player2InputDevice;
                 PlayerControllers[1].InitializePlayerInput(new InputDevice[]{PrimaryPlayerInput});
                 SelectCharacterIndex(0, 1);
+                SinglePlayerIndex = 1;
             }
             else
             {
@@ -211,10 +214,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
                                 {
                                     if (PlayerCount == 1)
                                     {
-                                        PlayerControllers[PlayerIndex].UninitializePlayerInput();
                                         int NewPlayerIndex = (PlayerIndex + 1) % PlayerControllers.Count;
                                         SelectCharacterIndex(0, NewPlayerIndex);
-                                        PlayerControllers[NewPlayerIndex].InitializePlayerInput(new InputDevice[] {PrimaryPlayerInput});
+                                        PlayerControllers[SinglePlayerIndex].Index = NewPlayerIndex;
                                     }
                                 }
                             }
@@ -250,8 +252,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     else if (PlayerCount == 1)
                     {
                         int NewPlayerIndex = (PlayerIndex + 1) % PlayerControllers.Count;
-                        PlayerControllers[PlayerIndex].UninitializePlayerInput();
-                        PlayerControllers[NewPlayerIndex].InitializePlayerInput(new InputDevice[]{PrimaryPlayerInput});
+                        PlayerControllers[SinglePlayerIndex].Index = NewPlayerIndex;
                         if (SelectedCount <= 0)
                         {
                             EHGameInstance.Instance.LoadLevel(OnBackLevelToLoad);
@@ -279,13 +280,13 @@ namespace EmptyHouseGames.ProjectHolo.UI
             
         }
 
-        private void SetPlayerSelectionState(int PlayerIndex, EPlayerSelectionState PlayerSelectionState)
+        private void SetPlayerSelectionState(int PlayerIndex, EPlayerSelectionState PlayerSelectionState, bool ForceUpdate = false)
         {
             FCharacterSelectState SelectionState = CurrentCharacterSelection[PlayerIndex];
-            if (SelectionState.PlayerSelectionState == PlayerSelectionState)
-            {
-                return;
-            }
+            // if (SelectionState.PlayerSelectionState == PlayerSelectionState && !ForceUpdate)
+            // {
+            //     return;
+            // }
 
             SelectionState.PlayerSelectionState = PlayerSelectionState;
             CurrentCharacterSelection[PlayerIndex] = SelectionState;
@@ -376,7 +377,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             base.OnShowScene();
             for (int i = 0; i < CurrentCharacterSelection.Length; ++i)
             {
-                SetPlayerSelectionState(i, EPlayerSelectionState.NotSelected);
+                SetPlayerSelectionState(i, EPlayerSelectionState.NotSelected, true);
             }
             SetCharacterSelectionState(ECharacterSelectState.Selecting);
             InitializeControllers();
@@ -432,8 +433,10 @@ namespace EmptyHouseGames.ProjectHolo.UI
             foreach (EHUIController Controller in PlayerControllers)
             {
                 Controller.UninitializePlayerInput();
+                Controller.OnButtonPressedEvent -= OnButtonEvent;
+                Controller.OnDirectionalEvent -= OnJoystickEvent;
             }
-
+            
             List<InputDevice> InputDevices = new List<InputDevice>();
             if (EHGameInstance.Instance.Player1InputDevice != null)
                 InputDevices.Add(EHGameInstance.Instance.Player1InputDevice);
@@ -444,7 +447,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             AssociatedHUD.PushScene("StageSelect");
         }
 
-        public override void OnBackButtonPressed(bool IsDown)
+        public override void OnBackButtonPressed(bool IsDown, int Index)
         {
             if (IsDown)
             {
