@@ -12,6 +12,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
 {
     private const EHBaseController.EButtonInput ValidateDirectionalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
     public const int BufferedInputFrames = 12;
+    public const int GrabBufferInputFrames = 3;
     private const int DirectionalInputBuffer = 15;
 
     // Event values. May need to rethink how this works later.
@@ -230,7 +231,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Light,
                 EHBaseController.InputButtonDelay))
         {
-            AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_GrabInputPress, BufferedInputFrames);
+            AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_GrabInputPress, GrabBufferInputFrames);
         }
     }
 

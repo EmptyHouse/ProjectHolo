@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Gura_GrabbedByGura
+  m_Name: Gura_GrabbedByGura_End
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -31,7 +31,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.68333334
+        time: 0.6
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -52,13 +52,13 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -922924094, guid: 1d42cc0e41ef39442b855b6f868d53fc, type: 3}
-    - time: 0.26666668
+    - time: 0.18333334
       value: {fileID: 1055838662, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
-    - time: 0.31666666
+    - time: 0.23333333
       value: {fileID: 1541954513, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
-    - time: 0.4
+    - time: 0.31666666
       value: {fileID: 1271485004, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
-    - time: 0.76666665
+    - time: 0.68333334
       value: {fileID: 1271485004, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
     attribute: m_Sprite
     path: Sprite
@@ -101,7 +101,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.7833333
+    m_StopTime: 0.7
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -131,7 +131,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.68333334
+        time: 0.6
         value: 1
         inSlope: Infinity
         outSlope: Infinity

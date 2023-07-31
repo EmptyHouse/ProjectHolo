@@ -21,7 +21,7 @@ public class EHAttackComponent : EHActorComponent
     #region member variables
     [SerializeField, Tooltip("Our default hit data if there is no animation attached to our attack")]
     protected FHitData DefaultHitData;
-    protected EHCharacterAttackTable CachedAttackTable;
+    public EHCharacterAttackTable CachedAttackTable { get; protected set; }
     protected EHAnimator CharacterAnimator;
     protected EHHitboxComponent HitboxComponent;
     #endregion member variables

@@ -10,7 +10,7 @@ namespace EmptyHouseGames.Training
         // [SerializeField] 
         // private int FramesToWaitForBurst = 60;
         private int BurstFrame = -1;
-        
+        private int FramesToWaitForBurst = 30;
         protected void Start()
         {
             OnTrainingSettingsSet();
@@ -23,7 +23,7 @@ namespace EmptyHouseGames.Training
             ushort GameFrame = EHGameInstance.Instance.GameState.CurrentFrame;
             if (BurstFrame == GameFrame)
             {
-                AssignButtonInputAtFrame(GameFrame + 1, EHCharacterInputComponent.AttackInputCheck);
+                AssignButtonInputAtFrame(GameFrame + 1, EButtonInput.Light | EButtonInput.Special);
             }
         }
 
@@ -52,10 +52,10 @@ namespace EmptyHouseGames.Training
 
         public void OnCharacterWasHit(FHitData HitData)
         {
-            // if (BurstFrame < EHGameInstance.Instance.GameState.CurrentFrame)
-            // {
-            //     BurstFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToWaitForBurst;
-            // }
+            if (BurstFrame < EHGameInstance.Instance.GameState.CurrentFrame)
+            {
+                BurstFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToWaitForBurst;
+            }
             if (((EHTrainingGameState) EHGameInstance.Instance.GameState).BlockType == EOpponentBlock.None) return;
             EHBaseController OpponentController = GetOpponentController();
             if (!OpponentController)

@@ -232,6 +232,21 @@ MonoBehaviour:
         HitFreezeFrames: 8
         AttackType: 0
         AttackHeight: 0
+  - Id: Gura_GrabTech
+    AttackClip: {fileID: 7400000, guid: 71abfcde66ac0ae4b87d2cf0ce85055f, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        MeterToAdd: 0
+        Knockback: {x: 25, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
+        InAirKnockback: {x: 0, y: 0}
+        HitStunFrames: 10
+        ShieldStunFrames: 0
+        HitFreezeFrames: 0
+        AttackType: 0
+        AttackHeight: 0
   - Id: Gura_QCBRollMedAttack
     AttackClip: {fileID: 7400000, guid: b009decdc16086541a93540fbbd512dc, type: 2}
     HitDataList:

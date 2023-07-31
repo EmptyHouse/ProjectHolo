@@ -51,7 +51,7 @@ public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
             EHHitDataRow Row = AttackTableDictionary[AnimationId];
             for (int i = Row.HitDataList.Length - 1; i >= 0; --i)
             {
-                if (NormalizedTime > Row.HitDataList[i].NormalizeTimeForHit)
+                if (NormalizedTime >= Row.HitDataList[i].NormalizeTimeForHit)
                 {
                     HitData = Row.HitDataList[i].HitData;
                     return true;
