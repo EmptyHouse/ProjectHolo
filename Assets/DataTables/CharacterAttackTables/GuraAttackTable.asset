@@ -88,7 +88,7 @@ MonoBehaviour:
         HitFreezeFrames: 5
         AttackType: 0
         AttackHeight: 0
-    - NormalizeTimeForHit: 0.5555556
+    - NormalizeTimeForHit: 0.5
       HitData:
         Damage: 500
         MeterToAdd: 0
@@ -160,7 +160,7 @@ MonoBehaviour:
         HitFreezeFrames: 6
         AttackType: 0
         AttackHeight: 2
-    - NormalizeTimeForHit: 0.6136364
+    - NormalizeTimeForHit: 0.5238096
       HitData:
         Damage: 750
         MeterToAdd: 25
@@ -239,10 +239,10 @@ MonoBehaviour:
       HitData:
         Damage: 0
         MeterToAdd: 0
-        Knockback: {x: 25, y: 0}
+        Knockback: {x: 10, y: 0}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 10
+        HitStunFrames: 15
         ShieldStunFrames: 0
         HitFreezeFrames: 0
         AttackType: 0

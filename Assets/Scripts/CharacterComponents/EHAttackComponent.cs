@@ -8,6 +8,7 @@ public enum EAttackType : byte
     Launcher = 1,
     Grab = 2,
     KnockDown = 3,
+    Grounded = 4, // Only hits Grounded opponents
 }
 
 [RequireComponent(typeof(EHHitboxComponent))]

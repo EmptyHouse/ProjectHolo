@@ -9,6 +9,12 @@ public struct FComboData
     public int ComboCount;
     public int ComboDamage;
 }
+
+public enum EEventNoticeType
+{
+    Counter,
+    ThrowBreak,
+}
 public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
 {
     private class EHPlayerStateStateHolder : EHStateHolder
@@ -24,6 +30,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     public UnityAction<int> OnRoundWonEvent;
     public UnityAction<float> OnBurstUpdated;
     public UnityAction<FComboData> OnComboCountUpdated;
+    public UnityAction<EEventNoticeType> OnEventNotice;
     #endregion events
     
     public const int MaxMeterBars = 4;

@@ -21,6 +21,18 @@ namespace EmptyHouseGames.StateMachine
             }
 
             AssociatedCharacter.CheckOpponentDirection(true);
+            AssociatedCharacter.IsAttacking = true;
+        }
+
+        public override void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+        {
+            base.OnStateExit(animator, stateInfo, layerIndex);
+            if (!AssociatedCharacter)
+            {
+                return;
+            }
+
+            AssociatedCharacter.IsAttacking = false;
         }
     }
 }

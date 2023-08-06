@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class EHStateMachineGrabTech : StateMachineBehaviour
 {
+    private readonly int Anim_GrabBreak = Animator.StringToHash("GrabBreak");
     protected EHPlayableCharacter AssociatedCharacter;
 
     public override void OnStateEnter(Animator Anim, AnimatorStateInfo StateInfo, int LayerIndex)
@@ -19,11 +20,12 @@ public class EHStateMachineGrabTech : StateMachineBehaviour
         if (!EnemyController) return;
         
         EHPlayableCharacter EnemyCharacter = EnemyController.PossessedCharacter;
-        EnemyCharacter.CharacterAnimator.ResetToIdle();
+        EnemyCharacter.CharacterAnimator.PlayClipByHash(Anim_GrabBreak);
         AssociatedCharacter.AttackComponent.CachedAttackTable.GetHitDataFromAnimationId(StateInfo.shortNameHash, 0, out FHitData HitData);
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
         KnockbackEffect.KnockbackVelocity = Mathf.Sign(AssociatedCharacter.GetScale().X) * HitData.Knockback;
         KnockbackEffect.SetDurationFrames(HitData.HitStunFrames);
         EnemyCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
+        AssociatedCharacter.CharacterController.PlayerState.OnEventNotice.Invoke(EEventNoticeType.ThrowBreak);
     }
 }

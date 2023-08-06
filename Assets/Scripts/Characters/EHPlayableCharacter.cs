@@ -27,6 +27,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     private class PlayableCharacterState : ActorState
     {
         public FCharacterStatData[] CharacterStats;
+        public bool IsAttacking;
     }
 
     private PlayableCharacterState playableCharacterState;
@@ -46,6 +47,11 @@ public class EHPlayableCharacter : EHActor, ITickable
     {
         get => playableCharacterState.CharacterStats;
         set => playableCharacterState.CharacterStats = value;
+    }
+    public bool IsAttacking 
+    { 
+        get => playableCharacterState.IsAttacking;
+        set => playableCharacterState.IsAttacking = value;
     }
 
     #region override methods

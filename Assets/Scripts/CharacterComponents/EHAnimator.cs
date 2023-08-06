@@ -112,7 +112,7 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
                 case AnimatorControllerParameterType.Bool:
                     AnimPropertyStateList.Add(new FAnimatorPropertyState()
                     {
-                        PropertyType = EPropertyType.Bool,
+                        PropertyType = parameter.type,
                         AnimPropertyHash = parameter.nameHash,
                         BoolValue = CharacterAnimator.GetBool(parameter.nameHash),
 
@@ -121,7 +121,7 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
                 case AnimatorControllerParameterType.Trigger:
                     AnimPropertyStateList.Add(new FAnimatorPropertyState()
                     {
-                        PropertyType = EPropertyType.Trigger,
+                        PropertyType = parameter.type,
                         AnimPropertyHash = parameter.nameHash,
                         BoolValue = CharacterAnimator.GetBool(parameter.nameHash),
 
@@ -130,7 +130,7 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
                 case AnimatorControllerParameterType.Int:
                     AnimPropertyStateList.Add(new FAnimatorPropertyState()
                     {
-                        PropertyType = EPropertyType.Int,
+                        PropertyType = parameter.type,
                         AnimPropertyHash = parameter.nameHash,
                         IntValue = CharacterAnimator.GetInteger(parameter.nameHash),
 
@@ -139,7 +139,7 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
                 case AnimatorControllerParameterType.Float:
                     AnimPropertyStateList.Add(new FAnimatorPropertyState()
                     {
-                        PropertyType = EPropertyType.Float,
+                        PropertyType = parameter.type,
                         AnimPropertyHash = parameter.nameHash,
                         FloatValue = CharacterAnimator.GetFloat(parameter.nameHash),
 
@@ -159,21 +159,21 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
             return;
         }
         animatorState = (EHCharacterAnimatorState) ReloadedState;
-        this.DrawLayer = animatorState.DrawLayer;// We need to directly set it so that it applies to our gameObject
+        DrawLayer = animatorState.DrawLayer;// We need to directly set it so that it applies to our gameObject
         CharacterAnimator.Play(animatorState.AnimationClipID, 0, animatorState.NormalizedTime);
         CharacterAnimator.Update(0);
         foreach (FAnimatorPropertyState AnimPropertyState in animatorState.AnimatorPropertyStateList)
         {
             switch (AnimPropertyState.PropertyType)
             {
-                case EPropertyType.Bool:
-                case EPropertyType.Trigger:
+                case AnimatorControllerParameterType.Bool:
+                case AnimatorControllerParameterType.Trigger:
                     CharacterAnimator.SetBool(AnimPropertyState.AnimPropertyHash, AnimPropertyState.BoolValue);
                     break;
-                case EPropertyType.Int:
+                case AnimatorControllerParameterType.Int:
                     CharacterAnimator.SetInteger(AnimPropertyState.AnimPropertyHash, AnimPropertyState.IntValue);
                     break;
-                case EPropertyType.Float:
+                case AnimatorControllerParameterType.Float:
                     CharacterAnimator.SetFloat(AnimPropertyState.AnimPropertyHash, AnimPropertyState.FloatValue);
                     break;
             }
@@ -325,7 +325,7 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
     #endregion buffered trigger methods
     private struct FAnimatorPropertyState
     {
-        public EPropertyType PropertyType;
+        public AnimatorControllerParameterType PropertyType;
         public int AnimPropertyHash;
         public float FloatValue;
         public int IntValue;

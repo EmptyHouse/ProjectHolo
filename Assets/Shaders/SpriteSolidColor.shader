@@ -7,6 +7,7 @@ Shader "Custom/SpriteSolid"
     }
     SubShader
     {
+        Tags { "Queue" = "Transparent" } 
         Cull Off ZWrite Off ZTest Always
         Blend SrcAlpha OneMinusSrcAlpha
 

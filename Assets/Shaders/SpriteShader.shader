@@ -9,9 +9,10 @@ Shader "Custom/CharacterSprite6Shader"
     SubShader
     {
         // No culling or depth
+        Tags { "Queue" = "Transparent" } 
         Cull Off ZWrite Off ZTest Always
         Blend SrcAlpha OneMinusSrcAlpha
-
+        
         Pass
         {
             CGPROGRAM

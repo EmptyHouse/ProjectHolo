@@ -65,6 +65,7 @@ public class EHSpecialEffect : EHEffect
                 AfterEffectSprites[i].material = SolidColorMat;
                 AfterEffectSprites[i].material.SetColor("_Color", new Color(0, 1, 1, 1f - (1 + i) * .25f));
                 AfterEffectSprites[i].flipX = AssociatedSpriteRenderer.flipX;
+                AfterEffectSprites[i].sortingOrder = 1;
             }
 
             AfterEffectTrailingData = new FAfterEffectTrailingData[(AfterEffectSprites.Count + 1) * DelayBetweenSprites];
@@ -79,6 +80,7 @@ public class EHSpecialEffect : EHEffect
         if (ShowOutline)
         {
             OutlineSprite = Instantiate(SpriteRef);
+            OutlineSprite.sortingOrder = 1;
             OutlineSprite.flipX = AssociatedSpriteRenderer.flipX;
             OutlineSprite.transform.SetParent(AssociatedSpriteRenderer.transform);
             OutlineSprite.transform.localPosition = FVector2.Zero;
