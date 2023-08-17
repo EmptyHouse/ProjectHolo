@@ -29,7 +29,7 @@ public class EHAIController : EHBaseController
         StateDictionary.Add(EAIState.Idle, new IdleState(this));
         StateDictionary.Add(EAIState.MoveToward, new MoveTowardState(this));
         StateDictionary.Add(EAIState.Combat, new CombatState(this));
-        StateDictionary.Add(EAIState.Hitstunned, new HitStunnedState(this));
+        StateDictionary.Add(EAIState.HitStunned, new HitStunnedState(this));
         StateDictionary.Add(EAIState.LongRangeAttack, new LongRangeAttack(this));
         StateDictionary.Add(EAIState.ShortRangeAttack, new ShortRangeAttack(this));
         PossessedCharacter.EffectManagerComponent.OnEffectAdded += OnEffectAdded;
@@ -38,6 +38,7 @@ public class EHAIController : EHBaseController
         PossessedCharacter.DamageComponent.OnCharacterWasHit += OnCharacterWasHit;
         SetNewState(EAIState.Idle);
     }
+    
     #region override methods
 
     public override void Tick()
@@ -76,13 +77,13 @@ public class EHAIController : EHBaseController
     {
         if (EffectType == EEffectType.HitStun)
         {
-            SetNewState(EAIState.Hitstunned);
+            SetNewState(EAIState.HitStunned);
         }
     }
 
     private void OnEffectRemoved(EEffectType EffectType)
     {
-        if (EffectType == EEffectType.HitStun && IsCurrentStateType(EAIState.Hitstunned))
+        if (EffectType == EEffectType.HitStun && IsCurrentStateType(EAIState.HitStunned))
         {
             SetNewState(EAIState.Combat);
         }
@@ -214,7 +215,7 @@ public class EHAIController : EHBaseController
         LongRangeAttack,
         ShortRangeAttack,
         MoveToward,
-        Hitstunned,
+        HitStunned,
     }
 
 

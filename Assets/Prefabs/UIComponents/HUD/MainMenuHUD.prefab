@@ -1193,8 +1193,6 @@ MonoBehaviour:
   SelectableOptionData:
   - OptionDescription: Play 1v1 against a player or cpu!
     OptionImage: {fileID: 21300000, guid: 38405c9d70d7dde489352980464e82fc, type: 3}
-  - OptionDescription: Play Online Against Other Players
-    OptionImage: {fileID: 21300000, guid: 1e3779dacd07c314aab79f6e2c51f5e0, type: 3}
   - OptionDescription: Practice combos with no time limit!
     OptionImage: {fileID: 21300000, guid: 32b9a83c0a8119b43bcbe01b7ca8c6bc, type: 3}
   - OptionDescription: Toggle various game settings
