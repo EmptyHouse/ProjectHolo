@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -8,7 +5,7 @@ public class EHGameEventNotice : MonoBehaviour
 {
     private readonly int Anim_EventNoticeShow = Animator.StringToHash("EventNoticeShow");
     
-    private Animator Anim;
+    private Animator Anim = new();
     [SerializeField] 
     private TMP_Text EventNoticeText;
 

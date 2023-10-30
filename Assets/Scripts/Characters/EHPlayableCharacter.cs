@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
@@ -187,7 +188,7 @@ public class EHPlayableCharacter : EHActor, ITickable
 
     public void ResetPlayerCharacter()
     {
-        CharacterAnimator.ResetToIdle();
+        CharacterAnimator.ResetToDefault();
         SpriteComponent.material.SetColor("Color", new Color(1, 1, 1, 1));
         ActorPhysics.Velocity = Vector2.zero;
         DamageComponent.ResetDamageComponent();

@@ -40,7 +40,7 @@ public class EHSpecialEffect : EHEffect
     private FAfterEffectTrailingData[] AfterEffectTrailingData;
 
     private SpriteRenderer AssociatedSpriteRenderer;
-    private EHAnimator CachedAnimator;
+    private EHStateMachine CachedAnimator;
     private int AnimationClipHash = 0;
     
     private void Awake()
@@ -112,7 +112,7 @@ public class EHSpecialEffect : EHEffect
         }
 
         OutlineSprite.sprite = AssociatedSpriteRenderer.sprite;
-        if (AnimationClipHash != 0 &&AnimationClipHash != CachedAnimator.GetCurrentAnimationId())
+        if (AnimationClipHash != 0 && AnimationClipHash != CachedAnimator.GetCurrentAnimationId())
         {
             readyToRemove = true;
         }

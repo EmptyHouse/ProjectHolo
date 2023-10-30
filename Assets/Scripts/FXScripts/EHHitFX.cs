@@ -38,7 +38,7 @@ public class EHHitFX : EHSpawnableActor
             return;
         }
         FAnimProperties FXClip = FXClips[FXIndex];
-        CharacterAnimator.PlayClipByHash(FXClip.ClipHash);
+        CharacterAnimator.PlayState(FXClip.ClipHash);
     }
     
     // Called by the animator and will tell us to destroy our effect. This will have to be replaced by a spawnpool that will play nicely with rollback
@@ -50,7 +50,7 @@ public class EHHitFX : EHSpawnableActor
     [System.Serializable]
     private class FAnimProperties
     {
-        public AnimationClip Clip;
+        public EHState Clip;
         [HideInInspector, SerializeField] 
         public int ClipHash;
     }

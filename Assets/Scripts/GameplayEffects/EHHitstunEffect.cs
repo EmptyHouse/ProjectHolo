@@ -37,7 +37,8 @@ public class EHHitstunEffect : EHEffect
         {
             AssociatedActor?.CharacterAnimator.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);
         }
-        AssociatedActor?.CharacterAnimator.UpdateAnimatorZeroTime();
+        // NOTE: revisit this in case we need to manually update the animator after being hit
+        //AssociatedActor?.CharacterAnimator.UpdateAnimatorZeroTime();
         readyToRemove = false;
         EHPlayableCharacter AssociatedCharacter = (EHPlayableCharacter) AssociatedActor;
         if (!WasBlocked)

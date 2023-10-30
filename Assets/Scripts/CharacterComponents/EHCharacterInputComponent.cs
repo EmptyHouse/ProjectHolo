@@ -7,7 +7,7 @@ using UnityEngine.Events;
 
 
 [RequireComponent(typeof(EHPlayableCharacter))]
-[RequireComponent(typeof(EHAnimator))]
+[RequireComponent(typeof(EHStateMachine))]
 public class EHCharacterInputComponent : EHCharacterComponent
 {
     private const EHBaseController.EButtonInput ValidateDirectionalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
@@ -77,7 +77,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
     public UnityAction<EHBaseController.EButtonInput, bool> OnButtonInputPressed;
     private EHBaseController CachedController;
-    private EHAnimator CachedAnimator;
+    private EHStateMachine CachedAnimator;
     private InputTree DirectionalInputTree;
 
     #region monobehaviour methods
@@ -101,7 +101,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         CheckDirectionalInputs(DeltaButtonInput);
         if (UpdateButtonInputsForAnimator(DeltaButtonInput, true))
         {
-            AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_AnyAttack, BufferedInputFrames);
+            AssociatedActor.CharacterAnimator.SetTrigger(Anim_AnyAttack, BufferedInputFrames);
         }
 
         CheckForBurstInput(DeltaButtonInput);
@@ -155,13 +155,13 @@ public class EHCharacterInputComponent : EHCharacterComponent
                 AssociatedCharacter.MovementComponent.AttemptDash(true, BufferedInputFrames);
                 return true;
             case DoubleDownEvent:
-                AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_DoubleD, BufferedInputFrames);
+                CachedAnimator.SetTrigger(Anim_DoubleD, BufferedInputFrames);
                 return true;
             case QuarterCircleBackEvent:
-                AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_QCB, BufferedInputFrames);
+                CachedAnimator.SetTrigger(Anim_QCB, BufferedInputFrames);
                 return true;
             case QuarterCircleForwardEvent:
-                AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_QCF, BufferedInputFrames);
+                CachedAnimator.SetTrigger(Anim_QCF, BufferedInputFrames);
                 return true;
         }
         return false;
@@ -212,7 +212,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
         foreach (int Hash in PressedTriggerHash)
         {
-            AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(Hash, BufferedInputFrames);
+            AssociatedCharacter.CharacterAnimator.SetTrigger(Hash, BufferedInputFrames);
         }
 
         foreach (int Hash in HeldButtonHash)
@@ -231,7 +231,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Light,
                 EHBaseController.InputButtonDelay))
         {
-            AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_GrabInputPress, GrabBufferInputFrames);
+            AssociatedActor.CharacterAnimator.SetTrigger(Anim_GrabInputPress, GrabBufferInputFrames);
         }
     }
 
@@ -241,7 +241,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Special, 
                 EHBaseController.InputButtonDelay))
         {
-            AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_GrabInputPress, BufferedInputFrames);
+            AssociatedActor.CharacterAnimator.SetTrigger(Anim_GrabInputPress, BufferedInputFrames);
         }
     }
 
@@ -292,7 +292,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         EHBaseController.EButtonInput CurrentInput = GetCurrentInput();
         if ((CurrentInput & AttackInputCheck) == AttackInputCheck && AssociatedCharacter.CanCharacterBurst())
         {
-            AssociatedActor.CharacterAnimator.StartTriggerBuffer(Anim_Burst, BufferedInputFrames);
+            AssociatedActor.CharacterAnimator.SetTrigger(Anim_Burst, BufferedInputFrames);
         }
     }
     

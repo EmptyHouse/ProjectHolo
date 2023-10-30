@@ -30,9 +30,9 @@ public class EHCharacterAttackComponent : EHAttackComponent
         }
         bool WasHit = base.OnAttack(OurHitbox, OtherHurtbox);
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
-        CharacterAnimator.SetDrawOrder(EDrawLayer.TopCharacter);
+        CharacterAnimator.SetDrawOrder(EDrawOrder.TopCharacter);
         // CharacterHitData.Damage = //Adjust damage here...
-        CharacterAnimator.StartTriggerBuffer(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
+        CharacterAnimator.SetTrigger(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
         EHPlayableCharacter OtherCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent.GetAssociatedActor();
         
         // If the opponent is along a wall knockback will also be applied to our character
@@ -75,7 +75,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
                     OpponentCharacter.MovementComponent.SetIsFacingLeft(
                         !CachedCharacter.MovementComponent.r_IsFacingLeft, true);
                 }
-                CachedCharacter.CharacterAnimator.StartTriggerBuffer(AnimHitConfirm, 5);
+                CachedCharacter.CharacterAnimator.SetTrigger(AnimHitConfirm, 5);
                 CachedCharacter.ActorPhysics.Velocity = FVector2.Zero;
                 OpponentCharacter.ActorPhysics.Velocity = FVector2.Zero;
                 WasGrabbed = true;

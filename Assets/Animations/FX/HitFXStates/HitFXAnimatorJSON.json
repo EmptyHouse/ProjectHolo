@@ -1,0 +1,15 @@
+{
+    "DefaultState" : "HitFX_OnBlockFX",
+    "States" :
+    [
+        {
+            "StateName" : "HitFX_OnBlockFX"
+        },
+        {
+            "StateName" : "HitFX_OnHitConfirmFX"
+        },
+        {
+            "StateName" : "HitFX_TechFX"
+        }
+    ]
+}

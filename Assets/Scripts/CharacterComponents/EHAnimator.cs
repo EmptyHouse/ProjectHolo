@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 using Debug = UnityEngine.Debug;
 
 public enum EDrawLayer
@@ -19,6 +20,7 @@ public enum EDrawLayer
 /// </summary>
 public class EHAnimator : EHActorComponent, ITickable, ISerializable
 {
+    private readonly int Anim_MotionTime = Animator.StringToHash("MotionTime");
     #region const values
     private const int DefaultLayer = 8;
     private const int Character1Layer = 6;
@@ -26,19 +28,13 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
     #endregion const values
     
     #region enums
-    private enum EPropertyType
-    {
-        Bool,
-        Trigger,
-        Int,
-        Float,
-    }
     #endregion enums
     
     [System.Serializable]
     private class EHCharacterAnimatorState : EHStateHolder
     {
-        public float NormalizedTime;
+        public float MotionTime;
+        public float MotionTimeStep;
         public int AnimationClipID;
         public EDrawLayer DrawLayer;
 
@@ -74,6 +70,12 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
 
     private LinkedList<EHBufferedInput> BufferedButtonInputs = new LinkedList<EHBufferedInput>();
 
+    public float MotionTime
+    {
+        get => animatorState.MotionTime;
+        private set => animatorState.MotionTime = value;
+    }
+
     #region monobehaviour methods
     protected override void Awake()
     {
@@ -81,6 +83,7 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
         CharacterAnimator = GetComponent<Animator>();
         CharacterSprite = GetComponentInChildren<SpriteRenderer>();
         CharacterAnimator.enabled = DebugAnimator;
+        
     }
     #endregion monobehaviour methods
 
@@ -89,9 +92,22 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
     {
         if (ActorDeltaTime > 0f)
         {
+            SetFloat(Anim_MotionTime, MotionTime += animatorState.MotionTimeStep);
             if (!DebugAnimator)
+            {
                 CharacterAnimator.Update(ActorDeltaTime);
+            }
+            AnimatorStateInfo stateInfo = CharacterAnimator.GetCurrentAnimatorStateInfo(0);
+            if (animatorState.AnimationClipID != stateInfo.fullPathHash)
+            {
+                animatorState.AnimationClipID = stateInfo.fullPathHash;
+                MotionTime = 0;
+                animatorState.MotionTimeStep = EHTime.FixedDeltaTime / stateInfo.length;
+                SetFloat(Anim_MotionTime, MotionTime);
+                CharacterAnimator.Update(0);
+            }
         }
+        EHDebugUI.Instance.PrintMessage("MotionTime: " + MotionTime.ToString("0.000"));
         UpdateTriggerBuffers();
     }
 
@@ -104,7 +120,7 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
         List<FAnimatorPropertyState> AnimPropertyStateList = new List<FAnimatorPropertyState>();
         
         animatorState.AnimationClipID = stateInfo.fullPathHash;
-        animatorState.NormalizedTime = stateInfo.normalizedTime;
+        animatorState.MotionTime = MotionTime;
         foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
         {
             switch (parameter.type)
@@ -160,7 +176,8 @@ public class EHAnimator : EHActorComponent, ITickable, ISerializable
         }
         animatorState = (EHCharacterAnimatorState) ReloadedState;
         DrawLayer = animatorState.DrawLayer;// We need to directly set it so that it applies to our gameObject
-        CharacterAnimator.Play(animatorState.AnimationClipID, 0, animatorState.NormalizedTime);
+        CharacterAnimator.Play(animatorState.AnimationClipID, 0, 0);
+        CharacterAnimator.SetFloat(Anim_MotionTime, animatorState.MotionTime);
         CharacterAnimator.Update(0);
         foreach (FAnimatorPropertyState AnimPropertyState in animatorState.AnimatorPropertyStateList)
         {

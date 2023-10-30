@@ -94,7 +94,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1658591910101349521}
   - component: {fileID: 1658591910101349520}
-  - component: {fileID: 799071441330937065}
+  - component: {fileID: 5300418927642408526}
   - component: {fileID: 1658591909939892066}
   m_Layer: 9
   m_Name: VisualFX
@@ -132,13 +132,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FXClips:
-  - Clip: {fileID: 7400000, guid: 2d130d09c05b3184c83176d102c0b1d2, type: 2}
-    ClipHash: 686499885
-  - Clip: {fileID: 7400000, guid: 3da714f6b7fa846498433f33383d89b1, type: 2}
-    ClipHash: 989949045
-  - Clip: {fileID: 7400000, guid: e17173e01a2b1ee47bfa34451c7bfd9e, type: 2}
-    ClipHash: -607395761
---- !u!114 &799071441330937065
+  - Clip: {fileID: 11400000, guid: 7d2072e8a9c43f644b53f3d577866d93, type: 2}
+    ClipHash: 39016713
+  - Clip: {fileID: 11400000, guid: 6cb797519323b1d43b46c5a75d4d265f, type: 2}
+    ClipHash: 2009370737
+  - Clip: {fileID: 11400000, guid: 22604c0b7a4557b43b114463d8cfc0cd, type: 2}
+    ClipHash: 224313458
+--- !u!114 &5300418927642408526
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -147,10 +147,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 1658591910101349519}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b50ddfb6fa72ca4d8858273371d716b, type: 3}
+  m_Script: {fileID: 11500000, guid: 998f9e23d31575b4ca9c3723209f3f58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DebugAnimator: 0
+  StateMachineJson: {fileID: 4900000, guid: eebbef558b194044bbe0d5b23300e2e9, type: 3}
+  AllValidStates:
+  - {fileID: 11400000, guid: 7d2072e8a9c43f644b53f3d577866d93, type: 2}
+  - {fileID: 11400000, guid: 6cb797519323b1d43b46c5a75d4d265f, type: 2}
+  - {fileID: 11400000, guid: 22604c0b7a4557b43b114463d8cfc0cd, type: 2}
+  LoadAllValidAnimations: 0
+  DebugShowTransitions: 0
+  DebugShowState: 0
+  DebugShowTransitionEvents: 0
 --- !u!95 &1658591909939892066
 Animator:
   serializedVersion: 5
@@ -171,3 +179,4 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

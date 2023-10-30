@@ -28,7 +28,7 @@ public class EHDebugUI : MonoBehaviour
         DebugText = GetComponent<Text>();
         UpdateDebugMessageText();
     }
-
+    
     private void FixedUpdate()
     {
         for (int i = MessageNodes.Count - 1; i >= 0; --i)
@@ -67,7 +67,7 @@ public class EHDebugUI : MonoBehaviour
         {
             MessageString += MessageNodes[i].Message + '\n';
         }
-        MessageString += MessageNodes[MessageNodes.Count - 1].Message;
+        MessageString += MessageNodes[^1].Message;
         DebugText.text = MessageString;
     }
 

@@ -178,6 +178,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1081429555237270964}
   - component: {fileID: 7578411479827724092}
+  - component: {fileID: 990660995093850415}
   - component: {fileID: 4202108759488638239}
   - component: {fileID: 1081429555237270967}
   - component: {fileID: 1081429555237270965}
@@ -185,12 +186,11 @@ GameObject:
   - component: {fileID: 5874147849081322093}
   - component: {fileID: 5128253847418879992}
   - component: {fileID: 4332122987340665365}
-  - component: {fileID: 4629600454363217580}
-  - component: {fileID: 5275201716291962942}
   - component: {fileID: 5913226922918960416}
   - component: {fileID: 2102872708357629399}
   - component: {fileID: 2315231980627581270}
   - component: {fileID: 9043478325480004918}
+  - component: {fileID: 5275201716291962942}
   - component: {fileID: 7232029018920857911}
   m_Layer: 0
   m_Name: CharacterGawrGura
@@ -235,6 +235,48 @@ MonoBehaviour:
   GuraDodgeEffect: {fileID: 11400000, guid: c6cc979ea4629c44aa0946e7ebe90ff4, type: 2}
   GuraTridentHoldEffect: {fileID: 11400000, guid: 7e39a4659165ab1468444f537edf1153, type: 2}
   MaxDodgeRollSpeed: 18
+--- !u!114 &990660995093850415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081429555237270971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 998f9e23d31575b4ca9c3723209f3f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  StateMachineJson: {fileID: 4900000, guid: 113a555819b81f2438176e81319f148a, type: 3}
+  AllValidStates:
+  - {fileID: 11400000, guid: 1ab4340c8aa370b40a6aa2183c1bc24f, type: 2}
+  - {fileID: 11400000, guid: b0b6287a7e6cece46810b4f49caeb74c, type: 2}
+  - {fileID: 11400000, guid: c6c4e298f9facb34dabb644eb98beedb, type: 2}
+  - {fileID: 11400000, guid: 07a2c8350938873408e203bc4ea65cd9, type: 2}
+  - {fileID: 11400000, guid: 45b79fd967ef2164fbf064116bcfbd05, type: 2}
+  - {fileID: 11400000, guid: 4875bbcfae5c39a4dba28d0d4a73d0a9, type: 2}
+  - {fileID: 11400000, guid: e2cabda9fba52854da89a5feb2974ee5, type: 2}
+  - {fileID: 11400000, guid: 5b0ce830299f0eb41beedf42198c4632, type: 2}
+  - {fileID: 11400000, guid: 9b755ee6a6efbbb48aa7ca84047c1b69, type: 2}
+  - {fileID: 11400000, guid: bd9c9a335979d96449e46c87be107e2a, type: 2}
+  - {fileID: 11400000, guid: 934890e495dbb824baf83764d9aa7d96, type: 2}
+  - {fileID: 11400000, guid: ff6859236aeccb84eb45f88bf4e00618, type: 2}
+  - {fileID: 11400000, guid: 15af9388cd724a64dac7a03c90bda24a, type: 2}
+  - {fileID: 11400000, guid: 0fb2fc9a6cbf00842a67e473f1a9756d, type: 2}
+  - {fileID: 11400000, guid: f186bfb86c5cb8f44a4d5dbda8d20c45, type: 2}
+  - {fileID: 11400000, guid: f5758aa546d0f3b4595b29cd3d398d8f, type: 2}
+  - {fileID: 11400000, guid: 4a7a221cd69a17a4ebff61e339449587, type: 2}
+  - {fileID: 11400000, guid: 19584f5545ff96a43b212af6105fd055, type: 2}
+  - {fileID: 11400000, guid: 4ed1243b3c962134ab5a9be5f0011a5d, type: 2}
+  - {fileID: 11400000, guid: c792c8826df3c8c4fb994c157789992a, type: 2}
+  - {fileID: 11400000, guid: 15d2abc45786a0e43b4bec78ae701391, type: 2}
+  - {fileID: 11400000, guid: 77d0f74b0381d9a408e0569f06cebbb6, type: 2}
+  - {fileID: 11400000, guid: cff30b57c7757fa4687bfb8f4a016822, type: 2}
+  - {fileID: 11400000, guid: f181a97adc8be8443b5d53c67ab6895c, type: 2}
+  LoadAllValidAnimations: 0
+  DebugShowTransitions: 0
+  DebugShowState: 0
+  DebugShowTransitionEvents: 1
 --- !u!114 &4202108759488638239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -374,40 +416,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxHealth: 1
   AnimCanBlock: 0
---- !u!114 &4629600454363217580
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1081429555237270971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b50ddfb6fa72ca4d8858273371d716b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  DebugAnimator: 0
---- !u!95 &5275201716291962942
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1081429555237270971}
-  m_Enabled: 0
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b32cc64dd46038d4dba21d6b83ee18f9, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &5913226922918960416
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -476,6 +484,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f494b4ea94cdaef4bb8084cf30f955b5, type: 2}
   - {fileID: 11400000, guid: 8874cc783517f1e46a9cb7c523f1ee58, type: 2}
   - {fileID: 11400000, guid: 97e894732afc94746a82209ac9aa7978, type: 2}
+--- !u!95 &5275201716291962942
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081429555237270971}
+  m_Enabled: 0
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 79baec1721610be4095fd60ceef3486f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!82 &7232029018920857911
 AudioSource:
   m_ObjectHideFlags: 0

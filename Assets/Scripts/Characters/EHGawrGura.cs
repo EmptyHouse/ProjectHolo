@@ -1,5 +1,6 @@
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
 
@@ -17,12 +18,13 @@ public class EHGawrGura : EHPlayableCharacter
     {
         base.Awake();
         CharacterInputComponent.OnButtonInputPressed += OnButtonInputPressed;
+        SpriteComponent.shadowCastingMode = ShadowCastingMode.On;
     }
-    
+
     private void OnButtonInputPressed(EHBaseController.EButtonInput ButtonInput, bool PressedEvent)
     {
         if (!PressedEvent) return;
-        
+
         switch (ButtonInput)
         {
             case EHBaseController.EButtonInput.Special:
@@ -30,6 +32,7 @@ public class EHGawrGura : EHPlayableCharacter
                 {
                     GuraTrident.RedirectTrident();
                 }
+
                 return;
         }
     }

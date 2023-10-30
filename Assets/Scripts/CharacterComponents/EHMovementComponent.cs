@@ -199,7 +199,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             r_PlayerInput = new FVector2Int(r_PlayerInput.X, r_RawPlayerInput.Y);
             if (r_PlayerInput.Y > 0 && CanDoubleJump())
             {
-                AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(Anim_Jump, EHCharacterInputComponent.BufferedInputFrames);
+                AssociatedCharacter.CharacterAnimator.SetTrigger(Anim_Jump, EHCharacterInputComponent.BufferedInputFrames);
             }
         }
 
@@ -292,7 +292,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         public void AttemptDash(bool IsBackDash, int DashBuffer)
         {
             if (r_IsInAir && r_AirDashCount >= MaxAirDashes) return;
-            AssociatedCharacter.CharacterAnimator.StartTriggerBuffer(IsBackDash ? Anim_DashBackward : Anim_DashForward, DashBuffer);
+            AssociatedCharacter.CharacterAnimator.SetTrigger(IsBackDash ? Anim_DashBackward : Anim_DashForward, DashBuffer);
         }
 
         public void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)

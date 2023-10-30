@@ -1,0 +1,441 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using Newtonsoft.Json;
+using Unity.VisualScripting;
+using UnityEngine.InputSystem;
+
+public enum EPropertyType
+{
+    Bool,
+    Float,
+    Int,
+    Trigger,
+}
+
+public enum EDrawOrder
+{
+    Default             = 8, // Anything the default layer will be drawn under the main characters
+    TopCharacter        = 6, 
+    BottomCharacter     = 7,    
+}
+
+[Serializable]
+public class AnimProperty
+{
+    public string PropertyName;
+    public EPropertyType PropertyType;
+}
+
+public class AnimPropertyValue
+{
+    public string DebugPropertyName { get; set; }
+    public EPropertyType PropertyType { get; set; }
+    public bool BoolValue { get; set; }
+    public int IntValue { get; set; }
+    public float FloatValue { get; set; }
+}
+
+public class FBufferedInput
+{
+    public int PropertyId;
+    public int BufferedFrames;
+}
+
+public class EHStateMachine : EHActorComponent, ITickable
+{
+    [SerializeField] 
+    private TextAsset StateMachineJson;
+    [SerializeField]
+    private List<EHState> AllValidStates;
+    private Animator Anim;
+    private SpriteRenderer ActorSprite;
+    private EHState CurrentClip;
+    private int DefaultStateId;
+    
+    public EDrawOrder DrawOrder { get; private set; } = EDrawOrder.Default;
+
+    private Dictionary<int, EHState> InstanceStateMap = new Dictionary<int, EHState>();
+    private Dictionary<int, State> JsonStateMap = new Dictionary<int, State>();
+    private Dictionary<int, AnimPropertyValue> PropertyValues = new Dictionary<int, AnimPropertyValue>();
+    private List<FBufferedInput> BufferedInputs = new List<FBufferedInput>();
+
+    [SerializeField]
+    private bool LoadAllValidAnimations = false;
+
+    #region monobehaviour methods
+    protected override void Awake()
+    {
+        base.Awake();
+        Anim = GetComponent<Animator>();
+        ActorSprite = GetComponentInChildren<SpriteRenderer>();
+        Anim.enabled = false;
+        InitializeStateMachine();
+    }
+
+    private void OnValidate()
+    {
+        #if UNITY_EDITOR
+        if (LoadAllValidAnimations && StateMachineJson)
+        {
+            AllValidStates.Clear();
+            string StateMachineJsonPath = UnityEditor.AssetDatabase.GetAssetPath(StateMachineJson);
+            string DirectoryName = Path.GetDirectoryName(StateMachineJsonPath);
+            string[] AvailableStatePaths = UnityEditor.AssetDatabase.FindAssets("t:EHState", new [] { DirectoryName });
+            foreach (string StatePath in AvailableStatePaths)
+            {
+                AllValidStates.Add(UnityEditor.AssetDatabase.LoadAssetAtPath<EHState>(UnityEditor.AssetDatabase.GUIDToAssetPath(StatePath)));
+            }
+
+            LoadAllValidAnimations = false;
+        }
+        #endif
+    }
+
+    private void OnDestroy()
+    {
+        foreach (var State in InstanceStateMap)
+        {
+            Destroy(State.Value);
+        }
+    }
+
+    public void Tick()
+    {
+#if UNITY_EDITOR
+        ShowDebugAnimation();
+#endif
+        if (ActorDeltaTime <= 0) return;
+        EvaluateTransitionState();
+        CurrentClip.TickState(out int AnimationHash, out float AnimationTime);
+        Anim.Play(AnimationHash, 0, AnimationTime);
+        Anim.Update(0);
+        UpdateBufferedInputs();
+    }
+    #endregion monobehaviour methods
+
+    private void UpdateBufferedInputs()
+    {
+        if (BufferedInputs.Count == 0) return;
+        for (int i = BufferedInputs.Count - 1; i >= 0; --i)
+        {
+            BufferedInputs[i].BufferedFrames--;
+            if (BufferedInputs[i].BufferedFrames <= 0)
+            {
+                CancelBufferedInput(i);
+            }
+        }
+    }
+
+    public void CancelBufferedInput(int BufferIndex)
+    {
+        ResetTrigger(BufferedInputs[BufferIndex].PropertyId);
+        BufferedInputs.RemoveAt(BufferIndex);
+    }
+    
+    private void EvaluateTransitionState()
+    {
+        int NextStateId = CurrentClip.EvaluateExitState();
+        if (NextStateId != 0)
+        {
+            SetState(NextStateId);
+        }
+    }
+
+    private void InitializeStateMachine()
+    {
+        if (StateMachineJson == null)
+        {
+            Debug.LogWarning("There is no StateMachine Json Attached....");
+            return;
+        }
+        StateMachine stateMachine = JsonConvert.DeserializeObject<StateMachine>(StateMachineJson.text);
+        DefaultStateId = Animator.StringToHash(stateMachine.DefaultState);
+        if (stateMachine.AnimProperties != null)
+        {
+            foreach (AnimProperty Property in stateMachine.AnimProperties)
+            {
+                int PropertyHash = Animator.StringToHash(Property.PropertyName);
+                if (PropertyValues.ContainsKey(PropertyHash))
+                {
+                    Debug.LogWarning("InitializeStateMachine - Duplicate Value Detected: " + Property.PropertyName);
+                    continue;
+                }
+                PropertyValues.Add(Animator.StringToHash(Property.PropertyName), new AnimPropertyValue()
+                {
+                    DebugPropertyName = Property.PropertyName,
+                    PropertyType = Property.PropertyType
+                });
+            }
+        }
+
+        if (stateMachine.States != null)
+        {
+            foreach (State state in stateMachine.States)
+            {
+                int StateId = Animator.StringToHash(state.StateName);
+                if (JsonStateMap.ContainsKey(StateId))
+                {
+                    Debug.LogWarning("InitializeStateMachine - Duplicate State Detected: " + state.StateName);
+                    continue;
+                }
+                JsonStateMap.Add(StateId, state);
+            }
+        }
+
+        if (stateMachine.Transitions != null)
+        {
+            foreach (State state in stateMachine.Transitions)
+            {
+                int StateId = Animator.StringToHash(state.StateName);
+                if (JsonStateMap.ContainsKey(StateId))
+                {
+                    Debug.LogWarning("InitializeStateMachine - Duplicate State Detected: " + state.StateName);
+                    continue;
+                }
+
+                JsonStateMap.Add(StateId, state);
+                EHStateTransition StateTransition = ScriptableObject.CreateInstance<EHStateTransition>();
+                StateTransition.InitializeState(this, state);
+                InstanceStateMap.Add(StateId, StateTransition);
+            }
+        }
+        
+        if (AllValidStates.Count <= 0)
+        {
+            Debug.LogWarning("No Valid States setup");
+            return;
+        }
+        foreach (EHState State in AllValidStates)
+        {
+            if (!JsonStateMap.ContainsKey(State.StateId))
+            {
+                Debug.LogWarning("No Associated State Found: " + State.name);
+                continue;
+            }
+            EHState StateInstance = Instantiate(State);
+            StateInstance.InitializeState(this, JsonStateMap[State.StateId]);
+            InstanceStateMap.Add(State.StateId, StateInstance);
+        }
+
+        SetState(DefaultStateId);
+    }
+
+    private void SetState(int NewStateId)
+    {
+        if (NewStateId == 0)
+        {
+            Debug.LogWarning("Attempting to Set an invalid state id: " + NewStateId);
+            return;
+        }
+        EHState NewState = InstanceStateMap[NewStateId];
+        if (!NewState) return;
+        CurrentClip?.OnStateExit();
+#if UNITY_EDITOR
+        if (DebugShowTransitionEvents && CurrentClip)
+        {
+            EHDebugUI.Instance.PrintMessage("Exiting State: " + CurrentClip.name, 1f);
+        }
+#endif
+        CurrentClip = InstanceStateMap[NewStateId];
+        CurrentClip.OnStateEnter();
+        if (CurrentClip.StateType == EStateType.StateTransition)
+        {
+            EvaluateTransitionState();
+        }
+#if UNITY_EDITOR
+        if (DebugShowTransitionEvents)
+        {
+            EHDebugUI.Instance.PrintMessage("Entering State: " + CurrentClip.name);
+        }
+#endif
+    }
+
+    // Resets the state machine to the default state
+    public void ResetToDefault()
+    {
+        SetState(DefaultStateId);
+    }
+
+    public AnimPropertyValue GetAnimProperty(int PropertyId)
+    {
+        return PropertyValues[PropertyId];
+    }
+
+    public void PlayState(string StateName)
+    {
+        PlayState(Animator.StringToHash(StateName));
+    }
+
+    public void PlayState(int StateHash)
+    {
+        SetState(StateHash);
+    }
+
+    public int GetCurrentAnimationId()
+    {
+        if (CurrentClip)
+            return CurrentClip.StateId;
+        return 0;
+    }
+
+    public void SetDrawOrder(EDrawOrder DrawOrder)
+    {
+        this.DrawOrder = DrawOrder;
+        ActorSprite.gameObject.layer = (int)DrawOrder;
+    }
+
+    public void GetCurrentAnimationStateInfo(out AnimatorStateInfo StateInfo)
+    {
+        StateInfo = Anim.GetCurrentAnimatorStateInfo(0);
+    }
+
+    public MonoBehaviour BaseBehaviour => this;
+    
+    #region debugging
+    [Header("Debug")]
+    [SerializeField]
+    private bool DebugShowTransitions; // Prints all possible transitions for this state
+    
+    [SerializeField]
+    private bool DebugShowState; // Prints data about the current animation state
+
+    [SerializeField] 
+    private bool DebugShowTransitionEvents; // Prints when a transition even occurs
+
+    private void ShowDebugAnimation()
+    {
+        if (!DebugShowState) return;
+        
+        EHDebugUI.Instance.PrintMessage(CurrentClip.DebugString());
+        // if (!DebugShowTransitions) return;
+        // EHDebugUI.Instance.PrintMessage();
+    }
+    #endregion debugging
+
+    #region anim properties
+
+    public void SetFloat(int PropertyId, float Value)
+    {
+        if (!PropertyValues.ContainsKey(PropertyId))
+        {
+            Debug.LogWarning("Could not find Property Id: " + PropertyId);
+            return;
+        }
+        PropertyValues[PropertyId].FloatValue = Value;
+    }
+
+    public float GetFloat(int PropertyId)
+    {
+        return PropertyValues[PropertyId].FloatValue;
+    }
+
+    public void SetInteger(int PropertyId, int Value)
+    {
+        if (!PropertyValues.ContainsKey(PropertyId))
+        {
+            Debug.LogWarning("Could not find Property ID: " + PropertyId);
+            return;
+        }
+        PropertyValues[PropertyId].IntValue = Value;
+    }
+
+    public int GetInteger(int PropertyId)
+    {
+        return PropertyValues[PropertyId].IntValue;
+    }
+
+    public void SetTrigger(int PropertyId, int BufferedFrames = -1)
+    {
+        SetBool(PropertyId, true);
+        
+        if (BufferedFrames > 0)
+        {
+            for (int i = 0; i < BufferedInputs.Count; ++i)
+            {
+                if (BufferedInputs[i].PropertyId == PropertyId)
+                {
+                    BufferedInputs[i].BufferedFrames = BufferedFrames;
+                    return;
+                }
+            }
+        }
+        BufferedInputs.Add(new FBufferedInput()
+        {
+            PropertyId = PropertyId,
+            BufferedFrames = BufferedFrames,
+        });
+    }
+
+    public void ResetTrigger(int PropertyId)
+    {
+        SetBool(PropertyId, false);
+    }
+
+    public bool GetTrigger(int PropertyId)
+    {
+        return GetBool(PropertyId);
+    }
+
+    public void SetBool(int PropertyId, bool Value)
+    {
+        if (!PropertyValues.ContainsKey(PropertyId))
+        {
+            Debug.LogWarning("Could not find Property ID: " + PropertyId);
+            return;
+        }
+        PropertyValues[PropertyId].BoolValue = Value;
+    }
+
+    public bool GetBool(int PropertyId)
+    {
+        return PropertyValues[PropertyId].BoolValue;
+    }
+    #endregion anim properties
+}
+
+#region json state machine
+
+public enum EConditionType
+{
+    Equal,
+    NotEqual,
+    Greater,
+    Lesser,
+}
+
+[Serializable]
+public class Condition
+{
+    public string PropertyName { get; set; }
+    public EConditionType ConditionType { get; set; }
+    public float Value { get; set; }
+}
+
+[Serializable]
+public class Transition
+{
+    public string StateName { get; set; }
+    public bool HasExitTime { get; set; }
+    public int ExitClipIndex { get; set; } = -1;
+    public Condition[] Conditions { get; set; } = Array.Empty<Condition>();
+}
+
+[Serializable]
+public class State
+{
+    public string StateName { get; set; }
+    public Transition[] Transitions { get; set; }
+}
+
+[Serializable]
+public class StateMachine
+{
+    public AnimProperty[] AnimProperties { get; set; }
+    public string DefaultState { get; set; }
+    public State AnyState { get; set; }
+    public State[] States { get; set; }
+    public State[] Transitions { get; set; }
+}
+#endregion
