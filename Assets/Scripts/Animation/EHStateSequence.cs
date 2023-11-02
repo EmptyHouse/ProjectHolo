@@ -6,7 +6,7 @@ using UnityEngine;
 public class EHStateSequence : EHState
 {
     [SerializeField] 
-    private int RepeatingClipIndex;
+    protected int RepeatingClipIndex;
 
     protected override void CheckMoveToNextClip()
     {

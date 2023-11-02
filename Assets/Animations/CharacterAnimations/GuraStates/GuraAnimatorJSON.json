@@ -132,6 +132,11 @@
         {
             "PropertyName" : "AttackType",
             "PropertyType" : "Int"
+        },
+        {
+            "_comment" :"-----------------------------------Gura Parameters------------------------------------------------",
+            "PropertyName" : "CanHoldTrident",
+            "PropertyType" : "Bool"
         }
     ],
     "AnyState" :
@@ -705,6 +710,74 @@
             ]
         },
         {
+            "StateName" : "Gura_SAtkSpecialHold",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_SAtkSpecialThrow",
+                    "HasExitTime" : true,
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "Special",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkSpecialThrow",
+                    "HasExitTime" : true,
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "CanHoldTrident",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_SAtkSpecialThrowCenter",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Gura_SAtkSpecialThrowEnd",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_SAtkSpecialThrowUp",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_SAtkSpecialThrowEnd",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_SAtkSpecialThrowDown",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_SAtkSpecialThrowEnd",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_SAtkSpecialThrowEnd",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Gura_SIdle",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "_comment" : "-----------------------------------Air Attack States------------------------------------------------",
             "StateName" : "Gura_AAtkLight",
             "Transitions" : 
@@ -762,6 +835,74 @@
                             "Value" : 0
                         }
                     ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_AAtkSpecialHold",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_AAtkSpecialThrow",
+                    "HasExitTime" : true,
+                    "Conditions" :  
+                    [
+                        {
+                            "PropertyName" : "Special",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_AAtkSpecialThrow",
+                    "HasExitTime" : true,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "CanHoldTrident",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_AAtkSpecialThrowCenter",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_AAtkSpecialThrowEnd",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_AAtkSpecialThrowUp",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_AAtkSpecialThrowEnd",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_AAtkSpecialThrowDown",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_AAtkSpecialThrowEnd",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_AAtkSpecialThrowEnd",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_AFalling",
+                    "HasExitTime" : true
                 }
             ]
         },
@@ -848,6 +989,18 @@
                             "PropertyName" : "HeavyPress"
                         }
                     ]
+                },
+                {
+                    "StateName" : "Gura_SAtkSpecialHold",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkLight"
                 }
             ]
         },
@@ -881,6 +1034,18 @@
                             "PropertyName" : "HeavyPress"
                         }
                     ]
+                },
+                {
+                    "StateName" : "Gura_AAtkSpecialHold",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_AAtkLight"
                 }
             ]
         },
@@ -912,6 +1077,96 @@
                     [
                         {
                             "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkSpecialHold",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_CAtkLight"
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_SAtkSpecialThrow",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_SAtkSpecialThrowCenter",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Equal",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkSpecialThrowUp",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Greater",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkSpecialThrowDown",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Lesser",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_AAtkSpecialThrow",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_AAtkSpecialThrowCenter",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Equal",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_AAtkSpecialThrowUp",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Greater",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_AAtkSpecialThrowDown",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Lesser",
+                            "Value" : 0
                         }
                     ]
                 }

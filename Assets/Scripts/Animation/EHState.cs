@@ -215,9 +215,14 @@ public class EHState : ScriptableObject
     public virtual void TickState(out int AnimationHash, out float AnimationTime)
     {
         CheckMoveToNextClip();
-        AnimationHash = ClipHashIds[CurrentIndex];
+        AnimationHash = GetCurrentClipId();
         AnimationTime = GetNormalizedTime();
         ++CurrentTime;
+    }
+
+    protected virtual int GetCurrentClipId()
+    {
+        return ClipHashIds[CurrentIndex];
     }
 
     protected virtual void CheckMoveToNextClip()
