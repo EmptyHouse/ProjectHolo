@@ -12,5 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9dd99338ca3b3f429b42fdf49541c64, type: 3}
   m_Name: Gura_CAtkHeavy
   m_EditorClassIdentifier: 
-  Clips:
-  - {fileID: 7400000, guid: 17cc28dd4fb587f449cd795f04835b78, type: 2}
+  ClipDataList:
+  - Clips:
+    - {fileID: 7400000, guid: 17cc28dd4fb587f449cd795f04835b78, type: 2}
+    PropertyOffset: 
+    ExitTransitions: []
+    AlternatingClipType: 0

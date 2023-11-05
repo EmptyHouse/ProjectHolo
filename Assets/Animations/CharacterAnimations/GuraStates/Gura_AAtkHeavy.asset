@@ -14,3 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Clips:
   - {fileID: 7400000, guid: 17d10769f0d6c2643808f5d82d821c22, type: 2}
+  ClipDataList:
+  - Clips:
+    - {fileID: 7400000, guid: 17d10769f0d6c2643808f5d82d821c22, type: 2}
+    PropertyOffset: 
+    ExitTransitions: []
+    AlternatingClipType: 0

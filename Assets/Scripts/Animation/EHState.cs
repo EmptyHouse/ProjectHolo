@@ -5,6 +5,11 @@ using UnityEngine;
 
 public class EHBoolTransitionCondition : EHTransitionCondition
 {
+    public EHBoolTransitionCondition(Condition condition) : base(condition)
+    {
+        
+    }
+    
     public override bool EvaluateCondition(AnimPropertyValue PropertyValue)
     {
         return (Value != 0) == PropertyValue.BoolValue;
@@ -13,6 +18,11 @@ public class EHBoolTransitionCondition : EHTransitionCondition
 
 public class EHTriggerTransitionCondition : EHTransitionCondition
 {
+    public EHTriggerTransitionCondition(Condition condition) : base(condition)
+    {
+        
+    }
+    
     public override bool EvaluateCondition(AnimPropertyValue PropertyValue)
     {
         return PropertyValue.BoolValue;
@@ -21,6 +31,11 @@ public class EHTriggerTransitionCondition : EHTransitionCondition
 
 public class EHFloatTransitionCondition : EHTransitionCondition
 {
+    public EHFloatTransitionCondition(Condition condition) : base(condition)
+    {
+    
+    }
+    
     public override bool EvaluateCondition(AnimPropertyValue PropertyValue)
     {
         switch (ConditionType)
@@ -35,6 +50,11 @@ public class EHFloatTransitionCondition : EHTransitionCondition
 
 public class EHIntTransitionCondition : EHTransitionCondition
 {
+    public EHIntTransitionCondition(Condition condition) : base(condition)
+    {
+        
+    }
+    
     public override bool EvaluateCondition(AnimPropertyValue PropertyValue)
     {
         switch (ConditionType)
@@ -51,29 +71,40 @@ public class EHIntTransitionCondition : EHTransitionCondition
 
 public class EHTransitionCondition
 {
-    public int PropertyId { get; set; }
-    public EConditionType ConditionType { get; set; }
-    public int Value { get; set; }
-    public float FloatValue { get; set; }
+    public int PropertyId { get; }
+    public EConditionType ConditionType { get; }
+    public int Value { get; }
+    public float FloatValue { get; }
 
+    public EHTransitionCondition(Condition condition)
+    {
+        PropertyId = Animator.StringToHash(condition.PropertyName);
+        ConditionType = condition.ConditionType;
+        Value = Mathf.RoundToInt(condition.Value);
+        FloatValue = condition.Value;
+    }
+    
     public virtual bool EvaluateCondition(AnimPropertyValue PropertyValue)
     {
         Debug.LogWarning($"ConditionType: { PropertyValue.PropertyType } is not supported");
         return false;
     }
 
-    public static EHTransitionCondition CreateTransitionCondition(EPropertyType PropertyType)
+    public static EHTransitionCondition CreateTransitionCondition(EHStateMachine StateMachine, Condition condition)
     {
+        int PropertyId = Animator.StringToHash(condition.PropertyName);
+        EPropertyType PropertyType = StateMachine.GetAnimProperty(PropertyId).PropertyType;
+        
         switch (PropertyType)
         {
             case EPropertyType.Trigger:
-                return new EHTriggerTransitionCondition();
+                return new EHTriggerTransitionCondition(condition);
             case EPropertyType.Bool:
-                return new EHBoolTransitionCondition();
+                return new EHBoolTransitionCondition(condition);
             case EPropertyType.Int:
-                return new EHIntTransitionCondition();
+                return new EHIntTransitionCondition(condition);
             case EPropertyType.Float:
-                return new EHFloatTransitionCondition();
+                return new EHFloatTransitionCondition(condition);
         }
         Debug.LogWarning("CreateTransitionCondition - Invalid Parameter Type: " + PropertyType);
         return null;
@@ -89,7 +120,23 @@ public class EHTransition
     public bool HasExitTime;
     public List<EHTransitionCondition> Conditions = new List<EHTransitionCondition>();
 
-    public bool EvaluateTransition(EHStateMachine StateMachine, EHState State)
+    public EHTransition(Transition transition, EHStateMachine StateMachine)
+    {
+        DebugName = transition.StateName;
+        StateId = Animator.StringToHash(transition.StateName);
+        ExitClipIndex = transition.ExitClipIndex;
+        HasExitTime = transition.HasExitTime;
+        if (transition.Conditions == null) return;
+        
+        foreach (Condition condition in transition.Conditions)
+        {
+            EHTransitionCondition Condition =
+                EHTransitionCondition.CreateTransitionCondition(StateMachine, condition);
+            Conditions.Add(Condition);
+        }
+    }
+
+    public bool EvaluateExitConditions(EHStateMachine StateMachine)
     {
         foreach (EHTransitionCondition Condition in Conditions)
         {
@@ -99,15 +146,11 @@ public class EHTransition
                 return false;
             }
         }
-        if (ExitClipIndex > 0 && State.GetCurrentIndex() != ExitClipIndex)
-        {
-            return false;
-        }
-        if (HasExitTime && !State.IsEndOfState())
-        {
-            return false;
-        }
+        return true;
+    }
 
+    public void ResetTriggerVariables(EHStateMachine StateMachine)
+    {
         foreach (EHTransitionCondition Condition in Conditions)
         {
             if (StateMachine.GetAnimProperty(Condition.PropertyId).PropertyType == EPropertyType.Trigger)
@@ -115,7 +158,11 @@ public class EHTransition
                 StateMachine.ResetTrigger(Condition.PropertyId);
             }
         }
-        return true;
+    }
+
+    public override string ToString()
+    {
+        return $"Exit State: {DebugName} | HasExitTime: {HasExitTime}";
     }
 }
 
@@ -129,30 +176,21 @@ public enum EStateType
 public class EHState : ScriptableObject
 {
     [SerializeField]
-    protected AnimationClip[] Clips;
-    protected int[] ClipHashIds;
-    protected int[] ClipTimes;
-    protected int CurrentIndex;
+    protected EHClipData[] ClipDataList;
+    protected int CurrentIndex = -1;
     private List<EHTransition> Transitions = new List<EHTransition>();
 
     // The current frame of our animation
     protected int CurrentTime;
-    public EStateType StateType { get; protected set; }= EStateType.DefaultState;
+    public EStateType StateType { get; protected set; } = EStateType.DefaultState;
     public int StateId { get; private set; }
     protected EHStateMachine StateMachine { get; private set; }
     
 
     protected virtual void Awake()
     {
-        if (Clips == null || Clips.Length <= 0) return;
         DebugStringName = name;
-        ClipTimes = new int[Clips.Length];
-        ClipHashIds = new int[Clips.Length];
-        for (int i = 0; i < Clips.Length; ++i)
-        {
-            ClipHashIds[i] = Animator.StringToHash(Clips[i].name);
-            ClipTimes[i] = Mathf.RoundToInt(Clips[i].length / EHTime.FixedDeltaTime);
-        }
+        
     }
 
     protected void OnValidate()
@@ -167,32 +205,19 @@ public class EHState : ScriptableObject
     public void InitializeState(EHStateMachine StateMachine, State StateData)
     {
         this.StateMachine = StateMachine;
+        if (ClipDataList != null)
+        {
+            foreach (EHClipData ClipData in ClipDataList)
+            {
+                ClipData.InitializeClipData(StateMachine);
+            }
+        }
+        
         if (StateData.Transitions != null)
         {
             foreach (Transition Transition in StateData.Transitions)
             {
-                EHTransition NewTransition = new EHTransition()
-                {
-                    DebugName = Transition.StateName,
-                    StateId = Animator.StringToHash(Transition.StateName),
-                    ExitClipIndex = Transition.ExitClipIndex,
-                    HasExitTime = Transition.HasExitTime,
-                };
-                if (Transition.Conditions != null)
-                {
-                    foreach (Condition condition in Transition.Conditions)
-                    {
-                        int PropertyId = Animator.StringToHash(condition.PropertyName);
-                        AnimPropertyValue animProperty = StateMachine.GetAnimProperty(PropertyId);
-                        EHTransitionCondition Condition =
-                            EHTransitionCondition.CreateTransitionCondition(animProperty.PropertyType);
-                        Condition.PropertyId = PropertyId;
-                        Condition.ConditionType = condition.ConditionType;
-                        Condition.Value = Mathf.RoundToInt(condition.Value);
-                        Condition.FloatValue = condition.Value;
-                        NewTransition.Conditions.Add(Condition);
-                    }
-                }
+                EHTransition NewTransition = new EHTransition(Transition, StateMachine);
                 Transitions.Add(NewTransition);
             }
         }
@@ -203,8 +228,21 @@ public class EHState : ScriptableObject
     /// </summary>
     public virtual void OnStateEnter()
     {
-        CurrentIndex = 0;
-        CurrentTime = 0;
+        SetClipIndex(0);
+    }
+
+    private void SetClipIndex(int ClipIndex)
+    {
+        if (CurrentIndex == ClipIndex) return;
+        if (CurrentIndex >= 0 && ClipDataList != null)
+        {
+            ClipDataList[CurrentIndex].OnClipEnd();
+        }
+        CurrentIndex = ClipIndex;
+        if (CurrentIndex >= 0)
+        {
+            ClipDataList[CurrentIndex].OnClipBegin();
+        }
     }
 
     /// <summary>
@@ -212,29 +250,18 @@ public class EHState : ScriptableObject
     /// </summary>
     /// <param name="AnimationHash"></param>
     /// <param name="AnimationTime"></param>
-    public virtual void TickState(out int AnimationHash, out float AnimationTime)
+    public void TickState(out int AnimationHash, out float AnimationTime)
     {
         CheckMoveToNextClip();
-        AnimationHash = GetCurrentClipId();
-        AnimationTime = GetNormalizedTime();
-        ++CurrentTime;
-    }
-
-    protected virtual int GetCurrentClipId()
-    {
-        return ClipHashIds[CurrentIndex];
+        ClipDataList[CurrentIndex].GetClipData(out AnimationHash, out AnimationTime);
+        ClipDataList[CurrentIndex].TickClipTime();
     }
 
     protected virtual void CheckMoveToNextClip()
     {
-        if (CurrentTime == ClipTimes[CurrentIndex])
+        if (ClipDataList[CurrentIndex].IsEndOfClip())
         {
-            int OldIndex = CurrentIndex;
-            CurrentIndex = (CurrentIndex + 1) % Clips.Length;
-            if (OldIndex != CurrentIndex)
-            {
-                CurrentTime = 0;
-            }
+            SetClipIndex(CurrentIndex + 1);
         }
     }
 
@@ -243,7 +270,7 @@ public class EHState : ScriptableObject
     /// </summary>
     public virtual void OnStateExit()
     {
-        
+        SetClipIndex(-1);
     }
 
     public int GetCurrentIndex()
@@ -253,12 +280,7 @@ public class EHState : ScriptableObject
 
     public virtual bool IsEndOfState()
     {
-        return CurrentTime >= ClipTimes[CurrentIndex] && (CurrentIndex >= Clips.Length - 1);
-    }
-
-    protected virtual float GetNormalizedTime()
-    {
-        return (float)CurrentTime / ClipTimes[CurrentIndex];
+        return (CurrentIndex >= ClipDataList.Length - 1) && ClipDataList[CurrentIndex].IsEndOfClip();
     }
 
     public virtual int EvaluateExitState()
@@ -272,12 +294,22 @@ public class EHState : ScriptableObject
     {
         foreach (EHTransition Transition in Transitions)
         {
-            if (Transition.EvaluateTransition(StateMachine, this))
+            if (Transition.EvaluateExitConditions(StateMachine))
             {
+                if (Transition.ExitClipIndex >= 0 && GetCurrentIndex() != Transition.ExitClipIndex)
+                {
+                    continue;
+                }
+
+                if (Transition.HasExitTime && !IsEndOfState())
+                {
+                    continue;
+                }
+
+                Transition.ResetTriggerVariables(StateMachine);
                 return Transition;
             }
         }
-
         return null;
     }
 
@@ -286,7 +318,8 @@ public class EHState : ScriptableObject
 
     public virtual string DebugString()
     {
-        string DebugString = $"State Name: {DebugStringName}\nState Hash: {ClipHashIds[CurrentIndex]}\nState Time: {GetNormalizedTime():0.000}";
+        
+        string DebugString = $"State Name: {DebugStringName}\nState Hash: {0}\nState Time: {0:0.000}";
         return DebugString;
     }
     #endregion

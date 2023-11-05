@@ -12,5 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
   m_Name: Gura_CCrouch
   m_EditorClassIdentifier: 
-  Clips:
-  - {fileID: 7400000, guid: 149531e2bf12b934e84a964eefab8606, type: 2}
+  ClipDataList:
+  - Clips:
+    - {fileID: 7400000, guid: 149531e2bf12b934e84a964eefab8606, type: 2}
+    PropertyOffset: 
+    ExitTransitions: []
+    AlternatingClipType: 0

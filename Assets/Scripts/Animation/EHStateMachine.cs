@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using Newtonsoft.Json;
+using UnityEngine.Events;
 using Unity.VisualScripting;
 using UnityEngine.InputSystem;
 
@@ -45,6 +46,7 @@ public class FBufferedInput
 
 public class EHStateMachine : EHActorComponent, ITickable
 {
+    public UnityAction<int, int> OnIntValueChangedDel;
     [SerializeField] 
     private TextAsset StateMachineJson;
     [SerializeField]
@@ -239,10 +241,13 @@ public class EHStateMachine : EHActorComponent, ITickable
         }
 #endif
         CurrentClip = InstanceStateMap[NewStateId];
-        CurrentClip.OnStateEnter();
         if (CurrentClip.StateType == EStateType.StateTransition)
         {
             EvaluateTransitionState();
+        }
+        else
+        {
+            CurrentClip.OnStateEnter();
         }
 #if UNITY_EDITOR
         if (DebugShowTransitionEvents)
@@ -339,6 +344,7 @@ public class EHStateMachine : EHActorComponent, ITickable
             return;
         }
         PropertyValues[PropertyId].IntValue = Value;
+        OnIntValueChangedDel?.Invoke(PropertyId, Value);
     }
 
     public int GetInteger(int PropertyId)
@@ -408,18 +414,18 @@ public enum EConditionType
 [Serializable]
 public class Condition
 {
-    public string PropertyName { get; set; }
-    public EConditionType ConditionType { get; set; }
-    public float Value { get; set; }
+    public string PropertyName;
+    public EConditionType ConditionType;
+    public float Value;
 }
 
 [Serializable]
 public class Transition
 {
-    public string StateName { get; set; }
-    public bool HasExitTime { get; set; }
-    public int ExitClipIndex { get; set; } = -1;
-    public Condition[] Conditions { get; set; } = Array.Empty<Condition>();
+    public string StateName;
+    public bool HasExitTime;
+    public int ExitClipIndex = -1;
+    public Condition[] Conditions = Array.Empty<Condition>();
 }
 
 [Serializable]

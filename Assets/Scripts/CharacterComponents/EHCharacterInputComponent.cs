@@ -45,7 +45,9 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
     #region const directional inputs
     private readonly EDirectionalInput[] Input_DoubleF = { EDirectionalInput.Neutral, EDirectionalInput.Forward, EDirectionalInput.Neutral, EDirectionalInput.Forward };
+    private readonly EDirectionalInput[] Input_DoubleFAlt = {EDirectionalInput.Neutral, EDirectionalInput.UpForward, EDirectionalInput.Neutral, EDirectionalInput.Forward};
     private readonly EDirectionalInput[] Input_DoubleB = { EDirectionalInput.Neutral, EDirectionalInput.Back, EDirectionalInput.Neutral, EDirectionalInput.Back };
+    private readonly EDirectionalInput[] Input_DoubleBAlt = {EDirectionalInput.Neutral, EDirectionalInput.UpBack, EDirectionalInput.Neutral, EDirectionalInput.Back};
     private readonly EDirectionalInput[] Input_DoubleD = { EDirectionalInput.Neutral, EDirectionalInput.Down, EDirectionalInput.Neutral, EDirectionalInput.Down };
     private readonly EDirectionalInput[] Input_QCF = { EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward };
     private readonly EDirectionalInput[] Input_QCB = { EDirectionalInput.Down, EDirectionalInput.DownBack, EDirectionalInput.Back };
@@ -282,7 +284,9 @@ public class EHCharacterInputComponent : EHCharacterComponent
         DirectionalInputTree.AddDirectionalCommand(QuarterCircleForwardEvent, Input_QCF);
         DirectionalInputTree.AddDirectionalCommand(QuarterCircleBackEvent, Input_QCB);
         DirectionalInputTree.AddDirectionalCommand(DoubleForwardEvent, Input_DoubleF);
+        DirectionalInputTree.AddDirectionalCommand(DoubleForwardEvent, Input_DoubleFAlt);
         DirectionalInputTree.AddDirectionalCommand(DoubleBackEvent, Input_DoubleB);
+        DirectionalInputTree.AddDirectionalCommand(DoubleBackEvent, Input_DoubleBAlt);
         DirectionalInputTree.AddDirectionalCommand(DoubleDownEvent, Input_DoubleD);
     }
     

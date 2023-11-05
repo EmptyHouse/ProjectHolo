@@ -7,14 +7,31 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b65d86b5e62ce244abda72e0df85c81a, type: 3}
+  m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
   m_Name: Gura_SDashF
   m_EditorClassIdentifier: 
-  MainClip: {fileID: 7400000, guid: 91726fbfbd94565438673adb98f929f0, type: 2}
-  Clips:
-  - {fileID: 7400000, guid: dc2af59ee1f80ce489a2bc2204b0f38a, type: 2}
-  - {fileID: 7400000, guid: 91726fbfbd94565438673adb98f929f0, type: 2}
-  - {fileID: 7400000, guid: e91af2e36d487e94586142cc99aea0dc, type: 2}
-  RepeatingClipIndex: 1
+  ClipDataList:
+  - Clips:
+    - {fileID: 7400000, guid: dc2af59ee1f80ce489a2bc2204b0f38a, type: 2}
+    PropertyOffset: 
+    ExitTransitions: []
+    AlternatingClipType: 0
+  - Clips:
+    - {fileID: 7400000, guid: 91726fbfbd94565438673adb98f929f0, type: 2}
+    PropertyOffset: 
+    ExitTransitions:
+    - StateName: 
+      HasExitTime: 0
+      ExitClipIndex: 0
+      Conditions:
+      - PropertyName: HInput
+        ConditionType: 3
+        Value: 1
+    AlternatingClipType: 0
+  - Clips:
+    - {fileID: 7400000, guid: e91af2e36d487e94586142cc99aea0dc, type: 2}
+    PropertyOffset: 
+    ExitTransitions: []
+    AlternatingClipType: 0

@@ -24,24 +24,24 @@ public class EHStateSequence : EHState
         return true;
     }
 
-    public override int EvaluateExitState()
-    {
-        EHTransition NextTransition = EvaluateExitTransition();
-        if (NextTransition == null)
-        {
-            return 0;
-        }
-
-        if (!NextTransition.HasExitTime) return NextTransition.StateId;
-        
-        if (CurrentIndex == RepeatingClipIndex)
-        {
-            CurrentIndex++;
-            CurrentTime = 0;
-        }
-
-        if (CurrentIndex >= Clips.Length) return NextTransition.StateId;
-        if (CurrentIndex == Clips.Length - 1 && CurrentTime >= ClipTimes[CurrentIndex]) return NextTransition.StateId;
-        return 0 ;
-    }
+    // public override int EvaluateExitState()
+    // {
+    //     EHTransition NextTransition = EvaluateExitTransition();
+    //     if (NextTransition == null)
+    //     {
+    //         return 0;
+    //     }
+    //
+    //     if (!NextTransition.HasExitTime) return NextTransition.StateId;
+    //     
+    //     if (CurrentIndex == RepeatingClipIndex)
+    //     {
+    //         CurrentIndex++;
+    //         CurrentTime = 0;
+    //     }
+    //
+    //     if (CurrentIndex >= Clips.Length) return NextTransition.StateId;
+    //     if (CurrentIndex == Clips.Length - 1 && CurrentTime >= ClipTimes[CurrentIndex]) return NextTransition.StateId;
+    //     return 0 ;
+    // }
 }

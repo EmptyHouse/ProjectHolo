@@ -12,5 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
   m_Name: Gura_AJump
   m_EditorClassIdentifier: 
-  Clips:
-  - {fileID: 7400000, guid: d5534d782dd0eea4b8498527ee60fe4f, type: 2}
+  ClipDataList:
+  - Clips:
+    - {fileID: 7400000, guid: d5534d782dd0eea4b8498527ee60fe4f, type: 2}
+    PropertyOffset: 
+    ExitTransitions: []
+    AlternatingClipType: 0
