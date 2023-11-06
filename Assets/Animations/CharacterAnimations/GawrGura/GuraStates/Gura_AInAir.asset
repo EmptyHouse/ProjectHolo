@@ -10,11 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
-  m_Name: Gura_ARising
+  m_Name: Gura_AInAir
   m_EditorClassIdentifier: 
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: 7b3b5664cfc9cb940b26afbb5d729f43, type: 2}
     PropertyOffset: 
-    ExitTransitions: []
     AlternatingClipType: 0
+    ExitTransitions:
+    - StateName: 
+      HasExitTime: 0
+      ExitClipIndex: 0
+      Conditions:
+      - PropertyName: VVelocity
+        ConditionType: 3
+        Value: 0
+  - Clips:
+    - {fileID: 7400000, guid: 064cdc8006a0eb743b2b2ac9347f056a, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []
+  - Clips:
+    - {fileID: 7400000, guid: 56d97c34ef0a6c947a37d76eb0c03b89, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []

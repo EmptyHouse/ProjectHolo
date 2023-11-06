@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
+  m_Name: Gura_SGrabbedByGura
+  m_EditorClassIdentifier: 
+  ClipDataList:
+  - Clips:
+    - {fileID: 7400000, guid: fde983de82ac59d4f82c7ad6b6896660, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []
+  - Clips:
+    - {fileID: 7400000, guid: fa4a47bd323eb234690ce7356aca6a87, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []

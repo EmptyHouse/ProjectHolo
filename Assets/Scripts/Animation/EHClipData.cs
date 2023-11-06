@@ -44,7 +44,7 @@ public class EHClipData
             PropertyOffsetId = Animator.StringToHash(PropertyOffset);
         }
         
-        HasExitTime = !Clips[0].isLooping;
+        HasExitTime = !Clips[0].isLooping && ExitTransitions.Length <= 0;
         
         if (ExitTransitions.Length <= 0)
         {
@@ -101,8 +101,8 @@ public class EHClipData
 
     public void GetClipData(out int ClipHashId, out float ClipTime)
     {
-        ClipTime = (float)CurrentTime / this.ClipTime;
         ClipHashId = ClipHashIds[CurrentClipIndex];
+        ClipTime = (float)CurrentTime / this.ClipTime;
     }
 
     public void OnPropertyUpdatedEvent(int PropertyId, int PropertyIntValue)

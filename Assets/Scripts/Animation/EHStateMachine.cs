@@ -4,8 +4,6 @@ using System.IO;
 using UnityEngine;
 using Newtonsoft.Json;
 using UnityEngine.Events;
-using Unity.VisualScripting;
-using UnityEngine.InputSystem;
 
 public enum EPropertyType
 {
@@ -54,6 +52,7 @@ public class EHStateMachine : EHActorComponent, ITickable
     private Animator Anim;
     private SpriteRenderer ActorSprite;
     private EHState CurrentClip;
+    private EHState AnyState;
     private int DefaultStateId;
     
     public EDrawOrder DrawOrder { get; private set; } = EDrawOrder.Default;
@@ -108,11 +107,14 @@ public class EHStateMachine : EHActorComponent, ITickable
 #if UNITY_EDITOR
         ShowDebugAnimation();
 #endif
-        if (ActorDeltaTime <= 0) return;
         EvaluateTransitionState();
-        CurrentClip.TickState(out int AnimationHash, out float AnimationTime);
+        CurrentClip.GetClipData(out int AnimationHash, out float AnimationTime);
         Anim.Play(AnimationHash, 0, AnimationTime);
         Anim.Update(0);
+        if (ActorDeltaTime > 0)
+        {
+            CurrentClip.TickState();
+        }
         UpdateBufferedInputs();
     }
     #endregion monobehaviour methods
@@ -142,6 +144,14 @@ public class EHStateMachine : EHActorComponent, ITickable
         if (NextStateId != 0)
         {
             SetState(NextStateId);
+            return;
+        }
+
+        int NextStateAny = AnyState.EvaluateExitState();
+        if (NextStateAny != 0)
+        {
+            SetState(NextStateAny);
+            return;
         }
     }
 
@@ -171,7 +181,7 @@ public class EHStateMachine : EHActorComponent, ITickable
                 });
             }
         }
-
+        // Initialize our main animation states
         if (stateMachine.States != null)
         {
             foreach (State state in stateMachine.States)
@@ -185,7 +195,7 @@ public class EHStateMachine : EHActorComponent, ITickable
                 JsonStateMap.Add(StateId, state);
             }
         }
-
+        // Initialize our Transition States
         if (stateMachine.Transitions != null)
         {
             foreach (State state in stateMachine.Transitions)
@@ -203,6 +213,17 @@ public class EHStateMachine : EHActorComponent, ITickable
                 InstanceStateMap.Add(StateId, StateTransition);
             }
         }
+        // Initialize our AnyState
+        if (stateMachine.AnyState != null)
+        {
+            AnyState = ScriptableObject.CreateInstance<EHStateTransition>();
+            AnyState.InitializeState(this, stateMachine.AnyState);
+        }
+        else
+        {
+            AnyState = ScriptableObject.CreateInstance<EHStateNull>();
+        }
+        
         
         if (AllValidStates.Count <= 0)
         {
@@ -267,7 +288,8 @@ public class EHStateMachine : EHActorComponent, ITickable
     {
         return PropertyValues[PropertyId];
     }
-
+    
+    // Please use only for debugging purposes. It is very inefficient to generate a hash every frame
     public void PlayState(string StateName)
     {
         PlayState(Animator.StringToHash(StateName));
@@ -347,9 +369,19 @@ public class EHStateMachine : EHActorComponent, ITickable
         OnIntValueChangedDel?.Invoke(PropertyId, Value);
     }
 
+    public void SetInteger(string PropertyId, int Value)
+    {
+        SetInteger(Animator.StringToHash(PropertyId), Value);
+    }
+
     public int GetInteger(int PropertyId)
     {
         return PropertyValues[PropertyId].IntValue;
+    }
+
+    public int GetInteger(string PropertyId)
+    {
+        return GetInteger(Animator.StringToHash(PropertyId));
     }
 
     public void SetTrigger(int PropertyId, int BufferedFrames = -1)

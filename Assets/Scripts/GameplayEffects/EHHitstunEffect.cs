@@ -28,15 +28,21 @@ public class EHHitstunEffect : EHEffect
     {
         base.OnBeginEffect();
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
-        AssociatedActor?.CharacterAnimator.SetInteger(Anim_HitStunType, (int) HitStunType);
-        AssociatedActor?.CharacterAnimator?.SetTrigger(Anim_WasHit);
-        AssociatedActor?.CharacterAnimator?.SetBool(Anim_Hitstun, true);
-        AssociatedActor?.CharacterAnimator.SetInteger(Anim_AttackType, (int)HitData.AttackType);
+        if (!AssociatedActor) return;
 
-        if (AssociatedActor.ActorPhysics != null)
+        if (AssociatedActor.CharacterAnimator)
         {
-            AssociatedActor?.CharacterAnimator.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);
+            AssociatedActor.CharacterAnimator.SetInteger(Anim_HitStunType, (int) HitStunType);
+            AssociatedActor.CharacterAnimator.SetTrigger(Anim_WasHit);
+            AssociatedActor.CharacterAnimator.SetBool(Anim_Hitstun, true);
+            AssociatedActor.CharacterAnimator.SetInteger(Anim_AttackType, (int)HitData.AttackType);
+
+            if (AssociatedActor.ActorPhysics != null)
+            {
+                AssociatedActor?.CharacterAnimator.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);
+            }
         }
+        
         // NOTE: revisit this in case we need to manually update the animator after being hit
         //AssociatedActor?.CharacterAnimator.UpdateAnimatorZeroTime();
         readyToRemove = false;

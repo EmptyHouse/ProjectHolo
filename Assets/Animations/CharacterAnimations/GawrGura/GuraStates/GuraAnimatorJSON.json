@@ -244,12 +244,21 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Gura_SWalkB",
+                    "StateName" : "Gura_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SJumpStart",
                     "Conditions" :
                     [
                         {
-                            "PropertyName" : "HInput",
-                            "ConditionType" : "Lesser",
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Greater",
                             "Value" : 0
                         }
                     ]
@@ -264,12 +273,12 @@
                     ]
                 },
                 {
-                    "StateName" : "Gura_SJumpStart",
+                    "StateName" : "Gura_SWalkB",
                     "Conditions" :
                     [
                         {
-                            "PropertyName" : "VInput",
-                            "ConditionType" : "Greater",
+                            "PropertyName" : "HInput",
+                            "ConditionType" : "Lesser",
                             "Value" : 0
                         }
                     ]
@@ -285,11 +294,20 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Gura_SWalkF",
+                    "StateName" : "Gura_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SJumpStart",
                     "Conditions" :
                     [
                         {
-                            "PropertyName" : "HInput",
+                            "PropertyName" : "VInput",
                             "ConditionType" : "Greater",
                             "Value" : 0
                         }
@@ -305,11 +323,11 @@
                     ]
                 },
                 {
-                    "StateName" : "Gura_SJumpStart",
+                    "StateName" : "Gura_SWalkF",
                     "Conditions" :
                     [
                         {
-                            "PropertyName" : "VInput",
+                            "PropertyName" : "HInput",
                             "ConditionType" : "Greater",
                             "Value" : 0
                         }
@@ -375,7 +393,7 @@
             "Transitions" :
             [
                 {
-                    "StateName" : "Gura_ARising",
+                    "StateName" : "Gura_AInAir",
                     "HasExitTime" : true
                 },
                 {
@@ -400,7 +418,7 @@
         },
         {
             "_comment" : "======================================MOVEMENT AIR STATES======================================",
-            "StateName" : "Gura_AFalling",
+            "StateName" : "Gura_AInAir",
             "Transitions" : 
             [
                 {
@@ -456,7 +474,7 @@
             "Transitions":
             [
                 {
-                    "StateName" : "Gura_ARising",
+                    "StateName" : "Gura_AInAir",
                     "HasExitTime" : true
                 },
                 {
@@ -483,106 +501,6 @@
                     [
                         {
                             "PropertyName" : "DashB"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "StateName" : "Gura_ARiseToFall",
-            "Transitions" : 
-            [
-                {
-                    "StateName" : "Gura_SIdle",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "IsInAir",
-                            "Value" : 0
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_ADashF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "DashF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_ADashB",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "DashB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_AJump",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "Jump"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_AFalling",
-                    "HasExitTime" : true
-                }
-            ]
-        },
-        {
-            "StateName" : "Gura_ARising",
-            "Transitions" :
-            [
-                {
-                    "StateName" : "Gura_AirAttack",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "AnyAttack"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_ADashF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "DashF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_ADashB",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "DashB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_ARiseToFall",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "VVelocity",
-                            "ConditionType" : "Lesser",
-                            "Value" : 0
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_AJump",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "Jump"
                         }
                     ]
                 }
@@ -698,6 +616,45 @@
             ]  
         },
         {
+            "StateName" : "Gura_SGrabStart",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_SGrabSuccess",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SGrabMiss",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_SGrabMiss",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Gura_SIdle",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_SGrabSuccess",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_SIdle",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "_comment" : "-----------------------------------Air Attack States------------------------------------------------",
             "StateName" : "Gura_AAtkLight",
             "Transitions" : 
@@ -763,7 +720,7 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Gura_AFalling",
+                    "StateName" : "Gura_AInAir",
                     "HasExitTime" : true
                 }
             ]
@@ -798,6 +755,87 @@
                     "HasExitTime" : true
                 }
             ]
+        },
+        {
+            "_comment" : "======================================HIT STATES======================================",
+            "StateName" : "Gura_HitS",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_HitA",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_HitKnockdown",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "VVelocity",
+                            "ConditionType" : "Lesser",
+                            "Value" : 0.1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_Tech",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_Tech",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_HitKnockdown",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_SGrabbedByGura",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
         }
     ],
     "Transitions" : 
@@ -807,7 +845,7 @@
             "Transitions" :
             [
                 {
-                    "StateName" : "Gura_AFalling",
+                    "StateName" : "Gura_AInAir",
                     "Conditions" : 
                     [
                         {
@@ -825,6 +863,15 @@
             "StateName" : "Gura_StandingAttack",
             "Transitions" :
             [
+                {
+                    "StateName" : "Gura_SGrabStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Gura_SAtkLight",
                     "Conditions" :
@@ -916,6 +963,15 @@
             "Transitions" : 
             [
                 {
+                    "StateName" : "Gura_SGrabStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_CAtkLight",
                     "Conditions" :
                     [
@@ -943,6 +999,15 @@
                     ]
                 },
                 {
+                    "StateName" : "Gura_SAtkSpecial",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]  
+                },
+                {
                     "StateName" : "Gura_CAtkLight"
                 }
             ]
@@ -951,6 +1016,38 @@
             "StateName" : "Gura_WasHit",
             "Transitions" :
             [
+                {
+                    "StateName" : "Gura_SGrabbedByGura",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitType",
+                            "ConditionType" : "Equal",
+                            "Value" : 3
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_HitA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_HitA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VVelocity",
+                            "ConditionType" : "Greater",
+                            "Value" : 0
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Gura_HitS"
                 }

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -189,8 +188,6 @@ public class EHState : ScriptableObject
 
     protected virtual void Awake()
     {
-        DebugStringName = name;
-        
     }
 
     protected void OnValidate()
@@ -205,6 +202,7 @@ public class EHState : ScriptableObject
     public void InitializeState(EHStateMachine StateMachine, State StateData)
     {
         this.StateMachine = StateMachine;
+        DebugStringName = StateData.StateName;
         if (ClipDataList != null)
         {
             foreach (EHClipData ClipData in ClipDataList)
@@ -250,11 +248,15 @@ public class EHState : ScriptableObject
     /// </summary>
     /// <param name="AnimationHash"></param>
     /// <param name="AnimationTime"></param>
-    public void TickState(out int AnimationHash, out float AnimationTime)
+    public void TickState()
     {
         CheckMoveToNextClip();
-        ClipDataList[CurrentIndex].GetClipData(out AnimationHash, out AnimationTime);
         ClipDataList[CurrentIndex].TickClipTime();
+    }
+
+    public void GetClipData(out int AnimationHash, out float AnimationTime)
+    {
+        ClipDataList[CurrentIndex].GetClipData(out AnimationHash, out AnimationTime);
     }
 
     protected virtual void CheckMoveToNextClip()

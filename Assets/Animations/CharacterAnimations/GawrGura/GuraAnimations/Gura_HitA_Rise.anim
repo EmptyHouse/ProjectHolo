@@ -6,8 +6,8 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Gura_HitS
-  serializedVersion: 6
+  m_Name: Gura_HitA_Rise
+  serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
   m_UseHighQualityCurve: 1
@@ -18,17 +18,17 @@ AnimationClip:
   m_ScaleCurves: []
   m_FloatCurves: []
   m_PPtrCurves:
-  - curve:
+  - serializedVersion: 2
+    curve:
     - time: 0
-      value: {fileID: -2055863988, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
-    - time: 0.016666668
-      value: {fileID: -1117383012, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
-    - time: 0.05
-      value: {fileID: -1117383012, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
+      value: {fileID: 674328179, guid: 2761f36178635934bb30c2575286709d, type: 3}
+    - time: 0.033333335
+      value: {fileID: -999507576, guid: 2761f36178635934bb30c2575286709d, type: 3}
     attribute: m_Sprite
     path: Sprite
     classID: 212
     script: {fileID: 0}
+    flags: 2
   m_SampleRate: 60
   m_WrapMode: 0
   m_Bounds:
@@ -43,16 +43,17 @@ AnimationClip:
       typeID: 212
       customType: 23
       isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: -2055863988, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
-    - {fileID: -1117383012, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
-    - {fileID: -1117383012, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
+    - {fileID: 674328179, guid: 2761f36178635934bb30c2575286709d, type: 3}
+    - {fileID: -999507576, guid: 2761f36178635934bb30c2575286709d, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.06666667
+    m_StopTime: 0.050000004
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

@@ -16,13 +16,14 @@ MonoBehaviour:
   - Clips:
     - {fileID: 7400000, guid: bef7f4ca00ec7db4e9bfab263e7237c1, type: 2}
     PropertyOffset: 
-    ExitTransitions: []
     AlternatingClipType: 0
+    ExitTransitions: []
   - Clips:
     - {fileID: 7400000, guid: c9fb5a083a9692f4ab7aed82a97d4068, type: 2}
     - {fileID: 7400000, guid: 1634bb162388f5c42be8ed005554e9c6, type: 2}
     - {fileID: 7400000, guid: c26b70658ef9f934bad2ef9ff1037418, type: 2}
     PropertyOffset: VInput
+    AlternatingClipType: 1
     ExitTransitions:
     - StateName: 
       HasExitTime: 0
@@ -38,16 +39,15 @@ MonoBehaviour:
       - PropertyName: CanHoldTrident
         ConditionType: 0
         Value: 0
-    AlternatingClipType: 1
   - Clips:
     - {fileID: 7400000, guid: 033aa7883d021fb438a71373ffe10fdb, type: 2}
     - {fileID: 7400000, guid: ac110bf3e9ae394419ddadcab9866be8, type: 2}
     - {fileID: 7400000, guid: c719de382d6d6c04ea29ce3dd9a83f3e, type: 2}
     PropertyOffset: VInput
-    ExitTransitions: []
     AlternatingClipType: 2
+    ExitTransitions: []
   - Clips:
     - {fileID: 7400000, guid: ed8f454a0c4bdac4b82d8230e288e7fd, type: 2}
     PropertyOffset: 
-    ExitTransitions: []
     AlternatingClipType: 0
+    ExitTransitions: []
