@@ -36,11 +36,11 @@ public class EHHitstunEffect : EHEffect
             AssociatedActor.CharacterAnimator.SetTrigger(Anim_WasHit);
             AssociatedActor.CharacterAnimator.SetBool(Anim_Hitstun, true);
             AssociatedActor.CharacterAnimator.SetInteger(Anim_AttackType, (int)HitData.AttackType);
-
             if (AssociatedActor.ActorPhysics != null)
             {
                 AssociatedActor?.CharacterAnimator.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);
             }
+            AssociatedActor.CharacterAnimator.UpdateAnimationFrame();
         }
         
         // NOTE: revisit this in case we need to manually update the animator after being hit

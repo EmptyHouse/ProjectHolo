@@ -107,17 +107,22 @@ public class EHStateMachine : EHActorComponent, ITickable
 #if UNITY_EDITOR
         ShowDebugAnimation();
 #endif
-        EvaluateTransitionState();
-        CurrentClip.GetClipData(out int AnimationHash, out float AnimationTime);
-        Anim.Play(AnimationHash, 0, AnimationTime);
-        Anim.Update(0);
         if (ActorDeltaTime > 0)
         {
-            CurrentClip.TickState();
+            UpdateAnimationFrame();
         }
         UpdateBufferedInputs();
     }
     #endregion monobehaviour methods
+
+    public void UpdateAnimationFrame()
+    {
+        EvaluateTransitionState();
+        CurrentClip.GetClipData(out int AnimationHash, out float AnimationTime);
+        Anim.Play(AnimationHash, 0, AnimationTime);
+        CurrentClip.TickState();
+        Anim.Update(0);
+    }
 
     private void UpdateBufferedInputs()
     {
