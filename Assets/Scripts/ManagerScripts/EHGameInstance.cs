@@ -29,6 +29,8 @@ public class EHGameInstance : MonoBehaviour
         }
     }
 
+    private EHLocalizedManager LocalizedManager;
+
     #region game instance events
     public UnityAction OnGameClosedEvent;
     [SerializeField]
@@ -86,7 +88,6 @@ public class EHGameInstance : MonoBehaviour
 
     private void Awake()
     {
-        
         if (instance != null && instance != this)
         {
             instance.InitializeFromWorldSettings(ref WorldSettings);
@@ -101,6 +102,12 @@ public class EHGameInstance : MonoBehaviour
         DontDestroyOnLoad(this.gameObject);
         InitializeControllerOrder();
         Cursor.visible = false;
+
+        LocalizedManager = GetComponent<EHLocalizedManager>();
+        if (LocalizedManager)
+        {
+            LocalizedManager.LoadLanguage(ELocalizedLanguage.EN);
+        }
     }
 
     private void Start()
@@ -302,6 +309,8 @@ public class EHGameInstance : MonoBehaviour
 
         return attackScalingList[Index];
     }
+
+    public EHLocalizedManager GetLocalizedManager() => LocalizedManager;
 }
 
 // The 
