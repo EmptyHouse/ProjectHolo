@@ -96,6 +96,11 @@ public class EHGameInstance : MonoBehaviour
         }
         instance = this;
         
+        LocalizedManager = GetComponent<EHLocalizedManager>();
+        if (LocalizedManager)
+        {
+            LocalizedManager.LoadLanguage();
+        }
         
         InitializeFromWorldSettings(ref WorldSettings);
         InitializeManagers();
@@ -103,11 +108,6 @@ public class EHGameInstance : MonoBehaviour
         InitializeControllerOrder();
         Cursor.visible = false;
 
-        LocalizedManager = GetComponent<EHLocalizedManager>();
-        if (LocalizedManager)
-        {
-            LocalizedManager.LoadLanguage(ELocalizedLanguage.EN);
-        }
     }
 
     private void Start()

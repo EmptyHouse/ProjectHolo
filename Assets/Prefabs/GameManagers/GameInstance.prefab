@@ -113,3 +113,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LocalizedTextAssets:
   - {fileID: 4900000, guid: 4e098d9fb7e518a408defc7038d377cd, type: 3}
+  - {fileID: 4900000, guid: 6f2fbddb1178f7d4d85715a45d81f031, type: 3}
+  CurrentLanguage: 1

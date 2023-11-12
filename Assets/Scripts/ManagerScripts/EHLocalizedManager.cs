@@ -16,25 +16,35 @@ public class EHLocalizedManager : MonoBehaviour
     private UnityAction OnUpdateLanguage;
     [SerializeField]
     private TextAsset[] LocalizedTextAssets;
-    private Dictionary<string, string> LanguageLookupTable;
+    private Dictionary<int, string> LanguageLookupTable;
+    [SerializeField]
     private ELocalizedLanguage CurrentLanguage = ELocalizedLanguage.None;
 
-    public void LoadLanguage(ELocalizedLanguage LanguageId)
+    public void LoadLanguage()
     {
-        if (CurrentLanguage == LanguageId) return;
+        // if (CurrentLanguage == LanguageId) return;
         
-        Debug.Log($"Loading Language ID: { LanguageId }");
-        CurrentLanguage = LanguageId;
-        int Index = (int) LanguageId;
+        int Index = (int) CurrentLanguage;
         if (Index < 0 || Index >= LocalizedTextAssets.Length)
         {
             Debug.LogWarning("Invalid Localized Index " + Index);
             return;
         }
-        LanguageLookupTable = JsonConvert.DeserializeObject<Dictionary<string, string>>(LocalizedTextAssets[Index].text);
+        Dictionary<string, string> DeserializedJson = JsonConvert.DeserializeObject<Dictionary<string, string>>(LocalizedTextAssets[Index].text);
+        LanguageLookupTable = new Dictionary<int, string>();
+        foreach (var LocalizedData in DeserializedJson)
+        {
+            int KeyHash = LocalizedData.Key.GetHashCode();
+            if (LanguageLookupTable.ContainsKey(KeyHash))
+            {
+                Debug.LogError("Duplicate Key Found: " + LocalizedData.Key);
+                continue;
+            }
+            LanguageLookupTable.Add(KeyHash, LocalizedData.Value);
+        }
     }
 
-    public string GetTextById(string TextId)
+    public string GetTextById(int TextId)
     {
         if (LanguageLookupTable.ContainsKey(TextId))
         {

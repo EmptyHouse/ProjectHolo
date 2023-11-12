@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Rows:
   - Id: gura
-    CharacterName: Gawr Gura
+    CharacterName:
+      TextId: Char_Gura
+      TextHashCode: -1675409666
     CharacterStats:
       MaxHealth: 20000
     IsLocked: 0
@@ -29,7 +31,9 @@ MonoBehaviour:
     - {fileID: 2800000, guid: cec1ebc02513fc541a96aba7cc3a7f67, type: 3}
     - {fileID: 2800000, guid: a650138f65571a4408a16b07d3ba30a3, type: 3}
   - Id: ina
-    CharacterName: Ninomae Ina'nis
+    CharacterName:
+      TextId: Char_Ina
+      TextHashCode: -955220567
     CharacterStats:
       MaxHealth: 10000
     IsLocked: 1

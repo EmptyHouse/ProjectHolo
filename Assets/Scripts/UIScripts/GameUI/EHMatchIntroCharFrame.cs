@@ -12,7 +12,7 @@ public class EHMatchIntroCharFrame : MonoBehaviour
     [SerializeField]
     private Image CharacterPortrait;
     [SerializeField]
-    private TMP_Text CharacterNameText;
+    private EHLocalizedTextComponent CharacterNameText;
 
     private void OnValidate()
     {
@@ -25,6 +25,6 @@ public class EHMatchIntroCharFrame : MonoBehaviour
         if (CharacterData == null) return;
         
         CharacterPortrait.sprite = CharacterData.MatchIntroPortrait;
-        CharacterNameText.text = CharacterData.CharacterName;
+        CharacterNameText.SetText(CharacterData.CharacterName);
     }
 }

@@ -192,7 +192,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CharacterPortrait: {fileID: 1087440655963523601}
-  CharacterName: {fileID: 6481537325874259210}
+  CharacterName: {fileID: 2732634190939143040}
+  CharacterNameTextComponent: {fileID: 6481537325874259210}
   HealthBarDisplay: {fileID: 8880851328522811850}
   IsFlipped: 0
   RoundIconContainer: {fileID: 4289338230866166295}
@@ -1287,6 +1288,7 @@ GameObject:
   - component: {fileID: 5358804207993063208}
   - component: {fileID: 8064150654378391025}
   - component: {fileID: 6481537325874259210}
+  - component: {fileID: 2732634190939143040}
   m_Layer: 5
   m_Name: CharacterName
   m_TagString: Untagged
@@ -1411,6 +1413,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2732634190939143040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7304711698704870515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab4d46bc50fdf14c8f47a3158cd67d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultText:
+    TextId: 
+    TextHashCode: 0
 --- !u!1 &8084365818880490756
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,8 +11,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
 {
     public class EHCharacterSelectInfo : MonoBehaviour
     {
-        [SerializeField]
-        private TMP_Text CharacterName;
+        [SerializeField] 
+        private EHLocalizedTextComponent CharacterName;
         private EHCharacterPreview PreviewCharacter;
         [SerializeField] 
         private EHCharacterPortrait CharacterPortraitGroup;
@@ -27,7 +27,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             {
                 return;
             }
-            CharacterName.text = CharacterData.CharacterName;
+            CharacterName.SetText(CharacterData.CharacterName);
             CharacterPortraitGroup.UpdateFromCharacterData(CharacterData);
             PreviewCharacter?.UpdateCharacterPreview(CharacterData.Id);
         }

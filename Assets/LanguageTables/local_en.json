@@ -1,13 +1,21 @@
 {
-
     "Spl_PressStart" : "-Press Start-",
 
-    "Lby_Local" : "Local",
+    "Lby_Local" : "Local", 
     "Lby_Training" : "Training",
     "Lby_Settings" : "Settings",
     "Lby_Exit" : "Exit",
     "Des_Local" : "Play 1v1 Against A Player or CPU",
     "Des_Training" : "Practice combos with no time limit!",
     "Des_Settings" : "Toggle various game settings",
-    "Des_Exit" : "Thank you for playing!"
+    "Des_Exit" : "Thank you for playing!",
+
+    "ChrSl_Locked" : "Locked",
+    "ChrSl_Title" : "Choose Your Oshi!",
+    "ChrSl_P1" : "Player 1",
+    "ChrSl_P2" : "Player 2",
+
+
+    "Char_Gura" : "Gawr Gura",
+    "Char_Ina" : "Ninomae Ina'nis"
 }

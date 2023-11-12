@@ -870,6 +870,7 @@ GameObject:
   - component: {fileID: 9012850105781350486}
   - component: {fileID: 8807634913826062579}
   - component: {fileID: 5781642731738971647}
+  - component: {fileID: 5835412999027263228}
   m_Layer: 5
   m_Name: CharacterSelectTitle
   m_TagString: Untagged
@@ -895,7 +896,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -25}
-  m_SizeDelta: {x: 900, y: 50}
+  m_SizeDelta: {x: 900, y: 75}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &8807634913826062579
 CanvasRenderer:
@@ -927,15 +928,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Select Your Oshi!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 11b3332e7261e7c4898f734d25058c62, type: 2}
-  m_sharedMaterial: {fileID: 6960950586171779869, guid: 11b3332e7261e7c4898f734d25058c62, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cc57d4733033a4f4591890a72be97220, type: 2}
+  m_sharedMaterial: {fileID: 2051661050538766587, guid: cc57d4733033a4f4591890a72be97220, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294506744
-  m_fontColor: {r: 0.9716981, g: 0.9716981, b: 0.9716981, a: 1}
+    rgba: 4293717228
+  m_fontColor: {r: 0.9245283, g: 0.9245283, b: 0.9245283, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -958,7 +959,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 4
+  m_fontStyle: 5
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -994,6 +995,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5835412999027263228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2176814784505347090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab4d46bc50fdf14c8f47a3158cd67d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultText:
+    TextId: ChrSl_Title
+    TextHashCode: -1630205615
 --- !u!1 &2418260146259290362
 GameObject:
   m_ObjectHideFlags: 0
@@ -1867,6 +1883,14 @@ PrefabInstance:
     - target: {fileID: 7983638384573557434, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_Name
       value: CharacterInfo2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102953319017978169, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultText.TextId
+      value: ChrSl_P2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102953319017978169, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultText.TextHashCode
+      value: -1654237369
       objectReference: {fileID: 0}
     - target: {fileID: 9173878086503682886, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_LocalScale.x
@@ -3148,6 +3172,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4211977734166840311, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4665211516171477411, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 02ac2a94d21dfbd4591606a046eab806, type: 2}
+    - target: {fileID: 4665211516171477411, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2051661050538766587, guid: 02ac2a94d21dfbd4591606a046eab806, type: 2}
+    - target: {fileID: 4665211516171477411, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6937336852784440503, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}

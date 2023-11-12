@@ -12,7 +12,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
         [SerializeField]
         private Image CharacterPortrait;
         [SerializeField]
-        private TMP_Text CharacterName;
+        private EHLocalizedTextComponent CharacterName;
+        [SerializeField] 
+        private TMP_Text CharacterNameTextComponent;
         [SerializeField]
         private EHHealthBar HealthBarDisplay;
         [SerializeField] 
@@ -41,8 +43,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
             if (rectTransform == null) rectTransform = GetComponent<RectTransform>();
             Vector3 LocalScale = IsFlipped ? new Vector3(-1, 1, 1) : Vector3.one;
             rectTransform.localScale = LocalScale;
-            CharacterName.rectTransform.localScale = LocalScale;
-            CharacterName.alignment = IsFlipped ? TextAlignmentOptions.BottomRight : TextAlignmentOptions.BottomLeft;
+            CharacterNameTextComponent.rectTransform.localScale = LocalScale;
+            CharacterNameTextComponent.alignment = IsFlipped ? TextAlignmentOptions.BottomRight : TextAlignmentOptions.BottomLeft;
 
         }
         #endregion monobehaviour methods
@@ -62,7 +64,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 return;
             }
             CharacterPortrait.sprite = CharacterData.CharacterIcon;
-            CharacterName.text = CharacterData.CharacterName;
+            CharacterName.SetText(CharacterData.CharacterName);
             HealthBarDisplay.InitializeHealthBar(PlayableCharacter);
             PlayableCharacter.CharacterController.PlayerState.OnRoundWonEvent += OnRoundWinsUpdated;
             ComboCounter.InitializeBindToCharacter(PlayableCharacter);

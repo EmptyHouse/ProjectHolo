@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine;
@@ -8,9 +5,9 @@ using UnityEngine;
 public class EHMainMenuScene : EHBaseScene
 {
     [SerializeField]
-    private EHMainMenuOptionData[] SelectableOptionData;
+    private FMainMenuOptionData[] SelectableOptionData;
     [SerializeField]
-    private TMP_Text SelectionDescText;
+    private EHLocalizedTextComponent SelectionDescText;
 
     [SerializeField]
     private Image OptionIcon;
@@ -26,7 +23,7 @@ public class EHMainMenuScene : EHBaseScene
         if (CurrentSelectableIndex >= 0 && CurrentSelectableIndex < SelectableOptionData.Length)
         {
             OptionIcon.sprite = SelectableOptionData[CurrentSelectableIndex].OptionImage;
-            SelectionDescText.text = SelectableOptionData[CurrentSelectableIndex].OptionDescription;
+            SelectionDescText.SetText(SelectableOptionData[CurrentSelectableIndex].OptionText);
         }
     }
 
@@ -69,9 +66,9 @@ public class EHMainMenuScene : EHBaseScene
     }
     
     [System.Serializable]
-    private struct EHMainMenuOptionData
+    private struct FMainMenuOptionData
     {
-        public string OptionDescription;
+        public FText OptionText;
         public Sprite OptionImage;
     }
 }

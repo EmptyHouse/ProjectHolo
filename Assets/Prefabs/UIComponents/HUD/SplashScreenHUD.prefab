@@ -620,6 +620,7 @@ GameObject:
   - component: {fileID: 630589448403644972}
   - component: {fileID: 1350498965419021017}
   - component: {fileID: 7065896588965191997}
+  - component: {fileID: 6537356171590156773}
   m_Layer: 5
   m_Name: PressStart
   m_TagString: Untagged
@@ -675,10 +676,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '- Press Start-'
+  m_text: -Press Start-
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 11b3332e7261e7c4898f734d25058c62, type: 2}
-  m_sharedMaterial: {fileID: 6960950586171779869, guid: 11b3332e7261e7c4898f734d25058c62, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cc57d4733033a4f4591890a72be97220, type: 2}
+  m_sharedMaterial: {fileID: 2051661050538766587, guid: cc57d4733033a4f4591890a72be97220, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -708,7 +709,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 1024
   m_textAlignment: 65535
@@ -765,6 +766,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6537356171590156773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2471473105751145491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab4d46bc50fdf14c8f47a3158cd67d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultTextId: Spl_PressStart
+  DefaultText:
+    TextId: Spl_PressStart
+    TextHashCode: 1136093755
 --- !u!1 &2505778067304231144
 GameObject:
   m_ObjectHideFlags: 0

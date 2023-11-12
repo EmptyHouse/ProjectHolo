@@ -1,6 +1,43 @@
+using System;
+using System.Runtime.Serialization;
+using UnityEngine;
 
 [System.Serializable]
-public struct FText
-{
-    public string TextId;
+public class FText : ISerializationCallbackReceiver
+{   
+    [SerializeField]
+    private string TextId;
+    [SerializeField, HideInInspector]
+    private int TextHashCode;
+
+    public FText(string TextId)
+    {
+        this.TextId = TextId;
+        TextHashCode = this.TextId.GetHashCode();
+    }
+    
+    public void OnAfterDeserialize()
+    {
+    }
+
+    public void OnBeforeSerialize()
+    {
+        if (string.IsNullOrEmpty(TextId)) return;
+        
+        TextHashCode = TextId.GetHashCode();
+    }
+
+    private void UpdateHashCode()
+    {
+        if (string.IsNullOrEmpty(TextId)) return;
+        
+        TextHashCode = TextId.GetHashCode();
+    }
+
+    public bool IsValid() => TextHashCode != 0;
+
+    public override string ToString()
+    {
+        return EHGameInstance.Instance.GetLocalizedManager().GetTextById(TextHashCode);
+    }
 }

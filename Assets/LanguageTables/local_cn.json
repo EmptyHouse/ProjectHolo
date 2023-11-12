@@ -1,0 +1,20 @@
+{
+    "Spl_PressStart" : "-按开始-",
+
+    "Lby_Local" : "当地的", 
+    "Lby_Training" : "训练",
+    "Lby_Settings" : "设置",
+    "Lby_Exit" : "出口",
+    "Des_Local" : "与玩家或 CPU 进行 1v1 比赛",
+    "Des_Training" : "练习连击，没有时间限制",
+    "Des_Settings" : "切换各种游戏设置",
+    "Des_Exit" : "谢谢你来玩",
+
+    "ChrSl_Locked" : "锁定",
+    "ChrSl_Title" : "选择您的押师",
+    "ChrSl_P1" : "玩家1",
+    "ChrSl_P2" : "玩家2",
+
+    "Char_Gura" : "噶呜・古拉",
+    "Char_Ina" : "一伊那尓栖"
+}

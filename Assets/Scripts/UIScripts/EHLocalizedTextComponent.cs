@@ -1,34 +1,28 @@
+using System;
 using TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(TMP_Text))]
 public class EHLocalizedTextComponent : MonoBehaviour
 {
-    [SerializeField]
-    private string TextId;
-    private TMP_Text TextComponent;
+    [SerializeField] 
+    private FText DefaultText;
+    public TMP_Text TextComponent { get; private set; }
 
-    private void Start()
+    private void Awake()
     {
         TextComponent = GetComponent<TMP_Text>();
-        UpdateTextFromId();
+        SetText(DefaultText);
     }
 
-    public void SetTextId(string TextId)
+    public void SetText(FText TextId)
     {
-        this.TextId = TextId;
-        UpdateTextFromId();
+        if (!TextId.IsValid()) return;
+        TextComponent.text = TextId.ToString();
     }
 
-    private void UpdateTextFromId()
+    public void SetTextWithParams(FText Text, params object[] args)
     {
-        EHLocalizedManager LocalizedManager = EHGameInstance.Instance.GetLocalizedManager();
-        if (LocalizedManager == null)
-        {
-            Debug.LogWarning("No Valid Localize Manager was found");
-            return;
-        }
-
-        TextComponent.text = LocalizedManager.GetTextById(TextId);
+        TextComponent.text = string.Format(Text.ToString(), args);
     }
 }
