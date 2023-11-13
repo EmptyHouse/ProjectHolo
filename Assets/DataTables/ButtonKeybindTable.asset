@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bd803af9dc832b4493426cd3ff90c21, type: 3}
+  m_Name: ButtonKeybindTable
+  m_EditorClassIdentifier: 
+  Rows:
+  - Id: south
+    InputPath: <Gamepad>/buttonSouth
+    DefaultImage: {fileID: 788318843, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: 264235066, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    KeyDisplayName: 
+  - Id: east
+    InputPath: <Gamepad>/buttonEast
+    DefaultImage: {fileID: -291067219, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: -1214162495, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    KeyDisplayName: 
+  - Id: north
+    InputPath: <Gamepad>/buttonNorth
+    DefaultImage: {fileID: -2010439418, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: 1187469732, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    KeyDisplayName: 
+  - Id: west
+    InputPath: <Gamepad>/buttonWest
+    DefaultImage: {fileID: 1922783655, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: 630009191, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    KeyDisplayName: 
+  - Id: r1
+    InputPath: <Gamepad>/rightShoulder
+    DefaultImage: {fileID: 1681907879, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: 397301659, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    KeyDisplayName: 
+  - Id: r2
+    InputPath: <Gamepad>/rightTrigger
+    DefaultImage: {fileID: 1956375521, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: -88046098, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    KeyDisplayName: 
+  - Id: l1
+    InputPath: <Gamepad>/leftShoulder
+    DefaultImage: {fileID: -524119923, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: -589267229, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    KeyDisplayName: 
+  - Id: l2
+    InputPath: <Gamepad>/leftTrigger
+    DefaultImage: {fileID: 1018228541, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: -491958986, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    KeyDisplayName: 
+  - Id: r3
+    InputPath: <Gamepad>/rightStickPress
+    DefaultImage: {fileID: -1844810666, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: 0}
+    KeyDisplayName: 
+  - Id: l3
+    InputPath: <Gamepad>/leftStickPress
+    DefaultImage: {fileID: -1019275971, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: 0}
+    KeyDisplayName: 
+  - Id: start
+    InputPath: <Gamepad>/start
+    DefaultImage: {fileID: -1990739171, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: 0}
+    KeyDisplayName: 
+  - Id: select
+    InputPath: <Gamepad>/select
+    DefaultImage: {fileID: 2116137263, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}
+    PlayStationImage: {fileID: 0}
+    KeyDisplayName: 

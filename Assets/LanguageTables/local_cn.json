@@ -15,6 +15,14 @@
     "ChrSl_P1" : "玩家1",
     "ChrSl_P2" : "玩家2",
 
+    "Key_Lt" : "Light",
+    "Key_Med" : "Medium",
+    "Key_Hvy" : "Heavy",
+    "Key_Sp" : "Special",
+    "Key_Dsh" : "Dash",
+    "Key_Grb" : "Grab",
+    "Key_Brst" : "Burst",
+
     "Char_Gura" : "噶呜・古拉",
     "Char_Ina" : "一伊那尓栖"
 }

@@ -5,17 +5,15 @@ using UnityEngine;
 [System.Serializable]
 public class EHDataTableManager : EHBaseGameManager
 {
-    [SerializeField]
-    private EHCharacterTable CharacterDataTable;
+    [SerializeField] private EHCharacterTable CharacterDataTable;
 
-    [SerializeField] 
-    private EHWorldTable WorldDataTable;
+    [SerializeField] private EHWorldTable WorldDataTable;
     
-    [SerializeField]
-    private EHGameModeTable GameModeTable;
+    [SerializeField] private EHGameModeTable GameModeTable;
 
-    [SerializeField] 
-    private EHGameUserSettingsTable UserSettingTable;
+    [SerializeField] private EHGameUserSettingsTable UserSettingTable;
+
+    [SerializeField] private EHInputBindingTable InputBindingTable;
 
     public override void Initialize()
     {
@@ -54,4 +52,6 @@ public class EHDataTableManager : EHBaseGameManager
     public EHGameUserSettingsTable GetGameUserSettingsTable() => UserSettingTable;
 
     public EHGameUserSettingRow GetUserSettingByRow(string UserSettingId) => UserSettingTable.FindRow(UserSettingId);
+
+    public EHInputBindingTable GetInputBindingTable() => InputBindingTable;
 }

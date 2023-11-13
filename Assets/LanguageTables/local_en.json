@@ -15,6 +15,13 @@
     "ChrSl_P1" : "Player 1",
     "ChrSl_P2" : "Player 2",
 
+    "Key_Lt" : "Light",
+    "Key_Med" : "Medium",
+    "Key_Hvy" : "Heavy",
+    "Key_Sp" : "Special",
+    "Key_Dsh" : "Dash",
+    "Key_Grb" : "Grab",
+    "Key_Brst" : "Burst",
 
     "Char_Gura" : "Gawr Gura",
     "Char_Ina" : "Ninomae Ina'nis"

@@ -647,7 +647,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ab4d46bc50fdf14c8f47a3158cd67d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DefaultTextId: 
   DefaultText:
     TextId: 
     TextHashCode: 0

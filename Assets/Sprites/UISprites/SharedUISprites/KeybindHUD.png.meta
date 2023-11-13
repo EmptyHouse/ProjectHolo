@@ -126,12 +126,12 @@ TextureImporter:
       name: KeybindHUD_0
       rect:
         serializedVersion: 2
-        x: 18
-        y: 11
-        width: 98
-        height: 122
+        x: 20
+        y: 13
+        width: 96
+        height: 120
       alignment: 9
-      pivot: {x: 0.5102041, y: 0.5}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -147,10 +147,10 @@ TextureImporter:
       name: KeybindHUD_1
       rect:
         serializedVersion: 2
-        x: 153
-        y: 42
-        width: 82
-        height: 58
+        x: 155
+        y: 44
+        width: 80
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -165,7 +165,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_2
+      name: In_generic
       rect:
         serializedVersion: 2
         x: 148
@@ -186,7 +186,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_3
+      name: In_rightStick
       rect:
         serializedVersion: 2
         x: 133
@@ -207,7 +207,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_4
+      name: In_leftStick
       rect:
         serializedVersion: 2
         x: 133
@@ -228,7 +228,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_5
+      name: In_NorthPS
       rect:
         serializedVersion: 2
         x: 133
@@ -249,7 +249,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_6
+      name: In_WestPS
       rect:
         serializedVersion: 2
         x: 133
@@ -270,7 +270,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_7
+      name: In_EastPS
       rect:
         serializedVersion: 2
         x: 133
@@ -291,7 +291,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_8
+      name: In_SouthPS
       rect:
         serializedVersion: 2
         x: 133
@@ -312,13 +312,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_9
+      name: In_start
       rect:
         serializedVersion: 2
         x: 118
-        y: 116
+        y: 113
         width: 12
-        height: 6
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -333,13 +333,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_10
+      name: In_Select
       rect:
         serializedVersion: 2
         x: 118
-        y: 105
+        y: 102
         width: 12
-        height: 6
+        height: 12
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -354,7 +354,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_11
+      name: In_West
       rect:
         serializedVersion: 2
         x: 116
@@ -375,7 +375,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_12
+      name: In_North
       rect:
         serializedVersion: 2
         x: 116
@@ -396,7 +396,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_13
+      name: In_East
       rect:
         serializedVersion: 2
         x: 116
@@ -417,7 +417,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_14
+      name: In_South
       rect:
         serializedVersion: 2
         x: 116
@@ -438,7 +438,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_15
+      name: In_rightBumper
       rect:
         serializedVersion: 2
         x: 117
@@ -459,7 +459,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_16
+      name: In_rightBumperPS
       rect:
         serializedVersion: 2
         x: 134
@@ -480,7 +480,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_17
+      name: In_leftBumperPS
       rect:
         serializedVersion: 2
         x: 134
@@ -501,7 +501,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_18
+      name: In_leftBumper
       rect:
         serializedVersion: 2
         x: 117
@@ -522,7 +522,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_19
+      name: In_rightTrigger
       rect:
         serializedVersion: 2
         x: 117
@@ -543,7 +543,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_20
+      name: In_leftTriggerPS
       rect:
         serializedVersion: 2
         x: 163
@@ -564,7 +564,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_21
+      name: In_leftTrigger
       rect:
         serializedVersion: 2
         x: 148
@@ -585,7 +585,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: KeybindHUD_22
+      name: In_rightTriggerPS
       rect:
         serializedVersion: 2
         x: 132
@@ -616,29 +616,29 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
+      In_East: -291067219
+      In_EastPS: -1214162495
+      In_North: -2010439418
+      In_NorthPS: 1187469732
+      In_Select: 2116137263
+      In_South: 788318843
+      In_SouthPS: 264235066
+      In_West: 1922783655
+      In_WestPS: 630009191
+      In_generic: -1093293250
+      In_leftBumper: -524119923
+      In_leftBumperPS: -589267229
+      In_leftStick: -1019275971
+      In_leftTrigger: 1018228541
+      In_leftTriggerPS: -491958986
+      In_rightBumper: 1681907879
+      In_rightBumperPS: 397301659
+      In_rightStick: -1844810666
+      In_rightTrigger: 1956375521
+      In_rightTriggerPS: -88046098
+      In_start: -1990739171
       KeybindHUD_0: -1107329
       KeybindHUD_1: -2098300509
-      KeybindHUD_10: 2116137263
-      KeybindHUD_11: 1922783655
-      KeybindHUD_12: -2010439418
-      KeybindHUD_13: -291067219
-      KeybindHUD_14: 788318843
-      KeybindHUD_15: 1681907879
-      KeybindHUD_16: 397301659
-      KeybindHUD_17: -589267229
-      KeybindHUD_18: -524119923
-      KeybindHUD_19: 1956375521
-      KeybindHUD_2: -1093293250
-      KeybindHUD_20: -491958986
-      KeybindHUD_21: 1018228541
-      KeybindHUD_22: -88046098
-      KeybindHUD_3: -1844810666
-      KeybindHUD_4: -1019275971
-      KeybindHUD_5: 1187469732
-      KeybindHUD_6: 630009191
-      KeybindHUD_7: -1214162495
-      KeybindHUD_8: 264235066
-      KeybindHUD_9: -1990739171
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
