@@ -21,6 +21,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             NotSelected,
             ColorSelection,
             Confirmed,
+            ControllerRebinding,
         }
         
         private struct FCharacterSelectState
@@ -228,6 +229,24 @@ namespace EmptyHouseGames.ProjectHolo.UI
             }
         }
 
+        protected void OnRebindKeyPressed(int PlayerIndex)
+        {
+            FCharacterSelectState SelectionState = CurrentCharacterSelection[PlayerIndex];
+            switch (SelectionState.PlayerSelectionState)
+            {
+                case EPlayerSelectionState.NotSelected:
+                    EHUIController Controller = PlayerControllers[PlayerIndex];
+                    if (Controller != null)
+                    {
+                        CharacterInfoList[PlayerIndex].OpenPlayerRebindScreen(Controller);
+                        CharacterInfoList[PlayerIndex].GetControllerRebindScreen().OnRebindScreenClosed +=
+                            OnControllerRebindScreenClosed;
+                        SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.ControllerRebinding);
+                    }
+                    break;
+            }
+        }
+
         private string GetCharacterIdBySelectionIndex(int CharacterIndex)
         {
             if (CharacterIndex < 0 || CharacterIndex >= SelectableUIList.Count) return null;
@@ -276,8 +295,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
                     break;
             }
-
-            
         }
 
         private void SetPlayerSelectionState(int PlayerIndex, EPlayerSelectionState PlayerSelectionState, bool ForceUpdate = false)
@@ -369,6 +386,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 case EHUIController.EUIButtonInput.Cancel:
                     CancelCharacterSelect(PlayerIndex);
                     return;
+                case EHUIController.EUIButtonInput.Rebind:
+                    OnRebindKeyPressed(PlayerIndex);
+                    return;
             }
         }
 
@@ -453,6 +473,13 @@ namespace EmptyHouseGames.ProjectHolo.UI
             {
                 EHGameInstance.Instance.LoadLevel(OnBackLevelToLoad);
             }
+        }
+
+        private void OnControllerRebindScreenClosed(int PlayerIndex)
+        {
+            SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.NotSelected);
+            CharacterInfoList[PlayerIndex].GetControllerRebindScreen().OnRebindScreenClosed -=
+                OnControllerRebindScreenClosed;
         }
     }
 }

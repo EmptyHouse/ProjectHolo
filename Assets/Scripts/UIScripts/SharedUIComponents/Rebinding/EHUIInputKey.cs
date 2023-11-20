@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
+using UnityEngine.InputSystem.XInput;
 using UnityEngine.UI;
 
 public class EHUIInputKey : MonoBehaviour
@@ -19,9 +21,8 @@ public class EHUIInputKey : MonoBehaviour
     private Sprite DefaultSprite;
     private EControllerType ControllerType;
 
-    public void Start()
+    public void Awake()
     {
-        if (DefaultPlayerIndex < 0) return;
         SetControllerTypeByPlayerIndex(DefaultPlayerIndex);
     }
 
@@ -34,12 +35,11 @@ public class EHUIInputKey : MonoBehaviour
             return;
         }
         
-        string displayName = Device.displayName.ToLower();
-        if (displayName.Contains("xbox"))
+        if (Device is XInputController)
         {
             ControllerType = EControllerType.Xbox;
         }
-        else if (displayName.Contains("playstation"))
+        else if (Device is DualShockGamepad)
         {
             ControllerType = EControllerType.PlayStation;
         }
@@ -50,15 +50,16 @@ public class EHUIInputKey : MonoBehaviour
         }
     }
     
-    public void SetKeyBind(InputControl Keybind)
+    public void SetKeyBind(InputBinding Keybind)
     {
         Text.text = "";
         EHInputBindingTable BindingTable = EHGameInstance.Instance.DataTableManager.GetInputBindingTable();
-        EHInputBindingRow InputBindingRow = BindingTable.GetInputByPath(Keybind.path);
+        EHInputBindingRow InputBindingRow = BindingTable.GetInputByPath(Keybind.effectivePath);
         if (InputBindingRow == null)
         {
             KeybindImage.sprite = DefaultSprite;
-            Text.text = Keybind.displayName;
+            Text.text = Keybind.name;
+            return;
         }
         Sprite ButtonSprite = InputBindingRow.GetSpriteByType(ControllerType);
         KeybindImage.sprite = ButtonSprite;

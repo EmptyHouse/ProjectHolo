@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,7 +10,7 @@ public class EHButton : EHSelectableUI
 {
     
     [SerializeField]
-    private string ButtonText = "Button";
+    private FText ButtonText;
     [Tooltip("Events that will be invoked after clicking the button")]
     public UnityEvent OnButtonPressedEvent;
 
@@ -21,7 +22,7 @@ public class EHButton : EHSelectableUI
     [SerializeField] 
     protected Image UI_ButtonFrame;
     [SerializeField]
-    protected TMP_Text UI_ButtonText;
+    protected EHLocalizedTextComponent UI_ButtonText;
     
     [Header("Button Visuals")]
     public Color DefaultColor = Color.white;
@@ -36,9 +37,13 @@ public class EHButton : EHSelectableUI
     
 
     #region monobehaviour methods
-    protected override void OnValidate()
+    private void Start()
     {
         SetButtonText(ButtonText);
+    }
+
+    protected override void OnValidate()
+    {
         if (UI_ButtonImage)
         {
             UI_ButtonImage.color = DefaultColor;
@@ -46,14 +51,16 @@ public class EHButton : EHSelectableUI
         base.OnValidate();
     }
     #endregion monobehaviour methods
-    public void SetButtonText(string ButtonText)
+    public void SetButtonText(FText ButtonText)
     {
         if (UI_ButtonText)
         {
             this.ButtonText = ButtonText;
-            UI_ButtonText.text = ButtonText;
+            UI_ButtonText.SetText(ButtonText);
         }
     }
+
+    public FText GetButtonText() => ButtonText;
 
     public override void OnSelected()
     {

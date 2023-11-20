@@ -21,6 +21,7 @@ public class EHPlayerController : EHBaseController
     private const string MoveActionName = "Move";
     private const string DashActionName = "Dash";
     private const string GrabActionName = "Grab";
+    private const string BurstActionName = "Burst";
     
     
     // The delay between pressing an input and the action being performed
@@ -28,7 +29,7 @@ public class EHPlayerController : EHBaseController
     private const int BUTTON_INPUT_DELAY = 3;
 
     private const float JoystickThreshold = .45f;
-    protected PlayerInput InGamePlayerInput;
+    protected HoloGameInput InGamePlayerInput;
 
     // Since this is on an event system we will cache the values and update on every tick to the base controller
     private InputAction MoveInputAction;
@@ -40,7 +41,6 @@ public class EHPlayerController : EHBaseController
     protected override void Awake()
     {
         base.Awake();
-        InGamePlayerInput = GetComponent<PlayerInput>();
     }
 
     protected void Start()
@@ -51,6 +51,7 @@ public class EHPlayerController : EHBaseController
     private void OnDestroy()
     {
         UninitializePlayerInputs();
+        InGamePlayerInput.Dispose();
     }
 
     #endregion monobehaviour methods
@@ -99,59 +100,68 @@ public class EHPlayerController : EHBaseController
     #region input action events
     protected virtual void InitializePlayerInputs()
     {
+        InGamePlayerInput = new HoloGameInput();
+        EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+        foreach (var KeyValueControllerBind in Settings.GetPlayerGamepadInputBindings(PlayerNum - 1))
+        {
+            InGamePlayerInput.FindAction(KeyValueControllerBind.Key).ApplyBindingOverride(0, KeyValueControllerBind.Value);
+        }
+        
         InputDevice PlayerDevice = PlayerNum == 1
             ? EHGameInstance.Instance.Player1InputDevice
             : EHGameInstance.Instance.Player2InputDevice;
         List<InputDevice> DeviceList = new List<InputDevice>();
         if (PlayerDevice != null) DeviceList.Add(PlayerDevice);
+        InGamePlayerInput.devices = DeviceList.ToArray();
+        InGamePlayerInput.Enable();
         
-        if (!InGamePlayerInput.SwitchCurrentControlScheme(DeviceList.ToArray()))
-        {
-            Debug.LogWarning("Invalid Input Device Assigned");
-        }
-        InputAction LightAction = InGamePlayerInput.actions[LightActionName];
+        InputAction LightAction = InGamePlayerInput.FindAction(LightActionName, true);
         LightAction.started += OnLightAction;
         LightAction.canceled += OnLightAction;
-        InputAction MediumAction = InGamePlayerInput.actions[MediumActionName];
+        InputAction MediumAction = InGamePlayerInput.FindAction(MediumActionName, true);
         MediumAction.started += OnMediumAction;
         MediumAction.canceled += OnMediumAction;
-        InputAction HeavyAction = InGamePlayerInput.actions[HeavyActionName];
+        InputAction HeavyAction = InGamePlayerInput.FindAction(HeavyActionName, true);
         HeavyAction.started += OnHeavyAction;
         HeavyAction.canceled += OnHeavyAction;
-        InputAction SpecialAction = InGamePlayerInput.actions[SpecialActionName];
+        InputAction SpecialAction = InGamePlayerInput.FindAction(SpecialActionName, true);
         SpecialAction.started += OnSpecialAction;
         SpecialAction.canceled += OnSpecialAction;
-        InGamePlayerInput.actions[PauseActionName].started += OnGamePaused;
-        InputAction DashAction = InGamePlayerInput.actions[DashActionName];
+        InGamePlayerInput.FindAction(PauseActionName).started += OnGamePaused;
+        InputAction DashAction = InGamePlayerInput.FindAction(DashActionName, true);
         DashAction.started += OnDashActionPressed;
-        InputAction GrabAction = InGamePlayerInput.actions[GrabActionName];
+        InputAction GrabAction = InGamePlayerInput.FindAction(GrabActionName, true);
         GrabAction.started += OnGrabActionPressed;
+        InputAction BurstAction = InGamePlayerInput.FindAction(BurstActionName, true);
+        BurstAction.started += OnBurstActionPressed;
         
         // Movement seems unreliable when using events. Instead we will poll it
-        MoveInputAction = InGamePlayerInput.actions[MoveActionName];
+        MoveInputAction = InGamePlayerInput.FindAction(MoveActionName, true);
     }
 
     private void UninitializePlayerInputs()
     {
-        if (InGamePlayerInput)
+        if (InGamePlayerInput != null)
         {
-            InputAction LightAction = InGamePlayerInput.actions[LightActionName];
+            InputAction LightAction = InGamePlayerInput.FindAction(LightActionName);
             LightAction.started -= OnLightAction;
             LightAction.canceled -= OnLightAction;
-            InputAction MediumAction = InGamePlayerInput.actions[MediumActionName];
+            InputAction MediumAction = InGamePlayerInput.FindAction(MediumActionName);
             MediumAction.started -= OnMediumAction;
             MediumAction.canceled -= OnMediumAction;
-            InputAction HeavyAction = InGamePlayerInput.actions[HeavyActionName];
+            InputAction HeavyAction = InGamePlayerInput.FindAction(HeavyActionName);
             HeavyAction.started -= OnHeavyAction;
             HeavyAction.canceled -= OnHeavyAction;
-            InputAction SpecialAction = InGamePlayerInput.actions[SpecialActionName];
+            InputAction SpecialAction = InGamePlayerInput.FindAction(SpecialActionName);
             SpecialAction.started -= OnSpecialAction;
             SpecialAction.canceled -= OnSpecialAction;
-            InputAction DashAction = InGamePlayerInput.actions[DashActionName];
+            InputAction DashAction = InGamePlayerInput.FindAction(DashActionName);
             DashAction.started -= OnDashActionPressed;
-            InputAction GrabAction = InGamePlayerInput.actions[GrabActionName];
+            InputAction GrabAction = InGamePlayerInput.FindAction(GrabActionName);
             GrabAction.started -= OnGrabActionPressed;
-            InGamePlayerInput.actions[PauseActionName].started -= OnGamePaused;
+            InputAction BurstAction = InGamePlayerInput.FindAction(BurstActionName);
+            BurstAction.started -= OnBurstActionPressed;
+            InGamePlayerInput.FindAction(PauseActionName).started -= OnGamePaused;
         }
     }
 
@@ -198,6 +208,13 @@ public class EHPlayerController : EHBaseController
         EButtonInput GrabInput = EButtonInput.Light | EButtonInput.Special;
         UpdateCachedInput(GrabInput, true);
         ClearNextFrame |= GrabInput;
+    }
+
+    private void OnBurstActionPressed(CallbackContext Context)
+    {
+        EButtonInput BurstInput = EButtonInput.Light | EButtonInput.Medium | EButtonInput.Heavy | EButtonInput.Special;
+        UpdateCachedInput(BurstInput, true);
+        ClearNextFrame |= BurstInput;
     }
 
     private void OnGamePaused(CallbackContext Context)

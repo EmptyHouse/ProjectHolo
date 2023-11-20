@@ -383,6 +383,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isPopupScene: 0
+  shouldNotStack: 0
   SelectableUIList: []
   ControllerTemplate: {fileID: 3021184203986308932, guid: dd555269a099ba2408724b8b24a92d95, type: 3}
   PlayerPanels:
@@ -1238,6 +1239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isPopupScene: 0
+  shouldNotStack: 0
   SelectableUIList:
   - {fileID: 8246623567646371194}
   - {fileID: 7030025642895583903}
@@ -1317,6 +1319,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isPopupScene: 0
+  shouldNotStack: 0
   SelectableUIList: []
 --- !u!1 &8838246844115194885
 GameObject:
@@ -1914,6 +1917,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -754298709, guid: 19d4b7ffc0fcf164688240114bc98a7a, type: 3}
+    - target: {fileID: 5135080930050381363, guid: 6d4bb2a43cd9f5844bc010a596643011, type: 3}
+      propertyPath: DefaultText.TextId
+      value: ChrSl_P2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5135080930050381363, guid: 6d4bb2a43cd9f5844bc010a596643011, type: 3}
+      propertyPath: DefaultText.TextHashCode
+      value: -1654237369
+      objectReference: {fileID: 0}
     - target: {fileID: 5602588915447766725, guid: 6d4bb2a43cd9f5844bc010a596643011, type: 3}
       propertyPath: m_text
       value: Player 2

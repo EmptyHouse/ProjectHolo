@@ -62,6 +62,24 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Rebind"",
+                    ""type"": ""Button"",
+                    ""id"": ""fc428ee2-5046-47a2-92c3-6b9a0ae3d030"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""ResetDefaults"",
+                    ""type"": ""Button"",
+                    ""id"": ""635e5998-a0ad-46ff-983a-a202ade0b2e1"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -273,6 +291,28 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
                     ""action"": ""Confirm"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f9f70ff1-fb60-430d-b038-8c6a01a9db8f"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Rebind"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d8d96058-0893-44cd-92a1-877b35085a75"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""ResetDefaults"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -291,6 +331,8 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
         m_UI_Submit = m_UI.FindAction("Submit", throwIfNotFound: true);
         m_UI_Cancel = m_UI.FindAction("Cancel", throwIfNotFound: true);
         m_UI_Confirm = m_UI.FindAction("Confirm", throwIfNotFound: true);
+        m_UI_Rebind = m_UI.FindAction("Rebind", throwIfNotFound: true);
+        m_UI_ResetDefaults = m_UI.FindAction("ResetDefaults", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -356,6 +398,8 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_UI_Submit;
     private readonly InputAction m_UI_Cancel;
     private readonly InputAction m_UI_Confirm;
+    private readonly InputAction m_UI_Rebind;
+    private readonly InputAction m_UI_ResetDefaults;
     public struct UIActions
     {
         private @HoloUIInput m_Wrapper;
@@ -364,6 +408,8 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
         public InputAction @Submit => m_Wrapper.m_UI_Submit;
         public InputAction @Cancel => m_Wrapper.m_UI_Cancel;
         public InputAction @Confirm => m_Wrapper.m_UI_Confirm;
+        public InputAction @Rebind => m_Wrapper.m_UI_Rebind;
+        public InputAction @ResetDefaults => m_Wrapper.m_UI_ResetDefaults;
         public InputActionMap Get() { return m_Wrapper.m_UI; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -385,6 +431,12 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
             @Confirm.started += instance.OnConfirm;
             @Confirm.performed += instance.OnConfirm;
             @Confirm.canceled += instance.OnConfirm;
+            @Rebind.started += instance.OnRebind;
+            @Rebind.performed += instance.OnRebind;
+            @Rebind.canceled += instance.OnRebind;
+            @ResetDefaults.started += instance.OnResetDefaults;
+            @ResetDefaults.performed += instance.OnResetDefaults;
+            @ResetDefaults.canceled += instance.OnResetDefaults;
         }
 
         private void UnregisterCallbacks(IUIActions instance)
@@ -401,6 +453,12 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
             @Confirm.started -= instance.OnConfirm;
             @Confirm.performed -= instance.OnConfirm;
             @Confirm.canceled -= instance.OnConfirm;
+            @Rebind.started -= instance.OnRebind;
+            @Rebind.performed -= instance.OnRebind;
+            @Rebind.canceled -= instance.OnRebind;
+            @ResetDefaults.started -= instance.OnResetDefaults;
+            @ResetDefaults.performed -= instance.OnResetDefaults;
+            @ResetDefaults.canceled -= instance.OnResetDefaults;
         }
 
         public void RemoveCallbacks(IUIActions instance)
@@ -433,5 +491,7 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
         void OnSubmit(InputAction.CallbackContext context);
         void OnCancel(InputAction.CallbackContext context);
         void OnConfirm(InputAction.CallbackContext context);
+        void OnRebind(InputAction.CallbackContext context);
+        void OnResetDefaults(InputAction.CallbackContext context);
     }
 }

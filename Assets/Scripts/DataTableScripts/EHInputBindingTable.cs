@@ -33,7 +33,7 @@ public class EHInputBindingRow : EHTableRow
     public string InputPath;
     public Sprite DefaultImage;
     public Sprite PlayStationImage;
-    public string KeyDisplayName;
+    public FText keyDisplayId;
 
     public Sprite GetSpriteByType(EControllerType ControllerType)
     {

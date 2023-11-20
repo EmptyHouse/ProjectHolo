@@ -14,7 +14,7 @@ namespace EmptyHouseGames.Training
         protected override void InitializePlayerInputs()
         {
             base.InitializePlayerInputs();
-            InputAction TrainingResetAction = InGamePlayerInput.actions[TrainingResetName];
+            InputAction TrainingResetAction = InGamePlayerInput.FindAction(TrainingResetName);
             TrainingResetAction.started += OnTrainingButtonPressed;
         }
 

@@ -13,19 +13,17 @@ public class EHSettingsSlider : EHSelectableSettingsUI
 
     [SerializeField] 
     private EHSlider Slider;
+    [SerializeField]
+    private int MinValue;
+
+    [SerializeField] private int MaxValue;
 
     protected override void Start()
     {
         base.Start();
-        EHGameUserSettingRow UserSettingsRow = EHGameInstance.Instance.DataTableManager.GetUserSettingByRow(SettingKey);
-        if (UserSettingsRow == null)
-        {
-            Debug.LogWarning("Could not find data table row..." + SettingKey);
-            return;
-        }
 
-        Slider.SetMinValue(UserSettingsRow.MinIntValue);
-        Slider.SetMaxValue(UserSettingsRow.MaxIntValue);
+        Slider.SetMinValue(MinValue);
+        Slider.SetMaxValue(MaxValue);
         Slider.OnValueChanged.AddListener(OnSliderValueChanged);
     }
 
@@ -47,25 +45,24 @@ public class EHSettingsSlider : EHSelectableSettingsUI
     public override void UpdateSettingsValue()
     {
         EHGameUserSettings GameUserSettings = EHGameInstance.Instance.GetGameUserSettings();
-        if (GameUserSettings.GetIntValue(SettingKey, out int Value))
-        {
-            Slider.SetValue(Value);
-            SliderValueText.text = Value.ToString();
-            
-        }
+        // if (GameUserSettings.GetIntValue(SettingKey, out int Value))
+        // {
+        //     Slider.SetValue(Value);
+        //     SliderValueText.text = Value.ToString();
+        // }
     }
 
     public override void UpdateSettingName()
     {
         EHGameUserSettingsTable UserSettingsTable = EHGameInstance.Instance.DataTableManager.GetGameUserSettingsTable();
-        EHGameUserSettingRow SettingsRow = UserSettingsTable.FindRow(SettingKey);
-        if (SettingsRow == null)
-        {
-            Debug.LogWarning("Setting Not Found: " + SettingKey);
-            return;
-        }
-
-        SliderText.text = SettingsRow.SettingName;
+        // EHGameUserSettingRow SettingsRow = UserSettingsTable.FindRow(SettingKey);
+        // if (SettingsRow == null)
+        // {
+        //     Debug.LogWarning("Setting Not Found: " + SettingKey);
+        //     return;
+        // }
+        //
+        // SliderText.text = SettingsRow.SettingName;
     }
 
     public override void OnHorizontalDirectionChanged(int XInput)

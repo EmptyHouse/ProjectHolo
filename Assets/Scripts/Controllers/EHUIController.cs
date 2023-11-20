@@ -13,6 +13,8 @@ public class EHUIController : MonoBehaviour
     private const string SubmitActionName = "Submit";
     private const string CancelActionName = "Cancel";
     private const string ConfirmActionName = "Confirm";
+    private const string RebindActionName = "Rebind";
+    private const string ResetDefaultsActionName = "ResetDefaults";
     
     [System.Serializable]
     private struct FUIButtonInput
@@ -26,6 +28,8 @@ public class EHUIController : MonoBehaviour
         Submit,
         Cancel,
         Confirm,
+        Rebind,
+        ResetDefaults,
         Size,
     }
     
@@ -70,6 +74,14 @@ public class EHUIController : MonoBehaviour
         ConfirmAction.started += OnConfirmAction;
         ConfirmAction.canceled += OnConfirmAction;
 
+        InputAction RebindAction = AssociatedPlayerInput.actions[RebindActionName];
+        RebindAction.started += OnRebindAction;
+        RebindAction.canceled -= OnRebindAction;
+
+        InputAction ResetDefaults = AssociatedPlayerInput.actions[ResetDefaultsActionName];
+        ResetDefaults.started += OnResetDefaultsAction;
+        ResetDefaults.canceled += OnResetDefaultsAction;
+
         JoystickAction = AssociatedPlayerInput.actions[MoveActionName];
         enabled = true;
         return WasSwitched;
@@ -89,6 +101,10 @@ public class EHUIController : MonoBehaviour
         InputAction ConfirmAction = AssociatedPlayerInput.actions[ConfirmActionName];
         ConfirmAction.started -= OnConfirmAction;
         ConfirmAction.canceled -= OnConfirmAction;
+
+        InputAction RebindAction = AssociatedPlayerInput.actions[RebindActionName];
+        RebindAction.started -= OnRebindAction;
+        RebindAction.canceled -= OnRebindAction;
         
         JoystickAction = null;
         enabled = false;
@@ -152,6 +168,30 @@ public class EHUIController : MonoBehaviour
         else
         {
             OnButtonReleasedEvent?.Invoke(EUIButtonInput.Confirm, Index);
+        }
+    }
+
+    private void OnRebindAction(CallbackContext Context)
+    {
+        if (Context.ReadValueAsButton())
+        {
+            OnButtonPressedEvent?.Invoke(EUIButtonInput.Rebind, Index);
+        }
+        else
+        {
+            OnButtonReleasedEvent?.Invoke(EUIButtonInput.Rebind, Index);
+        }
+    }
+
+    private void OnResetDefaultsAction(CallbackContext Context)
+    {
+        if (Context.ReadValueAsButton())
+        {
+            OnButtonPressedEvent?.Invoke(EUIButtonInput.ResetDefaults, Index);
+        }
+        else
+        {
+            OnButtonReleasedEvent?.Invoke(EUIButtonInput.ResetDefaults, Index);
         }
     }
     #endregion button inputs

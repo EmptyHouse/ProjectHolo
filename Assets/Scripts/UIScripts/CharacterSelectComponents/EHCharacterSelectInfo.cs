@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -18,6 +19,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private EHCharacterPortrait CharacterPortraitGroup;
         [SerializeField] 
         private EHCharacterColorSelect CharacterColorSelect;
+        [SerializeField] 
+        private EHUIControllerBindingScreen PlayerRebindScreen;
         private bool IsActive = true;
 
         public void UpdateFromCharacterData(EHCharacterData CharacterData)
@@ -88,6 +91,16 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     OnCharacterSelectionCancelled();
                     break;
             }
+        }
+
+        public EHUIControllerBindingScreen GetControllerRebindScreen()
+        {
+            return PlayerRebindScreen;
+        }
+
+        public void OpenPlayerRebindScreen(EHUIController Controller)
+        {
+            PlayerRebindScreen.OpenControllerRebindingScreen(Controller);
         }
     }
 }

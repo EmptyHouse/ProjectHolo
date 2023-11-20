@@ -5,6 +5,7 @@ using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.InputSystem;
 
 public enum ESettingType
 {
@@ -13,10 +14,12 @@ public enum ESettingType
 }
 
 [Serializable]
-public class EHSettingValue
+public class EHSettingsSave
 {
-    public string SettingId;
-    public int IntValue;
+    public bool IsFullScreen { get; set; }
+    public int MasterVolume { get; set; }
+    public Dictionary<string, string> Player1GamepadBindings { get; set; }
+    public Dictionary<string, string> Player2GamepadBindings { get; set; }
 }
 
 [CreateAssetMenu(fileName = "GameUserSettings", menuName = "ScriptableObjects/GameUserSettings", order = 1)]
@@ -26,7 +29,7 @@ public class EHGameUserSettings : ScriptableObject
     public const string FullScreenKey = "IsFullScreen";
     public const string MasterVolumeKey = "MasterVolume";
 
-    private List<EHSettingValue> CurrentSettings;
+    private EHSettingsSave CurrentSettings;
     [SerializeField]
     private AudioMixer SoundMixer;
     
@@ -60,61 +63,37 @@ public class EHGameUserSettings : ScriptableObject
                 BinaryFormatter Formatter = new BinaryFormatter();
                 FileStream Stream = new FileStream(path, FileMode.Open);
 
-                CurrentSettings = Formatter.Deserialize(Stream) as List<EHSettingValue>;
+                CurrentSettings = Formatter.Deserialize(Stream) as EHSettingsSave;
                 Stream.Close();
-                if (CurrentSettings.Count == 0)
+                if (CurrentSettings == null)
                 {
-                    CurrentSettings = EHGameInstance.Instance.DataTableManager.GetGameUserSettingsTable()
-                        .GetDefaultSettingsList();
+                    CurrentSettings = GetDefaultSettingsSave();
                 }
             }
             catch (Exception e)
             {
-               CurrentSettings = EHGameInstance.Instance.DataTableManager.GetGameUserSettingsTable().GetDefaultSettingsList();
+               CurrentSettings = GetDefaultSettingsSave();
                 Debug.LogError(e);
             }
         }
         else
         {
-            CurrentSettings = EHGameInstance.Instance.DataTableManager.GetGameUserSettingsTable().GetDefaultSettingsList();
+            CurrentSettings = GetDefaultSettingsSave();
         }
-
-        if (GetIntValue(MasterVolumeKey, out int MasterVolume))
-        {
-            SetMasterVolume(MasterVolume);
-        }
-
-        if (GetBoolValue(FullScreenKey, out bool IsFullScreen))
-        {
-            SetFullScreen(IsFullScreen);
-        }
+        InitializeGameUserSettings();
     }
 
     #region getter functions
-    public bool GetIntValue(string Key, out int Value)
+
+    private EHSettingsSave GetDefaultSettingsSave()
     {
-        EHSettingValue SettingValue = GetSettingValueByKey(Key);
-        if (SettingValue == null)
+        return new EHSettingsSave()
         {
-            Value = 0;
-            return false;
-        }
-
-        Value = SettingValue.IntValue;
-        return true;
-    }
-
-    public bool GetBoolValue(string Key, out bool Value)
-    {
-        EHSettingValue SettingValue = GetSettingValueByKey(Key);
-        if (SettingValue == null)
-        {
-            Value = false;
-            return false;
-        }
-
-        Value = SettingValue.IntValue != 0;
-        return true;
+            IsFullScreen = true,
+            MasterVolume = 10,
+            Player1GamepadBindings = new Dictionary<string, string>(),
+            Player2GamepadBindings = new Dictionary<string, string>()
+        };
     }
 
     public bool GetSettingName(string Key, out string Name)
@@ -133,56 +112,42 @@ public class EHGameUserSettings : ScriptableObject
     
     #region setter functions
 
-    public void SetIntValue(string Key, int Value)
+    public void SetPlayerGamepadInputBindings(Dictionary<string, string> ReboundInputs, int PlayerIndex)
     {
-        EHSettingValue SettingValue = GetSettingValueByKey(Key);
-        if (SettingValue == null)
-        {
-            Debug.LogWarning("Setting Value was not found for key: " + Key);
-            return;
-        }
-
-        EHGameUserSettingRow SettingRow = EHGameInstance.Instance.DataTableManager.GetUserSettingByRow(Key);
-        if (SettingRow != null)
-        {
-            Value = Mathf.Clamp(Value, SettingRow.MinIntValue, SettingRow.MaxIntValue);
-        }
-        SettingValue.IntValue = Value;
+        if (PlayerIndex == 0)
+            CurrentSettings.Player1GamepadBindings = ReboundInputs;
+        else
+            CurrentSettings.Player2GamepadBindings = ReboundInputs;
     }
-
-    public void SetBoolValue(string Key, bool Value)
+    
+    public Dictionary<string, string> GetPlayerGamepadInputBindings(int PlayerIndex)
     {
-        EHSettingValue SettingValue = GetSettingValueByKey(Key);
-        if (SettingValue == null)
+        var PlayerAltInput = PlayerIndex == 0 ? CurrentSettings.Player1GamepadBindings : CurrentSettings.Player2GamepadBindings;
+        if (PlayerAltInput == null)
         {
-            Debug.LogWarning("Setting Value was not found for key: " + Key);
-            return;
+            PlayerAltInput = new Dictionary<string, string>();
         }
 
-        SettingValue.IntValue = Value ? 1 : 0;
-    }
-    #endregion setter functions
-
-    private EHSettingValue GetSettingValueByKey(string Key)
-    {
-        foreach (EHSettingValue SettingValue in CurrentSettings)
-        {
-            if (SettingValue.SettingId == Key)
-                return SettingValue;
-        }
-
-        return null;
+        return PlayerAltInput;
     }
 
     public void ResetToDefaults()
     {
-        
+        CurrentSettings = GetDefaultSettingsSave();
+        InitializeGameUserSettings();
+    }
+
+    private void InitializeGameUserSettings()
+    {
+        SetMasterVolume(CurrentSettings.MasterVolume);
+        SetFullScreen(CurrentSettings.IsFullScreen);
     }
 
     public void SetMasterVolume(int Value)
     {
-        SetIntValue(MasterVolumeKey, Value);
-        GetIntValue(MasterVolumeKey, out int AudioVal);
+        Value = Mathf.Clamp(Value, 0, 10);
+        CurrentSettings.MasterVolume = Value;
+        int AudioVal = CurrentSettings.MasterVolume;
         if (AudioVal == 0)
         {
             SoundMixer.SetFloat(MasterVolumeKey, MutedVolume);
@@ -194,6 +159,8 @@ public class EHGameUserSettings : ScriptableObject
         }
     }
 
+    public int GetMasterVolume() => CurrentSettings.MasterVolume;
+
     public void SetFullScreen(bool Value)
     {
         if (Application.platform == RuntimePlatform.WebGLPlayer)
@@ -201,13 +168,13 @@ public class EHGameUserSettings : ScriptableObject
             return;
         }
 
-        SetBoolValue(FullScreenKey, Value);
-        if (GetBoolValue(FullScreenKey, out bool FullScreenOn))
-        {
-            GetResolution(FullScreenOn, out int ScreenWidth, out int ScreenHeight);
-            Screen.SetResolution(ScreenWidth, ScreenHeight, FullScreenOn);
-        }
+        CurrentSettings.IsFullScreen = Value;
+        GetResolution(Value, out int ScreenWidth, out int ScreenHeight);
+        Screen.SetResolution(ScreenWidth, ScreenHeight, Value);
     }
+
+    public bool GetFullScreen() => CurrentSettings.IsFullScreen;
+    #endregion
 
     public void GetResolution(bool IsFullScreen, out int Width, out int Height)
     {

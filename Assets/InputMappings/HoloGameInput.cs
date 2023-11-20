@@ -42,7 +42,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""id"": ""5af6d66f-4fba-4940-a44e-c52c35474e64"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Press"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -51,7 +51,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""id"": ""f3aab425-66ed-4cb2-8393-8c6d424fbccd"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Press"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -60,7 +60,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""id"": ""3c9609bf-3a69-44b0-9625-ebfe537c37a7"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Press"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -69,7 +69,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""id"": ""d8c6b948-be7e-4741-8a47-1b7e13ab91ba"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Press"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -78,7 +78,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""id"": ""1b80b51c-0fd7-4d84-98d5-e14a41808789"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Press"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -87,7 +87,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""id"": ""f9da13d7-22ab-4cd0-a256-6c159b5f9855"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Press"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -96,7 +96,16 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""id"": ""7052b5de-25cf-42e1-a45d-565a3f948bd7"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Press"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Burst"",
+                    ""type"": ""Button"",
+                    ""id"": ""eebee9a0-3501-4675-a2cf-ce540432111f"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""Press"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -329,6 +338,17 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""action"": ""TrainingReset"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6e013330-8219-4dfc-8830-344efa71295c"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Burst"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -368,6 +388,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
         m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
         m_Player_Dash = m_Player.FindAction("Dash", throwIfNotFound: true);
         m_Player_Grab = m_Player.FindAction("Grab", throwIfNotFound: true);
+        m_Player_Burst = m_Player.FindAction("Burst", throwIfNotFound: true);
         m_Player_TrainingReset = m_Player.FindAction("TrainingReset", throwIfNotFound: true);
     }
 
@@ -438,6 +459,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Pause;
     private readonly InputAction m_Player_Dash;
     private readonly InputAction m_Player_Grab;
+    private readonly InputAction m_Player_Burst;
     private readonly InputAction m_Player_TrainingReset;
     public struct PlayerActions
     {
@@ -451,6 +473,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
         public InputAction @Pause => m_Wrapper.m_Player_Pause;
         public InputAction @Dash => m_Wrapper.m_Player_Dash;
         public InputAction @Grab => m_Wrapper.m_Player_Grab;
+        public InputAction @Burst => m_Wrapper.m_Player_Burst;
         public InputAction @TrainingReset => m_Wrapper.m_Player_TrainingReset;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
@@ -485,6 +508,9 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
             @Grab.started += instance.OnGrab;
             @Grab.performed += instance.OnGrab;
             @Grab.canceled += instance.OnGrab;
+            @Burst.started += instance.OnBurst;
+            @Burst.performed += instance.OnBurst;
+            @Burst.canceled += instance.OnBurst;
             @TrainingReset.started += instance.OnTrainingReset;
             @TrainingReset.performed += instance.OnTrainingReset;
             @TrainingReset.canceled += instance.OnTrainingReset;
@@ -516,6 +542,9 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
             @Grab.started -= instance.OnGrab;
             @Grab.performed -= instance.OnGrab;
             @Grab.canceled -= instance.OnGrab;
+            @Burst.started -= instance.OnBurst;
+            @Burst.performed -= instance.OnBurst;
+            @Burst.canceled -= instance.OnBurst;
             @TrainingReset.started -= instance.OnTrainingReset;
             @TrainingReset.performed -= instance.OnTrainingReset;
             @TrainingReset.canceled -= instance.OnTrainingReset;
@@ -564,6 +593,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
         void OnPause(InputAction.CallbackContext context);
         void OnDash(InputAction.CallbackContext context);
         void OnGrab(InputAction.CallbackContext context);
+        void OnBurst(InputAction.CallbackContext context);
         void OnTrainingReset(InputAction.CallbackContext context);
     }
 }

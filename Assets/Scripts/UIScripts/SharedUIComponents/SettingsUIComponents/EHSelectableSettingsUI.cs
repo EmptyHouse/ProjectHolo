@@ -5,9 +5,6 @@ using UnityEngine;
 
 public abstract class EHSelectableSettingsUI : EHSelectableUI
 {
-    [SerializeField]
-    protected string SettingKey;
-    
     protected virtual void Start()
     {
         UpdateSettingName();

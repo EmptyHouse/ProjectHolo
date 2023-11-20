@@ -311,6 +311,9 @@ public class EHGameInstance : MonoBehaviour
     }
 
     public EHLocalizedManager GetLocalizedManager() => LocalizedManager;
+
+    public InputDevice GetPlayerInputDeviceByIndex(int PlayerIndex) =>
+        PlayerIndex == 0 ? Player1InputDevice : Player2InputDevice;
 }
 
 // The 

@@ -9,13 +9,15 @@ public class EHBaseScene : MonoBehaviour
     [SerializeField]
     [Tooltip("Mark this true if this is a scene that will act as a popup instead of an entirely different window")]
     private bool isPopupScene = false;
+    [SerializeField]
+    private bool shouldNotStack = false;
 
     protected EHBaseHUD AssociatedHUD;
     [SerializeField]
     protected List<EHSelectableUI> SelectableUIList;
     protected int CurrentSelectableIndex = -1;
     public bool IsPopupScene { get { return isPopupScene; } }
-    private FVector2Int PrevioudsInput = FVector2Int.Zero;
+    private FVector2Int PreviousInput = FVector2Int.Zero;
 
     #region monobehaviour methods
     protected virtual void Awake()
@@ -56,7 +58,7 @@ public class EHBaseScene : MonoBehaviour
     public virtual void OnHideScene()
     {
         this.gameObject.SetActive(false);
-        PrevioudsInput = FVector2Int.Zero;
+        PreviousInput = FVector2Int.Zero;
     }
 
     public virtual void PushMe()
@@ -125,7 +127,7 @@ public class EHBaseScene : MonoBehaviour
             CurrentSelectedUI.OnHorizontalDirectionChanged(InputDirection.X);
         }
 
-        PrevioudsInput = InputDirection;
+        PreviousInput = InputDirection;
     }
 
     

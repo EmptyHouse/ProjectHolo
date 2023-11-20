@@ -82,6 +82,7 @@ MonoBehaviour:
     WorldDataTable: {fileID: 11400000, guid: d0bef30d0e321bb4f94601a344db717c, type: 2}
     GameModeTable: {fileID: 11400000, guid: 4cfc077167f464646ba6ae8f7309575d, type: 2}
     UserSettingTable: {fileID: 11400000, guid: e78ce5f87986b564482d9bc16d6d46d3, type: 2}
+    InputBindingTable: {fileID: 11400000, guid: 00e003c3aecc7e14890f5ea6ccd20287, type: 2}
   ControllerCollection: {fileID: 11400000, guid: 4539666b26fad244ab85001ba5c9bae1, type: 2}
   VisualFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}
   GameUserSettings: {fileID: 11400000, guid: 289fd8d612019d644ba39f6a854c3312, type: 2}

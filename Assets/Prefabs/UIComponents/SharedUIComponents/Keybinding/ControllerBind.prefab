@@ -295,7 +295,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Medium
+  m_text: Button
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 02ac2a94d21dfbd4591606a046eab806, type: 2}
   m_sharedMaterial: {fileID: 2051661050538766587, guid: 02ac2a94d21dfbd4591606a046eab806, type: 2}
@@ -511,7 +511,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   IsDisabled: 0
-  ButtonText: Button
+  ButtonText:
+    TextId: 
+    TextHashCode: 0
   OnButtonPressedEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -523,7 +525,7 @@ MonoBehaviour:
       m_Calls: []
   UI_ButtonImage: {fileID: 0}
   UI_ButtonFrame: {fileID: 0}
-  UI_ButtonText: {fileID: 0}
+  UI_ButtonText: {fileID: 6131734386133025214}
   DefaultColor: {r: 1, g: 1, b: 1, a: 1}
   SelectedColor: {r: 1, g: 1, b: 1, a: 1}
   PressedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
@@ -541,7 +543,7 @@ MonoBehaviour:
     m_Groups: Gamepad
     m_Action: Light
     m_Flags: 0
-  ButtonNameText: {fileID: 6131734386133025214}
+  UIInputKeyIcon: {fileID: 4397898514276291}
 --- !u!1001 &8032991083819408811
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -643,6 +645,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
+--- !u!114 &4397898514276291 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8031454192140550760, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
+  m_PrefabInstance: {fileID: 8032991083819408811}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b9a5e263a0d41e47a67cb3a9792994d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &8174456537129130949 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2164940858483017326, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}

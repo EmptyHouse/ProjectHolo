@@ -263,6 +263,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DefaultPlayerIndex: -1
-  KeybindImage: {fileID: 0}
+  KeybindImage: {fileID: 5816186879323819776}
   Text: {fileID: 8226941179544698613}
   DefaultSprite: {fileID: -1093293250, guid: ef103363cfcdcdf4abbe36f18a76e794, type: 3}

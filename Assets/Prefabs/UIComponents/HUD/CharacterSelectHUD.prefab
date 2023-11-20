@@ -1224,6 +1224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isPopupScene: 0
+  shouldNotStack: 0
   SelectableUIList:
   - {fileID: 3446198192303707613}
   - {fileID: 228207384853646277}
@@ -1577,6 +1578,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isPopupScene: 0
+  shouldNotStack: 0
   SelectableUIList:
   - {fileID: 5939879514170619460}
   - {fileID: 1586200198201519509}
@@ -1752,9 +1754,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 809843573}
     m_Modifications:
+    - target: {fileID: 499684946783306057, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 964134665329773686, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1649813471590613472, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2605349280702573717, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3160934824613558376, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3280697082737807993, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 4211977734166840311, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_Pivot.x
@@ -1856,6 +1878,10 @@ PrefabInstance:
       propertyPath: m_HorizontalAlignment
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5052585265864914904, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5116478864810479687, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_LocalScale.x
       value: -1
@@ -1863,6 +1889,10 @@ PrefabInstance:
     - target: {fileID: 6456295510261112929, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6776213688487975955, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6937336852784440503, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: CharacterPortrait
@@ -1891,6 +1921,10 @@ PrefabInstance:
     - target: {fileID: 8102953319017978169, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: DefaultText.TextHashCode
       value: -1654237369
+      objectReference: {fileID: 0}
+    - target: {fileID: 8588507986831757775, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9173878086503682886, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_LocalScale.x
@@ -3201,6 +3235,10 @@ PrefabInstance:
     - target: {fileID: 7983638384573557434, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_Name
       value: CharacterInfo1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983638384573557434, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

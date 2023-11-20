@@ -30,7 +30,6 @@ public class FText : ISerializationCallbackReceiver
     private void UpdateHashCode()
     {
         if (string.IsNullOrEmpty(TextId)) return;
-        
         TextHashCode = TextId.GetHashCode();
     }
 

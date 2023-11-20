@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public enum ELocalizedLanguage
 {
@@ -13,12 +15,29 @@ public enum ELocalizedLanguage
 
 public class EHLocalizedManager : MonoBehaviour
 {
-    private UnityAction OnUpdateLanguage;
+    public UnityAction OnLanguageUpdated;
     [SerializeField]
     private TextAsset[] LocalizedTextAssets;
     private Dictionary<int, string> LanguageLookupTable;
     [SerializeField]
     private ELocalizedLanguage CurrentLanguage = ELocalizedLanguage.None;
+
+    private void Update()
+    {
+        // Debug, Remove later
+        if (Keyboard.current.periodKey.wasPressedThisFrame)
+        {
+            if (CurrentLanguage == ELocalizedLanguage.CN)
+            {
+                CurrentLanguage = ELocalizedLanguage.EN;
+            }
+            else
+            {
+                CurrentLanguage = ELocalizedLanguage.CN;
+            }
+            LoadLanguage();
+        }
+    }
 
     public void LoadLanguage()
     {
@@ -42,6 +61,7 @@ public class EHLocalizedManager : MonoBehaviour
             }
             LanguageLookupTable.Add(KeyHash, LocalizedData.Value);
         }
+        OnLanguageUpdated?.Invoke();
     }
 
     public string GetTextById(int TextId)

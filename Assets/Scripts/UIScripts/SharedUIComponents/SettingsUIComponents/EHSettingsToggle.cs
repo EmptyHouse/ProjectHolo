@@ -46,26 +46,26 @@ public class EHSettingsToggle : EHSelectableSettingsUI
     public override void UpdateSettingsValue()
     {
         EHGameUserSettings GameUserSettings = EHGameInstance.Instance.GetGameUserSettings();
-        if (GameUserSettings.GetBoolValue(SettingKey, out bool Value))
-        {
-            if (ToggleImage)
-            {
-                ToggleImage.sprite = Value ? SpriteOptionOn : SpriteOptionOff;
-            }
-        }
+        // if (GameUserSettings.GetBoolValue(SettingKey, out bool Value))
+        // {
+        //     if (ToggleImage)
+        //     {
+        //         ToggleImage.sprite = Value ? SpriteOptionOn : SpriteOptionOff;
+        //     }
+        // }
     }
 
     public override void UpdateSettingName()
     {
         EHGameUserSettings GameUserSettings = EHGameInstance.Instance.GetGameUserSettings();
-        if (GameUserSettings.GetSettingName(SettingKey, out string Name))
-        {
-            Button.SetButtonText(Name);
-        }
-        else
-        {
-            Debug.LogWarning("Setting Id Was Not Found: " + SettingKey);
-        }
+        // if (GameUserSettings.GetSettingName(SettingKey, out string Name))
+        // {
+        //     //Button.SetButtonText(Name);
+        // }
+        // else
+        // {
+        //     Debug.LogWarning("Setting Id Was Not Found: " + SettingKey);
+        // }
     }
 
     #endregion

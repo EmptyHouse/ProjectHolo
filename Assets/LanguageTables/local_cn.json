@@ -15,13 +15,16 @@
     "ChrSl_P1" : "玩家1",
     "ChrSl_P2" : "玩家2",
 
-    "Key_Lt" : "Light",
-    "Key_Med" : "Medium",
-    "Key_Hvy" : "Heavy",
-    "Key_Sp" : "Special",
-    "Key_Dsh" : "Dash",
-    "Key_Grb" : "Grab",
-    "Key_Brst" : "Burst",
+    "Key_Lt" : "轻",
+    "Key_Med" : "中等",
+    "Key_Hvy" : "重",
+    "Key_Sp" : "特殊",
+    "Key_Dsh" : "短跑",
+    "Key_Grb" : "抓",
+    "Key_Brst" : "爆",
+    "Key_Title" : "配置控件",
+    "Key_PrssToBind" : "按任意按钮进行绑定",
+    "Key_PressStrt" : "按开始取消",
 
     "Char_Gura" : "噶呜・古拉",
     "Char_Ina" : "一伊那尓栖"

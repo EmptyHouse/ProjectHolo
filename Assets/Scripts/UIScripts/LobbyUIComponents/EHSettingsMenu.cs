@@ -30,10 +30,7 @@ public class EHSettingsMenu : EHBaseScene
     public void OnFullScreenButtonPressed()
     {
         EHGameUserSettings GameUserSettings = EHGameInstance.Instance.GetGameUserSettings();
-        if (GameUserSettings.GetBoolValue(EHGameUserSettings.FullScreenKey, out bool Value))
-        {
-            GameUserSettings.SetFullScreen(!Value);
-        }
+        GameUserSettings.SetFullScreen(!GameUserSettings.GetFullScreen());
     }
 
     public void OnMasterVolumeChanged(int Value)

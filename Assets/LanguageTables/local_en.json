@@ -22,6 +22,9 @@
     "Key_Dsh" : "Dash",
     "Key_Grb" : "Grab",
     "Key_Brst" : "Burst",
+    "Key_Title" : "Configure Controls",
+    "Key_PrssToBind" : "Press Any Key To Bind",
+    "Key_PressStrt" : "Press Start To Cancel",
 
     "Char_Gura" : "Gawr Gura",
     "Char_Ina" : "Ninomae Ina'nis"
