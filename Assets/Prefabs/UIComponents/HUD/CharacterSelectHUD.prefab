@@ -1964,6 +1964,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.x
       value: -8
       objectReference: {fileID: 0}
+    - target: {fileID: 3326574441762812231, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4211977734166840311, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_Pivot.x
       value: 1
@@ -2109,6 +2113,10 @@ PrefabInstance:
       value: -1654237369
       objectReference: {fileID: 0}
     - target: {fileID: 8588507986831757775, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8806590022514103610, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: DefaultPlayerIndex
       value: 1
       objectReference: {fileID: 0}

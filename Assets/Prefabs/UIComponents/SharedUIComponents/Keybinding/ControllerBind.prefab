@@ -511,9 +511,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   IsDisabled: 0
-  ButtonText:
-    TextId: 
-    TextHashCode: 0
   OnButtonPressedEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -525,7 +522,7 @@ MonoBehaviour:
       m_Calls: []
   UI_ButtonImage: {fileID: 0}
   UI_ButtonFrame: {fileID: 0}
-  UI_ButtonText: {fileID: 0}
+  UI_ButtonText: {fileID: 4781851262297477091}
   DefaultColor: {r: 1, g: 1, b: 1, a: 1}
   SelectedColor: {r: 1, g: 1, b: 1, a: 1}
   PressedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}

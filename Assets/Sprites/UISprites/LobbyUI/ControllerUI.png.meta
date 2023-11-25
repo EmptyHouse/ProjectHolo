@@ -126,10 +126,10 @@ TextureImporter:
       name: ControllerUI_0
       rect:
         serializedVersion: 2
-        x: 8
-        y: 69
-        width: 81
-        height: 52
+        x: 7
+        y: 68
+        width: 83
+        height: 54
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -210,10 +210,10 @@ TextureImporter:
       name: ControllerUI_4
       rect:
         serializedVersion: 2
-        x: 152
-        y: 70
-        width: 81
-        height: 52
+        x: 151
+        y: 69
+        width: 83
+        height: 54
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

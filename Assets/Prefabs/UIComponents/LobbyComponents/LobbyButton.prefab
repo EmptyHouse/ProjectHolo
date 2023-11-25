@@ -218,7 +218,7 @@ MonoBehaviour:
       m_Calls: []
   UI_ButtonImage: {fileID: 0}
   UI_ButtonFrame: {fileID: 0}
-  UI_ButtonText: {fileID: 0}
+  UI_ButtonText: {fileID: 3747445864201981366}
   DefaultColor: {r: 1, g: 1, b: 1, a: 1}
   SelectedColor: {r: 1, g: 1, b: 1, a: 1}
   PressedColor: {r: 1, g: 1, b: 1, a: 1}

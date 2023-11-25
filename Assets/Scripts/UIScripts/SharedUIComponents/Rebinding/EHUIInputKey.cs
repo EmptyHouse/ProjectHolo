@@ -7,11 +7,14 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.DualShock;
 using UnityEngine.InputSystem.XInput;
 using UnityEngine.UI;
+using WebSocketSharp;
 
 public class EHUIInputKey : MonoBehaviour
 {
     [SerializeField] 
     private int DefaultPlayerIndex = -1;
+    [SerializeField] 
+    private InputActionReference DefaultBinding;
     [SerializeField] 
     private Image KeybindImage;
     [SerializeField]
@@ -23,7 +26,14 @@ public class EHUIInputKey : MonoBehaviour
 
     public void Awake()
     {
-        SetControllerTypeByPlayerIndex(DefaultPlayerIndex);
+        if (DefaultPlayerIndex >= 0)
+        {
+            SetControllerTypeByPlayerIndex(DefaultPlayerIndex);
+        }
+        if (DefaultBinding != null)
+        {
+            SetKeyBind(DefaultBinding.action.bindings[0]);
+        }
     }
 
     public void SetControllerTypeByPlayerIndex(int PlayerIndex)
