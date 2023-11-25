@@ -145,6 +145,7 @@ public class EHLocalGameMode : EHBaseGameMode
                 if (FramesPassed++ >= EndMatchTransitionFrameCount)
                 {
                     EHGameInstance.Instance.LoadLevel(CharacterSelectReturnToScene);
+                    gameObject.SetActive(false); // Don't allow to update after beginning transitions
                 }
                 break;
             case EHGameState.EMatchState.GamePaused:
