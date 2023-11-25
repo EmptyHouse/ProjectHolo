@@ -98,7 +98,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             {
                 if (PText.gameObject.activeSelf) return;
             }
-            Image_CharacterPortrait.color = new Color(.8f, .8f, .8f);
+            Image_CharacterPortrait.color = new Color(.65f, .65f, .65f);
             HighlightIcon.gameObject.SetActive(false);
         }
     }

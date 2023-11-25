@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 0d787d9cccac6b548afa521978248138
+guid: e0b601ab97a95814d9f0c7b09afb068b
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -20,11 +20,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMasterTextureLimit: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -63,6 +64,7 @@ TextureImporter:
   textureFormatSet: 0
   ignorePngGamma: 0
   applyGammaDecoding: 0
+  swizzle: 50462976
   cookieLightType: 0
   platformSettings:
   - serializedVersion: 3
@@ -75,6 +77,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -87,6 +90,7 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 3
@@ -99,70 +103,84 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MapFrame
+      name: CharacterSelectFrames_0
       rect:
         serializedVersion: 2
-        x: 112
-        y: 32
-        width: 122
-        height: 80
+        x: 0
+        y: 0
+        width: 20
+        height: 20
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ef70a3a307b24a24b9e28cc662f0cdce
-      internalID: 1445988327
+      spriteID: 06c276a1d9411d242a47e1e7efcfb426
+      internalID: -72353983
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Deselected
+      name: CharacterSelectFrames_1
       rect:
         serializedVersion: 2
-        x: 6
-        y: 95
-        width: 62
-        height: 32
+        x: 20
+        y: 0
+        width: 20
+        height: 20
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 356652470045ae94b8638ad8bf1c6743
-      internalID: -1578605637
+      spriteID: e0507ca73c9545e4abecb6f5fab0cde1
+      internalID: -977636512
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Selected
+      name: CharacterSelectFrames_2
       rect:
         serializedVersion: 2
-        x: 6
-        y: 58
-        width: 62
-        height: 32
+        x: 40
+        y: 0
+        width: 20
+        height: 20
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 00c7d353befcaac4180130c3eaa4562d
-      internalID: -276180296
+      spriteID: a1d88a9853561d44f9c0abca3e2bc248
+      internalID: -194410441
       vertices: []
       indices: 
       edges: []
@@ -178,12 +196,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Deselected: -1578605637
-      MapFrame: 1445988327
-      Selected: -276180296
-  spritePackingTag: 
+      CharacterSelectFrames_0: -72353983
+      CharacterSelectFrames_1: -977636512
+      CharacterSelectFrames_2: -194410441
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

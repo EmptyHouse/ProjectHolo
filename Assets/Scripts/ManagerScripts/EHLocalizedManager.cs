@@ -43,7 +43,7 @@ public class EHLocalizedManager : MonoBehaviour
     {
         // if (CurrentLanguage == LanguageId) return;
         
-        int Index = (int) CurrentLanguage;
+        int Index = (int)CurrentLanguage;
         if (Index < 0 || Index >= LocalizedTextAssets.Length)
         {
             Debug.LogWarning("Invalid Localized Index " + Index);
@@ -70,7 +70,6 @@ public class EHLocalizedManager : MonoBehaviour
         {
             return LanguageLookupTable[TextId];
         }
-
         return "null";
     }
 }

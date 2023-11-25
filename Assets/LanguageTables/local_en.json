@@ -11,9 +11,14 @@
     "Des_Exit" : "Thank you for playing!",
 
     "ChrSl_Locked" : "Locked",
-    "ChrSl_Title" : "Choose Your Oshi!",
+    "ChrSl_Title" : "CHOOSE YOUR OSHI!",
     "ChrSl_P1" : "Player 1",
     "ChrSl_P2" : "Player 2",
+
+    "Map_SelTitl" : "SELECT A STAGE",
+    "Map_NmTrain" : "Training Room",
+    "Map_NmRand" : "Random",
+    "Map_NmAtl" : "Atlantis",
 
     "Key_Lt" : "Light",
     "Key_Med" : "Medium",
@@ -25,6 +30,11 @@
     "Key_Title" : "Configure Controls",
     "Key_PrssToBind" : "Press Any Key To Bind",
     "Key_PressStrt" : "Press Start To Cancel",
+
+    "Paus_Title" : "Pause",
+    "Paus_Resume" : "Resume",
+    "Paus_Settings" : "Settings",
+    "Paus_Quit" : "Quit",
 
     "Char_Gura" : "Gawr Gura",
     "Char_Ina" : "Ninomae Ina'nis"

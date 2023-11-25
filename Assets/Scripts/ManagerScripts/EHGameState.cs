@@ -80,7 +80,7 @@ public class EHGameState : MonoBehaviour, ISerializable
     #endregion override methods
 
     // Set a new game state. will send an event to notify that the state has changed
-    public void SetMatchState(EMatchState NewGameState)
+    public void SetMatchState(EMatchState NewGameState, bool ResetControls = true)
     {
         if (CurrentMatchState == NewGameState)
         {
@@ -88,7 +88,10 @@ public class EHGameState : MonoBehaviour, ISerializable
         }
         CurrentMatchState = NewGameState;
         OnCurrentGameStateChanged?.Invoke(NewGameState);
-        UpdateControllersOnMatchState();
+        if (ResetControls)
+        {
+            UpdateControllersOnMatchState();
+        }
     }
 
     public void UpdateControllersOnMatchState()

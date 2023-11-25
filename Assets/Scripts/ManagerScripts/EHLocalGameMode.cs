@@ -270,11 +270,11 @@ public class EHLocalGameMode : EHBaseGameMode
         switch (EHGameInstance.Instance.GameState.CurrentMatchState)
         {
             case EHGameState.EMatchState.InMatch:
-                EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.GamePaused);
+                EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.GamePaused, false);
                 EHGameInstance.Instance.GameHUD.PushScene("PauseMenu");
                 return;
             case EHGameState.EMatchState.GamePaused:
-                EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.InMatch);
+                EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.InMatch, false);
                 EHGameInstance.Instance.GameHUD.PopScene("PauseMenu");
                 return;
         }

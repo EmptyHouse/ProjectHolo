@@ -78,8 +78,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294965714
-  m_fontColor: {r: 0.8254717, g: 0.9783477, b: 1, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -96,8 +96,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12.5
-  m_fontSizeBase: 12.5
+  m_fontSize: 12
+  m_fontSizeBase: 12
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -207,9 +207,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   IsDisabled: 0
-  ButtonText:
-    TextId: 
-    TextHashCode: 0
   OnButtonPressedEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -326,7 +323,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 139115991, guid: 882828f312a536f4ebc1793712d9f524, type: 3}
+  m_Sprite: {fileID: 1084535145, guid: 7727c3858d840394cb218d4820cb1703, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

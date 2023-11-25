@@ -31,6 +31,8 @@ public class EHLocalizedTextComponent : MonoBehaviour
         DefaultText = TextId;
     }
 
+    public FText GetText() => DefaultText;
+
     public void SetTextWithParams(FText Text, params object[] args)
     {
         this.args = args;

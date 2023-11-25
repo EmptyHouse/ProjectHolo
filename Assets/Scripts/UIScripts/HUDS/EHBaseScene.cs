@@ -36,17 +36,10 @@ public class EHBaseScene : MonoBehaviour
         this.AssociatedHUD = AssociatedHUD;
     }
 
-    protected void DeselectAllSelectableUI(List<EHSelectableUI> SelectableUIList)
-    {
-        foreach (EHSelectableUI SelectableUI in SelectableUIList)
-        {
-            SelectableUI.OnDeselected();
-        }
-    }
-
     #region scene methods
     public virtual void OnShowScene()
     {
+        DeselectAllElements();
         this.gameObject.SetActive(true);
         if (CurrentSelectableIndex < 0 && SelectableUIList.Count > 0)
         {

@@ -1630,7 +1630,7 @@ RectTransform:
   - {fileID: 54400311918072967}
   - {fileID: 9074054202008235913}
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -1682,7 +1682,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!114 &5548795820239543370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2668,34 +2668,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5548795820239543373}
     m_Modifications:
-    - target: {fileID: 397610534811623976, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 673394168900219234, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 800327777315124570, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 800327778316162899, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 3738339082323800123, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 3738339083450700338, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 4431246150938797897, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
     - target: {fileID: 4456031202811903217, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2726,11 +2698,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4456031202811903217, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 128
       objectReference: {fileID: 0}
     - target: {fileID: 4456031202811903217, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 117
       objectReference: {fileID: 0}
     - target: {fileID: 4456031202811903217, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2780,33 +2752,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4606890555751478165, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: Highlight
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4606890555751478165, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: isPopupScene
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5008995105475092004, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: m_Color.a
-      value: 0.7882353
+    - target: {fileID: 6241180171587021311, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0.76000214
       objectReference: {fileID: 0}
     - target: {fileID: 6617754803222108356, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_Name
       value: PauseMenu
       objectReference: {fileID: 0}
     - target: {fileID: 6617754803222108356, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: m_Layer
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6617754803222108356, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_IsActive
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8650303751014369406, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: m_Layer
-      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

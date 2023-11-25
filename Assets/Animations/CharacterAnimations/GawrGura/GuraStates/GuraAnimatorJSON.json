@@ -172,11 +172,13 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Gura_StandingAttack",
+                    "StateName" : "Gura_SStandToCrouch",
                     "Conditions" :
                     [
                         {
-                            "PropertyName" : "AnyAttack"
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Lesser",
+                            "Value" : 0
                         }
                     ]
                 },
@@ -188,6 +190,15 @@
                             "PropertyName" : "VInput",
                             "ConditionType" : "Greater",
                             "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_StandingAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -206,17 +217,6 @@
                     [
                         {
                             "PropertyName" : "DashF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SStandToCrouch",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
-                            "Value" : 0
                         }
                     ]
                 },
@@ -253,11 +253,33 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Gura_StandingAttack",
+                    "StateName" : "Gura_SDashF",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SStandToCrouch",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "AnyAttack"
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Lesser",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SWalkB",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : "Lesser",
+                            "Value" : 0
                         }
                     ]
                 },
@@ -273,22 +295,11 @@
                     ]
                 },
                 {
-                    "StateName" : "Gura_SDashF",
-                    "Conditions" :
+                    "StateName" : "Gura_StandingAttack",
+                    "Conditions" : 
                     [
                         {
-                            "PropertyName" : "DashF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SWalkB",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "HInput",
-                            "ConditionType" : "Lesser",
-                            "Value" : 0
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 }
@@ -303,11 +314,22 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Gura_StandingAttack",
+                    "StateName" : "Gura_SDashB",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "AnyAttack"
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SStandToCrouch",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Lesser",
+                            "Value" : 0
                         }
                     ]
                 },
@@ -323,15 +345,6 @@
                     ]
                 },
                 {
-                    "StateName" : "Gura_SDashB",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "DashB"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Gura_SWalkF",
                     "Conditions" :
                     [
@@ -339,6 +352,15 @@
                             "PropertyName" : "HInput",
                             "ConditionType" : "Greater",
                             "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 }
@@ -385,6 +407,15 @@
                     "HasExitTime" : true
                 },
                 {
+                    "StateName" : "Gura_CrouchAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_CCrouchToStand",
                     "Conditions" :
                     [
@@ -422,6 +453,15 @@
                             "PropertyName" : "DashB"
                         }
                     ]
+                },
+                {
+                    "StateName" : "Gura_AirAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
                 }
             ]
         },
@@ -437,15 +477,6 @@
                         {
                             "PropertyName" : "IsInAir",
                             "Value" : 0
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_AirAttack",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -475,6 +506,15 @@
                             "PropertyName" : "Jump"
                         }
                     ]
+                },
+                {
+                    "StateName" : "Gura_AirAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
                 }
             ]
         },
@@ -485,15 +525,6 @@
                 {
                     "StateName" : "Gura_AInAir",
                     "HasExitTime" : true
-                },
-                {
-                    "StateName" : "Gura_AirAttack",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "AnyAttack"
-                        }
-                    ]
                 },
                 {
                     "StateName" : "Gura_ADashF",
@@ -510,6 +541,15 @@
                     [
                         {
                             "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_AirAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 }
@@ -569,6 +609,15 @@
                 {
                     "StateName" : "Gura_SIdle",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Gura_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
                 },
                 {
                     "StateName" : "Gura_SStandToCrouch",

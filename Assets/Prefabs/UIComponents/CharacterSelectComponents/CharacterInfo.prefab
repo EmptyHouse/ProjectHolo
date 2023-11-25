@@ -187,7 +187,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -100, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 81, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3364691316728305810
 CanvasRenderer:
@@ -217,7 +217,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2101150051, guid: 19d4b7ffc0fcf164688240114bc98a7a, type: 3}
+  m_Sprite: {fileID: -146011031, guid: 0dfbc933dc1b6ac4b8ebdcf05d44d520, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -612,12 +612,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '01
-
-'
+  m_text: 01
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 11b3332e7261e7c4898f734d25058c62, type: 2}
-  m_sharedMaterial: {fileID: 6960950586171779869, guid: 11b3332e7261e7c4898f734d25058c62, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cc57d4733033a4f4591890a72be97220, type: 2}
+  m_sharedMaterial: {fileID: 2051661050538766587, guid: cc57d4733033a4f4591890a72be97220, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -641,13 +639,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 75
+  m_fontSizeBase: 75
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -719,7 +717,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 100, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 81, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5158489906046764029
 CanvasRenderer:
@@ -749,7 +747,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1920472526, guid: 19d4b7ffc0fcf164688240114bc98a7a, type: 3}
+  m_Sprite: {fileID: -505984746, guid: 0dfbc933dc1b6ac4b8ebdcf05d44d520, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -843,6 +841,14 @@ PrefabInstance:
       propertyPath: m_text
       value: Burst
       objectReference: {fileID: 0}
+    - target: {fileID: 1805886459331365459, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: DefaultText.TextId
+      value: Key_PressStrt
+      objectReference: {fileID: 0}
+    - target: {fileID: 1805886459331365459, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: DefaultText.TextHashCode
+      value: -1507810484
+      objectReference: {fileID: 0}
     - target: {fileID: 2018955791320346976, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
       propertyPath: ButtonText.TextId
       value: Key_Sp
@@ -851,9 +857,53 @@ PrefabInstance:
       propertyPath: ButtonText.TextHashCode
       value: -957145393
       objectReference: {fileID: 0}
+    - target: {fileID: 2264259723367003621, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 82
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264259723367003621, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264259723367003621, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264259723367003621, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2526246421487597817, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
       propertyPath: DefaultPlayerIndex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3091949950854715722, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontSize
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3091949950854715722, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3091949950854715722, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3091949950854715722, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3091949950854715722, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3091949950854715722, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3091949950854715722, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 3095578734851919651, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
       propertyPath: DefaultText.TextId
@@ -867,6 +917,26 @@ PrefabInstance:
       propertyPath: ButtonText.TextHashCode
       value: 131971635
       objectReference: {fileID: 0}
+    - target: {fileID: 3695800135876878328, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.3794055
+      objectReference: {fileID: 0}
+    - target: {fileID: 3695800135876878328, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.39179465
+      objectReference: {fileID: 0}
+    - target: {fileID: 3695800135876878328, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.9245283
+      objectReference: {fileID: 0}
+    - target: {fileID: 3695800135876878328, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4284572908
+      objectReference: {fileID: 0}
+    - target: {fileID: 3695800135876878328, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3836421917466475708, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
       propertyPath: ButtonText.TextId
       value: Key_Dsh
@@ -874,6 +944,34 @@ PrefabInstance:
     - target: {fileID: 3836421917466475708, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
       propertyPath: ButtonText.TextHashCode
       value: 535255799
+      objectReference: {fileID: 0}
+    - target: {fileID: 4510925581780572100, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontSize
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4510925581780572100, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4510925581780572100, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4510925581780572100, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4510925581780572100, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4510925581780572100, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4510925581780572100, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 4677448235095890119, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
       propertyPath: ButtonText.TextId
@@ -886,6 +984,14 @@ PrefabInstance:
     - target: {fileID: 4817397646169270486, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
       propertyPath: DefaultPlayerIndex
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5072454952588700326, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: DefaultText.TextId
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5072454952588700326, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: DefaultText.TextHashCode
+      value: 372029379
       objectReference: {fileID: 0}
     - target: {fileID: 5076205330177955733, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
       propertyPath: m_Name
@@ -901,6 +1007,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5967473951118059647, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
       propertyPath: DefaultPlayerIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200282899642877859, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6439811430995191104, guid: eab703c8dc4121f4d9cc6ef693af4bab, type: 3}

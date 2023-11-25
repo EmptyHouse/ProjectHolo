@@ -15,6 +15,11 @@
     "ChrSl_P1" : "玩家1",
     "ChrSl_P2" : "玩家2",
 
+    "Map_SelTitl" : "选择一个阶段",
+    "Map_NmTrain" : "训练室",
+    "Map_NmRand" : "随机的",
+    "Map_NmAtl" : "亚特兰蒂斯",
+
     "Key_Lt" : "轻",
     "Key_Med" : "中等",
     "Key_Hvy" : "重",

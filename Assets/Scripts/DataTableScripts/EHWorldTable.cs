@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 [CreateAssetMenu(fileName = "WorldTable", menuName = "ScriptableObjects/WorldTable", order = 1)]
@@ -56,7 +57,7 @@ public class EHWorldDataRow : EHTableRow
     [SerializeField, HideInInspector] 
     public byte WorldId;
     [Tooltip("The display name that will appear in the selection screen UI")]
-    public string DisplayName;
+    public FText DisplayName;
     [Tooltip(("The background game scene that will be loaded for this world Id"))]
     public SceneField SceneToLoad;
     [Tooltip("The preview icon that will appear in the world selection UI")]

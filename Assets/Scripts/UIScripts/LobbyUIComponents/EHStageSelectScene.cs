@@ -9,7 +9,7 @@ public class EHStageSelectScene : EHBaseScene
     [SerializeField]
     private Image StagePreivewImage;
     [SerializeField]
-    private TMP_Text StageNameText;
+    private EHLocalizedTextComponent StageNameText;
 
     [SerializeField] 
     private FadeInUI FadeInUI;
@@ -20,6 +20,13 @@ public class EHStageSelectScene : EHBaseScene
     {
         base.OnShowScene();
         UpdateStagePreview();
+    }
+
+    public override void OnHideScene()
+    {
+        base.OnHideScene();
+        EHSelectableUI SelectedUI = GetCurrentlySelectedUI();
+        SelectedUI?.OnDeselected();
     }
 
     protected override void SelectUIElement(int SelectableIndex, bool ForceSelect = false)
@@ -38,7 +45,7 @@ public class EHStageSelectScene : EHBaseScene
         if (StageData == null) return;
 
         StagePreivewImage.sprite = StageData.PreviewIconLarge;
-        StageNameText.text = StageData.DisplayName;
+        StageNameText.SetText(StageData.DisplayName);
     }
 
     public override void OnSubmitButtonPressed(bool IsDown, int Index)

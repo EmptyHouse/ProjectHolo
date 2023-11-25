@@ -8,9 +8,6 @@ using TMPro;
 
 public class EHButton : EHSelectableUI
 {
-    
-    [SerializeField]
-    private FText ButtonText;
     [Tooltip("Events that will be invoked after clicking the button")]
     public UnityEvent OnButtonPressedEvent;
 
@@ -37,10 +34,6 @@ public class EHButton : EHSelectableUI
     
 
     #region monobehaviour methods
-    private void Start()
-    {
-        SetButtonText(ButtonText);
-    }
 
     protected override void OnValidate()
     {
@@ -55,12 +48,11 @@ public class EHButton : EHSelectableUI
     {
         if (UI_ButtonText)
         {
-            this.ButtonText = ButtonText;
             UI_ButtonText.SetText(ButtonText);
         }
     }
 
-    public FText GetButtonText() => ButtonText;
+    public FText GetButtonText() => UI_ButtonText.GetText();
 
     public override void OnSelected()
     {

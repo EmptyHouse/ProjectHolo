@@ -15,7 +15,9 @@ MonoBehaviour:
   Rows:
   - Id: training
     WorldId: 64
-    DisplayName: Training Arena
+    DisplayName:
+      TextId: Map_NmTrain
+      TextHashCode: 1463786254
     SceneToLoad:
       m_SceneAsset: {fileID: 102900000, guid: 898c13bb50025a543a73c4ced7ee2259, type: 3}
       m_SceneName: TrainingScene
@@ -24,7 +26,9 @@ MonoBehaviour:
     IsSceneValid: 1
   - Id: atlantis
     WorldId: 130
-    DisplayName: Atlantis
+    DisplayName:
+      TextId: Map_NmAtl
+      TextHashCode: 432771269
     SceneToLoad:
       m_SceneAsset: {fileID: 102900000, guid: 3851f78f8d848df48af61a2cc6a0e7b2, type: 3}
       m_SceneName: AtlantisScene
@@ -33,7 +37,9 @@ MonoBehaviour:
     IsSceneValid: 1
   - Id: random
     WorldId: 247
-    DisplayName: Random
+    DisplayName:
+      TextId: Map_NmRand
+      TextHashCode: -38953975
     SceneToLoad:
       m_SceneAsset: {fileID: 0}
       m_SceneName: AtlantisScene

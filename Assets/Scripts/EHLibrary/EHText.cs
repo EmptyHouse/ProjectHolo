@@ -13,6 +13,10 @@ public class FText : ISerializationCallbackReceiver
     public FText(string TextId)
     {
         this.TextId = TextId;
+        if (string.IsNullOrEmpty(TextId))
+        {
+            return;
+        }
         TextHashCode = this.TextId.GetHashCode();
     }
     
@@ -23,7 +27,6 @@ public class FText : ISerializationCallbackReceiver
     public void OnBeforeSerialize()
     {
         if (string.IsNullOrEmpty(TextId)) return;
-        
         TextHashCode = TextId.GetHashCode();
     }
 

@@ -239,7 +239,7 @@ GameObject:
   - component: {fileID: 104184492732955983}
   - component: {fileID: 871591918677626956}
   - component: {fileID: 4676611586279045230}
-  - component: {fileID: 6131734386133025214}
+  - component: {fileID: 4781851262297477091}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -364,7 +364,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &6131734386133025214
+--- !u!114 &4781851262297477091
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -525,7 +525,7 @@ MonoBehaviour:
       m_Calls: []
   UI_ButtonImage: {fileID: 0}
   UI_ButtonFrame: {fileID: 0}
-  UI_ButtonText: {fileID: 6131734386133025214}
+  UI_ButtonText: {fileID: 0}
   DefaultColor: {r: 1, g: 1, b: 1, a: 1}
   SelectedColor: {r: 1, g: 1, b: 1, a: 1}
   PressedColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
@@ -533,7 +533,6 @@ MonoBehaviour:
   DeselectedFrame: {fileID: 0}
   ActionToBind: {fileID: 402944112113159088, guid: 43d298d1f37fb1e45a34d43fe1a8c41b, type: 3}
   SelectedBinding: 0
-  DisplayOptions: 0
   Binding:
     m_Name: 
     m_Id: cfa9bd69-d033-4216-9bb0-fbd8614e8622
