@@ -59,10 +59,6 @@ public class EHPlayerController : EHBaseController
     #region override methods
     protected override EButtonInput GetCurrentInputState()
     {
-        Vector2 PlayerAxis = MoveInputAction.ReadValue<Vector2>();
-        UpdateHorizontalInput(PlayerAxis.x);
-        UpdateVerticalInput(PlayerAxis.y);
-        
         if (ClearThisFrame != EButtonInput.None)
         {
             UpdateCachedInput(ClearThisFrame, false);
@@ -134,6 +130,9 @@ public class EHPlayerController : EHBaseController
         GrabAction.started += OnGrabActionPressed;
         InputAction BurstAction = InGamePlayerInput.FindAction(BurstActionName, true);
         BurstAction.started += OnBurstActionPressed;
+        InputAction MoveAction = InGamePlayerInput.FindAction(MoveActionName);
+        MoveAction.performed += OnMoveAction;
+        MoveAction.canceled += OnMoveAction;
         
         // Movement seems unreliable when using events. Instead we will poll it
         MoveInputAction = InGamePlayerInput.FindAction(MoveActionName, true);
@@ -161,12 +160,21 @@ public class EHPlayerController : EHBaseController
             GrabAction.started -= OnGrabActionPressed;
             InputAction BurstAction = InGamePlayerInput.FindAction(BurstActionName);
             BurstAction.started -= OnBurstActionPressed;
+            InputAction MoveAction = InGamePlayerInput.FindAction(MoveActionName);
+            MoveAction.performed -= OnMoveAction;
+            MoveAction.canceled -= OnMoveAction;
             InGamePlayerInput.FindAction(PauseActionName).started -= OnGamePaused;
         }
     }
 
     // Should be fine to have these be event based. Assumedly this should be called immediately when the button is pressed, so caching them shouldn't effect the order. 
     // Just don't use these as events outside of this script
+    private void OnMoveAction(CallbackContext Context)
+    {
+        Vector2 MovementDirection = Context.ReadValue<Vector2>();
+        UpdateHorizontalInput(MovementDirection.x);
+        UpdateVerticalInput(MovementDirection.y);
+    }
     private void OnLightAction(CallbackContext Context) { UpdateCachedInput(EButtonInput.Light, Context.ReadValueAsButton()); }
     private void OnMediumAction(CallbackContext Context) { UpdateCachedInput(EButtonInput.Medium, Context.ReadValueAsButton()); }
     private void OnHeavyAction(CallbackContext Context) { UpdateCachedInput(EButtonInput.Heavy, Context.ReadValueAsButton()); }

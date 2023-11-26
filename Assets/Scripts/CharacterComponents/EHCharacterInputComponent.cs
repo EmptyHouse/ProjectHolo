@@ -39,7 +39,6 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private static readonly int Anim_QCF = Animator.StringToHash("QCF");// Quarter Circle Forward
     private static readonly int Anim_QCB = Animator.StringToHash("QCB");// Quarter Circle Back
     private static readonly int Anim_DoubleD = Animator.StringToHash("DoubleD");// Double Tap Down
-    private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
     private readonly int Anim_Burst = Animator.StringToHash("Burst");
 
 
@@ -223,8 +222,6 @@ public class EHCharacterInputComponent : EHCharacterComponent
         {
             AssociatedActor.CharacterAnimator.SetBool(Hash, PressedEvent);
         }
-        AssociatedCharacter.CharacterAnimator.SetInteger(Anim_VerticalInput, GetInputDirection().Y);
-
         return HeldButtonHash.Count > 0;
     }
     
