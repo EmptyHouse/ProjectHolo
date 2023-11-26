@@ -25,7 +25,7 @@ MonoBehaviour:
         InAirKnockback: {x: 4, y: 5}
         HitStunFrames: 15
         ShieldStunFrames: 15
-        HitFreezeFrames: 11
+        HitFreezeFrames: 12
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_SAtkMedium
@@ -115,7 +115,7 @@ MonoBehaviour:
         HitFreezeFrames: 0
         AttackType: 0
         AttackHeight: 0
-  - Id: Gura_CLight
+  - Id: Gura_CAtkLight
     AttackClip: {fileID: 7400000, guid: ce050f213bd9c1c4f855b9a2cb51208d, type: 2}
     HitDataList:
     - NormalizeTimeForHit: 0
@@ -130,7 +130,7 @@ MonoBehaviour:
         HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 2
-  - Id: Gura_CMedium
+  - Id: Gura_CAtkMedium
     AttackClip: {fileID: 7400000, guid: cecd700290d022d43bc4a5e95d76be62, type: 2}
     HitDataList:
     - NormalizeTimeForHit: 0
@@ -145,7 +145,7 @@ MonoBehaviour:
         HitFreezeFrames: 5
         AttackType: 0
         AttackHeight: 0
-  - Id: Gura_CHeavy
+  - Id: Gura_CAtkHeavy
     AttackClip: {fileID: 7400000, guid: 17cc28dd4fb587f449cd795f04835b78, type: 2}
     HitDataList:
     - NormalizeTimeForHit: 0
