@@ -6,7 +6,6 @@ using UnityEngine;
 
 public abstract class EHSelectableSettingsUI : EHSelectableUI
 {
-    protected readonly Color DisabledColor = new Color(.25f, .25f, .25f, .5f);
     [SerializeField]
     private TMP_Text TitleText;
     

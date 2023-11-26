@@ -9,7 +9,6 @@ public class EHHitstunEffect : EHEffect
     private static readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
     private static readonly int Anim_WasHit = Animator.StringToHash("WasHit");
     private static readonly int Anim_HitStunType = Animator.StringToHash("HitType");
-    private static readonly int Anim_AttackType = Animator.StringToHash("AttackType");
 
     
     // Serialize
@@ -35,7 +34,7 @@ public class EHHitstunEffect : EHEffect
             AssociatedActor.CharacterAnimator.SetInteger(Anim_HitStunType, (int) HitStunType);
             AssociatedActor.CharacterAnimator.SetTrigger(Anim_WasHit);
             AssociatedActor.CharacterAnimator.SetBool(Anim_Hitstun, true);
-            AssociatedActor.CharacterAnimator.SetInteger(Anim_AttackType, (int)HitData.AttackType);
+            // AssociatedActor.CharacterAnimator.SetInteger(Anim_AttackType, (int)HitData.AttackType);
             if (AssociatedActor.ActorPhysics != null)
             {
                 AssociatedActor?.CharacterAnimator.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);

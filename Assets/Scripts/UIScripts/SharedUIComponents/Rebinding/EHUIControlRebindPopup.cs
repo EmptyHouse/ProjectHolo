@@ -9,7 +9,6 @@ public class EHUIControlRebindPopup : MonoBehaviour
     private EHLocalizedTextComponent RebindInputText;
     private InputDevice CachedDevice;
     private InputAction ActionToBind;
-    private bool IsBlocked;
     private InputControl LastControlPressed;
     private InputActionRebindingExtensions.RebindingOperation rebind;
 
@@ -34,7 +33,6 @@ public class EHUIControlRebindPopup : MonoBehaviour
 
     private void CloseUIRebindPopup()
     {
-        IsBlocked = true;
         AssociatedBindingScreen.CloseRebindPopup();
     }
 
@@ -87,7 +85,6 @@ public class EHUIControlRebindPopup : MonoBehaviour
             .WithControlsExcluding("<Gamepad>/rightStick")
             .WithControlsExcluding("<Gamepad>/dpad")
             .WithControlsExcluding("<Gamepad>/select");
-        IsBlocked = true;
         rebind.Start();
     }
 
@@ -95,7 +92,6 @@ public class EHUIControlRebindPopup : MonoBehaviour
     {
         yield return null;
         yield return null;
-        IsBlocked = false;
         DoRebind(ActionToBind, 0);
     }
 }

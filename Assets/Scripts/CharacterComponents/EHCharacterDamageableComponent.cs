@@ -13,6 +13,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         HitStun,
         ShieldStun,
         Grab,
+        Knockdown,
     }
 
     public class EHCharacterDamageableState : EHDamageableState
@@ -76,10 +77,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             base.TakeDamage(AttackSource, HitData);
         }
         
-        if (Health <= 0)
-        {
-            HitData.AttackType = EAttackType.KnockDown;
-        }
+        
         
         AssociatedActor.OnPlayAudioById(WasBlocking ? EHAudioActorComponent.HitBlockSoundFX : EHAudioActorComponent.HitConfirmSoundFX);
 
@@ -94,6 +92,10 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         HitstunEffect.FramesRemainingForHitstun = HitStunFrames;
         HitstunEffect.HitData = HitData;
         HitstunEffect.HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
+        if (Health <= 0)
+        {
+            HitstunEffect.HitStunType = EHitStunType.Knockdown;
+        }
         HitstunEffect.WasBlocked = WasBlocking;
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
         bool IsInAir = CachedCharacter.MovementComponent.r_IsInAir;

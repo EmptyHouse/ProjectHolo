@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
+  m_Name: Gura_EndLose
+  m_EditorClassIdentifier: 
+  ClipDataList:
+  - Clips:
+    - {fileID: 7400000, guid: 861a1ab6c4ada0945914bd11ea55051c, type: 2}
+    PropertyOffset: 
+    ExitTransitions: []
+    AlternatingClipType: 0
+  - Clips:
+    - {fileID: 7400000, guid: 4e9c60b69d6d57b458477c915aa3b807, type: 2}
+    PropertyOffset: 
+    ExitTransitions:
+    - StateName: 
+      HasExitTime: 0
+      ExitClipIndex: 0
+      Conditions:
+      - PropertyName: HInput
+        ConditionType: 3
+        Value: 1
+    AlternatingClipType: 0
+  - Clips:
+    - {fileID: 7400000, guid: bef097aa9ab9fa74abe20519f17ec680, type: 2}
+    PropertyOffset: 
+    ExitTransitions: []
+    AlternatingClipType: 0

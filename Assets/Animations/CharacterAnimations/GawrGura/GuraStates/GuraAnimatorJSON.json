@@ -130,10 +130,6 @@
             "PropertyType" : "Int"
         },
         {
-            "PropertyName" : "AttackType",
-            "PropertyType" : "Int"
-        },
-        {
             "_comment" :"-----------------------------------Other Parameters------------------------------------------------",
             "PropertyName" : "Win",
             "PropertyType" : "Trigger"
@@ -244,6 +240,15 @@
                             "PropertyName" : "HInput",
                             "ConditionType" : "Lesser",
                             "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_EndWin",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Win"
                         }
                     ]
                 }
@@ -469,6 +474,12 @@
                     ]
                 }
             ]
+        },
+        {
+            "StateName" : "Gura_EndWin"
+        },
+        {
+            "StateName" : "Gura_EndLose"
         },
         {
             "_comment" : "======================================MOVEMENT AIR STATES======================================",
@@ -1315,14 +1326,38 @@
             ]
         },
         {
+            "StateName" : "Gura_HitKnockdownStart",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_HitKnockdown",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "StateName" : "Gura_HitKnockdown",
             "Transitions" : 
             [
+                {
+                    "StateName" : "Gura_HitKnockdownDead",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsDead",
+                            "Value" : 1
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Gura_Default",
                     "HasExitTime" : true
                 }
             ]
+        },
+        {
+            "StateName" : "Gura_HitKnockdownDead"
         },
         {
             "StateName" : "Gura_Burst",
@@ -1531,6 +1566,17 @@
                             "PropertyName" : "HitType",
                             "ConditionType" : "Equal",
                             "Value" : 3
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_HitKnockdownStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitType",
+                            "ConditionType" : "Equal",
+                            "Value" : 4
                         }
                     ]
                 },

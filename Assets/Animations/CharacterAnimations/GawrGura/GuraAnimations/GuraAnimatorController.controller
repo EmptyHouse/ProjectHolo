@@ -2479,9 +2479,9 @@ AnimatorStateMachine:
   - {fileID: 1099657936210056579}
   m_EntryTransitions: []
   m_StateMachineTransitions:
-  - first: {fileID: 5422507814533558526}
-    second: []
   - first: {fileID: -612478667214022924}
+    second: []
+  - first: {fileID: 5422507814533558526}
     second: []
   - first: {fileID: 8530281481425608474}
     second: []
@@ -4151,7 +4151,7 @@ AnimatorStateMachine:
     m_Position: {x: 30, y: 310, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 436101723915173211}
-    m_Position: {x: 270, y: 320, z: 0}
+    m_Position: {x: 260, y: 310, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1778802615983129078}
     m_Position: {x: 700, y: 310, z: 0}
@@ -4178,7 +4178,7 @@ AnimatorStateMachine:
     m_Position: {x: 500, y: 550, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 1975028534059961948}
-    m_Position: {x: 390, y: 250, z: 0}
+    m_Position: {x: 380, y: 250, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -736952863562074429}
     m_Position: {x: 500, y: 650, z: 0}
@@ -7037,7 +7037,7 @@ AnimatorStateMachine:
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: 4543309290856703713}
-    m_Position: {x: -50, y: 490, z: 0}
+    m_Position: {x: -190, y: 230, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 5815575622463243963}
     m_Position: {x: 200, y: 380, z: 0}
@@ -7070,7 +7070,7 @@ AnimatorStateMachine:
     m_Position: {x: 470, y: 160, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1523166955420173563}
-    m_Position: {x: -100, y: 180, z: 0}
+    m_Position: {x: -110, y: 160, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -2941784790209164675}
     m_Position: {x: 50, y: -20, z: 0}
@@ -7082,7 +7082,7 @@ AnimatorStateMachine:
     m_Position: {x: 790, y: 50, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 7171651691979644089}
-    m_Position: {x: -50, y: -160, z: 0}
+    m_Position: {x: -140, y: 10, z: 0}
   m_ChildStateMachines:
   - serializedVersion: 1
     m_StateMachine: {fileID: -5070332889553973528}

@@ -6,7 +6,7 @@ public abstract class EHSelectableUI : MonoBehaviour
 {
     [SerializeField]
     protected bool IsDisabled = false;
-    protected Color DisabledColor = Color.grey;
+    protected Color DisabledColor = new Color(.25f, .25f, .25f, .5f);
 
     #region monobehaviour methods
     protected virtual void OnValidate()
