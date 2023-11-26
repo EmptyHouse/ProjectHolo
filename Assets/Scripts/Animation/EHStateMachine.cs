@@ -167,6 +167,7 @@ public class EHStateMachine : EHActorComponent, ITickable
             Debug.LogWarning("There is no StateMachine Json Attached....");
             return;
         }
+        Debug.LogWarning(StateMachineJson.text);
         StateMachine stateMachine = JsonConvert.DeserializeObject<StateMachine>(StateMachineJson.text);
         DefaultStateId = Animator.StringToHash(stateMachine.DefaultState);
         if (stateMachine.AnimProperties != null)
@@ -403,12 +404,12 @@ public class EHStateMachine : EHActorComponent, ITickable
                     return;
                 }
             }
+            BufferedInputs.Add(new FBufferedInput()
+            {
+                PropertyId = PropertyId,
+                BufferedFrames = BufferedFrames,
+            });
         }
-        BufferedInputs.Add(new FBufferedInput()
-        {
-            PropertyId = PropertyId,
-            BufferedFrames = BufferedFrames,
-        });
     }
 
     public void ResetTrigger(int PropertyId)

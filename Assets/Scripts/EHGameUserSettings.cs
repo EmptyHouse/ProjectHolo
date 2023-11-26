@@ -18,6 +18,7 @@ public class EHSettingsSave
 {
     public bool IsFullScreen { get; set; }
     public int MasterVolume { get; set; }
+    public string Resolution { get; set; }
     public Dictionary<string, string> Player1GamepadBindings { get; set; }
     public Dictionary<string, string> Player2GamepadBindings { get; set; }
 }
@@ -141,6 +142,7 @@ public class EHGameUserSettings : ScriptableObject
     {
         SetMasterVolume(CurrentSettings.MasterVolume);
         SetFullScreen(CurrentSettings.IsFullScreen);
+        SetResolutionByString(CurrentSettings.Resolution);
     }
 
     public void SetMasterVolume(int Value)
@@ -169,34 +171,79 @@ public class EHGameUserSettings : ScriptableObject
         }
 
         CurrentSettings.IsFullScreen = Value;
-        GetResolution(Value, out int ScreenWidth, out int ScreenHeight);
-        Screen.SetResolution(ScreenWidth, ScreenHeight, Value);
+        Screen.SetResolution(Screen.currentResolution.width, Screen.currentResolution.height, Value);
     }
 
     public bool GetFullScreen() => CurrentSettings.IsFullScreen;
     #endregion
 
-    public void GetResolution(bool IsFullScreen, out int Width, out int Height)
+    public void SetResolutionByString(string ResolutionString)
     {
-#if UNITY_WEBGL
-        if (IsFullScreen)
+        if (string.IsNullOrEmpty(ResolutionString))
         {
-            Width = Display.main.systemWidth;
-            Height = Display.main.systemHeight;
+            // Debug.LogWarning("Invalid Resolution String");
             return;
         }
-        Width = 1920 / 2;
-        Height = 1080 / 2;
-#else
-        if (IsFullScreen)
+
+        string[] ResolutionValues = ResolutionString.Split('x');
+        if (ResolutionValues.Length < 2)
         {
-            Width = Display.main.systemWidth;
-            Height = Display.main.systemHeight;
+            Debug.LogError("Not Enough Parameters in resolution string");
             return;
         }
-        Width = 1280;
-        Height = 720;
-#endif
+        if (!int.TryParse(ResolutionValues[0], out int Width))
+        {
+            Debug.LogError("Invalid Width Value Parsed");
+            return;
+        }
+        if (!int.TryParse(ResolutionValues[1], out int Height))
+        {
+            Debug.LogError("Invalid Height Value Parsed");
+            return;
+        }
+
+        Screen.SetResolution(Width, Height, GetFullScreen());
+    }
+
+    public string[] GetAllResolutionStrings()
+    {
+        Resolution[] AllResolutions = GetAllAvailableResolutions();
+        string[] AllResolutions_String = new string[AllResolutions.Length];
+        for (int i = 0; i < AllResolutions.Length; ++i)
+        {
+            Resolution resolution = AllResolutions[i];
+            AllResolutions_String[i] = $"{resolution.width}x{resolution.height}";
+        }
+
+        return AllResolutions_String;
+    }
+
+    public string GetCurrentResolution()
+    {
+        if (string.IsNullOrEmpty(CurrentSettings.Resolution))
+        {
+            return $"{Screen.currentResolution.width}x{Screen.currentResolution.height}";
+        }
+
+        return CurrentSettings.Resolution;
+    }
+
+    public Resolution[] GetAllAvailableResolutions()
+    {
+        List<Resolution> ResolutionList = new List<Resolution>();
+        float sixteenbynineRes = 16f / 9f;
+        
+        foreach (Resolution resolution in Screen.resolutions)
+        {
+            float resRatio = (float)resolution.width / resolution.height;
+            // Only Add Resolutions that are 16/9
+            if (Mathf.Abs(sixteenbynineRes - resRatio) < .001f)
+            {
+                ResolutionList.Add(resolution);
+            }
+        }
+
+        return ResolutionList.ToArray();
     }
     // NOTE: Move this to a data table. The only thing we should need to save is the int value and the id...
 }

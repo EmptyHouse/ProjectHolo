@@ -20,11 +20,11 @@ MonoBehaviour:
     CharacterStats:
       MaxHealth: 20000
     IsLocked: 0
-    CharacterToLoad: {fileID: 7578411479827724092, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
+    CharacterToLoad: {fileID: 4362557794629517122, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: b0cf75156eaac1c47972db1b3a57b912, type: 2}
     CharacterIcon: {fileID: 2117633697, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
     CharacterSelectImage: {fileID: -270160264, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
-    MatchIntroPortrait: {fileID: 0}
+    MatchIntroPortrait: {fileID: 844543195, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
     ColorPalettes:
     - {fileID: 2800000, guid: 167363c9e0ef47d4e93777ac65ae856d, type: 3}
     - {fileID: 2800000, guid: 62969dcffae8a174aa2ba6a836049058, type: 3}

@@ -27,4 +27,6 @@ public abstract class EHSelectableUI : MonoBehaviour
     {
         this.IsDisabled = IsDisabled;
     }
+
+    public bool GetIsDisabled() => IsDisabled;
 }

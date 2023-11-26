@@ -43,6 +43,9 @@ public class EHCharacterPortrait : MonoBehaviour
     public void CancelCharacterSelection()
     {
         CharacterPortraitAnimator.Rebind();
-        CharacterPortraitAnimator.Update(0);
+        if (gameObject.activeSelf)
+        {
+            CharacterPortraitAnimator.Update(0);
+        }
     }
 }

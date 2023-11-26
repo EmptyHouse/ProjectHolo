@@ -56,4 +56,9 @@ public class EHSlider : MonoBehaviour
     }
 
     public int GetValue() => Value;
+
+    public void SetSliderColor(Color Col)
+    {
+        FillImage.color = Col;
+    }
 }

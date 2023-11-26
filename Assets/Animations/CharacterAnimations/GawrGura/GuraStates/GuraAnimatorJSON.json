@@ -134,6 +134,11 @@
             "PropertyType" : "Int"
         },
         {
+            "_comment" :"-----------------------------------Other Parameters------------------------------------------------",
+            "PropertyName" : "Win",
+            "PropertyType" : "Trigger"
+        },
+        {
             "_comment" :"-----------------------------------Gura Parameters------------------------------------------------",
             "PropertyName" : "CanHoldTrident",
             "PropertyType" : "Bool"

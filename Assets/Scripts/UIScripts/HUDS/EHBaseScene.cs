@@ -115,6 +115,11 @@ public class EHBaseScene : MonoBehaviour
     {
         SelectUIElement(CurrentSelectableIndex + InputDirection.Y);
         EHSelectableUI CurrentSelectedUI = GetCurrentlySelectedUI();
+        if (CurrentSelectedUI && CurrentSelectedUI.GetIsDisabled())
+        {
+            OnDirectionalInput(InputDirection, Index);
+            return;
+        }
         if (CurrentSelectedUI != null)
         {
             CurrentSelectedUI.OnHorizontalDirectionChanged(InputDirection.X);

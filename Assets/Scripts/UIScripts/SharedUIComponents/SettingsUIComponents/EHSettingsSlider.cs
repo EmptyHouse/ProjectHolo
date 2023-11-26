@@ -5,18 +5,22 @@ using UnityEngine;
 
 public class EHSettingsSlider : EHSelectableSettingsUI
 {
-    [SerializeField]
-    private TMP_Text SliderText;
+    private enum ESettingsValue
+    {
+        MasterVolume,
+    }
 
     [SerializeField] 
+    private ESettingsValue SettingType;
+    [SerializeField] 
     private TMP_Text SliderValueText;
-
     [SerializeField] 
     private EHSlider Slider;
     [SerializeField]
     private int MinValue;
 
     [SerializeField] private int MaxValue;
+    private int CachedValue;
 
     protected override void Start()
     {
@@ -42,29 +46,34 @@ public class EHSettingsSlider : EHSelectableSettingsUI
     {
     }
 
-    public override void UpdateSettingsValue()
+    public override void InitializeSettingsValue()
     {
-        EHGameUserSettings GameUserSettings = EHGameInstance.Instance.GetGameUserSettings();
-        // if (GameUserSettings.GetIntValue(SettingKey, out int Value))
-        // {
-        //     Slider.SetValue(Value);
-        //     SliderValueText.text = Value.ToString();
-        // }
+        CachedValue = GetSettingsValue();
+        OnSliderValueChanged(CachedValue);
+        Slider.SetValue(CachedValue);
+    }
+    
+    private int GetSettingsValue()
+    {
+        EHGameUserSettings UserSettings = EHGameInstance.Instance.GetGameUserSettings();
+        switch (SettingType)
+        {
+            case ESettingsValue.MasterVolume:
+                return UserSettings.GetMasterVolume();  
+        }
+        return 0;
     }
 
-    public override void UpdateSettingName()
+    public override void SaveValue()
     {
-        EHGameUserSettingsTable UserSettingsTable = EHGameInstance.Instance.DataTableManager.GetGameUserSettingsTable();
-        // EHGameUserSettingRow SettingsRow = UserSettingsTable.FindRow(SettingKey);
-        // if (SettingsRow == null)
-        // {
-        //     Debug.LogWarning("Setting Not Found: " + SettingKey);
-        //     return;
-        // }
-        //
-        // SliderText.text = SettingsRow.SettingName;
+        EHGameUserSettings UserSettings = EHGameInstance.Instance.GetGameUserSettings();
+        switch (SettingType)
+        {
+            case ESettingsValue.MasterVolume:
+                UserSettings.SetMasterVolume(CachedValue);
+                return;
+        }
     }
-
     public override void OnHorizontalDirectionChanged(int XInput)
     {
         base.OnHorizontalDirectionChanged(XInput);
@@ -77,10 +86,20 @@ public class EHSettingsSlider : EHSelectableSettingsUI
         }
     }
 
+    
     #endregion override functions
 
     private void OnSliderValueChanged(int Value)
     {
         SliderValueText.text = Slider.GetValue().ToString();
+        CachedValue = Value;
+    }
+
+    public override void SetDisabled(bool IsDisabled)
+    {
+        base.SetDisabled(IsDisabled);
+        Color col = IsDisabled ? DisabledColor : Color.white;
+        SliderValueText.color = col;
+        Slider.SetSliderColor(col);
     }
 }

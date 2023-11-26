@@ -5,7 +5,13 @@ using UnityEngine.UI;
 
 public class EHSettingsToggle : EHSelectableSettingsUI
 {
-    
+    private enum ESettingsType
+    {
+        FullScreen,
+    }
+
+    [SerializeField] 
+    private ESettingsType SettingType;
     [SerializeField]
     private EHButton Button;
     [SerializeField]
@@ -15,7 +21,7 @@ public class EHSettingsToggle : EHSelectableSettingsUI
     [SerializeField]
     private Sprite SpriteOptionOff;
     
-    public bool Value { get; private set; }
+    public bool CachedValue { get; private set; }
 
     private void Awake()
     {
@@ -43,35 +49,51 @@ public class EHSettingsToggle : EHSelectableSettingsUI
         Button.OnPressed();
     }
 
-    public override void UpdateSettingsValue()
+    public override void InitializeSettingsValue()
     {
-        EHGameUserSettings GameUserSettings = EHGameInstance.Instance.GetGameUserSettings();
-        // if (GameUserSettings.GetBoolValue(SettingKey, out bool Value))
-        // {
-        //     if (ToggleImage)
-        //     {
-        //         ToggleImage.sprite = Value ? SpriteOptionOn : SpriteOptionOff;
-        //     }
-        // }
+        CachedValue = GetSettingsValue();
+        UpdateValue();
     }
 
-    public override void UpdateSettingName()
+    public override void SaveValue()
     {
-        EHGameUserSettings GameUserSettings = EHGameInstance.Instance.GetGameUserSettings();
-        // if (GameUserSettings.GetSettingName(SettingKey, out string Name))
-        // {
-        //     //Button.SetButtonText(Name);
-        // }
-        // else
-        // {
-        //     Debug.LogWarning("Setting Id Was Not Found: " + SettingKey);
-        // }
+        EHGameUserSettings UserSettings = EHGameInstance.Instance.GetGameUserSettings();
+        switch (SettingType)
+        {
+            case ESettingsType.FullScreen:
+                UserSettings.SetFullScreen(CachedValue);
+                return;
+        }
     }
-
     #endregion
+
+    private void UpdateValue()
+    {
+        ToggleImage.sprite = CachedValue ? SpriteOptionOn : SpriteOptionOff;
+    }
+
+    private bool GetSettingsValue()
+    {
+        EHGameUserSettings UserSettings = EHGameInstance.Instance.GetGameUserSettings();
+        switch (SettingType)
+        {
+            case ESettingsType.FullScreen:
+                return UserSettings.GetFullScreen();
+        }
+
+        return false;
+    }
 
     private void OnButtonPressed()
     {
-        UpdateSettingsValue();
+        CachedValue = !CachedValue;
+        UpdateValue();
+    }
+
+    public override void SetDisabled(bool IsDisabled)
+    {
+        base.SetDisabled(IsDisabled);
+        Color col = IsDisabled ? DisabledColor : Color.white;
+        ToggleImage.color = col;
     }
 }

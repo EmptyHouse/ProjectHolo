@@ -188,10 +188,6 @@ public class EHState : ScriptableObject
 
     protected virtual void Awake()
     {
-    }
-
-    protected void OnValidate()
-    {
         StateId = Animator.StringToHash(name);
     }
 

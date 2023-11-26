@@ -41,16 +41,16 @@ namespace EmptyHouseGames.ProjectHolo.UI
             {
                 return;
             }
-
+            
             if (!IsActive)
             {
                 CharacterPortraitGroup.CancelCharacterSelection();
             }
 
             this.IsActive = IsActive;
+            CharacterPortraitGroup.gameObject.SetActive(IsActive);
             PreviewCharacter.gameObject.SetActive(IsActive);
             gameObject.SetActive(IsActive);
-            CharacterPortraitGroup.gameObject.SetActive(IsActive);
             CharacterName.gameObject.SetActive(IsActive);
         }
         
@@ -85,7 +85,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     OnCharacterSelectionConfirmed();
                     break;
                 case EHCharacterSelectScene.EPlayerSelectionState.ColorSelection:
-                    OnCharacterSelectionCancelled();
+                    //OnCharacterSelectionCancelled();
                     break;
                 case EHCharacterSelectScene.EPlayerSelectionState.NotSelected:
                     OnCharacterSelectionCancelled();

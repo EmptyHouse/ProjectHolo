@@ -300,11 +300,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private void SetPlayerSelectionState(int PlayerIndex, EPlayerSelectionState PlayerSelectionState, bool ForceUpdate = false)
         {
             FCharacterSelectState SelectionState = CurrentCharacterSelection[PlayerIndex];
-            // if (SelectionState.PlayerSelectionState == PlayerSelectionState && !ForceUpdate)
-            // {
-            //     return;
-            // }
-
+            
             SelectionState.PlayerSelectionState = PlayerSelectionState;
             CurrentCharacterSelection[PlayerIndex] = SelectionState;
             CharacterInfoList[PlayerIndex].UpdatePlayerSelectionState(PlayerSelectionState);

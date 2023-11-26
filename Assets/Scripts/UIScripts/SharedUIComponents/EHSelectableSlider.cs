@@ -7,7 +7,6 @@ using UnityEngine.Events;
 public class EHSelectableSlider : EHSelectableUI
 {
     public UnityAction<int> OnValueChangedDel;
-    private bool IsSelected;
     [SerializeField]
     private EHSlider Slider;
 
@@ -31,12 +30,10 @@ public class EHSelectableSlider : EHSelectableUI
     #region override functions
     public override void OnSelected()
     {
-        IsSelected = true;
     }
 
     public override void OnDeselected()
     {
-        IsSelected = false;
     }
 
     public override void OnPressed()

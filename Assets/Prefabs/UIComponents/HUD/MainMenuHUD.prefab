@@ -2941,7 +2941,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 44837512134232800, guid: 8c140ff9f61ded6489734ae0713ba1a9, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 103
+      value: 128
       objectReference: {fileID: 0}
     - target: {fileID: 44837512134232800, guid: 8c140ff9f61ded6489734ae0713ba1a9, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2991,10 +2991,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2210316497925518040, guid: 8c140ff9f61ded6489734ae0713ba1a9, type: 3}
-      propertyPath: SelectableUIList.Array.data[1]
-      value: 
-      objectReference: {fileID: 8611777631753095185}
     - target: {fileID: 6859303188929963931, guid: 8c140ff9f61ded6489734ae0713ba1a9, type: 3}
       propertyPath: m_Name
       value: SettingsMenu
@@ -3017,17 +3013,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4576c670e5fc46459cb476ab1e2a95e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &8611777631753095185 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 883200573335669537, guid: 8c140ff9f61ded6489734ae0713ba1a9, type: 3}
-  m_PrefabInstance: {fileID: 8917949821282960176}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb4dbd86ad93ff14a96d0f982f3a6d54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!224 &8889445296984803792 stripped

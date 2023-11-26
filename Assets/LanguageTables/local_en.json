@@ -36,6 +36,11 @@
     "Paus_Settings" : "Settings",
     "Paus_Quit" : "Quit",
 
+    "Sett_Title" : "Settings",
+    "Sett_FllScrn" : "Full Screen",
+    "Sett_MstrVol" : "Master Vol",
+    "Sett_Rsltion" : "Resolution",
+
     "Char_Gura" : "Gawr Gura",
     "Char_Ina" : "Ninomae Ina'nis"
 }

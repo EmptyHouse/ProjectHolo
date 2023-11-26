@@ -8,15 +8,25 @@ public class EHSettingsMenu : EHBaseScene
 {
     [SerializeField]
     private Image HighlightImage;
+    [SerializeField] 
+    private EHSelectableSettingsUI[] SelectableUIToDisable;
 
     public override void OnShowScene()
     {
         base.OnShowScene();
         foreach (EHSelectableUI SelectableUI in SelectableUIList)
         {
-            ((EHSelectableSettingsUI)SelectableUI).UpdateSettingsValue();
+            ((EHSelectableSettingsUI)SelectableUI).InitializeSettingsValue();
             HighlightImage.rectTransform.localPosition =
                 new FVector2(0, GetCurrentlySelectedUI().transform.localPosition.y);
+        }
+
+        if (Application.platform == RuntimePlatform.WindowsEditor)
+        {
+            foreach (EHSelectableSettingsUI Setting in SelectableUIToDisable)
+            {
+                Setting.SetDisabled(true);
+            }
         }
     }
 
@@ -27,18 +37,15 @@ public class EHSettingsMenu : EHBaseScene
             new FVector2(0, GetCurrentlySelectedUI().transform.localPosition.y);
     }
 
-    public void OnFullScreenButtonPressed()
+    public override void OnSubmitButtonPressed(bool IsDown, int Index)
     {
-        EHGameUserSettings GameUserSettings = EHGameInstance.Instance.GetGameUserSettings();
-        GameUserSettings.SetFullScreen(!GameUserSettings.GetFullScreen());
+        base.OnSubmitButtonPressed(IsDown, Index);
+        foreach (EHSelectableUI SelectableUI in SelectableUIList)
+        {
+            ((EHSelectableSettingsUI)SelectableUI).SaveValue();
+        }
     }
 
-    public void OnMasterVolumeChanged(int Value)
-    {
-        EHGameUserSettings GameUserSettings = EHGameInstance.Instance.GetGameUserSettings();
-        GameUserSettings.SetMasterVolume(Value);
-    }
-    
     public override void OnBackButtonPressed(bool IsDown, int Index)
     {
         base.OnBackButtonPressed(IsDown, Index);
