@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -174,6 +175,15 @@ public enum EStateType
 [CreateAssetMenu(fileName = "ActorState", menuName = "StateMachine/ActorState", order = 1)]
 public class EHState : ScriptableObject
 {
+    [System.Serializable]
+    protected struct FPropertyData
+    {
+        public string PropertyName;
+        [HideInInspector]
+        public int PropertyId;
+    }
+    [SerializeField] 
+    protected FPropertyData[] ConsumeTriggersOnEnter = Array.Empty<FPropertyData>();
     [SerializeField]
     protected EHClipData[] ClipDataList;
     protected int CurrentIndex = -1;
@@ -189,6 +199,10 @@ public class EHState : ScriptableObject
     protected virtual void Awake()
     {
         StateId = Animator.StringToHash(name);
+        for (int i = 0; i < ConsumeTriggersOnEnter.Length; ++i)
+        {
+            ConsumeTriggersOnEnter[i].PropertyId = Animator.StringToHash(ConsumeTriggersOnEnter[i].PropertyName);
+        }
     }
 
     /// <summary>
@@ -222,6 +236,10 @@ public class EHState : ScriptableObject
     /// </summary>
     public virtual void OnStateEnter()
     {
+        foreach (var PropertyToConsume in ConsumeTriggersOnEnter)
+        {
+            StateMachine.ResetTrigger(PropertyToConsume.PropertyId);
+        }
         SetClipIndex(0);
     }
 

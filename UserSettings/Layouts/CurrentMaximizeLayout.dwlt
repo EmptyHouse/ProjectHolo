@@ -25,7 +25,7 @@ MonoBehaviour:
   m_MinSize: {x: 400, y: 100}
   m_MaxSize: {x: 32384, y: 16192}
   vertical: 0
-  controlID: 26581
+  controlID: 30942
 --- !u!114 &2
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -148,7 +148,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 100}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 26499
+  controlID: 30879
 --- !u!114 &4
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -173,7 +173,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 26403
+  controlID: 30834
 --- !u!114 &5
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -646,9 +646,9 @@ MonoBehaviour:
   m_PlayAudio: 0
   m_AudioPlay: 0
   m_Position:
-    m_Target: {x: -59.327682, y: -21.419823, z: -2.0420828}
+    m_Target: {x: -15.585011, y: -30.396917, z: -2.2918174}
     speed: 2
-    m_Value: {x: -59.327682, y: -21.419823, z: -2.0420828}
+    m_Value: {x: -15.585011, y: -30.396917, z: -2.2918174}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -698,9 +698,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 127.14764
+    m_Target: 165.57928
     speed: 2
-    m_Value: 127.14764
+    m_Value: 165.57928
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -749,7 +749,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 26500
+  controlID: 30880
 --- !u!114 &10
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -813,7 +813,7 @@ MonoBehaviour:
     m_SaveData: []
     m_OverlaysVisible: 1
   m_SearchFilter:
-    m_NameFilter: 
+    m_NameFilter: trident
     m_ClassNames: []
     m_AssetLabels: []
     m_AssetBundleNames: []
@@ -823,24 +823,24 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Prefabs/UIComponents/HUD
+    - Assets
     m_Globs: []
-    m_OriginalText: 
+    m_OriginalText: trident
     m_ImportLogFlags: 0
     m_FilterByTypeIntersection: 0
   m_ViewMode: 1
   m_StartGridSize: 16
   m_LastFolders:
-  - Assets/Prefabs/UIComponents/HUD
+  - Assets
   m_LastFoldersGridSize: 16
   m_LastProjectPath: G:\BackUpFolder\Github\ProjectHolo
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 236}
-    m_SelectedIDs: 5cba0000
-    m_LastClickedID: 47708
-    m_ExpandedIDs: 00000000ea7d00002e7e000036ad000000ca9a3bffffff7f
+    scrollPos: {x: 0, y: 0}
+    m_SelectedIDs: ea7d0000
+    m_LastClickedID: 32234
+    m_ExpandedIDs: 00000000ea7d000000ca9a3bffffff7f
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -893,9 +893,9 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: cebd0000
-    m_LastClickedInstanceID: 48590
-    m_HadKeyboardFocusLastEvent: 0
+    m_SelectedInstanceIDs: 086e0000
+    m_LastClickedInstanceID: 28168
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs: c62300002e6d0000e41c0100b86c0000186e00003a6e00000eb60000346b0000d26f000016690000c46b000078a9000012bb00001ebb000018bb000072a9000024bb0000f0710000f4710000ec710000ce700000d0700000d2700000e4710000e8710000d4700000d6700000d8700000da700000dc700000e0700000d86b0000e2700000e4700000e071000002720000c0720000ae7200005edd00008464000036f000006c64000028730000c873000088a20000cc730000c4f20000faf10000329200008a700000b6a20000e0650000f00201001c6600001a6600000c5a0100386d0000fe720000e4fb0100a2940000e6c8000094730000287b00000c650000a4790000ba790000de790000d07c0000427a000090790000529f00004e9f00004a930000fa860000e694000000000000d27c00005c760000c0be0000f2760000f876000050940000f69500002c9c000010720000de7600005c6c000014690000b29300005aac0000d6930000e2930000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -946,7 +946,7 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 1119
-    width: 1101
+    width: 976
     height: 280
   m_SerializedDataModeController:
     m_DataMode: 0
@@ -1201,7 +1201,7 @@ MonoBehaviour:
     m_SaveData: []
     m_OverlaysVisible: 1
   m_SearchFilter:
-    m_NameFilter: hud
+    m_NameFilter: 
     m_ClassNames: []
     m_AssetLabels: []
     m_AssetBundleNames: []
@@ -1211,24 +1211,24 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Sprites/CharacterSprites/GawrGura
+    - Assets/Prefabs/Projectiles
     m_Globs: []
-    m_OriginalText: hud
+    m_OriginalText: 
     m_ImportLogFlags: 0
     m_FilterByTypeIntersection: 0
   m_ViewMode: 1
   m_StartGridSize: 16
   m_LastFolders:
-  - Assets/Sprites/CharacterSprites/GawrGura
+  - Assets/Prefabs/Projectiles
   m_LastFoldersGridSize: -1
   m_LastProjectPath: G:\BackUpFolder\Github\ProjectHolo
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 332}
-    m_SelectedIDs: 12ac0000
-    m_LastClickedID: 44050
-    m_ExpandedIDs: 00000000ea7d0000367e0000c694000000ca9a3bffffff7f
+    scrollPos: {x: 0, y: 316}
+    m_SelectedIDs: 6c950000
+    m_LastClickedID: 38252
+    m_ExpandedIDs: 00000000ea7d0000187e00002e7e000060ac00008cac000000ca9a3bffffff7f
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1281,9 +1281,9 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: cebd0000
-    m_LastClickedInstanceID: 48590
-    m_HadKeyboardFocusLastEvent: 1
+    m_SelectedInstanceIDs: 086e0000
+    m_LastClickedInstanceID: 28168
+    m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs: a2940000427a0000b6230000907900004e9f00004a930000fa860000e6940000000000002c7c0000a875000082790000ac790000946b00004c7b000014bf000022e20000c0be0000f2760000f87600001c6900002c9c000010720000de7600005c6c0000c066000014690000b29300005aac0000c4930000d6930000a2aa0000e2930000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1308,7 +1308,7 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
     m_NewAssetIndexInList: -1
-    m_ScrollPosition: {x: 0, y: 5}
+    m_ScrollPosition: {x: 0, y: 0}
     m_GridSize: 16
   m_SkipHiddenPackages: 0
   m_DirectoriesAreaWidth: 161
@@ -1378,7 +1378,7 @@ MonoBehaviour:
     m_CachedPref: -160
     m_ControlHash: -371814159
     m_PrefName: Preview_InspectorPreview
-  m_LastInspectedObjectInstanceID: 48590
+  m_LastInspectedObjectInstanceID: 28168
   m_LastVerticalScrollValue: 0
   m_GlobalObjectId: 
   m_InspectorMode: 0
@@ -1451,7 +1451,7 @@ MonoBehaviour:
     m_CachedPref: -160
     m_ControlHash: 1412526313
     m_PrefName: Preview_InspectorPreview
-  m_LastInspectedObjectInstanceID: 48590
+  m_LastInspectedObjectInstanceID: 28168
   m_LastVerticalScrollValue: 0
   m_GlobalObjectId: 
   m_InspectorMode: 0

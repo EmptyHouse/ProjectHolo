@@ -195,15 +195,6 @@
                     ]
                 },
                 {
-                    "StateName" : "Gura_StandingAttack",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "AnyAttack"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Gura_SDashB",
                     "Conditions" : 
                     [
@@ -218,6 +209,15 @@
                     [
                         {
                             "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_StandingAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -385,6 +385,16 @@
                     "HasExitTime" : true
                 },
                 {
+                    "StateName" : "Gura_StandingAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_SJumpStart",
                     "ExitClipIndex" : 1, 
                     "Conditions" :
@@ -392,6 +402,17 @@
                         {
                             "PropertyName" : "VInput",
                             "ConditionType" : "Greater",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SWalkB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : "Lesser",
                             "Value" : 0
                         }
                     ]
