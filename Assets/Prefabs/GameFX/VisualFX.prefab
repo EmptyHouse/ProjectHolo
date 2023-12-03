@@ -24,13 +24,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1445261194}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1658591910101349521}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1445261196
 SpriteRenderer:
@@ -110,6 +110,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1658591910101349519}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.5348611, y: 2.3488832, z: 0.6828405}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -117,7 +118,6 @@ Transform:
   m_Children:
   - {fileID: 1445261195}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1658591910101349520
 MonoBehaviour:
@@ -132,10 +132,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FXClips:
-  - Clip: {fileID: 11400000, guid: 7d2072e8a9c43f644b53f3d577866d93, type: 2}
-    ClipHash: 39016713
   - Clip: {fileID: 11400000, guid: 6cb797519323b1d43b46c5a75d4d265f, type: 2}
     ClipHash: 2009370737
+  - Clip: {fileID: 11400000, guid: 7d2072e8a9c43f644b53f3d577866d93, type: 2}
+    ClipHash: 39016713
   - Clip: {fileID: 11400000, guid: 22604c0b7a4557b43b114463d8cfc0cd, type: 2}
     ClipHash: 224313458
 --- !u!114 &5300418927642408526

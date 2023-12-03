@@ -1378,6 +1378,54 @@
                     "HasExitTime" : true
                 }
             ]
+        },
+        {
+            "StateName" : "Gura_HitBlockedC",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_HitBlockedA",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_HitBlockedS",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
         }
     ],
     "Transitions" : 
@@ -1555,6 +1603,38 @@
             ]
         },
         {
+            "StateName" : "Gura_Blocked",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_HitBlockedA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                
+                },
+                {
+                    "StateName" : "Gura_HitBlockedC",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "Lesser",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_HitBlockedS"
+                }
+            ]
+        },
+        
+        {
             "StateName" : "Gura_WasHit",
             "Transitions" :
             [
@@ -1566,6 +1646,17 @@
                             "PropertyName" : "HitType",
                             "ConditionType" : "Equal",
                             "Value" : 3
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_Blocked",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitType",
+                            "ConditionType" : "Equal",
+                            "Value" : 2
                         }
                     ]
                 },

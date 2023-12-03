@@ -140,8 +140,10 @@ AnimationClip:
       value: {fileID: 1541954513, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
     - time: 0.2
       value: {fileID: 1271485004, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+    - time: 0.26666668
+      value: {fileID: -1278509221, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
     - time: 0.41666666
-      value: {fileID: 1271485004, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+      value: {fileID: -1278509221, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
     attribute: m_Sprite
     path: Sprite
     classID: 212
@@ -246,7 +248,8 @@ AnimationClip:
     pptrCurveMapping:
     - {fileID: 1541954513, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
     - {fileID: 1271485004, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
-    - {fileID: 1271485004, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+    - {fileID: -1278509221, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+    - {fileID: -1278509221, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
     - {fileID: -1219471621, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
     - {fileID: -347001688, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
     - {fileID: 230647771, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}

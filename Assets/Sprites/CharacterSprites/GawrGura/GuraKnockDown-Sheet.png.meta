@@ -206,6 +206,27 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: GuraKnockDown-Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 96
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37a2c04de79d2af4fadd70118e7e0880
+      internalID: -392565478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -221,6 +242,7 @@ TextureImporter:
       GuraKnockDown-Sheet_1: 1541954513
       GuraKnockDown-Sheet_2: 1271485004
       GuraKnockDown-Sheet_3: -1278509221
+      GuraKnockDown-Sheet_4: -392565478
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
