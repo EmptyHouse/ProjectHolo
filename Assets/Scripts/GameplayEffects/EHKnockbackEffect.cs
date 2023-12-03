@@ -41,7 +41,6 @@ public class EHKnockbackEffect : EHEffect
             return;
         }
         FVector2 UpdatedVelocity = Actor.ActorPhysics.Velocity;
-        EHDebugUI.Instance.PrintMessage("I AM PUSHING: " + UpdatedVelocity);
         UpdatedVelocity.X = KnockbackVelocity.X;
         Actor.ActorPhysics.Velocity = UpdatedVelocity;
     }

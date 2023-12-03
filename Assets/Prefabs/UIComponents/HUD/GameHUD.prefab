@@ -1296,9 +1296,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: ddf5444e37a80594b9eb62508f3faba4, type: 3}
+    m_Font: {fileID: 12800000, guid: 82bc53b08af0f2a41aafe83c34c2325a, type: 3}
     m_FontSize: 4
-    m_FontStyle: 0
+    m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 0
     m_MaxSize: 74
@@ -1972,7 +1972,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6481537325874259210, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4287202409
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 6481537325874259210, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
       propertyPath: m_HorizontalAlignment
