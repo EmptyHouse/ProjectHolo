@@ -229,7 +229,7 @@ public class EHPlayerController : EHBaseController
     {
         if (Context.ReadValueAsButton())
         {
-            ((EHLocalGameMode)EHGameInstance.Instance.GameMode).PauseGame();
+            ((EHLocalGameMode)EHGameInstance.Instance.GameMode).PauseGame(PlayerNum);
         }
     }
     #endregion input action events

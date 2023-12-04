@@ -55,7 +55,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             SerializationManager.Initialize();
         }
 
-        public override void PauseGame()
+        public override void PauseGame(int PlayerNum)
         {
             // Don't allow pausing during networked games
         }

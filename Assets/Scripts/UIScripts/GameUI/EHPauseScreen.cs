@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -8,10 +9,13 @@ public class EHPauseScreen : EHBaseScene
 {
     [SerializeField]
     private Image Highlight;
-    [SerializeField]
-    private EHBaseScene SettingsScene;
     [SerializeField] 
     private SceneField MainMenuScene;
+
+    [SerializeField] 
+    private TMP_Text PlayerText;
+
+    private int CachedPlayerNum;
 
     private bool CantUnpause = false;
 
@@ -27,10 +31,18 @@ public class EHPauseScreen : EHBaseScene
         CantUnpause = true;
         StartCoroutine(WaitToUnpauseAfterOneGrame());
         List<InputDevice> Inputs = new List<InputDevice>();
-        if (EHGameInstance.Instance.Player1InputDevice != null) Inputs.Add(EHGameInstance.Instance.Player1InputDevice);
-        if (EHGameInstance.Instance.Player2InputDevice != null) Inputs.Add(EHGameInstance.Instance.Player2InputDevice);
-        AssociatedHUD.UIPlayerController.InitializePlayerInput(Inputs.ToArray());
+        // if (EHGameInstance.Instance.Player1InputDevice != null) Inputs.Add(EHGameInstance.Instance.Player1InputDevice);
+        // if (EHGameInstance.Instance.Player2InputDevice != null) Inputs.Add(EHGameInstance.Instance.Player2InputDevice);
+        // AssociatedHUD.UIPlayerController.InitializePlayerInput(Inputs.ToArray());
         AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
+    }
+
+    public void AssignPlayerControllerFromPlayerNum(int PlayerNum)
+    {
+        CachedPlayerNum = PlayerNum;
+        InputDevice Device = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerNum - 1);
+        AssociatedHUD.UIPlayerController.InitializePlayerInput(new InputDevice[] {Device});
+        PlayerText.text = $"P{PlayerNum}";
     }
 
     public override void OnBackButtonPressed(bool IsDown, int Index)
@@ -73,7 +85,7 @@ public class EHPauseScreen : EHBaseScene
     {
         yield return null;
         EHLocalGameMode LocalGameMode = (EHLocalGameMode) EHGameInstance.Instance.GameMode;
-        LocalGameMode.PauseGame();
+        LocalGameMode.PauseGame(CachedPlayerNum);
     }
 
     private IEnumerator WaitToUnpauseAfterOneGrame()

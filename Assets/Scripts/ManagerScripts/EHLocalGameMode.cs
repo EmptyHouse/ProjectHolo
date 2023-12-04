@@ -266,13 +266,14 @@ public class EHLocalGameMode : EHBaseGameMode
         StartIntro();
     }
 
-    public virtual void PauseGame()
+    public virtual void PauseGame(int PlayerNum)
     {
         switch (EHGameInstance.Instance.GameState.CurrentMatchState)
         {
             case EHGameState.EMatchState.InMatch:
                 EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.GamePaused, false);
                 EHGameInstance.Instance.GameHUD.PushScene("PauseMenu");
+                ((EHPauseScreen)EHGameInstance.Instance.GameHUD.ActiveScene).AssignPlayerControllerFromPlayerNum(PlayerNum);
                 return;
             case EHGameState.EMatchState.GamePaused:
                 EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.InMatch, false);

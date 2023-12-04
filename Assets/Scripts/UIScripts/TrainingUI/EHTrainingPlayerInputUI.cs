@@ -20,7 +20,8 @@ public class EHTrainingPlayerInputUI : MonoBehaviour
 
     private void InitializeController()
     {
-        CachedPlayerOneController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(0);
+        int Index = EHGameInstance.Instance.Player1InputDevice == null ? 1 : 0;
+        CachedPlayerOneController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(Index);
         CachedPlayerOneController.OnButtonPressedEvent += OnPlayerInputUpdated;
         CachedPlayerOneController.OnButtonReleasedEvent += OnPlayerInputUpdated;
     }
