@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -11,6 +9,19 @@ public enum ELocalizedLanguage
     EN, // English 
     CN, // Chinese
     None,
+}
+
+[Serializable]
+public class LocalizedContainer
+{
+    public List<LocalizedValue> KeyValueList;
+}
+
+[Serializable]
+public class LocalizedValue
+{
+    public string Key;
+    public string Value;
 }
 
 public class EHLocalizedManager : MonoBehaviour
@@ -49,9 +60,9 @@ public class EHLocalizedManager : MonoBehaviour
             Debug.LogWarning("Invalid Localized Index " + Index);
             return;
         }
-        Dictionary<string, string> DeserializedJson = JsonConvert.DeserializeObject<Dictionary<string, string>>(LocalizedTextAssets[Index].text);
+        LocalizedContainer DeserializedJson = JsonUtility.FromJson<LocalizedContainer>(LocalizedTextAssets[Index].text);
         LanguageLookupTable = new Dictionary<int, string>();
-        foreach (var LocalizedData in DeserializedJson)
+        foreach (var LocalizedData in DeserializedJson.KeyValueList)
         {
             int KeyHash = LocalizedData.Key.GetHashCode();
             if (LanguageLookupTable.ContainsKey(KeyHash))

@@ -7,7 +7,6 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.DualShock;
 using UnityEngine.InputSystem.XInput;
 using UnityEngine.UI;
-using WebSocketSharp;
 
 public class EHUIInputKey : MonoBehaviour
 {

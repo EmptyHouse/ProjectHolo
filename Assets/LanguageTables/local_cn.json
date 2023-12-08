@@ -1,48 +1,157 @@
 {
-    "Spl_PressStart" : "-按开始-",
-
-    "Lby_Local" : "当地的", 
-    "Lby_Training" : "训练",
-    "Lby_Settings" : "设置",
-    "Lby_Exit" : "出口",
-    "Des_Local" : "与玩家或 CPU 进行 1v1 比赛",
-    "Des_Training" : "练习连击，没有时间限制",
-    "Des_Settings" : "切换各种游戏设置",
-    "Des_Exit" : "谢谢你来玩",
-
-    "ChrSl_Locked" : "锁定",
-    "ChrSl_Title" : "选择您的押师",
-    "ChrSl_P1" : "玩家1",
-    "ChrSl_P2" : "玩家2",
-
-    "Map_SelTitl" : "选择一个阶段",
-    "Map_NmTrain" : "训练室",
-    "Map_NmRand" : "随机的",
-    "Map_NmAtl" : "亚特兰蒂斯",
-
-    "Key_Lt" : "轻",
-    "Key_Med" : "中等",
-    "Key_Hvy" : "重",
-    "Key_Sp" : "特殊",
-    "Key_Dsh" : "短跑",
-    "Key_Grb" : "抓",
-    "Key_Brst" : "爆",
-    "Key_Title" : "配置控件",
-    "Key_PrssToBind" : "按任意按钮进行绑定",
-    "Key_PressStrt" : "按开始取消",
-
-    "Paus_Title" : "暂停",
-    "Paus_Resume" : "恢复",
-    "Paus_Settings" : "设置",
-    "Paus_Quit" : "辞职",
-
-    "Sett_Title" : "设置",
-    "Sett_FllScrn" : "全屏",
-    "Sett_MstrVol" : "主音量",
-    "Sett_Rsltion" : "屏幕分辨率",
-
-    "Gam_Hit" : "Hit!",
-
-    "Char_Gura" : "噶呜・古拉",
-    "Char_Ina" : "一伊那尓栖"
-}
+    "KeyValueList" :
+    [
+        {
+            "Key" : "Spl_PressStart",
+            "Value" : "-按开始-"
+        },
+        {
+            "Key" : "Lby_Local",
+            "Value" : "当地的"
+        },
+        {
+            "Key" : "Lby_Training",
+            "Value" : "训练"
+        },
+        {
+            "Key" : "Lby_Settings",
+            "Value" : "设置"
+        },
+        {
+            "Key" : "Lby_Exit",
+            "Value" : "出口"
+        },
+        {
+            "Key" : "Des_Local",
+            "Value" : "与玩家或 CPU 进行 1v1 比赛"
+        },
+        {
+            "Key" : "Des_Training",
+            "Value" : "练习连击，没有时间限制"
+        },
+        {
+            "Key" : "Des_Settings",
+            "Value" : "切换各种游戏设置"
+        },
+        {
+            "Key" : "Des_Exit",
+            "Value" : "谢谢你来玩"
+        },
+        {
+            "Key" : "ChrSl_Locked",
+            "Value" : "锁定"
+        },
+        {
+            "Key" : "ChrSl_Title",
+            "Value" : "选择您的押师"
+        },
+        {
+            "Key" : "ChrSl_P1",
+            "Value" : "玩家1"
+        },
+        {
+            "Key" : "ChrSl_P2",
+            "Value" : "玩家2"
+        },
+        {
+            "Key" : "Map_SelTitl",
+            "Value" : "选择一个阶段"
+        },
+        {
+            "Key" : "Map_NmTrain",
+            "Value" : "训练室"
+        },
+        {
+            "Key" : "Map_NmRand",
+            "Value" : "随机的"
+        },
+        {
+            "Key" : "Map_NmAtl",
+            "Value" : "亚特兰蒂斯"
+        },
+        {
+            "Key" : "Key_Lt",
+            "Value" : "轻"
+        },
+        {
+            "Key" : "Key_Med",
+            "Value" : "中等"
+        },
+        {
+            "Key" : "Key_Hvy",
+            "Value" : "重"
+        },
+        {
+            "Key" : "Key_Sp",
+            "Value" : "特殊"
+        },
+        {
+            "Key" : "Key_Dsh",
+            "Value" : "短跑"
+        },
+        {
+            "Key" : "Key_Grb",
+            "Value" : "抓"
+        },
+        {
+            "Key" : "Key_Brst",
+            "Value" : "爆"
+        },
+        {
+            "Key" : "Key_Title",
+            "Value" : "配置控件"
+        },
+        {
+            "Key" : "Key_PrssToBind",
+            "Value" : "按任意按钮进行绑定"
+        },
+        {
+            "Key" : "Key_PressStrt",
+            "Value" : "按开始取消"
+        },
+        {
+            "Key" : "Paus_Title",
+            "Value" : "暂停"
+        },
+        {
+            "Key" : "Paus_Resume",
+            "Value" : "恢复"
+        },
+        {
+            "Key" : "Paus_Settings",
+            "Value" : "设置"
+        },
+        {
+            "Key" : "Paus_Quit",
+            "Value" : "辞职"
+        },
+        {
+            "Key" : "Sett_Title",
+            "Value" : "设置"
+        },
+        {
+            "Key" : "Sett_FllScrn",
+            "Value" : "全屏"
+        },
+        {
+            "Key" : "Sett_MstrVol",
+            "Value" : "主音量"
+        },
+        {
+            "Key" : "Sett_Rsltion",
+            "Value" : "屏幕分辨率"
+        },
+        {
+            "Key" : "Gam_Hit",
+            "Value" : "Hit!"
+        },
+        {
+            "Key" : "Char_Gura",
+            "Value" : "噶呜・古拉"
+        },
+        {
+            "Key" : "Char_Ina",
+            "Value" : "一伊那尓栖"
+        }
+    ]
+    }

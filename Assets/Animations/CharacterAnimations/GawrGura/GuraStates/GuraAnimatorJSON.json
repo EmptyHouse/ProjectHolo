@@ -5,139 +5,139 @@
         {
             "_comment" : "-----------------------------------Movement Parameters------------------------------------------------",
             "PropertyName" : "HInput",
-            "PropertyType" : "Int"
+            "PropertyType" : 2
         },
         {
             "PropertyName" : "VInput",
-            "PropertyType" : "Int"
+            "PropertyType" : 2
         },
         {
             "PropertyName" : "VVelocity",
-            "PropertyType" : "Float"
+            "PropertyType" : 1
         },
         {
             "PropertyName" : "IsInAir",
-            "PropertyType" : "Bool"
+            "PropertyType" : 0
         },
         {
             "PropertyName":  "Jump",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "DashF",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "DashB",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "_comment" :"-----------------------------------Attack Parameters------------------------------------------------",
             "PropertyName" : "AnyAttack",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "LightPress",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "LightRelease",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "Light",
-            "PropertyType" : "Bool"
+            "PropertyType" : 0
         },
         {
             "PropertyName" : "MediumPress",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "MediumRelease",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "Medium",
-            "PropertyType" : "Bool"
+            "PropertyType" : 0
         },
         {
             "PropertyName" : "HeavyPress",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "HeavyRelease",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "Heavy",
-            "PropertyType" : "Bool"
+            "PropertyType" : 0
         },
         {
             "PropertyName" : "SpecialPress",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "SpecialRelease",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "Special",
-            "PropertyType" : "Bool"
+            "PropertyType" : 0
         },
         {
             "PropertyName" : "Grab",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "Burst",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "QCF",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "QCB",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "DoubleD",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "EXBars",
-            "PropertyType" : "Int"
+            "PropertyType" : 2
         },
         {
             "_comment" :"-----------------------------------Hit Parameters------------------------------------------------",
             "PropertyName" : "HitConfirm",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "WasHit",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "PropertyName" : "HitStun",
-            "PropertyType" : "Bool"
+            "PropertyType" : 0
         },
         {
             "PropertyName" : "IsDead",
-            "PropertyType" : "Bool"
+            "PropertyType" : 0
         },
         {
             "PropertyName" : "HitType",
-            "PropertyType" : "Int"
+            "PropertyType" : 2
         },
         {
             "_comment" :"-----------------------------------Other Parameters------------------------------------------------",
             "PropertyName" : "Win",
-            "PropertyType" : "Trigger"
+            "PropertyType" : 3
         },
         {
             "_comment" :"-----------------------------------Gura Parameters------------------------------------------------",
             "PropertyName" : "CanHoldTrident",
-            "PropertyType" : "Bool"
+            "PropertyType" : 0
         }
     ],
     "AnyState" :
@@ -178,7 +178,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         }
                     ]
@@ -189,7 +189,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Greater",
+                            "ConditionType" : 2,
                             "Value" : 0
                         }
                     ]
@@ -227,7 +227,7 @@
                     [
                         {
                             "PropertyName" : "HInput",
-                            "ConditionType" : "Greater",
+                            "ConditionType" : 2,
                             "Value" : 0
                         }
                     ]
@@ -238,7 +238,7 @@
                     [
                         {
                             "PropertyName" : "HInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         }
                     ]
@@ -277,7 +277,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         }
                     ]
@@ -288,7 +288,7 @@
                     [
                         {
                             "PropertyName" : "HInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         }
                     ]
@@ -299,7 +299,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Greater",
+                            "ConditionType" : 2,
                             "Value" : 0
                         }
                     ]
@@ -338,7 +338,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         }
                     ]
@@ -349,7 +349,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Greater",
+                            "ConditionType" : 2,
                             "Value" : 0
                         }
                     ]
@@ -360,7 +360,7 @@
                     [
                         {
                             "PropertyName" : "HInput",
-                            "ConditionType" : "Greater",
+                            "ConditionType" : 2,
                             "Value" : 0
                         }
                     ]
@@ -401,7 +401,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Greater",
+                            "ConditionType" : 2,
                             "Value" : 0
                         }
                     ]
@@ -412,7 +412,7 @@
                     [
                         {
                             "PropertyName" : "HInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         }
                     ]
@@ -452,7 +452,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Greater",
+                            "ConditionType" : 2,
                             "Value" : -1
                         }
                     ]
@@ -623,7 +623,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Greater",
+                            "ConditionType" : 2,
                             "Value" : -1
                         }
                     ]
@@ -662,7 +662,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         }
                     ]
@@ -720,7 +720,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         },
                         {
@@ -737,7 +737,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         },
                         {
@@ -812,7 +812,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         },
                         {
@@ -1138,7 +1138,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         },
                         {
@@ -1214,7 +1214,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         },
                         {
@@ -1316,7 +1316,7 @@
                         },
                         {
                             "PropertyName" : "VVelocity",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0.1
                         }
                     ]
@@ -1644,7 +1644,7 @@
                     [
                         {
                             "PropertyName" : "VInput",
-                            "ConditionType" : "Lesser",
+                            "ConditionType" : 3,
                             "Value" : 0
                         }
                     ]
@@ -1665,7 +1665,7 @@
                     [
                         {
                             "PropertyName" : "HitType",
-                            "ConditionType" : "Equal",
+                            "ConditionType" : 0,
                             "Value" : 3
                         }
                     ]
@@ -1676,7 +1676,7 @@
                     [
                         {
                             "PropertyName" : "HitType",
-                            "ConditionType" : "Equal",
+                            "ConditionType" : 0,
                             "Value" : 2
                         }
                     ]
@@ -1687,7 +1687,7 @@
                     [
                         {
                             "PropertyName" : "HitType",
-                            "ConditionType" : "Equal",
+                            "ConditionType" : 0,
                             "Value" : 4
                         }
                     ]
@@ -1708,7 +1708,7 @@
                     [
                         {
                             "PropertyName" : "VVelocity",
-                            "ConditionType" : "Greater",
+                            "ConditionType" : 2,
                             "Value" : 0
                         }
                     ]
@@ -1719,7 +1719,7 @@
                     [
                         {
                             "PropertyName" : "VVelocity",
-                            "ConditionType" : "Greater",
+                            "ConditionType" : 2,
                             "Value" : 0
                         }
                     ]

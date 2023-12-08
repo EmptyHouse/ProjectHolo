@@ -1,3 +1,4 @@
+#if !PLATFORM_WEBGL
 using Steamworks;
 using UnityEngine;
 using UnityEngine.Events;
@@ -91,3 +92,4 @@ public class EHSteamworksLobby : MonoBehaviour
     }
 
 }
+#endif

@@ -2,15 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
-using Newtonsoft.Json;
 using UnityEngine.Events;
 
 public enum EPropertyType
 {
-    Bool,
-    Float,
-    Int,
-    Trigger,
+    Bool = 0,
+    Float = 1,
+    Int = 2,
+    Trigger = 3,
 }
 
 public enum EDrawOrder
@@ -29,11 +28,11 @@ public class AnimProperty
 
 public class AnimPropertyValue
 {
-    public string DebugPropertyName { get; set; }
-    public EPropertyType PropertyType { get; set; }
-    public bool BoolValue { get; set; }
-    public int IntValue { get; set; }
-    public float FloatValue { get; set; }
+    public string DebugPropertyName;
+    public EPropertyType PropertyType;
+    public bool BoolValue;
+    public int IntValue;
+    public float FloatValue;
 }
 
 public class FBufferedInput
@@ -62,8 +61,7 @@ public class EHStateMachine : EHActorComponent, ITickable
     private Dictionary<int, AnimPropertyValue> PropertyValues = new Dictionary<int, AnimPropertyValue>();
     private List<FBufferedInput> BufferedInputs = new List<FBufferedInput>();
 
-    [SerializeField]
-    private bool LoadAllValidAnimations = false;
+    
 
     #region monobehaviour methods
     protected override void Awake()
@@ -74,10 +72,13 @@ public class EHStateMachine : EHActorComponent, ITickable
         Anim.enabled = false;
         InitializeStateMachine();
     }
+    
+#if UNITY_EDITOR
+    [SerializeField]
+    private bool LoadAllValidAnimations = false;
 
     private void OnValidate()
     {
-        #if UNITY_EDITOR
         if (LoadAllValidAnimations && StateMachineJson)
         {
             AllValidStates.Clear();
@@ -91,8 +92,8 @@ public class EHStateMachine : EHActorComponent, ITickable
 
             LoadAllValidAnimations = false;
         }
-        #endif
     }
+#endif
 
     private void OnDestroy()
     {
@@ -167,7 +168,8 @@ public class EHStateMachine : EHActorComponent, ITickable
             Debug.LogWarning("There is no StateMachine Json Attached....");
             return;
         }
-        StateMachine stateMachine = JsonConvert.DeserializeObject<StateMachine>(StateMachineJson.text);
+        
+        StateMachine stateMachine = JsonUtility.FromJson<StateMachine>(StateMachineJson.text);
         DefaultStateId = Animator.StringToHash(stateMachine.DefaultState);
         if (stateMachine.AnimProperties != null)
         {
@@ -267,7 +269,7 @@ public class EHStateMachine : EHActorComponent, ITickable
             EHDebugUI.Instance.PrintMessage("Exiting State: " + CurrentClip.name, 1f);
         }
 #endif
-        CurrentClip = InstanceStateMap[NewStateId];
+        CurrentClip = NewState;
         if (CurrentClip.StateType == EStateType.StateTransition)
         {
             EvaluateTransitionState();
@@ -469,17 +471,17 @@ public class Transition
 [Serializable]
 public class State
 {
-    public string StateName { get; set; }
-    public Transition[] Transitions { get; set; }
+    public string StateName;
+    public Transition[] Transitions;
 }
 
 [Serializable]
 public class StateMachine
 {
-    public AnimProperty[] AnimProperties { get; set; }
-    public string DefaultState { get; set; }
-    public State AnyState { get; set; }
-    public State[] States { get; set; }
-    public State[] Transitions { get; set; }
+    public AnimProperty[] AnimProperties;
+    public string DefaultState;
+    public State AnyState;
+    public State[] States;
+    public State[] Transitions;
 }
 #endregion

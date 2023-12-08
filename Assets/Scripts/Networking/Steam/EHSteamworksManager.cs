@@ -1,3 +1,4 @@
+#if !PLATFORM_WEBGL
 using System;
 using System.Collections;
 using UnityEngine;
@@ -30,3 +31,4 @@ public class EHSteamworksManager : MonoBehaviour
 
     #endregion monobehaviour methods
 }
+#endif

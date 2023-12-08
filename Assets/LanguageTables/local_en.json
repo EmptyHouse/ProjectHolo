@@ -1,48 +1,157 @@
 {
-    "Spl_PressStart" : "-Press Start-",
-
-    "Lby_Local" : "Local", 
-    "Lby_Training" : "Training",
-    "Lby_Settings" : "Settings",
-    "Lby_Exit" : "Exit",
-    "Des_Local" : "Play 1v1 Against A Player or CPU",
-    "Des_Training" : "Practice combos with no time limit!",
-    "Des_Settings" : "Toggle various game settings",
-    "Des_Exit" : "Thank you for playing!",
-
-    "ChrSl_Locked" : "Locked",
-    "ChrSl_Title" : "CHOOSE YOUR OSHI!",
-    "ChrSl_P1" : "Player 1",
-    "ChrSl_P2" : "Player 2",
-
-    "Map_SelTitl" : "SELECT A STAGE",
-    "Map_NmTrain" : "Training Room",
-    "Map_NmRand" : "Random",
-    "Map_NmAtl" : "Atlantis",
-
-    "Key_Lt" : "Light",
-    "Key_Med" : "Medium",
-    "Key_Hvy" : "Heavy",
-    "Key_Sp" : "Special",
-    "Key_Dsh" : "Dash",
-    "Key_Grb" : "Grab",
-    "Key_Brst" : "Burst",
-    "Key_Title" : "Configure Controls",
-    "Key_PrssToBind" : "Press Any Key To Bind",
-    "Key_PressStrt" : "Press Start To Cancel",
-
-    "Paus_Title" : "Pause",
-    "Paus_Resume" : "Resume",
-    "Paus_Settings" : "Settings",
-    "Paus_Quit" : "Quit",
-
-    "Sett_Title" : "Settings",
-    "Sett_FllScrn" : "Full Screen",
-    "Sett_MstrVol" : "Master Vol",
-    "Sett_Rsltion" : "Resolution",
-
-    "Gam_Hit" : "Hit!",
-
-    "Char_Gura" : "Gawr Gura",
-    "Char_Ina" : "Ninomae Ina'nis"
+    "KeyValueList" : 
+    [
+        {
+            "Key" : "Spl_PressStart",
+            "Value" : "-Press Start-"
+        },
+        {
+            "Key" : "Lby_Local",
+            "Value" : "Local"
+        },
+        {
+            "Key" : "Lby_Training",
+            "Value" : "Training"
+        },
+        {
+            "Key" : "Lby_Settings",
+            "Value" : "Settings"
+        },
+        {
+            "Key" : "Lby_Exit",
+            "Value" : "Exit"
+        },
+        {
+            "Key" : "Des_Local",
+            "Value" : "Play 1v1 Against A Player or CPU"
+        },
+        {
+            "Key" : "Des_Training",
+            "Value" : "Practice combos with no time limit!"
+        },
+        {
+            "Key" : "Des_Settings",
+            "Value" : "Toggle various game settings"
+        },
+        {
+            "Key" : "Des_Exit",
+            "Value" : "Thank you for playing!"
+        },
+        {
+            "Key" : "ChrSl_Locked",
+            "Value" : "Locked"
+        },
+        {
+            "Key" : "ChrSl_Title",
+            "Value" : "CHOOSE YOUR OSHI!"
+        },
+        {
+            "Key" : "ChrSl_P1",
+            "Value" : "Player 1"
+        },
+        {
+            "Key" : "ChrSl_P2",
+            "Value" : "Player 2"
+        },
+        {
+            "Key" : "Map_SelTitl",
+            "Value" : "SELECT A STAGE"
+        },
+        {
+            "Key" : "Map_NmTrain",
+            "Value" : "Training Room"
+        },
+        {
+            "Key" : "Map_NmRand",
+            "Value" : "Random"
+        },
+        {
+            "Key" : "Map_NmAtl",
+            "Value" : "Atlantis"
+        },
+        {
+            "Key" : "Key_Lt",
+            "Value" : "Light"
+        },
+        {
+            "Key" : "Key_Med",
+            "Value" : "Medium"
+        },
+        {
+            "Key" : "Key_Hvy",
+            "Value" : "Heavy"
+        },
+        {
+            "Key" : "Key_Sp",
+            "Value" : "Special"
+        },
+        {
+            "Key" : "Key_Dsh",
+            "Value" : "Dash"
+        },
+        {
+            "Key" : "Key_Grb",
+            "Value" : "Grab"
+        },
+        {
+            "Key" : "Key_Brst",
+            "Value" : "Burst"
+        },
+        {
+            "Key" : "Key_Title",
+            "Value" : "Configure Controls"
+        },
+        {
+            "Key" : "Key_PrssToBind",
+            "Value" : "Press Any Key To Bind"
+        },
+        {
+            "Key" : "Key_PressStrt",
+            "Value" : "Press Start To Cancel"
+        },
+        {
+            "Key" : "Paus_Title",
+            "Value" : "Pause"
+        },
+        {
+            "Key" : "Paus_Resume",
+            "Value" : "Resume"
+        },
+        {
+            "Key" : "Paus_Settings",
+            "Value" : "Settings"
+        },
+        {
+            "Key" : "Paus_Quit",
+            "Value" : "Quit"
+        },
+        {
+            "Key" : "Sett_Title",
+            "Value" : "Settings"
+        },
+        {
+            "Key" : "Sett_FllScrn",
+            "Value" : "Full Screen"
+        },
+        {
+            "Key" : "Sett_MstrVol",
+            "Value" : "Master Vol"
+        },
+        {
+            "Key" : "Sett_Rsltion",
+            "Value" : "Resolution"
+        },
+        {
+            "Key" : "Gam_Hit",
+            "Value" : "Hit!"
+        },
+        {
+            "Key" : "Char_Gura",
+            "Value" : "Gawr Gura"
+        },
+        {
+            "Key" : "Char_Ina",
+            "Value" : "Ninomae Ina'nis"
+        }
+    ]
 }
