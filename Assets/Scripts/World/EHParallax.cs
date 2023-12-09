@@ -1,12 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class EHParallax : MonoBehaviour
 {
     public ParallaxNode[] BackgroundLayers;
     [SerializeField]
     private Transform CameraTransform;
+    [SerializeField] 
+    private Color CameraBackgroundColor;
 
     private void Start()
     {
@@ -14,6 +17,8 @@ public class EHParallax : MonoBehaviour
         {
             EHLocalGameMode LocalGameMode = (EHLocalGameMode) EHGameInstance.Instance.GameMode;
             CameraTransform = LocalGameMode.MainGameCamera.transform;
+            EHFollowCamera FollowCamera = LocalGameMode.MainGameCamera;
+            FollowCamera.SetCameraBackgroundColor(CameraBackgroundColor);
         }
         for (int i = 0; i < BackgroundLayers.Length; ++i)
         {

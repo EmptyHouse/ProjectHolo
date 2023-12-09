@@ -32,4 +32,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SteamLobbyScene.unity
     guid: 346f730aea271814e8b0c7df637e60fd
+  - enabled: 1
+    path: Assets/Scenes/BackgroundScenes/ShrineScene.unity
+    guid: 20b07c8b3ef48ce4d9cc3835ccc3ff4d
   m_configObjects: {}

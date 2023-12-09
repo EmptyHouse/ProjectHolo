@@ -58,6 +58,10 @@
             "Value" : "SELECT A STAGE"
         },
         {
+            "Key" : "Map_NmShrine",
+            "Value" : "Ancient Ones Shrine"
+        },
+        {
             "Key" : "Map_NmTrain",
             "Value" : "Training Room"
         },
