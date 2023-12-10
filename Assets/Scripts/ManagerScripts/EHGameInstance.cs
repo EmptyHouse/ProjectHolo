@@ -95,13 +95,8 @@ public class EHGameInstance : MonoBehaviour
             return;
         }
         instance = this;
-        
         LocalizedManager = GetComponent<EHLocalizedManager>();
-        if (LocalizedManager)
-        {
-            LocalizedManager.LoadLanguage();
-        }
-        
+        LocalizedManager.LoadLanguage(ELocalizedLanguage.EN);
         InitializeFromWorldSettings(ref WorldSettings);
         InitializeManagers();
         DontDestroyOnLoad(this.gameObject);

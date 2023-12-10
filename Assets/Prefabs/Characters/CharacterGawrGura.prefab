@@ -327,6 +327,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 11011da97a9754848994f7b51155c60b, type: 2}
   - {fileID: 11400000, guid: ab048d88939003340b64abbdf7553fdd, type: 2}
   - {fileID: 11400000, guid: 6b60cec19c9163c4195f81b6912a773d, type: 2}
+  - {fileID: 11400000, guid: 415c639f586b64b4bbcde3f7295cbf13, type: 2}
+  - {fileID: 11400000, guid: 4ff89c8b77db1b44cb333dccbd796821, type: 2}
   - {fileID: 11400000, guid: f186bfb86c5cb8f44a4d5dbda8d20c45, type: 2}
   - {fileID: 11400000, guid: f5758aa546d0f3b4595b29cd3d398d8f, type: 2}
   - {fileID: 11400000, guid: 4a7a221cd69a17a4ebff61e339449587, type: 2}

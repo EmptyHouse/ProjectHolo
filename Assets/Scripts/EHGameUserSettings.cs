@@ -19,6 +19,7 @@ public class EHSettingsSave
     public bool IsFullScreen { get; set; }
     public int MasterVolume { get; set; }
     public string Resolution { get; set; }
+    public ELocalizedLanguage Language { get; set; }
     public Dictionary<string, string> Player1GamepadBindings { get; set; }
     public Dictionary<string, string> Player2GamepadBindings { get; set; }
 }
@@ -143,6 +144,7 @@ public class EHGameUserSettings : ScriptableObject
         SetMasterVolume(CurrentSettings.MasterVolume);
         SetFullScreen(CurrentSettings.IsFullScreen);
         SetResolutionByString(CurrentSettings.Resolution);
+        SetLanguage(CurrentSettings.Language);
     }
 
     public void SetMasterVolume(int Value)
@@ -244,6 +246,27 @@ public class EHGameUserSettings : ScriptableObject
         }
 
         return ResolutionList.ToArray();
+    }
+    
+    public string[] GetAllAvailableLanguages()
+    {
+        return new string[]
+        {
+            "English",
+            "中文"
+        };
+    }
+
+    public ELocalizedLanguage GetCurrentlySelectedLanguage()
+    {
+        return CurrentSettings.Language;
+    }
+
+    public void SetLanguage(ELocalizedLanguage Language)
+    {
+        CurrentSettings.Language = Language;
+        EHLocalizedManager LocalizedManager = EHGameInstance.Instance.GetLocalizedManager();
+        LocalizedManager.LoadLanguage(CurrentSettings.Language);
     }
     // NOTE: Move this to a data table. The only thing we should need to save is the int value and the id...
 }

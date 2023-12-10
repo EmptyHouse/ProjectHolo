@@ -146,6 +146,18 @@
             "Value" : "Resolution"
         },
         {
+            "Key" : "Sett_Lang",
+            "Value" : "Language"
+        },
+        {
+            "Key" : "Sett_Confirm",
+            "Value" : "Apply Changes"
+        },
+        {
+            "Key" : "Sett_Cancel",
+            "Value" : "Cancel"
+        },
+        {
             "Key" : "Gam_Hit",
             "Value" : "Hit!"
         },

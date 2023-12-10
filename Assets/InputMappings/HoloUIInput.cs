@@ -217,6 +217,17 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""c3f77240-c548-4185-a23d-877b72b0a603"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard"",
+                    ""action"": ""Submit"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""1da3926a-1d19-4956-919b-8fc63966d6ba"",
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
@@ -228,12 +239,12 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""c3f77240-c548-4185-a23d-877b72b0a603"",
-                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""id"": ""cec5d5a0-8e9c-4ca5-b628-87898b7d8111"",
+                    ""path"": ""<Gamepad>/buttonEast"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Keyboard"",
-                    ""action"": ""Submit"",
+                    ""action"": ""Cancel"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -252,17 +263,6 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""bbbb9f4b-f952-4962-8d72-ceea628a5b34"",
                     ""path"": ""<Keyboard>/backspace"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Keyboard"",
-                    ""action"": ""Cancel"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""cec5d5a0-8e9c-4ca5-b628-87898b7d8111"",
-                    ""path"": ""<Gamepad>/buttonEast"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Keyboard"",

@@ -9,6 +9,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
     private enum ESettingsType
     {
         Resolution,
+        Language,
     }
 
     [SerializeField] 
@@ -51,6 +52,8 @@ public class EHSettingsOption : EHSelectableSettingsUI
         {
             case ESettingsType.Resolution:
                 return UserSettings.GetAllResolutionStrings();
+            case ESettingsType.Language:
+                return UserSettings.GetAllAvailableLanguages();
         }
         return null;
     }
@@ -70,6 +73,8 @@ public class EHSettingsOption : EHSelectableSettingsUI
                     }
                 }
                 return 0;
+            case ESettingsType.Language:
+                return (int)UserSettings.GetCurrentlySelectedLanguage();
         }
         return 0;
     }
@@ -85,6 +90,9 @@ public class EHSettingsOption : EHSelectableSettingsUI
                     return;
                 }
                 UserSettings.SetResolutionByString(Options[CurrentIndex]);
+                return;
+            case ESettingsType.Language:
+                UserSettings.SetLanguage((ELocalizedLanguage)CurrentIndex);
                 return;
         }
     }

@@ -31,29 +31,28 @@ public class EHLocalizedManager : MonoBehaviour
     private TextAsset[] LocalizedTextAssets;
     private Dictionary<int, string> LanguageLookupTable;
     [SerializeField]
-    private ELocalizedLanguage CurrentLanguage = ELocalizedLanguage.None;
+    private ELocalizedLanguage CurrentLanguage = ELocalizedLanguage.EN;
 
-    private void Update()
-    {
-        // Debug, Remove later
-        if (Keyboard.current.periodKey.wasPressedThisFrame)
-        {
-            if (CurrentLanguage == ELocalizedLanguage.CN)
-            {
-                CurrentLanguage = ELocalizedLanguage.EN;
-            }
-            else
-            {
-                CurrentLanguage = ELocalizedLanguage.CN;
-            }
-            LoadLanguage();
-        }
-    }
+    // private void Update()
+    // {
+    //     // Debug, Remove later
+    //     if (Keyboard.current.periodKey.wasPressedThisFrame)
+    //     {
+    //         if (CurrentLanguage == ELocalizedLanguage.CN)
+    //         {
+    //             CurrentLanguage = ELocalizedLanguage.EN;
+    //         }
+    //         else
+    //         {
+    //             CurrentLanguage = ELocalizedLanguage.CN;
+    //         }
+    //         LoadLanguage();
+    //     }
+    // }
 
-    public void LoadLanguage()
+    public void LoadLanguage(ELocalizedLanguage Language)
     {
-        // if (CurrentLanguage == LanguageId) return;
-        
+        CurrentLanguage = Language;
         int Index = (int)CurrentLanguage;
         if (Index < 0 || Index >= LocalizedTextAssets.Length)
         {

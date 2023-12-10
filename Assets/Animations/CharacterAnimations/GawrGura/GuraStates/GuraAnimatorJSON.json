@@ -858,6 +858,26 @@
             ]  
         },
         {
+            "StateName" : "Gura_QCBRollLight",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_QCBRollMed",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "StateName" : "Gura_SGrabStart",
             "Transitions" : 
             [
@@ -1474,6 +1494,30 @@
             "StateName" : "Gura_StandingAttack",
             "Transitions" :
             [
+                {
+                    "StateName" : "Gura_QCBRollLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Gura_SGrabStart",
                     "Conditions" : 
