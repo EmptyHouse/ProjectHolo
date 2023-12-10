@@ -13,7 +13,7 @@ public class EHParallax : MonoBehaviour
 
     private void Start()
     {
-        if (!CameraTransform)
+        if (EHGameInstance.Instance)
         {
             EHLocalGameMode LocalGameMode = (EHLocalGameMode) EHGameInstance.Instance.GameMode;
             CameraTransform = LocalGameMode.MainGameCamera.transform;
@@ -26,6 +26,8 @@ public class EHParallax : MonoBehaviour
             BackgroundLayers[i].StartPosition = BackgroundLayers[i].SpriteRenderer.transform.position.x;
             BackgroundLayers[i].ParallaxEffectAmount = BackgroundLayers[i].SpriteRenderer.transform.localPosition.z / 10f;
         }
+
+        enabled = CameraTransform != null;
     }
 
     private void OnValidate()
