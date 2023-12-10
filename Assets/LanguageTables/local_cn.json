@@ -114,6 +114,14 @@
             "Value" : "按开始取消"
         },
         {
+            "Key" : "Key_ConfigureAll",
+            "Value" : "配置全部"
+        },
+        {
+            "Key" : "Key_Reset",
+            "Value" : "重置默认值"
+        },
+        {
             "Key" : "Paus_Title",
             "Value" : "暂停"
         },

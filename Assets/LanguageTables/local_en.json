@@ -114,6 +114,14 @@
             "Value" : "Press Start To Cancel"
         },
         {
+            "Key" : "Key_ConfigureAll",
+            "Value" : "Configure All"
+        },
+        {
+            "Key" : "Key_Reset",
+            "Value" : "Reset Defaults"
+        },
+        {
             "Key" : "Paus_Title",
             "Value" : "Pause"
         },
