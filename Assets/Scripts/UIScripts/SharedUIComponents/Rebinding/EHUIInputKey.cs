@@ -21,6 +21,8 @@ public class EHUIInputKey : MonoBehaviour
 
     [SerializeField]
     private Sprite DefaultSprite;
+    [SerializeField]
+    private bool HideIfDefaultControllerNull;
     private EControllerType ControllerType;
 
     public void Awake()
@@ -32,6 +34,12 @@ public class EHUIInputKey : MonoBehaviour
         if (DefaultBinding != null)
         {
             SetKeyBind(DefaultBinding.action.bindings[0]);
+        }
+
+        if (HideIfDefaultControllerNull &&
+            EHGameInstance.Instance.GetPlayerInputDeviceByIndex(DefaultPlayerIndex) == null)
+        {
+            transform.parent.gameObject.SetActive(false);
         }
     }
 

@@ -1926,6 +1926,10 @@ PrefabInstance:
       propertyPath: DefaultPlayerIndex
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1629704569579812658, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1649813471590613472, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: DefaultPlayerIndex
       value: 1
@@ -1933,6 +1937,34 @@ PrefabInstance:
     - target: {fileID: 2605349280702573717, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3099014434844076950, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_Pivot.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3099014434844076950, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3099014434844076950, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3099014434844076950, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 3099014434844076950, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3099014434844076950, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 56
+      objectReference: {fileID: 0}
+    - target: {fileID: 3099014434844076950, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.00024414062
       objectReference: {fileID: 0}
     - target: {fileID: 3160934824613558376, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: DefaultPlayerIndex
@@ -3300,6 +3332,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 809843573}
     m_Modifications:
+    - target: {fileID: 1629704569579812658, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4211977734166840311, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_Pivot.x
       value: 0

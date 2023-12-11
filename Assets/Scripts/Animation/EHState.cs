@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 
 public class EHBoolTransitionCondition : EHTransitionCondition
@@ -188,6 +189,8 @@ public class EHState : ScriptableObject
     protected EHClipData[] ClipDataList;
     protected int CurrentIndex = -1;
     private List<EHTransition> Transitions = new List<EHTransition>();
+    public UnityAction OnStateEnterDel;
+    public UnityAction OnStateExitDel;
 
     // The current frame of our animation
     protected int CurrentTime;
@@ -241,6 +244,7 @@ public class EHState : ScriptableObject
             StateMachine.ResetTrigger(PropertyToConsume.PropertyId);
         }
         SetClipIndex(0);
+        OnStateEnterDel?.Invoke();
     }
 
     private void SetClipIndex(int ClipIndex)
@@ -287,6 +291,7 @@ public class EHState : ScriptableObject
     public virtual void OnStateExit()
     {
         SetClipIndex(-1);
+        OnStateExitDel?.Invoke();
     }
 
     public int GetCurrentIndex()

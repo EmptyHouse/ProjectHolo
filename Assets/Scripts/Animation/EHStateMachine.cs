@@ -326,6 +326,13 @@ public class EHStateMachine : EHActorComponent, ITickable
         StateInfo = Anim.GetCurrentAnimatorStateInfo(0);
     }
 
+    public EHState GetStateById(int StateId)
+    {
+        if (!InstanceStateMap.ContainsKey(StateId)) return null;
+        
+        return InstanceStateMap[StateId];
+    }
+
     public MonoBehaviour BaseBehaviour => this;
     
     #region debugging

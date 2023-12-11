@@ -54,6 +54,10 @@
             "Value" : "Player 2"
         },
         {
+            "Key" : "ChrSl_Rebind",
+            "Value" : "Rebind Inputs"
+        },
+        {
             "Key" : "Map_SelTitl",
             "Value" : "SELECT A STAGE"
         },

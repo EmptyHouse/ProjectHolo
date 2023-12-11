@@ -2243,6 +2243,10 @@ PrefabInstance:
       propertyPath: Binding.m_Action
       value: Medium
       objectReference: {fileID: 0}
+    - target: {fileID: 4676611586279045230, guid: f498e073e27bdf745bd5de301cede823, type: 3}
+      propertyPath: m_text
+      value: Medium
+      objectReference: {fileID: 0}
     - target: {fileID: 4781851262297477091, guid: f498e073e27bdf745bd5de301cede823, type: 3}
       propertyPath: DefaultText.TextId
       value: Key_Med

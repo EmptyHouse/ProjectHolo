@@ -235,6 +235,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             switch (SelectionState.PlayerSelectionState)
             {
                 case EPlayerSelectionState.NotSelected:
+                    if (EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerIndex) == null) break;
                     EHUIController Controller = PlayerControllers[PlayerIndex];
                     if (Controller != null)
                     {

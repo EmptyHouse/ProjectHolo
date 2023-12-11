@@ -878,6 +878,16 @@
             ]
         },
         {
+            "StateName" : "Gura_QCBRollEX",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "StateName" : "Gura_SGrabStart",
             "Transitions" : 
             [
@@ -1494,6 +1504,18 @@
             "StateName" : "Gura_StandingAttack",
             "Transitions" :
             [
+                {
+                    "StateName" : "Gura_QCBRollEX",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Gura_QCBRollLight",
                     "Conditions" : 

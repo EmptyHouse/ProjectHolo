@@ -15,7 +15,7 @@ public class EHSpecialEffect : EHEffect
     }
     
     [SerializeField, Tooltip("If this animations is not null and the animation clip is not currently playing it will end the effect")]
-    private AnimationClip ListenAnimation;
+    private EHState ListenAnimation;
     [SerializeField]
     private Material OutlineMat;
 
@@ -41,16 +41,7 @@ public class EHSpecialEffect : EHEffect
 
     private SpriteRenderer AssociatedSpriteRenderer;
     private EHStateMachine CachedAnimator;
-    private int AnimationClipHash = 0;
     
-    private void Awake()
-    {
-        if (ListenAnimation)
-        {
-            AnimationClipHash = Animator.StringToHash(ListenAnimation.name);
-        }
-    }
-
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
@@ -87,6 +78,7 @@ public class EHSpecialEffect : EHEffect
             OutlineSprite.transform.localScale = FVector2.One;
             OutlineSprite.material = OutlineMat;
         }
+        CachedAnimator.GetStateById(ListenAnimation.StateId).OnStateExitDel += OnStateExit;
     }
 
     public override void TickEffect()
@@ -112,15 +104,12 @@ public class EHSpecialEffect : EHEffect
         }
 
         OutlineSprite.sprite = AssociatedSpriteRenderer.sprite;
-        if (AnimationClipHash != 0 && AnimationClipHash != CachedAnimator.GetCurrentAnimationId())
-        {
-            readyToRemove = true;
-        }
     }
 
     public override void OnEndEffect()
     {
         base.OnEndEffect();
+        CachedAnimator.GetStateById(ListenAnimation.StateId).OnStateExitDel -= OnStateExit;
         if (ShowFadedAfterEffect)
         {
             for (int i = 0; i < AfterEffectSprites.Count; ++i)
@@ -135,5 +124,10 @@ public class EHSpecialEffect : EHEffect
         {
             Destroy(OutlineSprite.gameObject);
         }
+    }
+
+    private void OnStateExit()
+    {
+        readyToRemove = true;
     }
 }

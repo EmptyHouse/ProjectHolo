@@ -54,6 +54,10 @@
             "Value" : "玩家2"
         },
         {
+            "Key" : "ChrSl_Rebind",
+            "Value" : "重新绑定输入"
+        },
+        {
             "Key" : "Map_SelTitl",
             "Value" : "选择一个阶段"
         },
