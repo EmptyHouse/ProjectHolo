@@ -212,6 +212,10 @@ PrefabInstance:
       value: gura
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: GameConfig.PlayerConfigs.Array.data[1].ColorPalette
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[0].CharacterController
       value: 
       objectReference: {fileID: 8936839697443052031, guid: d371a3b7bbee0a04ab0526a445066a08, type: 3}
@@ -285,3 +289,9 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1a6200d03564f934e81e04b53f4150a4, type: 3}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1995271013}
+  - {fileID: 1772943558}

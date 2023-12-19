@@ -207,6 +207,11 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         #region animation events
         public void OnJump()
         {
+            if (!r_IsInAir)
+            {
+                EHHitFX VisualFX = AssociatedActor.SpawnActor(EHGameInstance.Instance.VisualFX, GetActorPosition());
+                VisualFX?.StartHitFX(EHitFXType.JumpEffect, !r_IsFacingLeft);
+            }
             if (r_IsInAir) ++r_CurrentDoubleJumpCount;
             float JumpHorizontalSpeed = r_RawPlayerInput.X * HorizontalJumpSpeed;
             if (r_RawPlayerInput.X != 0)

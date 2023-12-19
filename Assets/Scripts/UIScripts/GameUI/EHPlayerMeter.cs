@@ -37,22 +37,22 @@ public class EHPlayerMeter : MonoBehaviour
         int AdjustedMeterLevel = Mathf.Clamp(MeterLevel, 0, MeterColors.Length - 1);
         MeterText.text = MeterLevel.ToString();
         MeterFrontImage.color = MeterColors[AdjustedMeterLevel];
-        MeterBackImage.color = MeterColors[AdjustedMeterLevel] - new Color(.3f, .3f, .3f, 0);;
+        //MeterBackImage.color = MeterColors[AdjustedMeterLevel] - new Color(.5f, .5f, .5f, 0);;
     }
 
     private void SetMeterProgress(int TotalMeter)
     {
         SetMeterLevel(TotalMeter / EHPlayerState.MeterIncrements);
-        int RemainingMeter;
-        if (TotalMeter >= EHPlayerState.MeterIncrements * EHPlayerState.MaxMeterBars)
-        {
-            RemainingMeter = EHPlayerState.MeterIncrements;
-        }
-        else
-        {
-            RemainingMeter = TotalMeter % EHPlayerState.MeterIncrements;
-        }
+        int RemainingMeter = TotalMeter;
+        // if (TotalMeter >= EHPlayerState.MeterIncrements * EHPlayerState.MaxMeterBars)
+        // {
+        //     RemainingMeter = EHPlayerState.MeterIncrements;
+        // }
+        // else
+        // {
+        //     RemainingMeter = TotalMeter % EHPlayerState.MeterIncrements;
+        // }
 
-        MeterFrontImage.fillAmount = (float) RemainingMeter / EHPlayerState.MeterIncrements;
+        MeterFrontImage.fillAmount = (float) RemainingMeter / (EHPlayerState.MaxMeterBars * EHPlayerState.MeterIncrements);
     }
 }

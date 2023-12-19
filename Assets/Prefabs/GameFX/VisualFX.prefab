@@ -138,6 +138,9 @@ MonoBehaviour:
     ClipHash: 39016713
   - Clip: {fileID: 11400000, guid: 22604c0b7a4557b43b114463d8cfc0cd, type: 2}
     ClipHash: 224313458
+  - Clip: {fileID: 11400000, guid: 311ac9cdba1d0604db29fcffcab55528, type: 2}
+    ClipHash: -1500991008
+  FXSprite: {fileID: 1445261196}
 --- !u!114 &5300418927642408526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152,6 +155,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   StateMachineJson: {fileID: 4900000, guid: eebbef558b194044bbe0d5b23300e2e9, type: 3}
   AllValidStates:
+  - {fileID: 11400000, guid: 311ac9cdba1d0604db29fcffcab55528, type: 2}
   - {fileID: 11400000, guid: 7d2072e8a9c43f644b53f3d577866d93, type: 2}
   - {fileID: 11400000, guid: 6cb797519323b1d43b46c5a75d4d265f, type: 2}
   - {fileID: 11400000, guid: 22604c0b7a4557b43b114463d8cfc0cd, type: 2}

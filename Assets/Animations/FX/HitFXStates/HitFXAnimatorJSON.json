@@ -10,6 +10,9 @@
         },
         {
             "StateName" : "HitFX_TechFX"
+        },
+        {
+            "StateName" : "HitFX_JumpFX"
         }
     ]
 }

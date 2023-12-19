@@ -1,0 +1,48 @@
+Key	English	Chinese
+Spl_PressStart	-Press Start-	-按开始-
+Lby_Local	Local	当地的
+Lby_Training	Training	训练
+Lby_Settings	Settings	设置
+Lby_Exit	Exit	退出游戏
+Des_Local	Play 1v1 Against A Player or CPU	与玩家或 CPU 进行 1v1 比赛
+Des_Training	Practice combos with no time limit!	练习连击，没有时间限制
+Des_Settings	Toggle various game settings	切换各种游戏设置
+Des_Exit	Thank you for playing!	感谢您的游玩
+ChrSl_Locked	Locked	锁定
+ChrSl_Title	CHOOSE YOUR OSHI!	选择您的选手
+ChrSl_P1	Player 1	玩家1
+ChrSl_P2	Player 2	玩家2
+ChrSl_Rebind	Rebind Inputs	重新绑定输入
+Map_SelTitl	SELECT A STAGE	选择一个阶段
+Map_NmShrine	Ancient Ones Shrine	古人神社
+Map_NmTrain	Training Room	训练室
+Map_NmRand	Random	随机的
+Map_NmAtl	Atlantis	亚特兰蒂斯
+Key_Lt	Light	轻
+Key_Med	Medium	中等
+Key_Hvy	Heavy	重
+Key_Sp	Special	特殊
+Key_Dsh	Dash	短跑
+Key_Grb	Grab	抓
+Key_Brst	Burst	爆
+Key_Title	Configure Controls	配置控件
+Key_PrssToBind	Press Any Key To Bind	按任意按钮进行绑定
+Key_PressStrt	Press Start To Cancel	按开始取消
+Key_ConfigureAll	Configure All	配置全部
+Key_Reset	Reset Defaults	重置默认值
+Paus_Title	Pause	暂停
+Paus_Resume	Resume	恢复
+Paus_Settings	Settings	设置
+Paus_Quit	Quit	辞职
+Sett_Title	Settings	设置
+Sett_FllScrn	Full Screen	全屏
+Sett_MstrVol	Master Vol	主音量
+Sett_Rsltion	Resolution	敲定
+Sett_Lang	Lagnuage	语言
+Sett_Confirm	Apply Changes	应用更改
+Sett_Cancel	Cancel	取消
+Gam_Hit	Hit!	Hit!
+Gam_Lding	Loading...	炉料
+Gam_Win	{0} Wins!	{0} 赢
+Char_Gura	Gawr Gura	噶呜・古拉
+Char_Ina	Ninomae Ina'nis	一伊那尓栖

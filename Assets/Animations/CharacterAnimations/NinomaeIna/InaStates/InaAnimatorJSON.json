@@ -1,0 +1,281 @@
+{
+    "DefaultState" : "Ina_Default",
+    "AnimProperties" : 
+    [
+        {
+            "_comment" : "-----------------------------------Movement Parameters------------------------------------------------",
+            "PropertyName" : "HInput",
+            "PropertyType" : 2
+        },
+        {
+            "PropertyName" : "VInput",
+            "PropertyType" : 2
+        },
+        {
+            "PropertyName" : "VVelocity",
+            "PropertyType" : 1
+        },
+        {
+            "PropertyName" : "IsInAir",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName":  "Jump",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "DashF",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "DashB",
+            "PropertyType" : 3
+        },
+        {
+            "_comment" :"-----------------------------------Attack Parameters------------------------------------------------",
+            "PropertyName" : "AnyAttack",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "LightPress",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "LightRelease",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "Light",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "MediumPress",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "MediumRelease",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "Medium",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "HeavyPress",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "HeavyRelease",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "Heavy",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "SpecialPress",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "SpecialRelease",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "Special",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "Grab",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "Burst",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "QCF",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "QCB",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "DoubleD",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "EXBars",
+            "PropertyType" : 2
+        },
+        {
+            "_comment" :"-----------------------------------Hit Parameters------------------------------------------------",
+            "PropertyName" : "HitConfirm",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "WasHit",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "HitStun",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "IsDead",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "HitType",
+            "PropertyType" : 2
+        },
+        {
+            "_comment" :"-----------------------------------Other Parameters------------------------------------------------",
+            "PropertyName" : "Win",
+            "PropertyType" : 3
+        }
+    ],
+    "AnyState" : 
+    {
+        "StateName" : "AnyState",
+        "Transitions" : 
+        [
+
+        ]
+    },
+    "States" : 
+    [
+        {
+            "_comment" : "_________________________Standing States_______________________",
+            "StateName" : "Ina_SIdle",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SStandToCrouch",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SWalkF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SWalkB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SWalkF",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SIdle",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SWalkB",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SIdle",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SStandToCrouch",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_CCrouch",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_CCrouchToStand",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : -1
+                        }   
+                    ]
+                }
+            ]
+        },
+        {
+            "_comment" :"_________________________Crouching States_______________________",
+            "StateName" : "Ina_CCrouch",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_CCrouchToStand",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : -1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_CCrouchToStand",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SIdle",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SStandToCrouch",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "Transitions" : 
+    [
+        {
+            "StateName" : "Ina_Default",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Ina_SIdle"
+                }
+            ]
+        }
+    ]
+}

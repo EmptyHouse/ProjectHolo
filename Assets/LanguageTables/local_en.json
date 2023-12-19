@@ -1,185 +1,192 @@
 {
-    "KeyValueList" : 
-    [
+    "KeyValueList": [
         {
-            "Key" : "Spl_PressStart",
-            "Value" : "-Press Start-"
+            "Key": "Spl_PressStart",
+            "Value": "-Press Start-"
         },
         {
-            "Key" : "Lby_Local",
-            "Value" : "Local"
+            "Key": "Lby_Local",
+            "Value": "Local"
         },
         {
-            "Key" : "Lby_Training",
-            "Value" : "Training"
+            "Key": "Lby_Training",
+            "Value": "Training"
         },
         {
-            "Key" : "Lby_Settings",
-            "Value" : "Settings"
+            "Key": "Lby_Settings",
+            "Value": "Settings"
         },
         {
-            "Key" : "Lby_Exit",
-            "Value" : "Exit"
+            "Key": "Lby_Exit",
+            "Value": "Exit"
         },
         {
-            "Key" : "Des_Local",
-            "Value" : "Play 1v1 Against A Player or CPU"
+            "Key": "Des_Local",
+            "Value": "Play 1v1 Against A Player or CPU"
         },
         {
-            "Key" : "Des_Training",
-            "Value" : "Practice combos with no time limit!"
+            "Key": "Des_Training",
+            "Value": "Practice combos with no time limit!"
         },
         {
-            "Key" : "Des_Settings",
-            "Value" : "Toggle various game settings"
+            "Key": "Des_Settings",
+            "Value": "Toggle various game settings"
         },
         {
-            "Key" : "Des_Exit",
-            "Value" : "Thank you for playing!"
+            "Key": "Des_Exit",
+            "Value": "Thank you for playing!"
         },
         {
-            "Key" : "ChrSl_Locked",
-            "Value" : "Locked"
+            "Key": "ChrSl_Locked",
+            "Value": "Locked"
         },
         {
-            "Key" : "ChrSl_Title",
-            "Value" : "CHOOSE YOUR OSHI!"
+            "Key": "ChrSl_Title",
+            "Value": "CHOOSE YOUR OSHI!"
         },
         {
-            "Key" : "ChrSl_P1",
-            "Value" : "Player 1"
+            "Key": "ChrSl_P1",
+            "Value": "Player 1"
         },
         {
-            "Key" : "ChrSl_P2",
-            "Value" : "Player 2"
+            "Key": "ChrSl_P2",
+            "Value": "Player 2"
         },
         {
-            "Key" : "ChrSl_Rebind",
-            "Value" : "Rebind Inputs"
+            "Key": "ChrSl_Rebind",
+            "Value": "Rebind Inputs"
         },
         {
-            "Key" : "Map_SelTitl",
-            "Value" : "SELECT A STAGE"
+            "Key": "Map_SelTitl",
+            "Value": "SELECT A STAGE"
         },
         {
-            "Key" : "Map_NmShrine",
-            "Value" : "Ancient Ones Shrine"
+            "Key": "Map_NmShrine",
+            "Value": "Ancient Ones Shrine"
         },
         {
-            "Key" : "Map_NmTrain",
-            "Value" : "Training Room"
+            "Key": "Map_NmTrain",
+            "Value": "Training Room"
         },
         {
-            "Key" : "Map_NmRand",
-            "Value" : "Random"
+            "Key": "Map_NmRand",
+            "Value": "Random"
         },
         {
-            "Key" : "Map_NmAtl",
-            "Value" : "Atlantis"
+            "Key": "Map_NmAtl",
+            "Value": "Atlantis"
         },
         {
-            "Key" : "Key_Lt",
-            "Value" : "Light"
+            "Key": "Key_Lt",
+            "Value": "Light"
         },
         {
-            "Key" : "Key_Med",
-            "Value" : "Medium"
+            "Key": "Key_Med",
+            "Value": "Medium"
         },
         {
-            "Key" : "Key_Hvy",
-            "Value" : "Heavy"
+            "Key": "Key_Hvy",
+            "Value": "Heavy"
         },
         {
-            "Key" : "Key_Sp",
-            "Value" : "Special"
+            "Key": "Key_Sp",
+            "Value": "Special"
         },
         {
-            "Key" : "Key_Dsh",
-            "Value" : "Dash"
+            "Key": "Key_Dsh",
+            "Value": "Dash"
         },
         {
-            "Key" : "Key_Grb",
-            "Value" : "Grab"
+            "Key": "Key_Grb",
+            "Value": "Grab"
         },
         {
-            "Key" : "Key_Brst",
-            "Value" : "Burst"
+            "Key": "Key_Brst",
+            "Value": "Burst"
         },
         {
-            "Key" : "Key_Title",
-            "Value" : "Configure Controls"
+            "Key": "Key_Title",
+            "Value": "Configure Controls"
         },
         {
-            "Key" : "Key_PrssToBind",
-            "Value" : "Press Any Key To Bind"
+            "Key": "Key_PrssToBind",
+            "Value": "Press Any Key To Bind"
         },
         {
-            "Key" : "Key_PressStrt",
-            "Value" : "Press Start To Cancel"
+            "Key": "Key_PressStrt",
+            "Value": "Press Start To Cancel"
         },
         {
-            "Key" : "Key_ConfigureAll",
-            "Value" : "Configure All"
+            "Key": "Key_ConfigureAll",
+            "Value": "Configure All"
         },
         {
-            "Key" : "Key_Reset",
-            "Value" : "Reset Defaults"
+            "Key": "Key_Reset",
+            "Value": "Reset Defaults"
         },
         {
-            "Key" : "Paus_Title",
-            "Value" : "Pause"
+            "Key": "Paus_Title",
+            "Value": "Pause"
         },
         {
-            "Key" : "Paus_Resume",
-            "Value" : "Resume"
+            "Key": "Paus_Resume",
+            "Value": "Resume"
         },
         {
-            "Key" : "Paus_Settings",
-            "Value" : "Settings"
+            "Key": "Paus_Settings",
+            "Value": "Settings"
         },
         {
-            "Key" : "Paus_Quit",
-            "Value" : "Quit"
+            "Key": "Paus_Quit",
+            "Value": "Quit"
         },
         {
-            "Key" : "Sett_Title",
-            "Value" : "Settings"
+            "Key": "Sett_Title",
+            "Value": "Settings"
         },
         {
-            "Key" : "Sett_FllScrn",
-            "Value" : "Full Screen"
+            "Key": "Sett_FllScrn",
+            "Value": "Full Screen"
         },
         {
-            "Key" : "Sett_MstrVol",
-            "Value" : "Master Vol"
+            "Key": "Sett_MstrVol",
+            "Value": "Master Vol"
         },
         {
-            "Key" : "Sett_Rsltion",
-            "Value" : "Resolution"
+            "Key": "Sett_Rsltion",
+            "Value": "Resolution"
         },
         {
-            "Key" : "Sett_Lang",
-            "Value" : "Language"
+            "Key": "Sett_Lang",
+            "Value": "Lagnuage"
         },
         {
-            "Key" : "Sett_Confirm",
-            "Value" : "Apply Changes"
+            "Key": "Sett_Confirm",
+            "Value": "Apply Changes"
         },
         {
-            "Key" : "Sett_Cancel",
-            "Value" : "Cancel"
+            "Key": "Sett_Cancel",
+            "Value": "Cancel"
         },
         {
-            "Key" : "Gam_Hit",
-            "Value" : "Hit!"
+            "Key": "Gam_Hit",
+            "Value": "Hit!"
         },
         {
-            "Key" : "Char_Gura",
-            "Value" : "Gawr Gura"
+            "Key": "Gam_Lding",
+            "Value": "Loading..."
         },
         {
-            "Key" : "Char_Ina",
-            "Value" : "Ninomae Ina'nis"
+            "Key": "Gam_Win",
+            "Value": "{0} Wins!"
+        },
+        {
+            "Key": "Char_Gura",
+            "Value": "Gawr Gura"
+        },
+        {
+            "Key": "Char_Ina",
+            "Value": "Ninomae Ina'nis"
         }
     ]
 }

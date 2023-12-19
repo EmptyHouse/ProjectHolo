@@ -450,12 +450,12 @@ public class EHStateMachine : EHActorComponent, ITickable
 
 #region json state machine
 
-public enum EConditionType
+public enum EConditionType : byte
 {
-    Equal,
-    NotEqual,
-    Greater,
-    Lesser,
+    Equal      = 0,
+    NotEqual   = 1,
+    Greater    = 2,
+    Lesser     = 3,
 }
 
 [Serializable]

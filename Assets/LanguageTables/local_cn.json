@@ -1,185 +1,192 @@
 {
-    "KeyValueList" :
-    [
+    "KeyValueList": [
         {
-            "Key" : "Spl_PressStart",
-            "Value" : "-按开始-"
+            "Key": "Spl_PressStart",
+            "Value": "-\u6309\u5f00\u59cb-"
         },
         {
-            "Key" : "Lby_Local",
-            "Value" : "当地的"
+            "Key": "Lby_Local",
+            "Value": "\u5f53\u5730\u7684"
         },
         {
-            "Key" : "Lby_Training",
-            "Value" : "训练"
+            "Key": "Lby_Training",
+            "Value": "\u8bad\u7ec3"
         },
         {
-            "Key" : "Lby_Settings",
-            "Value" : "设置"
+            "Key": "Lby_Settings",
+            "Value": "\u8bbe\u7f6e"
         },
         {
-            "Key" : "Lby_Exit",
-            "Value" : "退出游戏"
+            "Key": "Lby_Exit",
+            "Value": "\u9000\u51fa\u6e38\u620f"
         },
         {
-            "Key" : "Des_Local",
-            "Value" : "与玩家或 CPU 进行 1v1 比赛"
+            "Key": "Des_Local",
+            "Value": "\u4e0e\u73a9\u5bb6\u6216 CPU \u8fdb\u884c 1v1 \u6bd4\u8d5b"
         },
         {
-            "Key" : "Des_Training",
-            "Value" : "练习连击，没有时间限制"
+            "Key": "Des_Training",
+            "Value": "\u7ec3\u4e60\u8fde\u51fb\uff0c\u6ca1\u6709\u65f6\u95f4\u9650\u5236"
         },
         {
-            "Key" : "Des_Settings",
-            "Value" : "切换各种游戏设置"
+            "Key": "Des_Settings",
+            "Value": "\u5207\u6362\u5404\u79cd\u6e38\u620f\u8bbe\u7f6e"
         },
         {
-            "Key" : "Des_Exit",
-            "Value" : "感谢您的游玩"
+            "Key": "Des_Exit",
+            "Value": "\u611f\u8c22\u60a8\u7684\u6e38\u73a9"
         },
         {
-            "Key" : "ChrSl_Locked",
-            "Value" : "锁定"
+            "Key": "ChrSl_Locked",
+            "Value": "\u9501\u5b9a"
         },
         {
-            "Key" : "ChrSl_Title",
-            "Value" : "选择您的选手"
+            "Key": "ChrSl_Title",
+            "Value": "\u9009\u62e9\u60a8\u7684\u9009\u624b"
         },
         {
-            "Key" : "ChrSl_P1",
-            "Value" : "玩家1"
+            "Key": "ChrSl_P1",
+            "Value": "\u73a9\u5bb61"
         },
         {
-            "Key" : "ChrSl_P2",
-            "Value" : "玩家2"
+            "Key": "ChrSl_P2",
+            "Value": "\u73a9\u5bb62"
         },
         {
-            "Key" : "ChrSl_Rebind",
-            "Value" : "重新绑定输入"
+            "Key": "ChrSl_Rebind",
+            "Value": "\u91cd\u65b0\u7ed1\u5b9a\u8f93\u5165"
         },
         {
-            "Key" : "Map_SelTitl",
-            "Value" : "选择一个阶段"
+            "Key": "Map_SelTitl",
+            "Value": "\u9009\u62e9\u4e00\u4e2a\u9636\u6bb5"
         },
         {
-            "Key" : "Map_NmShrine",
-            "Value" : "Ancient Ones Shrine"
+            "Key": "Map_NmShrine",
+            "Value": "\u53e4\u4eba\u795e\u793e"
         },
         {
-            "Key" : "Map_NmTrain",
-            "Value" : "训练室"
+            "Key": "Map_NmTrain",
+            "Value": "\u8bad\u7ec3\u5ba4"
         },
         {
-            "Key" : "Map_NmRand",
-            "Value" : "随机的"
+            "Key": "Map_NmRand",
+            "Value": "\u968f\u673a\u7684"
         },
         {
-            "Key" : "Map_NmAtl",
-            "Value" : "亚特兰蒂斯"
+            "Key": "Map_NmAtl",
+            "Value": "\u4e9a\u7279\u5170\u8482\u65af"
         },
         {
-            "Key" : "Key_Lt",
-            "Value" : "轻"
+            "Key": "Key_Lt",
+            "Value": "\u8f7b"
         },
         {
-            "Key" : "Key_Med",
-            "Value" : "中等"
+            "Key": "Key_Med",
+            "Value": "\u4e2d\u7b49"
         },
         {
-            "Key" : "Key_Hvy",
-            "Value" : "重"
+            "Key": "Key_Hvy",
+            "Value": "\u91cd"
         },
         {
-            "Key" : "Key_Sp",
-            "Value" : "特殊"
+            "Key": "Key_Sp",
+            "Value": "\u7279\u6b8a"
         },
         {
-            "Key" : "Key_Dsh",
-            "Value" : "短跑"
+            "Key": "Key_Dsh",
+            "Value": "\u77ed\u8dd1"
         },
         {
-            "Key" : "Key_Grb",
-            "Value" : "抓"
+            "Key": "Key_Grb",
+            "Value": "\u6293"
         },
         {
-            "Key" : "Key_Brst",
-            "Value" : "爆"
+            "Key": "Key_Brst",
+            "Value": "\u7206"
         },
         {
-            "Key" : "Key_Title",
-            "Value" : "配置控件"
+            "Key": "Key_Title",
+            "Value": "\u914d\u7f6e\u63a7\u4ef6"
         },
         {
-            "Key" : "Key_PrssToBind",
-            "Value" : "按任意按钮进行绑定"
+            "Key": "Key_PrssToBind",
+            "Value": "\u6309\u4efb\u610f\u6309\u94ae\u8fdb\u884c\u7ed1\u5b9a"
         },
         {
-            "Key" : "Key_PressStrt",
-            "Value" : "按开始取消"
+            "Key": "Key_PressStrt",
+            "Value": "\u6309\u5f00\u59cb\u53d6\u6d88"
         },
         {
-            "Key" : "Key_ConfigureAll",
-            "Value" : "配置全部"
+            "Key": "Key_ConfigureAll",
+            "Value": "\u914d\u7f6e\u5168\u90e8"
         },
         {
-            "Key" : "Key_Reset",
-            "Value" : "重置默认值"
+            "Key": "Key_Reset",
+            "Value": "\u91cd\u7f6e\u9ed8\u8ba4\u503c"
         },
         {
-            "Key" : "Paus_Title",
-            "Value" : "暂停"
+            "Key": "Paus_Title",
+            "Value": "\u6682\u505c"
         },
         {
-            "Key" : "Paus_Resume",
-            "Value" : "恢复"
+            "Key": "Paus_Resume",
+            "Value": "\u6062\u590d"
         },
         {
-            "Key" : "Paus_Settings",
-            "Value" : "设置"
+            "Key": "Paus_Settings",
+            "Value": "\u8bbe\u7f6e"
         },
         {
-            "Key" : "Paus_Quit",
-            "Value" : "辞职"
+            "Key": "Paus_Quit",
+            "Value": "\u8f9e\u804c"
         },
         {
-            "Key" : "Sett_Title",
-            "Value" : "设置"
+            "Key": "Sett_Title",
+            "Value": "\u8bbe\u7f6e"
         },
         {
-            "Key" : "Sett_FllScrn",
-            "Value" : "全屏"
+            "Key": "Sett_FllScrn",
+            "Value": "\u5168\u5c4f"
         },
         {
-            "Key" : "Sett_MstrVol",
-            "Value" : "主音量"
+            "Key": "Sett_MstrVol",
+            "Value": "\u4e3b\u97f3\u91cf"
         },
         {
-            "Key" : "Sett_Rsltion",
-            "Value" : "敲定"
+            "Key": "Sett_Rsltion",
+            "Value": "\u6572\u5b9a"
         },
         {
-            "Key" : "Sett_Lang",
-            "Value" : "语言"
+            "Key": "Sett_Lang",
+            "Value": "\u8bed\u8a00"
         },
         {
-            "Key" : "Sett_Confirm",
-            "Value" : "应用更改"
+            "Key": "Sett_Confirm",
+            "Value": "\u5e94\u7528\u66f4\u6539"
         },
         {
-            "Key" : "Sett_Cancel",
-            "Value" : "取消"
+            "Key": "Sett_Cancel",
+            "Value": "\u53d6\u6d88"
         },
         {
-            "Key" : "Gam_Hit",
-            "Value" : "Hit!"
+            "Key": "Gam_Hit",
+            "Value": "Hit!"
         },
         {
-            "Key" : "Char_Gura",
-            "Value" : "噶呜・古拉"
+            "Key": "Gam_Lding",
+            "Value": "\u7089\u6599"
         },
         {
-            "Key" : "Char_Ina",
-            "Value" : "一伊那尓栖"
+            "Key": "Gam_Win",
+            "Value": "{0} \u8d62"
+        },
+        {
+            "Key": "Char_Gura",
+            "Value": "\u5676\u545c\u30fb\u53e4\u62c9"
+        },
+        {
+            "Key": "Char_Ina",
+            "Value": "\u4e00\u4f0a\u90a3\u5c13"
         }
     ]
-    }
+}
