@@ -10,7 +10,6 @@ public class EHStateMachineGrabTech : StateMachineBehaviour
     public override void OnStateEnter(Animator Anim, AnimatorStateInfo StateInfo, int LayerIndex)
     {
         base.OnStateEnter(Anim, StateInfo, LayerIndex);
-
         if (!AssociatedCharacter)
         {
             AssociatedCharacter = Anim.GetComponent<EHPlayableCharacter>();

@@ -318,7 +318,15 @@ public class EHStateMachine : EHActorComponent, ITickable
     public void SetDrawOrder(EDrawOrder DrawOrder)
     {
         this.DrawOrder = DrawOrder;
-        ActorSprite.gameObject.layer = (int)DrawOrder;
+        if (DrawOrder == EDrawOrder.TopCharacter)
+        {
+            ActorSprite.sortingOrder = 1;
+        }
+
+        if (DrawOrder == EDrawOrder.BottomCharacter)
+        {
+            ActorSprite.sortingOrder = 0;
+        }
     }
 
     public void GetCurrentAnimationStateInfo(out AnimatorStateInfo StateInfo)

@@ -927,6 +927,16 @@
             ]
         },
         {
+            "StateName" : "Gura_SGrabTech",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "_comment" : "-----------------------------------Air Attack States------------------------------------------------",
             "StateName" : "Gura_AAtkLight",
             "Transitions" : 
@@ -1427,6 +1437,16 @@
                 {
                     "StateName" : "Gura_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Gura_SGrabTech",
+                    "ExitClipIndex" : 0,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
                 }
             ]
         },

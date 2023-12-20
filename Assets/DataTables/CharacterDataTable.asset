@@ -28,15 +28,17 @@ MonoBehaviour:
     ColorPalettes:
     - {fileID: 2800000, guid: 167363c9e0ef47d4e93777ac65ae856d, type: 3}
     - {fileID: 2800000, guid: 62969dcffae8a174aa2ba6a836049058, type: 3}
-    - {fileID: 2800000, guid: cec1ebc02513fc541a96aba7cc3a7f67, type: 3}
+    - {fileID: 2800000, guid: 535432684dec8e34a93ad5b615c73566, type: 3}
+    - {fileID: 2800000, guid: f7e6ada696b123e4ea270897cae49d06, type: 3}
     - {fileID: 2800000, guid: a650138f65571a4408a16b07d3ba30a3, type: 3}
+    - {fileID: 2800000, guid: cec1ebc02513fc541a96aba7cc3a7f67, type: 3}
   - Id: ina
     CharacterName:
       TextId: Char_Ina
       TextHashCode: -955220567
     CharacterStats:
       MaxHealth: 10000
-    IsLocked: 1
+    IsLocked: 0
     CharacterToLoad: {fileID: -3000044378801930686, guid: cb340aebd4cd8da44a40a32c54d099b1, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: a2a0a83f1858e694fab28744fbaa0883, type: 2}
     CharacterIcon: {fileID: 2116075170, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
@@ -44,4 +46,7 @@ MonoBehaviour:
     MatchIntroPortrait: {fileID: 0}
     ColorPalettes:
     - {fileID: 2800000, guid: eb17ee188ba4df24abcecd834619aa3d, type: 3}
+    - {fileID: 2800000, guid: 59678b18ac6d6a9439a439ed1aae3596, type: 3}
     - {fileID: 2800000, guid: 30594f69d658d1c4abc1bb81e8135a8c, type: 3}
+    - {fileID: 2800000, guid: 1c497db5a33404047a96a74becba9bad, type: 3}
+    - {fileID: 2800000, guid: 95e093e56d67dc447b8146f8e752bab0, type: 3}
