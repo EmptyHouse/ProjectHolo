@@ -140,7 +140,15 @@
         "StateName" : "AnyState",
         "Transitions" : 
         [
-
+            {
+                "StateName" : "Ina_Burst",
+                "Conditions" : 
+                [
+                    {
+                        "PropertyName" : "AnyAttack"
+                    }
+                ]
+            }
         ]
     },
     "States" : 
@@ -157,6 +165,17 @@
                         {
                             "PropertyName" : "VInput",
                             "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
                             "Value" : 0
                         }
                     ]
@@ -192,6 +211,17 @@
                 {
                     "StateName" : "Ina_SIdle",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
                 }
             ]
         },
@@ -202,6 +232,17 @@
                 {
                     "StateName" : "Ina_SIdle",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
                 }
             ]
         },
@@ -223,6 +264,51 @@
                             "Value" : -1
                         }   
                     ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SJumpStart",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_AInAir"
+                }
+            ]
+        },
+        {
+            "_comment" :"_________________________Aerial States_______________________",
+            "StateName" : "Ina_AInAir",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SIdle",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AJump",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_AJump",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_AInAir",
+                    "HasExitTime" : true
                 }
             ]
         },
@@ -264,6 +350,17 @@
                     ]
                 }
             ]
+        },
+        {
+            "_comment" :"_________________________Hit States_______________________",
+            "StateName" : "Ina_Burst",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
         }
     ],
     "Transitions" : 
@@ -272,6 +369,16 @@
             "StateName" : "Ina_Default",
             "Transitions" :
             [
+                {
+                    "StateName" : "Ina_AInAir",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Ina_SIdle"
                 }

@@ -161,9 +161,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   StateMachineJson: {fileID: 4900000, guid: 3836777114405ad4aa0b6aaf1de3705d, type: 3}
   AllValidStates:
+  - {fileID: 11400000, guid: bdc8e2cfb89e54d4b872f4a005254630, type: 2}
+  - {fileID: 11400000, guid: b7d9b0a65a07c49468068672021f7c1f, type: 2}
+  - {fileID: 11400000, guid: 3f225994d13567243ba03624e8ebfa70, type: 2}
   - {fileID: 11400000, guid: 83b9fbb22c5c32d498789a0db7377606, type: 2}
   - {fileID: 11400000, guid: 8ceb9cb0f56d4a049bcc452fa486be43, type: 2}
   - {fileID: 11400000, guid: f90b4a98099a3d3488e2d337c5f7557b, type: 2}
+  - {fileID: 11400000, guid: 9678c69e8050ad243a1ce17232bb0766, type: 2}
   - {fileID: 11400000, guid: 5e92ecddbd3ef484cba3e650ec6d1ce3, type: 2}
   - {fileID: 11400000, guid: f81a06cbfdb5ffd4d91b11647b36cb96, type: 2}
   - {fileID: 11400000, guid: fbb8bf4a7b2aa354fa7b9c5c122e432b, type: 2}
@@ -219,7 +223,7 @@ MonoBehaviour:
   BackTechVelocity:
     X: 10
     Y: 10
-  HorizontalAcceleration: 500
+  HorizontalAcceleration: 60
 --- !u!114 &1081429555237270965
 MonoBehaviour:
   m_ObjectHideFlags: 0
