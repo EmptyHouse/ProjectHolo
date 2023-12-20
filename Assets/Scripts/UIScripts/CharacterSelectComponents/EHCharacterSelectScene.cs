@@ -278,7 +278,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
                             EHGameInstance.Instance.LoadLevel(OnBackLevelToLoad);
                         }
                         SelectCharacterIndex(-1, PlayerIndex, false);
-                        SelectCharacterIndex(0, NewPlayerIndex);
+                        int LastCharacterSelection = CurrentCharacterSelection[NewPlayerIndex].CharacterIndex;
+                        SelectCharacterIndex(LastCharacterSelection, NewPlayerIndex);
                         SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.NotSelected);
                         SetPlayerSelectionState(NewPlayerIndex, EPlayerSelectionState.NotSelected);
                         AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
