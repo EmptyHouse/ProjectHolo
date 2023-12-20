@@ -115,4 +115,9 @@ public class EHClipData
     {
         CurrentClipIndex = EHMath.Mod(PropertyOffsetValue, Clips.Length);
     }
+
+    public int GetClipHashIdAtIndex(int Index)
+    {
+        return ClipHashIds[Index];
+    }
 }

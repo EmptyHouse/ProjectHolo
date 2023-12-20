@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
+  m_Script: {fileID: 11500000, guid: e7b87a877c21bac48b9cdea6c28174a5, type: 3}
   m_Name: Gura_SGrabTech
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
