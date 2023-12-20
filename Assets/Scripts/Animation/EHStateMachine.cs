@@ -146,6 +146,13 @@ public class EHStateMachine : EHActorComponent, ITickable
     
     private void EvaluateTransitionState()
     {
+        int NextStateAny = AnyState.EvaluateExitState();
+        if (NextStateAny != 0)
+        {
+            SetState(NextStateAny);
+            return;
+        }
+        
         int NextStateId = CurrentClip.EvaluateExitState();
         if (NextStateId != 0)
         {
@@ -153,12 +160,7 @@ public class EHStateMachine : EHActorComponent, ITickable
             return;
         }
 
-        int NextStateAny = AnyState.EvaluateExitState();
-        if (NextStateAny != 0)
-        {
-            SetState(NextStateAny);
-            return;
-        }
+        
     }
 
     private void InitializeStateMachine()
