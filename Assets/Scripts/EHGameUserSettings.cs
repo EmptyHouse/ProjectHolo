@@ -253,12 +253,24 @@ public class EHGameUserSettings : ScriptableObject
         return new string[]
         {
             "English",
-            "中文"
+            "中文",
+            // "日本語",
+            // "Indonesian"
         };
     }
 
     public ELocalizedLanguage GetCurrentlySelectedLanguage()
     {
+        if (CurrentSettings.Language < 0)
+        {
+            return 0;
+        }
+
+        if ((int)CurrentSettings.Language >= GetAllAvailableLanguages().Length)
+        {
+            return 0;
+        }
+        
         return CurrentSettings.Language;
     }
 

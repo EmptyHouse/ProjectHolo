@@ -10,6 +10,8 @@ class LocalizedObjectContainer:
 
 lang_en = []
 lang_cn = []
+lang_jp = []
+lang_id = []
 
 with open("OshiOshiPunchLocalization-Sheet1.tsv", encoding="utf-8", mode="r") as file:
     isFirst = True
@@ -32,16 +34,38 @@ with open("OshiOshiPunchLocalization-Sheet1.tsv", encoding="utf-8", mode="r") as
         cnObj.Value = splitLines[2]
         lang_cn.append(cnObj)
 
-    container_en = LocalizedObjectContainer()
-    container_cn = LocalizedObjectContainer()
+        jpObj = LocalizedObject()
+        jpObj.Key = key
+        jpObj.Value = splitLines[3]
+        lang_jp.append(jpObj)
+
+        idObj = LocalizedObject()
+        idObj.Key = key
+        idObj.Value = splitLines[4]
+        lang_id.append(idObj)
+
+    container_en = LocalizedObjectContainer()   #English
+    container_cn = LocalizedObjectContainer()   #Chinese
+    container_jp = LocalizedObjectContainer()   #Japanese
+    container_id = LocalizedObjectContainer()   #Indonesian
 
     container_en.KeyValueList = lang_en
     container_cn.KeyValueList = lang_cn
+    container_jp.KeyValueList = lang_jp
+    container_id.KeyValueList = lang_id
 
-    file_en = open("local_en.json", 'w')
+    file_en = open("local_en.json", encoding="utf-8", mode='w')
     file_en.write(container_en.toJSON())
     file_en.close()
 
     file_cn = open("local_cn.json", encoding="utf-8", mode='w')
     file_cn.write(container_cn.toJSON())
+    file_cn.close()
+
+    file_cn = open("lang_jp.json", encoding="utf-8", mode='w')
+    file_cn.write(container_jp.toJSON())
+    file_cn.close()
+
+    file_cn = open("lang_id.json", encoding="utf-8", mode='w')
+    file_cn.write(container_id.toJSON())
     file_cn.close()

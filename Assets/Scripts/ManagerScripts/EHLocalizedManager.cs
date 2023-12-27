@@ -8,6 +8,8 @@ public enum ELocalizedLanguage
 {
     EN, // English 
     CN, // Chinese
+    JP, // Japanese
+    ID, // Indonesian
     None,
 }
 
@@ -32,23 +34,6 @@ public class EHLocalizedManager : MonoBehaviour
     private Dictionary<int, string> LanguageLookupTable;
     [SerializeField]
     private ELocalizedLanguage CurrentLanguage = ELocalizedLanguage.EN;
-
-    // private void Update()
-    // {
-    //     // Debug, Remove later
-    //     if (Keyboard.current.periodKey.wasPressedThisFrame)
-    //     {
-    //         if (CurrentLanguage == ELocalizedLanguage.CN)
-    //         {
-    //             CurrentLanguage = ELocalizedLanguage.EN;
-    //         }
-    //         else
-    //         {
-    //             CurrentLanguage = ELocalizedLanguage.CN;
-    //         }
-    //         LoadLanguage();
-    //     }
-    // }
 
     public void LoadLanguage(ELocalizedLanguage Language)
     {

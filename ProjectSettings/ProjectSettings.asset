@@ -136,7 +136,7 @@ PlayerSettings:
   vulkanEnableLateAcquireNextImage: 0
   vulkanEnableCommandBufferRecycling: 1
   loadStoreDebugModeEnabled: 0
-  bundleVersion: 0.4
+  bundleVersion: 0.5.0
   preloadedAssets:
   - {fileID: 0}
   - {fileID: 0}
@@ -289,7 +289,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: 7988424974466194caf6a4d0b61d46e1, type: 3}
+      m_Icon: {fileID: 2800000, guid: b9e10920e14ce2d4f9d194a3e2a1ed17, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0

@@ -1,0 +1,192 @@
+{
+    "KeyValueList": [
+        {
+            "Key": "Spl_PressStart",
+            "Value": "Klik untuk memulai"
+        },
+        {
+            "Key": "Lby_Local",
+            "Value": "Melawan"
+        },
+        {
+            "Key": "Lby_Training",
+            "Value": "kereta"
+        },
+        {
+            "Key": "Lby_Settings",
+            "Value": "mempersiapkan"
+        },
+        {
+            "Key": "Lby_Exit",
+            "Value": "Berhenti"
+        },
+        {
+            "Key": "Des_Local",
+            "Value": "Bermain melawan teman"
+        },
+        {
+            "Key": "Des_Training",
+            "Value": "Berlatih kombo tanpa batas waktu"
+        },
+        {
+            "Key": "Des_Settings",
+            "Value": "Pengaturan untuk mengganti berbagai pengaturan permainan"
+        },
+        {
+            "Key": "Des_Exit",
+            "Value": "Terimakasih telah bermain"
+        },
+        {
+            "Key": "ChrSl_Locked",
+            "Value": "mengunci"
+        },
+        {
+            "Key": "ChrSl_Title",
+            "Value": "Pilih pemain Anda"
+        },
+        {
+            "Key": "ChrSl_P1",
+            "Value": "pemain1"
+        },
+        {
+            "Key": "ChrSl_P2",
+            "Value": "pemain2"
+        },
+        {
+            "Key": "ChrSl_Rebind",
+            "Value": "Gabungkan kembali masukan"
+        },
+        {
+            "Key": "Map_SelTitl",
+            "Value": "Pilih tempat"
+        },
+        {
+            "Key": "Map_NmShrine",
+            "Value": "Candi kuno"
+        },
+        {
+            "Key": "Map_NmTrain",
+            "Value": "ruang latihan"
+        },
+        {
+            "Key": "Map_NmRand",
+            "Value": "acak"
+        },
+        {
+            "Key": "Map_NmAtl",
+            "Value": "Atlantis"
+        },
+        {
+            "Key": "Key_Lt",
+            "Value": "lampu"
+        },
+        {
+            "Key": "Key_Med",
+            "Value": "sedang"
+        },
+        {
+            "Key": "Key_Hvy",
+            "Value": "Berat"
+        },
+        {
+            "Key": "Key_Sp",
+            "Value": "spesial"
+        },
+        {
+            "Key": "Key_Dsh",
+            "Value": "lari cepat"
+        },
+        {
+            "Key": "Key_Grb",
+            "Value": "Mencengkeram"
+        },
+        {
+            "Key": "Key_Brst",
+            "Value": "meletus"
+        },
+        {
+            "Key": "Key_Title",
+            "Value": "Konfigurasikan kontrol"
+        },
+        {
+            "Key": "Key_PrssToBind",
+            "Value": "Tekan tombol apa saja untuk mengikat"
+        },
+        {
+            "Key": "Key_PressStrt",
+            "Value": "Tekan mulai untuk membatalkan"
+        },
+        {
+            "Key": "Key_ConfigureAll",
+            "Value": "Konfigurasikan semua"
+        },
+        {
+            "Key": "Key_Reset",
+            "Value": "Atur ulang pengaturan default"
+        },
+        {
+            "Key": "Paus_Title",
+            "Value": "berhenti sebentar"
+        },
+        {
+            "Key": "Paus_Resume",
+            "Value": "pulih"
+        },
+        {
+            "Key": "Paus_Settings",
+            "Value": "mempersiapkan"
+        },
+        {
+            "Key": "Paus_Quit",
+            "Value": "meninggalkan"
+        },
+        {
+            "Key": "Sett_Title",
+            "Value": "mempersiapkan"
+        },
+        {
+            "Key": "Sett_FllScrn",
+            "Value": "layar penuh"
+        },
+        {
+            "Key": "Sett_MstrVol",
+            "Value": "volume utama"
+        },
+        {
+            "Key": "Sett_Rsltion",
+            "Value": "Memutuskan"
+        },
+        {
+            "Key": "Sett_Lang",
+            "Value": "bahasa"
+        },
+        {
+            "Key": "Sett_Confirm",
+            "Value": "Menerapkan perubahan"
+        },
+        {
+            "Key": "Sett_Cancel",
+            "Value": "Membatalkan"
+        },
+        {
+            "Key": "Gam_Hit",
+            "Value": "Hit!"
+        },
+        {
+            "Key": "Gam_Lding",
+            "Value": "memuat\u2026"
+        },
+        {
+            "Key": "Gam_Win",
+            "Value": "{0} Anda menang!"
+        },
+        {
+            "Key": "Char_Gura",
+            "Value": "Gawr Gura"
+        },
+        {
+            "Key": "Char_Ina",
+            "Value": "Ninomae Ina'ni"
+        }
+    ]
+}
