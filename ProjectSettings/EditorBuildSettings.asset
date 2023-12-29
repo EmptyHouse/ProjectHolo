@@ -23,9 +23,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/BackgroundScenes/TrainingScene.unity
     guid: 898c13bb50025a543a73c4ced7ee2259
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/BackgroundScenes/AtlantisScene.unity
     guid: 3851f78f8d848df48af61a2cc6a0e7b2
+  - enabled: 1
+    path: Assets/Scenes/BackgroundScenes/Atlantis_V2Scene.unity
+    guid: 5e937ec2dda9c0644b16447ebea34d5c
   - enabled: 1
     path: Assets/Scenes/LocalGameScenes/TrainingGameLocal.unity
     guid: 7a07f2b8c24580c4f9fa1d3e3749ab91

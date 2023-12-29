@@ -30,10 +30,10 @@ MonoBehaviour:
       TextId: Map_NmAtl
       TextHashCode: 432771269
     SceneToLoad:
-      m_SceneAsset: {fileID: 102900000, guid: 3851f78f8d848df48af61a2cc6a0e7b2, type: 3}
-      m_SceneName: AtlantisScene
-    PreviewIcon: {fileID: 21300000, guid: 1bacd2f9f87455a46b80469533fbb2a4, type: 3}
-    PreviewIconLarge: {fileID: 21300000, guid: 84e8e512f0a19524db97b2bb7816826e, type: 3}
+      m_SceneAsset: {fileID: 102900000, guid: 5e937ec2dda9c0644b16447ebea34d5c, type: 3}
+      m_SceneName: Atlantis_V2Scene
+    PreviewIcon: {fileID: 21300000, guid: e2a0e9a70abe4d0429b1a853d1dea11c, type: 3}
+    PreviewIconLarge: {fileID: 21300000, guid: afde2ca89dbba064ab5cfeefb31580a9, type: 3}
     IsSceneValid: 1
   - Id: shrine
     WorldId: 207
@@ -43,8 +43,8 @@ MonoBehaviour:
     SceneToLoad:
       m_SceneAsset: {fileID: 102900000, guid: 20b07c8b3ef48ce4d9cc3835ccc3ff4d, type: 3}
       m_SceneName: ShrineScene
-    PreviewIcon: {fileID: 21300000, guid: de9bc4fb3e4785046bfb2cdce1fd8346, type: 3}
-    PreviewIconLarge: {fileID: 21300000, guid: e2b95f548f2a31744a3a26e7c6682363, type: 3}
+    PreviewIcon: {fileID: 21300000, guid: e2b95f548f2a31744a3a26e7c6682363, type: 3}
+    PreviewIconLarge: {fileID: 21300000, guid: de9bc4fb3e4785046bfb2cdce1fd8346, type: 3}
     IsSceneValid: 1
   - Id: random
     WorldId: 247
