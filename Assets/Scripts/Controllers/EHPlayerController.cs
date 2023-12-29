@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using UnityEditor.Timeline;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
@@ -18,6 +19,7 @@ public class EHPlayerController : EHBaseController
     private const string HeavyActionName = "Heavy";
     private const string SpecialActionName = "Special";
     private const string PauseActionName = "Pause";
+    private const string TrainingResetName = "TrainingReset";
     private const string MoveActionName = "Move";
     private const string DashActionName = "Dash";
     private const string GrabActionName = "Grab";
@@ -38,11 +40,6 @@ public class EHPlayerController : EHBaseController
     private EButtonInput ClearThisFrame;
     
     #region monobehaivour methods
-    protected override void Awake()
-    {
-        base.Awake();
-    }
-
     protected void Start()
     {
         InitializePlayerInputs();
@@ -123,7 +120,7 @@ public class EHPlayerController : EHBaseController
         InputAction SpecialAction = InGamePlayerInput.FindAction(SpecialActionName, true);
         SpecialAction.started += OnSpecialAction;
         SpecialAction.canceled += OnSpecialAction;
-        InGamePlayerInput.FindAction(PauseActionName).started += OnGamePaused;
+        InGamePlayerInput.FindAction(PauseActionName).started += OnGamePausePressed;
         InputAction DashAction = InGamePlayerInput.FindAction(DashActionName, true);
         DashAction.started += OnDashActionPressed;
         InputAction GrabAction = InGamePlayerInput.FindAction(GrabActionName, true);
@@ -138,7 +135,7 @@ public class EHPlayerController : EHBaseController
         MoveInputAction = InGamePlayerInput.FindAction(MoveActionName, true);
     }
 
-    private void UninitializePlayerInputs()
+    protected virtual void UninitializePlayerInputs()
     {
         if (InGamePlayerInput != null)
         {
@@ -163,7 +160,7 @@ public class EHPlayerController : EHBaseController
             InputAction MoveAction = InGamePlayerInput.FindAction(MoveActionName);
             MoveAction.performed -= OnMoveAction;
             MoveAction.canceled -= OnMoveAction;
-            InGamePlayerInput.FindAction(PauseActionName).started -= OnGamePaused;
+            InGamePlayerInput.FindAction(PauseActionName).started -= OnGamePausePressed;
         }
     }
 
@@ -225,7 +222,7 @@ public class EHPlayerController : EHBaseController
         ClearNextFrame |= BurstInput;
     }
 
-    private void OnGamePaused(CallbackContext Context)
+    private void OnGamePausePressed(CallbackContext Context)
     {
         if (Context.ReadValueAsButton())
         {

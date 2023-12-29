@@ -282,6 +282,11 @@ public class EHLocalGameMode : EHBaseGameMode
         }
     }
 
+    public virtual void TrainingResetMatch()
+    {
+        ResetGameForRound();
+    }
+
     #region override methods
     public override T InstantiateObject<T>(T Actor, FVector2 Position)
     {

@@ -18,6 +18,13 @@ namespace EmptyHouseGames.Training
             TrainingResetAction.started += OnTrainingButtonPressed;
         }
 
+        protected override void UninitializePlayerInputs()
+        {
+            base.UninitializePlayerInputs();
+            InputAction TrainingResetAction = InGamePlayerInput.FindAction(TrainingResetName);
+            TrainingResetAction.started -= OnTrainingButtonPressed;
+        }
+
         private void OnTrainingButtonPressed(CallbackContext context)
         {
             if (EHGameInstance.Instance.GameMode == null || !(EHGameInstance.Instance.GameMode is EHTrainingGameMode))

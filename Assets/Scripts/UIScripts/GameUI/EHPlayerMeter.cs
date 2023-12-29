@@ -27,6 +27,7 @@ public class EHPlayerMeter : MonoBehaviour
     public void InitializeBindCharacter(EHPlayableCharacter PlayableCharacter)
     {
         PlayableCharacter.CharacterController.PlayerState.OnMeterUpdated += SetMeterProgress;
+        SetMeterProgress(PlayableCharacter.CharacterController.PlayerState.r_TotalMeter);
     }
 
     private void SetMeterLevel(int MeterLevel)

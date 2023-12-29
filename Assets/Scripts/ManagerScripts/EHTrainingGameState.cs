@@ -55,6 +55,7 @@ namespace EmptyHouseGames.Training
             foreach (EHBaseController Controller in PlayerControllers)
             {
                 Controller.PlayerState.OnComboCountUpdated += OnComboCountUpdated;
+                Controller.PlayerState.SetMeterToMax();
             }
         }
 
@@ -65,6 +66,8 @@ namespace EmptyHouseGames.Training
                 foreach (EHBaseController Controller in PlayerControllers)
                 {
                     Controller.PossessedCharacter.DamageComponent.ResetHealth();
+                    Controller.PlayerState.SetBurstToMax();
+                    Controller.PlayerState.SetMeterToMax();
                 }
             }
         }

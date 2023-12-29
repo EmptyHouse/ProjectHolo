@@ -70,6 +70,11 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         OnMeterUpdated?.Invoke(r_TotalMeter);
     }
 
+    public void SetMeterToMax()
+    {
+        IncrementMeter(MaxMeterBars * MeterIncrements);
+    }
+
     public bool AttemptUseMeter(int RequiredBars)
     {
         if (RequiredBars <= 0) return false;
@@ -126,6 +131,11 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         SetBurstValue(0);
     }
 
+    public void SetBurstToMax()
+    {
+        SetBurstValue(MaxBurst);
+    }
+
     public void SetBurstValue(float NewBurstValue)
     {
         float PreviousBurstValue = r_TotalBurst;
@@ -133,7 +143,6 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         if (PreviousBurstValue != r_TotalBurst) OnBurstUpdated?.Invoke(r_TotalBurst);
     }
     #region override functions
-
     protected void Awake()
     {
         SetBurstValue(MaxBurst);
