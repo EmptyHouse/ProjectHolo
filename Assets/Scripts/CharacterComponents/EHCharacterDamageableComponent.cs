@@ -77,8 +77,14 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             base.TakeDamage(AttackSource, HitData);
         }
         
+        // Incrementing Both Player's meters
+        CachedCharacter.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.BlockedHit : EMeterType.WasHit);
         
-        
+        EHActor SourceOwner = AttackSource.GetActorOwner();
+        if (SourceOwner != null && SourceOwner is EHPlayableCharacter)
+        {
+            ((EHPlayableCharacter)SourceOwner).CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.HitBlocked : EMeterType.HitConfirm);
+        }
         AssociatedActor.OnPlayAudioById(WasBlocking ? EHAudioActorComponent.HitBlockSoundFX : EHAudioActorComponent.HitConfirmSoundFX);
 
         // NOTE: We may want draw order to be in the PlayableCharacter instead

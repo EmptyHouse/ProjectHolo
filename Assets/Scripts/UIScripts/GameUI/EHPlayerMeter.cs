@@ -38,10 +38,10 @@ public class EHPlayerMeter : MonoBehaviour
         //MeterBackImage.color = MeterColors[AdjustedMeterLevel] - new Color(.5f, .5f, .5f, 0);;
     }
 
-    private void SetMeterProgress(int TotalMeter)
+    private void SetMeterProgress(float TotalMeter)
     {
-        SetMeterLevel(TotalMeter / EHPlayerState.MeterIncrements);
-        int RemainingMeter = TotalMeter;
+        SetMeterLevel(EHPlayerState.MeterToBars(TotalMeter));
+        float RemainingMeter = TotalMeter;
         // if (TotalMeter >= EHPlayerState.MeterIncrements * EHPlayerState.MaxMeterBars)
         // {
         //     RemainingMeter = EHPlayerState.MeterIncrements;
@@ -50,7 +50,6 @@ public class EHPlayerMeter : MonoBehaviour
         // {
         //     RemainingMeter = TotalMeter % EHPlayerState.MeterIncrements;
         // }
-
-        MeterFrontImage.fillAmount = (float) RemainingMeter / (EHPlayerState.MaxMeterBars * EHPlayerState.MeterIncrements);
+        MeterFrontImage.fillAmount = RemainingMeter / (EHPlayerState.MaxMeterBars * EHPlayerState.MeterIncrements);
     }
 }

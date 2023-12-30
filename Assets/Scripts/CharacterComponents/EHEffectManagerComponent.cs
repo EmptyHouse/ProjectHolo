@@ -96,6 +96,16 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
         }
     }
 
+    public bool ContainsEffectOfType(EEffectType EffectType)
+    {
+        foreach (EHEffect Effect in ActiveEffects)
+        {
+            if (Effect.EffectType == EffectType) return true;
+        }
+
+        return false;
+    }
+
     #region override methods
     public void Tick()
     {

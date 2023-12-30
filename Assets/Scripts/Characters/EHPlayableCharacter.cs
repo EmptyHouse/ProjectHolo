@@ -218,7 +218,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         SpriteComponent.material.SetColor("Color", new Color(.5f, .5f, .5f, 1));
     }
 
-    private void OnMeterUpdated(int CurrentMeter)
+    private void OnMeterUpdated(float CurrentMeter)
     {
         CharacterAnimator.SetInteger(Anim_MeterCount, EHPlayerState.MeterToBars(CurrentMeter));
     }

@@ -53,7 +53,6 @@ public class EHHitstunEffect : EHEffect
             if (OpponentController != null)
             {
                 OpponentController.PlayerState.IncrementComboCount(HitData.Damage);
-                OpponentController.PlayerState.IncrementMeter(HitData.MeterToAdd);
             }
         }
     }

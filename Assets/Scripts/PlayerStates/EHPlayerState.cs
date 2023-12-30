@@ -15,18 +15,28 @@ public enum EEventNoticeType
     Counter,
     ThrowBreak,
 }
+
+public enum EMeterType
+{
+    HitConfirm, // I Hit Opponent
+    HitBlocked, // I Hit a blocking opponent
+    WasHit, // Opponent hit me
+    BlockedHit, // Opponent Hit me, but I blocked
+    NoAdjustment, // Mainly used for debug purposes... 
+}
+
 public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
 {
     private class EHPlayerStateStateHolder : EHStateHolder
     {
         public int RoundsWon;
-        public int TotalMeter;
+        public float TotalMeter;
         public float TotalBurst;
         public FComboData ComboData;
     }
     
     #region events
-    public UnityAction<int> OnMeterUpdated;
+    public UnityAction<float> OnMeterUpdated;
     public UnityAction<int> OnRoundWonEvent;
     public UnityAction<float> OnBurstUpdated;
     public UnityAction<FComboData> OnComboCountUpdated;
@@ -34,7 +44,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     #endregion events
     
     public const int MaxMeterBars = 4;
-    public const int MeterIncrements = 100;
+    public const int MeterIncrements = 6000;
     public const float MaxBurst = 1000;
 
     public int r_RoundsWon
@@ -43,7 +53,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         private set => PlayerStateStateHolder.RoundsWon = value;
     }
 
-    public int r_TotalMeter
+    public float r_TotalMeter
     {
         get => PlayerStateStateHolder.TotalMeter;
         private set => PlayerStateStateHolder.TotalMeter = value;
@@ -64,15 +74,37 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     private int NumberOfFramesToFillBurst = 3600;
     
 
-    public void IncrementMeter(int MeterToAdd)
+    public void IncrementMeter(int MeterToAdd, EMeterType MeterType)
     {
-        r_TotalMeter = Mathf.Clamp(r_TotalMeter + MeterToAdd, 0, MaxMeterBars * MeterIncrements);
+        float MeterAdjustment = 0;
+        switch (MeterType)
+        {
+            case EMeterType.HitConfirm:
+                MeterAdjustment = 0.75f;
+                break;
+            case EMeterType.HitBlocked:
+                MeterAdjustment = 0.2f;
+                break;
+            case EMeterType.WasHit:
+                MeterAdjustment = 0.4f;
+                break;
+            case EMeterType.BlockedHit:
+                MeterAdjustment = 0.2f;
+                break;
+            case EMeterType.NoAdjustment:
+                MeterAdjustment = 1.0f;
+                break;
+            default:
+                Debug.LogWarning("MeterType not defined: " + MeterType);
+                break;
+        }
+        r_TotalMeter = Mathf.Clamp(r_TotalMeter + (MeterAdjustment * MeterToAdd), 0, MaxMeterBars * MeterIncrements);
         OnMeterUpdated?.Invoke(r_TotalMeter);
     }
 
     public void SetMeterToMax()
     {
-        IncrementMeter(MaxMeterBars * MeterIncrements);
+        IncrementMeter(MaxMeterBars * MeterIncrements, EMeterType.NoAdjustment);
     }
 
     public bool AttemptUseMeter(int RequiredBars)
@@ -89,9 +121,9 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         return false;
     }
 
-    public static int MeterToBars(int Meter)
+    public static int MeterToBars(float Meter)
     {
-        return Meter / MeterIncrements;
+        return (int)(Meter / MeterIncrements);
     }
     
     public int IncrementPlayerWonRound()

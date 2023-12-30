@@ -66,6 +66,9 @@ public class EHCharacterAttackComponent : EHAttackComponent
         {
             EHPlayableCharacter OpponentCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent
                 .GetAssociatedActor();
+            // Can't grab character if they are in hitstun
+            if (OpponentCharacter.EffectManagerComponent.ContainsEffectOfType(EEffectType.HitStun)) return false;
+            
             if (!OpponentCharacter.MovementComponent.r_IsInAir)
             {
                 int HorizontalInput = CachedCharacter.CharacterController.GetHorizontalAxis();

@@ -55,21 +55,6 @@ public class EHLocalGameMode : EHBaseGameMode
     #endregion game managers
 
     #region monobehaviour methods
-#if UNITY_EDITOR
-    // private void Update()
-    // {
-    //     if (Keyboard.current.rKey.wasPressedThisFrame)
-    //     {
-    //         SaveGameState();
-    //     }
-    //     if (Keyboard.current.tKey.wasPressedThisFrame)
-    //     {
-    //         ReloadGameState();
-    //     }
-    // }
-#endif
-    
-
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
