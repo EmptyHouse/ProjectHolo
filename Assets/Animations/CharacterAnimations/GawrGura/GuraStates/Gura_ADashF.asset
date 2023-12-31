@@ -12,14 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
   m_Name: Gura_ADashF
   m_EditorClassIdentifier: 
+  ConsumeTriggersOnEnter:
+  - PropertyName: AnyAttack
+    PropertyId: 0
+  - PropertyName: MediumPress
+    PropertyId: 0
+  - PropertyName: HeavyPress
+    PropertyId: 0
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: 8eecd7716861dde4399932d92c422e2f, type: 2}
     PropertyOffset: 
-    ExitTransitions: []
     AlternatingClipType: 0
+    ExitTransitions: []
   - Clips:
     - {fileID: 7400000, guid: 25f5e03c1dfd1b549bc51c0e1795d5fd, type: 2}
     PropertyOffset: 
-    ExitTransitions: []
     AlternatingClipType: 0
+    ExitTransitions: []

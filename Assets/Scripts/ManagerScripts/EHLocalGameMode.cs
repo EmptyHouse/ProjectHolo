@@ -138,18 +138,18 @@ public class EHLocalGameMode : EHBaseGameMode
         }
     }
 
-    private void LateUpdate()
-    {
-        if (Keyboard.current.rKey.wasPressedThisFrame)
-        {
-            SaveGameState();
-        }
-
-        if (Keyboard.current.tKey.wasPressedThisFrame)
-        {
-            ReloadGameState();
-        }
-    }
+    // private void LateUpdate()
+    // {
+    //     if (Keyboard.current.rKey.wasPressedThisFrame)
+    //     {
+    //         SaveGameState();
+    //     }
+    //
+    //     if (Keyboard.current.tKey.wasPressedThisFrame)
+    //     {
+    //         ReloadGameState();
+    //     }
+    // }
 
     public void UpdateGameFrame()
     {

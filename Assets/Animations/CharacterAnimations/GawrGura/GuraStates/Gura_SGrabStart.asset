@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9dd99338ca3b3f429b42fdf49541c64, type: 3}
   m_Name: Gura_SGrabStart
   m_EditorClassIdentifier: 
+  ConsumeTriggersOnEnter:
+  - PropertyName: HitConfirm
+    PropertyId: 0
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: e65af2c7db07af742a84bfb40323396f, type: 2}

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "KnockbackEffect", menuName = "GameplayEffects/StandardEffects/Knockback", order = 1)]
 public class EHKnockbackEffect : EHEffect
 {
     public FVector2 KnockbackVelocity;

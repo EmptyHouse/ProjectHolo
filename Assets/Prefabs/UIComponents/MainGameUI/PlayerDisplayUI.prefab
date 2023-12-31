@@ -533,10 +533,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MeterColors:
-  - {r: 0.18823531, g: 0.91372555, b: 0.72156864, a: 1}
-  - {r: 0.9960785, g: 0.83921576, b: 0.28235295, a: 1}
-  - {r: 0.95294124, g: 0.48627454, b: 0.13333334, a: 1}
-  - {r: 0.89019614, g: 0.13725491, b: 0.14117648, a: 1}
+  - {r: 0.15686275, g: 0.90196085, b: 0.98823535, a: 1}
+  - {r: 0.18823531, g: 0.9176471, b: 0.7137255, a: 1}
+  - {r: 0.9921569, g: 0.83921576, b: 0.2901961, a: 1}
+  - {r: 0.95294124, g: 0.48235297, b: 0.13333334, a: 1}
+  - {r: 0.89019614, g: 0.14901961, b: 0.14117648, a: 1}
   MeterFrontImage: {fileID: 6654764603213903540}
   MeterBackImage: {fileID: 2341290006331414973}
   MeterText: {fileID: 2000678619789523182}
@@ -1068,7 +1069,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.18823531, g: 0.91372555, b: 0.72156864, a: 1}
+  m_Color: {r: 0.15686275, g: 0.90196085, b: 0.98823535, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

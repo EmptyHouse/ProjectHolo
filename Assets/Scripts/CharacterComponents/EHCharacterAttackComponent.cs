@@ -67,7 +67,11 @@ public class EHCharacterAttackComponent : EHAttackComponent
             EHPlayableCharacter OpponentCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent
                 .GetAssociatedActor();
             // Can't grab character if they are in hitstun
-            if (OpponentCharacter.EffectManagerComponent.ContainsEffectOfType(EEffectType.HitStun)) return false;
+            if (OpponentCharacter.EffectManagerComponent.ContainsEffectOfType(EEffectType.HitStun))
+            {
+                WasGrabbed = false;
+                return true;
+            }
             
             if (!OpponentCharacter.MovementComponent.r_IsInAir)
             {
@@ -91,6 +95,32 @@ public class EHCharacterAttackComponent : EHAttackComponent
             }
         }
         return true;
+    }
+
+    [SerializeField]
+    private EHKnockbackEffect PushBlockKnockback;
+    public void OnStartPushBlock()
+    {
+        if (!CachedCharacter.CharacterController.PlayerState.AttemptUseMeter(1))
+        {
+            return;
+        }
+
+        if (PushBlockKnockback == null)
+        {
+            Debug.LogWarning("PushBlock has not been setup for our CharacterAttackComponent");
+            return;
+        }
+
+        float PushBlockDirection = Mathf.Sign(GetActorLocalScale().X);
+        
+        EHKnockbackEffect KnockbackEffect = Instantiate(PushBlockKnockback);
+        KnockbackEffect.KnockbackVelocity =
+            new Vector2(KnockbackEffect.KnockbackVelocity.X * PushBlockDirection,
+                KnockbackEffect.KnockbackVelocity.Y);
+        GetOpponentCharacter().EffectManagerComponent.ApplyEffect(KnockbackEffect);
+        EHHitFX VisualFX = AssociatedActor.SpawnActor(EHGameInstance.Instance.VisualFX, GetActorPosition());
+        VisualFX?.StartHitFX(EHitFXType.PushBlock, PushBlockDirection < 0);
     }
     
     #region grabbing methods

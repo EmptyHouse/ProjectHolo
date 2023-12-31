@@ -84,7 +84,7 @@ MonoBehaviour:
         BlockedKnockback: {x: -0.75, y: 0}
         InAirKnockback: {x: -1, y: 5}
         HitStunFrames: 10
-        ShieldStunFrames: 0
+        ShieldStunFrames: 5
         HitFreezeFrames: 5
         AttackType: 0
         AttackHeight: 0
@@ -111,8 +111,8 @@ MonoBehaviour:
         BlockedKnockback: {x: 6, y: 0}
         InAirKnockback: {x: 7, y: 0}
         HitStunFrames: 30
-        ShieldStunFrames: 0
-        HitFreezeFrames: 0
+        ShieldStunFrames: 10
+        HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_CAtkLight

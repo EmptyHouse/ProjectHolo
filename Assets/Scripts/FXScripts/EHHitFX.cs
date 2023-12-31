@@ -11,6 +11,7 @@ public enum EHitFXType
     HitBlocked,
     TechEffect,
     JumpEffect,
+    PushBlock,
 }
 
 public class EHHitFX : EHSpawnableActor

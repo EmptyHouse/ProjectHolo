@@ -13,6 +13,9 @@
         },
         {
             "StateName" : "HitFX_JumpFX"
+        },
+        {
+            "StateName" : "HitFX_PushBlockFX"
         }
     ]
 }

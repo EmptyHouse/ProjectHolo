@@ -385,6 +385,21 @@
                     "HasExitTime" : true
                 },
                 {
+                    "StateName" : "Gura_CrouchAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_StandingAttack",
                     "ExitClipIndex" : 1,
                     "Conditions" : 
@@ -599,6 +614,16 @@
                 {
                     "StateName" : "Gura_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Gura_AirAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
                 }
             ]
         },
@@ -609,6 +634,16 @@
                 {
                     "StateName" : "Gura_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Gura_AirAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
                 }
             ]
         },
@@ -862,6 +897,29 @@
             "Transitions" : 
             [
                 {
+                    "StateName" : "Gura_CAtkLight",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollMedAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_Default",
                     "HasExitTime" : true
                 }
@@ -872,6 +930,29 @@
             "Transitions" : 
             [
                 {
+                    "StateName" : "Gura_CAtkLight",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollMedAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_Default",
                     "HasExitTime" : true
                 }
@@ -881,6 +962,84 @@
             "StateName" : "Gura_QCBRollEX",
             "Transitions" : 
             [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_QCBRollLowAttack",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_CrouchAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_QCBRollMedAttack",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_CrouchAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Gura_Default",
                     "HasExitTime" : true
@@ -1473,6 +1632,20 @@
                             "Value" : 0
                         }
                     ]
+                },
+                {
+                    "StateName" : "Gura_PushBlock",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
                 }
             ]
         },
@@ -1486,6 +1659,20 @@
                     [
                         {
                             "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_PushBlock",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
                             "Value" : 0
                         }
                     ]
@@ -1505,6 +1692,50 @@
                             "Value" : 0
                         }
                     ]
+                },
+                {
+                    "StateName" : "Gura_PushBlock",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_PushBlockA",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_PushBlockC",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_PushBlockS",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
                 }
             ]
         }
@@ -1821,6 +2052,36 @@
                 },
                 {
                     "StateName" : "Gura_HitS"
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_PushBlock",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_PushBlockA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName": "Gura_PushBlockC",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_PushBlockS"
                 }
             ]
         }

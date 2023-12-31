@@ -23,7 +23,7 @@ namespace EmptyHouseGames.Training
             ushort GameFrame = EHGameInstance.Instance.GameState.CurrentFrame;
             if (BurstFrame == GameFrame)
             {
-                AssignButtonInputAtFrame(GameFrame + 1, EButtonInput.Light | EButtonInput.Special);
+                AssignButtonInputAtFrame(GameFrame + 1, EButtonInput.Light);
             }
         }
 

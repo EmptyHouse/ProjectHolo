@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
-using UnityEditor.Timeline;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
@@ -24,7 +23,6 @@ public class EHPlayerController : EHBaseController
     private const string DashActionName = "Dash";
     private const string GrabActionName = "Grab";
     private const string BurstActionName = "Burst";
-    
     
     // The delay between pressing an input and the action being performed
     // Important for rollback to so that we have a buffer between inputs
