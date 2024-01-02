@@ -17,19 +17,10 @@ namespace EmptyHouseGames.Training
             ((EHTrainingGameState)EHGameInstance.Instance.GameState).OnTrainingSettingsUpdated += OnTrainingSettingsSet;
         }
 
-        public override void Tick()
-        {
-            base.Tick();
-            ushort GameFrame = EHGameInstance.Instance.GameState.CurrentFrame;
-            if (BurstFrame == GameFrame)
-            {
-                AssignButtonInputAtFrame(GameFrame + 1, EButtonInput.Light);
-            }
-        }
-
         public override void OnCharacterWasPossessed()
         {
             PossessedCharacter.DamageComponent.OnCharacterWasHit += OnCharacterWasHit;
+            PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnHitstunEffectRemoved;
         }
         
         public void OnTrainingSettingsSet()
@@ -38,7 +29,7 @@ namespace EmptyHouseGames.Training
             ButtonInput = EButtonInput.None;
             switch (GameState.StanceType)
             {
-                case EOpponentStanceType.None:
+                case EOpponentStanceType.Standing:
                     
                     break;
                 case EOpponentStanceType.Crouching:
@@ -86,6 +77,25 @@ namespace EmptyHouseGames.Training
         private EHTrainingGameState GetTrainingGameState()
         {
             return (EHTrainingGameState)EHGameInstance.Instance.GameState;
+        }
+
+        private void OnHitstunEffectRemoved(EEffectType EffectType)
+        {
+            if (EffectType != EEffectType.HitStun) return;
+            
+            EButtonInput ReactionInput = EButtonInput.None;
+            EHTrainingGameState GameState = GetTrainingGameState();
+            switch (GameState.OpponentAwakeType)
+            {
+                case EOpponentAwakeType.None: return;
+                case EOpponentAwakeType.Attack:
+                    ReactionInput = EButtonInput.Light;
+                    break;
+                case EOpponentAwakeType.Grab:
+                    ReactionInput = EButtonInput.Light | EButtonInput.Special;
+                    break;
+            }
+            AssignTrueButtonInputAtFrame(GameState.CurrentFrame - 1, ReactionInput);
         }
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using EmptyHouseGames.Training;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,6 +11,12 @@ public class EHSettingsOption : EHSelectableSettingsUI
     {
         Resolution,
         Language,
+        
+        // Training Settings
+        Training_BotStance,
+        Training_BotBlockType,
+        Training_BotAwakeType,
+        Training_TimeScale,
     }
 
     [SerializeField] 
@@ -45,7 +52,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
         
     }
 
-    public string[] GetAllAvailableOptions()
+    public virtual string[] GetAllAvailableOptions()
     {
         EHGameUserSettings UserSettings = EHGameInstance.Instance.GetGameUserSettings();
         switch (SettingType)
@@ -54,11 +61,20 @@ public class EHSettingsOption : EHSelectableSettingsUI
                 return UserSettings.GetAllResolutionStrings();
             case ESettingsType.Language:
                 return UserSettings.GetAllAvailableLanguages();
+            case ESettingsType.Training_BotStance:
+                return UserSettings.GetTrainingBotStanceOptions();
+            case ESettingsType.Training_BotAwakeType:
+                return UserSettings.GetBotAwakeTypeOptions();
+            case ESettingsType.Training_BotBlockType:
+                return UserSettings.GetTrainingBotBlockTypeOptions();
+            case ESettingsType.Training_TimeScale:
+                return UserSettings.GetTrainingTimeScaleOptions();
+            
         }
         return null;
     }
 
-    public int GetSelectedOption()
+    public virtual int GetSelectedOption()
     {
         EHGameUserSettings UserSettings = EHGameInstance.Instance.GetGameUserSettings();
         switch (SettingType)
@@ -75,6 +91,14 @@ public class EHSettingsOption : EHSelectableSettingsUI
                 return 0;
             case ESettingsType.Language:
                 return (int)UserSettings.GetCurrentlySelectedLanguage();
+            case ESettingsType.Training_BotStance:
+                return (int) UserSettings.GetTrainingBotStance();
+            case ESettingsType.Training_BotAwakeType:
+                return (int) UserSettings.GetBotAwakeType();
+            case ESettingsType.Training_BotBlockType:
+                return (int) UserSettings.GetTrainingBotBlockType();
+            case ESettingsType.Training_TimeScale:
+                return (int) UserSettings.GetTrainingTimeScale();
         }
         return 0;
     }
@@ -93,6 +117,18 @@ public class EHSettingsOption : EHSelectableSettingsUI
                 return;
             case ESettingsType.Language:
                 UserSettings.SetLanguage((ELocalizedLanguage)CurrentIndex);
+                return;
+            case ESettingsType.Training_BotStance:
+                UserSettings.SetTrainingBotStance((EOpponentStanceType)CurrentIndex);
+                return;
+            case ESettingsType.Training_BotAwakeType:
+                UserSettings.SetBotAwakeType((EOpponentAwakeType)CurrentIndex);
+                return;
+            case ESettingsType.Training_BotBlockType:
+                UserSettings.SetTrainingBotBlockType((EOpponentBlock)CurrentIndex);
+                return;
+            case ESettingsType.Training_TimeScale:
+                UserSettings.SetTrainingTimeScale((ETrainingTimeScale) CurrentIndex);
                 return;
         }
     }

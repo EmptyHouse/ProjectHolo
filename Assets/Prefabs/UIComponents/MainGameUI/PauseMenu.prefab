@@ -271,10 +271,9 @@ MonoBehaviour:
   - {fileID: 8712325505189916370}
   - {fileID: 800327778316162861}
   Highlight: {fileID: 0}
-  SettingsScene: {fileID: 0}
   MainMenuScene:
-    m_SceneAsset: {fileID: 0}
-    m_SceneName: 
+    m_SceneAsset: {fileID: 102900000, guid: f33f0a1d02697d54b9296728e5fe9822, type: 3}
+    m_SceneName: MainMenuScene
   PlayerText: {fileID: 6466482112347794913}
 --- !u!1 &7530000979852607386
 GameObject:

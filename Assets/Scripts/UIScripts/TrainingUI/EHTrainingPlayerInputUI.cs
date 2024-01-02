@@ -16,6 +16,21 @@ public class EHTrainingPlayerInputUI : MonoBehaviour
     private void Start()
     {
         InitializeController();
+        EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+        Settings.OnTrainingOptionsChanged += OnTrainingUserSettingsChanged;
+        OnTrainingUserSettingsChanged();
+    }
+
+    private void OnDestroy()
+    {
+        if (EHGameInstance.Instance)
+        {
+            EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+            if (Settings)
+            {
+                Settings.OnTrainingOptionsChanged -= OnTrainingUserSettingsChanged;
+            }
+        }
     }
 
     private void InitializeController()
@@ -36,5 +51,11 @@ public class EHTrainingPlayerInputUI : MonoBehaviour
         HeavyAttackButton.UpdateButtonOn((ButtonInput & EHBaseController.EButtonInput.Heavy) != 0);
         SpecialAttackButton.UpdateButtonOn((ButtonInput & EHBaseController.EButtonInput.Special) != 0);
         
+    }
+
+    private void OnTrainingUserSettingsChanged()
+    {
+        EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+        gameObject.SetActive(Settings.GetShowTrainingUserInput());
     }
 }

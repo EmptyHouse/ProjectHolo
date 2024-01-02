@@ -6,11 +6,11 @@
         },
         {
             "Key": "Lby_Local",
-            "Value": "\u5bfe"
+            "Value": "\u5bfe\u6c7a"
         },
         {
             "Key": "Lby_Training",
-            "Value": "\u8bad\u7ec3"
+            "Value": "\u7df4\u7fd2\u3059\u308b"
         },
         {
             "Key": "Lby_Settings",
@@ -187,6 +187,66 @@
         {
             "Key": "Char_Ina",
             "Value": "\u4e00\u4f0a\u90a3\u5c13\u6816"
+        },
+        {
+            "Key": "Trn_Title",
+            "Value": "Training Settings"
+        },
+        {
+            "Key": "Trn_Hitbox",
+            "Value": "Show Hitboxes"
+        },
+        {
+            "Key": "Trn_BotStance",
+            "Value": "Bot Stance"
+        },
+        {
+            "Key": "Trn_BotBlock",
+            "Value": "Bot Block"
+        },
+        {
+            "Key": "Trn_AftrHitStn",
+            "Value": "After Hit Stun"
+        },
+        {
+            "Key": "Trn_Stnd",
+            "Value": "Standing"
+        },
+        {
+            "Key": "Trn_Jmp",
+            "Value": "Jumping"
+        },
+        {
+            "Key": "Trn_Crch",
+            "Value": "Crouching"
+        },
+        {
+            "Key": "Trn_Nne",
+            "Value": "None"
+        },
+        {
+            "Key": "Trn_BlckAll",
+            "Value": "Block All"
+        },
+        {
+            "Key": "Trn_Atk",
+            "Value": "Attack"
+        },
+        {
+            "Key": "Trn_Grab",
+            "Value": "Grab"
+        },
+        {
+            "Key": "Trn_ShwInpt",
+            "Value": "Training Input"
+        },
+        {
+            "Key": "Trn_ShwHstry",
+            "Value": "Input History"
+        },
+        {
+            "Key": "Trn_TimeScale",
+            "Value": "Time Scale"
         }
     ]
 }

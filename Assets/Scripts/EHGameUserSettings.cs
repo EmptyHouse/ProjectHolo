@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
+using EmptyHouseGames.Training;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public enum ESettingType
@@ -22,11 +24,28 @@ public class EHSettingsSave
     public ELocalizedLanguage Language { get; set; }
     public Dictionary<string, string> Player1GamepadBindings { get; set; }
     public Dictionary<string, string> Player2GamepadBindings { get; set; }
+    public EHTrainingSettingsSave TrainingSettingsSave { get; set; }
+}
+
+[Serializable]
+public class EHTrainingSettingsSave
+{
+    public bool Training_ShowHitboxes { get; set; } = false;
+    public bool Training_ShowUserInput { get; set; } = true;
+    public bool Training_ShowInputHistory { get; set; } = true;
+    public ETrainingTimeScale Training_TimeScale { get; set; } = 0;
+    public EOpponentStanceType Training_BotStance { get; set; } = 0;
+    public EOpponentBlock Training_BotBlock { get; set; } = 0;
+    public EOpponentAwakeType Training_BotAwake { get; set; } = 0;
 }
 
 [CreateAssetMenu(fileName = "GameUserSettings", menuName = "ScriptableObjects/GameUserSettings", order = 1)]
 public class EHGameUserSettings : ScriptableObject
 {
+    #region events
+    public UnityAction OnTrainingOptionsChanged;
+    #endregion
+    
     private const string GameUserSettingsFileName = "GameUserSettings.dat";
     public const string FullScreenKey = "IsFullScreen";
     public const string MasterVolumeKey = "MasterVolume";
@@ -52,6 +71,7 @@ public class EHGameUserSettings : ScriptableObject
         {
             Debug.LogError(e);
         }
+        OnTrainingOptionsChanged?.Invoke();
     }
 
     public void LoadGameSettings()
@@ -81,6 +101,11 @@ public class EHGameUserSettings : ScriptableObject
         else
         {
             CurrentSettings = GetDefaultSettingsSave();
+        }
+
+        if (CurrentSettings.TrainingSettingsSave == null)
+        {
+            CurrentSettings.TrainingSettingsSave = new EHTrainingSettingsSave();
         }
         InitializeGameUserSettings();
     }
@@ -281,4 +306,113 @@ public class EHGameUserSettings : ScriptableObject
         LocalizedManager.LoadLanguage(CurrentSettings.Language);
     }
     // NOTE: Move this to a data table. The only thing we should need to save is the int value and the id...
+    // Training Settings
+    public bool GetShowTrainingHitboxes()
+    {
+        return CurrentSettings.TrainingSettingsSave.Training_ShowHitboxes;
+    }
+
+    public void SetShowTrainingHitboxes(bool ShowHitboxes)
+    {
+        CurrentSettings.TrainingSettingsSave.Training_ShowHitboxes = ShowHitboxes;
+    }
+
+    public bool GetShowTrainingUserInput()
+    {
+        return CurrentSettings.TrainingSettingsSave.Training_ShowUserInput;
+    }
+
+    public void SetShowTrainingUserInput(bool ShowUserInput)
+    {
+        CurrentSettings.TrainingSettingsSave.Training_ShowUserInput = ShowUserInput;
+    }
+
+    public bool GetShowTrainingInputHistory()
+    {
+        return CurrentSettings.TrainingSettingsSave.Training_ShowInputHistory;
+    }
+
+    public void SetShowTrainingInputHistory(bool ShowInputHistory)
+    {
+        CurrentSettings.TrainingSettingsSave.Training_ShowInputHistory = ShowInputHistory;
+    }
+
+    public EOpponentStanceType GetTrainingBotStance()
+    {
+        return CurrentSettings.TrainingSettingsSave.Training_BotStance;
+    }
+
+    public string[] GetTrainingBotStanceOptions()
+    {
+        return new string[]
+        {
+            "Standing",
+            "Crouching",
+            "Jumping",
+        };
+    }
+
+    public void SetTrainingBotStance(EOpponentStanceType OpponentStanceType)
+    {
+        CurrentSettings.TrainingSettingsSave.Training_BotStance = OpponentStanceType;
+    }
+
+    public EOpponentBlock GetTrainingBotBlockType()
+    {
+        return CurrentSettings.TrainingSettingsSave.Training_BotBlock;
+    }
+
+    public string[] GetTrainingBotBlockTypeOptions()
+    {
+        return new string[]
+        {
+            "None",
+            "BlockAll"
+        };
+    }
+
+    public void SetTrainingBotBlockType(EOpponentBlock BotBlock)
+    {
+        CurrentSettings.TrainingSettingsSave.Training_BotBlock = BotBlock;
+    }
+
+    public EOpponentAwakeType GetBotAwakeType()
+    {
+        return CurrentSettings.TrainingSettingsSave.Training_BotAwake;
+    }
+
+    public string[] GetBotAwakeTypeOptions()
+    {
+        return new string[]
+        {
+            "None",
+            "Attack",
+            "Grab",
+        };
+    }
+
+    public void SetBotAwakeType(EOpponentAwakeType AwakeType)
+    {
+        CurrentSettings.TrainingSettingsSave.Training_BotAwake = AwakeType;
+    }
+
+    public ETrainingTimeScale GetTrainingTimeScale()
+    {
+        return CurrentSettings.TrainingSettingsSave.Training_TimeScale;
+    }
+
+    public string[] GetTrainingTimeScaleOptions()
+    {
+        return new string[]
+        {
+            "1X",
+            "1/2X",
+            "1/4X"
+        };
+    }
+
+    public void SetTrainingTimeScale(ETrainingTimeScale TimeScale)
+    {
+        CurrentSettings.TrainingSettingsSave.Training_TimeScale = TimeScale;
+    }
 }

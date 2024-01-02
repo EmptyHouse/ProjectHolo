@@ -29,11 +29,8 @@ public class EHPauseScreen : EHBaseScene
     {
         base.OnShowScene();
         CantUnpause = true;
-        StartCoroutine(WaitToUnpauseAfterOneGrame());
+        StartCoroutine(WaitToUnpauseAfterOneFrame());
         List<InputDevice> Inputs = new List<InputDevice>();
-        // if (EHGameInstance.Instance.Player1InputDevice != null) Inputs.Add(EHGameInstance.Instance.Player1InputDevice);
-        // if (EHGameInstance.Instance.Player2InputDevice != null) Inputs.Add(EHGameInstance.Instance.Player2InputDevice);
-        // AssociatedHUD.UIPlayerController.InitializePlayerInput(Inputs.ToArray());
         AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
     }
 
@@ -76,6 +73,11 @@ public class EHPauseScreen : EHBaseScene
         AssociatedHUD.PushScene("Settings");
     }
 
+    public void OnTrainingSettingsPressed()
+    {
+        AssociatedHUD.PushScene("TrainingSettings");
+    }
+
     public void OnQuitPressed()
     {
         EHGameInstance.Instance.LoadLevel(MainMenuScene);
@@ -88,7 +90,7 @@ public class EHPauseScreen : EHBaseScene
         LocalGameMode.PauseGame(CachedPlayerNum);
     }
 
-    private IEnumerator WaitToUnpauseAfterOneGrame()
+    private IEnumerator WaitToUnpauseAfterOneFrame()
     {
         yield return null;
         CantUnpause = false;

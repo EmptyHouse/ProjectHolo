@@ -15,10 +15,17 @@ namespace EmptyHouseGames.Training
 
     public enum EOpponentStanceType
     {
-        None,
+        Standing,
         Crouching,
         Jumping,
         Count,
+    }
+
+    public enum EOpponentAwakeType
+    {
+        None,
+        Attack,
+        Grab,
     }
 
     public class EHTrainingGameState : EHGameState
@@ -28,25 +35,9 @@ namespace EmptyHouseGames.Training
         // Training Settings
         public EOpponentBlock BlockType { get; private set; }
         public EOpponentStanceType StanceType { get; private set; }
+        public EOpponentAwakeType OpponentAwakeType { get; private set; }
         
         public override ushort TicksRemaining => UInt16.MaxValue;
-
-        private void Update()
-        {
-            if (Gamepad.current.leftShoulder.wasPressedThisFrame || Keyboard.current.digit1Key.wasPressedThisFrame)
-            {
-                int StanceValue = ((int) StanceType) + 1;
-                StanceValue %= ((int) EOpponentStanceType.Count);
-                UpdateOpponentStanceType((EOpponentStanceType)StanceValue);
-            }
-
-            if (Gamepad.current.rightShoulder.wasPressedThisFrame || Keyboard.current.digit2Key.wasPressedThisFrame)
-            {
-                int BlockValue = ((int) BlockType) + 1;
-                BlockValue %= ((int) EOpponentBlock.Count);
-                UpdateBlockingType((EOpponentBlock)BlockValue);
-            }
-        }
 
         public override void InitializeGameState()
         {
@@ -56,6 +47,20 @@ namespace EmptyHouseGames.Training
             {
                 Controller.PlayerState.OnComboCountUpdated += OnComboCountUpdated;
                 Controller.PlayerState.SetMeterToMax();
+            }
+
+            EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+            Settings.OnTrainingOptionsChanged += OnTrainingUserSettingsUpdated;
+            BlockType = Settings.GetTrainingBotBlockType();
+            OnTrainingUserSettingsUpdated();
+        }
+
+        public void OnDestroy()
+        {
+            if (EHGameInstance.Instance)
+            {
+                EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+                Settings.OnTrainingOptionsChanged -= OnTrainingUserSettingsUpdated;
             }
         }
 
@@ -85,9 +90,26 @@ namespace EmptyHouseGames.Training
             {
                 return;
             }
-            EHDebugUI.Instance.PrintMessage("BlockType Set: " + BlockType.ToString(), 2f);
             this.BlockType = BlockType;
             OnTrainingSettingsUpdated?.Invoke();
+        }
+
+        public void UpdateBotAwakeType(EOpponentAwakeType OpponentAwakeType)
+        {
+            if (this.OpponentAwakeType == OpponentAwakeType)
+            {
+                return;
+            }
+            this.OpponentAwakeType = OpponentAwakeType;
+            OnTrainingSettingsUpdated?.Invoke();
+        }
+
+        public void OnTrainingUserSettingsUpdated()
+        {
+            EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+            UpdateOpponentStanceType(Settings.GetTrainingBotStance());
+            UpdateBlockingType(Settings.GetTrainingBotBlockType());
+            UpdateBotAwakeType(Settings.GetBotAwakeType());
         }
     }
 }

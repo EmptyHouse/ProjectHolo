@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -24,6 +25,21 @@ public class EHTrainingInputHistory : MonoBehaviour
             TrainingInputs[i] = Instantiate(TrainingInputPrefab, transform);
             TrainingInputs[i].gameObject.SetActive(false);
         }
+        EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+        Settings.OnTrainingOptionsChanged += OnTrainingOptionsChanged;
+        OnTrainingOptionsChanged();
+    }
+
+    private void OnDestroy()
+    {
+        if (EHGameInstance.Instance)
+        {
+            EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+            if (Settings)
+            {
+                Settings.OnTrainingOptionsChanged -= OnTrainingOptionsChanged;
+            }
+        }
     }
 
     private void InitializeControllerSetup()
@@ -46,5 +62,11 @@ public class EHTrainingInputHistory : MonoBehaviour
         {
             TrainingInputs[EHMath.Mod(CurrentIndex - i, MaxTrainingInputs)].GetRectTransform().anchoredPosition = new Vector2(0, i * -8);
         }
+    }
+
+    private void OnTrainingOptionsChanged()
+    {
+        EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+        gameObject.SetActive(Settings.GetShowTrainingInputHistory());
     }
 }

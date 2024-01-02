@@ -1,7 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.Training;
+using UnityEngine.Events;
 
 public class EHHitbox : MonoBehaviour, ISerializable
 {
@@ -14,6 +14,8 @@ public class EHHitbox : MonoBehaviour, ISerializable
     }
     #endregion enums
 
+    public UnityAction<bool> OnHitboxEnabled;
+    
     [System.Serializable]
     private class EHHitboxState : EHStateHolder
     {
@@ -56,6 +58,9 @@ public class EHHitbox : MonoBehaviour, ISerializable
     private void Awake()
     {
         CachedHitboxComponent = GetComponentInParent<EHHitboxComponent>();
+        
+        // Initialize hitboxes for training mode
+        InitializeHitboxesForTraining();
     }
 
     private void OnDrawGizmos()
@@ -69,6 +74,7 @@ public class EHHitbox : MonoBehaviour, ISerializable
         {
             CachedHitboxComponent.AddHitbox(this);
         }
+        OnHitboxEnabled?.Invoke(true);
     }
 
     private void OnDisable()
@@ -77,6 +83,8 @@ public class EHHitbox : MonoBehaviour, ISerializable
         {
             CachedHitboxComponent.RemoveHitbox(this);
         }
+
+        OnHitboxEnabled?.Invoke(false);
     }
     #endregion monobehaviour methods
     public void UpdateHitbox()
@@ -148,5 +156,20 @@ public class EHHitbox : MonoBehaviour, ISerializable
         EHDebug.DebugDrawBox2D(HitboxRect, DebugDrawColor, true);
     }
     #endregion debugging
+    
+    #region training hitboxes
+    
+    private void InitializeHitboxesForTraining()
+    {
+        if (!(EHGameInstance.Instance.GameMode is EHTrainingGameMode))
+        {
+            return;
+        }
+
+        EHTrainingGameMode TrainingGameMode = (EHTrainingGameMode)EHGameInstance.Instance.GameMode;
+        EHTrainingHitbox TrainingHitbox = Instantiate(TrainingGameMode.GetTrainingHitboxSprite(), transform.parent);
+        TrainingHitbox.InitializeTrainingHitbox(this);
+    }
+    #endregion
 }
 

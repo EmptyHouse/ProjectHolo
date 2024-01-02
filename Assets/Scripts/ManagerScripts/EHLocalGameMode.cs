@@ -151,7 +151,7 @@ public class EHLocalGameMode : EHBaseGameMode
     //     }
     // }
 
-    public void UpdateGameFrame()
+    public virtual void UpdateGameFrame()
     {
         AddPendingTickableComponents();
         RemovePendingTickableComponents();
@@ -261,6 +261,7 @@ public class EHLocalGameMode : EHBaseGameMode
                 ((EHPauseScreen)EHGameInstance.Instance.GameHUD.ActiveScene).AssignPlayerControllerFromPlayerNum(PlayerNum);
                 return;
             case EHGameState.EMatchState.GamePaused:
+                if (!(EHGameInstance.Instance.GameHUD.ActiveScene is EHPauseScreen)) return;
                 EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.InMatch, false);
                 EHGameInstance.Instance.GameHUD.PopScene("PauseMenu");
                 return;

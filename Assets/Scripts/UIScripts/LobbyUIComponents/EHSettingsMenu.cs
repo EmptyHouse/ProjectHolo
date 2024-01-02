@@ -40,6 +40,11 @@ public class EHSettingsMenu : EHBaseScene
     public override void OnSubmitButtonPressed(bool IsDown, int Index)
     {
         base.OnSubmitButtonPressed(IsDown, Index);
+        SaveOnAcceptButtonPressed();
+    }
+
+    public virtual void SaveOnAcceptButtonPressed()
+    {
         foreach (EHSelectableUI SelectableUI in SelectableUIList)
         {
             ((EHSelectableSettingsUI)SelectableUI).SaveValue();

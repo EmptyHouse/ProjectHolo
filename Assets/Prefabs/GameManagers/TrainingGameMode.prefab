@@ -71,3 +71,4 @@ MonoBehaviour:
     m_SceneName: CharacterSelectScreen
   TrainingController: {fileID: 7954415127048511292, guid: f66e04b6768f0084ebfe110abdfa7d5b, type: 3}
   TrainingPlayerController: {fileID: 8936839697443052031, guid: d371a3b7bbee0a04ab0526a445066a08, type: 3}
+  TrainingHitbox: {fileID: 2155398939900495574, guid: 8d001b060fc78d048a1b4a4325e6d64b, type: 3}

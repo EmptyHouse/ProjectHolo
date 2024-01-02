@@ -6,7 +6,7 @@
         },
         {
             "Key": "Lby_Local",
-            "Value": "\u76f8\u5bf9"
+            "Value": "\u5bf9\u51b3"
         },
         {
             "Key": "Lby_Training",
@@ -14,7 +14,7 @@
         },
         {
             "Key": "Lby_Settings",
-            "Value": "\u8bbe\u7f6e"
+            "Value": "\u914d\u7f6e"
         },
         {
             "Key": "Lby_Exit",
@@ -30,7 +30,7 @@
         },
         {
             "Key": "Des_Settings",
-            "Value": "\u8bbe\u5b9a\u5207\u6362\u5404\u79cd\u6e38\u620f\u8bbe\u7f6e"
+            "Value": "\u5207\u6362\u5404\u79cd\u6e38\u620f\u8bbe\u7f6e"
         },
         {
             "Key": "Des_Exit",
@@ -62,7 +62,7 @@
         },
         {
             "Key": "Map_NmShrine",
-            "Value": "\u53e4\u8001\u7684\u795e\u6bbf"
+            "Value": "\u53e4\u8001\u795e\u6bbf"
         },
         {
             "Key": "Map_NmTrain",
@@ -94,19 +94,19 @@
         },
         {
             "Key": "Key_Dsh",
-            "Value": "\u77ed\u8dd1"
+            "Value": "\u51b2\u523a"
         },
         {
             "Key": "Key_Grb",
-            "Value": "\u6293"
+            "Value": "\u6293\u63e1"
         },
         {
             "Key": "Key_Brst",
-            "Value": "\u7206\u88c2"
+            "Value": "\u7206\u7834"
         },
         {
             "Key": "Key_Title",
-            "Value": "\u914d\u7f6e\u63a7\u4ef6"
+            "Value": "\u63a7\u5236\u914d\u7f6e"
         },
         {
             "Key": "Key_PrssToBind",
@@ -154,7 +154,7 @@
         },
         {
             "Key": "Sett_Rsltion",
-            "Value": "\u51b3\u5b9a"
+            "Value": "\u89e3\u6790\u5ea6"
         },
         {
             "Key": "Sett_Lang",
@@ -162,7 +162,7 @@
         },
         {
             "Key": "Sett_Confirm",
-            "Value": "\u5e94\u7528\u66f4\u6539"
+            "Value": "\u4fdd\u5b58\u53d8\u66f4"
         },
         {
             "Key": "Sett_Cancel",
@@ -187,6 +187,66 @@
         {
             "Key": "Char_Ina",
             "Value": "\u4e00\u4f0a\u90a3\u5c13\u6816"
+        },
+        {
+            "Key": "Trn_Title",
+            "Value": "Training Settings"
+        },
+        {
+            "Key": "Trn_Hitbox",
+            "Value": "Show Hitboxes"
+        },
+        {
+            "Key": "Trn_BotStance",
+            "Value": "Bot Stance"
+        },
+        {
+            "Key": "Trn_BotBlock",
+            "Value": "Bot Block"
+        },
+        {
+            "Key": "Trn_AftrHitStn",
+            "Value": "After Hit Stun"
+        },
+        {
+            "Key": "Trn_Stnd",
+            "Value": "Standing"
+        },
+        {
+            "Key": "Trn_Jmp",
+            "Value": "Jumping"
+        },
+        {
+            "Key": "Trn_Crch",
+            "Value": "Crouching"
+        },
+        {
+            "Key": "Trn_Nne",
+            "Value": "None"
+        },
+        {
+            "Key": "Trn_BlckAll",
+            "Value": "Block All"
+        },
+        {
+            "Key": "Trn_Atk",
+            "Value": "Attack"
+        },
+        {
+            "Key": "Trn_Grab",
+            "Value": "Grab"
+        },
+        {
+            "Key": "Trn_ShwInpt",
+            "Value": "Training Input"
+        },
+        {
+            "Key": "Trn_ShwHstry",
+            "Value": "Input History"
+        },
+        {
+            "Key": "Trn_TimeScale",
+            "Value": "Time Scale"
         }
     ]
 }

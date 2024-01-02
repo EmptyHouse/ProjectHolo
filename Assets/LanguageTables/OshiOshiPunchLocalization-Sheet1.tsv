@@ -46,3 +46,18 @@ Gam_Lding	Loading...	加载中…	読み込み中…	memuat…
 Gam_Win	{0} Wins!	{0} 您赢了!	{0}あなたの勝ちです！	{0} Anda menang!
 Char_Gura	Gawr Gura	噶呜・古拉	がうる·ぐら	Gawr Gura
 Char_Ina	Ninomae Ina'nis	一伊那尓栖	一伊那尓栖	Ninomae Ina'nis
+Trn_Title	Training Settings	Training Settings	Training Settings	Training Settings
+Trn_Hitbox	Show Hitboxes	Show Hitboxes	Show Hitboxes	Show Hitboxes
+Trn_BotStance	Bot Stance	Bot Stance	Bot Stance	Bot Stance
+Trn_BotBlock	Bot Block	Bot Block	Bot Block	Bot Block
+Trn_AftrHitStn	After Hit Stun	After Hit Stun	After Hit Stun	After Hit Stun
+Trn_Stnd	Standing	Standing	Standing	Standing
+Trn_Jmp	Jumping	Jumping	Jumping	Jumping
+Trn_Crch	Crouching	Crouching	Crouching	Crouching
+Trn_Nne	None	None	None	None
+Trn_BlckAll	Block All	Block All	Block All	Block All
+Trn_Atk	Attack	Attack	Attack	Attack
+Trn_Grab	Grab	Grab	Grab	Grab
+Trn_ShwInpt	Training Input	Training Input	Training Input	Training Input
+Trn_ShwHstry	Input History	Input History	Input History	Input History
+Trn_TimeScale	Time Scale	Time Scale	Time Scale	Time Scale

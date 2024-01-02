@@ -10,7 +10,6 @@ namespace EmptyHouseGames.Training
     {
         private const string TrainingResetName = "TrainingReset";
 
-
         protected override void InitializePlayerInputs()
         {
             base.InitializePlayerInputs();

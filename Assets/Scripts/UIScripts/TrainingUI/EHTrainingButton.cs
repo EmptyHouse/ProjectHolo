@@ -22,6 +22,7 @@ public class EHTrainingButton : MonoBehaviour
 
     public void UpdateButtonOn(bool IsButtonHeld, bool ForceUpdate = false)
     {
+        if (!gameObject.activeInHierarchy) return;
         if (CachedIsButtonHeld == IsButtonHeld && !ForceUpdate) return;
         
         CachedIsButtonHeld = IsButtonHeld;

@@ -1,13 +1,51 @@
+using System;
 using UnityEngine;
 
 
 namespace EmptyHouseGames.Training
 {
+    public enum ETrainingTimeScale
+    {
+        Scale_1,
+        Scale_2,
+        Scale_4
+    }
+    
     public class EHTrainingGameMode : EHLocalGameMode
     {
         [SerializeField] private EHTrainingController TrainingController;
         [SerializeField] private EHPlayerControllerTraining TrainingPlayerController;
-        
+        private ETrainingTimeScale TimeScale;
+        private int FrameTimeScale = 1;
+        private int TrainingFramesPassed = 0;
+        [SerializeField] private EHTrainingHitbox TrainingHitbox;
+
+        public override void InitializeGameMode(FWorldSettings WorldSettings)
+        {
+            base.InitializeGameMode(WorldSettings);
+            EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+            SetTrainingGameModeTimeScale(Settings.GetTrainingTimeScale());
+            Settings.OnTrainingOptionsChanged += OnTrainingGameUserSettingsChanged;
+        }
+
+        public void OnDestroy()
+        {
+            if (EHGameInstance.Instance)
+            {
+                EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+                if (Settings)
+                {
+                    Settings.OnTrainingOptionsChanged -= OnTrainingGameUserSettingsChanged;
+                }
+            }
+        }
+
+        protected override void FixedUpdate()
+        {
+            ++TrainingFramesPassed;
+            base.FixedUpdate();
+        }
+
         protected override void LoadFromMatchConfig(EHMatchConfig gameConfig, FWorldSettings WorldSettings)
         {
             if (EHGameInstance.Instance.Player1InputDevice == null && EHGameInstance.Instance.Player2InputDevice == null)
@@ -31,6 +69,38 @@ namespace EmptyHouseGames.Training
                 }
             }
             base.LoadFromMatchConfig(gameConfig, WorldSettings);
+        }
+        
+        public override void UpdateGameFrame()
+        {
+            if (TrainingFramesPassed % FrameTimeScale == 0)
+            {
+                base.UpdateGameFrame();
+            }
+        }
+
+        public EHTrainingHitbox GetTrainingHitboxSprite() => TrainingHitbox;
+
+        private void SetTrainingGameModeTimeScale(ETrainingTimeScale TimeScale)
+        {
+            if (this.TimeScale == TimeScale) return;
+            
+            this.TimeScale = TimeScale;
+            switch (TimeScale)
+            {
+                case ETrainingTimeScale.Scale_1: FrameTimeScale = 1;
+                    return;
+                case ETrainingTimeScale.Scale_2: FrameTimeScale = 2;
+                    return;
+                case ETrainingTimeScale.Scale_4: FrameTimeScale = 4;
+                    return;
+            }
+        }
+
+        public void OnTrainingGameUserSettingsChanged()
+        {
+            EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+            SetTrainingGameModeTimeScale(Settings.GetTrainingTimeScale());
         }
     }
 }

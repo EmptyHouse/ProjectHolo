@@ -187,6 +187,66 @@
         {
             "Key": "Char_Ina",
             "Value": "Ninomae Ina'nis"
+        },
+        {
+            "Key": "Trn_Title",
+            "Value": "Training Settings"
+        },
+        {
+            "Key": "Trn_Hitbox",
+            "Value": "Show Hitboxes"
+        },
+        {
+            "Key": "Trn_BotStance",
+            "Value": "Bot Stance"
+        },
+        {
+            "Key": "Trn_BotBlock",
+            "Value": "Bot Block"
+        },
+        {
+            "Key": "Trn_AftrHitStn",
+            "Value": "Bot Awake"
+        },
+        {
+            "Key": "Trn_Stnd",
+            "Value": "Standing"
+        },
+        {
+            "Key": "Trn_Jmp",
+            "Value": "Jumping"
+        },
+        {
+            "Key": "Trn_Crch",
+            "Value": "Crouching"
+        },
+        {
+            "Key": "Trn_Nne",
+            "Value": "None"
+        },
+        {
+            "Key": "Trn_BlckAll",
+            "Value": "Block All"
+        },
+        {
+            "Key": "Trn_Atk",
+            "Value": "Attack"
+        },
+        {
+            "Key": "Trn_Grab",
+            "Value": "Grab"
+        },
+        {
+            "Key": "Trn_ShwInpt",
+            "Value": "Show User Input"
+        },
+        {
+            "Key": "Trn_ShwHstry",
+            "Value": "Input History"
+        },
+        {
+            "Key": "Trn_TimeScale",
+            "Value": "Time Scale"
         }
     ]
 }

@@ -8,6 +8,10 @@ public class EHSettingsToggle : EHSelectableSettingsUI
     private enum ESettingsType
     {
         FullScreen,
+        // Training Settings
+        Training_ShowHitBoxes,
+        Training_ShowUserInput,
+        Training_ShowInputHistory,
     }
 
     [SerializeField] 
@@ -63,6 +67,15 @@ public class EHSettingsToggle : EHSelectableSettingsUI
             case ESettingsType.FullScreen:
                 UserSettings.SetFullScreen(CachedValue);
                 return;
+            case ESettingsType.Training_ShowHitBoxes:
+                UserSettings.SetShowTrainingHitboxes(CachedValue);
+                return;
+            case ESettingsType.Training_ShowInputHistory:
+                UserSettings.SetShowTrainingInputHistory(CachedValue);
+                return;
+            case ESettingsType.Training_ShowUserInput:
+                UserSettings.SetShowTrainingUserInput(CachedValue);
+                return;
         }
     }
     #endregion
@@ -79,6 +92,12 @@ public class EHSettingsToggle : EHSelectableSettingsUI
         {
             case ESettingsType.FullScreen:
                 return UserSettings.GetFullScreen();
+            case ESettingsType.Training_ShowHitBoxes:
+                return UserSettings.GetShowTrainingHitboxes();
+            case ESettingsType.Training_ShowInputHistory:
+                return UserSettings.GetShowTrainingInputHistory();
+            case ESettingsType.Training_ShowUserInput:
+                return UserSettings.GetShowTrainingUserInput();
         }
 
         return false;

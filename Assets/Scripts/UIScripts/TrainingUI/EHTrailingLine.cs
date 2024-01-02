@@ -18,6 +18,8 @@ public class EHTrailingLine : MonoBehaviour
 
     public void StartTrailingLine(EHTrainingJoystickUI JoystickUI, FVector2 Origin, FVector2 End)
     {
+        if (!gameObject.activeInHierarchy) return;
+        
         this.JoystickUI = JoystickUI;
         CachedRect.pivot = new Vector2(.5f, 0);
         CachedRect.anchoredPosition = Origin;

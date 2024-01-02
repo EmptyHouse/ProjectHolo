@@ -2,7 +2,7 @@
     "KeyValueList": [
         {
             "Key": "Spl_PressStart",
-            "Value": "Klik untuk memulai"
+            "Value": "Klik Untuk Memulai"
         },
         {
             "Key": "Lby_Local",
@@ -10,15 +10,15 @@
         },
         {
             "Key": "Lby_Training",
-            "Value": "kereta"
+            "Value": "Pelatihan"
         },
         {
             "Key": "Lby_Settings",
-            "Value": "mempersiapkan"
+            "Value": "Pengaturan"
         },
         {
             "Key": "Lby_Exit",
-            "Value": "Berhenti"
+            "Value": "Keluar"
         },
         {
             "Key": "Des_Local",
@@ -30,7 +30,7 @@
         },
         {
             "Key": "Des_Settings",
-            "Value": "Pengaturan untuk mengganti berbagai pengaturan permainan"
+            "Value": "Pengaturan untuk mengganti berbagai peraturan permainan"
         },
         {
             "Key": "Des_Exit",
@@ -38,7 +38,7 @@
         },
         {
             "Key": "ChrSl_Locked",
-            "Value": "mengunci"
+            "Value": "Mengunci"
         },
         {
             "Key": "ChrSl_Title",
@@ -46,11 +46,11 @@
         },
         {
             "Key": "ChrSl_P1",
-            "Value": "pemain1"
+            "Value": "Pemain1"
         },
         {
             "Key": "ChrSl_P2",
-            "Value": "pemain2"
+            "Value": "Pemain2"
         },
         {
             "Key": "ChrSl_Rebind",
@@ -70,7 +70,7 @@
         },
         {
             "Key": "Map_NmRand",
-            "Value": "acak"
+            "Value": "Acak"
         },
         {
             "Key": "Map_NmAtl",
@@ -186,7 +186,67 @@
         },
         {
             "Key": "Char_Ina",
-            "Value": "Ninomae Ina'ni"
+            "Value": "Ninomae Ina'nis"
+        },
+        {
+            "Key": "Trn_Title",
+            "Value": "Training Settings"
+        },
+        {
+            "Key": "Trn_Hitbox",
+            "Value": "Show Hitboxes"
+        },
+        {
+            "Key": "Trn_BotStance",
+            "Value": "Bot Stance"
+        },
+        {
+            "Key": "Trn_BotBlock",
+            "Value": "Bot Block"
+        },
+        {
+            "Key": "Trn_AftrHitStn",
+            "Value": "After Hit Stun"
+        },
+        {
+            "Key": "Trn_Stnd",
+            "Value": "Standing"
+        },
+        {
+            "Key": "Trn_Jmp",
+            "Value": "Jumping"
+        },
+        {
+            "Key": "Trn_Crch",
+            "Value": "Crouching"
+        },
+        {
+            "Key": "Trn_Nne",
+            "Value": "None"
+        },
+        {
+            "Key": "Trn_BlckAll",
+            "Value": "Block All"
+        },
+        {
+            "Key": "Trn_Atk",
+            "Value": "Attack"
+        },
+        {
+            "Key": "Trn_Grab",
+            "Value": "Grab"
+        },
+        {
+            "Key": "Trn_ShwInpt",
+            "Value": "Training Input"
+        },
+        {
+            "Key": "Trn_ShwHstry",
+            "Value": "Input History"
+        },
+        {
+            "Key": "Trn_TimeScale",
+            "Value": "Time Scal"
         }
     ]
 }
