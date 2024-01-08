@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class EHTrainingSettingsMenu : EHSettingsMenu
 {
-    
-
     public override void OnBackButtonPressed(bool IsDown, int Index)
     {
         base.OnBackButtonPressed(IsDown, Index);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class EHLobbyHUD : EHBaseHUD
 {
@@ -13,5 +14,21 @@ public class EHLobbyHUD : EHBaseHUD
     {
         base.Awake();
         VersionText.text = string.Format("Ver. {0}", Application.version);
+        InputSystem.onDeviceChange += OnPlayerInputDeviceAdded;
+    }
+
+    protected void OnDestroy()
+    {
+        InputSystem.onDeviceChange -= OnPlayerInputDeviceAdded;
+    }
+    
+    private void OnPlayerInputDeviceAdded(InputDevice NewDevice, InputDeviceChange DeviceChange)
+    {
+        if (DeviceChange != InputDeviceChange.Added)
+        {
+            return;
+        }
+        UIPlayerController.UninitializePlayerInput();
+        UIPlayerController.InitializePlayerInput(InputSystem.devices.ToArray());
     }
 }

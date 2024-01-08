@@ -206,7 +206,7 @@
         },
         {
             "Key": "Trn_AftrHitStn",
-            "Value": "After Hit Stun"
+            "Value": "Bot Awake"
         },
         {
             "Key": "Trn_Stnd",
@@ -238,11 +238,11 @@
         },
         {
             "Key": "Trn_ShwInpt",
-            "Value": "Training Input"
+            "Value": "Show User Input"
         },
         {
             "Key": "Trn_ShwHstry",
-            "Value": "Input History"
+            "Value": "Show Input History"
         },
         {
             "Key": "Trn_TimeScale",

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class EHSplashScreenHUD : EHBaseHUD
 {
@@ -19,6 +20,12 @@ public class EHSplashScreenHUD : EHBaseHUD
         OnSubmitButtonDel += BeginLoadMainMenu;
         OnConfirmButtonDel += BeginLoadMainMenu;
         FadeIn = GetComponentInChildren<FadeInUI>();
+        InputSystem.onDeviceChange += OnPlayerInputDeviceAdded;
+    }
+
+    protected void OnDestroy()
+    {
+        InputSystem.onDeviceChange -= OnPlayerInputDeviceAdded;
     }
 
     private void BeginLoadMainMenu()
@@ -36,5 +43,15 @@ public class EHSplashScreenHUD : EHBaseHUD
         FadeIn.FadeIn(.5f);
         yield return new WaitForSeconds(.5f);
         EHGameInstance.Instance.LoadLevel(MainMenuScene);
+    }
+
+    private void OnPlayerInputDeviceAdded(InputDevice NewDevice, InputDeviceChange DeviceChange)
+    {
+        if (DeviceChange != InputDeviceChange.Added)
+        {
+            return;
+        }
+        UIPlayerController.UninitializePlayerInput();
+        UIPlayerController.InitializePlayerInput(InputSystem.devices.ToArray());
     }
 }

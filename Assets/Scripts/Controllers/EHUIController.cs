@@ -51,6 +51,7 @@ public class EHUIController : MonoBehaviour
     private void Awake()
     {
         AssociatedPlayerInput = GetComponent<PlayerInput>();
+        
     }
 
     private void Update()
@@ -134,7 +135,6 @@ public class EHUIController : MonoBehaviour
     #endregion override methods
     
     #region button inputs
-
     private void OnSubmitAction(CallbackContext Context)
     {
         if (Context.ReadValueAsButton())
@@ -195,9 +195,7 @@ public class EHUIController : MonoBehaviour
         }
     }
     #endregion button inputs
-
     
-
     private IEnumerator OnJoystickHeldCoroutine()
     {
         Vector2Int InitialInput = CachedDirectionalInput;

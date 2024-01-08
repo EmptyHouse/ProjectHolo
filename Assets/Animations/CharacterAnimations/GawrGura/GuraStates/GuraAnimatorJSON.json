@@ -842,6 +842,51 @@
                     ]
                 },
                 {
+                    "StateName" : "Gura_QCBRollEXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_CAtkHeavy",
                     "Conditions" : 
                     [
@@ -1159,6 +1204,9 @@
                         },
                         {
                             "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -1171,6 +1219,9 @@
                         },
                         {
                             "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -1239,6 +1290,9 @@
                         },
                         {
                             "PropertyName" : "LightPress"
+                        },
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -1251,6 +1305,9 @@
                         },
                         {
                             "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -1418,6 +1475,51 @@
                     ]
                 },
                 {
+                    "StateName" : "Gura_QCBRollEXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_CAtkHeavy",
                     "Conditions" :
                     [
@@ -1489,6 +1591,51 @@
                         },
                         {
                             "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollEXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
                         }
                     ]
                 }
@@ -1762,11 +1909,31 @@
             ]
         },
         {
+            "StateName" : "Gura_QCBRollEXTrans",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_QCBRollEX",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollMed"
+                }
+            ]
+        },
+        {
             "StateName" : "Gura_StandingAttack",
             "Transitions" :
             [
                 {
-                    "StateName" : "Gura_QCBRollEX",
+                    "StateName" : "Gura_QCBRollEXTrans",
                     "Conditions" : 
                     [
                         {
@@ -1946,7 +2113,7 @@
                     ]  
                 },
                 {
-                    "StateName" : "Gura_CAtkLight"
+                    "StateName" : "Gura_CAtkMedium"
                 }
             ]
         },

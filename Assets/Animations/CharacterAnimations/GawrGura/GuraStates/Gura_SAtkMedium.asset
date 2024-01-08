@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9dd99338ca3b3f429b42fdf49541c64, type: 3}
   m_Name: Gura_SAtkMedium
   m_EditorClassIdentifier: 
+  ConsumeTriggersOnEnter: []
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: c1bdebfff762fb446b7842c62f91573c, type: 2}
     PropertyOffset: 
-    ExitTransitions: []
     AlternatingClipType: 0
+    ExitTransitions: []

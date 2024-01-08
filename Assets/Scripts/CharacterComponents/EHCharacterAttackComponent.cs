@@ -91,6 +91,8 @@ public class EHCharacterAttackComponent : EHAttackComponent
                 HitstunEffect.HitData = HitData;
                 HitstunEffect.WasBlocked = false;
                 HitstunEffect.HitStunType = EHCharacterDamageableComponent.EHitStunType.Grab;
+                OpponentCharacter.EffectManagerComponent.RemoveEffectByType(EEffectType.Knockback);
+                CachedCharacter.EffectManagerComponent.RemoveEffectByType(EEffectType.Knockback);
                 OpponentCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
             }
         }

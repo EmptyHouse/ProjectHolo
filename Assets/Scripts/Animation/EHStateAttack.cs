@@ -15,7 +15,7 @@ public class EHStateAttack : EHState
     public override void OnStateExit()
     {
         base.OnStateExit();
-        EHPlayableCharacter Character = (EHPlayableCharacter) StateMachine.GetAssociatedActor();
+        EHPlayableCharacter Character = (EHPlayableCharacter)StateMachine.GetAssociatedActor();
         Character.IsAttacking = false;
     }
 }

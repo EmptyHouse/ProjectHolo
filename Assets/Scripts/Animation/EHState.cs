@@ -241,7 +241,7 @@ public class EHState : ScriptableObject
     {
         foreach (var PropertyToConsume in ConsumeTriggersOnEnter)
         {
-            StateMachine.ResetTrigger(PropertyToConsume.PropertyId);
+            StateMachine.CancelBufferedInputByPropertyId(PropertyToConsume.PropertyId);
         }
         SetClipIndex(0);
         OnStateEnterDel?.Invoke();

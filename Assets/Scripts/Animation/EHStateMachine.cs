@@ -143,6 +143,18 @@ public class EHStateMachine : EHActorComponent, ITickable
         ResetTrigger(BufferedInputs[BufferIndex].PropertyId);
         BufferedInputs.RemoveAt(BufferIndex);
     }
+
+    public void CancelBufferedInputByPropertyId(int PropertyId)
+    {
+        for (int i = 0; i < BufferedInputs.Count; ++i)
+        {
+            if (BufferedInputs[i].PropertyId == PropertyId)
+            {
+                CancelBufferedInput(i);
+                return;
+            }
+        }
+    }
     
     private void EvaluateTransitionState()
     {
@@ -434,6 +446,7 @@ public class EHStateMachine : EHActorComponent, ITickable
     public void ResetTrigger(int PropertyId)
     {
         SetBool(PropertyId, false);
+        
     }
 
     public bool GetTrigger(int PropertyId)
@@ -454,6 +467,11 @@ public class EHStateMachine : EHActorComponent, ITickable
     public bool GetBool(int PropertyId)
     {
         return PropertyValues[PropertyId].BoolValue;
+    }
+
+    public bool GetBool(string PropertyId)
+    {
+        return GetBool(Animator.StringToHash(PropertyId));
     }
     #endregion anim properties
 }

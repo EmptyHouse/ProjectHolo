@@ -12,17 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9dd99338ca3b3f429b42fdf49541c64, type: 3}
   m_Name: Gura_AAtkSpecial
   m_EditorClassIdentifier: 
+  ConsumeTriggersOnEnter: []
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: 5c3382ec65410bc4da8f70a1c3b02b8a, type: 2}
     PropertyOffset: 
-    ExitTransitions: []
     AlternatingClipType: 0
+    ExitTransitions: []
   - Clips:
     - {fileID: 7400000, guid: 4ff1012d8d829354c845c1d926f57fd8, type: 2}
     - {fileID: 7400000, guid: 1a36b23f57d99f8479369a93dcf6a356, type: 2}
     - {fileID: 7400000, guid: ebeb6309c01cb5b41a4c4f112d3d1dd7, type: 2}
     PropertyOffset: VInput
+    AlternatingClipType: 2
     ExitTransitions:
     - StateName: 
       HasExitTime: 0
@@ -38,16 +40,15 @@ MonoBehaviour:
       - PropertyName: Special
         ConditionType: 0
         Value: 0
-    AlternatingClipType: 2
   - Clips:
     - {fileID: 7400000, guid: d0f844f5b15efeb4f904700d77318f07, type: 2}
     - {fileID: 7400000, guid: 8bc58449651381f409ec75a2ff234d84, type: 2}
     - {fileID: 7400000, guid: ed3cbb0b2ad0a494b84cac83e4596b69, type: 2}
     PropertyOffset: VInput
-    ExitTransitions: []
     AlternatingClipType: 2
+    ExitTransitions: []
   - Clips:
     - {fileID: 7400000, guid: 99686860a60ec8c4192ab38fdc88ccde, type: 2}
     PropertyOffset: 
-    ExitTransitions: []
     AlternatingClipType: 0
+    ExitTransitions: []

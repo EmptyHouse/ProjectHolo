@@ -156,7 +156,7 @@ MonoBehaviour:
         BlockedKnockback: {x: -2, y: 0}
         InAirKnockback: {x: -3, y: 5}
         HitStunFrames: 12
-        ShieldStunFrames: 0
+        ShieldStunFrames: 12
         HitFreezeFrames: 6
         AttackType: 0
         AttackHeight: 2
@@ -168,7 +168,7 @@ MonoBehaviour:
         BlockedKnockback: {x: 2, y: 0}
         InAirKnockback: {x: 2, y: 25}
         HitStunFrames: 25
-        ShieldStunFrames: 0
+        ShieldStunFrames: 12
         HitFreezeFrames: 12
         AttackType: 1
         AttackHeight: 0
