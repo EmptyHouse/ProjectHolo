@@ -74,9 +74,9 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 1055838662, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+      value: {fileID: 1290755926, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
     - time: 0.083333336
-      value: {fileID: 1055838662, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+      value: {fileID: 1290755926, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
     attribute: m_Sprite
     path: Sprite
     classID: 212
@@ -126,8 +126,8 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 1055838662, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
-    - {fileID: 1055838662, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+    - {fileID: 1290755926, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
+    - {fileID: 1290755926, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

@@ -247,6 +247,16 @@
             ]
         },
         {
+            "StateName" : "Ina_SDashF",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "StateName" : "Ina_SStandToCrouch",
             "Transitions" : 
             [
@@ -381,6 +391,138 @@
                 },
                 {
                     "StateName" : "Ina_SIdle"
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_StandingAttack",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SAtkLight"
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_Blocked",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_HitBlockedA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_HitBlockedC",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_HitBlockedS"
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_WasHit",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Ina_SGrabbedByGura",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitType",
+                            "ConditionType" : 0,
+                            "Value" : 3
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_Blocked",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitType",
+                            "ConditionType" : 0,
+                            "Value" : 2
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_HitKnockdownStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitType",
+                            "ConditionType" : 0,
+                            "Value" : 4
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_HitA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_HitA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VVelocity",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_HitS"
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_PushBlock",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_PushBlockA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_PushBlockC",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_PushBlockS"
                 }
             ]
         }

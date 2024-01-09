@@ -94,7 +94,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1081429555237270964}
   - component: {fileID: -3000044378801930686}
-  - component: {fileID: 2996741751136410459}
   - component: {fileID: 4202108759488638239}
   - component: {fileID: 1081429555237270967}
   - component: {fileID: 1081429555237270965}
@@ -106,6 +105,7 @@ GameObject:
   - component: {fileID: 4743376784283404892}
   - component: {fileID: -2851081811536674601}
   - component: {fileID: -8672676140507810302}
+  - component: {fileID: 2996741751136410459}
   - component: {fileID: 5275201716291962942}
   - component: {fileID: -5726565703396330737}
   m_Layer: 0
@@ -147,34 +147,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CharacterId: ina
---- !u!114 &2996741751136410459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1081429555237270971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 998f9e23d31575b4ca9c3723209f3f58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  StateMachineJson: {fileID: 4900000, guid: 3836777114405ad4aa0b6aaf1de3705d, type: 3}
-  AllValidStates:
-  - {fileID: 11400000, guid: bdc8e2cfb89e54d4b872f4a005254630, type: 2}
-  - {fileID: 11400000, guid: b7d9b0a65a07c49468068672021f7c1f, type: 2}
-  - {fileID: 11400000, guid: 3f225994d13567243ba03624e8ebfa70, type: 2}
-  - {fileID: 11400000, guid: 83b9fbb22c5c32d498789a0db7377606, type: 2}
-  - {fileID: 11400000, guid: 8ceb9cb0f56d4a049bcc452fa486be43, type: 2}
-  - {fileID: 11400000, guid: f90b4a98099a3d3488e2d337c5f7557b, type: 2}
-  - {fileID: 11400000, guid: 9678c69e8050ad243a1ce17232bb0766, type: 2}
-  - {fileID: 11400000, guid: 5e92ecddbd3ef484cba3e650ec6d1ce3, type: 2}
-  - {fileID: 11400000, guid: f81a06cbfdb5ffd4d91b11647b36cb96, type: 2}
-  - {fileID: 11400000, guid: fbb8bf4a7b2aa354fa7b9c5c122e432b, type: 2}
-  LoadAllValidAnimations: 0
-  DebugShowTransitions: 0
-  DebugShowState: 0
-  DebugShowTransitionEvents: 0
 --- !u!114 &4202108759488638239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,9 +176,9 @@ MonoBehaviour:
   AnimMovementState: 0
   AnimCanChangeDirections: 0
   AnimIgnoreMovementUpdate: 0
-  MaxWalkSpeed: 6.5
-  MaxBackWalkSpeed: 4.5
-  MaxDashSpeed: 14
+  MaxWalkSpeed: 5.5
+  MaxBackWalkSpeed: 4
+  MaxDashSpeed: 12
   MaxBackDashSpeed: 10
   MaxAirDashSpeed: 19
   MaxBackAirDashSpeed: 13
@@ -300,6 +272,7 @@ MonoBehaviour:
     AttackHeight: 0
   GrabPivot: {fileID: 8468358642713545597}
   AnimIsGrabbing: 0
+  PushBlockKnockback: {fileID: 0}
 --- !u!114 &4332122987340665365
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -366,6 +339,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SoundFXList: []
+--- !u!114 &2996741751136410459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081429555237270971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 998f9e23d31575b4ca9c3723209f3f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  StateMachineJson: {fileID: 4900000, guid: 3836777114405ad4aa0b6aaf1de3705d, type: 3}
+  AllValidStates:
+  - {fileID: 11400000, guid: 15e61ba179086a44087e32fe17a79dee, type: 2}
+  - {fileID: 11400000, guid: f37697e13856fc94babc3dd98b3c503b, type: 2}
+  - {fileID: 11400000, guid: 7ef5f55b7ca4e5e47aa3494d5a3c86bc, type: 2}
+  - {fileID: 11400000, guid: bdc8e2cfb89e54d4b872f4a005254630, type: 2}
+  - {fileID: 11400000, guid: b7d9b0a65a07c49468068672021f7c1f, type: 2}
+  - {fileID: 11400000, guid: 3f225994d13567243ba03624e8ebfa70, type: 2}
+  - {fileID: 11400000, guid: 83b9fbb22c5c32d498789a0db7377606, type: 2}
+  - {fileID: 11400000, guid: 8ceb9cb0f56d4a049bcc452fa486be43, type: 2}
+  - {fileID: 11400000, guid: 4d240d9f2fe27b0468fe9e8b6721ed52, type: 2}
+  - {fileID: 11400000, guid: b81e62242dedc4b4192b8733b8913191, type: 2}
+  - {fileID: 11400000, guid: b33d0b426619149499d4ff718f5a5bd6, type: 2}
+  - {fileID: 11400000, guid: 157c8611cb793104bb758602565c8b09, type: 2}
+  - {fileID: 11400000, guid: 051275009994d8642a4ebadd9faf5daf, type: 2}
+  - {fileID: 11400000, guid: 1d0fd3760219e71418679d7fab65eaa3, type: 2}
+  - {fileID: 11400000, guid: 23363b3542e911c45b6ed05beb5d43ca, type: 2}
+  - {fileID: 11400000, guid: e552411bfe5b7774fb58daa15b489174, type: 2}
+  - {fileID: 11400000, guid: b8624373c00051a4f8f24d6e3ac92374, type: 2}
+  - {fileID: 11400000, guid: 8c68cad9b8ec92d438b9d4edaffaa07d, type: 2}
+  - {fileID: 11400000, guid: 522adc526afcb514597b2a4694805370, type: 2}
+  - {fileID: 11400000, guid: 3810fdc1286d9904f8420f94df91fa34, type: 2}
+  - {fileID: 11400000, guid: 4e653156ea3c6ea40a524831926b10f3, type: 2}
+  - {fileID: 11400000, guid: e8c9f12f391d2b84eb303c52ec01b4a6, type: 2}
+  - {fileID: 11400000, guid: 55066db65ccdcdc47b2c1da6e703f3c1, type: 2}
+  - {fileID: 11400000, guid: f90b4a98099a3d3488e2d337c5f7557b, type: 2}
+  - {fileID: 11400000, guid: 9678c69e8050ad243a1ce17232bb0766, type: 2}
+  - {fileID: 11400000, guid: 5e92ecddbd3ef484cba3e650ec6d1ce3, type: 2}
+  - {fileID: 11400000, guid: f81a06cbfdb5ffd4d91b11647b36cb96, type: 2}
+  - {fileID: 11400000, guid: fbb8bf4a7b2aa354fa7b9c5c122e432b, type: 2}
+  LoadAllValidAnimations: 0
+  DebugShowTransitions: 0
+  DebugShowState: 0
+  DebugShowTransitionEvents: 0
 --- !u!95 &5275201716291962942
 Animator:
   serializedVersion: 5

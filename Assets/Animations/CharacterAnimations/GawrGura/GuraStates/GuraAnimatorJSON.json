@@ -2207,17 +2207,6 @@
                     ]
                 },
                 {
-                    "StateName" : "Gura_HitA",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "VVelocity",
-                            "ConditionType" : 2,
-                            "Value" : 0
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Gura_HitS"
                 }
             ]
