@@ -72,7 +72,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     if (CachedCharacterData != null)
                     {
                         Image_CharacterPortrait.sprite = CachedCharacterData.CharacterIcon;
-                        SetIsLocked(CachedCharacterData.IsLocked);
+                        SetIsLocked(CachedCharacterData.IsLocked && !EHGameInstance.Instance.IsGameModeTypeSelected(EGameModeType.Training));
                     }
 
                 }

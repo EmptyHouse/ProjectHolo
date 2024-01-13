@@ -309,6 +309,11 @@ public class EHGameInstance : MonoBehaviour
 
     public InputDevice GetPlayerInputDeviceByIndex(int PlayerIndex) =>
         PlayerIndex == 0 ? Player1InputDevice : Player2InputDevice;
+
+    public bool IsGameModeTypeSelected(EGameModeType GameModeType)
+    {
+        return GameConfig.GameModeType == GameModeType;
+    }
 }
 
 // The 

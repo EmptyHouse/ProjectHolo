@@ -89,6 +89,10 @@
             "PropertyType" : 3
         },
         {
+            "PropertyName" : "GrabId",
+            "PropertyType" : 2
+        },
+        {
             "PropertyName" : "Burst",
             "PropertyType" : 3
         },
@@ -141,11 +145,11 @@
         "Transitions" : 
         [
             {
-                "StateName" : "Ina_Burst",
+                "StateName" : "Ina_WasHit",
                 "Conditions" : 
                 [
                     {
-                        "PropertyName" : "AnyAttack"
+                        "PropertyName" : "WasHit"
                     }
                 ]
             }
@@ -177,6 +181,33 @@
                             "PropertyName" : "VInput",
                             "ConditionType" : 2,
                             "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_StandingAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -213,6 +244,46 @@
                     "HasExitTime" : true
                 },
                 {
+                    "StateName" : "Ina_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_StandingAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SStandToCrouch",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SWalkB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SJumpStart",
                     "Conditions" : 
                     [
@@ -220,6 +291,15 @@
                             "PropertyName" : "VInput",
                             "ConditionType" : 2,
                             "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 }
@@ -234,6 +314,35 @@
                     "HasExitTime" : true
                 },
                 {
+                    "StateName" : "Ina_SDashB",
+                    "Conditions"  :
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_StandingAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SStandToCrouch",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }  
+                    ]  
+                },
+                {
                     "StateName" : "Ina_SJumpStart",
                     "Conditions" : 
                     [
@@ -243,11 +352,41 @@
                             "Value" : 0
                         }
                     ]
+                },
+                {
+                    "StateName" : "Ina_SWalkF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
                 }
             ]
         },
         {
             "StateName" : "Ina_SDashF",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SDashB",
             "Transitions" : 
             [
                 {
@@ -309,6 +448,33 @@
                             "PropertyName" : "Jump"
                         }
                     ]
+                },
+                {
+                    "StateName" : "Ina_ADashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_ADashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AirAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
                 }
             ]
         },
@@ -318,6 +484,26 @@
             [
                 {
                     "StateName" : "Ina_AInAir",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_ADashF",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_ADashB",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
                     "HasExitTime" : true
                 }
             ]
@@ -335,6 +521,24 @@
                             "PropertyName" : "VInput",
                             "ConditionType" : 2,
                             "Value" : -1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CrouchAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CrouchAttack",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 }
@@ -362,8 +566,273 @@
             ]
         },
         {
+            "_comment" : "_________________________Standing Attack States__________________________",
+            "StateName" : "Ina_SAtkLight",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "_comment" :"_________________________Hit States_______________________",
             "StateName" : "Ina_Burst",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_HitS",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_HitA",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_HitKnockdown",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "VVelocity",
+                            "ConditionType" : 3,
+                            "Value" : 0.1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_HitTech",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_HitTech",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_HitKnockdownStart",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_HitKnockdown",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_HitKnockdown",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_HitKnockdownDead",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsDead",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_HitKnockdownDead"
+        },
+        {
+            "StateName" : "Ina_SWasGrabbed",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SGrabTech",
+                    "ExitClipIndex" : 0,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SGrabTech",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "GrabBreak",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_HitBlockedC",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_PushBlock",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_HitBlockedA",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_PushBlock",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_HitBlockedS",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_PushBlock",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_PushBlockA",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_PushBlockC",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_PushBlockS",
             "Transitions" : 
             [
                 {
@@ -396,6 +865,24 @@
         },
         {
             "StateName" : "Ina_StandingAttack",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SAtkLight"
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_AirAttack",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SAtkLight"
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_CrouchAttack",
             "Transitions" : 
             [
                 {
@@ -438,7 +925,7 @@
             "Transitions" :
             [
                 {
-                    "StateName" : "Ina_SGrabbedByGura",
+                    "StateName" : "Ina_SWasGrabbed",
                     "Conditions" : 
                     [
                         {

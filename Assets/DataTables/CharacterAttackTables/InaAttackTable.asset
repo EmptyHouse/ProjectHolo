@@ -12,5 +12,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fa85ccce2a8a7b48bfa0742f28b6e2d, type: 3}
   m_Name: InaAttackTable
   m_EditorClassIdentifier: 
-  Rows: []
-  HitConfirmFX: {fileID: 0}
+  Rows:
+  - Id: Ina_SAtkLight
+    AttackClip: {fileID: 7400000, guid: 9fd4dcd89fc666a4e923c2bd8471d754, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 3000
+        MeterToAdd: 0
+        Knockback: {x: 4, y: 0}
+        BlockedKnockback: {x: 3, y: 0}
+        InAirKnockback: {x: 4, y: 5}
+        HitStunFrames: 15
+        ShieldStunFrames: 15
+        HitFreezeFrames: 15
+        AttackType: 0
+        AttackHeight: 0
+  - Id: Ina_GrabTech
+    AttackClip: {fileID: 7400000, guid: 37ea5e87b8ccf18408b32f740f174b9a, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        MeterToAdd: 0
+        Knockback: {x: 10, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
+        InAirKnockback: {x: 0, y: 0}
+        HitStunFrames: 15
+        ShieldStunFrames: 0
+        HitFreezeFrames: 0
+        AttackType: 0
+        AttackHeight: 0
+  HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}

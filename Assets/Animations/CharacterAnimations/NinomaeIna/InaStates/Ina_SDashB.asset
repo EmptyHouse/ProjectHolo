@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter:
   - PropertyName: AnyAttack
-    PropertyId: 0
+    PropertyId: 1658826037
   - PropertyName: HeavyPress
-    PropertyId: 0
+    PropertyId: -1109371312
   - PropertyName: MediumPress
-    PropertyId: 0
+    PropertyId: -6093148
   ClipDataList:
   - Clips:
-    - {fileID: 7400000, guid: 2128e7edd7dfa6e4fa76cd2a8e35b3cd, type: 2}
+    - {fileID: 7400000, guid: 395bc24eefe789247a9b21592a387157, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []

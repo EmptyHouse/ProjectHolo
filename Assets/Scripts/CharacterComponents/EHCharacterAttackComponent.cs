@@ -5,7 +5,8 @@ using UnityEngine;
 public class EHCharacterAttackComponent : EHAttackComponent
 {
     private readonly int AnimHitConfirm = Animator.StringToHash("HitConfirm");
-
+    private readonly int Anim_GrabId = Animator.StringToHash("GrabId");
+    
     [Header("Grabbing")]
     [Tooltip("The pivot point where we will hold grabbed opponents")]
     public Transform GrabPivot;
@@ -82,6 +83,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
                     OpponentCharacter.MovementComponent.SetIsFacingLeft(
                         !CachedCharacter.MovementComponent.r_IsFacingLeft, true);
                 }
+                OpponentCharacter.CharacterAnimator.SetInteger(Anim_GrabId, (int)CachedCharacter.GetCharacterType());
                 CachedCharacter.CharacterAnimator.SetTrigger(AnimHitConfirm, 5);
                 CachedCharacter.ActorPhysics.Velocity = FVector2.Zero;
                 OpponentCharacter.ActorPhysics.Velocity = FVector2.Zero;

@@ -12,6 +12,12 @@ public struct FCharacterStatData
     public int Value;
 }
 
+public enum ECharacterType
+{
+    Gura = 0,
+    Ina = 1,
+}
+
 public class EHPlayableCharacter : EHActor, ITickable
 {
     public UnityAction<byte, int> OnStatChangedEvent;
@@ -36,6 +42,8 @@ public class EHPlayableCharacter : EHActor, ITickable
     [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
     [SerializeField]
     private string CharacterId;
+    [SerializeField] 
+    private ECharacterType CharacterType;
     public EHBaseController CharacterController { get; private set; }
     public EHBoxCollider2D BoxCollider2D { get; private set; }
     public EHCharacterAttackComponent AttackComponent { get; private set; }
@@ -185,6 +193,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     public void SetMaxHealth(int Value) => SetCharacterStatInt((byte) ECharacterStats.MaxHealth, Value);
     public int GetStamina() => r_CharacterStats[(int) ECharacterStats.Stamina].Value;
     public void SetStamina(int Value) => SetCharacterStatInt((byte) ECharacterStats.Stamina, Value);
+    public ECharacterType GetCharacterType() => CharacterType;
 
     public void ResetPlayerCharacter()
     {

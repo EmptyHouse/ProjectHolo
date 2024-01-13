@@ -402,13 +402,21 @@ public class EHLocalGameMode : EHBaseGameMode
     }
 }
 
+public enum EGameModeType
+{
+    None,
+    Local,
+    Training,
+    Networked,
+}
+
 /// <summary>
 /// Game config should contain all the information about the match the player is going to enter
 /// </summary>
 [System.Serializable]
 public class EHMatchConfig
 {
-    public string GameModeType = "local";
+    public EGameModeType GameModeType = EGameModeType.None;
     // Id for the background world that will be loaded in
     public string WorldId;
     // Number of rounds for a player to win

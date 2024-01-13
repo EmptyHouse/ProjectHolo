@@ -30,18 +30,18 @@ public class EHMainMenuScene : EHBaseScene
     public void OnLocalGamePressed()
     {
         AssociatedHUD.PushScene("ControllerSelect");
-        EHGameInstance.Instance.GameConfig.GameModeType = "local";
+        EHGameInstance.Instance.GameConfig.GameModeType = EGameModeType.Local;
     }
 
     public void OnTrainingGamePressed()
     {
         AssociatedHUD.PushScene("ControllerSelect");
-        EHGameInstance.Instance.GameConfig.GameModeType = "training";
+        EHGameInstance.Instance.GameConfig.GameModeType = EGameModeType.Training;
     }
     public void OnNetworkedGamePressed()
     {
         AssociatedHUD.PushScene("Multiplayer");
-        EHGameInstance.Instance.GameConfig.GameModeType = "networked";
+        EHGameInstance.Instance.GameConfig.GameModeType = EGameModeType.Networked;
     }
 
     public void OnSettingsPressed()

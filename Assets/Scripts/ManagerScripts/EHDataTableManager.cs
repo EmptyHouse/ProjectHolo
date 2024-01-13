@@ -47,11 +47,22 @@ public class EHDataTableManager : EHBaseGameManager
 
     public EHGameModeTable GetGameModeDataTable() => GameModeTable;
 
-    public EHGameModeDataRow GetGameModeSceneFromId(string GameModeId) => GameModeTable.FindRow(GameModeId);
+    public EHGameModeDataRow GetGameModeSceneFromId(EGameModeType GameModeType) => GameModeTable.FindRow(GetRowIdFromGameModeType(GameModeType));
 
     public EHGameUserSettingsTable GetGameUserSettingsTable() => UserSettingTable;
 
     public EHGameUserSettingRow GetUserSettingByRow(string UserSettingId) => UserSettingTable.FindRow(UserSettingId);
 
     public EHInputBindingTable GetInputBindingTable() => InputBindingTable;
+
+    private string GetRowIdFromGameModeType(EGameModeType GameModeType)
+    {
+        switch (GameModeType)
+        {
+            case EGameModeType.Local: return "local";
+            case EGameModeType.Training: return "training";
+            case EGameModeType.Networked: return "networked";
+            default: return null;
+        }
+    }
 }

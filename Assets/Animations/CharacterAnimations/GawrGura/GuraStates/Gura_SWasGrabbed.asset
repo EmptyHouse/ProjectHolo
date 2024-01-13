@@ -10,16 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
-  m_Name: Gura_SGrabbedByGura
+  m_Name: Gura_SWasGrabbed
   m_EditorClassIdentifier: 
+  ConsumeTriggersOnEnter: []
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: fde983de82ac59d4f82c7ad6b6896660, type: 2}
-    PropertyOffset: 
-    AlternatingClipType: 0
+    PropertyOffset: GrabId
+    AlternatingClipType: 2
     ExitTransitions: []
   - Clips:
     - {fileID: 7400000, guid: fa4a47bd323eb234690ce7356aca6a87, type: 2}
-    PropertyOffset: 
-    AlternatingClipType: 0
+    PropertyOffset: GrabId
+    AlternatingClipType: 2
     ExitTransitions: []

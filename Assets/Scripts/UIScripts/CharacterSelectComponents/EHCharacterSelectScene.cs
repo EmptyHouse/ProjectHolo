@@ -188,7 +188,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 switch (SelectionState.PlayerSelectionState)
                 {
                     case EPlayerSelectionState.NotSelected:
-                        if (CharacterData.IsLocked)
+                        if (CharacterData.IsLocked && !EHGameInstance.Instance.IsGameModeTypeSelected(EGameModeType.Training))
                         {
                             AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Error);
                         }

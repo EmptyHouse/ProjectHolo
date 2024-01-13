@@ -15,7 +15,7 @@ MonoBehaviour:
   ConsumeTriggersOnEnter: []
   ClipDataList:
   - Clips:
-    - {fileID: 7400000, guid: 71abfcde66ac0ae4b87d2cf0ce85055f, type: 2}
+    - {fileID: 7400000, guid: 37ea5e87b8ccf18408b32f740f174b9a, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []

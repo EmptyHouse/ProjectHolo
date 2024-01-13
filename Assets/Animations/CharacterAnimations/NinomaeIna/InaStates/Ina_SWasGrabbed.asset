@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
+  m_Name: Ina_SWasGrabbed
+  m_EditorClassIdentifier: 
+  ConsumeTriggersOnEnter: []
+  ClipDataList:
+  - Clips:
+    - {fileID: 7400000, guid: e74bb49ba2f3c864e96dd4f7f9d49f95, type: 2}
+    PropertyOffset: GrabId
+    AlternatingClipType: 2
+    ExitTransitions: []
+  - Clips:
+    - {fileID: 7400000, guid: 29e28fead971e3048bed080b3276d4a6, type: 2}
+    PropertyOffset: GrabId
+    AlternatingClipType: 2
+    ExitTransitions: []

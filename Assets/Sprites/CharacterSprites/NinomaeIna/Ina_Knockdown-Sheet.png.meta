@@ -227,6 +227,69 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Ina_Knockdown-Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 96
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e134d7658e6b4d43b148de75da90a15
+      internalID: -53421373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ina_Knockdown-Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 96
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46d6080ff3bf2fc4285b93f40d9c718b
+      internalID: -984142823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ina_Knockdown-Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 96
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 266f31df1f6e8244ea45fc98b2b47508
+      internalID: -1185034618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -243,6 +306,9 @@ TextureImporter:
       Ina_Knockdown-Sheet_2: -603366157
       Ina_Knockdown-Sheet_3: 1865922612
       Ina_Knockdown-Sheet_4: -1204063698
+      Ina_Knockdown-Sheet_5: -53421373
+      Ina_Knockdown-Sheet_6: -984142823
+      Ina_Knockdown-Sheet_7: -1185034618
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

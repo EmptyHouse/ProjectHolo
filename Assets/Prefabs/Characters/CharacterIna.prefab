@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1081429554301860643}
   - component: {fileID: 1081429554301860668}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -108,7 +108,7 @@ GameObject:
   - component: {fileID: 2996741751136410459}
   - component: {fileID: 5275201716291962942}
   - component: {fileID: -5726565703396330737}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CharacterIna
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -147,6 +147,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CharacterId: ina
+  CharacterType: 1
 --- !u!114 &4202108759488638239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,8 +181,8 @@ MonoBehaviour:
   MaxBackWalkSpeed: 4
   MaxDashSpeed: 12
   MaxBackDashSpeed: 10
-  MaxAirDashSpeed: 19
-  MaxBackAirDashSpeed: 13
+  MaxAirDashSpeed: 13
+  MaxBackAirDashSpeed: 11
   MaxAirDashes: 1
   JumpHeight: 4.75
   JumpApexTime: 0.33333334
@@ -373,6 +374,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8c68cad9b8ec92d438b9d4edaffaa07d, type: 2}
   - {fileID: 11400000, guid: 522adc526afcb514597b2a4694805370, type: 2}
   - {fileID: 11400000, guid: 3810fdc1286d9904f8420f94df91fa34, type: 2}
+  - {fileID: 11400000, guid: d34a8144891263c4da051a1a6fef7c38, type: 2}
   - {fileID: 11400000, guid: 4e653156ea3c6ea40a524831926b10f3, type: 2}
   - {fileID: 11400000, guid: e8c9f12f391d2b84eb303c52ec01b4a6, type: 2}
   - {fileID: 11400000, guid: 55066db65ccdcdc47b2c1da6e703f3c1, type: 2}
@@ -381,6 +383,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5e92ecddbd3ef484cba3e650ec6d1ce3, type: 2}
   - {fileID: 11400000, guid: f81a06cbfdb5ffd4d91b11647b36cb96, type: 2}
   - {fileID: 11400000, guid: fbb8bf4a7b2aa354fa7b9c5c122e432b, type: 2}
+  - {fileID: 11400000, guid: 216f8c661bf1fac42a78641fd4d58de8, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
@@ -511,7 +514,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 939207657054617559}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hitboxes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -546,7 +549,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8299384938527123725}
   - component: {fileID: 1736715099629680760}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hurtbox3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -598,7 +601,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5612913655984112559}
   - component: {fileID: 3533106180409824842}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hitbox2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -650,7 +653,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8286689834081970316}
   - component: {fileID: 8085856633487120179}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hurtbox2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -702,7 +705,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8476018474480507208}
   - component: {fileID: 5623199016408512249}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AltSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -785,7 +788,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5707820341459408511}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hurtboxes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -819,7 +822,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8468358642713545597}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GrabPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -850,7 +853,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6353844427402936127}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CharacterContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -885,7 +888,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3566031101834040172}
   - component: {fileID: 8365990638523879182}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hitbox3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -937,7 +940,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4832768264675051834}
   - component: {fileID: 1156911381029862126}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hitbox1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -989,7 +992,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8402051961233707337}
   - component: {fileID: 6514076392577423927}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hurtbox1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1086,6 +1089,10 @@ PrefabInstance:
     - target: {fileID: 4474113943305808892, guid: 52bc0b0d9de83b940ab0caead5a325af, type: 3}
       propertyPath: m_Name
       value: CharacterShadow
+      objectReference: {fileID: 0}
+    - target: {fileID: 4474113943305808892, guid: 52bc0b0d9de83b940ab0caead5a325af, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

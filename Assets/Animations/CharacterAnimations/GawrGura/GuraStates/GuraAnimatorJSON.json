@@ -89,6 +89,10 @@
             "PropertyType" : 3
         },
         {
+            "PropertyName" : "GrabId",
+            "PropertyType" : 2
+        },
+        {
             "PropertyName" : "Burst",
             "PropertyType" : 3
         },
@@ -1747,7 +1751,7 @@
             ]
         },
         {
-            "StateName" : "Gura_SGrabbedByGura",
+            "StateName" : "Gura_SWasGrabbed",
             "Transitions" : 
             [
                 {
@@ -2153,7 +2157,7 @@
             "Transitions" :
             [
                 {
-                    "StateName" : "Gura_SGrabbedByGura",
+                    "StateName" : "Gura_SWasGrabbed",
                     "Conditions" : 
                     [
                         {
