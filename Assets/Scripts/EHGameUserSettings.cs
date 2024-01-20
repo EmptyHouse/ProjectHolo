@@ -15,16 +15,31 @@ public enum ESettingType
     Bool,
 }
 
+
 [Serializable]
 public class EHSettingsSave
 {
+    public const int SettingsVersion = 3;
+
     public bool IsFullScreen { get; set; }
-    public int MasterVolume { get; set; }
+    public int MasterVolume { get; set; } // Added Version 3
+    public int SoundFXVolume { get; set; } // Added Version 3
+    public int MusicVolume { get; set; }
     public string Resolution { get; set; }
     public ELocalizedLanguage Language { get; set; }
     public Dictionary<string, string> Player1GamepadBindings { get; set; }
     public Dictionary<string, string> Player2GamepadBindings { get; set; }
     public EHTrainingSettingsSave TrainingSettingsSave { get; set; }
+    public int SavedSettingsVersion { get; set; }
+
+    public void ValidateSavedGameUserSettings()
+    {
+        if (SavedSettingsVersion < 3)
+        {
+            MusicVolume = 10;
+            SoundFXVolume = 10;
+        }
+    }
 }
 
 [Serializable]
@@ -48,7 +63,9 @@ public class EHGameUserSettings : ScriptableObject
     
     private const string GameUserSettingsFileName = "GameUserSettings.dat";
     public const string FullScreenKey = "IsFullScreen";
-    public const string MasterVolumeKey = "MasterVolume";
+    private const string MasterVolumeKey = "MasterVolume";
+    private const string MusicVolumeKey = "MusicVolume";
+    private const string SoundFxKey = "SoundFxVolume";
 
     private EHSettingsSave CurrentSettings;
     [SerializeField]
@@ -61,6 +78,7 @@ public class EHGameUserSettings : ScriptableObject
     {
         try
         {
+            CurrentSettings.SavedSettingsVersion = EHSettingsSave.SettingsVersion;
             BinaryFormatter formatter = new BinaryFormatter();
             string path = Path.Join(Application.persistentDataPath, GameUserSettingsFileName);
             FileStream stream = new FileStream(path, FileMode.Create);
@@ -107,6 +125,7 @@ public class EHGameUserSettings : ScriptableObject
         {
             CurrentSettings.TrainingSettingsSave = new EHTrainingSettingsSave();
         }
+        CurrentSettings.ValidateSavedGameUserSettings();
         InitializeGameUserSettings();
     }
 
@@ -118,6 +137,8 @@ public class EHGameUserSettings : ScriptableObject
         {
             IsFullScreen = true,
             MasterVolume = 10,
+            MusicVolume = 10,
+            SoundFXVolume = 10,
             Player1GamepadBindings = new Dictionary<string, string>(),
             Player2GamepadBindings = new Dictionary<string, string>()
         };
@@ -138,7 +159,6 @@ public class EHGameUserSettings : ScriptableObject
     #endregion
     
     #region setter functions
-
     public void SetPlayerGamepadInputBindings(Dictionary<string, string> ReboundInputs, int PlayerIndex)
     {
         if (PlayerIndex == 0)
@@ -167,6 +187,9 @@ public class EHGameUserSettings : ScriptableObject
     private void InitializeGameUserSettings()
     {
         SetMasterVolume(CurrentSettings.MasterVolume);
+        SetMusicVolume(CurrentSettings.MusicVolume);
+        SetSoundFXVolume(CurrentSettings.SoundFXVolume);
+        
         SetFullScreen(CurrentSettings.IsFullScreen);
         SetResolutionByString(CurrentSettings.Resolution);
         SetLanguage(CurrentSettings.Language);
@@ -183,13 +206,54 @@ public class EHGameUserSettings : ScriptableObject
         }
         else
         {
-            float Volume = Mathf.Log10(((float)AudioVal) / 10f) * 40f;
+            float Volume = SettingsVolumeToSoundMixerVolume(AudioVal);
             SoundMixer.SetFloat(MasterVolumeKey, Volume);
         }
     }
 
     public int GetMasterVolume() => CurrentSettings.MasterVolume;
 
+    public void SetMusicVolume(int Value)
+    {
+        Value = Mathf.Clamp(Value, 0, 10);
+        CurrentSettings.MusicVolume = Value;
+        int AudioVal = CurrentSettings.MusicVolume;
+        if (AudioVal == 0)
+        {
+            SoundMixer.SetFloat(MusicVolumeKey, MutedVolume);
+        }
+        else
+        {
+            float Volume = SettingsVolumeToSoundMixerVolume(AudioVal);
+            SoundMixer.SetFloat(MusicVolumeKey, Volume);
+        }
+    }
+
+    public int GetMusicVolume() => CurrentSettings.MusicVolume;
+
+    public void SetSoundFXVolume(int Value)
+    {
+        Value = Mathf.Clamp(Value, 0, 10);
+        CurrentSettings.SoundFXVolume = Value;
+        int AudioVal = CurrentSettings.SoundFXVolume;
+        if (AudioVal == 0)
+        {
+            SoundMixer.SetFloat(SoundFxKey, MutedVolume);
+        }
+        else
+        {
+            float Volume = SettingsVolumeToSoundMixerVolume(AudioVal);
+            SoundMixer.SetFloat(SoundFxKey, Volume);
+        }
+    }
+
+    public int GetSoundFXVolume() => CurrentSettings.SoundFXVolume;
+    
+    private float SettingsVolumeToSoundMixerVolume(int SettingsVolume)
+    {
+        return Mathf.Log10(((float)SettingsVolume) / 10f) * 40f;
+    }
+    
     public void SetFullScreen(bool Value)
     {
         if (Application.platform == RuntimePlatform.WebGLPlayer)

@@ -15,7 +15,7 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 8013122076699712600}
-  m_UserColorIndex: 0
+  m_UserColorIndex: 3
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
@@ -37,10 +37,15 @@ AudioMixerController:
   m_ExposedParameters:
   - guid: 0c6648d7b4abf364f8dc4b63edccd874
     name: MasterVolume
+  - guid: bc3cf4f14b6404b428c027c205b0ab50
+    name: MusicVolume
+  - guid: 03f195913fd5e50459d94b3d3a0822aa
+    name: SoundFxVolume
   m_AudioMixerGroupViews:
   - guids:
     - 180b8539f333dda439c5341186a2b6a0
     - cc9d43c7d8c92014a8c5b983b1b13e91
+    - 5c8330b7e85b23243bb12111b882c0b9
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -54,13 +59,14 @@ AudioMixerGroupController:
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: 180b8539f333dda439c5341186a2b6a0
   m_Children:
+  - {fileID: 7173332421396621791}
   - {fileID: -6334164376489000424}
   m_Volume: 0c6648d7b4abf364f8dc4b63edccd874
   m_Pitch: 18cee8df2e1b6e04dbffdce929ce4275
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: 24400004}
-  m_UserColorIndex: 0
+  m_UserColorIndex: 8
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
@@ -89,6 +95,39 @@ AudioMixerSnapshotController:
   m_SnapshotID: b89dc9f6a36d5214cb5d3c972433a97b
   m_FloatValues: {}
   m_TransitionOverrides: {}
+--- !u!244 &5363672948029494704
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 82b06b61282365943af8186024940789
+  m_EffectName: Attenuation
+  m_MixLevel: 31611116543a052429c733db481d9f0a
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &7173332421396621791
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Music
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 5c8330b7e85b23243bb12111b882c0b9
+  m_Children: []
+  m_Volume: bc3cf4f14b6404b428c027c205b0ab50
+  m_Pitch: b59b443d3d9a18241898c98827ae4628
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 5363672948029494704}
+  m_UserColorIndex: 6
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!244 &8013122076699712600
 AudioMixerEffectController:
   m_ObjectHideFlags: 3

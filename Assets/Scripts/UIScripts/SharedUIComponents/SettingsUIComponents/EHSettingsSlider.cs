@@ -8,6 +8,8 @@ public class EHSettingsSlider : EHSelectableSettingsUI
     private enum ESettingsValue
     {
         MasterVolume,
+        MusicVolume,
+        SoundFXVolume,
     }
 
     [SerializeField] 
@@ -59,7 +61,11 @@ public class EHSettingsSlider : EHSelectableSettingsUI
         switch (SettingType)
         {
             case ESettingsValue.MasterVolume:
-                return UserSettings.GetMasterVolume();  
+                return UserSettings.GetMasterVolume();
+            case ESettingsValue.MusicVolume:
+                return UserSettings.GetMusicVolume();
+            case ESettingsValue.SoundFXVolume:
+                return UserSettings.GetSoundFXVolume();
         }
         return 0;
     }
@@ -71,6 +77,12 @@ public class EHSettingsSlider : EHSelectableSettingsUI
         {
             case ESettingsValue.MasterVolume:
                 UserSettings.SetMasterVolume(CachedValue);
+                return;
+            case ESettingsValue.MusicVolume:
+                UserSettings.SetMusicVolume(CachedValue);
+                return;
+            case ESettingsValue.SoundFXVolume:
+                UserSettings.SetSoundFXVolume(CachedValue);
                 return;
         }
     }

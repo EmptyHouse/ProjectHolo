@@ -153,6 +153,14 @@
             "Value": "volume utama"
         },
         {
+            "Key": "Sett_MusVol",
+            "Value": "Music Vol"
+        },
+        {
+            "Key": "Sett_SndFXVol",
+            "Value": "SoundFX Vol"
+        },
+        {
             "Key": "Sett_Rsltion",
             "Value": "Memutuskan"
         },
@@ -206,7 +214,7 @@
         },
         {
             "Key": "Trn_AftrHitStn",
-            "Value": "After Hit Stun"
+            "Value": "Bot Wakeup"
         },
         {
             "Key": "Trn_Stnd",
@@ -223,6 +231,14 @@
         {
             "Key": "Trn_Nne",
             "Value": "None"
+        },
+        {
+            "Key": "Trn_BlckAftrHit",
+            "Value": "Block After Hit"
+        },
+        {
+            "Key": "Trn_BlckFrst",
+            "Value": "Block First"
         },
         {
             "Key": "Trn_BlckAll",

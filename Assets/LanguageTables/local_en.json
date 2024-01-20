@@ -153,6 +153,14 @@
             "Value": "Master Vol"
         },
         {
+            "Key": "Sett_MusVol",
+            "Value": "Music Vol"
+        },
+        {
+            "Key": "Sett_SndFXVol",
+            "Value": "SoundFx Vol"
+        },
+        {
             "Key": "Sett_Rsltion",
             "Value": "Resolution"
         },
@@ -206,7 +214,7 @@
         },
         {
             "Key": "Trn_AftrHitStn",
-            "Value": "Bot Awake"
+            "Value": "Bot Wakeup"
         },
         {
             "Key": "Trn_Stnd",
@@ -225,6 +233,14 @@
             "Value": "None"
         },
         {
+            "Key": "Trn_BlckAftrHit",
+            "Value": "Block After Hit"
+        },
+        {
+            "Key": "Trn_BlckFrst",
+            "Value": "Block First"
+        },
+        {
             "Key": "Trn_BlckAll",
             "Value": "Block All"
         },
@@ -238,11 +254,11 @@
         },
         {
             "Key": "Trn_ShwInpt",
-            "Value": "Show User Input"
+            "Value": "Training Input"
         },
         {
             "Key": "Trn_ShwHstry",
-            "Value": "Show Input History"
+            "Value": "Input History"
         },
         {
             "Key": "Trn_TimeScale",

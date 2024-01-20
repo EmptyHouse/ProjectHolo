@@ -37,6 +37,8 @@ Paus_Quit	Quit	离开	離れる	meninggalkan
 Sett_Title	Settings	设置	設定	mempersiapkan
 Sett_FllScrn	Full Screen	全屏	全画面表示	layar penuh
 Sett_MstrVol	Master Vol	主音量	マスターボリューム	volume utama
+Sett_MusVol	Music Vol	Music Vol	Music Vol	Music Vol
+Sett_SndFXVol	SoundFX Vol	SoundFX Vol	SoundFX Vol	SoundFX Vol
 Sett_Rsltion	Resolution	解析度	決定	Memutuskan
 Sett_Lang	Lagnuage	语言	言語	bahasa
 Sett_Confirm	Apply Changes	保存变更	変更を適用する	Menerapkan perubahan
@@ -50,11 +52,13 @@ Trn_Title	Training Settings	Training Settings	Training Settings	Training Setting
 Trn_Hitbox	Show Hitboxes	Show Hitboxes	Show Hitboxes	Show Hitboxes
 Trn_BotStance	Bot Stance	Bot Stance	Bot Stance	Bot Stance
 Trn_BotBlock	Bot Block	Bot Block	Bot Block	Bot Block
-Trn_AftrHitStn	After Hit Stun	After Hit Stun	After Hit Stun	After Hit Stun
+Trn_AftrHitStn	Bot Wakeup	Bot Wakeup	Bot Wakeup	Bot Wakeup
 Trn_Stnd	Standing	Standing	Standing	Standing
 Trn_Jmp	Jumping	Jumping	Jumping	Jumping
 Trn_Crch	Crouching	Crouching	Crouching	Crouching
 Trn_Nne	None	None	None	None
+Trn_BlckAftrHit	Block After Hit	Block After Hit	Block After Hit	Block After Hit
+Trn_BlckFrst	Block First	Block First	Block First	Block First
 Trn_BlckAll	Block All	Block All	Block All	Block All
 Trn_Atk	Attack	Attack	Attack	Attack
 Trn_Grab	Grab	Grab	Grab	Grab

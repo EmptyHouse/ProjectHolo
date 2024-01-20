@@ -17,8 +17,9 @@ public class EHLobbyHUD : EHBaseHUD
         InputSystem.onDeviceChange += OnPlayerInputDeviceAdded;
     }
 
-    protected void OnDestroy()
+    protected override void OnDestroy()
     {
+        base.OnDestroy();
         InputSystem.onDeviceChange -= OnPlayerInputDeviceAdded;
     }
     

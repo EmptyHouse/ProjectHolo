@@ -212,7 +212,7 @@ MonoBehaviour:
   AnimLayer: 0
   ColliderSize:
     X: 1
-    Y: 3.6
+    Y: 3.4
   ColliderPosition:
     X: 0
     Y: 0
@@ -339,7 +339,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9f6f185da8dc0f44b98e8a715b04590, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SoundFXList: []
+  SoundFXList:
+  - {fileID: 11400000, guid: 3115c8ae2f994164b8935ad523bafbda, type: 2}
+  - {fileID: 11400000, guid: c49999b1a854b4b47b441930b302f075, type: 2}
+  - {fileID: 11400000, guid: 479a1f32f5c7d86468a43f4897367bb1, type: 2}
+  - {fileID: 11400000, guid: f35a65a3be65d444ba0553ad9b3960fa, type: 2}
+  - {fileID: 11400000, guid: 50a2bd8f4ea278b49ac9e34f2d4b4775, type: 2}
+  - {fileID: 11400000, guid: db8d1912770902d4087164efe70bd53e, type: 2}
+  - {fileID: 11400000, guid: 18d39d6a133561a4e8d67dbd6e447938, type: 2}
+  - {fileID: 11400000, guid: 39f7494a75e5de94089768717c6cfd7b, type: 2}
+  - {fileID: 11400000, guid: 595989e75d8faeb458479107f3f1c441, type: 2}
+  - {fileID: 11400000, guid: ae713f8ef3a8a5d479a7dad19e8fe557, type: 2}
+  - {fileID: 11400000, guid: bc0f5581f5b6f214e8b53b688defbeb8, type: 2}
+  - {fileID: 11400000, guid: 7cb27311310c6fa48896247a0f8e3c42, type: 2}
+  - {fileID: 11400000, guid: f494b4ea94cdaef4bb8084cf30f955b5, type: 2}
+  - {fileID: 11400000, guid: 8874cc783517f1e46a9cb7c523f1ee58, type: 2}
+  - {fileID: 11400000, guid: 97e894732afc94746a82209ac9aa7978, type: 2}
 --- !u!114 &2996741751136410459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -418,7 +433,7 @@ AudioSource:
   m_GameObject: {fileID: 1081429555237270971}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -6334164376489000424, guid: 9ffe8a0a82640294e868d9c098a3cd1f, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1

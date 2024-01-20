@@ -153,6 +153,14 @@
             "Value": "\u30de\u30b9\u30bf\u30fc\u30dc\u30ea\u30e5\u30fc\u30e0"
         },
         {
+            "Key": "Sett_MusVol",
+            "Value": "Music Vol"
+        },
+        {
+            "Key": "Sett_SndFXVol",
+            "Value": "SoundFX Vol"
+        },
+        {
             "Key": "Sett_Rsltion",
             "Value": "\u6c7a\u5b9a"
         },
@@ -206,7 +214,7 @@
         },
         {
             "Key": "Trn_AftrHitStn",
-            "Value": "After Hit Stun"
+            "Value": "Bot Wakeup"
         },
         {
             "Key": "Trn_Stnd",
@@ -223,6 +231,14 @@
         {
             "Key": "Trn_Nne",
             "Value": "None"
+        },
+        {
+            "Key": "Trn_BlckAftrHit",
+            "Value": "Block After Hit"
+        },
+        {
+            "Key": "Trn_BlckFrst",
+            "Value": "Block First"
         },
         {
             "Key": "Trn_BlckAll",

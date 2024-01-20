@@ -81,7 +81,7 @@ public class EHBaseHUD : MonoBehaviour
         AudioComponent = GetComponent<EHAudioComponent>();
     }
 
-    protected void OnDestroy()
+    protected virtual void OnDestroy()
     {
         UninitializeAllPlayerDevices();
     }
