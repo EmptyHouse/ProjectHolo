@@ -18,8 +18,9 @@ public class EHNetworkedLobbyScene : EHBaseScene
         base.Awake();
     }
 
-    protected void Start()
+    protected override void Start()
     {
+        base.Start();
         TestOutLobbyButtonSpawning();
     }
 

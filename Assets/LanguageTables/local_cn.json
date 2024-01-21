@@ -21,6 +21,10 @@
             "Value": "\u9000\u51fa\u6e38\u620f"
         },
         {
+            "Key": "Lby_Crdts",
+            "Value": "Credits"
+        },
+        {
             "Key": "Des_Local",
             "Value": "\u4e0e\u73a9\u5bb6\u6216 CPU \u8fdb\u884c 1v1 \u6bd4\u8d5b"
         },
@@ -158,7 +162,7 @@
         },
         {
             "Key": "Sett_SndFXVol",
-            "Value": "SoundFX Vol"
+            "Value": "SoundFx Vol"
         },
         {
             "Key": "Sett_Rsltion",

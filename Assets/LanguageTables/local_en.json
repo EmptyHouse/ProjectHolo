@@ -21,6 +21,10 @@
             "Value": "Exit"
         },
         {
+            "Key": "Lby_Crdts",
+            "Value": "Credits"
+        },
+        {
             "Key": "Des_Local",
             "Value": "Play 1v1 Against A Player or CPU"
         },

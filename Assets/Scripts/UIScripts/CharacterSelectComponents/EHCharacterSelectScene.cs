@@ -72,8 +72,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
             }
         }
 
-        protected void Start()
+        protected override void Start()
         {
+            base.Start();
             GetComponentInParent<Canvas>().worldCamera = Camera.main;
             CharacterInfoCanvas.transform.SetParent(null);
             CharacterInfoCanvas.renderMode = RenderMode.ScreenSpaceOverlay;

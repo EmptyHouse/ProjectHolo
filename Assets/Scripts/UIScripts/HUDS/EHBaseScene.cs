@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -27,8 +28,13 @@ public class EHBaseScene : MonoBehaviour
         {
             AssociatedHUD = EHGameInstance.Instance.GameHUD;
         }
+    }
+
+    protected virtual void Start()
+    {
         DeselectAllElements();
     }
+
     #endregion monobehaviour methods
 
     public void SetAssociatedHUD(EHBaseHUD AssociatedHUD)

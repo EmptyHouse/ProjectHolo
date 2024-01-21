@@ -21,6 +21,10 @@
             "Value": "Keluar"
         },
         {
+            "Key": "Lby_Crdts",
+            "Value": "Credits"
+        },
+        {
             "Key": "Des_Local",
             "Value": "Bermain melawan teman"
         },
@@ -158,7 +162,7 @@
         },
         {
             "Key": "Sett_SndFXVol",
-            "Value": "SoundFX Vol"
+            "Value": "SoundFx Vol"
         },
         {
             "Key": "Sett_Rsltion",

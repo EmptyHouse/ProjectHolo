@@ -4,6 +4,7 @@ Lby_Local	Versus	对决	対決	Melawan
 Lby_Training	Training	训练	練習する	Pelatihan
 Lby_Settings	Settings	配置	設定	Pengaturan
 Lby_Exit	Exit	退出游戏	やめる	Keluar
+Lby_Crdts	Credits	Credits	Credits	Credits
 Des_Local	Play 1v1 Against A Player or CPU	与玩家或 CPU 进行 1v1 比赛	友達と対戦する	Bermain melawan teman
 Des_Training	Practice combos with no time limit!	练习连击，没有时间限制	コンボを練習、時間制限なし	Berlatih kombo tanpa batas waktu
 Des_Settings	Toggle various game settings	切换各种游戏设置	さまざまなゲーム設定を切り替えます	Pengaturan untuk mengganti berbagai peraturan permainan
@@ -38,7 +39,7 @@ Sett_Title	Settings	设置	設定	mempersiapkan
 Sett_FllScrn	Full Screen	全屏	全画面表示	layar penuh
 Sett_MstrVol	Master Vol	主音量	マスターボリューム	volume utama
 Sett_MusVol	Music Vol	Music Vol	Music Vol	Music Vol
-Sett_SndFXVol	SoundFX Vol	SoundFX Vol	SoundFX Vol	SoundFX Vol
+Sett_SndFXVol	SoundFx Vol	SoundFx Vol	SoundFx Vol	SoundFx Vol
 Sett_Rsltion	Resolution	解析度	決定	Memutuskan
 Sett_Lang	Lagnuage	语言	言語	bahasa
 Sett_Confirm	Apply Changes	保存变更	変更を適用する	Menerapkan perubahan
