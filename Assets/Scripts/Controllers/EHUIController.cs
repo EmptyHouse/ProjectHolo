@@ -29,6 +29,7 @@ public class EHUIController : MonoBehaviour
         Cancel,
         Confirm,
         Rebind,
+        Credits,
         ResetDefaults,
         Size,
     }
@@ -82,6 +83,10 @@ public class EHUIController : MonoBehaviour
         InputAction ResetDefaults = AssociatedPlayerInput.actions[ResetDefaultsActionName];
         ResetDefaults.started += OnResetDefaultsAction;
         ResetDefaults.canceled += OnResetDefaultsAction;
+
+        InputAction CreditsAction = AssociatedPlayerInput.actions["Credits"];
+        CreditsAction.started += OnCreditsButtonPresed;
+        CreditsAction.canceled += OnCreditsButtonPresed;
 
         JoystickAction = AssociatedPlayerInput.actions[MoveActionName];
         enabled = true;
@@ -192,6 +197,18 @@ public class EHUIController : MonoBehaviour
         else
         {
             OnButtonReleasedEvent?.Invoke(EUIButtonInput.ResetDefaults, Index);
+        }
+    }
+
+    private void OnCreditsButtonPresed(CallbackContext Context)
+    {
+        if (Context.ReadValueAsButton())
+        {
+            OnButtonPressedEvent?.Invoke(EUIButtonInput.Credits, Index);
+        }
+        else
+        {
+            OnButtonReleasedEvent?.Invoke(EUIButtonInput.Credits, Index);
         }
     }
     #endregion button inputs

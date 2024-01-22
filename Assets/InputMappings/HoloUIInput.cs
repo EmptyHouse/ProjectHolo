@@ -80,6 +80,15 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Credits"",
+                    ""type"": ""Button"",
+                    ""id"": ""0c39a6c5-797f-423c-9e21-e95d8dd97c05"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -313,6 +322,28 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
                     ""action"": ""ResetDefaults"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""018aeaad-4a26-4f79-a51e-1517e8c4e2de"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Credits"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""165d456f-4f39-418a-bc41-cbf18b398d0f"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Credits"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -333,6 +364,7 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
         m_UI_Confirm = m_UI.FindAction("Confirm", throwIfNotFound: true);
         m_UI_Rebind = m_UI.FindAction("Rebind", throwIfNotFound: true);
         m_UI_ResetDefaults = m_UI.FindAction("ResetDefaults", throwIfNotFound: true);
+        m_UI_Credits = m_UI.FindAction("Credits", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -400,6 +432,7 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_UI_Confirm;
     private readonly InputAction m_UI_Rebind;
     private readonly InputAction m_UI_ResetDefaults;
+    private readonly InputAction m_UI_Credits;
     public struct UIActions
     {
         private @HoloUIInput m_Wrapper;
@@ -410,6 +443,7 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
         public InputAction @Confirm => m_Wrapper.m_UI_Confirm;
         public InputAction @Rebind => m_Wrapper.m_UI_Rebind;
         public InputAction @ResetDefaults => m_Wrapper.m_UI_ResetDefaults;
+        public InputAction @Credits => m_Wrapper.m_UI_Credits;
         public InputActionMap Get() { return m_Wrapper.m_UI; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -437,6 +471,9 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
             @ResetDefaults.started += instance.OnResetDefaults;
             @ResetDefaults.performed += instance.OnResetDefaults;
             @ResetDefaults.canceled += instance.OnResetDefaults;
+            @Credits.started += instance.OnCredits;
+            @Credits.performed += instance.OnCredits;
+            @Credits.canceled += instance.OnCredits;
         }
 
         private void UnregisterCallbacks(IUIActions instance)
@@ -459,6 +496,9 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
             @ResetDefaults.started -= instance.OnResetDefaults;
             @ResetDefaults.performed -= instance.OnResetDefaults;
             @ResetDefaults.canceled -= instance.OnResetDefaults;
+            @Credits.started -= instance.OnCredits;
+            @Credits.performed -= instance.OnCredits;
+            @Credits.canceled -= instance.OnCredits;
         }
 
         public void RemoveCallbacks(IUIActions instance)
@@ -493,5 +533,6 @@ public partial class @HoloUIInput: IInputActionCollection2, IDisposable
         void OnConfirm(InputAction.CallbackContext context);
         void OnRebind(InputAction.CallbackContext context);
         void OnResetDefaults(InputAction.CallbackContext context);
+        void OnCredits(InputAction.CallbackContext context);
     }
 }

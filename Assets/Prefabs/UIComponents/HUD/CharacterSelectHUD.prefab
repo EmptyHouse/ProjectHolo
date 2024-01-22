@@ -1978,6 +1978,10 @@ PrefabInstance:
       propertyPath: DefaultPlayerIndex
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3891572893707393514, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 4211977734166840311, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_Pivot.x
       value: 1
@@ -2066,6 +2070,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4392450743277622562, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 4577659043374725894, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
@@ -2108,7 +2116,7 @@ PrefabInstance:
       objectReference: {fileID: 3362507643942319063}
     - target: {fileID: 7957137791192387265, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_LocalScale.x
-      value: -1
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7983638384573557434, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_Name
@@ -2280,10 +2288,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 809843573}
     m_Modifications:
-    - target: {fileID: 2692014113428755542, guid: 41c664e882bc94c44a21c00abf0b6361, type: 3}
-      propertyPath: m_Color.a
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7861563076675433918, guid: 41c664e882bc94c44a21c00abf0b6361, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

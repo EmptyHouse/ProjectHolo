@@ -72,11 +72,16 @@ public class EHMainMenuScene : EHBaseScene
     public override void OnBackButtonPressed(bool IsDown, int Index)
     {
         base.OnBackButtonPressed(IsDown, Index);
-        
         if (IsDown)
         {
             EHGameInstance.Instance.LoadLevel(OnBackScene);
         }
+    }
+
+    public override void OnCreditsButtonPressed(bool IsDown, int Index)
+    {
+        base.OnCreditsButtonPressed(IsDown, Index);
+        AssociatedHUD.PushScene("Credits");
     }
 
     public override void OnDirectionalInput(FVector2Int InputDirection, int Index)

@@ -14,6 +14,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
     {
         [SerializeField] 
         private EHLocalizedTextComponent CharacterName;
+
+        [SerializeField] private TMP_Text ReadyText;
         private EHCharacterPreview PreviewCharacter;
         [SerializeField] 
         private EHCharacterPortrait CharacterPortraitGroup;
@@ -22,9 +24,12 @@ namespace EmptyHouseGames.ProjectHolo.UI
         [SerializeField] 
         private EHUIControllerBindingScreen PlayerRebindScreen;
         private bool IsActive = true;
+        private EHCharacterData CachedCharacterData;
+        private int CachedColorPalette;
 
         public void UpdateFromCharacterData(EHCharacterData CharacterData)
         {
+            CachedCharacterData = CharacterData;
             SetPreviewActive(CharacterData != null);
             if (CharacterData == null)
             {
@@ -32,7 +37,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             }
             CharacterName.SetText(CharacterData.CharacterName);
             CharacterPortraitGroup.UpdateFromCharacterData(CharacterData);
-            PreviewCharacter?.UpdateCharacterPreview(CharacterData.Id);
+            //PreviewCharacter?.UpdateCharacterPreview(CharacterData.Id);
         }
 
         private void SetPreviewActive(bool IsActive)
@@ -49,7 +54,11 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
             this.IsActive = IsActive;
             CharacterPortraitGroup.gameObject.SetActive(IsActive);
-            PreviewCharacter.gameObject.SetActive(IsActive);
+            if (!IsActive)
+            {
+                PreviewCharacter.gameObject.SetActive(false);
+                ReadyText.gameObject.SetActive(false);
+            }
             gameObject.SetActive(IsActive);
             CharacterName.gameObject.SetActive(IsActive);
         }
@@ -58,6 +67,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         {
             CharacterColorSelect.UpdateColorSelection(ColorSelection);
             PreviewCharacter.SetCharacterColorPalette(ColorSelection);
+            CachedColorPalette = ColorSelection;
         }
 
         private void OnCharacterSelectionConfirmed()
@@ -83,12 +93,22 @@ namespace EmptyHouseGames.ProjectHolo.UI
             {
                 case EHCharacterSelectScene.EPlayerSelectionState.Confirmed:
                     OnCharacterSelectionConfirmed();
+                    CharacterPortraitGroup.gameObject.SetActive(false);
+                    PreviewCharacter.gameObject.SetActive(true);
+                    ReadyText.gameObject.SetActive(true);
                     break;
                 case EHCharacterSelectScene.EPlayerSelectionState.ColorSelection:
-                    //OnCharacterSelectionCancelled();
+                    CharacterPortraitGroup.gameObject.SetActive(false);
+                    PreviewCharacter.gameObject.SetActive(true);
+                    PreviewCharacter.UpdateCharacterPreview(CachedCharacterData.Id);
+                    UpdateCharacterColorSelection(CachedColorPalette);
+                    ReadyText.gameObject.SetActive(false);
                     break;
                 case EHCharacterSelectScene.EPlayerSelectionState.NotSelected:
+                    CharacterPortraitGroup.gameObject.SetActive(true && IsActive);
+                    PreviewCharacter.gameObject.SetActive(false);
                     OnCharacterSelectionCancelled();
+                    ReadyText.gameObject.SetActive(false);
                     break;
             }
         }

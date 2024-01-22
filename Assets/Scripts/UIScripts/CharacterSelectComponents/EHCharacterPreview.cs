@@ -16,7 +16,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private int playerIndex = 0;
         [SerializeField]
         private string DefaultId;
-        
         private string CurrentCharacterId;
 
         #region monobehaviour methods
@@ -28,7 +27,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
         private void Start()
         {
-            UpdateCharacterPreview(DefaultId);
+            //UpdateCharacterPreview(DefaultId);
         }
 
         #endregion monobehaivour methods
@@ -43,14 +42,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
             }
             
             CurrentCharacterId = CharacterId;
-            PreviewAnimator.Play(CharacterId + IdleTag);
+            PreviewAnimator?.Play(CharacterId + IdleTag);
         }
-
-        public void UpdateCharacterWasSelected(bool WasSelected)
-        {
-            PreviewAnimator.Play(CurrentCharacterId + (WasSelected ? SelectedTag : IdleTag));
-        }
-
+        
         public void SetCharacterColorPalette(int Index)
         {
             EHCharacterData CharacterData =
@@ -61,7 +55,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 return;
             }
             
-            CharacterPalette.AssignColorPalette(CharacterData.Id, Index);
+            CharacterPalette?.AssignColorPalette(CharacterData.Id, Index);
         }
     }
 }

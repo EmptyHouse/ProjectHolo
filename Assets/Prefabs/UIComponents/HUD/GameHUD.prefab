@@ -1490,6 +1490,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3868470437352951393, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5548795818844790833, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
       propertyPath: m_IsActive
       value: 0

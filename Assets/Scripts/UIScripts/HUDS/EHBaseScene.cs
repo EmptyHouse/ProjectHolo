@@ -32,7 +32,7 @@ public class EHBaseScene : MonoBehaviour
 
     protected virtual void Start()
     {
-        DeselectAllElements();
+        //DeselectAllElements();
     }
 
     #endregion monobehaviour methods
@@ -109,13 +109,13 @@ public class EHBaseScene : MonoBehaviour
         }
     }
     
-    public virtual void OnBackButtonPressed(bool IsDown, int Index)
-    {
-    }
+    public virtual void OnBackButtonPressed(bool IsDown, int Index) { }
 
-    public virtual void OnConfirmButtonPressed(bool IsDown, int Index)
-    {
-    }
+    public virtual void OnConfirmButtonPressed(bool IsDown, int Index) { }
+
+    public virtual void OnRebindButtonPressed(bool IsDown, int Index) { }
+    
+    public virtual void OnCreditsButtonPressed(bool isDown, int Index) { } 
 
     public virtual void OnDirectionalInput(FVector2Int InputDirection, int Index)
     {

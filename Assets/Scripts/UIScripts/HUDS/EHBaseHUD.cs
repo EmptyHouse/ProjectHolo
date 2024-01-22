@@ -102,6 +102,12 @@ public class EHBaseHUD : MonoBehaviour
                 OnConfirmButtonDel?.Invoke();
                 ActiveScene?.OnConfirmButtonPressed(true, Index);
                 break;
+            case EHUIController.EUIButtonInput.Rebind:
+                ActiveScene?.OnRebindButtonPressed(true, Index);
+                break;
+            case EHUIController.EUIButtonInput.Credits:
+                ActiveScene?.OnCreditsButtonPressed(true, Index);
+                break;
         }
     }
 

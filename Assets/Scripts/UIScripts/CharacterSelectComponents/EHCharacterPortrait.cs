@@ -37,7 +37,7 @@ public class EHCharacterPortrait : MonoBehaviour
 
     public void ConfirmCharacterSelection()
     {
-        CharacterPortraitAnimator.Play(Anim_OnConfirmCharacter);
+        //CharacterPortraitAnimator.Play(Anim_OnConfirmCharacter);
     }
 
     public void CancelCharacterSelection()

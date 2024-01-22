@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -166,8 +167,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
             EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
             CharacterInfoList[PlayerIndex].UpdateFromCharacterData(CharacterData);
             CurrentIcon?.OnCharacterSelectPlayerIndex(PlayerIndex);
-            byte ColorIndex = GetNextAvailableColorSelectionIndex(PlayerIndex, 0);
-            SetColorSelection(PlayerIndex, ColorIndex);
         }
 
         protected void ConfirmCharacterSelect(int PlayerIndex)
@@ -189,6 +188,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 switch (SelectionState.PlayerSelectionState)
                 {
                     case EPlayerSelectionState.NotSelected:
+                        CurrentCharacterSelection[PlayerIndex].ColorIndex = 0;
+                        byte ColorIndex = GetNextAvailableColorSelectionIndex(PlayerIndex, 0);
+                        SetColorSelection(PlayerIndex, ColorIndex);
                         if (CharacterData.IsLocked && !EHGameInstance.Instance.IsGameModeTypeSelected(EGameModeType.Training))
                         {
                             AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Error);
@@ -358,7 +360,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             int UpdatedIndex = EHMath.Mod(SelectionState.ColorIndex + InputOffset, CharacterData.ColorPalettes.Count);
             InputOffset = InputOffset >= 0 ? 1 : -1;
             if (OpponentSelectState.CharacterIndex == SelectionState.CharacterIndex && 
-                OpponentSelectState.ColorIndex == UpdatedIndex)
+                OpponentSelectState.ColorIndex == UpdatedIndex && OpponentSelectState.PlayerSelectionState != EPlayerSelectionState.NotSelected)
             {
                 UpdatedIndex = EHMath.Mod(UpdatedIndex + InputOffset, CharacterData.ColorPalettes.Count);
             }
@@ -399,7 +401,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 SetPlayerSelectionState(i, EPlayerSelectionState.NotSelected, true);
             }
             SetCharacterSelectionState(ECharacterSelectState.Selecting);
-            InitializeControllers();
+            StartCoroutine(DelayEventOneFrame(InitializeControllers));
         }
         #endregion override methods
 
@@ -479,6 +481,12 @@ namespace EmptyHouseGames.ProjectHolo.UI
             SetPlayerSelectionState(PlayerIndex, EPlayerSelectionState.NotSelected);
             CharacterInfoList[PlayerIndex].GetControllerRebindScreen().OnRebindScreenClosed -=
                 OnControllerRebindScreenClosed;
+        }
+
+        private IEnumerator DelayEventOneFrame(UnityAction Action)
+        {
+            yield return null;
+            Action.Invoke();
         }
     }
 }
