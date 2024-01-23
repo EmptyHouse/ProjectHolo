@@ -127,7 +127,6 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         }
         KnockbackEffect.KnockbackVelocity = new FVector2(KnockbackSign * KnockbackVel.x, KnockbackVel.y);
         KnockbackEffect.SetDurationFrames(HitStunFrames);
-        AssociatedActor.ActorPhysics.Velocity = KnockbackVel;
         
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitFreeze);
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);

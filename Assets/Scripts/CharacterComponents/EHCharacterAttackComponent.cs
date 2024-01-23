@@ -37,14 +37,14 @@ public class EHCharacterAttackComponent : EHAttackComponent
         EHPlayableCharacter OtherCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent.GetAssociatedActor();
         
         // If the opponent is along a wall knockback will also be applied to our character
-        if (OtherCharacter && OtherCharacter.BoxCollider2D.r_WallCollisionState != EWallCollision.None && !CachedCharacter.MovementComponent.r_IsInAir)
-        {
-            EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
-            KnockbackEffect.KnockbackVelocity = new FVector2(Mathf.Sign(-GetActorLocalScale().X) * CharacterHitData.Knockback.x, 
-                CachedCharacter.ActorPhysics.Velocity.Y);
-            KnockbackEffect.SetDurationFrames(CharacterHitData.HitStunFrames + CharacterHitData.HitFreezeFrames);
-            CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
-        }
+        // if (OtherCharacter && OtherCharacter.BoxCollider2D.r_WallCollisionState != EWallCollision.None && !CachedCharacter.MovementComponent.r_IsInAir)
+        // {
+        //     EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
+        //     KnockbackEffect.KnockbackVelocity = new FVector2(Mathf.Sign(-GetActorLocalScale().X) * CharacterHitData.Knockback.x, 
+        //         CachedCharacter.ActorPhysics.Velocity.Y);
+        //     KnockbackEffect.SetDurationFrames(CharacterHitData.HitStunFrames + CharacterHitData.HitFreezeFrames);
+        //     CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
+        // }
         // apply hitstun
 
 

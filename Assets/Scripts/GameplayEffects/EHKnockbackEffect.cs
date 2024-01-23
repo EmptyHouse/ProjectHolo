@@ -2,11 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Physics;
 
 [CreateAssetMenu(fileName = "KnockbackEffect", menuName = "GameplayEffects/StandardEffects/Knockback", order = 1)]
 public class EHKnockbackEffect : EHEffect
 {
     public FVector2 KnockbackVelocity;
+    private EHPlayableCharacter TargetCharacterForKnockback;
     
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
     {
@@ -19,30 +21,37 @@ public class EHKnockbackEffect : EHEffect
     {
         base.OnBeginEffect();
         EHPlayableCharacter Actor = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
-        Actor.ActorPhysics.Velocity = KnockbackVelocity;
-        Actor.MovementComponent.AnimIgnoreMovementUpdate = true;
+        TargetCharacterForKnockback = Actor;
+        if (Actor.BoxCollider2D.r_WallCollisionState != EWallCollision.None)
+        {
+            Actor.ActorPhysics.Velocity = KnockbackVelocity;
+            EHBaseController OpponentController = Actor.CharacterController.GetOpponentController();
+            EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
+            TargetCharacterForKnockback = OpponentCharacter;
+            KnockbackVelocity.X = -KnockbackVelocity.X;
+            KnockbackVelocity.Y = TargetCharacterForKnockback.ActorPhysics.Velocity.Y;
+        }
+        TargetCharacterForKnockback.ActorPhysics.Velocity = KnockbackVelocity;
+        TargetCharacterForKnockback.MovementComponent.AnimIgnoreMovementUpdate = true;
     }
 
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        EHPlayableCharacter Actor = (EHPlayableCharacter) EffectManagerComponent.GetAssociatedActor();
-        Actor.MovementComponent.AnimIgnoreMovementUpdate = false;
+        TargetCharacterForKnockback.ActorPhysics.Velocity -= new FVector2(KnockbackVelocity.X, 0);
+        TargetCharacterForKnockback.MovementComponent.AnimIgnoreMovementUpdate = false;
     }
     
     public override void TickEffect()
     {
         base.TickEffect();
-        EHPlayableCharacter Actor = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
-        EHBaseController OpponentController = Actor.CharacterController.GetOpponentController();
-        EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
-        if (Actor.MovementComponent.r_IsInAir || OpponentCharacter.MovementComponent.r_IsInAir)
+        if (TargetCharacterForKnockback.MovementComponent.r_IsInAir)
         {
             readyToRemove = true;
             return;
         }
-        FVector2 UpdatedVelocity = Actor.ActorPhysics.Velocity;
+        FVector2 UpdatedVelocity = TargetCharacterForKnockback.ActorPhysics.Velocity;
         UpdatedVelocity.X = KnockbackVelocity.X;
-        Actor.ActorPhysics.Velocity = UpdatedVelocity;
+        TargetCharacterForKnockback.ActorPhysics.Velocity = UpdatedVelocity;
     }
 }
