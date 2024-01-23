@@ -76,6 +76,21 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         {
             base.TakeDamage(AttackSource, HitData);
         }
+        else
+        {
+            // Apply chip damage
+            if (Health < MaxHealth)
+            {
+                int NewDamage = (int)(HitData.Damage * 0.05f);
+                if (Health - NewDamage <= 0)
+                {
+                    NewDamage = Health - 1;
+                }
+
+                HitData.Damage = NewDamage;
+                base.TakeDamage(AttackSource, HitData);
+            }
+        }
         
         // Incrementing Both Player's meters
         CachedCharacter.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.BlockedHit : EMeterType.WasHit);
