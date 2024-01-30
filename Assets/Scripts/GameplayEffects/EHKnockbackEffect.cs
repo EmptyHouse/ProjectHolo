@@ -39,7 +39,6 @@ public class EHKnockbackEffect : EHEffect
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        // TargetCharacterForKnockback.ActorPhysics.Velocity -= new FVector2(KnockbackVelocity.X, 0);
         TargetCharacterForKnockback.MovementComponent.AnimIgnoreMovementUpdate = false;
     }
     
