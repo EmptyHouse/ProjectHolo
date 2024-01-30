@@ -35,12 +35,42 @@ MonoBehaviour:
       HitData:
         Damage: 0
         MeterToAdd: 0
+        Knockback: {x: 0, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
+        InAirKnockback: {x: 0, y: 0}
+        HitStunFrames: 0
+        ShieldStunFrames: 0
+        HitFreezeFrames: 0
+        AttackType: 0
+        AttackHeight: 0
+  - Id: Ina_GrabStart
+    AttackClip: {fileID: 7400000, guid: 301a05e58db20164b91497f995fa7a8d, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        MeterToAdd: 0
         Knockback: {x: 10, y: 0}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 15
         ShieldStunFrames: 0
         HitFreezeFrames: 0
+        AttackType: 2
+        AttackHeight: 0
+  - Id: Ina_GrabSuccess
+    AttackClip: {fileID: 7400000, guid: f4d0df5bd05238647968fd4ecbbd7c55, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        MeterToAdd: 0
+        Knockback: {x: 3, y: 32}
+        BlockedKnockback: {x: 0, y: 0}
+        InAirKnockback: {x: 0, y: 0}
+        HitStunFrames: 60
+        ShieldStunFrames: 0
+        HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0
   HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}

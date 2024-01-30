@@ -392,6 +392,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d34a8144891263c4da051a1a6fef7c38, type: 2}
   - {fileID: 11400000, guid: 4e653156ea3c6ea40a524831926b10f3, type: 2}
   - {fileID: 11400000, guid: e8c9f12f391d2b84eb303c52ec01b4a6, type: 2}
+  - {fileID: 11400000, guid: 6f541d7f4fe6dc34e91c89353c4da7f8, type: 2}
+  - {fileID: 11400000, guid: 562b03dfc1161d6488e1ac3f06a3e93e, type: 2}
+  - {fileID: 11400000, guid: 0dc853e0bb52a1a4cb092d0ffbc03299, type: 2}
   - {fileID: 11400000, guid: 55066db65ccdcdc47b2c1da6e703f3c1, type: 2}
   - {fileID: 11400000, guid: f90b4a98099a3d3488e2d337c5f7557b, type: 2}
   - {fileID: 11400000, guid: 9678c69e8050ad243a1ce17232bb0766, type: 2}
@@ -853,7 +856,7 @@ Transform:
   m_GameObject: {fileID: 8242427360477495380}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.35, y: 0, z: 0}
+  m_LocalPosition: {x: 1.2, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

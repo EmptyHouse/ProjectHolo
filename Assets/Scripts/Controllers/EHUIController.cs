@@ -112,6 +112,10 @@ public class EHUIController : MonoBehaviour
         RebindAction.started -= OnRebindAction;
         RebindAction.canceled -= OnRebindAction;
         
+        InputAction CreditsAction = AssociatedPlayerInput.actions["Credits"];
+        CreditsAction.started -= OnCreditsButtonPresed;
+        CreditsAction.canceled -= OnCreditsButtonPresed;
+        
         JoystickAction = null;
         enabled = false;
 

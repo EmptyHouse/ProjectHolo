@@ -128,9 +128,9 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         KnockbackEffect.KnockbackVelocity = new FVector2(KnockbackSign * KnockbackVel.x, KnockbackVel.y);
         KnockbackEffect.SetDurationFrames(HitStunFrames);
         
+        CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitFreeze);
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
-        CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         return WasBlocking;
     }
 

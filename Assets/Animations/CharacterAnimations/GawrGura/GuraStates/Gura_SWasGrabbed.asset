@@ -21,6 +21,7 @@ MonoBehaviour:
     ExitTransitions: []
   - Clips:
     - {fileID: 7400000, guid: fa4a47bd323eb234690ce7356aca6a87, type: 2}
+    - {fileID: 7400000, guid: a51b94b59130e62489d440d924afb325, type: 2}
     PropertyOffset: GrabId
     AlternatingClipType: 2
     ExitTransitions: []

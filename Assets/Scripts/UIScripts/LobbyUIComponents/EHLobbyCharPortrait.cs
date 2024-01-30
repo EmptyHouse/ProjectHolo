@@ -22,6 +22,8 @@ public class EHLobbyCharPortrait : MonoBehaviour
     private IEnumerator BobCharacterPortrait()
     {
         bool IsTalking = false;
+        yield return null;
+        Anim.SetBool(Anim_PortraitTalking, IsTalking);
         while (true)
         {
             float RandomTime = Random.Range(1, 5);

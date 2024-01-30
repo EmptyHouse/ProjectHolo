@@ -577,6 +577,45 @@
             ]
         },
         {
+            "StateName" : "Ina_SGrabStart",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SGrabSuccess",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SGrabMiss",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SGrabMiss",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SGrabSuccess",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "_comment" :"_________________________Hit States_______________________",
             "StateName" : "Ina_Burst",
             "Transitions" : 
@@ -867,6 +906,15 @@
             "StateName" : "Ina_StandingAttack",
             "Transitions" : 
             [
+                {
+                    "StateName" : "Ina_SGrabStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Ina_SAtkLight"
                 }

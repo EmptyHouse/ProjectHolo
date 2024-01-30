@@ -21,10 +21,22 @@ public class EHUIOverlay : MonoBehaviour
     private readonly int Anim_EndMatch = Animator.StringToHash("EndMatch_Overlay");
     
     private Animator anim;
+    [SerializeField]
+    private EHMatchIntroCharFrame[] CharFrames;
 
     private void Awake()
     {
         anim = GetComponent<Animator>();
+    }
+
+    public void InitializeGameConfig(EHMatchConfig Config)
+    {
+        int i = 0;
+        foreach (var PlayerConfig in Config.PlayerConfigs)
+        {
+            CharFrames[i].SetCharacterData(PlayerConfig.CharacterId);
+            ++i;
+        }
     }
 
     public void OnMatchStateChanged(EHGameState.EMatchState MatchState)

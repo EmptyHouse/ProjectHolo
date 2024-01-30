@@ -38,6 +38,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private Canvas CharacterInfoCanvas;
         [SerializeField] 
         private SceneField OnBackLevelToLoad;
+        [SerializeField]
+        private TMP_Text TitleText;
 
         [SerializeField] 
         private List<EHUIController> PlayerControllers;
@@ -402,6 +404,13 @@ namespace EmptyHouseGames.ProjectHolo.UI
             }
             SetCharacterSelectionState(ECharacterSelectState.Selecting);
             StartCoroutine(DelayEventOneFrame(InitializeControllers));
+            TitleText.gameObject.SetActive(true);
+        }
+        
+        public override void OnHideScene()
+        {
+            base.OnHideScene();
+            TitleText.gameObject.SetActive(false);
         }
         #endregion override methods
 

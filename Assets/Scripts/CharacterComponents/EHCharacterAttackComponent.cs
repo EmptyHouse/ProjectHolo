@@ -77,7 +77,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
             if (!OpponentCharacter.MovementComponent.r_IsInAir)
             {
                 int HorizontalInput = CachedCharacter.CharacterController.GetHorizontalAxis();
-                if (HorizontalInput != 0)
+                if (HorizontalInput != 0 && CachedCharacter.BoxCollider2D.r_WallCollisionState == EWallCollision.None)
                 {
                     CachedCharacter.MovementComponent.SetIsFacingLeft(HorizontalInput < 0, true);
                     OpponentCharacter.MovementComponent.SetIsFacingLeft(

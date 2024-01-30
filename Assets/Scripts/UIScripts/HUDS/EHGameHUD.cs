@@ -24,6 +24,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             }
 
             UIOverlay.transform.SetParent(null);
+            UIOverlay.InitializeGameConfig(gameConfig);
             OnMatchStateChanged(EHGameInstance.Instance.GameState.CurrentMatchState);
             EHGameInstance.Instance.GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
         }

@@ -22,9 +22,9 @@ MonoBehaviour:
     IsLocked: 0
     CharacterToLoad: {fileID: 4362557794629517122, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: b0cf75156eaac1c47972db1b3a57b912, type: 2}
-    CharacterIcon: {fileID: 2117633697, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
-    CharacterSelectImage: {fileID: -270160264, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
-    MatchIntroPortrait: {fileID: 844543195, guid: 9d34b08c0234c7b45a157889abfc71b8, type: 3}
+    CharacterIcon: {fileID: -1694487213, guid: e2d39f9090552aa4ca19229039ae6068, type: 3}
+    CharacterSelectImage: {fileID: -843764409, guid: e2d39f9090552aa4ca19229039ae6068, type: 3}
+    MatchIntroPortrait: {fileID: 1574237671, guid: e2d39f9090552aa4ca19229039ae6068, type: 3}
     ColorPalettes:
     - {fileID: 2800000, guid: 167363c9e0ef47d4e93777ac65ae856d, type: 3}
     - {fileID: 2800000, guid: 62969dcffae8a174aa2ba6a836049058, type: 3}
@@ -41,9 +41,9 @@ MonoBehaviour:
     IsLocked: 1
     CharacterToLoad: {fileID: -3000044378801930686, guid: cb340aebd4cd8da44a40a32c54d099b1, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: a2a0a83f1858e694fab28744fbaa0883, type: 2}
-    CharacterIcon: {fileID: 2116075170, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
-    CharacterSelectImage: {fileID: -1019778523, guid: e51b1b4677a7ea740a94ab6817e46820, type: 3}
-    MatchIntroPortrait: {fileID: 0}
+    CharacterIcon: {fileID: -259692392, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
+    CharacterSelectImage: {fileID: -571530390, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
+    MatchIntroPortrait: {fileID: 1250229587, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
     ColorPalettes:
     - {fileID: 2800000, guid: eb17ee188ba4df24abcecd834619aa3d, type: 3}
     - {fileID: 2800000, guid: 59678b18ac6d6a9439a439ed1aae3596, type: 3}

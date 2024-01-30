@@ -48,4 +48,9 @@ public class EHCharacterPortrait : MonoBehaviour
             CharacterPortraitAnimator.Update(0);
         }
     }
+    
+    public void SetPortraitOpacity(float Alpha)
+    {
+        CharacterPortaitImage.color = new Color(1, 1, 1, Alpha);
+    }
 }

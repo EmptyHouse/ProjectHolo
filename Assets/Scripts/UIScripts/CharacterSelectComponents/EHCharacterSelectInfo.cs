@@ -14,7 +14,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
     {
         [SerializeField] 
         private EHLocalizedTextComponent CharacterName;
-
         [SerializeField] private TMP_Text ReadyText;
         private EHCharacterPreview PreviewCharacter;
         [SerializeField] 
@@ -92,20 +91,23 @@ namespace EmptyHouseGames.ProjectHolo.UI
             switch (PlayerSelectionState)
             {
                 case EHCharacterSelectScene.EPlayerSelectionState.Confirmed:
-                    OnCharacterSelectionConfirmed();
-                    CharacterPortraitGroup.gameObject.SetActive(false);
+                    OnCharacterSelectionConfirmed(); 
+                    CharacterPortraitGroup.gameObject.SetActive(true);
+                    CharacterPortraitGroup.SetPortraitOpacity(.5f);
                     PreviewCharacter.gameObject.SetActive(true);
                     ReadyText.gameObject.SetActive(true);
                     break;
                 case EHCharacterSelectScene.EPlayerSelectionState.ColorSelection:
-                    CharacterPortraitGroup.gameObject.SetActive(false);
+                    CharacterPortraitGroup.gameObject.SetActive(true);
+                    CharacterPortraitGroup.SetPortraitOpacity(.5f);
                     PreviewCharacter.gameObject.SetActive(true);
                     PreviewCharacter.UpdateCharacterPreview(CachedCharacterData.Id);
                     UpdateCharacterColorSelection(CachedColorPalette);
                     ReadyText.gameObject.SetActive(false);
                     break;
                 case EHCharacterSelectScene.EPlayerSelectionState.NotSelected:
-                    CharacterPortraitGroup.gameObject.SetActive(true && IsActive);
+                    CharacterPortraitGroup.SetPortraitOpacity(1.0f);
+                    CharacterPortraitGroup.gameObject.SetActive(IsActive);
                     PreviewCharacter.gameObject.SetActive(false);
                     OnCharacterSelectionCancelled();
                     ReadyText.gameObject.SetActive(false);

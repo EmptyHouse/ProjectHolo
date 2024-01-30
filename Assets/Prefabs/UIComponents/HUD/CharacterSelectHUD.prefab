@@ -32,6 +32,7 @@ RectTransform:
   m_Children:
   - {fileID: 4963652523678676891}
   - {fileID: 4211977733411107633}
+  - {fileID: 9012850105781350486}
   - {fileID: 7657015811699788295}
   m_Father: {fileID: 2230630859819978096}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1044,12 +1045,12 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2176814784505347090}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2230630859819978096}
+  m_Father: {fileID: 809843573}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
@@ -1719,7 +1720,6 @@ RectTransform:
   - {fileID: 7257867901608378469}
   - {fileID: 6519033100577003848}
   - {fileID: 4809148650084379893}
-  - {fileID: 9012850105781350486}
   - {fileID: 6449685832915029835}
   - {fileID: 3429152962061297651}
   - {fileID: 809843573}
@@ -1753,6 +1753,7 @@ MonoBehaviour:
   OnBackLevelToLoad:
     m_SceneAsset: {fileID: 102900000, guid: f33f0a1d02697d54b9296728e5fe9822, type: 3}
     m_SceneName: MainMenuScene
+  TitleText: {fileID: 5781642731738971647}
   PlayerControllers:
   - {fileID: 7840472601103565242}
   - {fileID: 2708058519297864291}

@@ -264,9 +264,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2808567432240132362, guid: 3de6af1a961df9144a8935b3b0c1f518, type: 3}
+      propertyPath: PlayFromLastSavedTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2808567432240132362, guid: 3de6af1a961df9144a8935b3b0c1f518, type: 3}
       propertyPath: MusicSet.Array.data[0]
       value: 
-      objectReference: {fileID: 8300000, guid: ad3230d24ad38624c8506024f0e29d4a, type: 3}
+      objectReference: {fileID: 8300000, guid: 25499f9e1e0993843bf5406ff7739a7b, type: 3}
     - target: {fileID: 6444174712582953294, guid: 3de6af1a961df9144a8935b3b0c1f518, type: 3}
       propertyPath: m_Name
       value: MusicPlayer
