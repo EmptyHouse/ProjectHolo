@@ -7,6 +7,7 @@ using EmptyHouseGames.ProjectHolo.Physics;
 [CreateAssetMenu(fileName = "KnockbackEffect", menuName = "GameplayEffects/StandardEffects/Knockback", order = 1)]
 public class EHKnockbackEffect : EHEffect
 {
+    public EHActor KnockbackInstigator;
     public FVector2 KnockbackVelocity;
     private EHPlayableCharacter TargetCharacterForKnockback;
     
@@ -24,12 +25,17 @@ public class EHKnockbackEffect : EHEffect
         TargetCharacterForKnockback = Actor;
         if (Actor.BoxCollider2D.r_WallCollisionState != EWallCollision.None)
         {
-            Actor.ActorPhysics.Velocity = KnockbackVelocity;
             EHBaseController OpponentController = Actor.CharacterController.GetOpponentController();
             EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
-            TargetCharacterForKnockback = OpponentCharacter;
-            KnockbackVelocity.X = -KnockbackVelocity.X;
-            KnockbackVelocity.Y = TargetCharacterForKnockback.ActorPhysics.Velocity.Y;
+            if (KnockbackInstigator == OpponentCharacter &&
+                !OpponentCharacter.MovementComponent.r_IsInAir)
+            {
+                // Still want to apply a knockback to the base actor regardless
+                Actor.ActorPhysics.Velocity = KnockbackVelocity;
+                TargetCharacterForKnockback = OpponentCharacter;
+                KnockbackVelocity.X = -KnockbackVelocity.X;
+                KnockbackVelocity.Y = TargetCharacterForKnockback.ActorPhysics.Velocity.Y;
+            }
         }
 
         TargetCharacterForKnockback.ActorPhysics.Velocity = KnockbackVelocity;
@@ -45,7 +51,8 @@ public class EHKnockbackEffect : EHEffect
     public override void TickEffect()
     {
         base.TickEffect();
-        if (TargetCharacterForKnockback.MovementComponent.r_IsInAir)
+        if (TargetCharacterForKnockback.MovementComponent.r_IsInAir || 
+            TargetCharacterForKnockback.ActorPhysics.Velocity.Y > 0f)
         {
             readyToRemove = true;
             return;
