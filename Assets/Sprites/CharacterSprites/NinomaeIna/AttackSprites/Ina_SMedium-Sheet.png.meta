@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 71912d626ab22c7428ad136cf59a66d0
+guid: e2f2d2f7d5c5f6b4ab82cff059d994cc
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 1024
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -137,8 +137,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5412ba2bc5ce93549a8168efdf10cb4d
-      internalID: -1044030803
+      spriteID: 7356551dd1b6ff24e88635a66a578abd
+      internalID: 1295488310
       vertices: []
       indices: 
       edges: []
@@ -158,8 +158,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 93e5e31f20eab2949a732939e9d8f63f
-      internalID: -1837040012
+      spriteID: a9223c2395062af4c90912390e57f4b6
+      internalID: 1590310295
       vertices: []
       indices: 
       edges: []
@@ -179,8 +179,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 477b61de353a70640820fc717c2e03ce
-      internalID: 751808648
+      spriteID: 73cee9cfe5a64a54ba51e5ad44bfb7c8
+      internalID: -1191403338
       vertices: []
       indices: 
       edges: []
@@ -200,8 +200,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: aabed5bae13e93b4b8466f7662ba4a4e
-      internalID: 746697213
+      spriteID: fe4e0b62385326246aaeea65fae8f27a
+      internalID: 677039585
       vertices: []
       indices: 
       edges: []
@@ -221,8 +221,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8beebfe5b07662c4b916eb744a67e3f0
-      internalID: 1749635992
+      spriteID: 675fcea57f7c83b459cc4fce5fc6d312
+      internalID: -940659435
       vertices: []
       indices: 
       edges: []
@@ -242,8 +242,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d385e458d54bfb147a35e1fb81037471
-      internalID: -988642641
+      spriteID: dabee992225182d4cacfe0991e412d64
+      internalID: 234558982
       vertices: []
       indices: 
       edges: []
@@ -263,8 +263,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af751a57ba1c6254e842a1b2e016ea04
-      internalID: 89578561
+      spriteID: db44079ba0db1d44190c7cb0d044e855
+      internalID: 554968483
       vertices: []
       indices: 
       edges: []
@@ -284,8 +284,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: fbcaed251dfb2f84381a593f335061a8
-      internalID: 1409329942
+      spriteID: 10b8301d6ec998c4ab39e426378f54d9
+      internalID: -1793862238
       vertices: []
       indices: 
       edges: []
@@ -305,8 +305,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 22c40b0decc6b1246bd668e8c75d4f88
-      internalID: -1023329194
+      spriteID: 6ab263d3616f09e4b9571cb247426d97
+      internalID: -2026356653
       vertices: []
       indices: 
       edges: []
@@ -322,15 +322,15 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Ina_SMedium-Sheet_0: -1044030803
-      Ina_SMedium-Sheet_1: -1837040012
-      Ina_SMedium-Sheet_2: 751808648
-      Ina_SMedium-Sheet_3: 746697213
-      Ina_SMedium-Sheet_4: 1749635992
-      Ina_SMedium-Sheet_5: -988642641
-      Ina_SMedium-Sheet_6: 89578561
-      Ina_SMedium-Sheet_7: 1409329942
-      Ina_SMedium-Sheet_8: -1023329194
+      Ina_SMedium-Sheet_0: 1295488310
+      Ina_SMedium-Sheet_1: 1590310295
+      Ina_SMedium-Sheet_2: -1191403338
+      Ina_SMedium-Sheet_3: 677039585
+      Ina_SMedium-Sheet_4: -940659435
+      Ina_SMedium-Sheet_5: 234558982
+      Ina_SMedium-Sheet_6: 554968483
+      Ina_SMedium-Sheet_7: -1793862238
+      Ina_SMedium-Sheet_8: -2026356653
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
