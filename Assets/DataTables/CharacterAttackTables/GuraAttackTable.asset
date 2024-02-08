@@ -19,13 +19,12 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1000
-        MeterToAdd: 25
         Knockback: {x: 4, y: 0}
         BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 4, y: 5}
         HitStunFrames: 15
         ShieldStunFrames: 15
-        HitFreezeFrames: 12
+        HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_SAtkMedium
@@ -34,13 +33,12 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1200
-        MeterToAdd: 25
         Knockback: {x: 3, y: 0}
         BlockedKnockback: {x: 2, y: 0}
         InAirKnockback: {x: 3, y: 5}
         HitStunFrames: 20
-        ShieldStunFrames: 18
-        HitFreezeFrames: 11
+        ShieldStunFrames: 20
+        HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_SAtkHeavy
@@ -49,12 +47,11 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1500
-        MeterToAdd: 25
         Knockback: {x: 1.2, y: 0}
         BlockedKnockback: {x: 1.2, y: 0}
         InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 25
-        ShieldStunFrames: 0
+        HitStunFrames: 20
+        ShieldStunFrames: 20
         HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0
@@ -64,7 +61,6 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1100
-        MeterToAdd: 25
         Knockback: {x: 1.4, y: 0}
         BlockedKnockback: {x: 1.4, y: 0}
         InAirKnockback: {x: 1.4, y: 12}
@@ -79,34 +75,31 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 400
-        MeterToAdd: 25
         Knockback: {x: -0.75, y: 0}
         BlockedKnockback: {x: -0.75, y: 0}
         InAirKnockback: {x: -1, y: 5}
         HitStunFrames: 10
-        ShieldStunFrames: 5
+        ShieldStunFrames: 10
         HitFreezeFrames: 5
         AttackType: 0
-        AttackHeight: 0
+        AttackHeight: 1
     - NormalizeTimeForHit: 0.5
       HitData:
         Damage: 500
-        MeterToAdd: 0
         Knockback: {x: 5, y: 0}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 5, y: 20}
         HitStunFrames: 20
-        ShieldStunFrames: 0
+        ShieldStunFrames: 20
         HitFreezeFrames: 10
         AttackType: 0
-        AttackHeight: 0
+        AttackHeight: 1
   - Id: Gura_AAtkHeavy
     AttackClip: {fileID: 7400000, guid: 17d10769f0d6c2643808f5d82d821c22, type: 2}
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1600
-        MeterToAdd: 25
         Knockback: {x: 7, y: 0}
         BlockedKnockback: {x: 6, y: 0}
         InAirKnockback: {x: 7, y: 0}
@@ -114,17 +107,16 @@ MonoBehaviour:
         ShieldStunFrames: 10
         HitFreezeFrames: 10
         AttackType: 0
-        AttackHeight: 0
+        AttackHeight: 1
   - Id: Gura_CAtkLight
     AttackClip: {fileID: 7400000, guid: ce050f213bd9c1c4f855b9a2cb51208d, type: 2}
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1000
-        MeterToAdd: 25
         Knockback: {x: 4, y: 0}
-        BlockedKnockback: {x: 3, y: 0}
-        InAirKnockback: {x: 3, y: 5}
+        BlockedKnockback: {x: 4, y: 0}
+        InAirKnockback: {x: 4, y: 5}
         HitStunFrames: 20
         ShieldStunFrames: 10
         HitFreezeFrames: 10
@@ -136,13 +128,12 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1150
-        MeterToAdd: 25
         Knockback: {x: 3, y: 0}
         BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 3, y: 30}
         HitStunFrames: 35
         ShieldStunFrames: 30
-        HitFreezeFrames: 5
+        HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_CAtkHeavy
@@ -151,7 +142,6 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 600
-        MeterToAdd: 25
         Knockback: {x: -3, y: 0}
         BlockedKnockback: {x: -2, y: 0}
         InAirKnockback: {x: -3, y: 5}
@@ -163,7 +153,6 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0.5238096
       HitData:
         Damage: 750
-        MeterToAdd: 25
         Knockback: {x: 2, y: 30}
         BlockedKnockback: {x: 2, y: 0}
         InAirKnockback: {x: 2, y: 25}
@@ -178,7 +167,6 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 0
-        MeterToAdd: 0
         Knockback: {x: 0, y: 0}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
@@ -193,7 +181,6 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 2500
-        MeterToAdd: 0
         Knockback: {x: 3, y: 32}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
@@ -208,7 +195,6 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 0
-        MeterToAdd: 0
         Knockback: {x: 8, y: 0}
         BlockedKnockback: {x: 8, y: 0}
         InAirKnockback: {x: 8, y: 20}
@@ -223,7 +209,6 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 3000
-        MeterToAdd: 0
         Knockback: {x: 15, y: 0}
         BlockedKnockback: {x: 5, y: 0}
         InAirKnockback: {x: 15, y: 10}
@@ -238,7 +223,6 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 0
-        MeterToAdd: 0
         Knockback: {x: 10, y: 0}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
@@ -253,7 +237,6 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 2000
-        MeterToAdd: 0
         Knockback: {x: 10, y: 0}
         BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 10, y: 10}

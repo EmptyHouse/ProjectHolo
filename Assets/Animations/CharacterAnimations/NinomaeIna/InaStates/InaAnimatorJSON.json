@@ -573,6 +573,341 @@
                 {
                     "StateName" : "Ina_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkLight_FollowUp",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SAtkMedium",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SAtkHeavy",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SAtkLight_FollowUp",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
                 }
             ]
         },
@@ -612,6 +947,479 @@
                 {
                     "StateName" : "Ina_Default",
                     "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "_comment" :"_________________________Air Attack States__________________________",
+            "StateName" : "Ina_AAtkLight",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AJump",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_ADashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_ADashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_AAtkMedium",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AJump",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_ADashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_ADashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_AAtkHeavy",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AJump",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_ADashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_ADashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                }
+                
+            ]
+        },
+        {
+            "_comment" :"_________________________Crouching Attack States__________________________",
+            "StateName" : "Ina_CAtkLight",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_CCrouch",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : "2",
+                            "Value" : -1
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_CAtkMedium",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_CCrouch",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkMedium",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_CAtkHeavy",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_CCrouch",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
                 }
             ]
         },
@@ -916,6 +1724,33 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SAtkLight"
                 }
             ]
@@ -925,7 +1760,34 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Ina_SAtkLight"
+                    "StateName" : "Ina_AAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AAtkLight"
                 }
             ]
         },
@@ -933,6 +1795,33 @@
             "StateName" : "Ina_CrouchAttack",
             "Transitions" : 
             [
+                {
+                    "StateName" : "Ina_CAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_CAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Ina_SAtkLight"
                 }

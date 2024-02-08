@@ -370,11 +370,17 @@ MonoBehaviour:
   StateMachineJson: {fileID: 4900000, guid: 3836777114405ad4aa0b6aaf1de3705d, type: 3}
   AllValidStates:
   - {fileID: 11400000, guid: 15e61ba179086a44087e32fe17a79dee, type: 2}
+  - {fileID: 11400000, guid: 1a18551aef0458943b3df8927bcbb7ff, type: 2}
+  - {fileID: 11400000, guid: a94c6d18d9a1103488a66c38e03ae210, type: 2}
+  - {fileID: 11400000, guid: 9c4ee15d9af6e6b45bafe3d35f81fc14, type: 2}
   - {fileID: 11400000, guid: f37697e13856fc94babc3dd98b3c503b, type: 2}
   - {fileID: 11400000, guid: 7ef5f55b7ca4e5e47aa3494d5a3c86bc, type: 2}
   - {fileID: 11400000, guid: bdc8e2cfb89e54d4b872f4a005254630, type: 2}
   - {fileID: 11400000, guid: b7d9b0a65a07c49468068672021f7c1f, type: 2}
   - {fileID: 11400000, guid: 3f225994d13567243ba03624e8ebfa70, type: 2}
+  - {fileID: 11400000, guid: ffcfc4cd28ff51a46a85a18af9813a28, type: 2}
+  - {fileID: 11400000, guid: 72e02e8c501838e40898ceae62ea1596, type: 2}
+  - {fileID: 11400000, guid: e49e78f3f26474d4dbc9a5b2a8640a7c, type: 2}
   - {fileID: 11400000, guid: 83b9fbb22c5c32d498789a0db7377606, type: 2}
   - {fileID: 11400000, guid: 8ceb9cb0f56d4a049bcc452fa486be43, type: 2}
   - {fileID: 11400000, guid: 4d240d9f2fe27b0468fe9e8b6721ed52, type: 2}
@@ -389,7 +395,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8c68cad9b8ec92d438b9d4edaffaa07d, type: 2}
   - {fileID: 11400000, guid: 522adc526afcb514597b2a4694805370, type: 2}
   - {fileID: 11400000, guid: 3810fdc1286d9904f8420f94df91fa34, type: 2}
+  - {fileID: 11400000, guid: 21e4c4a967707b044aae0a1e04b9f256, type: 2}
   - {fileID: 11400000, guid: d34a8144891263c4da051a1a6fef7c38, type: 2}
+  - {fileID: 11400000, guid: c5a5be8af32763e4a966771593312ab2, type: 2}
+  - {fileID: 11400000, guid: 44e283b63ca5abc43ab829f69778555b, type: 2}
   - {fileID: 11400000, guid: 4e653156ea3c6ea40a524831926b10f3, type: 2}
   - {fileID: 11400000, guid: e8c9f12f391d2b84eb303c52ec01b4a6, type: 2}
   - {fileID: 11400000, guid: 6f541d7f4fe6dc34e91c89353c4da7f8, type: 2}
