@@ -24,13 +24,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3358402058102921377}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3358402058102921382
 MonoBehaviour:
@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DebugGameConfig:
+    GameModeType: 0
     WorldId: 
     WinRounds: 2
     PlayerConfigs:
@@ -58,11 +59,12 @@ MonoBehaviour:
       ColorPalette: 0
     MatchRandomSeed: 0
   PregameFrameCount: 60
-  IntroFrameCount: 180
-  RoundStartFrameCount: 165
+  IntroFrameCount: 120
+  RoundStartFrameCount: 145
   EndRoundFrameCount: 120
   EndRoundTransitionFrameCount: 140
   EndMatchFrameCount: 120
+  EndMatchWinPoseFrameCount: 150
   EndMatchTransitionFrameCount: 180
   CharacterSelectReturnToScene:
     m_SceneAsset: {fileID: 102900000, guid: d52e4f4c4b1889c46a91c1c5510b7816, type: 3}

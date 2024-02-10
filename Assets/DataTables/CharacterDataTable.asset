@@ -38,7 +38,7 @@ MonoBehaviour:
       TextHashCode: -955220567
     CharacterStats:
       MaxHealth: 18000
-    IsLocked: 1
+    IsLocked: 0
     CharacterToLoad: {fileID: -3000044378801930686, guid: cb340aebd4cd8da44a40a32c54d099b1, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: a2a0a83f1858e694fab28744fbaa0883, type: 2}
     CharacterIcon: {fileID: -259692392, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}

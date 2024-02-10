@@ -403,7 +403,6 @@ MonoBehaviour:
   DefaultHitFX: {fileID: 0}
   DefaultHitData:
     Damage: 0
-    MeterToAdd: 0
     Knockback: {x: 0, y: 0}
     BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 0, y: 0}
@@ -534,6 +533,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b362df645d484ee4c897f582046c78c9, type: 2}
   - {fileID: 11400000, guid: 61a4a9659a81bf44184b0086e129a3cf, type: 2}
   - {fileID: 11400000, guid: 2a708178350c16d4ca99c0b51980e0c6, type: 2}
+  - {fileID: 11400000, guid: 581b25a7b8772af47bf61470ca9bb0e7, type: 2}
   - {fileID: 11400000, guid: 11011da97a9754848994f7b51155c60b, type: 2}
   - {fileID: 11400000, guid: ab048d88939003340b64abbdf7553fdd, type: 2}
   - {fileID: 11400000, guid: 6b60cec19c9163c4195f81b6912a773d, type: 2}
@@ -551,7 +551,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 45e860481e710f844a377909d1678188, type: 2}
   - {fileID: 11400000, guid: 19584f5545ff96a43b212af6105fd055, type: 2}
   - {fileID: 11400000, guid: b4e9bc6133a817248b6c1ee682cd7b6d, type: 2}
-  - {fileID: 11400000, guid: b9b5ffa0a3ecb5b4abbba2142d56ec49, type: 2}
   - {fileID: 11400000, guid: d578f73fafa357247a0a6753be1f2918, type: 2}
   - {fileID: 11400000, guid: 11bb8750a3807f542a1000691742f2a6, type: 2}
   - {fileID: 11400000, guid: 88f860416d60e934d9f865a782e83426, type: 2}
@@ -561,6 +560,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 77d0f74b0381d9a408e0569f06cebbb6, type: 2}
   - {fileID: 11400000, guid: cff30b57c7757fa4687bfb8f4a016822, type: 2}
   - {fileID: 11400000, guid: f181a97adc8be8443b5d53c67ab6895c, type: 2}
+  - {fileID: 11400000, guid: b9b5ffa0a3ecb5b4abbba2142d56ec49, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0

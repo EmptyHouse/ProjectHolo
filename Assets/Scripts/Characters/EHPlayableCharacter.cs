@@ -198,7 +198,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     public void ResetPlayerCharacter()
     {
         CharacterAnimator.ResetToDefault();
-        SpriteComponent.material.SetColor("Color", new Color(1, 1, 1, 1));
+        SpriteComponent.material.SetColor("_Color", new Color(1, 1, 1, 1));
         ActorPhysics.Velocity = Vector2.zero;
         DamageComponent.ResetDamageComponent();
         EffectManagerComponent.RemoveAllEffects();
@@ -224,7 +224,7 @@ public class EHPlayableCharacter : EHActor, ITickable
 
     private void OnCharacterDeadEvent()
     {
-        SpriteComponent.material.SetColor("Color", new Color(.5f, .5f, .5f, 1));
+        SpriteComponent.material.SetColor("_Color", new Color(.4f, .4f, .4f, 1));
     }
 
     private void OnMeterUpdated(float CurrentMeter)

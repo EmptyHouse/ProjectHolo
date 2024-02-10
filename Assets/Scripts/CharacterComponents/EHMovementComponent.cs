@@ -44,6 +44,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
         private readonly int Anim_DashForward = Animator.StringToHash("DashF");
         private readonly int Anim_DashBackward = Animator.StringToHash("DashB");
+        private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
         #endregion const values
         
         [HideInInspector]
@@ -305,6 +306,8 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             this.r_IsFacingLeft = IsFacingLeft;
             FVector2 LocalScale = GetActorLocalScale();
             SetActorLocalScale(new FVector2(Mathf.Abs(LocalScale.X) * (IsFacingLeft ? -1 : 1), LocalScale.Y));
+            AssociatedCharacter.CharacterAnimator.SetInteger(Anim_HorizontalInput, (IsFacingLeft ? -1 : 1) * 
+                AssociatedCharacter.CharacterController.GetHorizontalAxis());
         }
 
         private void AdjustGravityBasedOnJumpValues()

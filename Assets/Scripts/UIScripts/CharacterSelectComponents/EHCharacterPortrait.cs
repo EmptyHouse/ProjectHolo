@@ -32,7 +32,7 @@ public class EHCharacterPortrait : MonoBehaviour
         CurrentCharacterId = CharacterData.Id;
         CharacterPortaitImage.sprite = CharacterData.CharacterSelectImage;
         LockedText.gameObject.SetActive(CharacterData.IsLocked && !EHGameInstance.Instance.IsGameModeTypeSelected(EGameModeType.Training));
-        CharacterPortraitAnimator.Play(Anim_OnSelect, -1, 0);
+        //CharacterPortraitAnimator.Play(Anim_OnSelect, -1, 0);
     }
 
     public void ConfirmCharacterSelection()

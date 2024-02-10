@@ -96,9 +96,9 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         CachedCharacter.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.BlockedHit : EMeterType.WasHit);
         
         EHActor SourceOwner = AttackSource.GetActorOwner();
-        if (SourceOwner != null && SourceOwner is EHPlayableCharacter)
+        if (SourceOwner != null && SourceOwner is EHPlayableCharacter Character)
         {
-            ((EHPlayableCharacter)SourceOwner).CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.HitBlocked : EMeterType.HitConfirm);
+            Character.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.HitBlocked : EMeterType.HitConfirm);
         }
         AssociatedActor.OnPlayAudioById(WasBlocking ? EHAudioActorComponent.HitBlockSoundFX : EHAudioActorComponent.HitConfirmSoundFX);
 
@@ -113,10 +113,6 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         HitstunEffect.FramesRemainingForHitstun = HitStunFrames;
         HitstunEffect.HitData = HitData;
         HitstunEffect.HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
-        if (Health <= 0)
-        {
-            HitstunEffect.HitStunType = EHitStunType.Knockdown;
-        }
         HitstunEffect.WasBlocked = WasBlocking;
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
         bool IsInAir = CachedCharacter.MovementComponent.r_IsInAir;
