@@ -148,9 +148,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 107
+        y: 105
         width: 240
-        height: 28
+        height: 30
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -168,10 +168,10 @@ TextureImporter:
       name: P1_HealthBar
       rect:
         serializedVersion: 2
-        x: 24
-        y: 99
-        width: 80
-        height: 5
+        x: 31
+        y: 79
+        width: 79
+        height: 6
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -181,27 +181,6 @@ TextureImporter:
       bones: []
       spriteID: 959788d24111aa942a3c94681baabaec
       internalID: 1337202882
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: P2_HealthBar
-      rect:
-        serializedVersion: 2
-        x: 136
-        y: 99
-        width: 80
-        height: 5
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9bffdf6a8c48b1d4080bd6a19d7f12db
-      internalID: -374576916
       vertices: []
       indices: 
       edges: []
@@ -294,10 +273,10 @@ TextureImporter:
       name: P1_RegenHealthBar
       rect:
         serializedVersion: 2
-        x: 32
-        y: 78
-        width: 80
-        height: 5
+        x: 31
+        y: 70
+        width: 79
+        height: 6
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -336,8 +315,8 @@ TextureImporter:
       name: BurstMeter_P1
       rect:
         serializedVersion: 2
-        x: 21
-        y: 95
+        x: 31
+        y: 63
         width: 33
         height: 3
       alignment: 0
@@ -357,7 +336,7 @@ TextureImporter:
       name: BurstMeter_P2
       rect:
         serializedVersion: 2
-        x: 186
+        x: 189
         y: 95
         width: 33
         height: 3
@@ -374,6 +353,48 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: BurstFull_02
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 89
+        width: 33
+        height: 3
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6794ce5c9bc0ca14e844d859ad631ad6
+      internalID: -516471093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BurstFull_01
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 56
+        width: 33
+        height: 3
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06870f9e749a5664da7071b9f2add380
+      internalID: -580803727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -385,6 +406,8 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
+      BurstFull_01: -580803727
+      BurstFull_02: -516471093
       BurstMeter_P1: 753100821
       BurstMeter_P2: -431753779
       HealthBarFrame: 154685123

@@ -40,6 +40,8 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private static readonly int Anim_QCB = Animator.StringToHash("QCB");// Quarter Circle Back
     private static readonly int Anim_DoubleD = Animator.StringToHash("DoubleD");// Double Tap Down
     private readonly int Anim_Burst = Animator.StringToHash("Burst");
+    private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
+    private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
 
 
     #region const directional inputs
@@ -101,24 +103,22 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
     public void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
-        CheckDirectionalInputs(DeltaButtonInput);
+        UpdateDirectionalInput(DeltaButtonInput);
         if (UpdateButtonInputsForAnimator(DeltaButtonInput, true))
         {
             AssociatedActor.CharacterAnimator.SetTrigger(Anim_AnyAttack, BufferedInputFrames);
         }
-
         CheckForBurstInput(DeltaButtonInput);
     }
 
     public void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
-        CheckDirectionalInputs(DeltaButtonInput);
+        UpdateDirectionalInput(DeltaButtonInput);
         UpdateButtonInputsForAnimator(DeltaButtonInput, false);
     }
 
-    private void CheckDirectionalInputs(EHBaseController.EButtonInput DeltaButtonInput)
+    private void UpdateDirectionalInput(EHBaseController.EButtonInput DeltaButtonInput)
     {
-        
         // Check that the button event was related to a directional input
         if ((DeltaButtonInput & ValidateDirectionalInput) == EHBaseController.EButtonInput.None)
         {
@@ -126,10 +126,18 @@ public class EHCharacterInputComponent : EHCharacterComponent
         }
         //Generate list of directional inputs and check against tree
         int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
-        int EndSearchFrame = Mathf.Max(CurrentFrame - DirectionalInputBuffer, 0);
-
         EHBaseController.EButtonInput LastButtonInput = CachedController.GetButtonInputAtFrame(CurrentFrame) & ValidateDirectionalInput;
         EDirectionalInput LastDirectionalInput = ButtonInputToDirectionalInput(LastButtonInput);
+        int ButtonInputValue = (int) LastDirectionalInput;
+        CachedAnimator.SetInteger(Anim_VerticalInput, (ButtonInputValue / 3) - 1);
+        CachedAnimator.SetInteger(Anim_HorizontalInput, (ButtonInputValue % 3) - 1);
+        CheckDirectionalInputs(LastButtonInput, LastDirectionalInput);
+    }
+
+    private void CheckDirectionalInputs(EHBaseController.EButtonInput LastButtonInput, EDirectionalInput LastDirectionalInput)
+    {
+        int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+        int EndSearchFrame = Mathf.Max(CurrentFrame - DirectionalInputBuffer, 0);
         List<EDirectionalInput> DirectionalInputList = new List<EDirectionalInput> {LastDirectionalInput};
         for (int i = CurrentFrame; i > EndSearchFrame; --i)
         {

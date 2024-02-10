@@ -14,8 +14,13 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
     public EHSlider TopSliderBar;
     [Tooltip("The display for our character's potential remaining health")]
     public EHSlider BottomSlider;
+    [Header("Burst Values")]
     [SerializeField, Tooltip("Display to show when our burst mechanic is available")]
     private EHSlider BurstSlider;
+    [SerializeField]
+    private Sprite MaxBurstSprite;
+    [SerializeField]
+    private Sprite ChargingBurstSprite;
 
     // Member variables
     private EHHealthBarState HealthStateHolder = new EHHealthBarState();
@@ -45,7 +50,7 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
 
         EHPlayerState AssociatedPlayerState = Character.CharacterController.PlayerState;
         BurstSlider.SetMaxValue((int)EHPlayerState.MaxBurst);
-        BurstSlider.SetValue((int)AssociatedPlayerState.r_TotalBurst);
+        OnBurstMeterUpdated((int)AssociatedPlayerState.r_TotalBurst);
         AssociatedPlayerState.OnBurstUpdated += OnBurstMeterUpdated;
     }
 
@@ -57,6 +62,7 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
     private void OnBurstMeterUpdated(float BurstValue)
     {
         BurstSlider.SetValue((int)BurstValue);
+        BurstSlider.SetFillImage(BurstValue < EHPlayerState.MaxBurst ? ChargingBurstSprite : MaxBurstSprite);
     }
 
     #region override methods
