@@ -232,6 +232,15 @@
                             "Value" : 0
                         }
                     ]
+                },
+                {
+                    "StateName" : "Ina_Win",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Win"
+                        }
+                    ]
                 }
             ]
         },
@@ -424,6 +433,9 @@
                     "StateName" : "Ina_AInAir"
                 }
             ]
+        },
+        {
+            "StateName" : "Ina_Win"
         },
         {
             "_comment" :"_________________________Aerial States_______________________",
@@ -1880,6 +1892,25 @@
                             "PropertyName" : "HitType",
                             "ConditionType" : 0,
                             "Value" : 2
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_HitKnockdownStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsDead",
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "VVelocity",
+                            "ConditionType" : 3,
+                            "Value" : 0.001
                         }
                     ]
                 },

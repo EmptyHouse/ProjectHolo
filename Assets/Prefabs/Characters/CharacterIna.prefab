@@ -262,7 +262,6 @@ MonoBehaviour:
   DefaultHitFX: {fileID: 0}
   DefaultHitData:
     Damage: 0
-    MeterToAdd: 0
     Knockback: {x: 0, y: 0}
     BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 0, y: 0}
@@ -411,6 +410,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f81a06cbfdb5ffd4d91b11647b36cb96, type: 2}
   - {fileID: 11400000, guid: fbb8bf4a7b2aa354fa7b9c5c122e432b, type: 2}
   - {fileID: 11400000, guid: 216f8c661bf1fac42a78641fd4d58de8, type: 2}
+  - {fileID: 11400000, guid: 31b6feff56d7b16479066b1f91eba7f6, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
@@ -800,7 +800,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 2, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0

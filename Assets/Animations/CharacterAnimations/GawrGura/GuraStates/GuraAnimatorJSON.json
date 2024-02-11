@@ -519,9 +519,6 @@
             "StateName" : "Gura_EndWin"
         },
         {
-            "StateName" : "Gura_EndLose"
-        },
-        {
             "_comment" : "======================================MOVEMENT AIR STATES======================================",
             "StateName" : "Gura_AInAir",
             "Transitions" : 
@@ -1667,25 +1664,6 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Gura_HitKnockdownDead_Air",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "IsDead",
-                            "Value" : 1
-                        },
-                        {
-                            "PropertyName" : "IsInAir",
-                            "Value" : 0
-                        },
-                        {
-                            "PropertyName" : "VVelocity",
-                            "ConditionType" : 3,
-                            "Value" : 0.001
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Gura_HitKnockdown",
                     "Conditions" : 
                     [
@@ -1758,9 +1736,6 @@
         },
         {
             "StateName" : "Gura_HitKnockdownDead"
-        },
-        {
-            "StateName" : "Gura_HitKnockdownDead_Air"
         },
         {
             "StateName" : "Gura_Burst",
