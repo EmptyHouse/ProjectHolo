@@ -200,7 +200,7 @@ MonoBehaviour:
         InAirKnockback: {x: 8, y: 20}
         HitStunFrames: 25
         ShieldStunFrames: 10
-        HitFreezeFrames: 10
+        HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0
   - Id: Gura_QCBRollEX

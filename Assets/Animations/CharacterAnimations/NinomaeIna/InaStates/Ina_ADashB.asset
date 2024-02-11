@@ -25,3 +25,8 @@ MonoBehaviour:
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
+  - Clips:
+    - {fileID: 7400000, guid: 3afcac0070f973c45a417023dac8b6b1, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []

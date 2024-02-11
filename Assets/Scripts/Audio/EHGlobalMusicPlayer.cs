@@ -25,6 +25,8 @@ namespace EmptyHouseGames.ProjectHolo.Music
 
         private void Awake()
         {
+            if (instance != null) return;
+            instance = this;
             Source = GetComponent<AudioSource>();
             Source.loop = true;
             CurrentSetIndex = 0;
@@ -33,7 +35,7 @@ namespace EmptyHouseGames.ProjectHolo.Music
 
         public void BeginPlayMusic(AudioClip MusicClip, double ScheduledTimeDelay = 0)
         {
-            if (MusicClip == Source.clip)
+            if (MusicClip == Source.clip && Source.isPlaying)
             {
                 return;
             }

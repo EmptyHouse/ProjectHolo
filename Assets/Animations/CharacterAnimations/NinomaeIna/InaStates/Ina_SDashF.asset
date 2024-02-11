@@ -21,7 +21,24 @@ MonoBehaviour:
     PropertyId: -6093148
   ClipDataList:
   - Clips:
+    - {fileID: 7400000, guid: 74c95f0c6781bc143b35bda9499d6762, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []
+  - Clips:
     - {fileID: 7400000, guid: c9b6fd4f1691435458dcfa7c250ee397, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions:
+    - StateName: 
+      HasExitTime: 0
+      ExitClipIndex: 0
+      Conditions:
+      - PropertyName: HInput
+        ConditionType: 3
+        Value: 1
+  - Clips:
+    - {fileID: 7400000, guid: cdd33a0cea10f4646bcaba34fab40f57, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []

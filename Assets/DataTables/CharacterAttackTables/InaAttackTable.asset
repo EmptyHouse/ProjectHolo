@@ -72,9 +72,9 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 300
-        Knockback: {x: -2, y: 0}
-        BlockedKnockback: {x: -2, y: 0}
-        InAirKnockback: {x: -2, y: 0}
+        Knockback: {x: 2, y: 0}
+        BlockedKnockback: {x: 2, y: 0}
+        InAirKnockback: {x: 2, y: 0}
         HitStunFrames: 10
         ShieldStunFrames: 10
         HitFreezeFrames: 5
@@ -83,9 +83,9 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0.5681818
       HitData:
         Damage: 300
-        Knockback: {x: 8, y: 0}
-        BlockedKnockback: {x: 8, y: 0}
-        InAirKnockback: {x: 8, y: 10}
+        Knockback: {x: 5, y: 25}
+        BlockedKnockback: {x: 5, y: 0}
+        InAirKnockback: {x: 5, y: 25}
         HitStunFrames: 20
         ShieldStunFrames: 20
         HitFreezeFrames: 15
@@ -110,7 +110,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 250
+        Damage: 350
         Knockback: {x: -0.75, y: 0}
         BlockedKnockback: {x: -0.75, y: 0}
         InAirKnockback: {x: -1, y: 6}
@@ -121,7 +121,7 @@ MonoBehaviour:
         AttackHeight: 1
     - NormalizeTimeForHit: 0.326087
       HitData:
-        Damage: 300
+        Damage: 500
         Knockback: {x: 6, y: 0}
         BlockedKnockback: {x: 6, y: 0}
         InAirKnockback: {x: 6, y: 20}
@@ -177,7 +177,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 300
+        Damage: 350
         Knockback: {x: -3, y: 0}
         BlockedKnockback: {x: -3, y: 0}
         InAirKnockback: {x: -3, y: 5}
@@ -188,7 +188,7 @@ MonoBehaviour:
         AttackHeight: 2
     - NormalizeTimeForHit: 0.5
       HitData:
-        Damage: 400
+        Damage: 500
         Knockback: {x: 3, y: 30}
         BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 3, y: 30}
@@ -217,10 +217,10 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 0
-        Knockback: {x: 10, y: 0}
+        Knockback: {x: 0, y: 0}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 15
+        HitStunFrames: 120
         ShieldStunFrames: 0
         HitFreezeFrames: 0
         AttackType: 2
@@ -230,12 +230,26 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 0
+        Damage: 2700
         Knockback: {x: 3, y: 32}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 60
         ShieldStunFrames: 0
+        HitFreezeFrames: 15
+        AttackType: 0
+        AttackHeight: 0
+  - Id: Ina_Burst
+    AttackClip: {fileID: 7400000, guid: 50aba0eb9f79dab419eda6efb64733b9, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        Knockback: {x: 8, y: 0}
+        BlockedKnockback: {x: 8, y: 0}
+        InAirKnockback: {x: 8, y: 20}
+        HitStunFrames: 25
+        ShieldStunFrames: 10
         HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0

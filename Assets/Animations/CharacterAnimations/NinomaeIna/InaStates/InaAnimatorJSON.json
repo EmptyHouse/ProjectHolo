@@ -152,6 +152,15 @@
                         "PropertyName" : "WasHit"
                     }
                 ]
+            },
+            {
+                "StateName" : "Ina_Burst",
+                "Conditions" : 
+                [
+                    {
+                        "PropertyName" : "Burst"
+                    }
+                ]
             }
         ]
     },
@@ -391,6 +400,54 @@
                 {
                     "StateName" : "Ina_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_CrouchAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_StandingAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SWalkB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
                 }
             ]
         },
@@ -507,6 +564,16 @@
                 {
                     "StateName" : "Ina_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_AirAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
                 }
             ]
         },
@@ -517,6 +584,16 @@
                 {
                     "StateName" : "Ina_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_AirAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
                 }
             ]
         },

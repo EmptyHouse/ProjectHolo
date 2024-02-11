@@ -19,7 +19,7 @@ public class EHClipData
     [SerializeField] 
     private EClipAlternatingType AlternatingClipType;
     private int[] ClipHashIds;
-    private int ClipTime;
+    private int[] ClipTime;
     public int CurrentTime { get; private set; }
     private int CurrentClipIndex;
     private int PropertyOffsetId;
@@ -32,10 +32,11 @@ public class EHClipData
     public void InitializeClipData(EHStateMachine StateMachine)
     {
         this.StateMachine = StateMachine;
-        ClipTime = Mathf.RoundToInt(Clips[0].length / EHTime.FixedDeltaTime);
         ClipHashIds = new int[Clips.Length];
+        ClipTime = new int[Clips.Length];
         for (int i = 0; i < Clips.Length; ++i)
         {
+            ClipTime[i] = Mathf.RoundToInt(Clips[i].length / EHTime.FixedDeltaTime);
             ClipHashIds[i] = Animator.StringToHash(Clips[i].name);
         }
 
@@ -90,7 +91,7 @@ public class EHClipData
     public bool IsEndOfClip()
     {
         if (HasExitTime)
-            return CurrentTime > ClipTime;
+            return CurrentTime > ClipTime[CurrentClipIndex];
         foreach (EHTransition Transition in Transitions)
         {
             if (Transition.EvaluateExitConditions(StateMachine)) return true;
@@ -102,7 +103,7 @@ public class EHClipData
     public void GetClipData(out int ClipHashId, out float ClipTime)
     {
         ClipHashId = ClipHashIds[CurrentClipIndex];
-        ClipTime = (float)CurrentTime / this.ClipTime;
+        ClipTime = (float)CurrentTime / this.ClipTime[CurrentClipIndex];
     }
 
     public void OnPropertyUpdatedEvent(int PropertyId, int PropertyIntValue)
