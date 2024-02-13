@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
 using EmptyHouseGames.Training;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Events;
-using UnityEngine.InputSystem;
 
 public enum ESettingType
 {
@@ -296,10 +294,10 @@ public class EHGameUserSettings : ScriptableObject
         Screen.SetResolution(Width, Height, GetFullScreen());
     }
 
-    public string[] GetAllResolutionStrings()
+    public FText[] GetAllResolutionStrings()
     {
         Resolution[] AllResolutions = GetAllAvailableResolutions();
-        string[] AllResolutions_String = new string[AllResolutions.Length];
+        FText[] AllResolutions_String = new FText[AllResolutions.Length];
         for (int i = 0; i < AllResolutions.Length; ++i)
         {
             Resolution resolution = AllResolutions[i];
@@ -337,14 +335,16 @@ public class EHGameUserSettings : ScriptableObject
         return ResolutionList.ToArray();
     }
     
-    public string[] GetAllAvailableLanguages()
+    public FText[] GetAllAvailableLanguages()
     {
-        return new string[]
+        return new FText[]
         {
-            "English",
-            "中文",
-            // "日本語",
-            // "Indonesian"
+            "Lng_En",
+            "Lng_Cn",
+            "Lng_CnTr",
+            // "Lng_Jp",
+            // "Lng_In",
+            // "Lng_Es"
         };
     }
 
@@ -406,13 +406,13 @@ public class EHGameUserSettings : ScriptableObject
         return CurrentSettings.TrainingSettingsSave.Training_BotStance;
     }
 
-    public string[] GetTrainingBotStanceOptions()
+    public FText[] GetTrainingBotStanceOptions()
     {
-        return new string[]
+        return new FText[]
         {
-            "Standing",
-            "Crouching",
-            "Jumping",
+            "Trn_Stnd",
+            "Trn_Crch",
+            "Trn_Jmp",
         };
     }
 
@@ -426,12 +426,12 @@ public class EHGameUserSettings : ScriptableObject
         return CurrentSettings.TrainingSettingsSave.Training_BotBlock;
     }
 
-    public string[] GetTrainingBotBlockTypeOptions()
+    public FText[] GetTrainingBotBlockTypeOptions()
     {
-        return new string[]
+        return new FText[]
         {
-            "None",
-            "BlockAll"
+            "Trn_Nne",
+            "Trn_BlckAll"
         };
     }
 
@@ -445,13 +445,13 @@ public class EHGameUserSettings : ScriptableObject
         return CurrentSettings.TrainingSettingsSave.Training_BotAwake;
     }
 
-    public string[] GetBotAwakeTypeOptions()
+    public FText[] GetBotAwakeTypeOptions()
     {
-        return new string[]
+        return new FText[]
         {
-            "None",
-            "Attack",
-            "Grab",
+            "Trn_Nne",
+            "Trn_Atk",
+            "Trn_Grab",
         };
     }
 
@@ -465,9 +465,9 @@ public class EHGameUserSettings : ScriptableObject
         return CurrentSettings.TrainingSettingsSave.Training_TimeScale;
     }
 
-    public string[] GetTrainingTimeScaleOptions()
+    public FText[] GetTrainingTimeScaleOptions()
     {
-        return new string[]
+        return new FText[]
         {
             "1X",
             "1/2X",

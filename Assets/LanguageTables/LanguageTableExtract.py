@@ -10,6 +10,7 @@ class LocalizedObjectContainer:
 
 lang_en = []
 lang_cn = []
+lang_cntr = []
 lang_jp = []
 lang_id = []
 
@@ -34,23 +35,30 @@ with open("OshiOshiPunchLocalization-Sheet1.tsv", encoding="utf-8", mode="r") as
         cnObj.Value = splitLines[2]
         lang_cn.append(cnObj)
 
+        cntrObj = LocalizedObject()
+        cntrObj.Key = key
+        cntrObj.Value = splitLines[3]
+        lang_cntr.append(cntrObj)
+
         jpObj = LocalizedObject()
         jpObj.Key = key
-        jpObj.Value = splitLines[3]
+        jpObj.Value = splitLines[4]
         lang_jp.append(jpObj)
 
         idObj = LocalizedObject()
         idObj.Key = key
-        idObj.Value = splitLines[4]
+        idObj.Value = splitLines[5]
         lang_id.append(idObj)
 
     container_en = LocalizedObjectContainer()   #English
     container_cn = LocalizedObjectContainer()   #Chinese
+    container_cntr = LocalizedObjectContainer() #Chinese Traditional
     container_jp = LocalizedObjectContainer()   #Japanese
     container_id = LocalizedObjectContainer()   #Indonesian
 
     container_en.KeyValueList = lang_en
     container_cn.KeyValueList = lang_cn
+    container_cntr.KeyValueList = lang_cntr
     container_jp.KeyValueList = lang_jp
     container_id.KeyValueList = lang_id
 
@@ -62,10 +70,14 @@ with open("OshiOshiPunchLocalization-Sheet1.tsv", encoding="utf-8", mode="r") as
     file_cn.write(container_cn.toJSON())
     file_cn.close()
 
-    file_cn = open("lang_jp.json", encoding="utf-8", mode='w')
-    file_cn.write(container_jp.toJSON())
-    file_cn.close()
+    file_cntr = open("local_cntr.json", encoding="utf-8", mode='w')
+    file_cntr.write(container_cntr.toJSON())
+    file_cntr.close()
 
-    file_cn = open("lang_id.json", encoding="utf-8", mode='w')
-    file_cn.write(container_id.toJSON())
-    file_cn.close()
+    file_jp = open("lang_jp.json", encoding="utf-8", mode='w')
+    file_jp.write(container_jp.toJSON())
+    file_jp.close()
+
+    file_id = open("lang_id.json", encoding="utf-8", mode='w')
+    file_id.write(container_id.toJSON())
+    file_id.close()

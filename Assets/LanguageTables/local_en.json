@@ -267,6 +267,30 @@
         {
             "Key": "Trn_TimeScale",
             "Value": "Time Scale"
+        },
+        {
+            "Key": "Lng_En",
+            "Value": "English"
+        },
+        {
+            "Key": "Lng_Cn",
+            "Value": "\u7b80\u4f53\u4e2d\u6587"
+        },
+        {
+            "Key": "Lng_CnTr",
+            "Value": "\u7e41\u9ad4\u4e2d\u6587"
+        },
+        {
+            "Key": "Lng_Jp",
+            "Value": "\u65e5\u672c\u8a9e"
+        },
+        {
+            "Key": "Lng_In",
+            "Value": "Bahasa Indonesia"
+        },
+        {
+            "Key": "Lng_Es",
+            "Value": "Espa\u00f1ol"
         }
     ]
 }

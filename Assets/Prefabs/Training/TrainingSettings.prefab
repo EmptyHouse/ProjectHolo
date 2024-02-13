@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8265237909778046835}
   - component: {fileID: 1503350702650992807}
   - component: {fileID: 7930431627869295929}
+  - component: {fileID: 5826566041299805579}
   m_Layer: 10
   m_Name: Title
   m_TagString: Untagged
@@ -134,6 +135,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5826566041299805579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 593380264946016060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab4d46bc50fdf14c8f47a3158cd67d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultText:
+    TextId: Trn_Title
+    TextHashCode: -1250633349
 --- !u!1 &5682218911556468472
 GameObject:
   m_ObjectHideFlags: 0

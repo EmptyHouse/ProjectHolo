@@ -1,68 +1,74 @@
-Key	English	Chinese简体中文	Japanese日本語	Bahasa Indonesia
-Spl_PressStart	-Press Start-	-点按以开始-	クリックして開始	Klik Untuk Memulai
-Lby_Local	Versus	对决	対決	Melawan
-Lby_Training	Training	训练	練習する	Pelatihan
-Lby_Settings	Settings	配置	設定	Pengaturan
-Lby_Exit	Exit	退出游戏	やめる	Keluar
-Lby_Crdts	Credits	Credits	Credits	Credits
-Des_Local	Play 1v1 Against A Player or CPU	与玩家或 CPU 进行 1v1 比赛	友達と対戦する	Bermain melawan teman
-Des_Training	Practice combos with no time limit!	练习连击，没有时间限制	コンボを練習、時間制限なし	Berlatih kombo tanpa batas waktu
-Des_Settings	Toggle various game settings	切换各种游戏设置	さまざまなゲーム設定を切り替えます	Pengaturan untuk mengganti berbagai peraturan permainan
-Des_Exit	Thank you for playing!	感谢您的游玩	プレイしていただきありがとうございます	Terimakasih telah bermain
-ChrSl_Locked	Locked	锁定	ロックする	Mengunci
-ChrSl_Title	CHOOSE YOUR OSHI!	选择您的选手	プレーヤーを選択してください	Pilih pemain Anda
-ChrSl_P1	Player 1	玩家1	プレイヤー 1	Pemain1
-ChrSl_P2	Player 2	玩家2	プレイヤー 2	Pemain2
-ChrSl_Rebind	Rebind Inputs	重新绑定输入	入力をリバインドする	Gabungkan kembali masukan
-Map_SelTitl	SELECT A STAGE	选择一个场地	会場を選ぶ	Pilih tempat
-Map_NmShrine	Ancient Ones Shrine	古老神殿	古代神殿	Candi kuno
-Map_NmTrain	Training Room	训练室	トレーニングルーム	ruang latihan
-Map_NmRand	Random	随机	ランダム	Acak
-Map_NmAtl	Atlantis	亚特兰蒂斯	アトランティス	Atlantis
-Key_Lt	Light	轻	ライト	lampu
-Key_Med	Medium	中等	中くらい	sedang
-Key_Hvy	Heavy	重	重い	Berat
-Key_Sp	Special	特殊	特別	spesial
-Key_Dsh	Dash	冲刺	スプリント	lari cepat
-Key_Grb	Grab	抓握	把握する	Mencengkeram
-Key_Brst	Burst	爆破	バースト	meletus
-Key_Title	Configure Controls	控制配置	コントロールの構成	Konfigurasikan kontrol
-Key_PrssToBind	Press Any Key To Bind	按任意按钮进行绑定	いずれかのボタンを押してバインドします	Tekan tombol apa saja untuk mengikat
-Key_PressStrt	Press Start To Cancel	按开始键以取消	キャンセルするにはスタートを押してください	Tekan mulai untuk membatalkan
-Key_ConfigureAll	Configure All	配置全部	すべてを設定する	Konfigurasikan semua
-Key_Reset	Reset Defaults	重置默认设定	デフォルト設定をリセットする	Atur ulang pengaturan default
-Paus_Title	Pause	暂停	一時停止	berhenti sebentar
-Paus_Resume	Resume	恢复	回復する	pulih
-Paus_Settings	Settings	设置	設定	mempersiapkan
-Paus_Quit	Quit	离开	離れる	meninggalkan
-Sett_Title	Settings	设置	設定	mempersiapkan
-Sett_FllScrn	Full Screen	全屏	全画面表示	layar penuh
-Sett_MstrVol	Master Vol	主音量	マスターボリューム	volume utama
-Sett_MusVol	Music Vol	Music Vol	Music Vol	Music Vol
-Sett_SndFXVol	SoundFx Vol	SoundFx Vol	SoundFx Vol	SoundFx Vol
-Sett_Rsltion	Resolution	解析度	決定	Memutuskan
-Sett_Lang	Lagnuage	语言	言語	bahasa
-Sett_Confirm	Apply Changes	保存变更	変更を適用する	Menerapkan perubahan
-Sett_Cancel	Cancel	取消	キャンセル	Membatalkan
-Gam_Hit	Hit!	Hit!	Hit!	Hit!
-Gam_Lding	Loading...	加载中…	読み込み中…	memuat…
-Gam_Win	{0} Wins!	{0} 您赢了!	{0}あなたの勝ちです！	{0} Anda menang!
-Char_Gura	Gawr Gura	噶呜・古拉	がうる·ぐら	Gawr Gura
-Char_Ina	Ninomae Ina'nis	一伊那尓栖	一伊那尓栖	Ninomae Ina'nis
-Trn_Title	Training Settings	Training Settings	Training Settings	Training Settings
-Trn_Hitbox	Show Hitboxes	Show Hitboxes	Show Hitboxes	Show Hitboxes
-Trn_BotStance	Bot Stance	Bot Stance	Bot Stance	Bot Stance
-Trn_BotBlock	Bot Block	Bot Block	Bot Block	Bot Block
-Trn_AftrHitStn	Bot Wakeup	Bot Wakeup	Bot Wakeup	Bot Wakeup
-Trn_Stnd	Standing	Standing	Standing	Standing
-Trn_Jmp	Jumping	Jumping	Jumping	Jumping
-Trn_Crch	Crouching	Crouching	Crouching	Crouching
-Trn_Nne	None	None	None	None
-Trn_BlckAftrHit	Block After Hit	Block After Hit	Block After Hit	Block After Hit
-Trn_BlckFrst	Block First	Block First	Block First	Block First
-Trn_BlckAll	Block All	Block All	Block All	Block All
-Trn_Atk	Attack	Attack	Attack	Attack
-Trn_Grab	Grab	Grab	Grab	Grab
-Trn_ShwInpt	Training Input	Training Input	Training Input	Training Input
-Trn_ShwHstry	Input History	Input History	Input History	Input History
-Trn_TimeScale	Time Scale	Time Scale	Time Scale	Time Scale
+Key	English	Chinese简体中文	Chinese繁體中文	Japanese日本語	Bahasa Indonesia	Spanish(Español)
+Spl_PressStart	-Press Start-	-点按以开始-	-點按以開始-	クリックして開始	Klik Untuk Memulai	-Presiona inicio-
+Lby_Local	Versus	对决	對決	対決	Melawan	Versus
+Lby_Training	Training	训练	訓練	練習する	Pelatihan	Capacitación
+Lby_Settings	Settings	配置	配置	設定	Pengaturan	Ajustes
+Lby_Exit	Exit	退出游戏	退出遊戲	やめる	Keluar	Salida
+Lby_Crdts	Credits	积分	積分	クレジット	Kredit	Créditos
+Des_Local	Play 1v1 Against A Player or CPU	与玩家或 CPU 进行 1v1 比赛	與玩家或 CPU 進行 1v1 比賽	友達と対戦する	Bermain melawan teman	Juega 1v1 contra un jugador o CPU
+Des_Training	Practice combos with no time limit!	练习连击，没有时间限制	練習連擊，沒有時間限制	コンボを練習、時間制限なし	Berlatih kombo tanpa batas waktu	¡Practica combos sin límite de tiempo!
+Des_Settings	Toggle various game settings	切换各种游戏设置	切換各種遊戲設置	さまざまなゲーム設定を切り替えます	Pengaturan untuk mengganti berbagai peraturan permainan	Alternar varias configuraciones del juego
+Des_Exit	Thank you for playing!	感谢您的游玩本游戏	感謝您遊玩本遊戲	プレイしていただきありがとうございます	Terimakasih telah bermain	¡Gracias por jugar!
+ChrSl_Locked	Locked	锁定	鎖定	ロックする	Mengunci	bloqueado
+ChrSl_Title	CHOOSE YOUR OSHI!	选择您的选手	選擇您的選手	プレーヤーを選択してください	Pilih pemain Anda	¡ELIGE TU OSHI!
+ChrSl_P1	Player 1	玩家1	玩家1	プレイヤー 1	Pemain1	Jugador 1
+ChrSl_P2	Player 2	玩家2	玩家2	プレイヤー 2	Pemain2	Jugador 2
+ChrSl_Rebind	Rebind Inputs	重新绑定输入	重新綁定輸入	入力をリバインドする	Gabungkan kembali masukan	Volver a vincular entradas
+Map_SelTitl	SELECT A STAGE	选择一个场地	選擇場地	会場を選ぶ	Pilih tempat	SELECCIONA UNA ETAPA
+Map_NmShrine	Ancient Ones Shrine	古老神殿	古老神殿	古代神殿	Candi kuno	Ancient Ones Shrine
+Map_NmTrain	Training Room	训练室	訓練室	トレーニングルーム	ruang latihan	Habitación de entrenamiento
+Map_NmRand	Random	随机	隨機	ランダム	Acak	aleatorio
+Map_NmAtl	Atlantis	亚特兰蒂斯	亞特蘭蒂斯	アトランティス	Atlantis	Atlantis
+Key_Lt	Light	新手	簡單	ライト	lampu	Luz
+Key_Med	Medium	正常	中等	中くらい	sedang	Medio
+Key_Hvy	Heavy	专家	困難	重い	Berat	Pesado
+Key_Sp	Special	特殊	特殊	特別	spesial	Especial
+Key_Dsh	Dash	冲刺	衝刺	スプリント	lari cepat	Estrellarse
+Key_Grb	Grab	抓握	抓握	把握する	Mencengkeram	Agarrar
+Key_Brst	Burst	爆破	爆破	バースト	meletus	Explosión
+Key_Title	Configure Controls	控制配置	控制配置	コントロールの構成	Konfigurasikan kontrol	Configurar controles
+Key_PrssToBind	Press Any Key To Bind	按任意按钮进行绑定	按任意按鈕進行吧綁定	いずれかのボタンを押してバインドします	Tekan tombol apa saja untuk mengikat	Presione cualquier tecla para vincular
+Key_PressStrt	Press Start To Cancel	按开始键以取消	按開始鍵以取消	キャンセルするにはスタートを押してください	Tekan mulai untuk membatalkan	Presione Inicio para cancelar
+Key_ConfigureAll	Configure All	配置全部	配置全部	すべてを設定する	Konfigurasikan semua	Configurar todo
+Key_Reset	Reset Defaults	重置默认设定	重置默認設定	デフォルト設定をリセットする	Atur ulang pengaturan default	Restablecer predeterminados
+Paus_Title	Pause	暂停	暫停	一時停止	berhenti sebentar	Pausa
+Paus_Resume	Resume	恢复	恢復	回復する	pulih	Reanudar
+Paus_Settings	Settings	设置	設置	設定	mempersiapkan	Ajustes
+Paus_Quit	Quit	离开	離開	離れる	meninggalkan	Abandonar
+Sett_Title	Settings	设置	設置	設定	mempersiapkan	Ajustes
+Sett_FllScrn	Full Screen	全屏	全屏	全画面表示	layar penuh	Pantalla completa
+Sett_MstrVol	Master Vol	主音量	主音量	マスターボリューム	volume utama	Master Vol
+Sett_MusVol	Music Vol	音乐音量	音樂音量	ミュージック Vol	Musik Jil	Music Vol
+Sett_SndFXVol	SoundFx Vol	音效音量	音效音量	サウンドFX Vol	SoundFx Jil	SoundFx Vol
+Sett_Rsltion	Resolution	解析度	解析度	決定	Memutuskan	Resolución
+Sett_Lang	Lagnuage	语言	語言	言語	Bahasa	Idioma
+Sett_Confirm	Apply Changes	保存变更	保存變更	変更を適用する	Menerapkan perubahan	Aplicar cambios
+Sett_Cancel	Cancel	取消	取消	キャンセル	Membatalkan	Cancelar
+Gam_Hit	Hit!	Hit!	Hit!	Hit!	Hit!	Hit!
+Gam_Lding	Loading...	加载中…	載入中…	読み込み中…	memuat…	Cargando...
+Gam_Win	{0} Wins!	{0} 您赢了!	{0} 您贏了!	{0}あなたの勝ちです！	{0} Anda menang!	{0}¡Gana!
+Char_Gura	Gawr Gura	噶呜・古拉	噶呜・古拉	がうる·ぐら	Gawr Gura	Gawr Gura
+Char_Ina	Ninomae Ina'nis	一伊那尓栖	一伊那尓栖	一伊那尓栖	Ninomae Ina'nis	Ninomae Ina'nis
+Trn_Title	Training Settings	训练设置	訓練設置	トレーニング設定	Pengaturan Pelatihan	Configuración de entrenamiento
+Trn_Hitbox	Show Hitboxes	显示命中框	顯示命中框	ヒットボックスを表示する	Tampilkan Hitbox	Mostrar hitboxes
+Trn_BotStance	Bot Stance	机器人姿态	機器人姿態	ボットスタンス	Posisi Bot	Postura del robot
+Trn_BotBlock	Bot Block	机器人模块	机器人模块	ボットブロック	Blok Bot	Bloqueo de robots
+Trn_AftrHitStn	Bot Wakeup	机器人唤醒	機器人喚醒	ボットのウェイクアップ	Bot Bangun	Activación del robot
+Trn_Stnd	Standing	站起	站起	立っている	Kedudukan	De pie
+Trn_Jmp	Jumping	跳跃	跳躍	ジャンピング	Melompat	Saltando
+Trn_Crch	Crouching	蹲下	蹲下	しゃがむ	Berjongkok	Agachado
+Trn_Nne	None	无	無	なし	Tidak ada	Ninguno
+Trn_BlckAftrHit	Block After Hit	击中后格挡	擊中後格擋	ヒット後のブロック	Blokir Setelah Pukulan	Bloquear después del golpe
+Trn_BlckFrst	Block First	首次格挡	首次格擋	最初にブロックする	Blokir Pertama	Bloquear primero
+Trn_BlckAll	Block All	全面格挡	全面格擋	すべてブロック	Memblokir semua	Bloquear todo
+Trn_Atk	Attack	攻击	攻擊	攻撃	Menyerang	Ataque
+Trn_Grab	Grab	抓住	抓住	掴む	Merebut	Agarrar
+Trn_ShwInpt	Training Input	训练输入	訓練輸入	トレーニングのインプット	Masukan Pelatihan	Entrada de capacitación
+Trn_ShwHstry	Input History	历史	歷史	入力履歴	Riwayat Masukan	Historial de entrada
+Trn_TimeScale	Time Scale	时间	時間	時間スケール	Skala Waktu	Escala de tiempo
+Lng_En	English	English	English	English	English	English
+Lng_Cn	简体中文	简体中文	简体中文	简体中文	简体中文	简体中文
+Lng_CnTr	繁體中文	繁體中文	繁體中文	繁體中文	繁體中文	繁體中文
+Lng_Jp	日本語	日本語	日本語	日本語	日本語	日本語
+Lng_In	Bahasa Indonesia	Bahasa Indonesia	Bahasa Indonesia	Bahasa Indonesia	Bahasa Indonesia	Bahasa Indonesia
+Lng_Es	Español	Español	Español	Español	Español	Español

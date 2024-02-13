@@ -6,10 +6,12 @@ using UnityEngine.InputSystem;
 
 public enum ELocalizedLanguage
 {
-    EN, // English 
-    CN, // Chinese
-    JP, // Japanese
-    ID, // Indonesian
+    EN,     // English 
+    CN,     // Chinese
+    CN_TR,  // Chinese Traditional
+    JP,     // Japanese
+    ID,     // Indonesian
+    ES,     // Spanish
     None,
 }
 
@@ -65,6 +67,6 @@ public class EHLocalizedManager : MonoBehaviour
         {
             return LanguageLookupTable[TextId];
         }
-        return "null";
+        return null;
     }
 }

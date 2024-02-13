@@ -28,9 +28,9 @@ public class EHSettingsOption : EHSelectableSettingsUI
     [SerializeField] 
     private Sprite OptionNotchDeselected;
     private Image[] OptionNotches;
-    private string[] Options;
+    private FText[] Options;
     [SerializeField]
-    private TMP_Text OptionText;
+    private EHLocalizedTextComponent OptionText;
 
     [SerializeField] private Image RightArrow;
     [SerializeField] private Image LeftArrow;
@@ -52,7 +52,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
         
     }
 
-    public virtual string[] GetAllAvailableOptions()
+    public virtual FText[] GetAllAvailableOptions()
     {
         EHGameUserSettings UserSettings = EHGameInstance.Instance.GetGameUserSettings();
         switch (SettingType)
@@ -83,7 +83,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
                 string CurrentResolution = UserSettings.GetCurrentResolution();
                 for (int i = 0; i < Options.Length; ++i)
                 {
-                    if (CurrentResolution == Options[i])
+                    if (CurrentResolution == Options[i].ToString())
                     {
                         return i;
                     }
@@ -113,7 +113,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
                 {
                     return;
                 }
-                UserSettings.SetResolutionByString(Options[CurrentIndex]);
+                UserSettings.SetResolutionByString(Options[CurrentIndex].ToString());
                 return;
             case ESettingsType.Language:
                 UserSettings.SetLanguage((ELocalizedLanguage)CurrentIndex);
@@ -144,7 +144,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
     private void UpdateValue()
     {
         if (Options.Length == 0) return;
-        OptionText.text = Options[CurrentIndex];
+        OptionText.SetText(Options[CurrentIndex]);
     }
 
     public override void InitializeSettingsValue()
@@ -158,7 +158,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
     {
         base.SetDisabled(IsDisabled);
         Color col = IsDisabled ? DisabledColor : Color.white;
-        OptionText.color = col;
+        OptionText.SetTextColor(col);
         RightArrow.color = col;
         LeftArrow.color = col;
         Frame.color = col;

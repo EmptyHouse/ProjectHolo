@@ -116,6 +116,7 @@ MonoBehaviour:
   LocalizedTextAssets:
   - {fileID: 4900000, guid: 4e098d9fb7e518a408defc7038d377cd, type: 3}
   - {fileID: 4900000, guid: 6f2fbddb1178f7d4d85715a45d81f031, type: 3}
+  - {fileID: 4900000, guid: ae5127dbc13800f45936f6555eb27b88, type: 3}
   - {fileID: 4900000, guid: 31093d629f1472644b3a5f39cad9c2c6, type: 3}
   - {fileID: 4900000, guid: e1793dda0f270674c91a5b76da74998c, type: 3}
   CurrentLanguage: 0

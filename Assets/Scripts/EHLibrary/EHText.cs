@@ -38,8 +38,10 @@ public class FText : ISerializationCallbackReceiver
 
     public bool IsValid() => TextHashCode != 0;
 
+    public static implicit operator FText(string TextKey) => new FText(TextKey);
+
     public override string ToString()
     {
-        return EHGameInstance.Instance.GetLocalizedManager().GetTextById(TextHashCode);
+        return EHGameInstance.Instance.GetLocalizedManager().GetTextById(TextHashCode) ?? TextId;
     }
 }

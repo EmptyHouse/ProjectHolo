@@ -1,0 +1,296 @@
+{
+    "KeyValueList": [
+        {
+            "Key": "Spl_PressStart",
+            "Value": "-\u9ede\u6309\u4ee5\u958b\u59cb-"
+        },
+        {
+            "Key": "Lby_Local",
+            "Value": "\u5c0d\u6c7a"
+        },
+        {
+            "Key": "Lby_Training",
+            "Value": "\u8a13\u7df4"
+        },
+        {
+            "Key": "Lby_Settings",
+            "Value": "\u914d\u7f6e"
+        },
+        {
+            "Key": "Lby_Exit",
+            "Value": "\u9000\u51fa\u904a\u6232"
+        },
+        {
+            "Key": "Lby_Crdts",
+            "Value": "\u7a4d\u5206"
+        },
+        {
+            "Key": "Des_Local",
+            "Value": "\u8207\u73a9\u5bb6\u6216 CPU \u9032\u884c 1v1 \u6bd4\u8cfd"
+        },
+        {
+            "Key": "Des_Training",
+            "Value": "\u7df4\u7fd2\u9023\u64ca\uff0c\u6c92\u6709\u6642\u9593\u9650\u5236"
+        },
+        {
+            "Key": "Des_Settings",
+            "Value": "\u5207\u63db\u5404\u7a2e\u904a\u6232\u8a2d\u7f6e"
+        },
+        {
+            "Key": "Des_Exit",
+            "Value": "\u611f\u8b1d\u60a8\u904a\u73a9\u672c\u904a\u6232"
+        },
+        {
+            "Key": "ChrSl_Locked",
+            "Value": "\u9396\u5b9a"
+        },
+        {
+            "Key": "ChrSl_Title",
+            "Value": "\u9078\u64c7\u60a8\u7684\u9078\u624b"
+        },
+        {
+            "Key": "ChrSl_P1",
+            "Value": "\u73a9\u5bb61"
+        },
+        {
+            "Key": "ChrSl_P2",
+            "Value": "\u73a9\u5bb62"
+        },
+        {
+            "Key": "ChrSl_Rebind",
+            "Value": "\u91cd\u65b0\u7d81\u5b9a\u8f38\u5165"
+        },
+        {
+            "Key": "Map_SelTitl",
+            "Value": "\u9078\u64c7\u5834\u5730"
+        },
+        {
+            "Key": "Map_NmShrine",
+            "Value": "\u53e4\u8001\u795e\u6bbf"
+        },
+        {
+            "Key": "Map_NmTrain",
+            "Value": "\u8a13\u7df4\u5ba4"
+        },
+        {
+            "Key": "Map_NmRand",
+            "Value": "\u96a8\u6a5f"
+        },
+        {
+            "Key": "Map_NmAtl",
+            "Value": "\u4e9e\u7279\u862d\u8482\u65af"
+        },
+        {
+            "Key": "Key_Lt",
+            "Value": "\u7c21\u55ae"
+        },
+        {
+            "Key": "Key_Med",
+            "Value": "\u4e2d\u7b49"
+        },
+        {
+            "Key": "Key_Hvy",
+            "Value": "\u56f0\u96e3"
+        },
+        {
+            "Key": "Key_Sp",
+            "Value": "\u7279\u6b8a"
+        },
+        {
+            "Key": "Key_Dsh",
+            "Value": "\u885d\u523a"
+        },
+        {
+            "Key": "Key_Grb",
+            "Value": "\u6293\u63e1"
+        },
+        {
+            "Key": "Key_Brst",
+            "Value": "\u7206\u7834"
+        },
+        {
+            "Key": "Key_Title",
+            "Value": "\u63a7\u5236\u914d\u7f6e"
+        },
+        {
+            "Key": "Key_PrssToBind",
+            "Value": "\u6309\u4efb\u610f\u6309\u9215\u9032\u884c\u5427\u7d81\u5b9a"
+        },
+        {
+            "Key": "Key_PressStrt",
+            "Value": "\u6309\u958b\u59cb\u9375\u4ee5\u53d6\u6d88"
+        },
+        {
+            "Key": "Key_ConfigureAll",
+            "Value": "\u914d\u7f6e\u5168\u90e8"
+        },
+        {
+            "Key": "Key_Reset",
+            "Value": "\u91cd\u7f6e\u9ed8\u8a8d\u8a2d\u5b9a"
+        },
+        {
+            "Key": "Paus_Title",
+            "Value": "\u66ab\u505c"
+        },
+        {
+            "Key": "Paus_Resume",
+            "Value": "\u6062\u5fa9"
+        },
+        {
+            "Key": "Paus_Settings",
+            "Value": "\u8a2d\u7f6e"
+        },
+        {
+            "Key": "Paus_Quit",
+            "Value": "\u96e2\u958b"
+        },
+        {
+            "Key": "Sett_Title",
+            "Value": "\u8a2d\u7f6e"
+        },
+        {
+            "Key": "Sett_FllScrn",
+            "Value": "\u5168\u5c4f"
+        },
+        {
+            "Key": "Sett_MstrVol",
+            "Value": "\u4e3b\u97f3\u91cf"
+        },
+        {
+            "Key": "Sett_MusVol",
+            "Value": "\u97f3\u6a02\u97f3\u91cf"
+        },
+        {
+            "Key": "Sett_SndFXVol",
+            "Value": "\u97f3\u6548\u97f3\u91cf"
+        },
+        {
+            "Key": "Sett_Rsltion",
+            "Value": "\u89e3\u6790\u5ea6"
+        },
+        {
+            "Key": "Sett_Lang",
+            "Value": "\u8a9e\u8a00"
+        },
+        {
+            "Key": "Sett_Confirm",
+            "Value": "\u4fdd\u5b58\u8b8a\u66f4"
+        },
+        {
+            "Key": "Sett_Cancel",
+            "Value": "\u53d6\u6d88"
+        },
+        {
+            "Key": "Gam_Hit",
+            "Value": "Hit!"
+        },
+        {
+            "Key": "Gam_Lding",
+            "Value": "\u8f09\u5165\u4e2d\u2026"
+        },
+        {
+            "Key": "Gam_Win",
+            "Value": "{0} \u60a8\u8d0f\u4e86!"
+        },
+        {
+            "Key": "Char_Gura",
+            "Value": "\u5676\u545c\u30fb\u53e4\u62c9"
+        },
+        {
+            "Key": "Char_Ina",
+            "Value": "\u4e00\u4f0a\u90a3\u5c13\u6816"
+        },
+        {
+            "Key": "Trn_Title",
+            "Value": "\u8a13\u7df4\u8a2d\u7f6e"
+        },
+        {
+            "Key": "Trn_Hitbox",
+            "Value": "\u986f\u793a\u547d\u4e2d\u6846"
+        },
+        {
+            "Key": "Trn_BotStance",
+            "Value": "\u6a5f\u5668\u4eba\u59ff\u614b"
+        },
+        {
+            "Key": "Trn_BotBlock",
+            "Value": "\u673a\u5668\u4eba\u6a21\u5757"
+        },
+        {
+            "Key": "Trn_AftrHitStn",
+            "Value": "\u6a5f\u5668\u4eba\u559a\u9192"
+        },
+        {
+            "Key": "Trn_Stnd",
+            "Value": "\u7ad9\u8d77"
+        },
+        {
+            "Key": "Trn_Jmp",
+            "Value": "\u8df3\u8e8d"
+        },
+        {
+            "Key": "Trn_Crch",
+            "Value": "\u8e72\u4e0b"
+        },
+        {
+            "Key": "Trn_Nne",
+            "Value": "\u7121"
+        },
+        {
+            "Key": "Trn_BlckAftrHit",
+            "Value": "\u64ca\u4e2d\u5f8c\u683c\u64cb"
+        },
+        {
+            "Key": "Trn_BlckFrst",
+            "Value": "\u9996\u6b21\u683c\u64cb"
+        },
+        {
+            "Key": "Trn_BlckAll",
+            "Value": "\u5168\u9762\u683c\u64cb"
+        },
+        {
+            "Key": "Trn_Atk",
+            "Value": "\u653b\u64ca"
+        },
+        {
+            "Key": "Trn_Grab",
+            "Value": "\u6293\u4f4f"
+        },
+        {
+            "Key": "Trn_ShwInpt",
+            "Value": "\u8a13\u7df4\u8f38\u5165"
+        },
+        {
+            "Key": "Trn_ShwHstry",
+            "Value": "\u6b77\u53f2"
+        },
+        {
+            "Key": "Trn_TimeScale",
+            "Value": "\u6642\u9593"
+        },
+        {
+            "Key": "Lng_En",
+            "Value": "English"
+        },
+        {
+            "Key": "Lng_Cn",
+            "Value": "\u7b80\u4f53\u4e2d\u6587"
+        },
+        {
+            "Key": "Lng_CnTr",
+            "Value": "\u7e41\u9ad4\u4e2d\u6587"
+        },
+        {
+            "Key": "Lng_Jp",
+            "Value": "\u65e5\u672c\u8a9e"
+        },
+        {
+            "Key": "Lng_In",
+            "Value": "Bahasa Indonesia"
+        },
+        {
+            "Key": "Lng_Es",
+            "Value": "Espa\u00f1ol"
+        }
+    ]
+}

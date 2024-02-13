@@ -22,7 +22,7 @@
         },
         {
             "Key": "Lby_Crdts",
-            "Value": "Credits"
+            "Value": "\u79ef\u5206"
         },
         {
             "Key": "Des_Local",
@@ -38,7 +38,7 @@
         },
         {
             "Key": "Des_Exit",
-            "Value": "\u611f\u8c22\u60a8\u7684\u6e38\u73a9"
+            "Value": "\u611f\u8c22\u60a8\u7684\u6e38\u73a9\u672c\u6e38\u620f"
         },
         {
             "Key": "ChrSl_Locked",
@@ -82,15 +82,15 @@
         },
         {
             "Key": "Key_Lt",
-            "Value": "\u8f7b"
+            "Value": "\u65b0\u624b"
         },
         {
             "Key": "Key_Med",
-            "Value": "\u4e2d\u7b49"
+            "Value": "\u6b63\u5e38"
         },
         {
             "Key": "Key_Hvy",
-            "Value": "\u91cd"
+            "Value": "\u4e13\u5bb6"
         },
         {
             "Key": "Key_Sp",
@@ -158,11 +158,11 @@
         },
         {
             "Key": "Sett_MusVol",
-            "Value": "Music Vol"
+            "Value": "\u97f3\u4e50\u97f3\u91cf"
         },
         {
             "Key": "Sett_SndFXVol",
-            "Value": "SoundFx Vol"
+            "Value": "\u97f3\u6548\u97f3\u91cf"
         },
         {
             "Key": "Sett_Rsltion",
@@ -202,71 +202,95 @@
         },
         {
             "Key": "Trn_Title",
-            "Value": "Training Settings"
+            "Value": "\u8bad\u7ec3\u8bbe\u7f6e"
         },
         {
             "Key": "Trn_Hitbox",
-            "Value": "Show Hitboxes"
+            "Value": "\u663e\u793a\u547d\u4e2d\u6846"
         },
         {
             "Key": "Trn_BotStance",
-            "Value": "Bot Stance"
+            "Value": "\u673a\u5668\u4eba\u59ff\u6001"
         },
         {
             "Key": "Trn_BotBlock",
-            "Value": "Bot Block"
+            "Value": "\u673a\u5668\u4eba\u6a21\u5757"
         },
         {
             "Key": "Trn_AftrHitStn",
-            "Value": "Bot Wakeup"
+            "Value": "\u673a\u5668\u4eba\u5524\u9192"
         },
         {
             "Key": "Trn_Stnd",
-            "Value": "Standing"
+            "Value": "\u7ad9\u8d77"
         },
         {
             "Key": "Trn_Jmp",
-            "Value": "Jumping"
+            "Value": "\u8df3\u8dc3"
         },
         {
             "Key": "Trn_Crch",
-            "Value": "Crouching"
+            "Value": "\u8e72\u4e0b"
         },
         {
             "Key": "Trn_Nne",
-            "Value": "None"
+            "Value": "\u65e0"
         },
         {
             "Key": "Trn_BlckAftrHit",
-            "Value": "Block After Hit"
+            "Value": "\u51fb\u4e2d\u540e\u683c\u6321"
         },
         {
             "Key": "Trn_BlckFrst",
-            "Value": "Block First"
+            "Value": "\u9996\u6b21\u683c\u6321"
         },
         {
             "Key": "Trn_BlckAll",
-            "Value": "Block All"
+            "Value": "\u5168\u9762\u683c\u6321"
         },
         {
             "Key": "Trn_Atk",
-            "Value": "Attack"
+            "Value": "\u653b\u51fb"
         },
         {
             "Key": "Trn_Grab",
-            "Value": "Grab"
+            "Value": "\u6293\u4f4f"
         },
         {
             "Key": "Trn_ShwInpt",
-            "Value": "Training Input"
+            "Value": "\u8bad\u7ec3\u8f93\u5165"
         },
         {
             "Key": "Trn_ShwHstry",
-            "Value": "Input History"
+            "Value": "\u5386\u53f2"
         },
         {
             "Key": "Trn_TimeScale",
-            "Value": "Time Scale"
+            "Value": "\u65f6\u95f4"
+        },
+        {
+            "Key": "Lng_En",
+            "Value": "English"
+        },
+        {
+            "Key": "Lng_Cn",
+            "Value": "\u7b80\u4f53\u4e2d\u6587"
+        },
+        {
+            "Key": "Lng_CnTr",
+            "Value": "\u7e41\u9ad4\u4e2d\u6587"
+        },
+        {
+            "Key": "Lng_Jp",
+            "Value": "\u65e5\u672c\u8a9e"
+        },
+        {
+            "Key": "Lng_In",
+            "Value": "Bahasa Indonesia"
+        },
+        {
+            "Key": "Lng_Es",
+            "Value": "Espa\u00f1ol"
         }
     ]
 }

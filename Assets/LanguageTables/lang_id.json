@@ -22,7 +22,7 @@
         },
         {
             "Key": "Lby_Crdts",
-            "Value": "Credits"
+            "Value": "Kredit"
         },
         {
             "Key": "Des_Local",
@@ -158,11 +158,11 @@
         },
         {
             "Key": "Sett_MusVol",
-            "Value": "Music Vol"
+            "Value": "Musik Jil"
         },
         {
             "Key": "Sett_SndFXVol",
-            "Value": "SoundFx Vol"
+            "Value": "SoundFx Jil"
         },
         {
             "Key": "Sett_Rsltion",
@@ -170,7 +170,7 @@
         },
         {
             "Key": "Sett_Lang",
-            "Value": "bahasa"
+            "Value": "Bahasa"
         },
         {
             "Key": "Sett_Confirm",
@@ -202,71 +202,95 @@
         },
         {
             "Key": "Trn_Title",
-            "Value": "Training Settings"
+            "Value": "Pengaturan Pelatihan"
         },
         {
             "Key": "Trn_Hitbox",
-            "Value": "Show Hitboxes"
+            "Value": "Tampilkan Hitbox"
         },
         {
             "Key": "Trn_BotStance",
-            "Value": "Bot Stance"
+            "Value": "Posisi Bot"
         },
         {
             "Key": "Trn_BotBlock",
-            "Value": "Bot Block"
+            "Value": "Blok Bot"
         },
         {
             "Key": "Trn_AftrHitStn",
-            "Value": "Bot Wakeup"
+            "Value": "Bot Bangun"
         },
         {
             "Key": "Trn_Stnd",
-            "Value": "Standing"
+            "Value": "Kedudukan"
         },
         {
             "Key": "Trn_Jmp",
-            "Value": "Jumping"
+            "Value": "Melompat"
         },
         {
             "Key": "Trn_Crch",
-            "Value": "Crouching"
+            "Value": "Berjongkok"
         },
         {
             "Key": "Trn_Nne",
-            "Value": "None"
+            "Value": "Tidak ada"
         },
         {
             "Key": "Trn_BlckAftrHit",
-            "Value": "Block After Hit"
+            "Value": "Blokir Setelah Pukulan"
         },
         {
             "Key": "Trn_BlckFrst",
-            "Value": "Block First"
+            "Value": "Blokir Pertama"
         },
         {
             "Key": "Trn_BlckAll",
-            "Value": "Block All"
+            "Value": "Memblokir semua"
         },
         {
             "Key": "Trn_Atk",
-            "Value": "Attack"
+            "Value": "Menyerang"
         },
         {
             "Key": "Trn_Grab",
-            "Value": "Grab"
+            "Value": "Merebut"
         },
         {
             "Key": "Trn_ShwInpt",
-            "Value": "Training Input"
+            "Value": "Masukan Pelatihan"
         },
         {
             "Key": "Trn_ShwHstry",
-            "Value": "Input History"
+            "Value": "Riwayat Masukan"
         },
         {
             "Key": "Trn_TimeScale",
-            "Value": "Time Scal"
+            "Value": "Skala Waktu"
+        },
+        {
+            "Key": "Lng_En",
+            "Value": "English"
+        },
+        {
+            "Key": "Lng_Cn",
+            "Value": "\u7b80\u4f53\u4e2d\u6587"
+        },
+        {
+            "Key": "Lng_CnTr",
+            "Value": "\u7e41\u9ad4\u4e2d\u6587"
+        },
+        {
+            "Key": "Lng_Jp",
+            "Value": "\u65e5\u672c\u8a9e"
+        },
+        {
+            "Key": "Lng_In",
+            "Value": "Bahasa Indonesia"
+        },
+        {
+            "Key": "Lng_Es",
+            "Value": "Espa\u00f1ol"
         }
     ]
 }

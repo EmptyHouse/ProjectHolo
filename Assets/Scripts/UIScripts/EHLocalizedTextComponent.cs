@@ -33,6 +33,14 @@ public class EHLocalizedTextComponent : MonoBehaviour
             TextComponent.text = TextId.ToString();
         }
     }
+    
+    public void SetTextColor(Color Col)
+    {
+        if (TextComponent)
+        {
+            TextComponent.color = Col;
+        }
+    }
 
     public FText GetText() => DefaultText;
 
