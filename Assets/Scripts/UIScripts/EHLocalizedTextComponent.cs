@@ -27,8 +27,11 @@ public class EHLocalizedTextComponent : MonoBehaviour
     public void SetText(FText TextId)
     {
         if (!TextId.IsValid()) return;
-        TextComponent.text = TextId.ToString();
         DefaultText = TextId;
+        if (TextComponent)
+        {
+            TextComponent.text = TextId.ToString();
+        }
     }
 
     public FText GetText() => DefaultText;

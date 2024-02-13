@@ -25,6 +25,6 @@ public class EHMatchIntroCharFrame : MonoBehaviour
         if (CharacterData == null) return;
         
         CharacterPortrait.sprite = CharacterData.MatchIntroPortrait;
-       // CharacterNameText.SetText(CharacterData.CharacterName);
+        CharacterNameText.SetText(CharacterData.CharacterName);
     }
 }
