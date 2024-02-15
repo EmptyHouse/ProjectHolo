@@ -6,6 +6,7 @@ using EmptyHouseGames.Training;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public enum ESettingType
 {
@@ -13,11 +14,19 @@ public enum ESettingType
     Bool,
 }
 
+[Serializable]
+public struct FKeybindData
+{
+    public string ActionName;
+    public int BindingIndex;
+    public string KeybindPath;
+}
+
 
 [Serializable]
 public class EHSettingsSave
 {
-    public const int SettingsVersion = 3;
+    public const int SettingsVersion = 6;
 
     public bool IsFullScreen { get; set; }
     public int MasterVolume { get; set; } // Added Version 3
@@ -25,8 +34,10 @@ public class EHSettingsSave
     public int MusicVolume { get; set; }
     public string Resolution { get; set; }
     public ELocalizedLanguage Language { get; set; }
-    public Dictionary<string, string> Player1GamepadBindings { get; set; }
-    public Dictionary<string, string> Player2GamepadBindings { get; set; }
+    public List<FKeybindData> Player1GamepadBindings { get; set; }
+    public List<FKeybindData> Player2GamepadBindings { get; set; }
+    public List<FKeybindData> Player1KeyboardBindings { get; set; }
+    public List<FKeybindData> Player2KeyboardBindings { get; set; }
     public EHTrainingSettingsSave TrainingSettingsSave { get; set; }
     public int SavedSettingsVersion { get; set; }
 
@@ -36,6 +47,14 @@ public class EHSettingsSave
         {
             MusicVolume = 10;
             SoundFXVolume = 10;
+        }
+
+        if (SavedSettingsVersion < 6)
+        {
+            Player1GamepadBindings = new List<FKeybindData>();
+            Player2GamepadBindings = new List<FKeybindData>();
+            Player1KeyboardBindings = new List<FKeybindData>();
+            Player2KeyboardBindings = new List<FKeybindData>();
         }
     }
 }
@@ -137,8 +156,10 @@ public class EHGameUserSettings : ScriptableObject
             MasterVolume = 10,
             MusicVolume = 10,
             SoundFXVolume = 10,
-            Player1GamepadBindings = new Dictionary<string, string>(),
-            Player2GamepadBindings = new Dictionary<string, string>()
+            Player1GamepadBindings = new List<FKeybindData>(),
+            Player2GamepadBindings = new List<FKeybindData>(),
+            Player1KeyboardBindings = new List<FKeybindData>(),
+            Player2KeyboardBindings = new List<FKeybindData>(),
         };
     }
 
@@ -157,23 +178,42 @@ public class EHGameUserSettings : ScriptableObject
     #endregion
     
     #region setter functions
-    public void SetPlayerGamepadInputBindings(Dictionary<string, string> ReboundInputs, int PlayerIndex)
+    public void SetPlayerGamepadInputBindings(List<FKeybindData> ReboundInputs, int PlayerIndex)
     {
+        bool isKeyboard = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerIndex) is Keyboard;
         if (PlayerIndex == 0)
-            CurrentSettings.Player1GamepadBindings = ReboundInputs;
+        {
+            if (isKeyboard)                
+                CurrentSettings.Player1KeyboardBindings = ReboundInputs;
+            else                
+                CurrentSettings.Player1GamepadBindings = ReboundInputs;
+
+        }
         else
-            CurrentSettings.Player2GamepadBindings = ReboundInputs;
+        {
+            if (isKeyboard)
+                CurrentSettings.Player2KeyboardBindings = ReboundInputs;
+            else
+                CurrentSettings.Player2GamepadBindings = ReboundInputs;
+        }
     }
     
-    public Dictionary<string, string> GetPlayerGamepadInputBindings(int PlayerIndex)
+    public List<FKeybindData> GetPlayerGamepadInputBindings(int PlayerIndex)
     {
-        var PlayerAltInput = PlayerIndex == 0 ? CurrentSettings.Player1GamepadBindings : CurrentSettings.Player2GamepadBindings;
-        if (PlayerAltInput == null)
-        {
-            PlayerAltInput = new Dictionary<string, string>();
-        }
+        bool isKeyboard = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerIndex) is Keyboard;
 
-        return PlayerAltInput;
+        List<FKeybindData> PlayerAltInput;
+        if (PlayerIndex == 0)
+        {
+            PlayerAltInput =
+                isKeyboard ? CurrentSettings.Player1KeyboardBindings : CurrentSettings.Player1GamepadBindings;
+        }
+        else
+        {
+            PlayerAltInput =
+                isKeyboard ? CurrentSettings.Player2KeyboardBindings : CurrentSettings.Player2GamepadBindings;
+        }
+        return PlayerAltInput ??= new List<FKeybindData>();
     }
 
     public void ResetToDefaults()

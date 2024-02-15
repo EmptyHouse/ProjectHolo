@@ -33,9 +33,8 @@ public class EHUIInputKey : MonoBehaviour
         }
         if (DefaultBinding != null)
         {
-            SetKeyBind(DefaultBinding.action.bindings[0]);
+            SetAction(DefaultBinding);
         }
-
         if (HideIfDefaultControllerNull &&
             EHGameInstance.Instance.GetPlayerInputDeviceByIndex(DefaultPlayerIndex) == null)
         {
@@ -60,24 +59,46 @@ public class EHUIInputKey : MonoBehaviour
         {
             ControllerType = EControllerType.PlayStation;
         }
+        else if (Device is Keyboard)
+        {
+            ControllerType = EControllerType.Keyboard;
+        }
         // for now we will not allow keyboard rebinding
         else
         {
             ControllerType = EControllerType.Default;
         }
     }
+
+    public void SetAction(InputAction Action)
+    {
+        if (Action == null)
+        {
+            return;
+        }
+        SetKeyBind(Action.bindings[ControllerType != EControllerType.Keyboard ? 0 : 1]);
+    }
     
-    public void SetKeyBind(InputBinding Keybind)
+    private void SetKeyBind(InputBinding Keybind)
     {
         Text.text = "";
         EHInputBindingTable BindingTable = EHGameInstance.Instance.DataTableManager.GetInputBindingTable();
         EHInputBindingRow InputBindingRow = BindingTable.GetInputByPath(Keybind.effectivePath);
-        if (InputBindingRow == null)
+        if (ControllerType == EControllerType.Keyboard)
         {
-            KeybindImage.sprite = DefaultSprite;
-            Text.text = Keybind.name;
+            string[] splitText = Keybind.effectivePath.Split("/");
+            if (splitText.Length > 0)
+            {
+                KeybindImage.sprite = DefaultSprite;
+                string keyName = splitText[^1];
+                Text.text = keyName.ToUpper();
+
+            }
             return;
         }
+
+        if (InputBindingRow == null) return;
+        
         Sprite ButtonSprite = InputBindingRow.GetSpriteByType(ControllerType);
         KeybindImage.sprite = ButtonSprite;
     }

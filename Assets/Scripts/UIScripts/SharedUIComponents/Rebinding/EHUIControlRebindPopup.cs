@@ -23,12 +23,13 @@ public class EHUIControlRebindPopup : MonoBehaviour
             rebind.Dispose();
     }
 
-    public void OpenUIRebindPopup(int PlayerIndex, EHUIControllerBind Asset)
+    public void OpenUIRebindPopup(int PlayerIndex, EHUIControllerBind Asset, int BindingIndex)
     {
         ActionToBind = Asset.GetInputAction();
-        StartCoroutine(BlockForOneFrame());
         CachedDevice = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerIndex);
         RebindInputText.SetText(Asset.GetButtonText());
+        int SelectedBinding = Asset.GetBindingIndex();
+        StartCoroutine(BlockForOneFrame(SelectedBinding > 0 ? SelectedBinding : BindingIndex));
     }
 
     private void CloseUIRebindPopup()
@@ -49,7 +50,7 @@ public class EHUIControlRebindPopup : MonoBehaviour
                 if (NewControl != LastControlPressed)
                 {
                     LastControlPressed = NewControl;
-                    if (Action.bindings[0].effectivePath.Contains("<Gamepad>"))
+                    if (CachedDevice is KeyboardAction.bindings[0].effectivePath.Contains("<Gamepad>"))
                     {
                         operation.Dispose();
                         CloseUIRebindPopup();
@@ -81,6 +82,8 @@ public class EHUIControlRebindPopup : MonoBehaviour
         });
 
         rebind = rebind.WithCancelingThrough("<Gamepad>/start")
+            .WithCancelingThrough("<Keyboard>/escape")
+            .WithControlsExcluding("<Keyboard>/enter")
             .WithControlsExcluding("<Gamepad>/leftStick")
             .WithControlsExcluding("<Gamepad>/rightStick")
             .WithControlsExcluding("<Gamepad>/dpad")
@@ -88,10 +91,10 @@ public class EHUIControlRebindPopup : MonoBehaviour
         rebind.Start();
     }
 
-    private IEnumerator BlockForOneFrame()
+    private IEnumerator BlockForOneFrame(int BindingIndex)
     {
         yield return null;
         yield return null;
-        DoRebind(ActionToBind, 0);
+        DoRebind(ActionToBind, BindingIndex);
     }
 }

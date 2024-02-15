@@ -14,7 +14,6 @@ public class EHUIControllerBindingScreen : MonoBehaviour
     }
 
     public UnityAction<int> OnRebindScreenClosed;
-    
     [SerializeField]
     private List<EHUIControllerBind> ControllerBinds;
     [SerializeField] 
@@ -36,10 +35,11 @@ public class EHUIControllerBindingScreen : MonoBehaviour
     {
         GameInput = new HoloGameInput();
         EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
-        Dictionary<string, string> AltBindings = Settings.GetPlayerGamepadInputBindings(AssociatedController.Index);
-        foreach (var KeyValueAltBinding in AltBindings)
+        List<FKeybindData> AltBindings = Settings.GetPlayerGamepadInputBindings(AssociatedController.Index);
+        foreach (var KeybindData in AltBindings)
         {
-            GameInput.FindAction(KeyValueAltBinding.Key).ApplyBindingOverride(KeyValueAltBinding.Value);
+            GameInput.FindAction(KeybindData.ActionName)
+                .ApplyBindingOverride(KeybindData.BindingIndex, KeybindData.KeybindPath);
         }
     }
 
@@ -74,7 +74,7 @@ public class EHUIControllerBindingScreen : MonoBehaviour
     {
         EHUIControllerBind ControllerBind = ControllerBinds[Index];
         PopupBindingScreen.gameObject.SetActive(true);
-        PopupBindingScreen.OpenUIRebindPopup(AssociatedController.Index, ControllerBind);
+        PopupBindingScreen.OpenUIRebindPopup(AssociatedController.Index, ControllerBind, GetKeybindIndex());
         CurrentState = EControllerBindState.ConfigureAll;
     }
 
@@ -168,17 +168,25 @@ public class EHUIControllerBindingScreen : MonoBehaviour
 
     public void ConfigureAllInputs()
     {
-        ConfigureAllInputsIndex = 0;
+        // If we are using a keyboard we can allow users to change their movement inputs
+        ConfigureAllInputsIndex = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(AssociatedController.Index) is Keyboard ? 0 : 4;
         OpenKeyRebindPopup(ConfigureAllInputsIndex);
     }
 
     public void SaveKeybinds()
     {
-        Dictionary<string, string> AltKeybinds = new Dictionary<string, string>();
+        List<FKeybindData> AltKeybinds = new List<FKeybindData>();
         foreach (EHUIControllerBind Keybind in ControllerBinds)
         {
             InputAction Action = Keybind.GetInputAction();
-            AltKeybinds.Add(Action.name, Action.bindings[0].effectivePath);
+            int BindingIndex = Keybind.GetBindingIndex() == 0 ? GetKeybindIndex() : Keybind.GetBindingIndex();
+            FKeybindData KeybindData = new FKeybindData()
+            {
+                ActionName = Action.name,
+                BindingIndex = BindingIndex,
+                KeybindPath = Action.bindings[BindingIndex].effectivePath
+            };
+            AltKeybinds.Add(KeybindData);
         }
 
         EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
@@ -190,9 +198,14 @@ public class EHUIControllerBindingScreen : MonoBehaviour
         foreach (EHUIControllerBind Keybind in ControllerBinds)
         {
             InputAction Action = Keybind.GetInputAction();
-            Keybind.GetInputAction().RemoveBindingOverride(0);
+            Keybind.GetInputAction().RemoveBindingOverride(GetKeybindIndex());
             Keybind.UpdateBindingUI();
         }
         SaveKeybinds();
+    }
+
+    public int GetKeybindIndex()
+    {
+        return EHGameInstance.Instance.GetPlayerInputDeviceByIndex(AssociatedController.Index) is Keyboard ? 1 : 0;
     }
 }

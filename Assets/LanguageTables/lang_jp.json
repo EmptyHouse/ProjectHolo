@@ -38,7 +38,7 @@
         },
         {
             "Key": "Des_Exit",
-            "Value": "\u30d7\u30ec\u30a4\u3057\u3066\u3044\u305f\u3060\u304d\u3042\u308a\u304c\u3068\u3046\u3054\u3056\u3044\u307e\u3059"
+            "Value": "\u3042\u308a\u304c\u3068\u3046\u3054\u3056\u3044\u307e\u3059"
         },
         {
             "Key": "ChrSl_Locked",
@@ -79,6 +79,22 @@
         {
             "Key": "Map_NmAtl",
             "Value": "\u30a2\u30c8\u30e9\u30f3\u30c6\u30a3\u30b9"
+        },
+        {
+            "Key": "Key_Up",
+            "Value": "Up"
+        },
+        {
+            "Key": "Key_Dwn",
+            "Value": "Down"
+        },
+        {
+            "Key": "Key_rt",
+            "Value": "Right"
+        },
+        {
+            "Key": "key_lft",
+            "Value": "Left"
         },
         {
             "Key": "Key_Lt",
@@ -182,7 +198,7 @@
         },
         {
             "Key": "Gam_Hit",
-            "Value": "Hit!"
+            "Value": "\u6253\u3064!"
         },
         {
             "Key": "Gam_Lding",
@@ -191,6 +207,10 @@
         {
             "Key": "Gam_Win",
             "Value": "{0}\u3042\u306a\u305f\u306e\u52dd\u3061\u3067\u3059\uff01"
+        },
+        {
+            "Key": "Gam_lose",
+            "Value": "\u5fc3\u3092\u5931\u308f\u306a\u3044\u3067\u304f\u3060\u3055\u3044!"
         },
         {
             "Key": "Char_Gura",
@@ -267,30 +287,6 @@
         {
             "Key": "Trn_TimeScale",
             "Value": "\u6642\u9593\u30b9\u30b1\u30fc\u30eb"
-        },
-        {
-            "Key": "Lng_En",
-            "Value": "English"
-        },
-        {
-            "Key": "Lng_Cn",
-            "Value": "\u7b80\u4f53\u4e2d\u6587"
-        },
-        {
-            "Key": "Lng_CnTr",
-            "Value": "\u7e41\u9ad4\u4e2d\u6587"
-        },
-        {
-            "Key": "Lng_Jp",
-            "Value": "\u65e5\u672c\u8a9e"
-        },
-        {
-            "Key": "Lng_In",
-            "Value": "Bahasa Indonesia"
-        },
-        {
-            "Key": "Lng_Es",
-            "Value": "Espa\u00f1ol"
         }
     ]
 }

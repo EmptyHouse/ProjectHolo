@@ -2,7 +2,7 @@
     "KeyValueList": [
         {
             "Key": "Spl_PressStart",
-            "Value": "-\u9ede\u6309\u4ee5\u958b\u59cb-"
+            "Value": "-\u9ede\u6309\u4ee5\u958b\u59cb\u904a\u6232-"
         },
         {
             "Key": "Lby_Local",
@@ -14,7 +14,7 @@
         },
         {
             "Key": "Lby_Settings",
-            "Value": "\u914d\u7f6e"
+            "Value": "\u8a2d\u7f6e"
         },
         {
             "Key": "Lby_Exit",
@@ -26,7 +26,7 @@
         },
         {
             "Key": "Des_Local",
-            "Value": "\u8207\u73a9\u5bb6\u6216 CPU \u9032\u884c 1v1 \u6bd4\u8cfd"
+            "Value": "\u8207\u73a9\u5bb6\u6216\u8a08\u7b97\u6a5f\u9032\u884c1v1\u6bd4\u62fc"
         },
         {
             "Key": "Des_Training",
@@ -46,7 +46,7 @@
         },
         {
             "Key": "ChrSl_Title",
-            "Value": "\u9078\u64c7\u60a8\u7684\u9078\u624b"
+            "Value": "\u9078\u64c7\u60a8\u7684\u62bc\u5e2b"
         },
         {
             "Key": "ChrSl_P1",
@@ -81,6 +81,22 @@
             "Value": "\u4e9e\u7279\u862d\u8482\u65af"
         },
         {
+            "Key": "Key_Up",
+            "Value": "Up"
+        },
+        {
+            "Key": "Key_Dwn",
+            "Value": "Down"
+        },
+        {
+            "Key": "Key_rt",
+            "Value": "Right"
+        },
+        {
+            "Key": "key_lft",
+            "Value": "Left"
+        },
+        {
             "Key": "Key_Lt",
             "Value": "\u7c21\u55ae"
         },
@@ -102,7 +118,7 @@
         },
         {
             "Key": "Key_Grb",
-            "Value": "\u6293\u63e1"
+            "Value": "\u6293"
         },
         {
             "Key": "Key_Brst",
@@ -182,7 +198,7 @@
         },
         {
             "Key": "Gam_Hit",
-            "Value": "Hit!"
+            "Value": "\u7cbe\u6e96\u547d\u4e2d!"
         },
         {
             "Key": "Gam_Lding",
@@ -190,7 +206,11 @@
         },
         {
             "Key": "Gam_Win",
-            "Value": "{0} \u60a8\u8d0f\u4e86!"
+            "Value": "{0} \u65d7\u958b\u5f97\u52dd!"
+        },
+        {
+            "Key": "Gam_lose",
+            "Value": "\u591a\u591a\u7df4\u7fd2!"
         },
         {
             "Key": "Char_Gura",
@@ -214,7 +234,7 @@
         },
         {
             "Key": "Trn_BotBlock",
-            "Value": "\u673a\u5668\u4eba\u6a21\u5757"
+            "Value": "\u6a5f\u5668\u4eba\u6a21\u5757"
         },
         {
             "Key": "Trn_AftrHitStn",
@@ -267,30 +287,6 @@
         {
             "Key": "Trn_TimeScale",
             "Value": "\u6642\u9593"
-        },
-        {
-            "Key": "Lng_En",
-            "Value": "English"
-        },
-        {
-            "Key": "Lng_Cn",
-            "Value": "\u7b80\u4f53\u4e2d\u6587"
-        },
-        {
-            "Key": "Lng_CnTr",
-            "Value": "\u7e41\u9ad4\u4e2d\u6587"
-        },
-        {
-            "Key": "Lng_Jp",
-            "Value": "\u65e5\u672c\u8a9e"
-        },
-        {
-            "Key": "Lng_In",
-            "Value": "Bahasa Indonesia"
-        },
-        {
-            "Key": "Lng_Es",
-            "Value": "Espa\u00f1ol"
         }
     ]
 }

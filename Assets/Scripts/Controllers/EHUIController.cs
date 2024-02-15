@@ -35,6 +35,7 @@ public class EHUIController : MonoBehaviour
     }
     
     public int Index { get; set; }
+    public InputDevice LastUsedDevice { get; private set; }
     
     private const float Joystick_Deadzone = .55f;
 
@@ -85,8 +86,8 @@ public class EHUIController : MonoBehaviour
         ResetDefaults.canceled += OnResetDefaultsAction;
 
         InputAction CreditsAction = AssociatedPlayerInput.actions["Credits"];
-        CreditsAction.started += OnCreditsButtonPresed;
-        CreditsAction.canceled += OnCreditsButtonPresed;
+        CreditsAction.started += OnCreditsButtonPressed;
+        CreditsAction.canceled += OnCreditsButtonPressed;
 
         JoystickAction = AssociatedPlayerInput.actions[MoveActionName];
         enabled = true;
@@ -113,8 +114,8 @@ public class EHUIController : MonoBehaviour
         RebindAction.canceled -= OnRebindAction;
         
         InputAction CreditsAction = AssociatedPlayerInput.actions["Credits"];
-        CreditsAction.started -= OnCreditsButtonPresed;
-        CreditsAction.canceled -= OnCreditsButtonPresed;
+        CreditsAction.started -= OnCreditsButtonPressed;
+        CreditsAction.canceled -= OnCreditsButtonPressed;
         
         JoystickAction = null;
         enabled = false;
@@ -146,6 +147,7 @@ public class EHUIController : MonoBehaviour
     #region button inputs
     private void OnSubmitAction(CallbackContext Context)
     {
+        LastUsedDevice = Context.control.device;
         if (Context.ReadValueAsButton())
         {
             OnButtonPressedEvent?.Invoke(EUIButtonInput.Submit, Index);
@@ -158,6 +160,7 @@ public class EHUIController : MonoBehaviour
 
     private void OnCancelAction(CallbackContext Context)
     {
+        LastUsedDevice = Context.control.device;
         if (Context.ReadValueAsButton())
         {
             OnButtonPressedEvent?.Invoke(EUIButtonInput.Cancel, Index);
@@ -170,6 +173,7 @@ public class EHUIController : MonoBehaviour
 
     private void OnConfirmAction(CallbackContext Context)
     {
+        LastUsedDevice = Context.control.device;
         if (Context.ReadValueAsButton())
         {
             OnButtonPressedEvent?.Invoke(EUIButtonInput.Confirm, Index);
@@ -182,6 +186,7 @@ public class EHUIController : MonoBehaviour
 
     private void OnRebindAction(CallbackContext Context)
     {
+        LastUsedDevice = Context.control.device;
         if (Context.ReadValueAsButton())
         {
             OnButtonPressedEvent?.Invoke(EUIButtonInput.Rebind, Index);
@@ -194,6 +199,7 @@ public class EHUIController : MonoBehaviour
 
     private void OnResetDefaultsAction(CallbackContext Context)
     {
+        LastUsedDevice = Context.control.device;
         if (Context.ReadValueAsButton())
         {
             OnButtonPressedEvent?.Invoke(EUIButtonInput.ResetDefaults, Index);
@@ -204,8 +210,9 @@ public class EHUIController : MonoBehaviour
         }
     }
 
-    private void OnCreditsButtonPresed(CallbackContext Context)
+    private void OnCreditsButtonPressed(CallbackContext Context)
     {
+        LastUsedDevice = Context.control.device;
         if (Context.ReadValueAsButton())
         {
             OnButtonPressedEvent?.Invoke(EUIButtonInput.Credits, Index);

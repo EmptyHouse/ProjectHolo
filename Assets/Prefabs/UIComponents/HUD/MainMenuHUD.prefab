@@ -2693,7 +2693,7 @@ PrefabInstance:
     - target: {fileID: 8031454192140550760, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
       propertyPath: DefaultBinding
       value: 
-      objectReference: {fileID: 1024203402411207548, guid: 709758a5da870794bbfc8f6d2d2244c3, type: 3}
+      objectReference: {fileID: -5559860462095278603, guid: 709758a5da870794bbfc8f6d2d2244c3, type: 3}
     - target: {fileID: 8031454192140550760, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
       propertyPath: DefaultPlayerIndex
       value: 0

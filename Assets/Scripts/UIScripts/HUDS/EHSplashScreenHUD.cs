@@ -32,6 +32,7 @@ public class EHSplashScreenHUD : EHBaseHUD
     private void BeginLoadMainMenu()
     {
         if (IsTransitioning) return;
+        EHGameInstance.Instance.Player1InputDevice = UIPlayerController.LastUsedDevice;
         StartCoroutine(BeginLoadMainMenuCoroutine());
     }
 

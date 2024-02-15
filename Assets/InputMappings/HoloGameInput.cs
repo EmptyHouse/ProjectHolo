@@ -131,17 +131,6 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": """",
-                    ""id"": ""91c5c843-5117-4818-81d7-da2035dbf9a5"",
-                    ""path"": ""<Gamepad>/dpad"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Gamepad"",
-                    ""action"": ""Move"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
                     ""name"": ""2D Vector"",
                     ""id"": ""d7195891-de02-44d7-a779-17aca0752d41"",
                     ""path"": ""2DVector"",
@@ -195,6 +184,17 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""action"": ""Move"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""91c5c843-5117-4818-81d7-da2035dbf9a5"",
+                    ""path"": ""<Gamepad>/dpad"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Move"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
@@ -286,8 +286,8 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""4a747535-863a-4daa-b84e-47254583e55e"",
-                    ""path"": ""<Keyboard>/enter"",
+                    ""id"": ""eb09a0f4-1521-4218-b774-a35616bff28f"",
+                    ""path"": ""<Gamepad>/start"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -297,8 +297,8 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""eb09a0f4-1521-4218-b774-a35616bff28f"",
-                    ""path"": ""<Gamepad>/start"",
+                    ""id"": ""4a747535-863a-4daa-b84e-47254583e55e"",
+                    ""path"": ""<Keyboard>/enter"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",

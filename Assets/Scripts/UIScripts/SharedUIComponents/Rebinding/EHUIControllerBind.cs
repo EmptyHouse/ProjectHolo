@@ -49,11 +49,13 @@ public class EHUIControllerBind : EHButton
     public void UpdateBindingUI()
     {
         GetBindingInfo(AssociatedAction);
-        UIInputKeyIcon.SetKeyBind(Binding);
+        UIInputKeyIcon?.SetAction(AssociatedAction);
     }
 
     public InputAction GetInputAction()
     {
         return AssociatedAction ?? ActionToBind.action;
     }
+
+    public int GetBindingIndex() => SelectedBinding;
 }
