@@ -50,7 +50,7 @@ public class EHUIControlRebindPopup : MonoBehaviour
                 if (NewControl != LastControlPressed)
                 {
                     LastControlPressed = NewControl;
-                    if (CachedDevice is KeyboardAction.bindings[0].effectivePath.Contains("<Gamepad>"))
+                    if (CachedDevice is Keyboard || Action.bindings[0].effectivePath.Contains("<Gamepad>"))
                     {
                         operation.Dispose();
                         CloseUIRebindPopup();
