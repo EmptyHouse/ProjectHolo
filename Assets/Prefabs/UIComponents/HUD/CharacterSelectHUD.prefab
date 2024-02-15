@@ -2095,6 +2095,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.x
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 5577559369718209225, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
+      propertyPath: DefaultPlayerIndex
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6456295510261112929, guid: c792748d742e8ac4f9a8270323a9d3c9, type: 3}
       propertyPath: m_IsActive
       value: 0
