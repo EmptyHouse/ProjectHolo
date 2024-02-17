@@ -416,6 +416,27 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Ina_AMedium-Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e919a51dc50a2741a8d2ccc0a3b5a0a
+      internalID: -2027550419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -433,6 +454,7 @@ TextureImporter:
       Ina_AMedium-Sheet_11: 1262504001
       Ina_AMedium-Sheet_12: 78121905
       Ina_AMedium-Sheet_13: -664349677
+      Ina_AMedium-Sheet_14: -2027550419
       Ina_AMedium-Sheet_2: -1199797450
       Ina_AMedium-Sheet_3: 800592903
       Ina_AMedium-Sheet_4: 605095339

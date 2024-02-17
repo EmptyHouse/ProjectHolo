@@ -157,8 +157,16 @@
             "Value": "\u8a2d\u7f6e"
         },
         {
+            "Key": "Paus_CmdLst",
+            "Value": "Command List"
+        },
+        {
             "Key": "Paus_Quit",
             "Value": "\u96e2\u958b"
+        },
+        {
+            "Key": "Com_Tit",
+            "Value": "Commands - {0}"
         },
         {
             "Key": "Sett_Title",

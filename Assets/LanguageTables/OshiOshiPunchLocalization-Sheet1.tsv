@@ -38,7 +38,9 @@ Key_Reset	Reset Defaults	重置默认设定	重置默認設定	デフォルト�
 Paus_Title	Pause	暂停	暫停	一時停止	berhenti sebentar	Pausa
 Paus_Resume	Resume	恢复	恢復	回復する	pulih	Reanudar
 Paus_Settings	Settings	设置	設置	設定	mempersiapkan	Ajustes
+Paus_CmdLst	Command List	Command List	Command List	Command List	Command List	Command List
 Paus_Quit	Quit	离开	離開	離れる	meninggalkan	Abandonar
+Com_Tit	Commands - {0}	Commands - {0}	Commands - {0}	Commands - {0}	Commands - {0}	Commands - {0}
 Sett_Title	Settings	设置	設置	設定	mempersiapkan	Ajustes
 Sett_FllScrn	Full Screen	全屏	全屏	全画面表示	layar penuh	Pantalla completa
 Sett_MstrVol	Master Vol	主音量	主音量	マスターボリューム	volume utama	Master Vol

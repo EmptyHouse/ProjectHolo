@@ -157,8 +157,16 @@
             "Value": "mempersiapkan"
         },
         {
+            "Key": "Paus_CmdLst",
+            "Value": "Command List"
+        },
+        {
             "Key": "Paus_Quit",
             "Value": "meninggalkan"
+        },
+        {
+            "Key": "Com_Tit",
+            "Value": "Commands - {0}"
         },
         {
             "Key": "Sett_Title",

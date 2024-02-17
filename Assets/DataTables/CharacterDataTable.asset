@@ -32,6 +32,52 @@ MonoBehaviour:
     - {fileID: 2800000, guid: f7e6ada696b123e4ea270897cae49d06, type: 3}
     - {fileID: 2800000, guid: 32dda168c5b25dc409e32ae630921667, type: 3}
     - {fileID: 2800000, guid: cec1ebc02513fc541a96aba7cc3a7f67, type: 3}
+    CharacterCommandList:
+    - CommandName: Wake Up Slap
+      CommandIcons: {fileID: 793725967, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1594514765, guid: 450aaa7834a93d9488489c6ca963d1b9, type: 3}
+    - CommandName: Waking Tail
+      CommandIcons: {fileID: -2136011396, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -287750447, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+    - CommandName: Shark Strength
+      CommandIcons: {fileID: -1601830860, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -230086745, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
+    - CommandName: "Carcharias Tr\xEDaina"
+      CommandIcons: {fileID: 884059733, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 160506385, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+    - CommandName: Sneaking Sweep
+      CommandIcons: {fileID: -1450220267, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1537636657, guid: de312789fe95e5c4f90bc6a1421d989a, type: 3}
+    - CommandName: Total-Tidal Wave
+      CommandIcons: {fileID: -210147804, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 832266634, guid: 5abf516df8b18b94999635f4135e09ee, type: 3}
+    - CommandName: Hydro-Quake
+      CommandIcons: {fileID: -802573295, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1156885919, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+    - CommandName: Conviction Kick
+      CommandIcons: {fileID: -2019131704, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 142373415, guid: 0715cbd63eeafc94b8baec1fb3dcf718, type: 3}
+    - CommandName: Aqua Ring
+      CommandIcons: {fileID: -1927231710, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -418812565, guid: 3698aab77288692419a344781f283be6, type: 3}
+    - CommandName: Tail Whip
+      CommandIcons: {fileID: 572136427, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -510405266, guid: 276c78f340d373b4ea7937e63a02c450, type: 3}
+    - CommandName: "Piptein Carcharias Tr\xEDaina"
+      CommandIcons: {fileID: -750711617, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 996209305, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+    - CommandName: Rotated Shark
+      CommandIcons: {fileID: -624711153, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 913409135, guid: 186a457684604594a8692abb06e0d969, type: 3}
+    - CommandName: EX-Rotated Shark
+      CommandIcons: {fileID: 1180573270, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -1941589343, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
+    - CommandName: Shark Strike
+      CommandIcons: {fileID: -1686328745, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -1941589343, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
+    - CommandName: Ancient Bubble Technique
+      CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -1941589343, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
   - Id: ina
     CharacterName:
       TextId: Char_Ina
@@ -50,3 +96,37 @@ MonoBehaviour:
     - {fileID: 2800000, guid: 30594f69d658d1c4abc1bb81e8135a8c, type: 3}
     - {fileID: 2800000, guid: 1c497db5a33404047a96a74becba9bad, type: 3}
     - {fileID: 2800000, guid: 95e093e56d67dc447b8146f8e752bab0, type: 3}
+    CharacterCommandList:
+    - CommandName: 'Book Worm '
+      CommandIcons: {fileID: 793725967, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -1428913076, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+    - CommandName: 'Speed Reader '
+      CommandIcons: {fileID: -1923043989, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 451460340, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+    - CommandName: 'Crow-Bonk  '
+      CommandIcons: {fileID: -2136011396, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -940659435, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
+    - CommandName: 'Tenta-Spin '
+      CommandIcons: {fileID: -1601830860, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -255179121, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+    - CommandName: Dr. Oopsie
+      CommandIcons: {fileID: -1450220267, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -1547655916, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
+    - CommandName: Low Blow
+      CommandIcons: {fileID: -210147804, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1825011717, guid: 63249e231fe5fe74093e90cc4a8c5e9c, type: 3}
+    - CommandName: 'Cursed Ascent '
+      CommandIcons: {fileID: -802573295, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -192749552, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+    - CommandName: Blunt Narrative
+      CommandIcons: {fileID: -2019131704, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1679166952, guid: 5a993911fd3d9884fb54cd9d6a87083c, type: 3}
+    - CommandName: 'Cthulhu''s Reach '
+      CommandIcons: {fileID: -1927231710, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -2027550419, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+    - CommandName: Crushing Descension
+      CommandIcons: {fileID: 572136427, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1631972344, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+    - CommandName: 'Forbidden Magic '
+      CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 817022019, guid: 6e37a6f6d15c63e48b6f7a59ea83e15a, type: 3}

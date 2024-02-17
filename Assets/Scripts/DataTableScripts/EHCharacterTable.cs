@@ -37,6 +37,15 @@ public class EHCharacterData  : EHTableRow
     public Sprite CharacterSelectImage;
     public Sprite MatchIntroPortrait;
     public List<Texture2D> ColorPalettes;
+    public List<EHCharacterCommandData> CharacterCommandList;
+}
+
+[System.Serializable]
+public class EHCharacterCommandData
+{
+    public string CommandName;
+    public Sprite CommandIcons;
+    public Sprite CommandImage;
 }
 
 [System.Serializable]

@@ -1740,8 +1740,32 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Programming:\n- EmptyHouse\n\nArt/Animations:\n- EmptyHouse\n- Shuu\n\nMusic:\n-
-    Joshuakun64 / Pinade\n\nLicenses:\nZpix Font (For Personal Prod) \n"
+  m_text: 'Programming:
+
+    - EmptyHouse
+
+
+    Art/Animations:
+
+    - EmptyHouse
+
+    -
+    Shuu
+
+
+    Music:
+
+    - Joshuakun64 / Pinade
+
+
+    Licenses:
+
+    This is a
+    fan game, Not Associated With Cover
+
+    Zpix Font (For Personal Prod)
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 02ac2a94d21dfbd4591606a046eab806, type: 2}
   m_sharedMaterial: {fileID: 2051661050538766587, guid: 02ac2a94d21dfbd4591606a046eab806, type: 2}
@@ -1768,8 +1792,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 5
-  m_fontSizeBase: 5
+  m_fontSize: 4
+  m_fontSizeBase: 4
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

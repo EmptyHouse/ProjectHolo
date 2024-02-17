@@ -22,6 +22,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private EHCharacterColorSelect CharacterColorSelect;
         [SerializeField] 
         private EHUIControllerBindingScreen PlayerRebindScreen;
+        [SerializeField]
+        private RectTransform RebindContextAction;
         private bool IsActive = true;
         private EHCharacterData CachedCharacterData;
         private int CachedColorPalette;
@@ -84,10 +86,10 @@ namespace EmptyHouseGames.ProjectHolo.UI
             this.PreviewCharacter = PreviewCharacter;
         }
 
-        public void UpdatePlayerSelectionState(EHCharacterSelectScene.EPlayerSelectionState PlayerSelectionState)
+        public void UpdatePlayerSelectionState(int PlayerIndex, EHCharacterSelectScene.EPlayerSelectionState PlayerSelectionState)
         {
             CharacterColorSelect.gameObject.SetActive(PlayerSelectionState == EHCharacterSelectScene.EPlayerSelectionState.ColorSelection);
-            
+            bool IsPlayerInput = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerIndex) != null;
             switch (PlayerSelectionState)
             {
                 case EHCharacterSelectScene.EPlayerSelectionState.Confirmed:
@@ -96,6 +98,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     CharacterPortraitGroup.SetPortraitOpacity(.5f);
                     PreviewCharacter.gameObject.SetActive(true);
                     ReadyText.gameObject.SetActive(true);
+                    RebindContextAction.gameObject.SetActive(false);
                     break;
                 case EHCharacterSelectScene.EPlayerSelectionState.ColorSelection:
                     CharacterPortraitGroup.gameObject.SetActive(true);
@@ -104,6 +107,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     PreviewCharacter.UpdateCharacterPreview(CachedCharacterData.Id);
                     UpdateCharacterColorSelection(CachedColorPalette);
                     ReadyText.gameObject.SetActive(false);
+                    RebindContextAction.gameObject.SetActive(false);
                     break;
                 case EHCharacterSelectScene.EPlayerSelectionState.NotSelected:
                     CharacterPortraitGroup.SetPortraitOpacity(1.0f);
@@ -111,6 +115,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     PreviewCharacter.gameObject.SetActive(false);
                     OnCharacterSelectionCancelled();
                     ReadyText.gameObject.SetActive(false);
+                    RebindContextAction.gameObject.SetActive(IsPlayerInput);
                     break;
             }
         }

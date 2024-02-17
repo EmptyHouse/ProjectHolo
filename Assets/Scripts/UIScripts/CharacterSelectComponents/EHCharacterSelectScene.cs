@@ -310,7 +310,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             
             SelectionState.PlayerSelectionState = PlayerSelectionState;
             CurrentCharacterSelection[PlayerIndex] = SelectionState;
-            CharacterInfoList[PlayerIndex].UpdatePlayerSelectionState(PlayerSelectionState);
+            CharacterInfoList[PlayerIndex].UpdatePlayerSelectionState(PlayerIndex, PlayerSelectionState);
             // Update the total selected count
             SelectedCount = 0; 
             for (int i = 0; i < CurrentCharacterSelection.Length; ++i)

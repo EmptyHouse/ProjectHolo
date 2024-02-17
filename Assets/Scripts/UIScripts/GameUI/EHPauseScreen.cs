@@ -68,6 +68,13 @@ public class EHPauseScreen : EHBaseScene
         StartCoroutine(ResumeAfterOneFrame());
     }
 
+    public void OnCommandUIButtonPressed()
+    {
+        AssociatedHUD.PushScene("Command");
+        EHBaseScene Scene = AssociatedHUD.FindSceneByName("Command");
+        if (Scene != null) ((EHCommandScene) Scene).SetPlayerControllerNum(CachedPlayerNum);
+    }
+
     public void OnSettingsPressed()
     {
         AssociatedHUD.PushScene("Settings");

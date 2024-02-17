@@ -829,6 +829,7 @@ MonoBehaviour:
   CharacterPortraitGroup: {fileID: 0}
   CharacterColorSelect: {fileID: 4937893516566801677}
   PlayerRebindScreen: {fileID: 2439551694830296395}
+  RebindContextAction: {fileID: 3099014434844076950}
 --- !u!1 &8919071781135400618
 GameObject:
   m_ObjectHideFlags: 0
@@ -993,7 +994,7 @@ PrefabInstance:
       objectReference: {fileID: 1024203402411207548, guid: 709758a5da870794bbfc8f6d2d2244c3, type: 3}
     - target: {fileID: 5835667585128027035, guid: f849a04002d8bc1499982b2855e79690, type: 3}
       propertyPath: HideIfDefaultControllerNull
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7881372059929120575, guid: f849a04002d8bc1499982b2855e79690, type: 3}
       propertyPath: m_Pivot.x

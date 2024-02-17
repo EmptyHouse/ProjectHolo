@@ -1200,17 +1200,29 @@ PrefabInstance:
       propertyPath: m_RootOrder
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 5916339305578758375, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -3864.1829
+      objectReference: {fileID: 0}
+    - target: {fileID: 5916339305578758375, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1610.0757
+      objectReference: {fileID: 0}
     - target: {fileID: 6354861364956860631, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
       propertyPath: ScenesTable.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
       propertyPath: ScenesTable.Array.data[2].Id
       value: TrainingSettings
+      objectReference: {fileID: 0}
+    - target: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+      propertyPath: ScenesTable.Array.data[3].Id
+      value: Command
       objectReference: {fileID: 0}
     - target: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
       propertyPath: ScenesTable.Array.data[0].Scene
@@ -1220,6 +1232,10 @@ PrefabInstance:
       propertyPath: ScenesTable.Array.data[2].Scene
       value: 
       objectReference: {fileID: 3897613833403616748}
+    - target: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+      propertyPath: ScenesTable.Array.data[3].Scene
+      value: 
+      objectReference: {fileID: 840393054979014514}
     - target: {fileID: 8354434754699164321, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
       propertyPath: m_Name
       value: GameHUDTraining
@@ -1322,6 +1338,17 @@ PrefabInstance:
       addedObject: {fileID: 5653071525594193660}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+--- !u!114 &840393054979014514 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5855572107387859699, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+  m_PrefabInstance: {fileID: 6551196807155895681}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 041edfa53c337c744a59b9d43660556f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &2961799466307696429 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8354434754699164332, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
