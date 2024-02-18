@@ -217,6 +217,10 @@
             "Value": "{0} Anda menang!"
         },
         {
+            "Key": "Gam_Draw",
+            "Value": "Draw"
+        },
+        {
             "Key": "Gam_lose",
             "Value": "Jangan patah semangat"
         },

@@ -422,6 +422,7 @@ GameObject:
   - component: {fileID: 70225305147679290}
   - component: {fileID: 5386947272417549379}
   - component: {fileID: 1147076923328187479}
+  - component: {fileID: 5313376668419557808}
   m_Layer: 10
   m_Name: WinsText
   m_TagString: Untagged
@@ -547,6 +548,21 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5313376668419557808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109944173275438143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab4d46bc50fdf14c8f47a3158cd67d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultText:
+    TextId: 
+    TextHashCode: 0
 --- !u!1 &1824301527722976462
 GameObject:
   m_ObjectHideFlags: 0
@@ -1522,7 +1538,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &5548795820239543370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1578,6 +1594,7 @@ MonoBehaviour:
   CharFrames:
   - {fileID: 4644903665951506970}
   - {fileID: 1846830230278779438}
+  WinnerText: {fileID: 5313376668419557808}
 --- !u!1 &5548795820339162067
 GameObject:
   m_ObjectHideFlags: 0

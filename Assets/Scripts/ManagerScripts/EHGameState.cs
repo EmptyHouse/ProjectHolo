@@ -151,6 +151,26 @@ public class EHGameState : MonoBehaviour, ISerializable
     {
         CurrentFrame = 0;
     }
+
+    public int GetWinner()
+    {
+        bool FoundWinner = false;
+        int Winner = 0;
+        for (int i = 0; i < PlayerControllers.Count; ++i)
+        {
+            if (PlayerControllers[i].PlayerState.r_RoundsWon >= TotalRoundsToWin)
+            {
+                if (FoundWinner)
+                {
+                    return -1;
+                }
+                Winner = i;
+                FoundWinner = true;
+            }
+        }
+
+        return Winner;
+    }
     #region override methods
 
     #endregion override methods

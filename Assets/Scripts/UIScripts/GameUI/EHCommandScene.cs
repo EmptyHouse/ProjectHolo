@@ -86,8 +86,9 @@ public class EHCommandScene : EHBaseScene
         PopMe();
     }
 
-    public void SetupCharacterCommands(string CharacterId)
+    private void SetupCharacterCommands(string CharacterId)
     {
+        CommandScroll.content.position = Vector2.zero;
         EHCharacterData Data = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
         CharacterPortrait.sprite = Data.CharacterSelectImage;
         TitleTextComponent.SetTextWithParams(titleText, Data.CharacterName);

@@ -13,7 +13,14 @@ public class EHLocalizedTextComponent : MonoBehaviour
     private void Awake()
     {
         TextComponent = GetComponent<TMP_Text>();
-        SetText(DefaultText);
+        if (args != null)
+        {
+            SetTextWithParams(DefaultText, args);
+        }
+        else
+        {
+            SetText(DefaultText);
+        }
         EHGameInstance.Instance.GetLocalizedManager().OnLanguageUpdated += OnLanguageUpdatedEvent;
     }
 
@@ -28,6 +35,7 @@ public class EHLocalizedTextComponent : MonoBehaviour
     {
         if (!TextId.IsValid()) return;
         DefaultText = TextId;
+        args = null;
         if (TextComponent)
         {
             TextComponent.text = TextId.ToString();
@@ -47,7 +55,11 @@ public class EHLocalizedTextComponent : MonoBehaviour
     public void SetTextWithParams(FText Text, params object[] args)
     {
         this.args = args;
-        TextComponent.text = string.Format(Text.ToString(), args);
+        DefaultText = Text;
+        if (TextComponent)
+        {
+            TextComponent.text = string.Format(Text.ToString(), args);
+        }
     }
 
     private void OnLanguageUpdatedEvent()

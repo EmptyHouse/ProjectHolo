@@ -23,6 +23,11 @@ public class EHUIOverlay : MonoBehaviour
     private Animator anim;
     [SerializeField]
     private EHMatchIntroCharFrame[] CharFrames;
+    [SerializeField]
+    private EHLocalizedTextComponent WinnerText;
+
+    private FText winnerText = "Gam_Win";
+    private FText drawText = "Gam_Draw";
 
     private void Awake()
     {
@@ -58,10 +63,24 @@ public class EHUIOverlay : MonoBehaviour
                 return;
             case EHGameState.EMatchState.EndMatch:
                 anim.Play(Anim_EndMatch);
+                SetWinnerText();
                 return;;
             case EHGameState.EMatchState.EndMatchTransition:
                 FadeUI.FadeIn(1);
                 return;
+        }
+    }
+
+    private void SetWinnerText()
+    {
+        int Winner = EHGameInstance.Instance.GameState.GetWinner();
+        if (Winner < 0)
+        {
+            WinnerText.SetText(drawText);
+        }
+        else
+        {
+            WinnerText.SetTextWithParams(winnerText, $"P{Winner + 1}");
         }
     }
 }

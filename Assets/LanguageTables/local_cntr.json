@@ -217,6 +217,10 @@
             "Value": "{0} \u65d7\u958b\u5f97\u52dd!"
         },
         {
+            "Key": "Gam_Draw",
+            "Value": "Draw"
+        },
+        {
             "Key": "Gam_lose",
             "Value": "\u591a\u591a\u7df4\u7fd2!"
         },
