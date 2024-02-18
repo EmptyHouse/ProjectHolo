@@ -3,8 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -15,6 +13,9 @@ public class EHCommandScene : EHBaseScene
         "gura",
         "ina"
     };
+
+    [SerializeField] 
+    private EHUIInputKey InputKey;
     private List<EHCommandSegment> CommandSegments = new List<EHCommandSegment>();
     [SerializeField]
     private ScrollRect CommandScroll;
@@ -61,6 +62,7 @@ public class EHCommandScene : EHBaseScene
     public void SetPlayerControllerNum(int PlayerIndex)
     {
         EHBaseController Controller = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerIndex);
+        InputKey.SetControllerTypeByPlayerIndex(PlayerIndex);
         if (Controller != null)
         {
             string CharacterId = Controller.PossessedCharacter.GetCharacterId();

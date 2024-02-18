@@ -71,10 +71,10 @@ MonoBehaviour:
       CommandImage: {fileID: 913409135, guid: 186a457684604594a8692abb06e0d969, type: 3}
     - CommandName: EX-Rotated Shark
       CommandIcons: {fileID: 1180573270, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: -1941589343, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
+      CommandImage: {fileID: 913409135, guid: 186a457684604594a8692abb06e0d969, type: 3}
     - CommandName: Shark Strike
       CommandIcons: {fileID: -1686328745, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: -1941589343, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
+      CommandImage: {fileID: 1456559107, guid: 186a457684604594a8692abb06e0d969, type: 3}
     - CommandName: Ancient Bubble Technique
       CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: -1941589343, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}

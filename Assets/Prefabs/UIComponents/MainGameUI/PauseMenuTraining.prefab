@@ -12,6 +12,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -36
       objectReference: {fileID: 0}
+    - target: {fileID: 800327778316162861, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+      propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnQuitPressed
+      objectReference: {fileID: 0}
+    - target: {fileID: 3738339083450700364, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+      propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnResumePressed
+      objectReference: {fileID: 0}
+    - target: {fileID: 3738339083450700365, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4456031202811903217, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -94,7 +106,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4606890555751478165, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: SelectableUIList.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4606890555751478165, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: SelectableUIList.Array.data[2]
@@ -103,10 +115,30 @@ PrefabInstance:
     - target: {fileID: 4606890555751478165, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: SelectableUIList.Array.data[3]
       value: 
+      objectReference: {fileID: 731731437556703491}
+    - target: {fileID: 4606890555751478165, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+      propertyPath: SelectableUIList.Array.data[4]
+      value: 
       objectReference: {fileID: 5248446782458196501}
+    - target: {fileID: 5326296596555646010, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -22
+      objectReference: {fileID: 0}
+    - target: {fileID: 5326296596555646011, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+      propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnCommandUIButtonPressed
+      objectReference: {fileID: 0}
     - target: {fileID: 6617754803222108356, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_Name
       value: PauseMenuTraining
+      objectReference: {fileID: 0}
+    - target: {fileID: 8712325505189916370, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+      propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnSettingsPressed
+      objectReference: {fileID: 0}
+    - target: {fileID: 8712325505189916371, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -116,6 +148,17 @@ PrefabInstance:
       addedObject: {fileID: 8024853921586697451}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+--- !u!114 &731731437556703491 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5326296596555646011, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
+  m_PrefabInstance: {fileID: 4885683582848197944}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e020327f8698fa44681088906ac41c8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &5248446782458196501 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 800327778316162861, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
@@ -313,7 +356,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3491955005072077813, guid: 758956a81f95cc14b85902694b62442b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -18
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 3491955005072077813, guid: 758956a81f95cc14b85902694b62442b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

@@ -68,6 +68,11 @@ public class EHUIInputKey : MonoBehaviour
         {
             ControllerType = EControllerType.Default;
         }
+
+        if (DefaultBinding)
+        {
+            SetAction(DefaultBinding);
+        }
     }
 
     public void SetAction(InputAction Action)
