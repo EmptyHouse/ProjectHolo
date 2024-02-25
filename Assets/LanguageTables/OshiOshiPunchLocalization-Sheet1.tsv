@@ -10,7 +10,7 @@ Des_Training	Practice combos with no time limit!	不带时间限制地练习连�
 Des_Settings	Toggle various game settings	切换各种游戏设置	切換各種遊戲設置	さまざまなゲーム設定を切り替えます	Pengaturan untuk mengganti berbagai peraturan permainan	Alternar varias configuraciones del juego
 Des_Exit	Thank you for playing!	感谢您的游玩本游戏	感謝您遊玩本遊戲	ありがとうございます	Terimakasih telah bermain	¡Gracias por jugar!
 ChrSl_Locked	Locked	锁定	鎖定	ロックする	Mengunci	bloqueado
-ChrSl_Title	CHOOSE YOUR OSHI!	选中您的押师	選擇您的押師	プレーヤーを選択してください	Pilih pemain Anda	¡ELIGE TU OSHI!
+ChrSl_Title	CHOOSE YOUR OSHI!	选中您的推子	選擇您的推子	推しを選択してください	Pilih pemain Anda	¡ELIGE TU OSHI!
 ChrSl_P1	Player 1	玩家1	玩家1	プレイヤー 1	Pemain1	Jugador 1
 ChrSl_P2	Player 2	玩家2	玩家2	プレイヤー 2	Pemain2	Jugador 2
 ChrSl_Rebind	Rebind Inputs	重新绑定输入	重新綁定輸入	入力をリバインドする	Gabungkan kembali masukan	Volver a vincular entradas
@@ -19,28 +19,28 @@ Map_NmShrine	Ancient Ones Shrine	古老神殿	古老神殿	古代神殿	Candi ku
 Map_NmTrain	Training Room	训练室	訓練室	トレーニングルーム	ruang latihan	Habitación de entrenamiento
 Map_NmRand	Random	随机	隨機	ランダム	Acak	aleatorio
 Map_NmAtl	Atlantis	亚特兰蒂斯	亞特蘭蒂斯	アトランティス	Atlantis	Atlantis
-Key_Up	Up	Up	Up	Up	Up	Up
-Key_Dwn	Down	Down	Down	Down	Down	Down
-Key_rt	Right	Right	Right	Right	Right	Right
-key_lft	Left	Left	Left	Left	Left	Left
-Key_Lt	Light	新手	簡單	ライト	lampu	Luz
-Key_Med	Medium	正常	中等	中くらい	sedang	Medio
-Key_Hvy	Heavy	专家	困難	重い	Berat	Pesado
-Key_Sp	Special	特殊	特殊	特別	spesial	Especial
+Key_Up	Up	上	上	上	Ke atas	Arriba
+Key_Dwn	Down	下	下	下	Turun	Abajo
+Key_rt	Right	右	右	右	Benar	Bien
+key_lft	Left	左	左	左	Kiri	Izquierda
+Key_Lt	Light	轻度攻势	輕度攻擊	ライト	lampu	Luz
+Key_Med	Medium	中级击打	中等攻擊	中くらい	sedang	Medio
+Key_Hvy	Heavy	超级痛击	超級重擊	重い	Berat	Pesado
+Key_Sp	Special	惊人大招	驚人大招	驚異の技	spesial	Especial
 Key_Dsh	Dash	冲刺	衝刺	スプリント	lari cepat	Estrellarse
 Key_Grb	Grab	抓	抓	把握する	Mencengkeram	Agarrar
-Key_Brst	Burst	爆破	爆破	バースト	meletus	Explosión
+Key_Brst	Burst	爆炸级攻势	爆破攻擊	バースト	meletus	Explosión
 Key_Title	Configure Controls	控制配置	控制配置	コントロールの構成	Konfigurasikan kontrol	Configurar controles
-Key_PrssToBind	Press Any Key To Bind	按任意按钮进行绑定	按任意按鈕進行吧綁定	いずれかのボタンを押してバインドします	Tekan tombol apa saja untuk mengikat	Presione cualquier tecla para vincular
+Key_PrssToBind	Press Any Key To Bind	按任意按钮进行绑定	按任意按鈕進行綁定	いずれかのボタンを押してバインドします	Tekan tombol apa saja untuk mengikat	Presione cualquier tecla para vincular
 Key_PressStrt	Press Start To Cancel	按开始键以取消	按開始鍵以取消	キャンセルするにはスタートを押してください	Tekan mulai untuk membatalkan	Presione Inicio para cancelar
 Key_ConfigureAll	Configure All	配置全部	配置全部	すべてを設定する	Konfigurasikan semua	Configurar todo
 Key_Reset	Reset Defaults	重置默认设定	重置默認設定	デフォルト設定をリセットする	Atur ulang pengaturan default	Restablecer predeterminados
 Paus_Title	Pause	暂停	暫停	一時停止	berhenti sebentar	Pausa
 Paus_Resume	Resume	恢复	恢復	回復する	pulih	Reanudar
 Paus_Settings	Settings	设置	設置	設定	mempersiapkan	Ajustes
-Paus_CmdLst	Command List	Command List	Command List	Command List	Command List	Command List
+Paus_CmdLst	Command List	指令列表	指令列表	コマンド一覧	Daftar Perintah	Lista de comandos
 Paus_Quit	Quit	离开	離開	離れる	meninggalkan	Abandonar
-Com_Tit	Commands - {0}	Commands - {0}	Commands - {0}	Commands - {0}	Commands - {0}	Commands - {0}
+Com_Tit	Commands - {0}	指令 - {0}	指令 - {0}	コマンド - {0}	Perintah- {0}	Comandos - {0}
 Sett_Title	Settings	设置	設置	設定	mempersiapkan	Ajustes
 Sett_FllScrn	Full Screen	全屏	全屏	全画面表示	layar penuh	Pantalla completa
 Sett_MstrVol	Master Vol	主音量	主音量	マスターボリューム	volume utama	Master Vol
@@ -53,7 +53,7 @@ Sett_Cancel	Cancel	取消	取消	キャンセル	Membatalkan	Cancelar
 Gam_Hit	Hit!	会心一击!	精準命中!	打つ!	Hit!	Hit!
 Gam_Lding	Loading...	加载中…	載入中…	読み込み中…	memuat…	Cargando...
 Gam_Win	{0} Wins!	{0} 旗开得胜!	{0} 旗開得勝!	{0}あなたの勝ちです！	{0} Anda menang!	{0}¡Gana!
-Gam_Draw	Draw	Draw	Draw	Draw	Draw	Draw
+Gam_Draw	Draw	双方平手	平局	勝負なし	Draw	Draw
 Gam_lose	Come on!	不要放弃!	多多練習!	心を失わないでください!	Jangan patah semangat	Esforzarse más
 Char_Gura	Gawr Gura	噶呜・古拉	噶呜・古拉	がうる·ぐら	Gawr Gura	Gawr Gura
 Char_Ina	Ninomae Ina'nis	一伊那尓栖	一伊那尓栖	一伊那尓栖	Ninomae Ina'nis	Ninomae Ina'nis

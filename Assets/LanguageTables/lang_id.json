@@ -82,19 +82,19 @@
         },
         {
             "Key": "Key_Up",
-            "Value": "Up"
+            "Value": "Ke atas"
         },
         {
             "Key": "Key_Dwn",
-            "Value": "Down"
+            "Value": "Turun"
         },
         {
             "Key": "Key_rt",
-            "Value": "Right"
+            "Value": "Benar"
         },
         {
             "Key": "key_lft",
-            "Value": "Left"
+            "Value": "Kiri"
         },
         {
             "Key": "Key_Lt",
@@ -158,7 +158,7 @@
         },
         {
             "Key": "Paus_CmdLst",
-            "Value": "Command List"
+            "Value": "Daftar Perintah"
         },
         {
             "Key": "Paus_Quit",
@@ -166,7 +166,7 @@
         },
         {
             "Key": "Com_Tit",
-            "Value": "Commands - {0}"
+            "Value": "Perintah- {0}"
         },
         {
             "Key": "Sett_Title",

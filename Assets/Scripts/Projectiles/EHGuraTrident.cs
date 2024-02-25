@@ -10,6 +10,8 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     public int TimesRedirected { get; private set; }
     // This trident should only be owned by gura, but can be made more generic in the future if needed
     protected EHGawrGura OwningGuraCharacter;
+    [SerializeField]
+    private TrailRenderer TridenTrail;
 
     #region override functions
 
@@ -34,26 +36,26 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
 
     public void RedirectTrident()
     {
-        if (TimesRedirected >= MaxRedirects)
-        {
-            return;
-        }
-
-        EHGameState GameState = GetGameState<EHGameState>();
-
-        EHBaseController OpponentController = GameState.GetOpponentController(OwningGuraCharacter.CharacterController);
-        if (OpponentController)
-        {
-            EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
-            if (OpponentCharacter)
-            {
-                FVector2 TargetPosition = OpponentCharacter.BoxCollider2D.GetCenterPosition();
-                FVector2 TargetVector = TargetPosition - r_Position;
-                r_ZRotation = Mathf.Atan2(TargetVector.Y, TargetVector.X) * Mathf.Rad2Deg;
-                CachedPhysics.Velocity = LaunchSpeed * FVector2.FromRadians(Mathf.Deg2Rad * r_ZRotation);
-                ++TimesRedirected;
-            }
-        }
+        // if (TimesRedirected >= MaxRedirects)
+        // {
+        //     return;
+        // }
+        //
+        // EHGameState GameState = GetGameState<EHGameState>();
+        //
+        // EHBaseController OpponentController = GameState.GetOpponentController(OwningGuraCharacter.CharacterController);
+        // if (OpponentController)
+        // {
+        //     EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
+        //     if (OpponentCharacter)
+        //     {
+        //         FVector2 TargetPosition = OpponentCharacter.BoxCollider2D.GetCenterPosition();
+        //         FVector2 TargetVector = TargetPosition - r_Position;
+        //         r_ZRotation = Mathf.Atan2(TargetVector.Y, TargetVector.X) * Mathf.Rad2Deg;
+        //         CachedPhysics.Velocity = LaunchSpeed * FVector2.FromRadians(Mathf.Deg2Rad * r_ZRotation);
+        //         ++TimesRedirected;
+        //     }
+        // }
     }
 
     public override void OnDespawned()
@@ -68,6 +70,12 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         base.SetOwningActor(OwningActor);
         OwningGuraCharacter = (EHGawrGura) OwningActor;
         OwningGuraCharacter.GuraTrident = this;
+    }
+
+    public override void OnLaunchProjectile(FVector2 LauchDirection)
+    {
+        base.OnLaunchProjectile(LauchDirection);
+        TridenTrail.Clear();
     }
 
     #endregion override functions

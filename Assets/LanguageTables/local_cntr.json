@@ -46,7 +46,7 @@
         },
         {
             "Key": "ChrSl_Title",
-            "Value": "\u9078\u64c7\u60a8\u7684\u62bc\u5e2b"
+            "Value": "\u9078\u64c7\u60a8\u7684\u63a8\u5b50"
         },
         {
             "Key": "ChrSl_P1",
@@ -82,35 +82,35 @@
         },
         {
             "Key": "Key_Up",
-            "Value": "Up"
+            "Value": "\u4e0a"
         },
         {
             "Key": "Key_Dwn",
-            "Value": "Down"
+            "Value": "\u4e0b"
         },
         {
             "Key": "Key_rt",
-            "Value": "Right"
+            "Value": "\u53f3"
         },
         {
             "Key": "key_lft",
-            "Value": "Left"
+            "Value": "\u5de6"
         },
         {
             "Key": "Key_Lt",
-            "Value": "\u7c21\u55ae"
+            "Value": "\u8f15\u5ea6\u653b\u64ca"
         },
         {
             "Key": "Key_Med",
-            "Value": "\u4e2d\u7b49"
+            "Value": "\u4e2d\u7b49\u653b\u64ca"
         },
         {
             "Key": "Key_Hvy",
-            "Value": "\u56f0\u96e3"
+            "Value": "\u8d85\u7d1a\u91cd\u64ca"
         },
         {
             "Key": "Key_Sp",
-            "Value": "\u7279\u6b8a"
+            "Value": "\u9a5a\u4eba\u5927\u62db"
         },
         {
             "Key": "Key_Dsh",
@@ -122,7 +122,7 @@
         },
         {
             "Key": "Key_Brst",
-            "Value": "\u7206\u7834"
+            "Value": "\u7206\u7834\u653b\u64ca"
         },
         {
             "Key": "Key_Title",
@@ -130,7 +130,7 @@
         },
         {
             "Key": "Key_PrssToBind",
-            "Value": "\u6309\u4efb\u610f\u6309\u9215\u9032\u884c\u5427\u7d81\u5b9a"
+            "Value": "\u6309\u4efb\u610f\u6309\u9215\u9032\u884c\u7d81\u5b9a"
         },
         {
             "Key": "Key_PressStrt",
@@ -158,7 +158,7 @@
         },
         {
             "Key": "Paus_CmdLst",
-            "Value": "Command List"
+            "Value": "\u6307\u4ee4\u5217\u8868"
         },
         {
             "Key": "Paus_Quit",
@@ -166,7 +166,7 @@
         },
         {
             "Key": "Com_Tit",
-            "Value": "Commands - {0}"
+            "Value": "\u6307\u4ee4 - {0}"
         },
         {
             "Key": "Sett_Title",
@@ -218,7 +218,7 @@
         },
         {
             "Key": "Gam_Draw",
-            "Value": "Draw"
+            "Value": "\u5e73\u5c40"
         },
         {
             "Key": "Gam_lose",

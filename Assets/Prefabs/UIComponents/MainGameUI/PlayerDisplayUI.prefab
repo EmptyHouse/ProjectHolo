@@ -553,7 +553,6 @@ GameObject:
   - component: {fileID: 7515781504751392449}
   - component: {fileID: 427254578671579238}
   - component: {fileID: 1005767387178988861}
-  - component: {fileID: 7657095261264192709}
   m_Layer: 5
   m_Name: HitText
   m_TagString: Untagged
@@ -678,21 +677,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &7657095261264192709
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2123760754694688514}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ab4d46bc50fdf14c8f47a3158cd67d7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  DefaultText:
-    TextId: Gam_Hit
-    TextHashCode: -659920051
 --- !u!1 &3187929546355135912
 GameObject:
   m_ObjectHideFlags: 0

@@ -32,7 +32,7 @@ public class EHGawrGura : EHPlayableCharacter
                 {
                     GuraTrident.RedirectTrident();
                 }
-
+        
                 return;
         }
     }

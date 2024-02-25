@@ -19,11 +19,11 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1000
-        Knockback: {x: 5, y: 0}
-        BlockedKnockback: {x: 5, y: 0}
-        InAirKnockback: {x: 5, y: 5}
-        HitStunFrames: 15
-        ShieldStunFrames: 15
+        Knockback: {x: 3.5, y: 0}
+        BlockedKnockback: {x: 3.5, y: 0}
+        InAirKnockback: {x: 3.5, y: 5}
+        HitStunFrames: 14
+        ShieldStunFrames: 14
         HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
@@ -33,17 +33,17 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 250
-        Knockback: {x: 1, y: 0}
-        BlockedKnockback: {x: 1, y: 0}
+        Knockback: {x: -1, y: 0}
+        BlockedKnockback: {x: -1, y: 0}
         InAirKnockback: {x: 1, y: 5}
-        HitStunFrames: 10
-        ShieldStunFrames: 10
+        HitStunFrames: 5
+        ShieldStunFrames: 5
         HitFreezeFrames: 5
         AttackType: 0
         AttackHeight: 0
     - NormalizeTimeForHit: 0.4074
       HitData:
-        Damage: 300
+        Damage: 275
         Knockback: {x: 3, y: 0}
         BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 3, y: 5}
@@ -58,9 +58,9 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1300
-        Knockback: {x: 3, y: 0}
+        Knockback: {x: 2, y: 0}
         BlockedKnockback: {x: 2, y: 0}
-        InAirKnockback: {x: 3, y: 6}
+        InAirKnockback: {x: 2, y: 8}
         HitStunFrames: 20
         ShieldStunFrames: 20
         HitFreezeFrames: 12
@@ -75,17 +75,17 @@ MonoBehaviour:
         Knockback: {x: 2, y: 0}
         BlockedKnockback: {x: 2, y: 0}
         InAirKnockback: {x: 2, y: 0}
-        HitStunFrames: 10
-        ShieldStunFrames: 10
+        HitStunFrames: 6
+        ShieldStunFrames: 6
         HitFreezeFrames: 5
         AttackType: 0
         AttackHeight: 0
     - NormalizeTimeForHit: 0.5681818
       HitData:
-        Damage: 300
-        Knockback: {x: 5, y: 25}
-        BlockedKnockback: {x: 5, y: 0}
-        InAirKnockback: {x: 5, y: 25}
+        Damage: 350
+        Knockback: {x: 3.5, y: 25}
+        BlockedKnockback: {x: 3.5, y: 0}
+        InAirKnockback: {x: 3.5, y: 25}
         HitStunFrames: 20
         ShieldStunFrames: 20
         HitFreezeFrames: 15
@@ -116,7 +116,7 @@ MonoBehaviour:
         InAirKnockback: {x: -1, y: 6}
         HitStunFrames: 10
         ShieldStunFrames: 5
-        HitFreezeFrames: 5
+        HitFreezeFrames: 4
         AttackType: 0
         AttackHeight: 1
     - NormalizeTimeForHit: 0.326087
@@ -150,9 +150,9 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1000
-        Knockback: {x: 4, y: 0}
-        BlockedKnockback: {x: 4, y: 0}
-        InAirKnockback: {x: 4, y: 5}
+        Knockback: {x: 3, y: 0}
+        BlockedKnockback: {x: 3, y: 0}
+        InAirKnockback: {x: 3, y: 5}
         HitStunFrames: 15
         ShieldStunFrames: 15
         HitFreezeFrames: 10
@@ -164,9 +164,9 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 1200
-        Knockback: {x: 3, y: 0}
-        BlockedKnockback: {x: 3, y: 0}
-        InAirKnockback: {x: 3, y: 5}
+        Knockback: {x: 2.5, y: 0}
+        BlockedKnockback: {x: 2.5, y: 0}
+        InAirKnockback: {x: 2.5, y: 5}
         HitStunFrames: 30
         ShieldStunFrames: 30
         HitFreezeFrames: 10
@@ -178,20 +178,20 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 350
-        Knockback: {x: -3, y: 0}
-        BlockedKnockback: {x: -3, y: 0}
-        InAirKnockback: {x: -3, y: 5}
-        HitStunFrames: 10
-        ShieldStunFrames: 10
-        HitFreezeFrames: 5
+        Knockback: {x: -2, y: 0}
+        BlockedKnockback: {x: -2, y: 0}
+        InAirKnockback: {x: -2, y: 8}
+        HitStunFrames: 8
+        ShieldStunFrames: 8
+        HitFreezeFrames: 4
         AttackType: 0
         AttackHeight: 2
     - NormalizeTimeForHit: 0.5
       HitData:
         Damage: 500
-        Knockback: {x: 3, y: 30}
+        Knockback: {x: 3, y: 32}
         BlockedKnockback: {x: 3, y: 0}
-        InAirKnockback: {x: 3, y: 30}
+        InAirKnockback: {x: 3, y: 32}
         HitStunFrames: 25
         ShieldStunFrames: 15
         HitFreezeFrames: 15

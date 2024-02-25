@@ -379,12 +379,12 @@ public class EHGameUserSettings : ScriptableObject
     {
         return new FText[]
         {
-            "Lng_En",
-            "Lng_Cn",
-            "Lng_CnTr",
-            // "Lng_Jp",
-            // "Lng_In",
-            // "Lng_Es"
+            "English",
+            "简体中文",
+            "繁體中文",
+            "日本語",
+            // "Indonesia",
+            // "Español"
         };
     }
 
