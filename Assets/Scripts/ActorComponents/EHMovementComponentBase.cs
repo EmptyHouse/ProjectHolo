@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class EHMovementComponentBase : EHActorComponent, ITickable
 {
+    #region const variables
+    public readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
+    #endregion
+    
     public bool r_IsInAir { get; private set; }
     
     public void Tick()
@@ -12,10 +16,7 @@ public class EHMovementComponentBase : EHActorComponent, ITickable
         if (r_IsInAir != YPosition > 0f)
         {
             r_IsInAir = YPosition > 0f;
-            if (!r_IsInAir)
-            {
-                
-            }
+            AssociatedActor.CharacterAnimator?.SetBool(Anim_IsInAir, r_IsInAir);
         }
     }
 

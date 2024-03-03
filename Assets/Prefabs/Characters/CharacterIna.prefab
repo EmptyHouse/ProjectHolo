@@ -132,6 +132,7 @@ Transform:
   - {fileID: 8476018474480507208}
   - {fileID: 6353844427402936127}
   - {fileID: 3889822090120230096}
+  - {fileID: 4803179503626376557}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &-3000044378801930686
@@ -323,9 +324,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a04121ae10d91ee4a89c8f6054a71af2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LaunchPointTransforms: []
+  LaunchPointTransforms:
+  - {fileID: 4803179503626376557}
   ValidProjectilePrefabs:
-  - {fileID: 0}
+  - {fileID: 211396135223858345, guid: ef787d02aeb55684581286db87ac4cac, type: 3}
 --- !u!114 &-8672676140507810302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372,6 +374,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1a18551aef0458943b3df8927bcbb7ff, type: 2}
   - {fileID: 11400000, guid: a94c6d18d9a1103488a66c38e03ae210, type: 2}
   - {fileID: 11400000, guid: 9c4ee15d9af6e6b45bafe3d35f81fc14, type: 2}
+  - {fileID: 11400000, guid: 8d0e87885cf11aa4d86d7cce38b031ce, type: 2}
   - {fileID: 11400000, guid: f37697e13856fc94babc3dd98b3c503b, type: 2}
   - {fileID: 11400000, guid: 7ef5f55b7ca4e5e47aa3494d5a3c86bc, type: 2}
   - {fileID: 11400000, guid: bdc8e2cfb89e54d4b872f4a005254630, type: 2}
@@ -398,6 +401,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d34a8144891263c4da051a1a6fef7c38, type: 2}
   - {fileID: 11400000, guid: c5a5be8af32763e4a966771593312ab2, type: 2}
   - {fileID: 11400000, guid: 44e283b63ca5abc43ab829f69778555b, type: 2}
+  - {fileID: 11400000, guid: 563df2c6516b61c45a85a52bc3bba470, type: 2}
   - {fileID: 11400000, guid: 4e653156ea3c6ea40a524831926b10f3, type: 2}
   - {fileID: 11400000, guid: e8c9f12f391d2b84eb303c52ec01b4a6, type: 2}
   - {fileID: 11400000, guid: 6f541d7f4fe6dc34e91c89353c4da7f8, type: 2}
@@ -840,6 +844,37 @@ Transform:
   - {fileID: 8299384938527123725}
   m_Father: {fileID: 6353844427402936127}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8057924510986953997
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4803179503626376557}
+  m_Layer: 6
+  m_Name: LaunchPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4803179503626376557
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8057924510986953997}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0.5735764, w: 0.8191521}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1081429555237270964}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 70}
 --- !u!1 &8242427360477495380
 GameObject:
   m_ObjectHideFlags: 0

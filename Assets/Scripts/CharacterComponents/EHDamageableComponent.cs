@@ -68,7 +68,7 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     protected void SetHealth(int Health)
     {
         this.Health = Health;
-        CharacterAnimator.SetBool(Anim_IsDead, this.Health <= 0);
+        CharacterAnimator?.SetBool(Anim_IsDead, this.Health <= 0);
     }
 
     protected virtual EHDamageableState InitializeDamageableState()

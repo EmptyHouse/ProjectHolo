@@ -65,6 +65,7 @@ public class EHHitboxComponent : EHActorComponent
         {
             return;
         }
+
         if (IsAttackingHitboxComponent(EnemyHitboxComponent, out EHHitbox ourHitbox, out EHHitbox otherHurtbox))
         {
             AttackedHitboxComponents.Add(EnemyHitboxComponent);

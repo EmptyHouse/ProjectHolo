@@ -39,8 +39,8 @@ public class EHProjectileLaunchComponent : EHActorComponent
                     Y = Mathf.Sign(transform.localScale.x) * LaunchPoint.right.y,
                 };
                 EHBaseProjectile projectile = AssociatedActor.SpawnActor(ValidProjectilePrefabs[ProjectileIndex], SpawnPosition);
+                projectile.SetOwner(AssociatedActor);
                 projectile.SetOwningActor(AssociatedActor);
-                projectile.transform.right =  LaunchDirection;
                 projectile.OnLaunchProjectile(LaunchDirection);
             }
         }

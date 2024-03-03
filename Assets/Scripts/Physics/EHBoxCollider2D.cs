@@ -73,6 +73,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         public EColliderType ColliderType;
         private FRect2D PhysicsSweepRect;
         public EHPhysics2D CachedPhysics { get; private set; }
+        public bool IgnoreWallCollision;
 
         #region monobehaviour methods
         protected override void Awake()

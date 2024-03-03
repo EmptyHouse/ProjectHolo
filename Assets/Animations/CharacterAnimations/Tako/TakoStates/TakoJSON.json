@@ -1,0 +1,42 @@
+{
+    "DefaultState" : "Tako_InAir",
+    "AnimProperties" : 
+    [
+        {
+            "PropertyName" : "IsInAir",
+            "PropertyType" : 0
+        }
+    ],
+    "States" : 
+    [
+        {
+            "StateName" : "Tako_InAir",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Tako_Land",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Tako_Land",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Tako_Walk",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Tako_Walk"
+        }
+    ]
+}

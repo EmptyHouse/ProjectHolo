@@ -23,7 +23,7 @@ public class EHPhysics2D : EHActorComponent, ISerializable
         set => physicsStateHolder.Velocity = value;  
     }
     
-    [Tooltip("Toggles whether or not we want to limit the fall speed of our character. If set to false, our character will continuously increase volume until they touch the ground")]
+    [Tooltip("Toggles whether or not we want to limit the fall speed of our character. If set to false, our character will continuously increase velocity until they touch the ground")]
     public bool UseTerminalVelocity = false;
     [Tooltip("The maximum fall velocity our character can reach before we cap out")]
     public float TerminalVelocity = 10;

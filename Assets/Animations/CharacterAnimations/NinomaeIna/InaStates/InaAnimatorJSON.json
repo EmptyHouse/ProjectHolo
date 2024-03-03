@@ -1001,6 +1001,16 @@
             ]
         },
         {
+            "StateName" : "Ina_SAtkSpecial",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "StateName" : "Ina_SGrabStart",
             "Transitions" : 
             [
@@ -1255,6 +1265,16 @@
                     ]
                 }
                 
+            ]
+        },
+        {
+            "StateName" : "Ina_AAtkSpecial",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
             ]
         },
         {
@@ -1813,6 +1833,15 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SAtkHeavy",
                     "Conditions" : 
                     [
@@ -1848,6 +1877,15 @@
             "StateName" : "Ina_AirAttack",
             "Transitions" : 
             [
+                {
+                    "StateName" : "Ina_AAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Ina_AAtkHeavy",
                     "Conditions" : 

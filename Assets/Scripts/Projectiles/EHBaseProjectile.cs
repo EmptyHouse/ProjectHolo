@@ -29,11 +29,7 @@ public class EHBaseProjectile : EHSpawnableActor
         cachedAttackComponent.OnAttackEvent += OnProjectileHitTarget;
         cachedProjectileState = (ProjectileState)actorState;
     }
-
-    protected virtual void OnValidate()
-    {
-
-    }
+    
     #endregion monobehaviour methods
 
     #region override methods
@@ -70,9 +66,9 @@ public class EHBaseProjectile : EHSpawnableActor
     }
 
     // 
-    public virtual void OnLaunchProjectile(FVector2 LauchDirection)
+    public virtual void OnLaunchProjectile(FVector2 LaunchDirection)
     {
-        CachedPhysics.Velocity = LauchDirection * LaunchSpeed;
+        CachedPhysics.Velocity = LaunchDirection * LaunchSpeed;
     }
 
     public virtual void SetOwningActor(EHActor OwningActor)

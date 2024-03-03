@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class EHGuraTrident : EHBaseProjectile, ITickable
 {
@@ -10,8 +11,8 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     public int TimesRedirected { get; private set; }
     // This trident should only be owned by gura, but can be made more generic in the future if needed
     protected EHGawrGura OwningGuraCharacter;
-    [SerializeField]
-    private TrailRenderer TridenTrail;
+    [FormerlySerializedAs("TridenTrail")] [SerializeField]
+    private TrailRenderer TridentTrail;
 
     #region override functions
 
@@ -72,10 +73,11 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         OwningGuraCharacter.GuraTrident = this;
     }
 
-    public override void OnLaunchProjectile(FVector2 LauchDirection)
+    public override void OnLaunchProjectile(FVector2 LaunchDirection)
     {
-        base.OnLaunchProjectile(LauchDirection);
-        TridenTrail.Clear();
+        base.OnLaunchProjectile(LaunchDirection);
+        transform.right =  LaunchDirection;
+        TridentTrail.Clear();
     }
 
     #endregion override functions

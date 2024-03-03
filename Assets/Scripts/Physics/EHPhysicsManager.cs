@@ -39,6 +39,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
 
             foreach (EHBoxCollider2D Collider in BoxColliderList)
             { 
+                
                 bool anyEnvironmentAdjustment = false;
                 if (Collider.GetActorPosition().Y < 0)
                 {
@@ -46,7 +47,8 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                     Collider.CachedPhysics.Velocity = new FVector2(Collider.CachedPhysics.Velocity.X, 0);
                     anyEnvironmentAdjustment = true;
                 }
-
+                
+                if (Collider.IgnoreWallCollision) continue;
                 // Make it so that the player can not go passed the left most bounds
                 if (Collider.r_BoxRect.MinBounds.X <= MinX)
                 {
