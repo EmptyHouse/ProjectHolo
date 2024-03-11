@@ -20,14 +20,13 @@ public class EHActor : EHSceneComponent
     
     // Set upon character creation. Does not need to be serialized
     private EHActor Owner;
-    
     public float ActorDeltaTime => EHTime.DeltaTime * r_ActorTimeScale;
-
-    public EHStateMachine CharacterAnimator { get; private set; }
+    public EHStateMachine ActorStateMachine { get; private set; }
     public EHPhysics2D ActorPhysics { get; private set; }
     public EHEffectManagerComponent EffectManagerComponent { get; private set; }
     public SpriteRenderer SpriteComponent { get; private set; }
     public EHAudioActorComponent AudioActorComponent { get; private set; }
+    public EHDamageableComponent DamageComponent { get; private set; }
 
 
 
@@ -36,11 +35,12 @@ public class EHActor : EHSceneComponent
     {
         base.Awake();
         Owner = this;
-        CharacterAnimator = GetComponent<EHStateMachine>();
+        ActorStateMachine = GetComponent<EHStateMachine>();
         EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
         SpriteComponent = GetComponentInChildren<SpriteRenderer>();
         ActorPhysics = GetComponent<EHPhysics2D>();
         AudioActorComponent = GetComponent<EHAudioActorComponent>();
+        DamageComponent = GetComponent<EHDamageableComponent>();
 
         actorState = (ActorState)sceneComponentState;
         r_Position = transform.position;

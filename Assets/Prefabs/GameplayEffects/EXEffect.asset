@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13a308c94e5f4ca4a819209862b10128, type: 3}
-  m_Name: GuraDodgeRollEX
+  m_Name: EXEffect
   m_EditorClassIdentifier: 
   DurationFrames: 0
   ListenAnimation: {fileID: 11400000, guid: 372c614a3222f654fb8a693a4755a333, type: 2}

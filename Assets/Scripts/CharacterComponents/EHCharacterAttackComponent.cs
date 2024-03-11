@@ -34,7 +34,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
         CharacterAnimator.SetDrawOrder(EDrawOrder.TopCharacter);
         // CharacterHitData.Damage = //Adjust damage here...
         CharacterAnimator.SetTrigger(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
-        EHPlayableCharacter OtherCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent.GetAssociatedActor();
+        // EHPlayableCharacter OtherCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent.GetAssociatedActor();
         
         // If the opponent is along a wall knockback will also be applied to our character
         // if (OtherCharacter && OtherCharacter.BoxCollider2D.r_WallCollisionState != EWallCollision.None && !CachedCharacter.MovementComponent.r_IsInAir)
@@ -83,8 +83,8 @@ public class EHCharacterAttackComponent : EHAttackComponent
                     OpponentCharacter.MovementComponent.SetIsFacingLeft(
                         !CachedCharacter.MovementComponent.r_IsFacingLeft, true);
                 }
-                OpponentCharacter.CharacterAnimator.SetInteger(Anim_GrabId, (int)CachedCharacter.GetCharacterType());
-                CachedCharacter.CharacterAnimator.SetTrigger(AnimHitConfirm, 5);
+                OpponentCharacter.ActorStateMachine.SetInteger(Anim_GrabId, (int)CachedCharacter.GetCharacterType());
+                CachedCharacter.ActorStateMachine.SetTrigger(AnimHitConfirm, 5);
                 CachedCharacter.ActorPhysics.Velocity = FVector2.Zero;
                 OpponentCharacter.ActorPhysics.Velocity = FVector2.Zero;
                 WasGrabbed = true;

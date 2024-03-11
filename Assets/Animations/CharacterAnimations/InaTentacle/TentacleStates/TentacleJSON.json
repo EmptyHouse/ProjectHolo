@@ -1,0 +1,12 @@
+{
+    "DefaultState" : "Tentacle_Attack",
+    "AnimProperties" : 
+    [
+    ],
+    "States" : 
+    [
+        {
+            "StateName" : "Tentacle_Attack"
+        }
+    ]
+}

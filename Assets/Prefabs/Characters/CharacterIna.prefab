@@ -147,6 +147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f35d3834e33266548a7022b1e99a6b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EXEffect: {fileID: 11400000, guid: c6cc979ea4629c44aa0946e7ebe90ff4, type: 2}
   CharacterId: ina
   CharacterType: 1
 --- !u!114 &4202108759488638239
@@ -219,6 +220,7 @@ MonoBehaviour:
     Y: 0
   IsCharacterCollider: 1
   ColliderType: 1
+  IgnoreWallCollision: 0
 --- !u!114 &8667745198978359534
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -328,6 +330,7 @@ MonoBehaviour:
   - {fileID: 4803179503626376557}
   ValidProjectilePrefabs:
   - {fileID: 211396135223858345, guid: ef787d02aeb55684581286db87ac4cac, type: 3}
+  - {fileID: -7696752460249054112, guid: 6cbabab6a04612f41a9b23f5e0bcd9ce, type: 3}
 --- !u!114 &-8672676140507810302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -410,6 +413,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 55066db65ccdcdc47b2c1da6e703f3c1, type: 2}
   - {fileID: 11400000, guid: f90b4a98099a3d3488e2d337c5f7557b, type: 2}
   - {fileID: 11400000, guid: 9678c69e8050ad243a1ce17232bb0766, type: 2}
+  - {fileID: 11400000, guid: 3847e6f3d2fea294b9db32bfb9566806, type: 2}
+  - {fileID: 11400000, guid: 71f9c1781e2040344996c6a26c929b90, type: 2}
+  - {fileID: 11400000, guid: bfbd29b78a1513146ae6290ccc7cf977, type: 2}
   - {fileID: 11400000, guid: 5e92ecddbd3ef484cba3e650ec6d1ce3, type: 2}
   - {fileID: 11400000, guid: f81a06cbfdb5ffd4d91b11647b36cb96, type: 2}
   - {fileID: 11400000, guid: fbb8bf4a7b2aa354fa7b9c5c122e432b, type: 2}

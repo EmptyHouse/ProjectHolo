@@ -1,8 +1,17 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 using UnityEngine.Serialization;
+
+[Serializable]
+public struct FTridentSpeedData
+{
+    public int FramesHeld;
+    public float SpeedScale;
+    public FHitData HitData;
+}
 
 public class EHGuraTrident : EHBaseProjectile, ITickable
 {
@@ -13,20 +22,20 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     protected EHGawrGura OwningGuraCharacter;
     [FormerlySerializedAs("TridenTrail")] [SerializeField]
     private TrailRenderer TridentTrail;
+    [SerializeField]
+    private FTridentSpeedData[] SpeedData;
 
     #region override functions
 
     public void Tick()
     {
-        if (!IsSpawned) return;// we should remove this from tick instead in the future
-        
         EHLocalGameMode GameMode = GetGameMode<EHLocalGameMode>();
-        FRect2D CameraBounds = GameMode.MainGameCamera.GetCameraBounds();
-        if (CameraBounds.IsPointInsideRect(r_Position))
+        float MinX = GameMode.GameWorldSettings.MinBounds;
+        float MaxX = GameMode.GameWorldSettings.MaxBounds;
+        if (r_Position.X > MaxX + DespawnBounds || r_Position.X < MinX - DespawnBounds)
         {
-            return;
+            EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
         }
-        EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
     }
 
     public override void OnSpawned()
@@ -78,9 +87,21 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         base.OnLaunchProjectile(LaunchDirection);
         transform.right =  LaunchDirection;
         TridentTrail.Clear();
+        SetSpeedFromFramesHeld(OwningGuraCharacter.TridentChargeStartFrame);
     }
 
+    public void SetSpeedFromFramesHeld(int StartFrame)
+    {
+        int DeltaFrame = GetGameState<EHGameState>().CurrentFrame - StartFrame;
+        foreach (FTridentSpeedData Data in SpeedData)
+        {
+            if (DeltaFrame >= Data.FramesHeld)
+            {
+                ActorPhysics.Velocity *= Data.SpeedScale;
+                cachedAttackComponent.SetDefaultHitData(Data.HitData);
+                return;
+            }
+        }
+    }
     #endregion override functions
-
-    
 }

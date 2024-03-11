@@ -284,9 +284,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d71a40d7a7e733e4ca3845bb0c89b448, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  EXEffect: {fileID: 11400000, guid: c6cc979ea4629c44aa0946e7ebe90ff4, type: 2}
   CharacterId: gura
   CharacterType: 0
-  GuraDodgeEffect: {fileID: 11400000, guid: c6cc979ea4629c44aa0946e7ebe90ff4, type: 2}
   GuraTridentHoldEffect: {fileID: 11400000, guid: 7e39a4659165ab1468444f537edf1153, type: 2}
   MaxDodgeRollSpeed: 18
 --- !u!114 &7109270562059208004
@@ -359,6 +359,7 @@ MonoBehaviour:
     Y: 0
   IsCharacterCollider: 1
   ColliderType: 1
+  IgnoreWallCollision: 0
 --- !u!114 &8503503719599124975
 MonoBehaviour:
   m_ObjectHideFlags: 0

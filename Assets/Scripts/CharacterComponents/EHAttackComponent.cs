@@ -57,6 +57,7 @@ public class EHAttackComponent : EHActorComponent
 
     private void OnHitboxEntered(EHHitbox Hitbox, EHHitbox OtherHitbox)
     {
+        if (OtherHitbox.CachedHitboxComponent.GetActorOwner() == GetActorOwner()) return;
         OnAttack(Hitbox, OtherHitbox);
     }
 
@@ -82,5 +83,10 @@ public class EHAttackComponent : EHActorComponent
     public virtual bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, FHitData CharacterHitData)
     {
         return DamageComponent.TakeDamage(this, CharacterHitData);
+    }
+
+    public void SetDefaultHitData(FHitData HitData)
+    {
+        DefaultHitData = HitData;
     }
 }

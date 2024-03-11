@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.Serialization;
 
 [RequireComponent (typeof(EHPhysics2D))]
 [RequireComponent (typeof(EHAttackComponent))]
@@ -19,6 +20,10 @@ public class EHBaseProjectile : EHSpawnableActor
     protected EHPhysics2D CachedPhysics;
     protected EHAttackComponent cachedAttackComponent;
     private ProjectileState cachedProjectileState;
+    [SerializeField]
+    private bool SetDirectionOfOwner = false;
+    [SerializeField] 
+    protected float DespawnBounds = 1;
 
     #region monobehaviour methods
     protected override void Awake()
@@ -69,10 +74,19 @@ public class EHBaseProjectile : EHSpawnableActor
     public virtual void OnLaunchProjectile(FVector2 LaunchDirection)
     {
         CachedPhysics.Velocity = LaunchDirection * LaunchSpeed;
+        if (SetDirectionOfOwner && OwningActor)
+        {
+            r_Scale = new FVector2(Mathf.Sign(OwningActor.r_Scale.X), r_Scale.Y);
+        }
     }
 
     public virtual void SetOwningActor(EHActor OwningActor)
     {
         this.OwningActor = OwningActor;
+    }
+
+    public void OnDisableProjectileTest()
+    {
+        EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
     }
 }

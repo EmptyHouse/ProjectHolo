@@ -51,7 +51,7 @@ public class EHHitFX : EHSpawnableActor
             return;
         }
         FAnimProperties FXClip = FXClips[FXIndex];
-        CharacterAnimator.PlayState(FXClip.ClipHash);
+        ActorStateMachine.PlayState(FXClip.ClipHash);
         r_Scale = new Vector2(ShouldFlip ? -1 : 1, 1);
         switch (HitFXType)
         {

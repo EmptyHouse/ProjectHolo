@@ -14,7 +14,7 @@ public class EHStateGrabTech : EHState
         if (!EnemyController) return;
         
         EHPlayableCharacter EnemyCharacter = EnemyController.PossessedCharacter;
-        EnemyCharacter.CharacterAnimator.PlayState(Anim_GrabBreak);
+        EnemyCharacter.ActorStateMachine.PlayState(Anim_GrabBreak);
         AssociatedCharacter.AttackComponent.CachedAttackTable.GetHitDataFromAnimationId(ClipDataList[0].GetClipHashIdAtIndex(0), 0, out FHitData HitData);
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
         KnockbackEffect.KnockbackVelocity = Mathf.Sign(AssociatedCharacter.GetScale().X) * HitData.Knockback;

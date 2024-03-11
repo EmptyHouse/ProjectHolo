@@ -97,7 +97,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         CachedController = AssociatedCharacter.CharacterController;
         CachedController.OnButtonPressedEvent += OnPressedInputEvent;
         CachedController.OnButtonReleasedEvent += OnReleaseInputEvent;
-        CachedAnimator = AssociatedCharacter.CharacterAnimator;
+        CachedAnimator = AssociatedCharacter.ActorStateMachine;
     }
     #endregion monobehaviour methods
 
@@ -106,7 +106,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         UpdateDirectionalInput(DeltaButtonInput);
         if (UpdateButtonInputsForAnimator(DeltaButtonInput, true))
         {
-            AssociatedActor.CharacterAnimator.SetTrigger(Anim_AnyAttack, BufferedInputFrames);
+            AssociatedActor.ActorStateMachine.SetTrigger(Anim_AnyAttack, BufferedInputFrames);
         }
         CheckForBurstInput(DeltaButtonInput);
     }
@@ -223,12 +223,12 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
         foreach (int Hash in PressedTriggerHash)
         {
-            AssociatedCharacter.CharacterAnimator.SetTrigger(Hash, BufferedInputFrames);
+            AssociatedCharacter.ActorStateMachine.SetTrigger(Hash, BufferedInputFrames);
         }
 
         foreach (int Hash in HeldButtonHash)
         {
-            AssociatedActor.CharacterAnimator.SetBool(Hash, PressedEvent);
+            AssociatedActor.ActorStateMachine.SetBool(Hash, PressedEvent);
         }
         return HeldButtonHash.Count > 0;
     }
@@ -240,7 +240,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Light,
                 EHBaseController.InputButtonDelay))
         {
-            AssociatedActor.CharacterAnimator.SetTrigger(Anim_GrabInputPress, GrabBufferInputFrames);
+            AssociatedActor.ActorStateMachine.SetTrigger(Anim_GrabInputPress, GrabBufferInputFrames);
         }
     }
 
@@ -250,7 +250,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Special, 
                 EHBaseController.InputButtonDelay))
         {
-            AssociatedActor.CharacterAnimator.SetTrigger(Anim_GrabInputPress, BufferedInputFrames);
+            AssociatedActor.ActorStateMachine.SetTrigger(Anim_GrabInputPress, BufferedInputFrames);
         }
     }
 
@@ -305,7 +305,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         EHBaseController.EButtonInput CurrentInput = GetCurrentInput();
         if ((CurrentInput & AttackInputCheck) == AttackInputCheck && AssociatedCharacter.CanCharacterBurst())
         {
-            AssociatedActor.CharacterAnimator.SetTrigger(Anim_Burst, BufferedInputFrames);
+            AssociatedActor.ActorStateMachine.SetTrigger(Anim_Burst, BufferedInputFrames);
         }
     }
     

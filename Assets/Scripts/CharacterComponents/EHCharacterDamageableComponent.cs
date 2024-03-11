@@ -108,7 +108,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         HitStunFrames += HitData.HitFreezeFrames;
         
         // Apply the appropriate animation events
-        float KnockbackSign = Mathf.Sign(GetActorPosition().X - AttackSource.GetActorPosition().X);
+        float KnockbackSign = Mathf.Sign(GetActorPosition().X - SourceOwner.r_Position.X);
         EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
         HitstunEffect.FramesRemainingForHitstun = HitStunFrames;
         HitstunEffect.HitData = HitData;

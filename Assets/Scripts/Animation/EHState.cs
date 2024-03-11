@@ -195,17 +195,22 @@ public class EHState : ScriptableObject
     // The current frame of our animation
     protected int CurrentTime;
     public EStateType StateType { get; protected set; } = EStateType.DefaultState;
-    public int StateId { get; private set; }
+    [HideInInspector]
+    public int StateId;
     protected EHStateMachine StateMachine { get; private set; }
     
 
     protected virtual void Awake()
     {
-        StateId = Animator.StringToHash(name);
         for (int i = 0; i < ConsumeTriggersOnEnter.Length; ++i)
         {
             ConsumeTriggersOnEnter[i].PropertyId = Animator.StringToHash(ConsumeTriggersOnEnter[i].PropertyName);
         }
+    }
+
+    private void OnValidate()
+    {
+        StateId = Animator.StringToHash(name);
     }
 
     /// <summary>
@@ -214,6 +219,7 @@ public class EHState : ScriptableObject
     /// <param name="StateData"></param>
     public void InitializeState(EHStateMachine StateMachine, State StateData)
     {
+        StateId = Animator.StringToHash(StateData.StateName);
         this.StateMachine = StateMachine;
         DebugStringName = StateData.StateName;
         if (ClipDataList != null)

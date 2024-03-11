@@ -147,8 +147,8 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                     r_CurrentDoubleJumpCount = 0;
                     r_AirDashCount = 0;
                 }
-                AssociatedCharacter.CharacterAnimator.SetBool(Anim_IsInAir, r_IsInAir);
-                AssociatedActor.CharacterAnimator.ResetTrigger(Anim_Jump);
+                AssociatedCharacter.ActorStateMachine.SetBool(Anim_IsInAir, r_IsInAir);
+                AssociatedActor.ActorStateMachine.ResetTrigger(Anim_Jump);
             }
             
             SetPlayerInput();
@@ -156,7 +156,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             {
                 UpdateMovement();
             }
-            AssociatedCharacter.CharacterAnimator.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
+            AssociatedCharacter.ActorStateMachine.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
         }
 
         MonoBehaviour ITickable.BaseBehaviour => this;
@@ -198,7 +198,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             r_PlayerInput = new FVector2Int(r_PlayerInput.X, r_RawPlayerInput.Y);
             if (r_PlayerInput.Y > 0 && CanDoubleJump())
             {
-                AssociatedCharacter.CharacterAnimator.SetTrigger(Anim_Jump, EHCharacterInputComponent.BufferedInputFrames);
+                AssociatedCharacter.ActorStateMachine.SetTrigger(Anim_Jump, EHCharacterInputComponent.BufferedInputFrames);
             }
         }
 
@@ -222,7 +222,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                 }
             }
             CachedPhysics.Velocity = new FVector2(JumpHorizontalSpeed, JumpVelocity);
-            AssociatedCharacter.CharacterAnimator.ResetTrigger(Anim_Jump);
+            AssociatedCharacter.ActorStateMachine.ResetTrigger(Anim_Jump);
         }
 
         public virtual void OnStandingForwardDash()
@@ -296,7 +296,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         public void AttemptDash(bool IsBackDash, int DashBuffer)
         {
             if (r_IsInAir && r_AirDashCount >= MaxAirDashes) return;
-            AssociatedCharacter.CharacterAnimator.SetTrigger(IsBackDash ? Anim_DashBackward : Anim_DashForward, DashBuffer);
+            AssociatedCharacter.ActorStateMachine.SetTrigger(IsBackDash ? Anim_DashBackward : Anim_DashForward, DashBuffer);
         }
 
         public void SetIsFacingLeft(bool IsFacingLeft, bool ChangeImmediately = false)
@@ -306,7 +306,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             this.r_IsFacingLeft = IsFacingLeft;
             FVector2 LocalScale = GetActorLocalScale();
             SetActorLocalScale(new FVector2(Mathf.Abs(LocalScale.X) * (IsFacingLeft ? -1 : 1), LocalScale.Y));
-            AssociatedCharacter.CharacterAnimator.SetInteger(Anim_HorizontalInput, (IsFacingLeft ? -1 : 1) * 
+            AssociatedCharacter.ActorStateMachine.SetInteger(Anim_HorizontalInput, (IsFacingLeft ? -1 : 1) * 
                 AssociatedCharacter.CharacterController.GetHorizontalAxis());
         }
 

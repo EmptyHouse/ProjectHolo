@@ -38,6 +38,8 @@ public class EHPlayableCharacter : EHActor, ITickable
     }
 
     private PlayableCharacterState playableCharacterState;
+    [SerializeField] 
+    private EHEffect EXEffect;
     
     [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
     [SerializeField]
@@ -47,7 +49,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     public EHBaseController CharacterController { get; private set; }
     public EHBoxCollider2D BoxCollider2D { get; private set; }
     public EHCharacterAttackComponent AttackComponent { get; private set; }
-    public EHCharacterDamageableComponent DamageComponent { get; private set; }
+    public EHCharacterDamageableComponent CharacterDamageComponent { get; private set; }
     public EHPlayableCharacter CachedOpponent { get; private set; }
     public EHMovementComponent MovementComponent { get; private set; }
     public EHCharacterPalette CharacterPalette { get; private set; }
@@ -69,7 +71,10 @@ public class EHPlayableCharacter : EHActor, ITickable
         base.Awake();
         BoxCollider2D = GetComponent<EHBoxCollider2D>();
         AttackComponent = GetComponent<EHCharacterAttackComponent>();
-        DamageComponent = GetComponent<EHCharacterDamageableComponent>();
+        if (DamageComponent)
+        {
+            CharacterDamageComponent = (EHCharacterDamageableComponent)DamageComponent;
+        }
         EHCharacterData characterDataEntry = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
         MovementComponent = GetComponent<EHMovementComponent>();
         CharacterPalette = GetComponent<EHCharacterPalette>();
@@ -79,7 +84,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         {
             AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);
         }
-        DamageComponent.OnDeadEvent += OnCharacterDeadEvent;
+        CharacterDamageComponent.OnDeadEvent += OnCharacterDeadEvent;
     }
     
     protected virtual void Start()
@@ -188,7 +193,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         BoxCollider2D?.UpdateColliderSize();
     }
 
-    public int GetHealth() => DamageComponent.Health;
+    public int GetHealth() => CharacterDamageComponent.Health;
     public int GetMaxHealth() => r_CharacterStats[(int) ECharacterStats.MaxHealth].Value;
     public void SetMaxHealth(int Value) => SetCharacterStatInt((byte) ECharacterStats.MaxHealth, Value);
     public int GetStamina() => r_CharacterStats[(int) ECharacterStats.Stamina].Value;
@@ -197,10 +202,10 @@ public class EHPlayableCharacter : EHActor, ITickable
 
     public void ResetPlayerCharacter()
     {
-        CharacterAnimator.ResetToDefault();
+        ActorStateMachine.ResetToDefault();
         SpriteComponent.material.SetColor("_Color", new Color(1, 1, 1, 1));
         ActorPhysics.Velocity = Vector2.zero;
-        DamageComponent.ResetDamageComponent();
+        CharacterDamageComponent.ResetDamageComponent();
         EffectManagerComponent.RemoveAllEffects();
     }
 
@@ -222,13 +227,20 @@ public class EHPlayableCharacter : EHActor, ITickable
         LocalGameMode.MainGameCamera.StartCameraShake();
     }
 
-    private void OnCharacterDeadEvent()
+    private void OnCharacterDeadEvent(EHAttackComponent Instigator)
     {
         SpriteComponent.material.SetColor("_Color", new Color(.4f, .4f, .4f, 1));
     }
 
     private void OnMeterUpdated(float CurrentMeter)
     {
-        CharacterAnimator.SetInteger(Anim_MeterCount, EHPlayerState.MeterToBars(CurrentMeter));
+        ActorStateMachine.SetInteger(Anim_MeterCount, EHPlayerState.MeterToBars(CurrentMeter));
+    }
+
+    public void OnBeginEXMove(int BarsToUse)
+    {
+        EHEffect Effect = Instantiate(EXEffect);
+        CharacterController.PlayerState.AttemptUseMeter(BarsToUse);
+        EffectManagerComponent.ApplyEffect(Effect);
     }
 }

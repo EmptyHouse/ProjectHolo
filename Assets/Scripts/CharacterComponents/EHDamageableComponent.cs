@@ -15,7 +15,7 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
         public int CurrentHealth;
     }
 
-    public UnityAction OnDeadEvent;
+    public UnityAction<EHAttackComponent> OnDeadEvent;
     public UnityAction<FHitData> OnHealthUpdatedEvent;
 
     protected EHDamageableState damageState;
@@ -60,7 +60,7 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
         if (Health <= 0)
         {
             SetHealth(0);
-            OnDeadEvent?.Invoke();
+            OnDeadEvent?.Invoke(AttackSource);
         }
         return false;
     }

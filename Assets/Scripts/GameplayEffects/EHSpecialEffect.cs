@@ -14,8 +14,6 @@ public class EHSpecialEffect : EHEffect
         public Sprite Sprite;
     }
     
-    [SerializeField, Tooltip("If this animations is not null and the animation clip is not currently playing it will end the effect")]
-    private EHState ListenAnimation;
     [SerializeField]
     private Material OutlineMat;
 
@@ -41,12 +39,13 @@ public class EHSpecialEffect : EHEffect
 
     private SpriteRenderer AssociatedSpriteRenderer;
     private EHStateMachine CachedAnimator;
+    private int CachedStateId;
     
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
         AssociatedSpriteRenderer = EffectManagerComponent.GetAssociatedActor().SpriteComponent;
-        CachedAnimator = EffectManagerComponent.GetAssociatedActor().CharacterAnimator;
+        CachedAnimator = EffectManagerComponent.GetAssociatedActor().ActorStateMachine;
         AfterEffectSprites = new List<SpriteRenderer>();
         if (ShowFadedAfterEffect)
         {
@@ -78,7 +77,9 @@ public class EHSpecialEffect : EHEffect
             OutlineSprite.transform.localScale = FVector2.One;
             OutlineSprite.material = OutlineMat;
         }
-        CachedAnimator.GetStateById(ListenAnimation.StateId).OnStateExitDel += OnStateExit;
+
+        CachedStateId = CachedAnimator.GetCurrentAnimationId();
+        CachedAnimator.GetStateById(CachedStateId).OnStateExitDel += OnStateExit;
     }
 
     public override void TickEffect()
@@ -109,7 +110,7 @@ public class EHSpecialEffect : EHEffect
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        CachedAnimator.GetStateById(ListenAnimation.StateId).OnStateExitDel -= OnStateExit;
+        CachedAnimator.GetStateById(CachedStateId).OnStateExitDel -= OnStateExit;
         if (ShowFadedAfterEffect)
         {
             for (int i = 0; i < AfterEffectSprites.Count; ++i)

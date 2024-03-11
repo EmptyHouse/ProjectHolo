@@ -295,8 +295,47 @@ MonoBehaviour:
     AttackType: 0
     AttackHeight: 0
   LaunchSpeed: 30
+  SetDirectionOfOwner: 0
+  DespawnBounds: 17
   MaxRedirects: 1
-  TridenTrail: {fileID: 7914457585034433370}
+  TridentTrail: {fileID: 7914457585034433370}
+  SpeedData:
+  - FramesHeld: 20
+    SpeedScale: 1.5
+    HitData:
+      Damage: 1650
+      Knockback: {x: 9, y: 0}
+      BlockedKnockback: {x: 0, y: 0}
+      InAirKnockback: {x: 9, y: 25}
+      HitStunFrames: 16
+      ShieldStunFrames: 14
+      HitFreezeFrames: 5
+      AttackType: 0
+      AttackHeight: 0
+  - FramesHeld: 10
+    SpeedScale: 1
+    HitData:
+      Damage: 1200
+      Knockback: {x: 8, y: 0}
+      BlockedKnockback: {x: 0, y: 0}
+      InAirKnockback: {x: 8, y: 20}
+      HitStunFrames: 13
+      ShieldStunFrames: 12
+      HitFreezeFrames: 5
+      AttackType: 0
+      AttackHeight: 0
+  - FramesHeld: 0
+    SpeedScale: 0.8
+    HitData:
+      Damage: 850
+      Knockback: {x: 5, y: 0}
+      BlockedKnockback: {x: 0, y: 0}
+      InAirKnockback: {x: 5, y: 15}
+      HitStunFrames: 11
+      ShieldStunFrames: 9
+      HitFreezeFrames: 5
+      AttackType: 0
+      AttackHeight: 0
 --- !u!114 &8840709384603431018
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -19,7 +19,7 @@ namespace EmptyHouseGames.Training
 
         public override void OnCharacterWasPossessed()
         {
-            PossessedCharacter.DamageComponent.OnCharacterWasHit += OnCharacterWasHit;
+            PossessedCharacter.CharacterDamageComponent.OnCharacterWasHit += OnCharacterWasHit;
             PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnHitstunEffectRemoved;
         }
         

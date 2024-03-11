@@ -5,8 +5,29 @@
         {
             "PropertyName" : "IsInAir",
             "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "IsDead",
+            "PropertyType" : 3
         }
     ],
+    "AnyState" :
+    {
+        "StateName" : "AnyState",
+        "Transitions" : 
+        [
+            {
+                "StateName" : "Tako_Dead",
+                "Conditions" : 
+                [
+                    {
+                        "PropertyName" : "IsDead",
+                        "Value" : 1
+                    }
+                ]
+            }
+        ]
+    },
     "States" : 
     [
         {
@@ -37,6 +58,9 @@
         },
         {
             "StateName" : "Tako_Walk"
+        },
+        {
+            "StateName" : "Tako_Dead"
         }
     ]
 }

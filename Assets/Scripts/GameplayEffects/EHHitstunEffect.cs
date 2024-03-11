@@ -29,17 +29,17 @@ public class EHHitstunEffect : EHEffect
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
         if (!AssociatedActor) return;
 
-        if (AssociatedActor.CharacterAnimator)
+        if (AssociatedActor.ActorStateMachine)
         {
-            AssociatedActor.CharacterAnimator.SetInteger(Anim_HitStunType, (int) HitStunType);
-            AssociatedActor.CharacterAnimator.SetTrigger(Anim_WasHit);
-            AssociatedActor.CharacterAnimator.SetBool(Anim_Hitstun, true);
+            AssociatedActor.ActorStateMachine.SetInteger(Anim_HitStunType, (int) HitStunType);
+            AssociatedActor.ActorStateMachine.SetTrigger(Anim_WasHit);
+            AssociatedActor.ActorStateMachine.SetBool(Anim_Hitstun, true);
             // AssociatedActor.CharacterAnimator.SetInteger(Anim_AttackType, (int)HitData.AttackType);
             if (AssociatedActor.ActorPhysics != null)
             {
-                AssociatedActor?.CharacterAnimator.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);
+                AssociatedActor?.ActorStateMachine.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);
             }
-            AssociatedActor.CharacterAnimator.UpdateAnimationFrame();
+            AssociatedActor.ActorStateMachine.UpdateAnimationFrame();
         }
         
         // NOTE: revisit this in case we need to manually update the animator after being hit
@@ -71,7 +71,7 @@ public class EHHitstunEffect : EHEffect
     {
         base.OnEndEffect();
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
-        AssociatedActor?.CharacterAnimator?.SetBool(Anim_Hitstun, false);
+        AssociatedActor?.ActorStateMachine?.SetBool(Anim_Hitstun, false);
         EHPlayableCharacter PlayableCharacter = (EHPlayableCharacter) AssociatedActor;
         if (PlayableCharacter)
         {

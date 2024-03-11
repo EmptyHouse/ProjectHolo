@@ -19,7 +19,7 @@ public class EHStateMachineGrabTech : StateMachineBehaviour
         if (!EnemyController) return;
         
         EHPlayableCharacter EnemyCharacter = EnemyController.PossessedCharacter;
-        EnemyCharacter.CharacterAnimator.PlayState(Anim_GrabBreak);
+        EnemyCharacter.ActorStateMachine.PlayState(Anim_GrabBreak);
         AssociatedCharacter.AttackComponent.CachedAttackTable.GetHitDataFromAnimationId(StateInfo.shortNameHash, 0, out FHitData HitData);
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
         KnockbackEffect.KnockbackVelocity = Mathf.Sign(AssociatedCharacter.GetScale().X) * HitData.Knockback;

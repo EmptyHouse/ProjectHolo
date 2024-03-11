@@ -6,13 +6,12 @@ using UnityEngine.Serialization;
 
 public class EHGawrGura : EHPlayableCharacter
 {
-    [FormerlySerializedAs("TestEffect")] 
-    public EHSpecialEffect GuraDodgeEffect;
     public EHGuraTrident GuraTrident { get; set; }
     [SerializeField]
     private EHTridentHoldEffect GuraTridentHoldEffect;
     [SerializeField]
     private float MaxDodgeRollSpeed = 10;
+    public int TridentChargeStartFrame { get; private set; }
 
     protected override void Awake()
     {
@@ -37,6 +36,11 @@ public class EHGawrGura : EHPlayableCharacter
         }
     }
 
+    public void OnBeginTridentCharge()
+    {
+        TridentChargeStartFrame = GetGameState<EHGameState>().CurrentFrame;
+    }
+
     public void OnTridentAttackStart()
     {
         EHTridentHoldEffect TridentHoldEffect = Instantiate(GuraTridentHoldEffect);
@@ -51,9 +55,7 @@ public class EHGawrGura : EHPlayableCharacter
 
     public void OnBeginDodgeRollEX()
     {
-        EHEffect Effect = Instantiate(GuraDodgeEffect);
-        CharacterController.PlayerState.AttemptUseMeter(1);
-        EffectManagerComponent.ApplyEffect(Effect);
+        OnBeginEXMove(1);
         OnBeginDodgeRoll();
     }
 

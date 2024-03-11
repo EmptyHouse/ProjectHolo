@@ -238,8 +238,8 @@ public class EHLocalGameMode : EHBaseGameMode
                 EHPlayerState PlayerState = InstantiateObject(WorldSettings.PlayerState, Vector2.zero);
                 Controller.PlayerState = PlayerState;
                 Character.PossessCharacter(Controller);
-                Character.CharacterAnimator.SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawOrder.TopCharacter : EDrawOrder.BottomCharacter);
-                Character.DamageComponent.OnHealthUpdatedEvent += OnCharacterHealthUpdate;
+                Character.ActorStateMachine.SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawOrder.TopCharacter : EDrawOrder.BottomCharacter);
+                Character.CharacterDamageComponent.OnHealthUpdatedEvent += OnCharacterHealthUpdate;
                 Character.MovementComponent.r_IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
                 Character.CharacterPalette.AssignColorPalette(CharacterData.Id, PlayerConfig.ColorPalette);
                 EHGameInstance.Instance.GameState.AddPlayerController(Controller);
@@ -339,7 +339,7 @@ public class EHLocalGameMode : EHBaseGameMode
                     if (Controller.PlayerState.r_RoundsWon >= GameState.TotalRoundsToWin)
                     {
                         // Since this only ever happens once per match, we will hardcode
-                        Controller.PossessedCharacter.CharacterAnimator.SetTrigger(Animator.StringToHash("Win"));
+                        Controller.PossessedCharacter.ActorStateMachine.SetTrigger(Animator.StringToHash("Win"));
                     }
                 }
                 return;
@@ -365,7 +365,7 @@ public class EHLocalGameMode : EHBaseGameMode
         if (GameState.CurrentMatchState != EHGameState.EMatchState.InMatch) return;
         for (int i = 0; i < GameState.PlayerControllers.Count; ++i)
         {
-            if (GameState.PlayerControllers[i].PossessedCharacter.DamageComponent.Health < 0)
+            if (GameState.PlayerControllers[i].PossessedCharacter.CharacterDamageComponent.Health < 0)
             {
                 OnRoundEnded();
             }

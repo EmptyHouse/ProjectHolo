@@ -72,7 +72,12 @@ public class EHStateMachine : EHActorComponent, ITickable
         Anim.enabled = false;
         InitializeStateMachine();
     }
-    
+
+    private void OnEnable()
+    {
+        ResetToDefault();
+    }
+
 #if UNITY_EDITOR
     [SerializeField]
     private bool LoadAllValidAnimations = false;
@@ -254,11 +259,11 @@ public class EHStateMachine : EHActorComponent, ITickable
         }
         foreach (EHState State in AllValidStates)
         {
-            if (!JsonStateMap.ContainsKey(State.StateId))
-            {
-                Debug.LogWarning("No Associated State Found: " + State.name);
-                continue;
-            }
+            // if (!JsonStateMap.ContainsKey(State.StateId))
+            // {
+            //     Debug.LogWarning("No Associated State Found: " + State.name);
+            //     continue;
+            // }
             EHState StateInstance = Instantiate(State);
             StateInstance.InitializeState(this, JsonStateMap[State.StateId]);
             InstanceStateMap.Add(State.StateId, StateInstance);
@@ -304,6 +309,9 @@ public class EHStateMachine : EHActorComponent, ITickable
     public void ResetToDefault()
     {
         SetState(DefaultStateId);
+        CurrentClip.GetClipData(out int ClipId, out float AnimationTime);
+        Anim.Play(ClipId);
+        Anim.Update(0);
     }
 
     public AnimPropertyValue GetAnimProperty(int PropertyId)

@@ -16,7 +16,7 @@ public class EHMovementComponentBase : EHActorComponent, ITickable
         if (r_IsInAir != YPosition > 0f)
         {
             r_IsInAir = YPosition > 0f;
-            AssociatedActor.CharacterAnimator?.SetBool(Anim_IsInAir, r_IsInAir);
+            AssociatedActor.ActorStateMachine?.SetBool(Anim_IsInAir, r_IsInAir);
         }
     }
 

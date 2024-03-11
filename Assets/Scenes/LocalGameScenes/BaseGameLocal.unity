@@ -133,7 +133,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1079614438, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: skipMatchIntro
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1079614438, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: displayPositions
@@ -195,6 +195,10 @@ PrefabInstance:
       propertyPath: WorldSettings.GameHUD
       value: 
       objectReference: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: GameConfig.PlayerConfigs.Array.data[0].CharacterId
+      value: ina
+      objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[0].ColorPalette
       value: 3

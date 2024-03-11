@@ -24,7 +24,7 @@ public class EHTridentHoldEffect : EHEffect
     {
         base.OnBeginEffect();
         EHPhysics2D Physics = EffectManagerComponent.GetAssociatedActor().ActorPhysics;
-        EHStateMachine Anim = EffectManagerComponent.GetAssociatedActor().CharacterAnimator;
+        EHStateMachine Anim = EffectManagerComponent.GetAssociatedActor().ActorStateMachine;
         Anim.SetBool(Anim_CanHoldTrident, true);
         if (Physics != null)
         {
@@ -37,7 +37,7 @@ public class EHTridentHoldEffect : EHEffect
     public override void OnEndEffect()
     {
         EHPhysics2D Physics = EffectManagerComponent.GetAssociatedActor().ActorPhysics;
-        EHStateMachine Anim = EffectManagerComponent.GetAssociatedActor().CharacterAnimator;
+        EHStateMachine Anim = EffectManagerComponent.GetAssociatedActor().ActorStateMachine;
         Anim.SetBool(Anim_CanHoldTrident, false);
         if (Physics != null)
         {
