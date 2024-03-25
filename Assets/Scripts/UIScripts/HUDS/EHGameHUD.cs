@@ -11,6 +11,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         
         [SerializeField] 
         private EHUIOverlay UIOverlay;
+        [SerializeField]
+        private EHCinematicUI CinematicUI;
 
         public override void InitializeGameHUD(EHMatchConfig gameConfig)
         {
@@ -49,6 +51,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         {
             UIOverlay.OnMatchStateChanged(MatchState);
         }
+
+        public EHCinematicUI GetCinematicUI() => CinematicUI;
     }
 }
 

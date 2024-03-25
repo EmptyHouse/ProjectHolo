@@ -147,7 +147,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6418150609378583150}
   - component: {fileID: 8433767667147913553}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -230,10 +230,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5227206130466764603}
+  - component: {fileID: -7696752460249054112}
   - component: {fileID: 2431289879288123864}
   - component: {fileID: 7143587904822313400}
   - component: {fileID: -6311280126386481033}
-  - component: {fileID: -7696752460249054112}
   - component: {fileID: 5350082485637717085}
   - component: {fileID: 6826148640485141912}
   m_Layer: 0
@@ -252,7 +252,7 @@ Transform:
   m_GameObject: {fileID: 7484113977123830790}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.1558276, y: -0.1391562, z: 3.9489892}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -260,6 +260,23 @@ Transform:
   - {fileID: 5697286036817104465}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-7696752460249054112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7484113977123830790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c90592972149d3842915983cf0a3f088, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LaunchSpeed: 0
+  SetDirectionOfOwner: 1
+  DespawnBounds: 1
+  TriggerOnHitConfirm: 1
+  SpawnWithinWorldBounds: 1
 --- !u!114 &2431289879288123864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304,38 +321,14 @@ MonoBehaviour:
   DefaultHitFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}
   DefaultHitData:
     Damage: 700
-    Knockback: {x: -12, y: 0}
-    BlockedKnockback: {x: -8, y: 0}
-    InAirKnockback: {x: -8, y: 25}
+    Knockback: {x: -13, y: 0}
+    BlockedKnockback: {x: -9, y: 0}
+    InAirKnockback: {x: -9, y: 25}
     HitStunFrames: 15
     ShieldStunFrames: 15
     HitFreezeFrames: 0
     AttackType: 0
     AttackHeight: 0
---- !u!114 &-7696752460249054112
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7484113977123830790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c90592972149d3842915983cf0a3f088, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ProjectileHitData:
-    Damage: 0
-    Knockback: {x: 0, y: 0}
-    BlockedKnockback: {x: 0, y: 0}
-    InAirKnockback: {x: 0, y: 0}
-    HitStunFrames: 0
-    ShieldStunFrames: 0
-    HitFreezeFrames: 0
-    AttackType: 0
-    AttackHeight: 0
-  LaunchSpeed: 0
-  SetDirectionOfOwner: 1
 --- !u!114 &5350082485637717085
 MonoBehaviour:
   m_ObjectHideFlags: 0

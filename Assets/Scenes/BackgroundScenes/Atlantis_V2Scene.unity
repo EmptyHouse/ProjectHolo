@@ -5670,12 +5670,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2808567432240132362, guid: 3de6af1a961df9144a8935b3b0c1f518, type: 3}
       propertyPath: MusicSet.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2808567432240132362, guid: 3de6af1a961df9144a8935b3b0c1f518, type: 3}
       propertyPath: MusicSet.Array.data[0]
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 8300000, guid: dbebc9ef76a29fe489bd2053168bc20f, type: 3}
     - target: {fileID: 6444174712582953294, guid: 3de6af1a961df9144a8935b3b0c1f518, type: 3}
       propertyPath: m_Name
       value: MusicPlayer

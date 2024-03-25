@@ -109,6 +109,9 @@ MonoBehaviour:
     - CommandName: 'Tenta-Spin '
       CommandIcons: {fileID: -1601830860, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: -255179121, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+    - CommandName: Tako-Time
+      CommandIcons: {fileID: 884059733, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -623617058, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
     - CommandName: Dr. Oopsie
       CommandIcons: {fileID: -1450220267, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: -1547655916, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
@@ -127,6 +130,15 @@ MonoBehaviour:
     - CommandName: Crushing Descension
       CommandIcons: {fileID: 572136427, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 1631972344, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+    - CommandName: Tako-Time
+      CommandIcons: {fileID: -750711617, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -623617058, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
+    - CommandName: Eldritch Horror
+      CommandIcons: {fileID: -1579710594, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 66154170, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+    - CommandName: Eldritch Horror EX
+      CommandIcons: {fileID: 897791291, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 66154170, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
     - CommandName: 'Forbidden Magic '
       CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 817022019, guid: 6e37a6f6d15c63e48b6f7a59ea83e15a, type: 3}

@@ -70,4 +70,8 @@ public abstract class EHActorComponent : MonoBehaviour
         return AssociatedActor.GetOwner();
     }
 
+    public float GetActorTimeScale()
+    {
+        return AssociatedActor.r_ActorTimeScale;
+    }
 }

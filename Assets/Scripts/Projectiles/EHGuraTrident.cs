@@ -15,8 +15,6 @@ public struct FTridentSpeedData
 
 public class EHGuraTrident : EHBaseProjectile, ITickable
 {
-    [SerializeField]
-    private int MaxRedirects = 1;
     public int TimesRedirected { get; private set; }
     // This trident should only be owned by gura, but can be made more generic in the future if needed
     protected EHGawrGura OwningGuraCharacter;
@@ -98,7 +96,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
             if (DeltaFrame >= Data.FramesHeld)
             {
                 ActorPhysics.Velocity *= Data.SpeedScale;
-                cachedAttackComponent.SetDefaultHitData(Data.HitData);
+                CachedAttackComponent.SetDefaultHitData(Data.HitData);
                 return;
             }
         }

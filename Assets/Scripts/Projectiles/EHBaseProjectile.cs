@@ -8,6 +8,7 @@ using UnityEngine.Serialization;
 [RequireComponent (typeof(EHAttackComponent))]
 public class EHBaseProjectile : EHSpawnableActor
 {
+    private readonly int Anim_HitConfirm = Animator.StringToHash("HitConfirm");
     [System.Serializable]
     protected class ProjectileState : SpawnableActorState
     {
@@ -15,23 +16,26 @@ public class EHBaseProjectile : EHSpawnableActor
     }
 
     public EHActor OwningActor { get { return cachedProjectileState.OwningActor; } set { cachedProjectileState.OwningActor = value; } }
-    public FHitData ProjectileHitData;
     public float LaunchSpeed = 5f;
     protected EHPhysics2D CachedPhysics;
-    protected EHAttackComponent cachedAttackComponent;
+    protected EHAttackComponent CachedAttackComponent;
     private ProjectileState cachedProjectileState;
     [SerializeField]
     private bool SetDirectionOfOwner = false;
     [SerializeField] 
     protected float DespawnBounds = 1;
+    [SerializeField]
+    protected bool TriggerOnHitConfirm;
+    [SerializeField] 
+    protected bool SpawnWithinWorldBounds;
 
     #region monobehaviour methods
     protected override void Awake()
     {
         base.Awake();
         CachedPhysics = GetComponent<EHPhysics2D>();
-        cachedAttackComponent = GetComponent<EHAttackComponent>();
-        cachedAttackComponent.OnAttackEvent += OnProjectileHitTarget;
+        CachedAttackComponent = GetComponent<EHAttackComponent>();
+        CachedAttackComponent.OnAttackEvent += OnProjectileHitTarget;
         cachedProjectileState = (ProjectileState)actorState;
     }
     
@@ -67,7 +71,13 @@ public class EHBaseProjectile : EHSpawnableActor
     #endregion override methods
     public virtual void OnProjectileHitTarget()
     {
-
+        if (TriggerOnHitConfirm)
+        {
+            if (OwningActor is EHPlayableCharacter PlayableCharacter)
+            {
+                PlayableCharacter.ActorStateMachine.SetTrigger(Anim_HitConfirm);
+            }
+        }
     }
 
     // 
@@ -85,7 +95,9 @@ public class EHBaseProjectile : EHSpawnableActor
         this.OwningActor = OwningActor;
     }
 
-    public void OnDisableProjectileTest()
+    public bool GetSpawnWithinBounds() => SpawnWithinWorldBounds;
+
+    public void OnBeginDespawnProjectile()
     {
         EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
     }

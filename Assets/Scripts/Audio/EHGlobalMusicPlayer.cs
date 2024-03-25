@@ -18,6 +18,7 @@ namespace EmptyHouseGames.ProjectHolo.Music
                 return instance;
             }
         }
+        
         [SerializeField] private AudioClip MusicClip;
         private int CurrentSetIndex;
     

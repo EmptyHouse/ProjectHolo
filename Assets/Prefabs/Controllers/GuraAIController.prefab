@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4306360015950421023
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3743449350514303900}
+  - component: {fileID: 7308241804873839845}
+  - component: {fileID: 4668929987189070352}
+  m_Layer: 0
+  m_Name: GuraAIController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3743449350514303900
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4306360015950421023}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.6231903, y: 1.909647, z: -0.030349348}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7308241804873839845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4306360015950421023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c250f7fcd6ac7846822280eddcb2e94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4668929987189070352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4306360015950421023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d83b7b244efb5654ab6f5bdb009d5750, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultState: {fileID: 11400000, guid: 91b5f765b1483794d97687ff6fdc7216, type: 2}
+  PropertyList:
+  - PropertyType: 2
+    PropertyName: OpXOffset
+  - PropertyType: 2
+    PropertyName: OpYOffset
+  - PropertyType: 0
+    PropertyName: OpIsInAir
+  - PropertyType: 0
+    PropertyName: IsHitstun
+  - PropertyType: 0
+    PropertyName: IsBlocking
+  - PropertyType: 0
+    PropertyName: IsInAir
+  - PropertyType: 0
+    PropertyName: IsTouchingWall
+  AnyState: {fileID: 0}
+  AIStates:
+  - {fileID: 11400000, guid: 91b5f765b1483794d97687ff6fdc7216, type: 2}
+  - {fileID: 11400000, guid: 070796ef541970a47aefcf1d6707caea, type: 2}
+  - {fileID: 11400000, guid: 9f90239998b903e479cc3525548c716f, type: 2}
+  - {fileID: 11400000, guid: 40554a13cb1646e4b865643fee63a76b, type: 2}
+  DebugAIStateMachine: 1

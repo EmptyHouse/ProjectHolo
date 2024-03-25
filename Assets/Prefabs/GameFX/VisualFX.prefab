@@ -142,6 +142,8 @@ MonoBehaviour:
     ClipHash: -1500991008
   - Clip: {fileID: 11400000, guid: a8da3ccc19cffa640a9914f581969d1a, type: 2}
     ClipHash: 84060933
+  - Clip: {fileID: 11400000, guid: c221fa7dd195ef543920405ec83c4003, type: 2}
+    ClipHash: -305396846
   FXSprite: {fileID: 1445261196}
 --- !u!114 &5300418927642408526
 MonoBehaviour:
@@ -161,6 +163,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7d2072e8a9c43f644b53f3d577866d93, type: 2}
   - {fileID: 11400000, guid: 6cb797519323b1d43b46c5a75d4d265f, type: 2}
   - {fileID: 11400000, guid: a8da3ccc19cffa640a9914f581969d1a, type: 2}
+  - {fileID: 11400000, guid: c221fa7dd195ef543920405ec83c4003, type: 2}
   - {fileID: 11400000, guid: 22604c0b7a4557b43b114463d8cfc0cd, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0

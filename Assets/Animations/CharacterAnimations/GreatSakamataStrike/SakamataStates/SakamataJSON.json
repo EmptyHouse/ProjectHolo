@@ -1,0 +1,12 @@
+{
+    "DefaultState" : "Sakamata_Attack",
+    "AnimProperties" : 
+    [
+    ],
+    "States" : 
+    [
+        {
+            "StateName" : "Sakamata_Attack"
+        }
+    ]
+}

@@ -35,9 +35,18 @@ public class EHProjectileLaunchComponent : EHActorComponent
                 };
                 FVector2 LaunchDirection = new FVector2()
                 {
-                    X = Mathf.Sign(this.transform.localScale.x) * LaunchPoint.right.x,
+                    X = Mathf.Sign(transform.localScale.x) * LaunchPoint.right.x,
                     Y = Mathf.Sign(transform.localScale.x) * LaunchPoint.right.y,
                 };
+                
+                // In some cases we want projectiles to spawn within the bounds of the world. This will do a check to ensure they are within the world bounds along the x
+                if (ValidProjectilePrefabs[ProjectileIndex].GetSpawnWithinBounds())
+                {
+                    EHLocalGameMode LocalGameMode = (EHLocalGameMode) EHGameInstance.Instance.GameMode;
+                    float MinX = LocalGameMode.GameWorldSettings.MinBounds;
+                    float MaxX = LocalGameMode.GameWorldSettings.MaxBounds;
+                    SpawnPosition.X = Mathf.Max(MinX, Mathf.Min(MaxX, SpawnPosition.X));
+                }
                 EHBaseProjectile projectile = AssociatedActor.SpawnActor(ValidProjectilePrefabs[ProjectileIndex], SpawnPosition);
                 projectile.SetOwner(AssociatedActor);
                 projectile.SetOwningActor(AssociatedActor);

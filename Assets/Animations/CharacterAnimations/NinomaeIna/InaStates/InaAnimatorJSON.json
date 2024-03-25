@@ -676,6 +676,18 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SQCB_EXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SQCF_M",
                     "Conditions" : 
                     [
@@ -766,6 +778,18 @@
                         },
                         {
                             "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
                         }
                     ]
                 },
@@ -864,6 +888,18 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SQCB_EXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SQCF_M",
                     "Conditions" : 
                     [
@@ -901,6 +937,18 @@
                         },
                         {
                             "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
                         }
                     ]
                 },
@@ -971,6 +1019,18 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SQCB_EXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SQCF_M",
                     "Conditions" : 
                     [
@@ -995,6 +1055,18 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_Default",
                     "HasExitTime" : true
                 }
@@ -1004,10 +1076,6 @@
             "StateName" : "Ina_SAtkLight_FollowUp",
             "Transitions" : 
             [
-                {
-                    "StateName" : "Ina_Default",
-                    "HasExitTime" : true
-                },
                 {
                     "StateName" : "Ina_Default",
                     "HasExitTime" : true
@@ -1057,6 +1125,18 @@
                         },
                         {
                             "PropertyName" : "QCF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SQCB_EXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "QCB"
                         }
                     ]
                 },
@@ -1115,6 +1195,18 @@
                         },
                         {
                             "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
                         }
                     ]
                 },
@@ -1200,6 +1292,35 @@
                 {
                     "StateName" : "Ina_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_CrouchAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
                 }
             ]
         },
@@ -1210,11 +1331,70 @@
                 {
                     "StateName" : "Ina_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_CrouchAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
                 }
             ]
         },
         {
             "StateName" : "Ina_SQCF_EX",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SQCB",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SQCB_M",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Ina_SQCB_EX",
             "Transitions" : 
             [
                 {
@@ -1275,6 +1455,18 @@
                         },
                         {
                             "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
                         }
                     ]
                 },
@@ -1359,6 +1551,18 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_AAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_AAtkLight",
                     "Conditions" : 
                     [
@@ -1437,8 +1641,19 @@
                             "PropertyName" : "DashB"
                         }
                     ]
+                },
+                {
+                    "StateName" : "Ina_AAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
                 }
-                
             ]
         },
         {
@@ -1509,6 +1724,18 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SQCB_EXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SQCF_M",
                     "Conditions" : 
                     [
@@ -1529,6 +1756,18 @@
                         },
                         {
                             "PropertyName" : "QCF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
                         }
                     ]
                 },
@@ -1666,6 +1905,18 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SQCB_EXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SQCF_M",
                     "Conditions" : 
                     [
@@ -1703,6 +1954,18 @@
                         },
                         {
                             "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
                         }
                     ]
                 },
@@ -1777,6 +2040,18 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SQCF_EXTrans",
                     "Conditions" : 
                     [
@@ -1785,6 +2060,18 @@
                         },
                         {
                             "PropertyName" : "QCF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SQCB_EXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "QCB"
                         }
                     ]
                 },
@@ -2122,6 +2409,26 @@
             ]
         },
         {
+            "StateName" : "Ina_SQCB_EXTrans",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_SQCB_EX",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SQCB"
+                }
+            ]
+        },
+        {
             "StateName" : "Ina_StandingAttack",
             "Transitions" : 
             [
@@ -2134,6 +2441,18 @@
                         },
                         {
                             "PropertyName" : "QCF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SQCB_EXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "QCB"
                         }
                     ]
                 },
@@ -2158,6 +2477,30 @@
                         },
                         {
                             "PropertyName" : "QCF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SQCB_M",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SQCB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        },
+                        {
+                            "PropertyName" : "QCB"
                         }
                     ]
                 },
@@ -2260,6 +2603,15 @@
             "StateName" : "Ina_CrouchAttack",
             "Transitions" : 
             [
+                {
+                    "StateName" : "Ina_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Ina_CAtkHeavy",
                     "Conditions" : 

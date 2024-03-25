@@ -1152,6 +1152,16 @@
             ]
         },
         {
+            "StateName" : "Gura_SAtkSuper",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "_comment" : "-----------------------------------Air Attack States------------------------------------------------",
             "StateName" : "Gura_AAtkLight",
             "Transitions" : 
@@ -1933,6 +1943,23 @@
             "StateName" : "Gura_StandingAttack",
             "Transitions" :
             [
+                {
+                    "StateName" : "Gura_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Gura_QCBRollEXTrans",
                     "Conditions" : 

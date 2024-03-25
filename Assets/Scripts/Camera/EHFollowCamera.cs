@@ -39,7 +39,7 @@ public class EHFollowCamera : EHActor
     {
         base.Awake();
         followCameraState = (FollowCameraState)actorState;
-        followCameraState.ZoomValue = transform.position.z;
+        followCameraState.ZoomValue = 1;
         CachedMainCamera = AssociatedCameras[0];
         DefaultOrthographicSize = CachedMainCamera.orthographicSize;
         ZOffset = transform.position.z;

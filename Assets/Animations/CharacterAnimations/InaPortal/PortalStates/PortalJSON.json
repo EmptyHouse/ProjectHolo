@@ -1,0 +1,50 @@
+{
+    "DefaultState" : "Portal_Idle",
+    "AnimProperties" : 
+    [
+        {
+            "PropertyName" : "Destroy",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "Explode",
+            "PropertyType" : 3
+        }
+    ],
+    "AnyState" :
+    {
+        "Transitions" : 
+        [
+            {
+                "StateName" : "Portal_Explode",
+                "Conditions" : 
+                [
+                    {
+                        "PropertyName" : "Explode"
+                    }
+                ]
+            },
+            {
+                "StateName" : "Portal_Destroyed",
+                "Conditions" : 
+                [
+                    {
+                        "PropertyName" : "Destroy"
+                    }
+                ]
+            }
+        ]
+    },
+    "States" : 
+    [
+        {
+            "StateName" : "Portal_Idle"
+        },
+        {
+            "StateName" : "Portal_Destroyed"   
+        },
+        {
+            "StateName" : "Portal_Explode"
+        }
+    ]
+}

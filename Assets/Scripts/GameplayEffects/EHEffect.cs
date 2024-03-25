@@ -9,6 +9,7 @@ public enum EEffectType
     HitStun,
     Knockback,
     Combo,
+    Super,
     
     // Gura Specific
     GuraTridentHold,

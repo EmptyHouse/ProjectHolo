@@ -16,6 +16,9 @@
         },
         {
             "StateName" : "HitFX_PushBlockFX"
+        },
+        {
+            "StateName" : "HitFX_SuperFX"
         }
     ]
 }

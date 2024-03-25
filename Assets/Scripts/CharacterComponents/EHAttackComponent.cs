@@ -76,7 +76,8 @@ public class EHAttackComponent : EHActorComponent
         EHHitFX PrefabHitFX = CachedAttackTable != null ? CachedAttackTable.HitConfirmFX : DefaultHitFX;
         EHHitFX hitFX = AssociatedActor.SpawnActor(PrefabHitFX, HitPosition);
         hitFX?.StartHitFX(WasBlocked ? EHitFXType.HitBlocked : EHitFXType.HitConfirm);
-
+        
+        OnAttackEvent?.Invoke();
         return !WasBlocked;
     }
 

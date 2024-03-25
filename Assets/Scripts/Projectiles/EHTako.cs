@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class EHTako : EHBaseProjectile, ITickable
 {
@@ -10,6 +11,7 @@ public class EHTako : EHBaseProjectile, ITickable
     [SerializeField]
     private FVector2 DeadLaunchVector = FVector2.One;
     private EHBoxCollider2D BoxCollider;
+    private UnityAction<FHitData> OnHitAction;
 
     protected override void Awake()
     {

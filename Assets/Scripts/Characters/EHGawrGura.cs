@@ -11,6 +11,8 @@ public class EHGawrGura : EHPlayableCharacter
     private EHTridentHoldEffect GuraTridentHoldEffect;
     [SerializeField]
     private float MaxDodgeRollSpeed = 10;
+    [SerializeField] 
+    private EHSuperAttackEffect GreatSakamataStrikeEffect;
     public int TridentChargeStartFrame { get; private set; }
 
     protected override void Awake()
@@ -69,5 +71,21 @@ public class EHGawrGura : EHPlayableCharacter
         // }
 
         ActorPhysics.Velocity = FVector2.Zero;
+    }
+
+    public void OnGreatSakamataStrike()
+    {
+        EHPlayerState PlayerState = CharacterController.PlayerState;
+        if (PlayerState)
+        {
+            if (!PlayerState.AttemptUseMeter(2))
+            {
+                Debug.Log("Not Enough Meter to consume. How did I get here?");
+                return;
+            }
+        }
+
+        EHSuperAttackEffect AttackEffect = Instantiate(GreatSakamataStrikeEffect);
+        EffectManagerComponent.ApplyEffect(AttackEffect);
     }
 }

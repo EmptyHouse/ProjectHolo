@@ -289,6 +289,7 @@ MonoBehaviour:
   CharacterType: 0
   GuraTridentHoldEffect: {fileID: 11400000, guid: 7e39a4659165ab1468444f537edf1153, type: 2}
   MaxDodgeRollSpeed: 18
+  GreatSakamataStrikeEffect: {fileID: 11400000, guid: d607c8c482b9bb14ab05d3cecbc22880, type: 2}
 --- !u!114 &7109270562059208004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -548,6 +549,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f5758aa546d0f3b4595b29cd3d398d8f, type: 2}
   - {fileID: 11400000, guid: 4a7a221cd69a17a4ebff61e339449587, type: 2}
   - {fileID: 11400000, guid: 45e860481e710f844a377909d1678188, type: 2}
+  - {fileID: 11400000, guid: 07cc5866ca948ef4e9c18c64f2802e16, type: 2}
   - {fileID: 11400000, guid: 19584f5545ff96a43b212af6105fd055, type: 2}
   - {fileID: 11400000, guid: b4e9bc6133a817248b6c1ee682cd7b6d, type: 2}
   - {fileID: 11400000, guid: d578f73fafa357247a0a6753be1f2918, type: 2}

@@ -1,8 +1,5 @@
-using System;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
-
-using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine.Events;
@@ -54,6 +51,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     public EHMovementComponent MovementComponent { get; private set; }
     public EHCharacterPalette CharacterPalette { get; private set; }
     public EHCharacterInputComponent CharacterInputComponent { get; private set; }
+    public EHProjectileLaunchComponent ProjectileLaunchComponent { get; private set; }
     public FCharacterStatData[] r_CharacterStats
     {
         get => playableCharacterState.CharacterStats;
@@ -80,6 +78,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         CharacterPalette = GetComponent<EHCharacterPalette>();
         CharacterInputComponent = GetComponent<EHCharacterInputComponent>();
         playableCharacterState = (PlayableCharacterState)actorState;
+        ProjectileLaunchComponent = GetComponent<EHProjectileLaunchComponent>();
         if (characterDataEntry != null)
         {
             AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);

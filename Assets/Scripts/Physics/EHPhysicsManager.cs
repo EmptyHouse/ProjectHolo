@@ -106,8 +106,8 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             if (!Collider1.IsIntersectingCollider(Collider2)) return;
             if (!Collider1.CachedPhysics || !Collider2.CachedPhysics) return;
             
-            float X1Vel = Collider1.CachedPhysics.Velocity.X;
-            float X2Vel = Collider2.CachedPhysics.Velocity.X;
+            float X1Vel = Collider1.CachedPhysics.Velocity.X * Collider1.ActorDeltaTime;
+            float X2Vel = Collider2.CachedPhysics.Velocity.X * Collider2.ActorDeltaTime;
             
             float VelOffset;
             if (Mathf.Sign(X1Vel) == Mathf.Sign(X2Vel))
@@ -118,8 +118,9 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             {
                 VelOffset = X1Vel + X2Vel;
             }
-            float OffsetX1 = (VelOffset - X1Vel) * Collider1.CachedPhysics.ActorDeltaTime;
-            float offsetX2 = (VelOffset - X2Vel) * Collider2.CachedPhysics.ActorDeltaTime;
+
+            float OffsetX1 = (VelOffset - X1Vel);
+            float offsetX2 = (VelOffset - X2Vel);
             Collider1.CachedPhysics.SetActorPosition(Collider1.CachedPhysics.GetActorPosition() + new FVector2(OffsetX1, 0));
             Collider2.CachedPhysics.SetActorPosition(Collider2.CachedPhysics.GetActorPosition() + new FVector2(offsetX2, 0));
             Collider1.UpdateColliderSize();
@@ -175,6 +176,11 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             if (Collider2.GetActorPosition().Y > Collider1.GetActorPosition().Y)
             {
                 Collider2.PushColliderHorizontally(Collider1);
+                return;
+            }
+
+            if (Collider1.r_BoxRect.MaxBounds.X < Collider2.r_BoxRect.MinBounds.X)
+            {
                 return;
             }
 

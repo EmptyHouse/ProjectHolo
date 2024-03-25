@@ -55,7 +55,6 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     #region override functions
     public override bool TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
     {
-        OnCharacterWasHit?.Invoke(HitData);
         // AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
 
         // Apply hitstun
@@ -128,6 +127,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitFreeze);
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
+        OnCharacterWasHit?.Invoke(HitData);
         return WasBlocking;
     }
 

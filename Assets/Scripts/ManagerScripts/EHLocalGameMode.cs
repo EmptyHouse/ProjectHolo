@@ -304,6 +304,20 @@ public class EHLocalGameMode : EHBaseGameMode
             Debug_GameSerializationManager.RemoveSerializable(Serializable);
         }
     }
+
+    public List<EHActor> GetAllSpawnedActors()
+    {
+        List<EHActor> ActorList = new List<EHActor>();
+        foreach (ITickable TickableActor in TickableActorList)
+        {
+            if (TickableActor.BaseBehaviour is EHActor)
+            {
+                ActorList.Add((EHActor) TickableActor.BaseBehaviour);
+            }
+        }
+
+        return ActorList;
+    }
     #endregion override methods
 
     public virtual void StartIntro()
