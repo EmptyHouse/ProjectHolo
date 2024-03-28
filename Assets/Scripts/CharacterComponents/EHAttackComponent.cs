@@ -69,7 +69,7 @@ public class EHAttackComponent : EHActorComponent
         bool WasBlocked = ApplyDamageToOpponent(OtherHitboxComponent.DamageableComponent, CharacterHitData);
         EHEffectManagerComponent EffectManager = AssociatedActor.EffectManagerComponent;
         EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
-        HitFreeze.FramesRemainingForHitFreeze = CharacterHitData.HitFreezeFrames;
+        HitFreeze.SetDurationFrames(CharacterHitData.HitFreezeFrames);
         EffectManager?.ApplyEffect(HitFreeze);
 
         FVector2 HitPosition = Hitbox.GetOverlappingPoint(OtherHitbox);

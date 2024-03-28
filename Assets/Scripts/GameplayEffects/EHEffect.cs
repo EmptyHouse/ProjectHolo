@@ -67,7 +67,7 @@ public class EHEffect : ScriptableObject
 
     public bool IsEffectSameType(EHEffect Effect)
     {
-        return this.EffectType == Effect.EffectType;
+        return EffectType == Effect.EffectType;
     }
 
     public void SetDurationFrames(int DurationFrames)

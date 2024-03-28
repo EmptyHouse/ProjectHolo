@@ -37,7 +37,6 @@ public class EHPlayableCharacter : EHActor, ITickable
     private PlayableCharacterState playableCharacterState;
     [SerializeField] 
     private EHEffect EXEffect;
-    
     [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
     [SerializeField]
     private string CharacterId;

@@ -237,11 +237,13 @@ public class EHLocalGameMode : EHBaseGameMode
                 EHPlayableCharacter Character = InstantiateObject(CharacterData.CharacterToLoad, Controller.transform.position);
                 EHPlayerState PlayerState = InstantiateObject(WorldSettings.PlayerState, Vector2.zero);
                 Controller.PlayerState = PlayerState;
+                PlayerState.OwningController = Controller;
                 Character.PossessCharacter(Controller);
                 Character.ActorStateMachine.SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawOrder.TopCharacter : EDrawOrder.BottomCharacter);
                 Character.CharacterDamageComponent.OnHealthUpdatedEvent += OnCharacterHealthUpdate;
                 Character.MovementComponent.r_IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
                 Character.CharacterPalette.AssignColorPalette(CharacterData.Id, PlayerConfig.ColorPalette);
+                PlayerState.Initialize();
                 EHGameInstance.Instance.GameState.AddPlayerController(Controller);
             }
             ++index;

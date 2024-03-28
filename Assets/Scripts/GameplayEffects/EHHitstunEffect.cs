@@ -12,21 +12,22 @@ public class EHHitstunEffect : EHEffect
 
     
     // Serialize
-    public int FramesRemainingForHitstun;
     public EHCharacterDamageableComponent.EHitStunType HitStunType;
     public FHitData HitData;
     public bool WasBlocked;
+    private EHActor AssociatedActor;
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
     {
         base.InitializeEffect(EffectManagerComponentComponent);
         EffectType = EEffectType.HitStun;
+        DurationType = EEffectDuration.Duration;
     }
 
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
-        EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
+        AssociatedActor = EffectManagerComponent.GetAssociatedActor();
         if (!AssociatedActor) return;
 
         if (AssociatedActor.ActorStateMachine)
@@ -59,12 +60,8 @@ public class EHHitstunEffect : EHEffect
 
     public override void TickEffect()
     {
+        if (AssociatedActor.r_ActorTimeScale <= 0) return;
         base.TickEffect();
-        --FramesRemainingForHitstun;
-        if (FramesRemainingForHitstun <= 0)
-        {
-            readyToRemove = true;
-        }
     }
 
     public override void OnEndEffect()
@@ -72,11 +69,5 @@ public class EHHitstunEffect : EHEffect
         base.OnEndEffect();
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
         AssociatedActor?.ActorStateMachine?.SetBool(Anim_Hitstun, false);
-        EHPlayableCharacter PlayableCharacter = (EHPlayableCharacter) AssociatedActor;
-        if (PlayableCharacter)
-        {
-            EHBaseController opponentController = EHGameInstance.Instance.GameState.GetOpponentController(PlayableCharacter.CharacterController);
-            opponentController.PlayerState.ResetComboCount();
-        }
     }
 }

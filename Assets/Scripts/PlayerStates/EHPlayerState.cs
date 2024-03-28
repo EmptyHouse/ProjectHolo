@@ -72,6 +72,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     }
     private EHPlayerStateStateHolder PlayerStateStateHolder = new EHPlayerStateStateHolder();
     private int NumberOfFramesToFillBurst = 3600;
+    public EHBaseController OwningController;
     
 
     public void IncrementMeter(int MeterToAdd, EMeterType MeterType)
@@ -100,6 +101,12 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         }
         r_TotalMeter = Mathf.Clamp(r_TotalMeter + (MeterAdjustment * MeterToAdd), 0, MaxMeterBars * MeterIncrements);
         OnMeterUpdated?.Invoke(r_TotalMeter);
+    }
+
+    public void Initialize()
+    {
+        if (!OwningController) return;
+        OwningController.PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnHitstunEnd;
     }
 
     public void SetMeterToMax()
@@ -173,6 +180,13 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         float PreviousBurstValue = r_TotalBurst;
         r_TotalBurst = NewBurstValue;
         if (PreviousBurstValue != r_TotalBurst) OnBurstUpdated?.Invoke(r_TotalBurst);
+    }
+
+    private void OnHitstunEnd(EEffectType EffectType)
+    {
+        if (EffectType != EEffectType.HitStun) return;
+        EHBaseController opponentController = EHGameInstance.Instance.GameState.GetOpponentController(OwningController);
+        opponentController.PlayerState.ResetComboCount();
     }
     #region override functions
     protected void Awake()

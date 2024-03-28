@@ -668,6 +668,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "HeavyPress"
                         },
                         {
@@ -679,6 +682,9 @@
                     "StateName" : "Ina_SQCB_EXTrans",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "HeavyPress"
                         },
@@ -692,6 +698,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "MediumPress"
                         },
                         {
@@ -703,6 +712,9 @@
                     "StateName" : "Ina_SQCF",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "LightPress"
                         },
@@ -880,6 +892,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "HeavyPress"
                         },
                         {
@@ -891,6 +906,9 @@
                     "StateName" : "Ina_SQCB_EXTrans",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "HeavyPress"
                         },
@@ -904,6 +922,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "MediumPress"
                         },
                         {
@@ -915,6 +936,9 @@
                     "StateName" : "Ina_SQCF",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "LightPress"
                         },
@@ -1011,6 +1035,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "HeavyPress"
                         },
                         {
@@ -1022,6 +1049,9 @@
                     "StateName" : "Ina_SQCB_EXTrans",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "HeavyPress"
                         },
@@ -1035,6 +1065,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "MediumPress"
                         },
                         {
@@ -1046,6 +1079,9 @@
                     "StateName" : "Ina_SQCF",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "LightPress"
                         },
@@ -1121,6 +1157,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "HeavyPress"
                         },
                         {
@@ -1132,6 +1171,9 @@
                     "StateName" : "Ina_SQCB_EXTrans",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "HeavyPress"
                         },
@@ -1145,6 +1187,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "MediumPress"
                         },
                         {
@@ -1156,6 +1201,9 @@
                     "StateName" : "Ina_SQCF",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "LightPress"
                         },
@@ -1716,6 +1764,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "HeavyPress"
                         },
                         {
@@ -1727,6 +1778,9 @@
                     "StateName" : "Ina_SQCB_EXTrans",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "HeavyPress"
                         },
@@ -1740,6 +1794,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "MediumPress"
                         },
                         {
@@ -1751,6 +1808,9 @@
                     "StateName" : "Ina_SQCF",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "LightPress"
                         },
@@ -1897,6 +1957,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "HeavyPress"
                         },
                         {
@@ -1908,6 +1971,9 @@
                     "StateName" : "Ina_SQCB_EXTrans",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "HeavyPress"
                         },
@@ -1921,6 +1987,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "MediumPress"
                         },
                         {
@@ -1932,6 +2001,9 @@
                     "StateName" : "Ina_SQCF",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "LightPress"
                         },
@@ -2056,6 +2128,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "HeavyPress"
                         },
                         {
@@ -2067,6 +2142,9 @@
                     "StateName" : "Ina_SQCB_EXTrans",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "HeavyPress"
                         },
@@ -2080,6 +2158,9 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
                             "PropertyName" : "MediumPress"
                         },
                         {
@@ -2091,6 +2172,9 @@
                     "StateName" : "Ina_SQCF",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
                         {
                             "PropertyName" : "LightPress"
                         },

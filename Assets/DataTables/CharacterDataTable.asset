@@ -75,6 +75,9 @@ MonoBehaviour:
     - CommandName: Shark Strike
       CommandIcons: {fileID: -1686328745, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 1456559107, guid: 186a457684604594a8692abb06e0d969, type: 3}
+    - CommandName: Great Sakamata Attack
+      CommandIcons: {fileID: 1133678604, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1986805351, guid: b3171d64f2cadaa4bacba5024da363da, type: 3}
     - CommandName: Ancient Bubble Technique
       CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: -1941589343, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
@@ -95,6 +98,7 @@ MonoBehaviour:
     - {fileID: 2800000, guid: 59678b18ac6d6a9439a439ed1aae3596, type: 3}
     - {fileID: 2800000, guid: 30594f69d658d1c4abc1bb81e8135a8c, type: 3}
     - {fileID: 2800000, guid: 1c497db5a33404047a96a74becba9bad, type: 3}
+    - {fileID: 2800000, guid: 462bf98f8b6cfaf49a99f6e8748a0430, type: 3}
     - {fileID: 2800000, guid: 95e093e56d67dc447b8146f8e752bab0, type: 3}
     CharacterCommandList:
     - CommandName: 'Book Worm '

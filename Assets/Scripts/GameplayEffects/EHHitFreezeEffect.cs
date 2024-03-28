@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class EHHitFreezeEffect : EHEffect
 {
-    public int FramesRemainingForHitFreeze = 0;
     public bool ShakeCharacter = false;
     private const float OffsetCharacterShake = .08f;
 
@@ -12,6 +11,7 @@ public class EHHitFreezeEffect : EHEffect
     {
         base.InitializeEffect(EffectManagerComponentComponent);
         EffectType = EEffectType.HitFreeze;
+        DurationType = EEffectDuration.Duration;
     }
 
     public override void OnBeginEffect()
@@ -26,17 +26,10 @@ public class EHHitFreezeEffect : EHEffect
     {
         base.TickEffect();
         
-        --FramesRemainingForHitFreeze;
         if (ShakeCharacter)
         {
             EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
-            AssociatedActor.SpriteComponent.transform.localPosition = Vector2.right * 
-                        Mathf.Sin(FramesRemainingForHitFreeze * Mathf.PI / 2f + (Mathf.PI / 2f)) * OffsetCharacterShake;
-        }
-        
-        if (FramesRemainingForHitFreeze <= 0)
-        {
-            readyToRemove = true;
+            AssociatedActor.SpriteComponent.transform.localPosition = Vector2.right * (Mathf.Sin(DurationFrames * Mathf.PI / 2f + (Mathf.PI / 2f)) * OffsetCharacterShake);
         }
     }
 
@@ -44,6 +37,16 @@ public class EHHitFreezeEffect : EHEffect
     {
         base.OnEndEffect();
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
+        if (AssociatedActor is EHPlayableCharacter)
+        {
+            EHPlayableCharacter Char = (EHPlayableCharacter) AssociatedActor;
+            EHPlayableCharacter Opponent = EHGameInstance.Instance.GameState.GetOpponentController(Char.CharacterController).PossessedCharacter;
+            if (Opponent.EffectManagerComponent.ContainsEffectOfType(EEffectType.Super))
+            {
+                return;
+            }
+        }
         AssociatedActor?.SetActorTimeScale(1);
+
     }
 }

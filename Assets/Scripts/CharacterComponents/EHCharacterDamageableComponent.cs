@@ -68,7 +68,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         }
         
         EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
-        HitFreeze.FramesRemainingForHitFreeze = HitData.HitFreezeFrames;
+        HitFreeze.SetDurationFrames(HitData.HitFreezeFrames);
         HitFreeze.ShakeCharacter = !WasBlocking;
 
         if (!WasBlocking)
@@ -104,12 +104,11 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         // NOTE: We may want draw order to be in the PlayableCharacter instead
         CharacterAnimator.SetDrawOrder(EDrawOrder.BottomCharacter);
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
-        HitStunFrames += HitData.HitFreezeFrames;
         
         // Apply the appropriate animation events
         float KnockbackSign = Mathf.Sign(GetActorPosition().X - SourceOwner.r_Position.X);
         EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
-        HitstunEffect.FramesRemainingForHitstun = HitStunFrames;
+        HitstunEffect.SetDurationFrames(HitStunFrames);
         HitstunEffect.HitData = HitData;
         HitstunEffect.HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
         HitstunEffect.WasBlocked = WasBlocking;

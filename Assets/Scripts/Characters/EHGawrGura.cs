@@ -80,7 +80,7 @@ public class EHGawrGura : EHPlayableCharacter
         {
             if (!PlayerState.AttemptUseMeter(2))
             {
-                Debug.Log("Not Enough Meter to consume. How did I get here?");
+                Debug.LogWarning("Not Enough Meter to consume. How did I get here?");
                 return;
             }
         }

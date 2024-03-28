@@ -807,6 +807,23 @@
                     "HasExitTime" : true
                 },
                 {
+                    "StateName" : "Gura_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_SJumpStart",
                     "Conditions" : 
                     [
@@ -1011,6 +1028,26 @@
                 {
                     "StateName" : "Gura_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Gura_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        }
+                    ]
                 }
             ]
         },
@@ -1450,6 +1487,26 @@
                     "HasExitTime" : true
                 },
                 {
+                    "StateName" : "Gura_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_SJumpStart",
                     "Conditions" : 
                     [
@@ -1568,6 +1625,26 @@
                 {
                     "StateName" : "Gura_CCrouch",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Gura_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        }
+                    ]
                 },
                 {
                     "StateName" : "Gura_SJumpStart",

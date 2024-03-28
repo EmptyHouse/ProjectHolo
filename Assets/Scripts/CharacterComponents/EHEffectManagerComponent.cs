@@ -13,11 +13,9 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
     public void ApplyEffect(EHEffect Effect)
     {
         Effect.InitializeEffect(this);
-        Effect.OnBeginEffect();
-
         if (ActiveEffects.Count > 0)
         {
-            for (int i = 0; i < ActiveEffects.Count; ++i)
+            for (int i = ActiveEffects.Count - 1; i >= 0; --i)
             {
                 EHEffect OtherEffect = ActiveEffects[i];
                 if (Effect.IsEffectSameType(OtherEffect))
@@ -29,9 +27,8 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
                             break;
                         case EStackType.SingleCount:
                             // If an effect of the same type is found we will replace it with the new effect
-                            Destroy(ActiveEffects[i]);
-                            ActiveEffects[i] = Effect;
-                            return;
+                            RemoveEffect(OtherEffect, true);
+                            break;
                         case EStackType.Stackable:
                             // If an effect of the same type is found we will increment the stack count
                             ((EHStackableEffect)OtherEffect).IncrementStack();
@@ -40,6 +37,7 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
                 }
             }
         }
+        Effect.OnBeginEffect();
         AddEffect(Effect);
     }
 
@@ -54,6 +52,7 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
         foreach (EHEffect Effect in ActiveEffects)
         {
             Effect.OnEndEffect();
+            Destroy(Effect);
         }
         ActiveEffects.Clear();
     }
@@ -62,19 +61,14 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
     {
         if (ActiveEffects.Contains(Effect))
         {
+            Effect.OnEndEffect();
             ActiveEffects.Remove(Effect);
             Destroy(Effect);
         }
-
         if (!IgnoreEndEffect)
         {
-            Effect.OnEndEffect();
+            EHDebugUI.Instance.PrintMessage("Removed Effect: " + Effect.EffectType.ToString(), 2);
             OnEffectRemoved?.Invoke(Effect.EffectType);
-        }
-
-        if (ActiveEffects.Count == 0)
-        {
-            
         }
     }
 

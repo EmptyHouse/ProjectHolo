@@ -9,6 +9,8 @@ public class EHNinomaeIna : EHPlayableCharacter
     private int MaxPortals = 2;
     public EHInaPortal[] Portals;
     private int CurrentPortalIndex = 0;
+    [SerializeField]
+    private EHEffect SuperAttackEffect;
 
     protected override void Awake()
     {
@@ -69,5 +71,23 @@ public class EHNinomaeIna : EHPlayableCharacter
         {
             RemovePortal(Portal);
         }
+    }
+
+    public void OnBeginInaSuper()
+    {
+        EHPlayerState PlayerState = CharacterController.PlayerState;
+        if (PlayerState)
+        {
+            {
+                if (!PlayerState.AttemptUseMeter(2))
+                {
+                    Debug.LogWarning("Not Enough Meter to consume. How did you make it here");
+                    return;
+                }
+            }
+        }
+
+        EHEffect SuperAttack = Instantiate(SuperAttackEffect);
+        EffectManagerComponent.ApplyEffect(SuperAttack);
     }
 }
