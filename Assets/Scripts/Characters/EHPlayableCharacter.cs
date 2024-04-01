@@ -205,6 +205,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         ActorPhysics.Velocity = Vector2.zero;
         CharacterDamageComponent.ResetDamageComponent();
         EffectManagerComponent.RemoveAllEffects();
+        CharacterController.PlayerState.ResetComboCount();
     }
 
     public void OnCharacterBurst()

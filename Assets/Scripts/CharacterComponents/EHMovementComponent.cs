@@ -89,6 +89,8 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         protected float MaxBackAirDashSpeed = 8;
         [SerializeField]
         protected byte MaxAirDashes = 1;
+        [SerializeField] private EHEffect DashForwardEffect;
+        [SerializeField] private EHEffect DashBackEffect;
 
         [Header("Jump Variables")]
         [SerializeField]
@@ -237,14 +239,22 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         public void OnAirDashForward()
         {
-            SetAdjustedDirectionalVelocity(new FVector2(MaxAirDashSpeed, 0));
+            //SetAdjustedDirectionalVelocity(new FVector2(MaxAirDashSpeed, 0));
+            EHEffect DashEffect = Instantiate(DashForwardEffect);
+            GetAssociatedActor().EffectManagerComponent.ApplyEffect(DashEffect);
             ++r_AirDashCount;
+            EHHitFX DashFX = AssociatedActor.SpawnActor(EHGameInstance.Instance.VisualFX, GetActorPosition() + FVector2.Up * 2);
+            DashFX.StartHitFX(EHitFXType.Dash, !r_IsFacingLeft);
         }
         
         public void OnAirDashBack()
         {
-            SetAdjustedDirectionalVelocity(new FVector2(-MaxBackAirDashSpeed, 0));
+            // SetAdjustedDirectionalVelocity(new FVector2(-MaxBackAirDashSpeed, 0));
+            EHEffect DashEffect = Instantiate(DashBackEffect);
+            GetAssociatedActor().EffectManagerComponent.ApplyEffect(DashEffect);
             ++r_AirDashCount;
+            EHHitFX DashFX = AssociatedActor.SpawnActor(EHGameInstance.Instance.VisualFX, GetActorPosition() + FVector2.Up * 2);
+            DashFX.StartHitFX(EHitFXType.Dash, r_IsFacingLeft);
         }
 
         public void OnWalkBack()

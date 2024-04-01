@@ -21,6 +21,7 @@ public class EHNinomaeIna : EHPlayableCharacter
 
     public void OnInaStartSpecialAttack()
     {
+        EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
         ActorPhysics.Velocity = FVector2.Zero;
     }
 

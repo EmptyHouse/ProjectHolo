@@ -326,6 +326,8 @@ MonoBehaviour:
   MaxAirDashSpeed: 19
   MaxBackAirDashSpeed: 13
   MaxAirDashes: 1
+  DashForwardEffect: {fileID: 11400000, guid: 49bc348173b4a4846b4fb65c9a72d0c3, type: 2}
+  DashBackEffect: {fileID: 11400000, guid: 8b08048b77e01704ca70dfcd66de34a2, type: 2}
   JumpHeight: 4.75
   JumpApexTime: 0.33333334
   HorizontalJumpSpeed: 5

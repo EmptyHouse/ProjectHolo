@@ -19,6 +19,9 @@
         },
         {
             "StateName" : "HitFX_SuperFX"
+        },
+        {
+            "StateName" : "HitFX_DashFX"
         }
     ]
 }

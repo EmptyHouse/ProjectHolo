@@ -45,6 +45,7 @@ public class EHGawrGura : EHPlayableCharacter
 
     public void OnTridentAttackStart()
     {
+        EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
         EHTridentHoldEffect TridentHoldEffect = Instantiate(GuraTridentHoldEffect);
         EffectManagerComponent.ApplyEffect(TridentHoldEffect);
     }

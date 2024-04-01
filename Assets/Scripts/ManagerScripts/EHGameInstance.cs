@@ -238,7 +238,7 @@ public class EHGameInstance : MonoBehaviour
                 yield return null;
             }
         }
-        OnLoadLevelComplete(Scene);
+        //OnLoadLevelComplete(Scene);
     }
 
     public static T InstantiateObject<T>(T Actor, FVector2 Position) where T : MonoBehaviour

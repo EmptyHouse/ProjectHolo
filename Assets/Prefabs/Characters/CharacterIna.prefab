@@ -154,6 +154,7 @@ MonoBehaviour:
   CharacterType: 1
   MaxPortals: 2
   Portals: []
+  SuperAttackEffect: {fileID: 0}
 --- !u!114 &4202108759488638239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,6 +191,8 @@ MonoBehaviour:
   MaxAirDashSpeed: 13
   MaxBackAirDashSpeed: 11
   MaxAirDashes: 1
+  DashForwardEffect: {fileID: 11400000, guid: eaaab35cbd7871a44aa6ce1c1bcd2e5b, type: 2}
+  DashBackEffect: {fileID: 11400000, guid: cbfcabb3251433549b24dd244bdc0989, type: 2}
   JumpHeight: 4.75
   JumpApexTime: 0.33333334
   HorizontalJumpSpeed: 5

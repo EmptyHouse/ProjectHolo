@@ -13,6 +13,7 @@ public enum EHitFXType
     JumpEffect,
     PushBlock,
     SuperEffect,
+    Dash
 }
 
 public class EHHitFX : EHSpawnableActor

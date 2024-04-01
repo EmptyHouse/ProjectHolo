@@ -43,6 +43,9 @@ public class EHCinematicUI : MonoBehaviour
                 AnimationClipId = Animator.StringToHash(OutroAnimationClip.name);
                 break;
             case ECinematicState.None:
+                FramesInAnimation = 1;
+                AnimationClipId = Animator.StringToHash(IntroAnimationClip.name);
+                UpdateCinematic();
                 break;
         }
     }

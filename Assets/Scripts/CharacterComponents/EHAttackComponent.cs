@@ -83,6 +83,12 @@ public class EHAttackComponent : EHActorComponent
 
     public virtual bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, FHitData CharacterHitData)
     {
+        EHActor Owner = GetActorOwner();
+        if (Owner is EHPlayableCharacter CharacterOwner)
+        {
+            int ComboCount = CharacterOwner.CharacterController.PlayerState.ComboData.ComboCount;
+            CharacterHitData.Damage = (int)(EHGameInstance.Instance.GetScaledDamageAtIndex(ComboCount) * CharacterHitData.Damage);
+        }
         return DamageComponent.TakeDamage(this, CharacterHitData);
     }
 

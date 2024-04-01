@@ -6,8 +6,6 @@ namespace EmptyHouseGames.ProjectHolo.Music
     {
         [SerializeField] private double ScheduledTimeDelay;
         [SerializeField] private AudioClip[] MusicSet;
-        [SerializeField] private bool StopMusicOnExit = false;
-        [SerializeField] private bool PlayRandomOrder;
         private int CurrentSetIndex;
     
         private AudioSource Source;
@@ -36,11 +34,6 @@ namespace EmptyHouseGames.ProjectHolo.Music
             {
                 EHGameInstance.Instance.GameState.OnCurrentGameStateChanged -= OnGameStateChanged;
             }
-
-            // if (StopMusicOnExit)
-            // {
-            //     EHGlobalMusicPlayer.Instance.StopMusic();
-            // }
         }
 
         // Lower the volume of music if we are paused
@@ -49,7 +42,7 @@ namespace EmptyHouseGames.ProjectHolo.Music
             switch (MatchState)
             {
                 case EHGameState.EMatchState.GamePaused:
-                    EHGlobalMusicPlayer.Instance.SetAudioSourceVolume(.4f);
+                    EHGlobalMusicPlayer.Instance.SetAudioSourceVolume(0.4f);
                     return;
                 default:
                     EHGlobalMusicPlayer.Instance.SetAudioSourceVolume(1.0f);

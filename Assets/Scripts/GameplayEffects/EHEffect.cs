@@ -10,6 +10,7 @@ public enum EEffectType
     Knockback,
     Combo,
     Super,
+    Dash,
     
     // Gura Specific
     GuraTridentHold,
@@ -41,15 +42,18 @@ public class EHEffect : ScriptableObject
     public EEffectType EffectType { get; protected set; } = EEffectType.Default;
     public EStackType StackType { get; protected set; } = EStackType.SingleCount;
     public EEffectDuration DurationType { get; protected set; } = EEffectDuration.Infinite;
-    [SerializeField]
-    protected int DurationFrames;
+    [SerializeField] protected int DurationFrames;
+    protected int FramesPassed;
 
     public virtual void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
     {
         this.EffectManagerComponent = EffectManagerComponent;
     }
 
-    public virtual void OnBeginEffect() { }
+    public virtual void OnBeginEffect()
+    {
+        FramesPassed = 0;
+    }
 
     public virtual void OnEndEffect() { }
 
@@ -58,8 +62,8 @@ public class EHEffect : ScriptableObject
         switch (DurationType)
         {
             case EEffectDuration.Duration:
-                --DurationFrames;
-                if (DurationFrames <= 0) 
+                ++FramesPassed;
+                if (FramesPassed >= DurationFrames) 
                     readyToRemove = true;
                 break;
         }

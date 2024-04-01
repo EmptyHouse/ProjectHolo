@@ -67,7 +67,6 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
         }
         if (!IgnoreEndEffect)
         {
-            EHDebugUI.Instance.PrintMessage("Removed Effect: " + Effect.EffectType.ToString(), 2);
             OnEffectRemoved?.Invoke(Effect.EffectType);
         }
     }

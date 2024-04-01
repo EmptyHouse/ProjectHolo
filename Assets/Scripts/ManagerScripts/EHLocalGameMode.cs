@@ -373,6 +373,8 @@ public class EHLocalGameMode : EHBaseGameMode
             EHSpawnPoint spawnPoint = GameWorldSettings.CharacterSpawnPoints[i];
             Character.r_Position = spawnPoint.transform.position;
             Character.MovementComponent.SetIsFacingLeft(spawnPoint.IsFacingLeft);
+            EHGameHUD GameHUD = (EHGameHUD)EHGameInstance.Instance.GameHUD;
+            GameHUD.GetCinematicUI().SetState(EHCinematicUI.ECinematicState.None);
         }
     }
 
