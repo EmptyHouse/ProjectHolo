@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: InaSuperAttack
   m_EditorClassIdentifier: 
   DurationFrames: 0
-  FramesForIntro: 45
-  FramesForEndIntro: 30
+  FramesForIntro: 35
+  FramesForEndIntro: 40
   SuperFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}
   FXSpawnPoint:
     X: 1.2

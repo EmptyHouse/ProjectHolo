@@ -664,6 +664,26 @@
                     "HasExitTime" : true
                 },
                 {
+                    "StateName" : "Ina_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SQCF_EXTrans",
                     "Conditions" : 
                     [
@@ -852,6 +872,26 @@
                     "HasExitTime" : true
                 },
                 {
+                    "StateName" : "Ina_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SJumpStart",
                     "Conditions" : 
                     [
@@ -1031,6 +1071,26 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SQCF_EXTrans",
                     "Conditions" : 
                     [
@@ -1149,6 +1209,26 @@
                         },
                         {
                             "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
                         }
                     ]
                 },
@@ -1452,6 +1532,16 @@
             ]
         },
         {
+            "StateName" : "Ina_SAtkSuper",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "_comment" :"_________________________Air Attack States__________________________",
             "StateName" : "Ina_AAtkLight",
             "Transitions" : 
@@ -1467,6 +1557,26 @@
                         {
                             "PropertyName" : "IsInAir",
                             "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_AAtkSuper",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
                         }
                     ]
                 },
@@ -1563,6 +1673,26 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_AAtkSuper",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_AJump",
                     "Conditions" : 
                     [
@@ -1655,6 +1785,26 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_AAtkSuper",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_AJump",
                     "Conditions" : 
                     [
@@ -1715,6 +1865,16 @@
             ]
         },
         {
+            "StateName" : "Ina_AAtkSuper",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "_comment" :"_________________________Crouching Attack States__________________________",
             "StateName" : "Ina_CAtkLight",
             "Transitions" : 
@@ -1756,6 +1916,26 @@
                         },
                         {
                             "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
                         }
                     ]
                 },
@@ -1953,6 +2133,26 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SQCF_EXTrans",
                     "Conditions" : 
                     [
@@ -2108,6 +2308,26 @@
                         },
                         {
                             "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
                         }
                     ]
                 },
@@ -2517,6 +2737,23 @@
             "Transitions" : 
             [
                 {
+                    "StateName" : "Ina_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SQCF_EXTrans",
                     "Conditions" : 
                     [
@@ -2642,6 +2879,23 @@
             "StateName" : "Ina_AirAttack",
             "Transitions" : 
             [
+                {
+                    "StateName" : "Ina_AAtkSuper",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Ina_AAtkSpecial",
                     "Conditions" : 

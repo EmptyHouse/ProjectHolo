@@ -256,6 +256,27 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Ina_QCB-Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 96
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 444cd7644feb47b4c809c4493637b94f
+      internalID: 932854015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -274,6 +295,7 @@ TextureImporter:
       Ina_QCB-Sheet_4: 1849662590
       Ina_QCB-Sheet_5: -551810488
       Ina_QCB-Sheet_6: 1292456999
+      Ina_QCB-Sheet_7: 932854015
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

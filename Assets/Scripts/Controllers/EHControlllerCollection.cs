@@ -20,6 +20,7 @@ public class EHControlllerCollection : ScriptableObject
     private FAIController[] AIControllers;
     [SerializeField]
     private EHAIController2_0 DefaultAIController;
+    public EHAIController OldAIController;
 
     public EHAIController2_0 GetAIControllerByCharacterID(string CharacterId)
     {

@@ -143,6 +143,15 @@ MonoBehaviour:
     - CommandName: Eldritch Horror EX
       CommandIcons: {fileID: 897791291, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 66154170, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+    - CommandName: Mysic Summon
+      CommandIcons: {fileID: -624711153, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 932854015, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+    - CommandName: Mystic Summon EX
+      CommandIcons: {fileID: 1180573270, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 932854015, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+    - CommandName: Ancient Blast
+      CommandIcons: {fileID: -1579710594, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 817347033, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
     - CommandName: 'Forbidden Magic '
       CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 817022019, guid: 6e37a6f6d15c63e48b6f7a59ea83e15a, type: 3}

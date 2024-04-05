@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 779be76a90f33854687c39bf59916d34, type: 3}
   m_Name: InaAirDashForward
   m_EditorClassIdentifier: 
-  DurationFrames: 15
+  DurationFrames: 10
   DashCurve:
     serializedVersion: 2
     m_Curve:
@@ -37,6 +37,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  MaxDashSpeed: 19
-  MinDashSpeed: 8
-  LaunchSpeed: 5
+  MaxDashSpeed: 22
+  MinDashSpeed: 10
+  LaunchSpeed: 11

@@ -200,6 +200,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -7324641617604998154, guid: 8b2fb94f63da186488f7acb37c2a4b70, type: 3}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: attackScalingList.Array.size
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: WorldSettings.GameWorldManager
       value: 
       objectReference: {fileID: -7431255390353930055, guid: e4cb7976a58f12645acc3efb0d89e6ec, type: 3}
@@ -208,8 +212,32 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6328532302697121507, guid: e4cb7976a58f12645acc3efb0d89e6ec, type: 3}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: attackScalingList.Array.data[10]
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: attackScalingList.Array.data[11]
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: attackScalingList.Array.data[12]
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: attackScalingList.Array.data[13]
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: attackScalingList.Array.data[14]
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: attackScalingList.Array.data[15]
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[0].CharacterId
-      value: gura
+      value: ina
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[1].CharacterId

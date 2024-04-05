@@ -90,5 +90,6 @@ public class EHNinomaeIna : EHPlayableCharacter
 
         EHEffect SuperAttack = Instantiate(SuperAttackEffect);
         EffectManagerComponent.ApplyEffect(SuperAttack);
+        ActorPhysics.Velocity = FVector2.Zero;
     }
 }

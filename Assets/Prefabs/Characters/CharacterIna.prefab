@@ -154,7 +154,7 @@ MonoBehaviour:
   CharacterType: 1
   MaxPortals: 2
   Portals: []
-  SuperAttackEffect: {fileID: 0}
+  SuperAttackEffect: {fileID: 11400000, guid: 777bfb789b72e9849a4a989e8bae80a4, type: 2}
 --- !u!114 &4202108759488638239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -387,6 +387,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a94c6d18d9a1103488a66c38e03ae210, type: 2}
   - {fileID: 11400000, guid: 9c4ee15d9af6e6b45bafe3d35f81fc14, type: 2}
   - {fileID: 11400000, guid: 8d0e87885cf11aa4d86d7cce38b031ce, type: 2}
+  - {fileID: 11400000, guid: 425e3adf7a0f16945a92b89d6432791b, type: 2}
   - {fileID: 11400000, guid: f37697e13856fc94babc3dd98b3c503b, type: 2}
   - {fileID: 11400000, guid: 7ef5f55b7ca4e5e47aa3494d5a3c86bc, type: 2}
   - {fileID: 11400000, guid: bdc8e2cfb89e54d4b872f4a005254630, type: 2}
@@ -414,6 +415,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c5a5be8af32763e4a966771593312ab2, type: 2}
   - {fileID: 11400000, guid: 44e283b63ca5abc43ab829f69778555b, type: 2}
   - {fileID: 11400000, guid: 563df2c6516b61c45a85a52bc3bba470, type: 2}
+  - {fileID: 11400000, guid: 3addc4e8849a2e148b92ebcaebfbc482, type: 2}
   - {fileID: 11400000, guid: 4e653156ea3c6ea40a524831926b10f3, type: 2}
   - {fileID: 11400000, guid: e8c9f12f391d2b84eb303c52ec01b4a6, type: 2}
   - {fileID: 11400000, guid: 6f541d7f4fe6dc34e91c89353c4da7f8, type: 2}
@@ -632,7 +634,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 24, y: 4}
+  m_Size: {x: 4, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0

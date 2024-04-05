@@ -39,4 +39,4 @@ MonoBehaviour:
     m_RotationOrder: 4
   MaxDashSpeed: -18
   MinDashSpeed: -8
-  LaunchSpeed: 5
+  LaunchSpeed: 12

@@ -23,3 +23,4 @@ MonoBehaviour:
   - CharacterId: ina
     Controller: {fileID: 7308241804873839845, guid: 4541bc51568c5bf45a78d54c7148b7b0, type: 3}
   DefaultAIController: {fileID: 7308241804873839845, guid: 4541bc51568c5bf45a78d54c7148b7b0, type: 3}
+  OldAIController: {fileID: -792155387622815589, guid: dd0020ffb9ed39b4893596a26fe7c3ce, type: 3}

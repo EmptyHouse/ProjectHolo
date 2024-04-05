@@ -253,4 +253,54 @@ MonoBehaviour:
         HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0
+  - Id: Ina_SAtkSuper
+    AttackClip: {fileID: 7400000, guid: 6d3e25a3f45aec64dad85d65e3e93f3f, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1000
+        Knockback: {x: 3, y: 0}
+        BlockedKnockback: {x: 3, y: 0}
+        InAirKnockback: {x: 3, y: 5}
+        HitStunFrames: 10
+        ShieldStunFrames: 10
+        HitFreezeFrames: 2
+        AttackType: 0
+        AttackHeight: 0
+    - NormalizeTimeForHit: 0.9
+      HitData:
+        Damage: 2000
+        Knockback: {x: 8, y: 30}
+        BlockedKnockback: {x: 8, y: 0}
+        InAirKnockback: {x: 8, y: 30}
+        HitStunFrames: 45
+        ShieldStunFrames: 20
+        HitFreezeFrames: 15
+        AttackType: 0
+        AttackHeight: 0
+  - Id: Ina_AAtkSuper
+    AttackClip: {fileID: 7400000, guid: 9544cd2813bd1f34db03239f51a4b683, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1000
+        Knockback: {x: 3, y: 0}
+        BlockedKnockback: {x: 3, y: 0}
+        InAirKnockback: {x: 3, y: 5}
+        HitStunFrames: 10
+        ShieldStunFrames: 10
+        HitFreezeFrames: 2
+        AttackType: 0
+        AttackHeight: 0
+    - NormalizeTimeForHit: 0.9
+      HitData:
+        Damage: 2000
+        Knockback: {x: 8, y: 30}
+        BlockedKnockback: {x: 8, y: 0}
+        InAirKnockback: {x: 8, y: 30}
+        HitStunFrames: 45
+        ShieldStunFrames: 20
+        HitFreezeFrames: 15
+        AttackType: 0
+        AttackHeight: 0
   HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}
