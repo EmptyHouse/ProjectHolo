@@ -67,6 +67,11 @@ public class EHMainMenuScene : EHBaseScene
     {
         Application.Quit();
     }
+
+    public void OnOnlinePressed()
+    {
+        Debug.Log("Online Was Pressed");
+    }
     #endregion button events
 
     public override void OnBackButtonPressed(bool IsDown, int Index)

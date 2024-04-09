@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using UnityEngine;
@@ -14,7 +12,6 @@ public class EHDashEffect : EHEffect
     private float AdjustedMaxDashSpeed;
     private float AdjustedMinDashSpeed;
     private EHPhysics2D CachedPhysics;
-    private int DashStateId;
     private EHStateMachine CachedStateMachine;
     private EHMovementComponent CachedMovement;
     
@@ -35,7 +32,6 @@ public class EHDashEffect : EHEffect
         CachedMovement.SetMaxCustomSpeed(MaxDashSpeed);
         CachedStateMachine = Character.ActorStateMachine;
         CachedPhysics = Character.ActorPhysics;
-        DashStateId = CachedStateMachine.GetCurrentAnimationId();
         AdjustedMaxDashSpeed = Mathf.Sign(Character.r_Scale.X) * MaxDashSpeed;
         AdjustedMinDashSpeed = Mathf.Sign(Character.r_Scale.X) * MinDashSpeed;
         CachedPhysics.Velocity = new FVector2(AdjustedMaxDashSpeed, LaunchSpeed);
@@ -45,13 +41,13 @@ public class EHDashEffect : EHEffect
     public override void TickEffect()
     {
         base.TickEffect();
-        if (!CachedMovement.r_IsInAir || readyToRemove)
+        if (!CachedMovement.r_IsInAir || r_ReadyToRemove)
         {
-            readyToRemove = true;
+            r_ReadyToRemove = true;
             return;
         }
 
-        float LerpValue = DashCurve.Evaluate((float) FramesPassed / DurationFrames);
+        float LerpValue = DashCurve.Evaluate((float) r_FramesPassed / DurationFrames);
         float XVel = Mathf.Lerp(AdjustedMinDashSpeed, AdjustedMaxDashSpeed, LerpValue);
         CachedPhysics.Velocity = new FVector2(XVel, CachedPhysics.Velocity.Y);
     }
@@ -64,7 +60,7 @@ public class EHDashEffect : EHEffect
 
     private void OnEffectAddedEvent(EEffectType EffectType)
     {
-        if (EffectType == EEffectType.HitStun) readyToRemove = true;
+        if (EffectType == EEffectType.HitStun) r_ReadyToRemove = true;
     }
 
     #endregion

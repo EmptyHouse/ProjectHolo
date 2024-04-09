@@ -192,8 +192,6 @@ public class EHState : ScriptableObject
     public UnityAction OnStateEnterDel;
     public UnityAction OnStateExitDel;
 
-    // The current frame of our animation
-    protected int CurrentTime;
     public EStateType StateType { get; protected set; } = EStateType.DefaultState;
     [HideInInspector]
     public int StateId;
@@ -338,6 +336,20 @@ public class EHState : ScriptableObject
             }
         }
         return null;
+    }
+
+    public void GetStateReloadData(out int CurrentStateClipIndex, out int CurrentClipFrame, out int CurrentClipIndex)
+    {
+        CurrentStateClipIndex = CurrentIndex;
+        CurrentClipFrame = ClipDataList[CurrentIndex].CurrentTime;
+        CurrentClipIndex = ClipDataList[CurrentIndex].CurrentClipIndex;
+    }
+
+    public void LoadStateReloadData(int CurrentStateClipIndex, int CurrentClipFrame, int CurrentClipIndex)
+    {
+        CurrentIndex = CurrentStateClipIndex;
+        ClipDataList[CurrentIndex].CurrentTime = CurrentClipFrame;
+        ClipDataList[CurrentIndex].CurrentClipIndex = CurrentClipIndex;
     }
 
     #region debug

@@ -31,28 +31,45 @@ public enum EEffectDuration
     Infinite, // Must be manually removed
 }
 
-[Serializable]
-public class EHEffect : ScriptableObject
+public class EHEffectSaveState : EHStateHolder
 {
-    protected EHEffectManagerComponent EffectManagerComponent;
-    // Serialize
-    public bool ReadyToRemove => readyToRemove;
-    protected bool readyToRemove;
+    public bool ReadyToRemove;
+    public int FramesPassed;
+}
 
+[Serializable]
+public class EHEffect : ScriptableObject, ISerializable
+{
+    public EHEffectSaveState EffectSaveState;
+    protected EHEffectManagerComponent EffectManagerComponent;
     public EEffectType EffectType { get; protected set; } = EEffectType.Default;
     public EStackType StackType { get; protected set; } = EStackType.SingleCount;
     public EEffectDuration DurationType { get; protected set; } = EEffectDuration.Infinite;
     [SerializeField] protected int DurationFrames;
-    protected int FramesPassed;
+
+    // Serialize
+    public bool r_ReadyToRemove
+    {
+        get => EffectSaveState.ReadyToRemove;
+        set => EffectSaveState.ReadyToRemove = value;
+    }
+    protected int r_FramesPassed
+    {
+        get => EffectSaveState.FramesPassed;
+        set => EffectSaveState.FramesPassed = value;
+    }
+
+    protected EHEffectSaveState CreateNewEffectSaveState() => new EHEffectSaveState();
 
     public virtual void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
     {
+        EffectSaveState = CreateNewEffectSaveState();
         this.EffectManagerComponent = EffectManagerComponent;
     }
 
     public virtual void OnBeginEffect()
     {
-        FramesPassed = 0;
+        r_FramesPassed = 0;
     }
 
     public virtual void OnEndEffect() { }
@@ -62,9 +79,9 @@ public class EHEffect : ScriptableObject
         switch (DurationType)
         {
             case EEffectDuration.Duration:
-                ++FramesPassed;
-                if (FramesPassed >= DurationFrames) 
-                    readyToRemove = true;
+                ++r_FramesPassed;
+                if (r_FramesPassed >= DurationFrames) 
+                    r_ReadyToRemove = true;
                 break;
         }
     }
@@ -78,4 +95,17 @@ public class EHEffect : ScriptableObject
     {
         this.DurationFrames = DurationFrames;
     }
+    
+    #region override functions
+    public EHStateHolder SaveStateHolder()
+    {
+        return EffectSaveState;
+    }
+
+    public virtual void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        EHEffectSaveState ReloadEffectSaveState = (EHEffectSaveState) ReloadState;
+        EffectSaveState = ReloadEffectSaveState;
+    }
+    #endregion
 }

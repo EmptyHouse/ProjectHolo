@@ -105,6 +105,10 @@
             "PropertyType" : 3
         },
         {
+            "PropertyName" : "DoubleQCF",
+            "PropertyType" : 3
+        },
+        {
             "PropertyName" : "DoubleD",
             "PropertyType" : 3
         },

@@ -105,6 +105,10 @@
             "PropertyType" : 3
         },
         {
+            "PropertyName" : "DoubleQCF",
+            "PropertyType" : 3
+        },
+        {
             "PropertyName" : "DoubleD",
             "PropertyType" : 3
         },
@@ -676,10 +680,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -884,10 +888,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -1083,10 +1087,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -1225,10 +1229,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -1573,10 +1577,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -1685,10 +1689,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -1797,10 +1801,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "Light"
                         }
                     ]
                 },
@@ -1932,10 +1936,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -2145,10 +2149,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -2324,10 +2328,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -2746,10 +2750,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -2889,10 +2893,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },

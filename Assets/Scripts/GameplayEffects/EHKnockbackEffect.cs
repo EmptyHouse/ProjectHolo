@@ -54,7 +54,7 @@ public class EHKnockbackEffect : EHEffect
         if (TargetCharacterForKnockback.MovementComponent.r_IsInAir || 
             TargetCharacterForKnockback.ActorPhysics.Velocity.Y > 0f)
         {
-            readyToRemove = true;
+            r_ReadyToRemove = true;
             return;
         }
         FVector2 UpdatedVelocity = TargetCharacterForKnockback.ActorPhysics.Velocity;

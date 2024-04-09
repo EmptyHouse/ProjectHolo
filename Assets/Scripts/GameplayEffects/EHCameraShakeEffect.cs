@@ -6,7 +6,6 @@ using UnityEngine;
 public class EHCameraShakeEffect : EHEffect
 {
     public float ShakeIntensity;
-
     private EHFollowCamera CameraActor;
 
     #region override methods

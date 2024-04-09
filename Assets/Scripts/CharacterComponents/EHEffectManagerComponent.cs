@@ -9,6 +9,7 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
     public UnityAction<EEffectType> OnEffectRemoved;
     // Serialize
     private List<EHEffect> ActiveEffects = new List<EHEffect>();
+    private List<EHStateHolder> StateHolderList;
 
     public void ApplyEffect(EHEffect Effect)
     {
@@ -105,7 +106,7 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
         for (int i = ActiveEffects.Count - 1; i >= 0; --i)
         {
             EHEffect Effect = ActiveEffects[i];
-            if (Effect.ReadyToRemove)
+            if (Effect.r_ReadyToRemove)
             {
                 RemoveEffect(Effect);
                 continue;
@@ -130,6 +131,15 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
 
         return null;
     }
-
     #endregion override methods
+
+    public T SpawnEffectInstance<T>(T EffectToSpawn) where T : EHEffectSaveState
+    {
+        return null;
+    }
+
+    public void DespawnEffectInstance(EHEffect EffectToDespawn)
+    {
+
+    }
 }

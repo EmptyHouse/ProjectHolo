@@ -20,8 +20,8 @@ public class EHClipData
     private EClipAlternatingType AlternatingClipType;
     private int[] ClipHashIds;
     private int[] ClipTime;
-    public int CurrentTime { get; private set; }
-    private int CurrentClipIndex;
+    public int CurrentTime { get; set; }
+    public int CurrentClipIndex { get; set; }
     private int PropertyOffsetId;
     [SerializeField]
     private Transition[] ExitTransitions;

@@ -13,7 +13,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private const EHBaseController.EButtonInput ValidateDirectionalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
     public const int BufferedInputFrames = 12;
     private const int GrabBufferInputFrames = 3;
-    private const int DirectionalInputBuffer = 15;
+    private const int DirectionalInputBuffer = 20;
 
     // Event values. May need to rethink how this works later.
     private const byte DoubleForwardEvent = 1;
@@ -21,6 +21,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private const byte DoubleDownEvent = 3;
     private const byte QuarterCircleForwardEvent = 4;
     private const byte QuarterCircleBackEvent = 5;
+    private const byte DoubleQuarterCircleForwardEvent = 6;
 
     private static readonly int Anim_LightAttackPress = Animator.StringToHash("LightPress");
     private static readonly int Anim_LightAttack = Animator.StringToHash("Light");
@@ -38,6 +39,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private static readonly int Anim_AnyAttack = Animator.StringToHash("AnyAttack");// Event used to indicate any attack has occurred. Should help with organization in our station machine
     private static readonly int Anim_QCF = Animator.StringToHash("QCF");// Quarter Circle Forward
     private static readonly int Anim_QCB = Animator.StringToHash("QCB");// Quarter Circle Back
+    private static readonly int Anim_DoubleQCF = Animator.StringToHash("DoubleQCF");
     private static readonly int Anim_DoubleD = Animator.StringToHash("DoubleD");// Double Tap Down
     private readonly int Anim_Burst = Animator.StringToHash("Burst");
     private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
@@ -54,7 +56,21 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private readonly EDirectionalInput[] Input_DoubleD = { EDirectionalInput.Neutral, EDirectionalInput.Down, EDirectionalInput.Neutral, EDirectionalInput.Down };
     private readonly EDirectionalInput[] Input_QCF = { EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward };
     private readonly EDirectionalInput[] Input_QCB = { EDirectionalInput.Down, EDirectionalInput.DownBack, EDirectionalInput.Back };
-
+    private readonly EDirectionalInput[] Input_DoubleQCF =
+    {
+        EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward, EDirectionalInput.Neutral,
+        EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward
+    };
+    private readonly EDirectionalInput[] Input_DoubleQCFAlt =
+    {
+        EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward,
+        EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward
+    };
+    private readonly EDirectionalInput[] Input_DoubleQCFAlt2 =
+    {
+        EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward, EDirectionalInput.DownForward,
+        EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward
+    };
     private const EHBaseController.EButtonInput DirectionalInputCheck = EHBaseController.EButtonInput.Down |
                                                                   EHBaseController.EButtonInput.Up |
                                                                   EHBaseController.EButtonInput.Right |
@@ -173,6 +189,9 @@ public class EHCharacterInputComponent : EHCharacterComponent
                 return true;
             case QuarterCircleForwardEvent:
                 CachedAnimator.SetTrigger(Anim_QCF, BufferedInputFrames);
+                return true;
+            case DoubleQuarterCircleForwardEvent:
+                CachedAnimator.SetTrigger(Anim_DoubleQCF, BufferedInputFrames);
                 return true;
         }
         return false;
@@ -297,6 +316,9 @@ public class EHCharacterInputComponent : EHCharacterComponent
         DirectionalInputTree.AddDirectionalCommand(DoubleBackEvent, Input_DoubleBAlt);
         DirectionalInputTree.AddDirectionalCommand(DoubleBackEvent, Input_DoubleBAlt2);
         DirectionalInputTree.AddDirectionalCommand(DoubleDownEvent, Input_DoubleD);
+        DirectionalInputTree.AddDirectionalCommand(DoubleQuarterCircleForwardEvent, Input_DoubleQCF);
+        DirectionalInputTree.AddDirectionalCommand(DoubleQuarterCircleForwardEvent, Input_DoubleQCFAlt);
+        DirectionalInputTree.AddDirectionalCommand(DoubleQuarterCircleForwardEvent, Input_DoubleQCFAlt2);
     }
     
     private void CheckForBurstInput(EHBaseController.EButtonInput DeltaInput)

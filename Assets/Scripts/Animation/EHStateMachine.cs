@@ -28,7 +28,7 @@ public class AnimProperty
 
 public class AnimPropertyValue
 {
-    public string DebugPropertyName;
+    // public string DebugPropertyName;
     public EPropertyType PropertyType;
     public bool BoolValue;
     public int IntValue;
@@ -41,7 +41,15 @@ public class FBufferedInput
     public int BufferedFrames;
 }
 
-public class EHStateMachine : EHActorComponent, ITickable
+public class EHStateMachineStateHolder : EHStateHolder
+{
+    public int CurrentStateId;
+    public int CurrentStateClipIndex;
+    public int CurrentClipFrame;
+    public int CurrentClipIndex;
+}
+
+public class EHStateMachine : EHActorComponent, ITickable, ISerializable
 {
     public UnityAction<int, int> OnIntValueChangedDel;
     [SerializeField] 
@@ -202,7 +210,7 @@ public class EHStateMachine : EHActorComponent, ITickable
                 }
                 PropertyValues.Add(Animator.StringToHash(Property.PropertyName), new AnimPropertyValue()
                 {
-                    DebugPropertyName = Property.PropertyName,
+                    //DebugPropertyName = Property.PropertyName,
                     PropertyType = Property.PropertyType
                 });
             }
@@ -482,6 +490,16 @@ public class EHStateMachine : EHActorComponent, ITickable
         return GetBool(Animator.StringToHash(PropertyId));
     }
     #endregion anim properties
+
+    public EHStateHolder SaveStateHolder()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        throw new NotImplementedException();
+    }
 }
 
 #region json state machine

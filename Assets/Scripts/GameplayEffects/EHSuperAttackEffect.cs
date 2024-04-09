@@ -138,7 +138,7 @@ public class EHSuperAttackEffect : EHEffect
                 }
                 break;
             case ESuperAttackStates.Complete:
-                readyToRemove = true;
+                r_ReadyToRemove = true;
                 return;
         }
         float Evaluate = ZoomCurve.Evaluate((float)TimeThatHasPassed/FramesForIntro);

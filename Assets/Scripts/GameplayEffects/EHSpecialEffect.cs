@@ -129,6 +129,6 @@ public class EHSpecialEffect : EHEffect
 
     private void OnStateExit()
     {
-        readyToRemove = true;
+        r_ReadyToRemove = true;
     }
 }

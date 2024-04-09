@@ -20,7 +20,6 @@ namespace EmptyHouseGames.ProjectHolo.Music
         }
         
         [SerializeField] private AudioClip MusicClip;
-        private int CurrentSetIndex;
     
         private AudioSource Source;
 
@@ -30,7 +29,6 @@ namespace EmptyHouseGames.ProjectHolo.Music
             instance = this;
             Source = GetComponent<AudioSource>();
             Source.loop = true;
-            CurrentSetIndex = 0;
             if (MusicClip == null) return;
         }
 

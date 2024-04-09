@@ -509,7 +509,7 @@ TextureImporter:
         width: 80
         height: 10
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -517,6 +517,27 @@ TextureImporter:
       bones: []
       spriteID: 34b3daf759ed63a4f9b329afdda8f551
       internalID: 1133678604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ComandIcons_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 80
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c28af4a9afee58544aed368acce5d3c6
+      internalID: -944684946
       vertices: []
       indices: 
       edges: []
@@ -543,6 +564,7 @@ TextureImporter:
       ComandIcons_16: -1579710594
       ComandIcons_17: 897791291
       ComandIcons_18: 1133678604
+      ComandIcons_19: -944684946
       ComandIcons_2: -1601830860
       ComandIcons_3: 884059733
       ComandIcons_4: -1450220267

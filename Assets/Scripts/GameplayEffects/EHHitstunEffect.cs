@@ -45,7 +45,7 @@ public class EHHitstunEffect : EHEffect
         
         // NOTE: revisit this in case we need to manually update the animator after being hit
         //AssociatedActor?.CharacterAnimator.UpdateAnimatorZeroTime();
-        readyToRemove = false;
+        r_ReadyToRemove = false;
         EHPlayableCharacter AssociatedCharacter = (EHPlayableCharacter) AssociatedActor;
         if (!WasBlocked)
         {
