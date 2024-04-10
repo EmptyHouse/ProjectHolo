@@ -97,6 +97,10 @@
             "PropertyType" : 3
         },
         {
+            "PropertyName" : "BlockBurst",
+            "PropertyType" : 0
+        },
+        {
             "PropertyName" : "QCF",
             "PropertyType" : 3
         },
@@ -163,6 +167,10 @@
                 [
                     {
                         "PropertyName" : "Burst"
+                    },
+                    {
+                        "PropertyName" : "BlockBurst",
+                        "Value" : 0
                     }
                 ]
             }

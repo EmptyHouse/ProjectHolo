@@ -12,9 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
   m_Name: Gura_SGrabSuccess
   m_EditorClassIdentifier: 
+  ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter:
+  - PropertyName: BlockBurst
+    PropertyId: 0
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: 54b59bf7c2785ee4eb82d08f099cebb1, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
+  StateId: 584825711

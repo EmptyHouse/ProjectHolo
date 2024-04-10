@@ -10,6 +10,9 @@ namespace EmptyHouseGames.Training
     {
         None,
         BlockAll,
+        BlockFirst,
+        BlockLow,
+        BlockHigh,
         Count,
     }
 
@@ -37,7 +40,7 @@ namespace EmptyHouseGames.Training
         public EOpponentStanceType StanceType { get; private set; }
         public EOpponentAwakeType OpponentAwakeType { get; private set; }
         
-        public override ushort TicksRemaining => UInt16.MaxValue;
+        public override int TicksRemaining => UInt16.MaxValue;
 
         public override void InitializeGameState()
         {

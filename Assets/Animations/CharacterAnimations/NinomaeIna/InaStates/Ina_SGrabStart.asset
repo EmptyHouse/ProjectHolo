@@ -15,9 +15,14 @@ MonoBehaviour:
   ConsumeTriggersOnEnter:
   - PropertyName: HitConfirm
     PropertyId: 1799340561
+  ActivateBoolsOnEnter:
+  - PropertyName: BlockBurst
+    PropertyId: 0
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: 301a05e58db20164b91497f995fa7a8d, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
+  StateId: 1681002467
+  BlockBurst: 0

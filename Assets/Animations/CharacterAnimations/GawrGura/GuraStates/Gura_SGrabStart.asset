@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter:
   - PropertyName: HitConfirm
+    PropertyId: 1799340561
+  ActivateBoolsOnEnter:
+  - PropertyName: BlockBurst
     PropertyId: 0
   ClipDataList:
   - Clips:
@@ -21,3 +24,5 @@ MonoBehaviour:
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
+  StateId: -1673606372
+  BlockBurst: 1

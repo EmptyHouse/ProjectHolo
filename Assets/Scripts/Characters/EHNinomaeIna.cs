@@ -63,15 +63,15 @@ public class EHNinomaeIna : EHPlayableCharacter
 
     private void OnCharacterWasHit(FHitData HitData)
     {
-        EHEffect Effect = EffectManagerComponent.GetFirstEffectOfType(EEffectType.HitStun);
-        if (!Effect) return;
-        EHHitstunEffect HitstunEffect = (EHHitstunEffect)Effect;
-        if (HitstunEffect.WasBlocked) return;
-        
-        foreach (EHInaPortal Portal in Portals)
-        {
-            RemovePortal(Portal);
-        }
+        // EHEffect Effect = EffectManagerComponent.GetFirstEffectOfType(EEffectType.HitStun);
+        // if (!Effect) return;
+        // EHHitstunEffect HitstunEffect = (EHHitstunEffect)Effect;
+        // if (HitstunEffect.WasBlocked) return;
+        //
+        // foreach (EHInaPortal Portal in Portals)
+        // {
+        //     RemovePortal(Portal);
+        // }
     }
 
     public void OnBeginInaSuper()

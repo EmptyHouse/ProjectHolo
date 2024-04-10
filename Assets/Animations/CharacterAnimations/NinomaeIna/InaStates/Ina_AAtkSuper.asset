@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Ina_AAtkSuper
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter:
+  - PropertyName: BlockBurst
+    PropertyId: 0
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: 9544cd2813bd1f34db03239f51a4b683, type: 2}
@@ -20,3 +23,4 @@ MonoBehaviour:
     AlternatingClipType: 0
     ExitTransitions: []
   StateId: -1432212885
+  BlockBurst: 0

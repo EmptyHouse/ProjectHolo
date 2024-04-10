@@ -35,7 +35,7 @@ public class EHAIController : EHBaseController
         PossessedCharacter.EffectManagerComponent.OnEffectAdded += OnEffectAdded;
         PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnEffectRemoved;
         EHGameInstance.Instance.GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
-        PossessedCharacter.CharacterDamageComponent.OnCharacterWasHit += OnCharacterWasHit;
+        PossessedCharacter.CharacterDamageComponent.OnCharacterHitEarly += OnCharacterWasHit;
         SetNewState(EAIState.Idle);
     }
     

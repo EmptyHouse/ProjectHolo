@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Gura_SGrabTech
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter:
+  - PropertyName: BlockBurst
+    PropertyId: 0
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: 71abfcde66ac0ae4b87d2cf0ce85055f, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
+  StateId: 2009116560

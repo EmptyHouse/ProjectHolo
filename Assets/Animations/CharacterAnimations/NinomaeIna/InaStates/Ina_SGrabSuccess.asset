@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Ina_SGrabSuccess
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter:
+  - PropertyName: BlockBurst
+    PropertyId: 0
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: f4d0df5bd05238647968fd4ecbbd7c55, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
+  StateId: 771143864

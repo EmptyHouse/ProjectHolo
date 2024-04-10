@@ -83,7 +83,6 @@ public class EHInaPortal : EHBaseProjectile, ITickable
 
     private void OnInaWasHitEvent(FHitData HitData)
     {
-
         if (!OwningIna) return;
         EHHitstunEffect HitstunEffect =
             (EHHitstunEffect) OwningIna.EffectManagerComponent.GetFirstEffectOfType(EEffectType.HitStun);

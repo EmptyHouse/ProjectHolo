@@ -49,7 +49,7 @@ namespace EmptyHouseGames.ProjectHolo.AI
             CachedCharacter.EffectManagerComponent.OnEffectAdded += OnEffectAdded;
             CachedCharacter.EffectManagerComponent.OnEffectRemoved += OnEffectRemoved;
             CachedGameState.OnCurrentGameStateChanged += OnMatchStateChanged;
-            CachedCharacter.CharacterDamageComponent.OnCharacterWasHit += OnCharacterWasHit;
+            CachedCharacter.CharacterDamageComponent.OnCharacterHitEarly += OnCharacterWasHit;
             InitializeStateMachine();
         }
 

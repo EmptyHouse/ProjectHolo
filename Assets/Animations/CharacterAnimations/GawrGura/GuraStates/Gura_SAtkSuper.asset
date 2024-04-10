@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Gura_SAtkSuper
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter:
+  - PropertyName: BlockBurst
+    PropertyId: 0
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: 8f1187ce4b1c6ff4da6091264a8b7017, type: 2}
@@ -20,3 +23,4 @@ MonoBehaviour:
     AlternatingClipType: 0
     ExitTransitions: []
   StateId: 1191106113
+  BlockBurst: 1

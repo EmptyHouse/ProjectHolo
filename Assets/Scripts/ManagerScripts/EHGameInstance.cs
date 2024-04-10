@@ -10,6 +10,14 @@ using EmptyHouseGames.ProjectHolo.Physics;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine.InputSystem;
 
+[System.Serializable]
+public struct FGlobalGameData
+{
+    public float[] ComboScaling;
+    public float CounterHitDamageScale;
+    public int CounterHitFrameAdd;
+}
+
 /// <summary>
 /// Our game instance will be active during the entire lifetime of the game. If there are things that need to be persisted between various scenes, this is likely the place to do it
 /// </summary>
@@ -38,9 +46,9 @@ public class EHGameInstance : MonoBehaviour
     #endregion game instance events
 
     #region game config members
-    [SerializeField]
-    private float[] attackScalingList = new float[0];
-    public float[] AttackScalingList => attackScalingList;
+    public float[] AttackScalingList => globalGameData.ComboScaling;
+    [SerializeField] private FGlobalGameData globalGameData;
+    public FGlobalGameData GlobalGameData => globalGameData;
     
     // NOTE: this will not be serialized in the final version. This is for testing.
     // A refernece to our game config when we enter a match. Tells us the character, stage, mode etc...
@@ -292,9 +300,9 @@ public class EHGameInstance : MonoBehaviour
 
     public float GetScaledDamageAtIndex(int Index)
     {
-        if (Index >= attackScalingList.Length)
+        if (Index >= globalGameData.ComboScaling.Length)
         {
-            Index = attackScalingList.Length - 1;
+            Index = globalGameData.ComboScaling.Length - 1;
         }
 
         if (Index < 0)
@@ -302,7 +310,7 @@ public class EHGameInstance : MonoBehaviour
             Index = 0;
         }
 
-        return attackScalingList[Index];
+        return globalGameData.ComboScaling[Index];
     }
 
     public EHLocalizedManager GetLocalizedManager() => LocalizedManager;

@@ -7,10 +7,10 @@ namespace EmptyHouseGames.Training
     public class EHTrainingController : EHBaseController
     {
         private EButtonInput ButtonInput;
-        // [SerializeField] 
-        // private int FramesToWaitForBurst = 60;
         private int BurstFrame = -1;
         private int FramesToWaitForBurst = 30;
+        private ushort LastHitFrame;// Frame of when the player was hit last
+        
         protected void Start()
         {
             OnTrainingSettingsSet();
@@ -19,7 +19,7 @@ namespace EmptyHouseGames.Training
 
         public override void OnCharacterWasPossessed()
         {
-            PossessedCharacter.CharacterDamageComponent.OnCharacterWasHit += OnCharacterWasHit;
+            PossessedCharacter.CharacterDamageComponent.OnCharacterHitEarly += OnCharacterWasHit;
             PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnHitstunEffectRemoved;
         }
         
@@ -48,6 +48,7 @@ namespace EmptyHouseGames.Training
                 BurstFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToWaitForBurst;
             }
             if (((EHTrainingGameState) EHGameInstance.Instance.GameState).BlockType == EOpponentBlock.None) return;
+            
             EHBaseController OpponentController = GetOpponentController();
             if (!OpponentController)
             {
@@ -67,6 +68,18 @@ namespace EmptyHouseGames.Training
             }
             AssignButtonInputAtFrame(CurrentFrame, ButtonInput);
             PossessedCharacter.CharacterInputComponent.OnPressedInputEvent(ButtonInput);
+        }
+
+        private void AttemptBlock(EOpponentBlock BlockType)
+        {
+            switch (BlockType)
+            {
+                case EOpponentBlock.BlockAll:
+
+                    break;
+                case EOpponentBlock.BlockFirst:
+                    break;
+            }
         }
 
         protected override EButtonInput GetCurrentInputState()

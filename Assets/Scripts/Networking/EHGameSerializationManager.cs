@@ -109,7 +109,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private struct FStateHolderFrame
         {
             public EHStateHolder[] StateHolderList;
-            public ushort Frame;
+            public int Frame;
         }
     }
 }

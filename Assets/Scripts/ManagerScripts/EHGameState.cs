@@ -12,7 +12,7 @@ public class EHGameState : MonoBehaviour, ISerializable
     private class EHGameStateStateHolder : EHStateHolder
     {
         // The current input frame for our game. This will start incrementing until the match starts
-        public ushort CurrentFrame;
+        public int CurrentFrame;
         // The current game state
         public EMatchState CurrentMatchState;
     }
@@ -38,9 +38,9 @@ public class EHGameState : MonoBehaviour, ISerializable
 
     private EHGameStateStateHolder gameStateHolder = new EHGameStateStateHolder();
     public List<EHBaseController> PlayerControllers { get; set; } = new List<EHBaseController>();
-    public virtual ushort TicksRemaining => (ushort)(TotalTicksForMatch - CurrentFrame);
+    public virtual int TicksRemaining => (TotalTicksForMatch - CurrentFrame);
     
-    public ushort CurrentFrame 
+    public int CurrentFrame 
     { 
         get => gameStateHolder.CurrentFrame;
         private set => gameStateHolder.CurrentFrame = value; 
@@ -171,6 +171,7 @@ public class EHGameState : MonoBehaviour, ISerializable
 
         return Winner;
     }
+    
     #region override methods
 
     #endregion override methods

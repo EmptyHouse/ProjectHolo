@@ -4,6 +4,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ActorState", menuName = "StateMachine/AttackState", order = 1)]
 public class EHStateAttack : EHState
 {
+    [SerializeField] private bool BlockBurst;
+    
     public override void OnStateEnter()
     {
         base.OnStateEnter();

@@ -93,6 +93,10 @@
             "PropertyType" : 2
         },
         {
+            "PropertyName" : "BlockBurst",
+            "PropertyType" : 0
+        },
+        {
             "PropertyName" : "Burst",
             "PropertyType" : 3
         },
@@ -168,6 +172,10 @@
                 [
                     {
                         "PropertyName" : "Burst"
+                    },
+                    {
+                        "PropertyName" : "BlockBurst",
+                        "Value" : 0
                     }
                 ]
             }

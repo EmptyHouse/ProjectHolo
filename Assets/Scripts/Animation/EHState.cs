@@ -163,7 +163,7 @@ public class EHTransition
 
     public override string ToString()
     {
-        return $"Exit State: {DebugName} | HasExitTime: {HasExitTime}";
+        return $"Exit State: {DebugName} | HasExitTime: {HasExitTime.ToString()}";
     }
 }
 
@@ -183,8 +183,8 @@ public class EHState : ScriptableObject
         [HideInInspector]
         public int PropertyId;
     }
-    [SerializeField] 
-    protected FPropertyData[] ConsumeTriggersOnEnter = Array.Empty<FPropertyData>();
+    [SerializeField] protected FPropertyData[] ConsumeTriggersOnEnter = Array.Empty<FPropertyData>();
+    [SerializeField] protected FPropertyData[] ActivateBoolsOnEnter = Array.Empty<FPropertyData>();
     [SerializeField]
     protected EHClipData[] ClipDataList;
     protected int CurrentIndex = -1;
@@ -203,6 +203,11 @@ public class EHState : ScriptableObject
         for (int i = 0; i < ConsumeTriggersOnEnter.Length; ++i)
         {
             ConsumeTriggersOnEnter[i].PropertyId = Animator.StringToHash(ConsumeTriggersOnEnter[i].PropertyName);
+        }
+
+        for (int i = 0; i < ActivateBoolsOnEnter.Length; ++i)
+        {
+            ActivateBoolsOnEnter[i].PropertyId = Animator.StringToHash(ActivateBoolsOnEnter[i].PropertyName);
         }
     }
 
@@ -246,6 +251,11 @@ public class EHState : ScriptableObject
         foreach (var PropertyToConsume in ConsumeTriggersOnEnter)
         {
             StateMachine.CancelBufferedInputByPropertyId(PropertyToConsume.PropertyId);
+        }
+
+        foreach (var PropertyToActivate in ActivateBoolsOnEnter)
+        {
+            StateMachine.SetBool(PropertyToActivate.PropertyId, true);
         }
         SetClipIndex(0);
         OnStateEnterDel?.Invoke();
@@ -295,6 +305,10 @@ public class EHState : ScriptableObject
     public virtual void OnStateExit()
     {
         SetClipIndex(-1);
+        foreach (var PropertyToDisable in ActivateBoolsOnEnter)
+        {
+            StateMachine.SetBool(PropertyToDisable.PropertyId, false);
+        }
         OnStateExitDel?.Invoke();
     }
 
