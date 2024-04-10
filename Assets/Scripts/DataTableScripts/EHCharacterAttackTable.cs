@@ -108,4 +108,6 @@ public struct FHitData
     public EAttackType AttackType;
     [Tooltip("Determines if our attack was an overhead mid or low. position will effect the block type required")]
     public EAttackHeight AttackHeight;
+    [Tooltip("If no override is set, we will use the default hit SoundFX")]
+    public EHAudioSoundFX HitAudioOverride;
 }

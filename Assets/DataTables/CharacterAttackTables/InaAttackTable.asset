@@ -32,7 +32,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 250
+        Damage: 500
         Knockback: {x: -1, y: 0}
         BlockedKnockback: {x: -1, y: 0}
         InAirKnockback: {x: 1, y: 5}
@@ -43,10 +43,10 @@ MonoBehaviour:
         AttackHeight: 0
     - NormalizeTimeForHit: 0.4074
       HitData:
-        Damage: 275
+        Damage: 500
         Knockback: {x: 3, y: 0}
         BlockedKnockback: {x: 3, y: 0}
-        InAirKnockback: {x: 3, y: 5}
+        InAirKnockback: {x: 3, y: 10}
         HitStunFrames: 15
         ShieldStunFrames: 15
         HitFreezeFrames: 12
@@ -57,7 +57,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 1300
+        Damage: 1500
         Knockback: {x: 2, y: 0}
         BlockedKnockback: {x: 2, y: 0}
         InAirKnockback: {x: 2, y: 8}
@@ -71,7 +71,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 300
+        Damage: 650
         Knockback: {x: 2, y: 0}
         BlockedKnockback: {x: 2, y: 0}
         InAirKnockback: {x: 2, y: 0}
@@ -82,7 +82,7 @@ MonoBehaviour:
         AttackHeight: 0
     - NormalizeTimeForHit: 0.5681818
       HitData:
-        Damage: 350
+        Damage: 700
         Knockback: {x: 3.5, y: 25}
         BlockedKnockback: {x: 3.5, y: 0}
         InAirKnockback: {x: 3.5, y: 25}
@@ -96,7 +96,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 1100
+        Damage: 1200
         Knockback: {x: 1.5, y: 0}
         BlockedKnockback: {x: 1.5, y: 0}
         InAirKnockback: {x: 1.5, y: 14}
@@ -110,7 +110,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 350
+        Damage: 550
         Knockback: {x: -0.75, y: 0}
         BlockedKnockback: {x: -0.75, y: 0}
         InAirKnockback: {x: -1, y: 6}
@@ -121,7 +121,7 @@ MonoBehaviour:
         AttackHeight: 1
     - NormalizeTimeForHit: 0.326087
       HitData:
-        Damage: 500
+        Damage: 550
         Knockback: {x: 6, y: 0}
         BlockedKnockback: {x: 6, y: 0}
         InAirKnockback: {x: 6, y: 20}
@@ -163,7 +163,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 1200
+        Damage: 1300
         Knockback: {x: 2.5, y: 0}
         BlockedKnockback: {x: 2.5, y: 0}
         InAirKnockback: {x: 2.5, y: 5}
@@ -177,7 +177,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 350
+        Damage: 600
         Knockback: {x: -2, y: 0}
         BlockedKnockback: {x: -2, y: 0}
         InAirKnockback: {x: -2, y: 8}
@@ -188,7 +188,7 @@ MonoBehaviour:
         AttackHeight: 2
     - NormalizeTimeForHit: 0.5
       HitData:
-        Damage: 500
+        Damage: 650
         Knockback: {x: 3, y: 32}
         BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 3, y: 32}
@@ -230,7 +230,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 2700
+        Damage: 2200
         Knockback: {x: 3, y: 32}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
@@ -248,7 +248,7 @@ MonoBehaviour:
         Knockback: {x: 8, y: 0}
         BlockedKnockback: {x: 8, y: 0}
         InAirKnockback: {x: 8, y: 20}
-        HitStunFrames: 25
+        HitStunFrames: 35
         ShieldStunFrames: 10
         HitFreezeFrames: 15
         AttackType: 0
@@ -258,7 +258,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 1000
+        Damage: 1200
         Knockback: {x: 3, y: 0}
         BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 3, y: 5}
@@ -269,7 +269,7 @@ MonoBehaviour:
         AttackHeight: 0
     - NormalizeTimeForHit: 0.9
       HitData:
-        Damage: 2000
+        Damage: 1200
         Knockback: {x: 8, y: 30}
         BlockedKnockback: {x: 8, y: 0}
         InAirKnockback: {x: 8, y: 30}
@@ -283,7 +283,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 1000
+        Damage: 1200
         Knockback: {x: 3, y: 0}
         BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 3, y: 5}
@@ -294,7 +294,7 @@ MonoBehaviour:
         AttackHeight: 0
     - NormalizeTimeForHit: 0.9
       HitData:
-        Damage: 2000
+        Damage: 1200
         Knockback: {x: 8, y: 30}
         BlockedKnockback: {x: 8, y: 0}
         InAirKnockback: {x: 8, y: 30}

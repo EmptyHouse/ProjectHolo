@@ -18,7 +18,7 @@ MonoBehaviour:
       TextId: Char_Gura
       TextHashCode: -1675409666
     CharacterStats:
-      MaxHealth: 20000
+      MaxHealth: 22000
     IsLocked: 0
     CharacterToLoad: {fileID: 4362557794629517122, guid: f1f28807f3a25bd4db9e0041820d1286, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: b0cf75156eaac1c47972db1b3a57b912, type: 2}
@@ -86,7 +86,7 @@ MonoBehaviour:
       TextId: Char_Ina
       TextHashCode: -955220567
     CharacterStats:
-      MaxHealth: 18000
+      MaxHealth: 21000
     IsLocked: 0
     CharacterToLoad: {fileID: -3000044378801930686, guid: cb340aebd4cd8da44a40a32c54d099b1, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: a2a0a83f1858e694fab28744fbaa0883, type: 2}

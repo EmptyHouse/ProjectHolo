@@ -126,6 +126,11 @@ public class EHActor : EHSceneComponent
         AudioActorComponent?.PlayAudioClipById(AudioId);
     }
 
+    public void OnPlayAudio(EHAudioSoundFX AudioFX)
+    {
+        AudioActorComponent?.PlayAudioClip(AudioFX);
+    }
+
     public void OnStopAudio()
     {
         AudioActorComponent?.StopAudio();

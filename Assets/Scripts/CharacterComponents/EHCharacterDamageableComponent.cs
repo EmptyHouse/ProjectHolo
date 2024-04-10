@@ -102,8 +102,26 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         {
             Character.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.HitBlocked : EMeterType.HitConfirm);
         }
-        AssociatedActor.OnPlayAudioById(WasBlocking ? EHAudioActorComponent.HitBlockSoundFX : EHAudioActorComponent.HitConfirmSoundFX);
+        
+        // Play Audio On Hit ///////////////////////////////////////////////////////////////////////////////////////////
+        if (WasBlocking)
+        {
+            AssociatedActor.OnPlayAudioById(EHAudioActorComponent.HitBlockSoundFX);
+        }
+        else
+        {
+            if (HitData.HitAudioOverride != null)
+            {
+                AssociatedActor.OnPlayAudio(HitData.HitAudioOverride);
 
+            }
+            else
+            {
+                AssociatedActor.OnPlayAudioById(EHAudioActorComponent.HitConfirmSoundFX);
+            }
+        }
+        ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        
         // NOTE: We may want draw order to be in the PlayableCharacter instead
         CharacterAnimator.SetDrawOrder(EDrawOrder.BottomCharacter);
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;

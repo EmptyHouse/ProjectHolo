@@ -37,8 +37,13 @@ public class EHAudioActorComponent : EHActorComponent
             Debug.LogWarning("Dis no find SoundFX with ID: " + AudioId);
             return;
         }
+        PlayAudioClip(SoundFXObj);
+    }
+
+    public void PlayAudioClip(EHAudioSoundFX AudioFX)
+    {
         StopAudio();
-        FAudioData AudioData = SoundFXObj.GetAudioData();
+        FAudioData AudioData = AudioFX.GetAudioData();
         AssociatedAudioSource.clip = AudioData.Clip;
         AssociatedAudioSource.volume = AudioData.Volume;
         AssociatedAudioSource.pitch = AudioData.Pitch;
