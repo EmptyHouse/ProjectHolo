@@ -217,7 +217,6 @@ public class EHPlayerController : EHBaseController
 
     private void OnBurstActionPressed(CallbackContext Context)
     {
-        EHDebugUI.Instance.PrintMessage(Context.ReadValue<float>().ToString(), 2);
         EButtonInput BurstInput = EButtonInput.Light | EButtonInput.Medium | EButtonInput.Heavy | EButtonInput.Special;
         UpdateCachedInput(BurstInput, true);
         ClearNextFrame |= BurstInput;

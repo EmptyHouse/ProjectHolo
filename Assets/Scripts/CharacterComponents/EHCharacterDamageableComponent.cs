@@ -6,7 +6,6 @@ using UnityEngine.Events;
 public class EHCharacterDamageableComponent : EHDamageableComponent
 {
     public UnityAction<FHitData> OnCharacterHitEarly; // Should be used primarily for AI controllers
-    public UnityAction OnCharacterWasCountered;
     public UnityAction<FHitData> OnCharacterWasHit;
     
     public enum EHitStunType
@@ -93,6 +92,15 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
                 base.TakeDamage(AttackSource, HitData);
             }
         }
+        // Check for was counter hit
+        bool WasCharacterCountered = false;
+        if (CachedCharacter.IsAttacking)
+        {
+            FGlobalGameData GameData = EHGameInstance.Instance.GlobalGameData;
+            HitData.Damage = (int)(HitData.Damage * GameData.CounterHitDamageScale);
+            HitData.HitStunFrames += GameData.CounterHitFrameAdd;
+            WasCharacterCountered = true;
+        }
         
         // Incrementing Both Player's meters
         CachedCharacter.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.BlockedHit : EMeterType.WasHit);
@@ -101,6 +109,10 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         if (SourceOwner != null && SourceOwner is EHPlayableCharacter Character)
         {
             Character.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.HitBlocked : EMeterType.HitConfirm);
+            if (WasCharacterCountered)
+            {
+                Character.AttackComponent.OnCharacterLandedCounter?.Invoke();;
+            }
         }
         
         // Play Audio On Hit ///////////////////////////////////////////////////////////////////////////////////////////
@@ -127,14 +139,6 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
         
         // Apply the appropriate animation events
-        bool WasCharacterCountered = false;
-        if (CachedCharacter.IsAttacking)
-        {
-            FGlobalGameData GameData = EHGameInstance.Instance.GlobalGameData;
-            HitData.Damage = (int)(HitData.Damage * GameData.CounterHitDamageScale);
-            HitData.HitStunFrames += GameData.CounterHitFrameAdd;
-            OnCharacterWasCountered?.Invoke();
-        }
         float KnockbackSign = Mathf.Sign(GetActorPosition().X - SourceOwner.r_Position.X);
         EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
         HitstunEffect.SetDurationFrames(HitStunFrames);

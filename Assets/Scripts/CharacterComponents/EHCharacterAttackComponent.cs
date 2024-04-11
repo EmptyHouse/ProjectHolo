@@ -1,6 +1,7 @@
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class EHCharacterAttackComponent : EHAttackComponent
 {
@@ -13,6 +14,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
     // This will be active during the duration of our grab interaction with the opponent
     public bool AnimIsGrabbing;
     protected EHPlayableCharacter CachedCharacter;
+    public UnityAction OnCharacterLandedCounter;
 
     protected override void Awake()
     {
