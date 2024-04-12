@@ -9,6 +9,10 @@
             "Value": "Melawan"
         },
         {
+            "Key": "Lby_Online",
+            "Value": "Online"
+        },
+        {
             "Key": "Lby_Training",
             "Value": "Pelatihan"
         },
@@ -299,6 +303,14 @@
         {
             "Key": "Trn_TimeScale",
             "Value": "Skala Waktu"
+        },
+        {
+            "Key": "",
+            "Value": ""
+        },
+        {
+            "Key": "The title",
+            "Value": ""
         }
     ]
 }

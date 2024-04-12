@@ -53,7 +53,7 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     #endregion override methods
 
     // Returns whether or not our damageable component should receive damage. False if not
-    public virtual bool TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
+    public virtual bool TakeDamage(EHAttackComponent AttackSource, ref FHitData HitData)
     {
         SetHealth(Health - HitData.Damage);
         OnHealthUpdatedEvent?.Invoke(HitData);

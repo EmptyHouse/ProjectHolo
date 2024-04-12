@@ -27,6 +27,7 @@ MonoBehaviour:
         HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_SAtkLight_FollowUp
     AttackClip: {fileID: 7400000, guid: 2a02c1ed20d24d84dbb26752788e7b28, type: 2}
     HitDataList:
@@ -41,6 +42,7 @@ MonoBehaviour:
         HitFreezeFrames: 5
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
     - NormalizeTimeForHit: 0.4074
       HitData:
         Damage: 500
@@ -52,6 +54,7 @@ MonoBehaviour:
         HitFreezeFrames: 12
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_SAtkMedium
     AttackClip: {fileID: 7400000, guid: fb5ee34c47411cf4a814a523d38c437b, type: 2}
     HitDataList:
@@ -66,6 +69,7 @@ MonoBehaviour:
         HitFreezeFrames: 12
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_SAtkHeavy
     AttackClip: {fileID: 7400000, guid: 6486fdcfb4b1ac1498b49ed7570fd671, type: 2}
     HitDataList:
@@ -80,6 +84,7 @@ MonoBehaviour:
         HitFreezeFrames: 5
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
     - NormalizeTimeForHit: 0.5681818
       HitData:
         Damage: 700
@@ -91,6 +96,7 @@ MonoBehaviour:
         HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_AAtkLight
     AttackClip: {fileID: 7400000, guid: 24906c2539db62540aef70e8090a9c4b, type: 2}
     HitDataList:
@@ -105,6 +111,7 @@ MonoBehaviour:
         HitFreezeFrames: 12
         AttackType: 0
         AttackHeight: 1
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_AAtkMedium
     AttackClip: {fileID: 7400000, guid: b534e47cbb8f63044b9b9b9b36c1225e, type: 2}
     HitDataList:
@@ -119,6 +126,7 @@ MonoBehaviour:
         HitFreezeFrames: 4
         AttackType: 0
         AttackHeight: 1
+        HitAudioOverride: {fileID: 0}
     - NormalizeTimeForHit: 0.326087
       HitData:
         Damage: 550
@@ -130,6 +138,7 @@ MonoBehaviour:
         HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 1
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_AAtkHeavy
     AttackClip: {fileID: 7400000, guid: 8940e383f60c88441a08cd01e2ce7f5d, type: 2}
     HitDataList:
@@ -144,6 +153,7 @@ MonoBehaviour:
         HitFreezeFrames: 16
         AttackType: 0
         AttackHeight: 1
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_CAtkLight
     AttackClip: {fileID: 7400000, guid: cc9968e7df798724b8ffaf520c9c0b8a, type: 2}
     HitDataList:
@@ -158,6 +168,7 @@ MonoBehaviour:
         HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_CAtkMedium
     AttackClip: {fileID: 7400000, guid: 218445b060ecf804dac17e35c06ce943, type: 2}
     HitDataList:
@@ -172,6 +183,7 @@ MonoBehaviour:
         HitFreezeFrames: 10
         AttackType: 0
         AttackHeight: 2
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_CAtkHeavy
     AttackClip: {fileID: 7400000, guid: 0eacb07aa53bd6b4aa93757d3235dc0e, type: 2}
     HitDataList:
@@ -186,6 +198,7 @@ MonoBehaviour:
         HitFreezeFrames: 4
         AttackType: 0
         AttackHeight: 2
+        HitAudioOverride: {fileID: 0}
     - NormalizeTimeForHit: 0.5
       HitData:
         Damage: 650
@@ -197,6 +210,7 @@ MonoBehaviour:
         HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_GrabTech
     AttackClip: {fileID: 7400000, guid: 37ea5e87b8ccf18408b32f740f174b9a, type: 2}
     HitDataList:
@@ -211,6 +225,7 @@ MonoBehaviour:
         HitFreezeFrames: 0
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_GrabStart
     AttackClip: {fileID: 7400000, guid: 301a05e58db20164b91497f995fa7a8d, type: 2}
     HitDataList:
@@ -225,6 +240,7 @@ MonoBehaviour:
         HitFreezeFrames: 0
         AttackType: 2
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_GrabSuccess
     AttackClip: {fileID: 7400000, guid: f4d0df5bd05238647968fd4ecbbd7c55, type: 2}
     HitDataList:
@@ -239,20 +255,22 @@ MonoBehaviour:
         HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_Burst
     AttackClip: {fileID: 7400000, guid: 50aba0eb9f79dab419eda6efb64733b9, type: 2}
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 0
-        Knockback: {x: 8, y: 0}
-        BlockedKnockback: {x: 8, y: 0}
-        InAirKnockback: {x: 8, y: 20}
-        HitStunFrames: 35
-        ShieldStunFrames: 10
-        HitFreezeFrames: 15
+        Knockback: {x: 15, y: 25}
+        BlockedKnockback: {x: 10, y: 0}
+        InAirKnockback: {x: 15, y: 25}
+        HitStunFrames: 30
+        ShieldStunFrames: 20
+        HitFreezeFrames: 20
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_SAtkSuper
     AttackClip: {fileID: 7400000, guid: 6d3e25a3f45aec64dad85d65e3e93f3f, type: 2}
     HitDataList:
@@ -267,6 +285,7 @@ MonoBehaviour:
         HitFreezeFrames: 2
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
     - NormalizeTimeForHit: 0.9
       HitData:
         Damage: 1200
@@ -278,6 +297,7 @@ MonoBehaviour:
         HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Ina_AAtkSuper
     AttackClip: {fileID: 7400000, guid: 9544cd2813bd1f34db03239f51a4b683, type: 2}
     HitDataList:
@@ -292,6 +312,7 @@ MonoBehaviour:
         HitFreezeFrames: 2
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
     - NormalizeTimeForHit: 0.9
       HitData:
         Damage: 1200
@@ -303,4 +324,5 @@ MonoBehaviour:
         HitFreezeFrames: 15
         AttackType: 0
         AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}

@@ -265,6 +265,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         public void OnAirStopMovement()
         {
             SetAdjustedDirectionalVelocity(FVector2.Zero);
+            AssociatedActor.EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
         }
 
         public void OnCharacterTech()

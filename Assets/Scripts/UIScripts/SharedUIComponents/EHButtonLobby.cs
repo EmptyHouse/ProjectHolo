@@ -34,6 +34,19 @@ public class EHButtonLobby : EHButton
         Anim.SetBool(Anim_Selected, true);
     }
 
+    public override void SetDisabled(bool IsDisabled)
+    {
+        base.SetDisabled(IsDisabled);
+        Color ButtonColor = IsDisabled ? new Color(0.35f,0.35f,0.35f,1) : Color.white;
+       
+        if (UI_ButtonImage) UI_ButtonImage.color = ButtonColor;
+
+        if (UI_ButtonText)
+        {
+            UI_ButtonText.SetTextColor(ButtonColor);
+        }
+    }
+
     public override void OnDeselected()
     {
         base.OnDeselected();
@@ -48,15 +61,18 @@ public class EHButtonLobby : EHButton
         if (YDirection != 0)
         {
             ConnectedUI = YDirection < 0 ? GetUIInDirection(EDirection.North) : GetUIInDirection(EDirection.South);
-            if (ConnectedUI != null) return ConnectedUI;
+            if (ConnectedUI != null && !ConnectedUI.GetIsDisabled()) return ConnectedUI;
         }
 
         if (XDirection != 0)
         {
             ConnectedUI = XDirection > 0 ? GetUIInDirection(EDirection.East) : GetUIInDirection(EDirection.West);
-            return ConnectedUI;
+            if (!ConnectedUI.GetIsDisabled())
+            {
+                return ConnectedUI;
+            }
         }
-
+        
         return null;
     }
 

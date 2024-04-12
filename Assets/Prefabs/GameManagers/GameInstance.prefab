@@ -53,23 +53,6 @@ MonoBehaviour:
     GameHUD: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
     GameWorldManager: {fileID: -7431255390353930055, guid: e4cb7976a58f12645acc3efb0d89e6ec, type: 3}
     PlayerState: {fileID: 4491977332001787260, guid: 4317346fbdb5d8f4a8610d14eebf4c89, type: 3}
-  attackScalingList:
-  - 1
-  - 1
-  - 1
-  - 0.875
-  - 0.766
-  - 0.67
-  - 0.586
-  - 0.513
-  - 0.449
-  - 0.393
-  - 0.344
-  - 0.301
-  - 0.263
-  - 0.23
-  - 0.201
-  - 0.2
   globalGameData:
     ComboScaling:
     - 1
@@ -88,8 +71,9 @@ MonoBehaviour:
     - 0.23
     - 0.201
     - 0.2
-    CounterHitDamageScale: 1.5
-    CounterHitFrameAdd: 5
+    CounterHitDamageScale: 1.2
+    CounterHitFrameAdd: 10
+    CounterFreezeFrames: 6
   GameConfig:
     GameModeType: 0
     WorldId: atlantis

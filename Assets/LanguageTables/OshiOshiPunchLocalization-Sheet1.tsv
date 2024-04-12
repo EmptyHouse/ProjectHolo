@@ -1,6 +1,7 @@
 Key	English	Simple Chinese简体中文	Traditional Chinese繁體中文	Japanese日本語	Bahasa Indonesia	Spanish(Español)
 Spl_PressStart	-Press Start-	-点按以开始游戏-	-點按以開始遊戲-	クリックして開始	Klik Untuk Memulai	-Presiona inicio-
 Lby_Local	Versus	对决	對決	対決	Melawan	Versus
+Lby_Online	Online	Online	Online	Online	Online	Online
 Lby_Training	Training	训练	訓練	練習する	Pelatihan	Capacitación
 Lby_Settings	Settings	设置	設置	設定	Pengaturan	Ajustes
 Lby_Exit	Exit	退出游戏	退出遊戲	やめる	Keluar	Salida
@@ -74,3 +75,5 @@ Trn_Grab	Grab	抓住	抓住	掴む	Merebut	Agarrar
 Trn_ShwInpt	Training Input	训练输入	訓練輸入	トレーニングのインプット	Masukan Pelatihan	Entrada de capacitación
 Trn_ShwHstry	Input History	历史	歷史	入力履歴	Riwayat Masukan	Historial de entrada
 Trn_TimeScale	Time Scale	时间	時間	時間スケール	Skala Waktu	Escala de tiempo
+						
+The title						

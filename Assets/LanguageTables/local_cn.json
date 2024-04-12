@@ -9,6 +9,10 @@
             "Value": "\u5bf9\u51b3"
         },
         {
+            "Key": "Lby_Online",
+            "Value": "Online"
+        },
+        {
             "Key": "Lby_Training",
             "Value": "\u8bad\u7ec3"
         },
@@ -299,6 +303,14 @@
         {
             "Key": "Trn_TimeScale",
             "Value": "\u65f6\u95f4"
+        },
+        {
+            "Key": "",
+            "Value": ""
+        },
+        {
+            "Key": "The title",
+            "Value": ""
         }
     ]
 }

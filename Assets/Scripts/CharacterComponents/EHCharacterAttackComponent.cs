@@ -34,29 +34,6 @@ public class EHCharacterAttackComponent : EHAttackComponent
         bool WasHit = base.OnAttack(OurHitbox, OtherHurtbox);
         // May want to consider moving this value to be persisted between children so we don't always have to call this function multiple times
         CharacterAnimator.SetDrawOrder(EDrawOrder.TopCharacter);
-        // CharacterHitData.Damage = //Adjust damage here...
-        CharacterAnimator.SetTrigger(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
-        // EHPlayableCharacter OtherCharacter = (EHPlayableCharacter)OtherHurtbox.CachedHitboxComponent.GetAssociatedActor();
-        
-        // If the opponent is along a wall knockback will also be applied to our character
-        // if (OtherCharacter && OtherCharacter.BoxCollider2D.r_WallCollisionState != EWallCollision.None && !CachedCharacter.MovementComponent.r_IsInAir)
-        // {
-        //     EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
-        //     KnockbackEffect.KnockbackVelocity = new FVector2(Mathf.Sign(-GetActorLocalScale().X) * CharacterHitData.Knockback.x, 
-        //         CachedCharacter.ActorPhysics.Velocity.Y);
-        //     KnockbackEffect.SetDurationFrames(CharacterHitData.HitStunFrames + CharacterHitData.HitFreezeFrames);
-        //     CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
-        // }
-        // apply hitstun
-
-
-        // if (CharacterHitData.AttackType == EAttackType.Grab)
-        // {
-        //     if (OtherHitboxComponent.DamageableComponent is EHCharacterDamageableComponent EnemyDamageComponent)
-        //     {
-        //         GrabSuccess(EnemyDamageComponent);
-        //     }
-        // }
         return WasHit;
     }
     #endregion override methods
@@ -137,11 +114,13 @@ public class EHCharacterAttackComponent : EHAttackComponent
     }
     #endregion grabbing methods
 
-    public override bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, FHitData CharacterHitData)
+    public override bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, ref FHitData CharacterHitData)
     {
         int ComboCount = CachedCharacter.CharacterController.PlayerState.ComboData.ComboCount;
         CharacterHitData.Damage = (int)(EHGameInstance.Instance.GetScaledDamageAtIndex(ComboCount) * CharacterHitData.Damage);
-        return base.ApplyDamageToOpponent(DamageComponent, CharacterHitData);
+        bool WasBlocked = base.ApplyDamageToOpponent(DamageComponent, ref CharacterHitData);
+        CharacterAnimator.SetTrigger(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
+        return WasBlocked;
     }
 
 

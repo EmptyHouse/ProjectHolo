@@ -28,8 +28,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
         [SerializeField] 
         private EHPlayerMeter PlayerMeter;
 
-        [SerializeField] private EHCounterNotifyUI CounterNotifyUI;
-
         private string CachedCharacterId;
         private RectTransform rectTransform;
         
@@ -68,7 +66,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
             CharacterPortrait.sprite = CharacterData.CharacterIcon;
             CharacterName.SetText(CharacterData.CharacterName);
             HealthBarDisplay.InitializeHealthBar(PlayableCharacter);
-            PlayableCharacter.AttackComponent.OnCharacterLandedCounter += OnCharacterLandedCounter;
             PlayableCharacter.CharacterController.PlayerState.OnRoundWonEvent += OnRoundWinsUpdated;
             ComboCounter.InitializeBindToCharacter(PlayableCharacter);
             EventNotice.InitializeBindCharacter(PlayableCharacter);
@@ -78,11 +75,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private void OnRoundWinsUpdated(int RoundsWon)
         {
             RoundIconContainer.SetRoundsWon(RoundsWon);
-        }
-
-        private void OnCharacterLandedCounter()
-        {
-            CounterNotifyUI.PlayNotifyAnimation();
         }
     }
 }

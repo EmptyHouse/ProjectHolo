@@ -8,6 +8,7 @@ using UnityEngine.Events;
 public class EHGameState : MonoBehaviour, ISerializable
 {
     public UnityAction<EMatchState> OnCurrentGameStateChanged; // Event with (NewState, OldState)
+    public UnityAction OnResetRound;
     
     private class EHGameStateStateHolder : EHStateHolder
     {
@@ -150,6 +151,7 @@ public class EHGameState : MonoBehaviour, ISerializable
     public void ResetForRound()
     {
         CurrentFrame = 0;
+        OnResetRound?.Invoke();
     }
 
     public int GetWinner()

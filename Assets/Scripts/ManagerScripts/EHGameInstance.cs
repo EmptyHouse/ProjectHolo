@@ -16,6 +16,7 @@ public struct FGlobalGameData
     public float[] ComboScaling;
     public float CounterHitDamageScale;
     public int CounterHitFrameAdd;
+    public int CounterFreezeFrames;
 }
 
 /// <summary>

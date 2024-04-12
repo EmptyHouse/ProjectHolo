@@ -1822,8 +1822,13 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4294967295
       objectReference: {fileID: 0}
+    - target: {fileID: 8236941697038616533, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
+      propertyPath: CounterNotifyUI
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8744081173417652026, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}

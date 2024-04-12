@@ -2775,6 +2775,22 @@ PrefabInstance:
       propertyPath: DefaultText.TextHashCode
       value: 868732383
       objectReference: {fileID: 0}
+    - target: {fileID: 1640350124529126473, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
+      propertyPath: m_Color.a
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1640350124529126473, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
+      propertyPath: m_Color.b
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1640350124529126473, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
+      propertyPath: m_Color.g
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1640350124529126473, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
+      propertyPath: m_Color.r
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 2907421440297787260, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
       propertyPath: m_text
       value: Online
@@ -2785,6 +2801,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5692640487703423756, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5745963889008612445, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
+      propertyPath: IsDisabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5745963889008612445, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}

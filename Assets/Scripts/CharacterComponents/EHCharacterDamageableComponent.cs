@@ -54,11 +54,10 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     public MonoBehaviour BaseBehaviour => this;
 
     #region override functions
-    public override bool TakeDamage(EHAttackComponent AttackSource, FHitData HitData)
+    public override bool TakeDamage(EHAttackComponent AttackSource,  ref FHitData HitData)
     {
         // AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
         OnCharacterHitEarly?.Invoke(HitData);
-        
         // Apply hitstun
         HitFromLeft = AttackSource.GetActorPosition().X - GetActorPosition().X < 0;
         bool WasBlocking = false;
@@ -69,13 +68,24 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             WasBlocking = WasBlocking && (HitData.AttackHeight != EAttackHeight.Low || InputDirection.Y < 0);
         }
         
+        // Check for was counter hit
+        bool WasCharacterCountered = false;
+        if (CachedCharacter.IsAttacking)
+        {
+            FGlobalGameData GameData = EHGameInstance.Instance.GlobalGameData;
+            HitData.Damage = (int)(HitData.Damage * GameData.CounterHitDamageScale);
+            HitData.HitStunFrames += GameData.CounterHitFrameAdd;
+            HitData.HitFreezeFrames += GameData.CounterFreezeFrames;
+            WasCharacterCountered = true;
+        }
+        
         EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
         HitFreeze.SetDurationFrames(HitData.HitFreezeFrames);
         HitFreeze.ShakeCharacter = !WasBlocking;
 
         if (!WasBlocking)
         {
-            base.TakeDamage(AttackSource, HitData);
+            base.TakeDamage(AttackSource, ref HitData);
         }
         else
         {
@@ -89,18 +99,10 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
                 }
 
                 HitData.Damage = NewDamage;
-                base.TakeDamage(AttackSource, HitData);
+                base.TakeDamage(AttackSource, ref HitData);
             }
         }
-        // Check for was counter hit
-        bool WasCharacterCountered = false;
-        if (CachedCharacter.IsAttacking)
-        {
-            FGlobalGameData GameData = EHGameInstance.Instance.GlobalGameData;
-            HitData.Damage = (int)(HitData.Damage * GameData.CounterHitDamageScale);
-            HitData.HitStunFrames += GameData.CounterHitFrameAdd;
-            WasCharacterCountered = true;
-        }
+        
         
         // Incrementing Both Player's meters
         CachedCharacter.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.BlockedHit : EMeterType.WasHit);
@@ -111,7 +113,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             Character.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.HitBlocked : EMeterType.HitConfirm);
             if (WasCharacterCountered)
             {
-                Character.AttackComponent.OnCharacterLandedCounter?.Invoke();;
+                Character.CharacterController.PlayerState.OnEventNotice?.Invoke(EEventNoticeType.Counter);
             }
         }
         

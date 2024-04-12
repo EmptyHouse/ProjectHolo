@@ -366,6 +366,7 @@ public class EHLocalGameMode : EHBaseGameMode
     {
         MainGameCamera.r_Position = GameWorldSettings.CameraSpawnPoint.transform.position;
         if (!IgnoreResetGameState) GameState.ResetForRound();
+        else GameState.OnResetRound?.Invoke();
         for (int i = 0; i < GameState.PlayerControllers.Count; ++i)
         {
             EHPlayableCharacter Character = GameState.PlayerControllers[i].PossessedCharacter;

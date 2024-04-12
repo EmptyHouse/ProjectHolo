@@ -9,6 +9,10 @@
             "Value": "Versus"
         },
         {
+            "Key": "Lby_Online",
+            "Value": "Online"
+        },
+        {
             "Key": "Lby_Training",
             "Value": "Training"
         },
@@ -299,6 +303,14 @@
         {
             "Key": "Trn_TimeScale",
             "Value": "Time Scale"
+        },
+        {
+            "Key": "",
+            "Value": ""
+        },
+        {
+            "Key": "The title",
+            "Value": ""
         }
     ]
 }

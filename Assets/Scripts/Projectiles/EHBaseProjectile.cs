@@ -37,6 +37,10 @@ public class EHBaseProjectile : EHSpawnableActor
         CachedAttackComponent = GetComponent<EHAttackComponent>();
         CachedAttackComponent.OnAttackEvent += OnProjectileHitTarget;
         cachedProjectileState = (ProjectileState)actorState;
+        if (EHGameInstance.Instance.GameState)
+        {
+            EHGameInstance.Instance.GameState.OnResetRound += OnRoundReset;
+        }
     }
     
     #endregion monobehaviour methods
@@ -100,5 +104,12 @@ public class EHBaseProjectile : EHSpawnableActor
     public void OnBeginDespawnProjectile()
     {
         EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
+    }
+
+    protected virtual void OnRoundReset()
+    {
+        if (!IsSpawned) return;
+        
+        OnBeginDespawnProjectile();
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,9 +10,17 @@ public abstract class EHSelectableUI : MonoBehaviour
     protected Color DisabledColor = new Color(.25f, .25f, .25f, .5f);
 
     #region monobehaviour methods
-    protected virtual void OnValidate()
+
+    protected void Start()
     {
         SetDisabled(IsDisabled);
+    }
+
+    protected virtual void OnValidate()
+    {
+        #if UNITY_EDITOR
+        SetDisabled(IsDisabled);
+        #endif
     }
     #endregion monobehaviour methods
 

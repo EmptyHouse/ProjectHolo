@@ -66,7 +66,7 @@ public class EHAttackComponent : EHActorComponent
         EHHitboxComponent OtherHitboxComponent = OtherHitbox.CachedHitboxComponent;
         if (!OtherHitboxComponent.DamageableComponent) return false;
         GetHitDataFromCurrentAnimation(out FHitData CharacterHitData);
-        bool WasBlocked = ApplyDamageToOpponent(OtherHitboxComponent.DamageableComponent, CharacterHitData);
+        bool WasBlocked = ApplyDamageToOpponent(OtherHitboxComponent.DamageableComponent, ref CharacterHitData);
         EHEffectManagerComponent EffectManager = AssociatedActor.EffectManagerComponent;
         EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
         HitFreeze.SetDurationFrames(CharacterHitData.HitFreezeFrames);
@@ -81,7 +81,7 @@ public class EHAttackComponent : EHActorComponent
         return !WasBlocked;
     }
 
-    public virtual bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, FHitData CharacterHitData)
+    public virtual bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, ref FHitData CharacterHitData)
     {
         EHActor Owner = GetActorOwner();
         if (Owner is EHPlayableCharacter CharacterOwner)
@@ -89,7 +89,7 @@ public class EHAttackComponent : EHActorComponent
             int ComboCount = CharacterOwner.CharacterController.PlayerState.ComboData.ComboCount;
             CharacterHitData.Damage = (int)(EHGameInstance.Instance.GetScaledDamageAtIndex(ComboCount) * CharacterHitData.Damage);
         }
-        return DamageComponent.TakeDamage(this, CharacterHitData);
+        return DamageComponent.TakeDamage(this, ref CharacterHitData);
     }
 
     public void SetDefaultHitData(FHitData HitData)
