@@ -11,8 +11,9 @@ public class EHStageSelectButton : EHButton
 
     public string StageId => stageId;
 
-    protected void Start()
+    protected override void Start()
     {
+        base.Start();
         UpdateButtonFromStageId();
     }
 

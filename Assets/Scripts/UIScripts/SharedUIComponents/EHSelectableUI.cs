@@ -11,7 +11,7 @@ public abstract class EHSelectableUI : MonoBehaviour
 
     #region monobehaviour methods
 
-    protected void Start()
+    protected virtual void Start()
     {
         SetDisabled(IsDisabled);
     }

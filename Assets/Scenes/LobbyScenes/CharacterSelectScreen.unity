@@ -137,15 +137,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 481.32648
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 312.135
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -152.24187
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -570,7 +570,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.2784314, g: 0.3647059, b: 0.38431376, a: 0}
+  m_BackGroundColor: {r: 0, g: 0, b: 0, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0

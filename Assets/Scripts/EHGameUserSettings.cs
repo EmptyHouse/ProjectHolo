@@ -31,6 +31,7 @@ public class EHSettingsSave
     public bool IsFullScreen { get; set; }
     public int MasterVolume { get; set; } // Added Version 3
     public int SoundFXVolume { get; set; } // Added Version 3
+    public int Display { get; set; } // Added Version 6
     public int MusicVolume { get; set; }
     public string Resolution { get; set; }
     public ELocalizedLanguage Language { get; set; }
@@ -229,6 +230,7 @@ public class EHGameUserSettings : ScriptableObject
         SetSoundFXVolume(CurrentSettings.SoundFXVolume);
         
         SetFullScreen(CurrentSettings.IsFullScreen);
+        SetActiveDisplay(CurrentSettings.Display);
         SetResolutionByString(CurrentSettings.Resolution);
         SetLanguage(CurrentSettings.Language);
     }
@@ -285,6 +287,22 @@ public class EHGameUserSettings : ScriptableObject
         }
     }
 
+    public int GetActiveDisplay() => CurrentSettings.Display;
+
+    public void SetActiveDisplay(int ActiveDisplay)
+    {
+        if (!CurrentSettings.IsFullScreen) return;
+        if (ActiveDisplay >= Display.displays.Length || ActiveDisplay < 0)
+        {
+            ActiveDisplay = 0;
+        }
+
+        CurrentSettings.Display = ActiveDisplay;
+        List<DisplayInfo> outDisplayInfo = new List<DisplayInfo>();
+        Screen.GetDisplayLayout(outDisplayInfo);
+        Screen.MoveMainWindowTo(outDisplayInfo[ActiveDisplay], Vector2Int.zero);
+    }
+
     public int GetSoundFXVolume() => CurrentSettings.SoundFXVolume;
     
     private float SettingsVolumeToSoundMixerVolume(int SettingsVolume)
@@ -332,6 +350,18 @@ public class EHGameUserSettings : ScriptableObject
         }
 
         Screen.SetResolution(Width, Height, GetFullScreen());
+    }
+
+    public FText[] GetAllActiveDisplays()
+    {
+        List<DisplayInfo> outDisplayInfo = new List<DisplayInfo>();
+        Screen.GetDisplayLayout(outDisplayInfo);
+        FText[] AllDisplays = new FText[outDisplayInfo.Count];
+        for (int i = 0; i < outDisplayInfo.Count; ++i)
+        {
+            AllDisplays[i] = outDisplayInfo[i].name;
+        }
+        return AllDisplays;
     }
 
     public FText[] GetAllResolutionStrings()

@@ -436,6 +436,7 @@ MonoBehaviour:
   - {fileID: 6119630665004740697}
   - {fileID: 8543024672869984324}
   - {fileID: 3946546654963404322}
+  - {fileID: 5904849355540339682}
   - {fileID: 6360866158660022560}
   HighlightImage: {fileID: 6022487138435654161}
   SelectableUIToDisable: []
@@ -472,6 +473,7 @@ RectTransform:
   - {fileID: 4755847971584860588}
   - {fileID: 5752988572316506024}
   - {fileID: 543977116801558220}
+  - {fileID: 6969978206175720204}
   - {fileID: 7570055206420322766}
   m_Father: {fileID: 44837512134232800}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -945,6 +947,231 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb4dbd86ad93ff14a96d0f982f3a6d54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1001 &2536269425685446999
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8388704127343416941}
+    m_Modifications:
+    - target: {fileID: 282189918731846456, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 282189918731846456, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 282189918731846456, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 282189918731846456, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1179803925354797038, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_text
+      value: Display
+      objectReference: {fileID: 0}
+    - target: {fileID: 1179803925354797038, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_fontColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1179803925354797038, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1179803925354797038, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1179803925354797038, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1179803925354797038, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Pivot.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_RootOrder
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -65
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6215695498321716551, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: DefaultText.TextId
+      value: Sett_ActvDsply
+      objectReference: {fileID: 0}
+    - target: {fileID: 6215695498321716551, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: DefaultText.TextHashCode
+      value: -1295461549
+      objectReference: {fileID: 0}
+    - target: {fileID: 8097434743496194753, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_fontColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8097434743496194753, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8097434743496194753, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8097434743496194753, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8097434743496194753, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: IsDisabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: SettingType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601940411833304774, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601940411833304774, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601940411833304774, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601940411833304774, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8811888388353668250, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8811888388353668250, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8811888388353668250, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8811888388353668250, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9201238977328327236, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Name
+      value: ActiveDisplay
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+--- !u!114 &5904849355540339682 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+  m_PrefabInstance: {fileID: 2536269425685446999}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 615f4206160f79a4a869db216b8d2919, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!224 &6969978206175720204 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+  m_PrefabInstance: {fileID: 2536269425685446999}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2663248334037150716
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1228,7 +1455,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -65
+      value: -77
       objectReference: {fileID: 0}
     - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

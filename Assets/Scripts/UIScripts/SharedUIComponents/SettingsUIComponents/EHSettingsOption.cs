@@ -11,6 +11,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
     {
         Resolution,
         Language,
+        ActiveDisplay,
         
         // Training Settings
         Training_BotStance,
@@ -61,6 +62,8 @@ public class EHSettingsOption : EHSelectableSettingsUI
                 return UserSettings.GetAllResolutionStrings();
             case ESettingsType.Language:
                 return UserSettings.GetAllAvailableLanguages();
+            case ESettingsType.ActiveDisplay:
+                return UserSettings.GetAllActiveDisplays();
             case ESettingsType.Training_BotStance:
                 return UserSettings.GetTrainingBotStanceOptions();
             case ESettingsType.Training_BotAwakeType:
@@ -91,6 +94,8 @@ public class EHSettingsOption : EHSelectableSettingsUI
                 return 0;
             case ESettingsType.Language:
                 return (int)UserSettings.GetCurrentlySelectedLanguage();
+            case ESettingsType.ActiveDisplay:
+                return UserSettings.GetActiveDisplay();
             case ESettingsType.Training_BotStance:
                 return (int) UserSettings.GetTrainingBotStance();
             case ESettingsType.Training_BotAwakeType:
@@ -117,6 +122,9 @@ public class EHSettingsOption : EHSelectableSettingsUI
                 return;
             case ESettingsType.Language:
                 UserSettings.SetLanguage((ELocalizedLanguage)CurrentIndex);
+                return;
+            case ESettingsType.ActiveDisplay:
+                UserSettings.SetActiveDisplay(CurrentIndex);
                 return;
             case ESettingsType.Training_BotStance:
                 UserSettings.SetTrainingBotStance((EOpponentStanceType)CurrentIndex);

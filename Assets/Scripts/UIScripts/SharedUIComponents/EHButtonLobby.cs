@@ -67,7 +67,7 @@ public class EHButtonLobby : EHButton
         if (XDirection != 0)
         {
             ConnectedUI = XDirection > 0 ? GetUIInDirection(EDirection.East) : GetUIInDirection(EDirection.West);
-            if (!ConnectedUI.GetIsDisabled())
+            if (ConnectedUI != null && !ConnectedUI.GetIsDisabled())
             {
                 return ConnectedUI;
             }
