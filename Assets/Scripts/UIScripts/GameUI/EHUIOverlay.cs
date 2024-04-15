@@ -20,7 +20,7 @@ public class EHUIOverlay : MonoBehaviour
     private readonly int Anim_RoundEndTransition = Animator.StringToHash("RoundTransition_Overlay");
     private readonly int Anim_EndMatch = Animator.StringToHash("EndMatch_Overlay");
     
-    private Animator anim;
+    [SerializeField] private Animator anim;
     [SerializeField]
     private EHMatchIntroCharFrame[] CharFrames;
     [SerializeField]
@@ -28,11 +28,6 @@ public class EHUIOverlay : MonoBehaviour
 
     private FText winnerText = "Gam_Win";
     private FText drawText = "Gam_Draw";
-
-    private void Awake()
-    {
-        anim = GetComponent<Animator>();
-    }
 
     public void InitializeGameConfig(EHMatchConfig Config)
     {

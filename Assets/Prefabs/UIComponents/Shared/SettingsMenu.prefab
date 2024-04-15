@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2798128696161666812}
   - component: {fileID: 5291844791022877744}
   - component: {fileID: 8399555961482719127}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -159,7 +159,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1513496739129619467}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: ContextCancel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -196,7 +196,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4430428148669796892}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: ContextConfirm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -235,7 +235,7 @@ GameObject:
   - component: {fileID: 617775621081073106}
   - component: {fileID: 8371162451875816920}
   - component: {fileID: 6022487138435654161}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: Highlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -310,7 +310,7 @@ GameObject:
   - component: {fileID: 339339325333601963}
   - component: {fileID: 7230160424682396048}
   - component: {fileID: 5642765225305648983}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -384,7 +384,7 @@ GameObject:
   m_Component:
   - component: {fileID: 44837512134232800}
   - component: {fileID: 2210316497925518040}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: SettingsMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -449,7 +449,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8388704127343416941}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: Options
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -494,7 +494,7 @@ GameObject:
   - component: {fileID: 7395672324910851914}
   - component: {fileID: 5369311097293272045}
   - component: {fileID: 3588669192273667865}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: Text (TMP)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -644,7 +644,7 @@ GameObject:
   - component: {fileID: 2042775526751257075}
   - component: {fileID: 636005259408898681}
   - component: {fileID: 3645252961075934691}
-  m_Layer: 5
+  m_Layer: 10
   m_Name: SettingsTitle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -790,9 +790,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8388704127343416941}
     m_Modifications:
+    - target: {fileID: 857059461811762726, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1297432455787612258, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: m_text
       value: SoundFx Vol
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582163004025571637, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1582163004025571639, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: OnValueChanged.m_PersistentCalls.m_Calls.Array.size
@@ -821,6 +829,14 @@ PrefabInstance:
     - target: {fileID: 1582163004025571639, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2832512088518609947, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5111617521353836925, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5185878205781290078, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: m_Pivot.x
@@ -914,6 +930,10 @@ PrefabInstance:
       propertyPath: SettingType
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6284771003290520090, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7797971742919506474, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: DefaultText.TextId
       value: Sett_SndFXVol
@@ -925,6 +945,10 @@ PrefabInstance:
     - target: {fileID: 8262537954913146338, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: m_Name
       value: SoundFXVolume
+      objectReference: {fileID: 0}
+    - target: {fileID: 8262537954913146338, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -994,6 +1018,14 @@ PrefabInstance:
     - target: {fileID: 1179803925354797038, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 1438246719281366247, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4522774695193787091, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_Pivot.x
@@ -1087,6 +1119,14 @@ PrefabInstance:
       propertyPath: DefaultText.TextHashCode
       value: -1295461549
       objectReference: {fileID: 0}
+    - target: {fileID: 6986357343266295504, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7141549370894852344, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8097434743496194753, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_fontColor.a
       value: 1
@@ -1147,9 +1187,17 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8899427030819245190, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 9201238977328327236, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_Name
       value: ActiveDisplay
+      objectReference: {fileID: 0}
+    - target: {fileID: 9201238977328327236, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1180,9 +1228,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8388704127343416941}
     m_Modifications:
+    - target: {fileID: 857059461811762726, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1297432455787612258, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: m_text
       value: Music Vol
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582163004025571637, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1582163004025571639, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: OnValueChanged.m_PersistentCalls.m_Calls.Array.size
@@ -1211,6 +1267,14 @@ PrefabInstance:
     - target: {fileID: 1582163004025571639, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2832512088518609947, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5111617521353836925, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5185878205781290078, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: m_Pivot.x
@@ -1304,6 +1368,10 @@ PrefabInstance:
       propertyPath: SettingType
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6284771003290520090, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7797971742919506474, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: DefaultText.TextId
       value: Sett_MusVol
@@ -1315,6 +1383,10 @@ PrefabInstance:
     - target: {fileID: 8262537954913146338, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: m_Name
       value: MusicVolume
+      objectReference: {fileID: 0}
+    - target: {fileID: 8262537954913146338, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1384,6 +1456,14 @@ PrefabInstance:
     - target: {fileID: 1179803925354797038, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 1438246719281366247, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4522774695193787091, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_Pivot.x
@@ -1477,6 +1557,14 @@ PrefabInstance:
       propertyPath: DefaultText.TextHashCode
       value: 738944553
       objectReference: {fileID: 0}
+    - target: {fileID: 6986357343266295504, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7141549370894852344, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8097434743496194753, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_fontColor.a
       value: 1
@@ -1537,9 +1625,17 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8899427030819245190, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 9201238977328327236, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_Name
       value: LanguageOptions
+      objectReference: {fileID: 0}
+    - target: {fileID: 9201238977328327236, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1571,6 +1667,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 8388704127343416941}
     m_Modifications:
     - target: {fileID: 26875466386884192, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 26875466386884192, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -1581,6 +1681,14 @@ PrefabInstance:
     - target: {fileID: 879230299210429955, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
       propertyPath: DefaultText.TextHashCode
       value: 1598905903
+      objectReference: {fileID: 0}
+    - target: {fileID: 1063050083205992722, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1063050084333531931, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1063050084333532005, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
       propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.size
@@ -1633,6 +1741,10 @@ PrefabInstance:
     - target: {fileID: 7032935440280382081, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
       propertyPath: m_Name
       value: FullScreenButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 7032935440280382081, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7032935440280382206, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
       propertyPath: m_Pivot.x
@@ -1718,6 +1830,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7413511455625725739, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1786,6 +1902,14 @@ PrefabInstance:
     - target: {fileID: 1179803925354797038, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 1438246719281366247, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4522774695193787091, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4866409486995894875, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_Pivot.x
@@ -1879,6 +2003,14 @@ PrefabInstance:
       propertyPath: DefaultText.TextHashCode
       value: -1664203562
       objectReference: {fileID: 0}
+    - target: {fileID: 6986357343266295504, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7141549370894852344, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8097434743496194753, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_fontColor.a
       value: 1
@@ -1935,9 +2067,17 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8899427030819245190, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 9201238977328327236, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_Name
       value: Resolutions
+      objectReference: {fileID: 0}
+    - target: {fileID: 9201238977328327236, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1968,9 +2108,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8388704127343416941}
     m_Modifications:
+    - target: {fileID: 857059461811762726, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1297432455787612258, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: m_text
       value: Master Vol
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582163004025571637, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1582163004025571639, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: OnValueChanged.m_PersistentCalls.m_Calls.Array.size
@@ -1999,6 +2147,14 @@ PrefabInstance:
     - target: {fileID: 1582163004025571639, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2832512088518609947, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5111617521353836925, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5185878205781290078, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: m_Pivot.x
@@ -2088,6 +2244,10 @@ PrefabInstance:
       propertyPath: MaxValue
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 6284771003290520090, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7797971742919506474, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: DefaultText.TextId
       value: Sett_MstrVol
@@ -2099,6 +2259,10 @@ PrefabInstance:
     - target: {fileID: 8262537954913146338, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
       propertyPath: m_Name
       value: MasterVolume
+      objectReference: {fileID: 0}
+    - target: {fileID: 8262537954913146338, guid: 47d6a59b931ecf74ba5d772eaf76bd6d, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2129,6 +2293,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1513496739129619467}
     m_Modifications:
+    - target: {fileID: 844667457174045675, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1527803431821596351, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2164940858483017326, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2216,6 +2388,10 @@ PrefabInstance:
     - target: {fileID: 7393609971160022994, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
       propertyPath: m_Name
       value: UIInputKey
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393609971160022994, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8031454192140550760, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
       propertyPath: DefaultBinding
@@ -2259,6 +2435,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4430428148669796892}
     m_Modifications:
+    - target: {fileID: 844667457174045675, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1527803431821596351, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 2164940858483017326, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2346,6 +2530,10 @@ PrefabInstance:
     - target: {fileID: 7393609971160022994, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
       propertyPath: m_Name
       value: UIInputKey
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393609971160022994, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8031454192140550760, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
       propertyPath: DefaultBinding
