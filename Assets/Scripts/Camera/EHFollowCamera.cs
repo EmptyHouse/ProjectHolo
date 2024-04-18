@@ -66,7 +66,6 @@ public class EHFollowCamera : EHActor
     public void TickCamera()
     {
         UpdatePosition();
-        UpdateZoom();
     }
 
     private void UpdatePosition()
@@ -81,21 +80,6 @@ public class EHFollowCamera : EHActor
         r_Position = new FVector2(NewPosition.X, NewPosition.Y);
     }
 
-    private void UpdateZoom()
-    {
-        // EHGameState GameState = EHGameInstance.Instance.GameState;
-        // float Player1X = GameState.PlayerControllers[0].PossessedCharacter.GetLocation().X;
-        // float Player2X = GameState.PlayerControllers[1].PossessedCharacter.GetLocation().X;
-        // float Distance = Mathf.Abs(Player1X - Player2X);
-        // float GoalZoom = 1;
-        // if (Distance <= BeginZoomDistance)
-        // {
-        //     GoalZoom = Mathf.Lerp(MinZoom, 1f, Distance / BeginZoomDistance);
-        // }
-        // if (r_ZoomValue != GoalZoom)
-        //     r_ZoomValue = GoalZoom;
-    }
-
     public override EHStateHolder SaveStateHolder()
     {
         return followCameraState;
@@ -105,9 +89,8 @@ public class EHFollowCamera : EHActor
     {
         base.LoadStateHolder(ReloadState);
         followCameraState = (FollowCameraState)ReloadState;
-        Vector3 Position = transform.position;
-        Position.z = ZOffset;
-        transform.position = Position;
+        transform.position = new Vector3(followCameraState.Position.X, followCameraState.Position.Y, ZOffset);
+        r_ZoomValue = followCameraState.ZoomValue;
         cameraContainer.localPosition = followCameraState.LocalCameraOffset;
     }
 

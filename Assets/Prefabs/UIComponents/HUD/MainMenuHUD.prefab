@@ -2037,6 +2037,9 @@ MonoBehaviour:
   - {fileID: 7162266542332205589}
   - {fileID: 3287692982319847058}
   - {fileID: 2550884378990206309}
+  OnlineLobbyScene:
+    m_SceneAsset: {fileID: 102900000, guid: c05955176d7b87d4fa201e78739768cc, type: 3}
+    m_SceneName: MainMenuOnline
   SelectableOptionData:
   - OptionText:
       TextId: Des_Local
@@ -2857,15 +2860,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1640350124529126473, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
       propertyPath: m_Color.b
-      value: 0.35
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1640350124529126473, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
       propertyPath: m_Color.g
-      value: 0.35
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1640350124529126473, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
       propertyPath: m_Color.r
-      value: 0.35
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2907421440297787260, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
       propertyPath: m_text
@@ -2881,7 +2884,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5745963889008612445, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
       propertyPath: IsDisabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5745963889008612445, guid: 625d970f27680524e9735b9d5ebef4c4, type: 3}
       propertyPath: ConnectedButtons.Array.size

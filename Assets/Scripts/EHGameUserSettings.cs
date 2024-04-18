@@ -22,6 +22,13 @@ public struct FKeybindData
     public string KeybindPath;
 }
 
+[Serializable]
+public struct FOnlineData
+{
+    public ECharacterType CharacterId;
+    public int CharacterColor;
+    public string PlayerName;
+}
 
 [Serializable]
 public class EHSettingsSave
@@ -40,6 +47,7 @@ public class EHSettingsSave
     public List<FKeybindData> Player1KeyboardBindings { get; set; }
     public List<FKeybindData> Player2KeyboardBindings { get; set; }
     public EHTrainingSettingsSave TrainingSettingsSave { get; set; }
+    public FOnlineData OnlineData { get; set; }
     public int SavedSettingsVersion { get; set; }
 
     public void ValidateSavedGameUserSettings()
@@ -548,5 +556,53 @@ public class EHGameUserSettings : ScriptableObject
     public void SetTrainingTimeScale(ETrainingTimeScale TimeScale)
     {
         CurrentSettings.TrainingSettingsSave.Training_TimeScale = TimeScale;
+    }
+    
+    public FText[] GetOnlineCharacterOptions()
+    {
+        return new FText[]
+        {
+            "Char_ShrtGura",
+            "Char_ShrtIna"
+        };
+    }
+
+    public ECharacterType GetOnlineCharacterId()
+    {
+        return CurrentSettings.OnlineData.CharacterId;
+    }
+    
+    public void SetOnlineCharacterId(ECharacterType CharacterSelect)
+    {
+        FOnlineData onlineData = CurrentSettings.OnlineData;
+        onlineData.CharacterId = CharacterSelect;
+        CurrentSettings.OnlineData = onlineData;
+    }
+
+    public FText[] GetOnlineColorOptions()
+    {
+        EHCharacterData CharacterData =
+            EHGameInstance.Instance.DataTableManager.GetCharacterDataByCharacterType(CurrentSettings.OnlineData
+                .CharacterId);
+        FText[] CharacterColors = new FText[CharacterData.ColorPalettes.Count];
+        
+        for (int i = 0; i < CharacterColors.Length; ++i)
+        {
+            CharacterColors[i] = i.ToString("00");
+        }
+
+        return CharacterColors;
+    }
+
+    public int GetOnlineColorIndex()
+    {
+        return CurrentSettings.OnlineData.CharacterColor;
+    }
+
+    public void SetOnlineCharacterColor(int ColorIndex)
+    {
+        FOnlineData OnlineData = CurrentSettings.OnlineData;
+        OnlineData.CharacterColor = ColorIndex;
+        CurrentSettings.OnlineData = OnlineData;
     }
 }

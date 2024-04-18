@@ -3,7 +3,7 @@ guid: 56c26fbd5bc50ab45b7c2d1cba15ce5f
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -248,6 +248,48 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: NetworkButton_Sel
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 111
+        width: 68
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d72ba3cb8d926214c9895448b2edf513
+      internalID: -973013130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NetworkButton_Desel
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 111
+        width: 69
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cbba6312657643489b97b86279a6d0a
+      internalID: 1883633480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -263,6 +305,8 @@ TextureImporter:
       BigButton_Unselected: 1562183188
       Goob: 1184021819
       LobbyHUD2_Buttons_0: 1776448271
+      NetworkButton_Desel: 1883633480
+      NetworkButton_Sel: -973013130
       SmallButton_Selected: -865265870
       SmallButton_Unselected: -1431645607
   mipmapLimitGroupName: 

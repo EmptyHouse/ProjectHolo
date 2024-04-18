@@ -120,7 +120,7 @@ public class EHSuperAttackEffect : EHEffect
                     if (ProjectileToLaunch)
                     {
                         EHBaseProjectile Projectile = CachedActorTarget.SpawnActor(ProjectileToLaunch, CachedActorTarget.r_Position);
-                        Projectile.SetOwningActor(CachedActorTarget);
+                        Projectile.SetOwner(CachedActorTarget);
                         Projectile.OnLaunchProjectile(FVector2.Zero);
                     }
                 }

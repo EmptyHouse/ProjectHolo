@@ -48,9 +48,9 @@ public class EHInaPortal : EHBaseProjectile, ITickable
         OwningIna = null;
     }
 
-    public override void SetOwningActor(EHActor OwningActor)
+    public override void SetOwner(EHActor OwningActor)
     {
-        base.SetOwningActor(OwningActor);
+        base.SetOwner(OwningActor);
         if (OwningActor is EHNinomaeIna Ina)
         {
             OwningIna = Ina;

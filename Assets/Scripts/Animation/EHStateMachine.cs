@@ -47,10 +47,13 @@ public class EHStateMachineStateHolder : EHStateHolder
     public int CurrentStateClipIndex;
     public int CurrentClipFrame;
     public int CurrentClipIndex;
+    public Dictionary<int, AnimPropertyValue> PropertyValues;
 }
 
 public class EHStateMachine : EHActorComponent, ITickable, ISerializable
 {
+    private EHStateMachineStateHolder stateMachineStateHolder;
+    
     public UnityAction<int, int> OnIntValueChangedDel;
     [SerializeField] 
     private TextAsset StateMachineJson;
@@ -79,6 +82,8 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         ActorSprite = GetComponentInChildren<SpriteRenderer>();
         Anim.enabled = false;
         InitializeStateMachine();
+        
+        stateMachineStateHolder = new EHStateMachineStateHolder();
     }
 
     private void OnEnable()
@@ -493,12 +498,31 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
 
     public EHStateHolder SaveStateHolder()
     {
-        throw new NotImplementedException();
+        CurrentClip.GetStateReloadData(out stateMachineStateHolder.CurrentStateClipIndex, out stateMachineStateHolder.CurrentClipFrame, out stateMachineStateHolder.CurrentClipIndex );
+        stateMachineStateHolder.CurrentStateId = CurrentClip.StateId;
+        stateMachineStateHolder.PropertyValues = new Dictionary<int, AnimPropertyValue>();
+        foreach (var PropertyValue in PropertyValues)
+        {
+            AnimPropertyValue OriginalProp = PropertyValue.Value;
+            AnimPropertyValue Prop = new AnimPropertyValue()
+            {
+                PropertyType = OriginalProp.PropertyType,
+                BoolValue = OriginalProp.BoolValue,
+                FloatValue = OriginalProp.FloatValue,
+                IntValue = OriginalProp.IntValue
+            };
+            stateMachineStateHolder.PropertyValues.Add(PropertyValue.Key, Prop);
+        }
+        return stateMachineStateHolder;
     }
 
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
-        throw new NotImplementedException();
+        stateMachineStateHolder = (EHStateMachineStateHolder) ReloadState;
+        CurrentClip = GetStateById(stateMachineStateHolder.CurrentStateId);
+        CurrentClip.LoadStateReloadData(stateMachineStateHolder.CurrentStateClipIndex,
+            stateMachineStateHolder.CurrentClipFrame, stateMachineStateHolder.CurrentClipIndex);
+        PropertyValues = stateMachineStateHolder.PropertyValues;
     }
 }
 

@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using EmptyHouseGames.Training;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class EHSettingsOption : EHSelectableSettingsUI
 {
+    public UnityAction OnSelectionChanged;
+    
     private enum ESettingsType
     {
         Resolution,
@@ -18,6 +21,9 @@ public class EHSettingsOption : EHSelectableSettingsUI
         Training_BotBlockType,
         Training_BotAwakeType,
         Training_TimeScale,
+        
+        OnlineCharacter,
+        OnlineColor,
     }
 
     [SerializeField] 
@@ -72,6 +78,10 @@ public class EHSettingsOption : EHSelectableSettingsUI
                 return UserSettings.GetTrainingBotBlockTypeOptions();
             case ESettingsType.Training_TimeScale:
                 return UserSettings.GetTrainingTimeScaleOptions();
+            case ESettingsType.OnlineCharacter:
+                return UserSettings.GetOnlineCharacterOptions();
+            case ESettingsType.OnlineColor:
+                return UserSettings.GetOnlineColorOptions();
             
         }
         return null;
@@ -104,6 +114,10 @@ public class EHSettingsOption : EHSelectableSettingsUI
                 return (int) UserSettings.GetTrainingBotBlockType();
             case ESettingsType.Training_TimeScale:
                 return (int) UserSettings.GetTrainingTimeScale();
+            case ESettingsType.OnlineCharacter:
+                return (int) UserSettings.GetOnlineCharacterId();
+            case ESettingsType.OnlineColor:
+                return UserSettings.GetOnlineColorIndex();
         }
         return 0;
     }
@@ -138,6 +152,12 @@ public class EHSettingsOption : EHSelectableSettingsUI
             case ESettingsType.Training_TimeScale:
                 UserSettings.SetTrainingTimeScale((ETrainingTimeScale) CurrentIndex);
                 return;
+            case ESettingsType.OnlineCharacter:
+                UserSettings.SetOnlineCharacterId((ECharacterType)CurrentIndex);
+                return;
+            case ESettingsType.OnlineColor:
+                UserSettings.SetOnlineCharacterColor(CurrentIndex);
+                return;
         }
     }
 
@@ -153,6 +173,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
     {
         if (Options.Length == 0) return;
         OptionText.SetText(Options[CurrentIndex]);
+        OnSelectionChanged?.Invoke();
     }
 
     public override void InitializeSettingsValue()
@@ -171,4 +192,6 @@ public class EHSettingsOption : EHSelectableSettingsUI
         LeftArrow.color = col;
         Frame.color = col;
     }
+
+    public int GetCurrentIndex() => CurrentIndex;
 }

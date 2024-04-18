@@ -10,6 +10,7 @@ public class EHActor : EHSceneComponent
     protected class ActorState : SceneComponentState
     {
         public float ActorTimeScale = 1;
+        public EHActor Owner;
     }
     protected ActorState actorState;
     public float r_ActorTimeScale 
@@ -19,7 +20,12 @@ public class EHActor : EHSceneComponent
     }
     
     // Set upon character creation. Does not need to be serialized
-    private EHActor Owner;
+    private EHActor r_Owner
+    {
+        get => actorState.Owner;
+        set => actorState.Owner = value;
+    }
+    
     public float ActorDeltaTime => EHTime.DeltaTime * r_ActorTimeScale;
     public EHStateMachine ActorStateMachine { get; private set; }
     public EHPhysics2D ActorPhysics { get; private set; }
@@ -34,15 +40,16 @@ public class EHActor : EHSceneComponent
     protected override void Awake()
     {
         base.Awake();
-        Owner = this;
         ActorStateMachine = GetComponent<EHStateMachine>();
         EffectManagerComponent = GetComponent<EHEffectManagerComponent>();
         SpriteComponent = GetComponentInChildren<SpriteRenderer>();
         ActorPhysics = GetComponent<EHPhysics2D>();
         AudioActorComponent = GetComponent<EHAudioActorComponent>();
         DamageComponent = GetComponent<EHDamageableComponent>();
+        
+        actorState = (ActorState) sceneComponentState;
 
-        actorState = (ActorState)sceneComponentState;
+        r_Owner = this;
         r_Position = transform.position;
         r_Scale = transform.localScale;
         r_ZRotation = transform.eulerAngles.z;
@@ -73,12 +80,12 @@ public class EHActor : EHSceneComponent
         transform.position = actorState.Position;
     }
 
-    public EHActor GetOwner() => Owner;
+    public EHActor GetOwner() => r_Owner;
 
     // This should only be set upon actor creation
-    public void SetOwner(EHActor Owner)
+    public virtual void SetOwner(EHActor Owner)
     {
-        this.Owner = Owner;
+        r_Owner = Owner;
     }
     #endregion serialization overrides
 

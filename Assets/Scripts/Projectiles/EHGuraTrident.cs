@@ -73,9 +73,9 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         OwningGuraCharacter = null;
     }
 
-    public override void SetOwningActor(EHActor OwningActor)
+    public override void SetOwner(EHActor OwningActor)
     {
-        base.SetOwningActor(OwningActor);
+        base.SetOwner(OwningActor);
         OwningGuraCharacter = (EHGawrGura) OwningActor;
         OwningGuraCharacter.GuraTrident = this;
     }

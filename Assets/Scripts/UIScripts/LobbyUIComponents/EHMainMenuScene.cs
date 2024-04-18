@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class EHMainMenuScene : EHBaseScene
 {
+    [SerializeField] private SceneField OnlineLobbyScene;
+    
     [SerializeField]
     private FMainMenuOptionData[] SelectableOptionData;
     
@@ -70,7 +72,7 @@ public class EHMainMenuScene : EHBaseScene
 
     public void OnOnlinePressed()
     {
-        Debug.Log("Online Was Pressed");
+        EHGameInstance.Instance.LoadLevel(OnlineLobbyScene);
     }
     #endregion button events
 

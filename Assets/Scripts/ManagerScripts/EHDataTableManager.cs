@@ -41,6 +41,22 @@ public class EHDataTableManager : EHBaseGameManager
 
     public EHCharacterData GetCharacterDataById(string CharacterId) => CharacterDataTable.FindRow(CharacterId);
 
+    public EHCharacterData GetCharacterDataByCharacterType(ECharacterType CharacterType)
+    {
+        string CharacterId = null;
+        switch (CharacterType)
+        {
+            case ECharacterType.Gura: CharacterId = "gura";
+                break;
+            case ECharacterType.Ina: CharacterId = "ina";
+                break;
+            default:
+                return null;
+        }
+
+        return GetCharacterDataById(CharacterId);
+    }
+
     public EHWorldTable GetWorldDataTable() => WorldDataTable;
 
     public EHWorldDataRow GetWorldDataById(string WorldId) => WorldDataTable.FindRow(WorldId);

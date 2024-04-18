@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
@@ -18,6 +19,7 @@ public enum EDrawLayer
 /// normalized time of the animation every frame. Also adds functionality to buffer triggers. If you set a trigger you can
 /// also pass in the number of frames to buffer
 /// </summary>
+[Obsolete("Please Use EHStateMachine instead")]
 public class EHAnimator : EHActorComponent, ITickable, ISerializable
 {
     private readonly int Anim_MotionTime = Animator.StringToHash("MotionTime");

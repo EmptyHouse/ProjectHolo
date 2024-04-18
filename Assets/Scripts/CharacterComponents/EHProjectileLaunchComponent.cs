@@ -49,7 +49,6 @@ public class EHProjectileLaunchComponent : EHActorComponent
                 }
                 EHBaseProjectile projectile = AssociatedActor.SpawnActor(ValidProjectilePrefabs[ProjectileIndex], SpawnPosition);
                 projectile.SetOwner(AssociatedActor);
-                projectile.SetOwningActor(AssociatedActor);
                 projectile.OnLaunchProjectile(LaunchDirection);
             }
         }
