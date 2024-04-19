@@ -28,6 +28,10 @@ public class EHParallax : MonoBehaviour
         }
 
         enabled = CameraTransform != null;
+        if (BackgroundLayers.Length <= 0)
+        {
+            enabled = false;
+        }
     }
 
     private void OnValidate()
