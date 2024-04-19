@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
 
 using EmptyHouseGames.ProjectHolo;
+using UnityEngine.UI;
 
 public class EHBaseHUD : MonoBehaviour
 {
@@ -79,6 +80,12 @@ public class EHBaseHUD : MonoBehaviour
         UIPlayerController.OnButtonPressedEvent += OnUIButtonPressed;
         UIPlayerController.OnDirectionalEvent += OnDirectionalInput;
         AudioComponent = GetComponent<EHAudioComponent>();
+        float Scale = 16f / 9f;
+        float ScreenRatio = (float)Screen.width / Screen.height;
+        if (ScreenRatio > Scale)
+        {
+            GetComponent<CanvasScaler>().matchWidthOrHeight = 1;
+        }
     }
 
     protected virtual void OnDestroy()
