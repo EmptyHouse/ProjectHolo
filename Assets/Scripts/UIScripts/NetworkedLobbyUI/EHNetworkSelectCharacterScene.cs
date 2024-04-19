@@ -1,13 +1,14 @@
-using System.Collections;
-using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.UI;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EHNetworkSelectCharacterScene : EHBaseScene
 {
     private EHCharacterPreview CharacterPreview;
     [SerializeField] private EHSettingsOption CharacterSelect;
     [SerializeField] private EHSettingsOption ColorSelect;
+    [SerializeField] private Image HighlightImage;
 
     protected override void Awake()
     {
@@ -36,8 +37,14 @@ public class EHNetworkSelectCharacterScene : EHBaseScene
     {
         base.OnHideScene();
         CharacterPreview?.gameObject.SetActive(false);
-        CharacterSelect.SaveValue();
-        ColorSelect.SaveValue();
+        
+    }
+    
+    protected override void SelectUIElement(int SelectableIndex, bool ForceSelect = false)
+    {
+        base.SelectUIElement(SelectableIndex, ForceSelect);
+        HighlightImage.rectTransform.localPosition =
+            new FVector2(0, GetCurrentlySelectedUI().transform.localPosition.y);
     }
 
     public void OnSettingUpdated()
@@ -59,5 +66,13 @@ public class EHNetworkSelectCharacterScene : EHBaseScene
             CharacterPreview.UpdateCharacterPreview(CharacterData.Id);
             CharacterPreview.SetCharacterColorPalette(ColorSelect.GetCurrentIndex());
         }
+    }
+
+    public override void OnBackButtonPressed(bool IsDown, int Index)
+    {
+        base.OnBackButtonPressed(IsDown, Index);
+        PopMe();
+        CharacterSelect.SaveValue();
+        ColorSelect.SaveValue();
     }
 }

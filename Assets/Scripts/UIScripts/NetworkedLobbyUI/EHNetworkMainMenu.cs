@@ -18,8 +18,23 @@ public class EHNetworkMainMenu : EHBaseScene
         base.OnRebindButtonPressed(IsDown, Index);
         if (IsDown)
         {
-            AssociatedHUD.PushScene("CharacterSelect");
+            OpenCharacterSelectScreen();
         }
+    }
+    
+    public void OnReturnToLobbyButtonPressed()
+    {
+        ReturnToLobbyScreen();
+    }
+
+    public void OnQuickMatchButtonPressed()
+    {
+        Debug.Log("match making pressed");
+    }
+
+    public void OnChangeCharacterButtonPressed()
+    {
+        OpenCharacterSelectScreen();
     }
 
     public override void OnBackButtonPressed(bool IsDown, int Index)
@@ -27,7 +42,17 @@ public class EHNetworkMainMenu : EHBaseScene
         base.OnBackButtonPressed(IsDown, Index);
         if (IsDown)
         {
-            EHGameInstance.Instance.LoadLevel(LobbyScene);
+            ReturnToLobbyScreen();
         }
+    }
+
+    private void ReturnToLobbyScreen()
+    {
+        EHGameInstance.Instance.LoadLevel(LobbyScene);
+    }
+
+    private void OpenCharacterSelectScreen()
+    {
+        AssociatedHUD.PushScene("CharacterSelect");
     }
 }
