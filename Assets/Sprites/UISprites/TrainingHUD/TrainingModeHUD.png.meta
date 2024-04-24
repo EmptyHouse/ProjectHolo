@@ -3,7 +3,7 @@ guid: 96ae52eb49bfb3b4f90598e00b94158d
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -467,7 +467,7 @@ TextureImporter:
         width: 5
         height: 5
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -475,6 +475,111 @@ TextureImporter:
       bones: []
       spriteID: 6d3d4c9b0b002dd40a6a0e25f71739cf
       internalID: 667794625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainingModeHUD_8
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 106
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d25861dd654eeed4e901b6bc63d1151f
+      internalID: 1118923039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainingModeHUD_12
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 106
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f24ddc0e44d1544bbd9e5915d9b3289
+      internalID: 1183811436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainingModeHUD_13
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 106
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73ef11649d798ea4aafa4730fb53d786
+      internalID: -1371401345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainingModeHUD_14
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 90
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42548d23a23433a4590de42bd5977b8c
+      internalID: -1975184630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TrainingModeHUD_15
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 82
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99f1419087653364ab38904a75087f86
+      internalID: 360999184
       vertices: []
       indices: 
       edges: []
@@ -494,12 +599,17 @@ TextureImporter:
       TrainingModeHUD_1: 1524348593
       TrainingModeHUD_10: 2066013211
       TrainingModeHUD_11: 1130229390
+      TrainingModeHUD_12: 1183811436
+      TrainingModeHUD_13: -1371401345
+      TrainingModeHUD_14: -1975184630
+      TrainingModeHUD_15: 360999184
       TrainingModeHUD_2: 240218640
       TrainingModeHUD_3: -1847018619
       TrainingModeHUD_4: 785426182
       TrainingModeHUD_5: 1936701000
       TrainingModeHUD_6: -1390605131
       TrainingModeHUD_7: -934896303
+      TrainingModeHUD_8: 1118923039
       TrainingModeHUD_9: 596655827
       Training_Direction: 471963375
       Training_DirectionNeutral: 667794625

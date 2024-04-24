@@ -138,6 +138,11 @@ public class EHLocalGameMode : EHBaseGameMode
         }
     }
 
+    protected virtual void InitializeInputDelay()
+    {
+        EHBaseController.InputButtonDelay = EHBaseController.DefaultInputButtonDelay;
+    }
+
     // private void LateUpdate()
     // {
     //     if (Keyboard.current.rKey.wasPressedThisFrame)
@@ -206,10 +211,11 @@ public class EHLocalGameMode : EHBaseGameMode
     public override void InitializeGameMode(FWorldSettings WorldSettings)
     {
         base.InitializeGameMode(WorldSettings);
+        InitializeInputDelay();
         LoadFromMatchConfig(EHGameInstance.Instance.GameConfig, WorldSettings);
         GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
         // REMOVE THIS FOR BUILDS
-        Debug_GameSerializationManager.Initialize();
+        // Debug_GameSerializationManager.Initialize();
     }
     
     /// <summary>
@@ -285,10 +291,10 @@ public class EHLocalGameMode : EHBaseGameMode
         }
 
         // Debug... remove when done
-        foreach (ISerializable Serializable in NewActor.GetComponentsInChildren<ISerializable>())
-        {
-            Debug_GameSerializationManager.AddSerializable(Serializable);
-        }
+        // foreach (ISerializable Serializable in NewActor.GetComponentsInChildren<ISerializable>())
+        // {
+        //     Debug_GameSerializationManager.AddSerializable(Serializable);
+        // }
         return NewActor;
     }
 
@@ -301,10 +307,10 @@ public class EHLocalGameMode : EHBaseGameMode
         }
 
         // Debug... remove when done
-        foreach (ISerializable Serializable in Actor.GetComponentsInChildren<ISerializable>())
-        {
-            Debug_GameSerializationManager.RemoveSerializable(Serializable);
-        }
+        // foreach (ISerializable Serializable in Actor.GetComponentsInChildren<ISerializable>())
+        // {
+        //     Debug_GameSerializationManager.RemoveSerializable(Serializable);
+        // }
     }
 
     public List<EHActor> GetAllSpawnedActors()
@@ -441,7 +447,7 @@ public class EHMatchConfig
     // Number of rounds for a player to win
     public int WinRounds;
     // Player configs will determine the characters being played
-    public FPlayerMatchConfig[] PlayerConfigs;
+    public FPlayerMatchConfig[] PlayerConfigs = new FPlayerMatchConfig[2];
     // Seed that will be used to generate random values during the match. Should be determined by the host
     public int MatchRandomSeed;
 }
@@ -458,4 +464,9 @@ public struct FPlayerMatchConfig
     public string CharacterId;
     // The player's selected color palette
     public byte ColorPalette;
+
+    public override string ToString()
+    {
+        return $"PlayerId: {PlayerId} Character Id: {CharacterId} Color Palette: {ColorPalette} CharacterController: {CharacterController.ToString()}";
+    }
 }

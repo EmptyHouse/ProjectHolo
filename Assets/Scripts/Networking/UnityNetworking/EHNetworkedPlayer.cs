@@ -1,0 +1,164 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.Netcode;
+using UnityEngine;
+
+
+public struct FPlayerSerializedInputData : INetworkSerializable
+{
+    public ushort LastInputFrame;
+    public byte[] Inputs;
+
+    public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+    {
+        serializer.SerializeValue(ref LastInputFrame);
+        serializer.SerializeValue(ref Inputs);
+    }
+}
+
+public struct FNetworkCharacterData : INetworkSerializable
+{
+    public byte PlayerId;
+    public byte CharacterId;
+    public byte CharacterColor;
+
+    public bool IsValid() => PlayerId != 0;
+    
+    public void NetworkSerialize<T>(BufferSerializer<T> Serializer) where T : IReaderWriter
+    {
+        Serializer.SerializeValue(ref PlayerId);
+        Serializer.SerializeValue(ref CharacterId);
+        Serializer.SerializeValue(ref CharacterColor);
+    }
+}
+
+public class EHNetworkedPlayer : NetworkBehaviour
+{
+    private bool IsPlayerDataSet;
+    public NetworkVariable<FNetworkCharacterData> PlayerData = new NetworkVariable<FNetworkCharacterData>(writePerm: NetworkVariableWritePermission.Owner);
+    public int LastSyncedFrame;
+    public int LastAckedFrame = -1;
+    private byte[] CachedInputs;
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();   
+        ResetInputData();
+        PlayerData.Initialize(this);
+        PlayerData.OnValueChanged += OnCharacterDataUpdate;
+        if (IsLocalPlayer)
+        {
+            int PlayerId = IsHost ? 1 : 2;
+            EHGameUserSettings GameSettings = EHGameInstance.Instance.GetGameUserSettings();
+            if (GameSettings)
+            {
+                PlayerData.Value = new FNetworkCharacterData()
+                {
+                    PlayerId = (byte) PlayerId,
+                    CharacterId = (byte) GameSettings.GetOnlineCharacterId(),
+                    CharacterColor = (byte) GameSettings.GetOnlineColorIndex(),
+                };
+            }
+        }
+        else
+        {
+            UpdateCharacterDataOnGameConfig(PlayerData.Value);
+        }
+    }
+
+    public void ResetInputData()
+    {
+        if (IsOwner)
+        {
+            LastSyncedFrame = 0;
+            LastAckedFrame = -1;
+            CachedInputs = new byte[50];
+        }
+    }
+
+    public void AttemptSendInputs(ushort Frame, byte Input)
+    {
+        if (IsOwner)
+        {
+            LastSyncedFrame = Frame;
+            int InputLength = LastSyncedFrame - LastAckedFrame;
+            if (InputLength == 0) return;
+            CachedInputs[InputLength - 1] = Input;
+            byte[] InputsToSend = new byte[InputLength];
+            for (int i = 0; i < InputLength; ++i)
+            {
+                InputsToSend[i] = CachedInputs[i];
+            }
+            SyncPlayerInputsRPC(new FPlayerSerializedInputData()
+            {
+                LastInputFrame = Frame,
+                Inputs =  InputsToSend
+            });
+        }
+    }
+
+    [Rpc(SendTo.NotOwner, Delivery = RpcDelivery.Unreliable)]
+    public void SyncPlayerInputsRPC(FPlayerSerializedInputData InputData)
+    {
+        LastSyncedFrame = InputData.LastInputFrame;
+        EHBaseController NetworkedController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerData.Value.PlayerId - 1);
+        byte[] Inputs = InputData.Inputs;
+        int StartFrame = InputData.LastInputFrame - Inputs.Length + 1;
+        for (int i = 0; i < Inputs.Length; ++i)
+        {
+            NetworkedController.AssignTrueButtonInputAtFrame(StartFrame + i, (EHBaseController.EButtonInput)Inputs[i]);
+        }
+
+        EHNetworkedGameMode_DelayBased GameMode = (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
+        SyncPlayerInputAckRPC(InputData.LastInputFrame);
+    }
+
+    [Rpc(SendTo.Owner, Delivery = RpcDelivery.Unreliable)]
+    public void SyncPlayerInputAckRPC(ushort LastReceivedFrame)
+    {
+        if (LastAckedFrame > LastSyncedFrame)
+        {
+            Debug.LogError("LastAcked is Greater than Last Synced. This should never happen");
+            return;
+        }
+        int PreviousAckedFrame = LastAckedFrame;
+        LastAckedFrame = LastReceivedFrame;
+        int NewInputLength = LastSyncedFrame - LastAckedFrame;
+        for (int i = 0; i < NewInputLength; ++i)
+        {
+            CachedInputs[i] = CachedInputs[LastAckedFrame - PreviousAckedFrame + i];
+        }
+    }
+
+    private void OnCharacterDataUpdate(FNetworkCharacterData OldCharacterData, FNetworkCharacterData NewCharacterData)
+    {
+        UpdateCharacterDataOnGameConfig(NewCharacterData);
+    }
+
+    private void UpdateCharacterDataOnGameConfig(FNetworkCharacterData CharacterData)
+    {
+        if (!CharacterData.IsValid()) return;
+        
+        IsPlayerDataSet = true;
+        FPlayerMatchConfig[] PlayerMatchConfigs = EHGameInstance.Instance.GameConfig.PlayerConfigs;
+        int PlayerIndex = CharacterData.PlayerId - 1;
+        if (PlayerIndex < PlayerMatchConfigs.Length)
+        {
+            PlayerMatchConfigs[PlayerIndex].PlayerId = CharacterData.PlayerId;
+            PlayerMatchConfigs[PlayerIndex].CharacterId = EHCharacterTable.GetCharacterIdByCharacterType(
+                (ECharacterType) CharacterData.CharacterId);
+            PlayerMatchConfigs[PlayerIndex].ColorPalette = CharacterData.CharacterColor;
+            EHControllerCollection ControllerCollection = EHGameInstance.Instance.ControllerCollection;
+            PlayerMatchConfigs[PlayerIndex].CharacterController = IsLocalPlayer
+                ? ControllerCollection.PlayerController
+                : ControllerCollection.DefaultController;
+            EHGameInstance.Instance.GameConfig.PlayerConfigs = PlayerMatchConfigs;
+
+            if (!IsLocalPlayer)
+            {
+                EHNetworkManager.Instance.SetPlayerDataReceived(CharacterData.PlayerId, true);
+            }
+        }
+    }
+}

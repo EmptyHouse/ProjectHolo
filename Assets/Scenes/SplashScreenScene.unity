@@ -279,6 +279,10 @@ PrefabInstance:
       propertyPath: WorldSettings.GameMode
       value: 
       objectReference: {fileID: 5790064288493710522, guid: a41e76672e36891429e7bf356222f109, type: 3}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: MobileControllerOverlay
+      value: 
+      objectReference: {fileID: 3300147346234792718, guid: 20a5d6e6ade8f6445aa05b901e164ca3, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -344,10 +344,6 @@ PrefabInstance:
       propertyPath: WorldSettings.GameMode
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
-      propertyPath: GameConfig.PlayerConfigs.Array.size
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,16 +1,47 @@
 using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo.UI;
+using Unity.Services.Lobbies.Models;
 using UnityEngine;
+
 
 public class EHNetworkMainMenu : EHBaseScene
 {
-    public SceneField LobbyScene;
-
+    private enum ENetworkState
+    {
+        
+    }
+    
+    [SerializeField] private SceneField LobbyScene;
+    
     protected override void Awake()
     {
         base.Awake();
         AssociatedHUD.GetComponent<Canvas>().worldCamera = Camera.main;
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        BeginLoginAuthentication();
+    }
+
+    private async void BeginLoginAuthentication()
+    {
+        if (EHAuthenticationService.IsSignedIn())
+        {
+            return;
+        }
+
+        EHNetworkMessage MessageScene = (EHNetworkMessage)AssociatedHUD.FindSceneByName("Notice");
+        MessageScene.ShowMessage("Signing In...");
+        await EHAuthenticationService.Login();
+        AssociatedHUD.PopScene(MessageScene);
+    }
+
+    private void Logout()
+    {
+        EHAuthenticationService.Logout();
     }
 
     public override void OnRebindButtonPressed(bool IsDown, int Index)
@@ -29,7 +60,16 @@ public class EHNetworkMainMenu : EHBaseScene
 
     public void OnQuickMatchButtonPressed()
     {
-        Debug.Log("match making pressed");
+        EHGameInstance.Instance.Player1InputDevice = AssociatedHUD.UIPlayerController.LastUsedDevice;
+        CreateOrJoinAMatch();
+    }
+
+    private void CreateOrJoinAMatch()
+    {
+        EHNetworkMessage MessageScene = (EHNetworkMessage)AssociatedHUD.FindSceneByName("Notice");
+        MessageScene.ShowMessage("Searching For Match...");
+        AssociatedHUD.PushScene(MessageScene);
+        EHNetworkManager.Instance.CreateOrJoinLobby();
     }
 
     public void OnChangeCharacterButtonPressed()
@@ -48,6 +88,7 @@ public class EHNetworkMainMenu : EHBaseScene
 
     private void ReturnToLobbyScreen()
     {
+        Logout();
         EHGameInstance.Instance.LoadLevel(LobbyScene);
     }
 

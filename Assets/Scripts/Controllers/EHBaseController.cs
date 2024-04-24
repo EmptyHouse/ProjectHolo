@@ -25,16 +25,18 @@ public class EHBaseController : MonoBehaviour, ITickable
     #endregion const values
 
     #region members
+    public const int OnlineInputButtonDelay = 5;
+    public const int DefaultInputButtonDelay = 3;
     // The number of frames between an input occuring and the event taking place. This will be used as local lag in game, but to help with networking as well
-    public const int InputButtonDelay = 3;
+    public static int InputButtonDelay = 3;
     // The character that our controller will possess
     public EHPlayableCharacter PossessedCharacter { get; set; }
     public EHPlayerState PlayerState { get; set; }
-    // The input history throuhout one round
+    // The input history throughout one round
     protected EButtonInput[] InputHistory = new EButtonInput[InputHistorySize];
-    protected int CurrentFrame { get { return EHGameInstance.Instance.GameState.CurrentFrame; } }
-    public EButtonInput CurrentInput { get { return InputHistory[EHMath.Mod(CurrentFrame, InputHistorySize)]; } }
-    public EButtonInput PreviousInput { get { return InputHistory[EHMath.Mod(CurrentFrame - 1, InputHistorySize)]; } }
+    protected int CurrentFrame => EHGameInstance.Instance.GameState.CurrentFrame;
+    public EButtonInput CurrentInput => InputHistory[EHMath.Mod(CurrentFrame, InputHistorySize)];
+    public EButtonInput PreviousInput => InputHistory[EHMath.Mod(CurrentFrame - 1, InputHistorySize)];
     public byte PlayerNum { get; set; }
     #endregion members
 
@@ -57,7 +59,7 @@ public class EHBaseController : MonoBehaviour, ITickable
         UpdateControllerState();
     }
 
-    MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
+    MonoBehaviour ITickable.BaseBehaviour => this;
     #endregion override methods
     /// <summary>
     /// Call this method when we want to update the input array with the current input at this frame.

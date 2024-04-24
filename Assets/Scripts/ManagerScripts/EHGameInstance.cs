@@ -39,6 +39,7 @@ public class EHGameInstance : MonoBehaviour
     }
 
     private EHLocalizedManager LocalizedManager;
+    [SerializeField] private EHMobileControllerOverlay MobileControllerOverlay;
 
     #region game instance events
     public UnityAction OnGameClosedEvent;
@@ -85,7 +86,7 @@ public class EHGameInstance : MonoBehaviour
     public InputDevice Player1InputDevice { get; set; }
     public InputDevice Player2InputDevice { get; set; }
 
-    public EHControlllerCollection ControllerCollection;
+    public EHControllerCollection ControllerCollection;
 
     [Header("Global Assets")] 
     public EHHitFX VisualFX;
@@ -110,13 +111,28 @@ public class EHGameInstance : MonoBehaviour
         InitializeManagers();
         DontDestroyOnLoad(this.gameObject);
         InitializeControllerOrder();
-        Cursor.visible = false;
+        if (!Application.isEditor)
+        {
+            Cursor.visible = false;
+        }
 
+        if (Application.isEditor || Application.platform == RuntimePlatform.Android)
+        {
+            Instantiate(MobileControllerOverlay);
+        }
     }
 
     private void Start()
     {
         GameUserSettings.LoadGameSettings();
+    }
+
+    private void OnDestroy()
+    {
+        if (this == instance)
+        {
+            NetworkCleanupOnDestroy();
+        }
     }
 
     private void InitializeControllerOrder()
@@ -323,6 +339,14 @@ public class EHGameInstance : MonoBehaviour
     {
         return GameConfig.GameModeType == GameModeType;
     }
+    
+    #region networking
+
+    private void NetworkCleanupOnDestroy()
+    {
+        EHMatchmakingService.LeaveLobby();
+    }
+    #endregion 
 }
 
 // The 

@@ -1,246 +1,90 @@
-using Photon.Bolt;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.Events;
-using EmptyHouseGames.ProjectHolo.Core;
-using UdpKit;
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Unity.Netcode;
+using Unity.Services.Lobbies;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
-namespace EmptyHouseGames.ProjectHolo.Network
-{
-    public enum EConnectionStatus
+public class EHNetworkManager : NetworkManager
+{ 
+    private bool PlayerDataSet;
+
+    public static EHNetworkManager Instance
     {
-        Syncing,
-        Synchoronized,
-        Running,
-        Disconnected,
+        get => instance;
+        private set => instance = value;
+    }
+    private static EHNetworkManager instance;
+
+    protected void Awake()
+    {
+        instance = this;
+        EHMatchmakingService.OnPlayerJoinedEvent += OnPlayerJoinedEvent;
     }
 
-    public class EHNetworkManager : GlobalEventListener
+    protected virtual void OnDestroy()
     {
-        public static EHNetworkManager Instance
+        EHMatchmakingService.OnPlayerJoinedEvent -= OnPlayerJoinedEvent;
+    }
+
+    public async void LeaveLobbyAndReturnToMenu()
+    {
+        EHMatchmakingService.LeaveLobby();
+    }
+
+    public async void CreateOrJoinLobby()
+    {
+        await EHMatchmakingService.CreateOrJoinLobby();
+        EHGameInstance.Instance.GameHUD.PopScene("Notice");
+        if (EHMatchmakingService.GetLobby() != null)
         {
-            get
-            {
-                if (!instance)
-                {
-                    instance = GameObject.FindObjectOfType<EHNetworkManager>();
-                }
-                return instance;
-            }
+            EHGameInstance.Instance.GameHUD.PushScene("MatchWait");
+        }
+    }
+
+    private void OnPlayerJoinedEvent(List<LobbyPlayerJoined> JoinedPlayers)
+    {
+        foreach (LobbyPlayerJoined Player in JoinedPlayers)
+        {
+            Debug.LogWarning(Player.Player.Id);
         }
 
-        #region member variables
-        public List<FNetworkInput> LastSentInputs = new List<FNetworkInput>();
-        #endregion member variables
+        if (EHMatchmakingService.GetLobby().Players.Count >= 2)
+        {
+            EHGameInstance.Instance.GameHUD.PopScene("MatchWait");
+            EHNetworkMessage Notice = (EHNetworkMessage)EHGameInstance.Instance.GameHUD.FindSceneByName("Notice");
+            Notice.ShowMessage("Player Found! Joining!");
+        }
+    }
 
-        #region manager events
-        public UnityAction<EConnectionStatus> OnConnectionUpdate;
-        #endregion manager events
-        private static EHNetworkManager instance;
-        private const string InputChannelName = "Input";
-        private const string InputAckChannelName = "InputAck";
-        private static UdpChannelName InputChannel;
-        private static UdpChannelName InputAckChannel;
-        public ushort LastVerifiedFrame;
+    public void SetPlayerDataReceived(byte PlayerId, bool IsSet)
+    {
+        if (IsSet)
+            BeginLoadMatch();
+    }
 
-        // Rollback members
-        private EHRollbackManager RollbackManager;
+    public void BeginLoadMatch()
+    {
+        if (!IsHost)
+        {
+            return;
+        }
         
-        // Network Manager State
-        private EConnectionStatus CurrentConnection;
-
-
-        private void Awake()
-        {
-            instance = this;
-            RollbackManager = new EHRollbackManager();
-            
-        }
-
-        private void Start()
-        {
-            SendSyncRequest();
-        }
-
-        private float TimeUntilNextRequest = 5;
-
-        private void Update()
-        {
-            if (CurrentConnection != EConnectionStatus.Running && (TimeUntilNextRequest -= Time.unscaledDeltaTime) < 0)
-            {
-                TimeUntilNextRequest = 5;
-                SendSyncRequest();
-            }
-        }
-
-        public override void BoltStartBegin()
-        {
-
-        }
-
-        public static void InitializeInputChannel()
-        {
-            InputChannel = BoltNetwork.CreateStreamChannel(InputChannelName, UdpChannelMode.Unreliable, 1);
-            InputAckChannel = BoltNetwork.CreateStreamChannel(InputAckChannelName, UdpChannelMode.Unreliable, 2);
-        }
-        #region event methods
-        public override void OnEvent(SyncEvent evnt)
-        {
-            if (!evnt.FromSelf)
-            {
-                if (CurrentConnection != EConnectionStatus.Running)
-                {
-                    SendSyncRequest();
-                }
-                CurrentConnection = EConnectionStatus.Running;
-                OnConnectionUpdate?.Invoke(CurrentConnection);
-            }
-        }
-
-        public override void OnEvent(SyncReply evnt)
-        {
-            base.OnEvent(evnt);
-        }
-
-        public override void StreamDataReceived(BoltConnection connection, UdpStreamData data)
-        {
-            if (data.Channel.Equals(InputChannel))
-            {
-                byte[] FrameBytes = new byte[2];
-                FrameBytes[0] = data.Data[0];
-                FrameBytes[1] = data.Data[1];
-                byte PlayerId = data.Data[2]; ;
-                byte[] Inputs = new byte[data.Data[3]];
-                ushort Frame = BitConverter.ToUInt16(FrameBytes, 0);
-                for (int i = 0; i < Inputs.Length; ++i)
-                {
-                    Inputs[Inputs.Length - i - 1] = data.Data[i + 4];
-                }
-                OnInputEvent(PlayerId, Inputs, Frame);
-                SendInputAck(FrameBytes);
-            }
-            else if (data.Channel.Equals(InputAckChannel))
-            {
-                OnInputAckEvent(data.Data);
-            }
-        }
-
-        private void OnInputEvent(byte PlayerId, byte[] Inputs, int Frame)
-        {
-            EHBaseController NetworkedController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerId);
-            if (RollbackManager.RequiresRollback(PlayerId, Frame, Inputs, out int RollbackFrame))
-            {
-                RollbackManager.RollbackInputs(PlayerId, Frame, RollbackFrame, Inputs);
-            }
-            else
-            {
-                RollbackManager.ClearSerializedStatesAtFrame(Frame);
-            }
-        }
-
-        private void OnInputAckEvent(byte[] FrameBytes)
-        {
-            ClearQueueAtFrame(BitConverter.ToUInt16(FrameBytes, 0));
-        }
-        #endregion event methods
-
-        #region send events
-        // Send the player input to other listening clients
-        public void SendPlayerInput(byte PlayerId, byte ButtonInput, ushort Frame)
-        {
-            LastSentInputs.Add(new FNetworkInput()
-            {
-                Frame = Frame,
-                Input = ButtonInput,
-            });
-            byte[] FrameBytes = BitConverter.GetBytes(Frame);
-            byte[] InputStream = new byte[4 + LastSentInputs.Count];
-            for (int i = 0; i < FrameBytes.Length; ++i)
-            {
-                InputStream[i] = FrameBytes[i];
-            }
-            InputStream[2] = PlayerId;
-            InputStream[3] = (byte)LastSentInputs.Count;
-            for (int i = LastSentInputs.Count - 1; i >= 0; --i)
-            {
-                InputStream[i + 4] = LastSentInputs[i].Input;
-            }
-            // May need to change this for spectators
-            if (BoltNetwork.IsClient)
-            {
-                BoltNetwork.Server.StreamBytes(InputChannel, InputStream);
-            }
-            else
-            {
-                foreach (BoltConnection connection in BoltNetwork.Clients)
-                {
-                    connection.StreamBytes(InputChannel, InputStream);
-                }
-            }
-            if (LastSentInputs.Count > 30)
-            {
-                CurrentConnection = EConnectionStatus.Disconnected;
-                OnConnectionUpdate.Invoke(CurrentConnection);
-            }
-        }
-
-        // Report that we have received an input to the player that sent it to us
-        public void SendInputAck(byte[] FrameBytes)
-        {
-            if (BoltNetwork.IsClient)
-            {
-
-                BoltNetwork.Server.StreamBytes(InputAckChannel, FrameBytes);
-            }
-            else
-            {
-                foreach (BoltConnection connection in BoltNetwork.Clients)
-                {
-                    connection.StreamBytes(InputAckChannel, FrameBytes);
-                }
-            }
-        }
-
-        // Send a sync request to other clients to gather the expected frame delay between messages
-        public void SendSyncRequest()
-        {
-            SyncEvent sync = SyncEvent.Create(GlobalTargets.Everyone);
-            sync.Send();
-        }
-        #endregion send events
-
-        // Clears the sent input queue at the frame specified
-        private void ClearQueueAtFrame(ushort Frame)
-        {
-            while (LastSentInputs.Count > 0 && LastSentInputs[LastSentInputs.Count - 1].Frame <= Frame)
-            {
-                LastSentInputs.RemoveAt(LastSentInputs.Count - 1);
-            }
-        }
+        SceneManager.LoadScene("BaseGameNetworked", LoadSceneMode.Single);
+        SceneManager.OnLoadEventCompleted += OnGameSceneLoaded;
     }
 
-    /// <summary>
-    /// Structure for our networked input. 
-    /// </summary>
-    public struct FNetworkInput
+    private void OnGameSceneLoaded(string Scenename, LoadSceneMode Loadscenemode, List<ulong> Clientscompleted, List<ulong> Clientstimedout)
     {
-        public byte PlayerId;
-        public ushort Frame;
-        public byte Input;
+        SceneManager.OnLoadEventCompleted -= OnGameSceneLoaded;
+        string BGSceneId = EHMatchmakingService.GetLobby().Data[EHNetworkContants.StageKey].Value;
+        EHWorldDataRow BGWorldData = EHGameInstance.Instance.DataTableManager.GetWorldDataById(BGSceneId);
+        SceneManager.LoadScene(BGWorldData.SceneToLoad, LoadSceneMode.Additive);
     }
+
     
-    /// <summary>
-    /// Structure for our sync request. Send a sync request with a random key then divide the send time with the current time to get the
-    /// expected frame delay
-    /// </summary>
-    public struct FSyncRequest
-    {
-        // Validate the sync request with a key
-        public int RandomSyncKey;
-        // Time in milliseconds that we sent our sync message
-        public int LastSendTimeMilliseconds;
-    }
-
+    
 }
-

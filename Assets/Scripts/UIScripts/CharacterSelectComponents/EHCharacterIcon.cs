@@ -28,8 +28,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
             Image_CharacterPortrait.color = new Color(.8f, .8f, .8f);
         }
 
-        protected void Start()
+        protected override void Start()
         {
+            base.Start();
             if (!string.IsNullOrEmpty(CharacterId))
             {
                 UpdateCharacterData(CharacterId);

@@ -23,6 +23,19 @@ public class EHCharacterTable : EHDataTable<EHCharacterData>
         }
         return null;
     }
+
+    public static string GetCharacterIdByCharacterType(ECharacterType CharacterType)
+    {
+        switch (CharacterType)
+        {
+            case ECharacterType.Gura: return "gura";
+            case ECharacterType.Ina: return "ina";
+            case ECharacterType.Kiara: return "kiara";
+            default:
+                Debug.LogWarning($"CharacterType Not Setup {CharacterType.ToString()}");
+                return null;
+        } 
+    }
 }
 
 [System.Serializable]

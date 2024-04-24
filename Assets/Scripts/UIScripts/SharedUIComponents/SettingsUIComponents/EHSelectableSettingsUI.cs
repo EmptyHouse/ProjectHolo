@@ -9,8 +9,9 @@ public abstract class EHSelectableSettingsUI : EHSelectableUI
     [SerializeField]
     private TMP_Text TitleText;
     
-    protected virtual void Start()
+    protected override void Start()
     {
+        base.Start();
         InitializeSettingsValue();
     }
 

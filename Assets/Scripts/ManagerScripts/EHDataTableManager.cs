@@ -43,17 +43,7 @@ public class EHDataTableManager : EHBaseGameManager
 
     public EHCharacterData GetCharacterDataByCharacterType(ECharacterType CharacterType)
     {
-        string CharacterId = null;
-        switch (CharacterType)
-        {
-            case ECharacterType.Gura: CharacterId = "gura";
-                break;
-            case ECharacterType.Ina: CharacterId = "ina";
-                break;
-            default:
-                return null;
-        }
-
+        string CharacterId = EHCharacterTable.GetCharacterIdByCharacterType(CharacterType);
         return GetCharacterDataById(CharacterId);
     }
 

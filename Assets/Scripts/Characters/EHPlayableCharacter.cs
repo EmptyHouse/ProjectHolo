@@ -9,10 +9,11 @@ public struct FCharacterStatData
     public int Value;
 }
 
-public enum ECharacterType
+public enum ECharacterType : byte
 {
     Gura = 0,
     Ina = 1,
+    Kiara = 2,
 }
 
 public class EHPlayableCharacter : EHActor, ITickable

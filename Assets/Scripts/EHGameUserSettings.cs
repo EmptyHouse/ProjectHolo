@@ -27,7 +27,24 @@ public struct FOnlineData
 {
     public ECharacterType CharacterId;
     public int CharacterColor;
+    public int GamesPlayed;
+    public int GamesWon;
     public string PlayerName;
+}
+
+[Serializable]
+public struct FPlayData
+{
+    public string CharacterId;
+    public int GamesPlayed;
+    public int GamesWon;
+}
+
+[Serializable]
+public struct FGamePlayData
+{
+    public int LocalGamesPlayed;
+    public List<FPlayData> GamesPlayed;
 }
 
 [Serializable]
@@ -604,5 +621,14 @@ public class EHGameUserSettings : ScriptableObject
         FOnlineData OnlineData = CurrentSettings.OnlineData;
         OnlineData.CharacterColor = ColorIndex;
         CurrentSettings.OnlineData = OnlineData;
+    }
+
+    public void IncrementOnlineGamesPlayed(bool DidWin)
+    {
+        FOnlineData OnlineData = CurrentSettings.OnlineData;
+        OnlineData.GamesPlayed++;
+        OnlineData.GamesWon = DidWin ? OnlineData.GamesWon : OnlineData.GamesWon + 1;
+        CurrentSettings.OnlineData = OnlineData;
+        SaveGameSettings();
     }
 }
