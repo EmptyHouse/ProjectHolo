@@ -43,6 +43,7 @@ public class EHGameInstance : MonoBehaviour
 
     #region game instance events
     public UnityAction OnGameClosedEvent;
+    public UnityAction OnWorldInitializedEvent;
     [SerializeField]
     private FWorldSettings WorldSettings;
     #endregion game instance events
@@ -115,12 +116,8 @@ public class EHGameInstance : MonoBehaviour
         {
             Cursor.visible = false;
         }
-
-        if (Application.platform == RuntimePlatform.Android)
-        {
-            if (MobileControllerOverlay)
-                Instantiate(MobileControllerOverlay);
-        }
+        if (MobileControllerOverlay)
+            Instantiate(MobileControllerOverlay);
     }
 
     private void Start()
@@ -218,6 +215,8 @@ public class EHGameInstance : MonoBehaviour
         GameHUD?.InitializeGameHUD(GameConfig);
         HitboxManager.Initialize();
         PhysicsManager.Initialize();
+        
+        OnWorldInitializedEvent?.Invoke();
     }
 
     // Load a new world

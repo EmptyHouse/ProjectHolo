@@ -18,11 +18,14 @@ public class EHPauseScreen : EHBaseScene
     private int CachedPlayerNum;
 
     private bool CantUnpause = false;
+    private EHUIOverlay Overlay;
 
     protected override void Awake()
     {
         base.Awake();
         gameObject.SetActive(false);
+        Overlay = GetComponentInParent<EHUIOverlay>();
+
     }
 
     public override void OnShowScene()
@@ -32,6 +35,7 @@ public class EHPauseScreen : EHBaseScene
         StartCoroutine(WaitToUnpauseAfterOneFrame());
         List<InputDevice> Inputs = new List<InputDevice>();
         AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
+        Overlay.SetUnderlayImageVisible(true);
     }
 
     public void AssignPlayerControllerFromPlayerNum(int PlayerNum)
@@ -61,6 +65,7 @@ public class EHPauseScreen : EHBaseScene
         
         AssociatedHUD.UIPlayerController.UninitializePlayerInput();
         AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
+        Overlay.SetUnderlayImageVisible(false);
     }
 
     public void OnResumePressed()

@@ -23,6 +23,7 @@ public class EHUIOverlay : MonoBehaviour
     [SerializeField] private Animator anim;
     [SerializeField] private EHMatchIntroCharFrame[] CharFrames;
     [SerializeField] private EHLocalizedTextComponent WinnerText;
+    [SerializeField] private Image UnderlayImage;
 
     private FText winnerText = "Gam_Win";
     private FText drawText = "Gam_Draw";
@@ -41,22 +42,25 @@ public class EHUIOverlay : MonoBehaviour
     {
         float Scale = 16f / 9f;
         float ScreenRatio = (float)Screen.width / Screen.height;
-        EHDebugUI.Instance.PrintMessage($"Started Overlay", 60);
 
-        if (Application.platform == RuntimePlatform.Android && BorderMask)
+        if (BorderMask)
         {
             Rect Rect = BorderMask.rect;
-            EHDebugUI.Instance.PrintMessage($"ScreenRatio: {ScreenRatio} Rect.Width", 60);
             if (ScreenRatio > Scale)
             {
-                
-                BorderMask.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, Rect.width * ScreenRatio / Scale);
+                float ScaledWidth = Rect.width * ScreenRatio / Scale;
+                BorderMask.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, ScaledWidth);
             }
             else
             {
                 BorderMask.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Rect.height * Scale / ScreenRatio);
             }
         }
+    }
+
+    public void SetUnderlayImageVisible(bool Visible)
+    {
+        UnderlayImage.gameObject.SetActive(Visible);
     }
 
     public void InitializeGameConfig(EHMatchConfig Config)

@@ -29,15 +29,23 @@ public class EHCommandScene : EHBaseScene
     private int CurrentIndex = -1;
     private int CachedInputDirection;
     private FText titleText = "Com_Tit";
+    protected override void Start()
+    {
+        base.Start();
+        CommandScroll.content.anchoredPosition = Vector2.zero;
+    }
+
     private void Update()
     {
-        CommandScroll.content.position += Vector3.down * (CachedInputDirection * CommandScroll.scrollSensitivity * EHTime.DeltaTime);
+        if (CachedInputDirection == 0) return;
+        
+        CommandScroll.content.anchoredPosition += Vector2.down * (CachedInputDirection * CommandScroll.scrollSensitivity * EHTime.DeltaTime);
     }
 
     public override void OnShowScene()
     {
         base.OnShowScene();
-        CommandScroll.content.position = Vector2.zero;
+        CommandScroll.content.anchoredPosition = Vector2.zero;
         AssociatedHUD.UIPlayerController.OnDirectionalEvent += OnDirectionalEvent;
     }
 

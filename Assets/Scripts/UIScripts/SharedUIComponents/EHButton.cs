@@ -58,7 +58,7 @@ public class EHButton : EHSelectableUI
     {
         if (UI_ButtonImage)
         {
-            UI_ButtonImage.color = SelectedColor;
+            StartCoroutine(EnableHighLightAfterOneFrame());
         }
 
         if (UI_ButtonFrame && SelectedFrame)
@@ -106,5 +106,11 @@ public class EHButton : EHSelectableUI
         {
             UI_ButtonImage.color = IsDisabled ? DisabledColor : DefaultColor;
         }
+    }
+
+    private IEnumerator EnableHighLightAfterOneFrame()
+    {
+        yield return null;
+        UI_ButtonImage.color = SelectedColor;
     }
 }

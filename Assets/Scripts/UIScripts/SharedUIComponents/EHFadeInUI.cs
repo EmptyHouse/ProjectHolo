@@ -11,6 +11,9 @@ public class EHFadeInUI : MonoBehaviour
         Fade_In,
         Fade_Out,
     }
+
+    [SerializeField] private bool DestroyOnFadeComplete;
+    [SerializeField] private float DelayBeforeBeginFade;
     [SerializeField] 
     private Image FadeoutImage;
 
@@ -47,6 +50,10 @@ public class EHFadeInUI : MonoBehaviour
 
     private IEnumerator FadeoutCoroutine(float TimeToComplete, bool IsFadingOut)
     {
+        if (DelayBeforeBeginFade > 0)
+        {
+            yield return new WaitForSeconds(DelayBeforeBeginFade);
+        }
         IsFading = false; // do this to cancel other fading processes
         FadeoutImage.color = new Color(0, 0, 0, IsFadingOut ? 1 : 0);
         yield return null;
@@ -64,5 +71,9 @@ public class EHFadeInUI : MonoBehaviour
         }
 
         FadeoutImage.color = new Color(0, 0, 0, GoalAlpha);
+        if (DestroyOnFadeComplete)
+        {
+            Destroy(this.gameObject);
+        }
     }
 }
