@@ -1155,6 +1155,22 @@ PrefabInstance:
       propertyPath: SettingType
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: ExcludePlatform.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: ExcludePlatform.Array.data[0]
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: ExcludePlatform.Array.data[1]
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: ExcludePlatform.Array.data[2]
+      value: 17
+      objectReference: {fileID: 0}
     - target: {fileID: 8601940411833304774, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_Color.a
       value: 1
@@ -1738,6 +1754,22 @@ PrefabInstance:
       propertyPath: SettingKey
       value: IsFullScreen
       objectReference: {fileID: 0}
+    - target: {fileID: 6395765165865063698, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
+      propertyPath: ExcludePlatform.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6395765165865063698, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
+      propertyPath: ExcludePlatform.Array.data[0]
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6395765165865063698, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
+      propertyPath: ExcludePlatform.Array.data[1]
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6395765165865063698, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
+      propertyPath: ExcludePlatform.Array.data[2]
+      value: 17
+      objectReference: {fileID: 0}
     - target: {fileID: 7032935440280382081, guid: bfea835636ac1a44abb1a68a3f1ec5c6, type: 3}
       propertyPath: m_Name
       value: FullScreenButton
@@ -2034,6 +2066,22 @@ PrefabInstance:
     - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: IsDisabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: ExcludePlatform.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: ExcludePlatform.Array.data[0]
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: ExcludePlatform.Array.data[1]
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268783390267234997, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
+      propertyPath: ExcludePlatform.Array.data[2]
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 8601940411833304774, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_Color.a

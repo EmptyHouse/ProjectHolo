@@ -23,7 +23,7 @@ public class EHControllerSelectMenu : EHBaseScene
     [SerializeField] 
     private SceneField CharacterSelectSceneToLoad;
     [SerializeField] 
-    private FadeInUI fadeInUI;
+    private EHFadeInUI fadeInUI;
     private List<EHControllerIcon> AllControllerIcons = new List<EHControllerIcon>();
     
     private List<EHInputDeviceInfo> AllAvailableControllers;

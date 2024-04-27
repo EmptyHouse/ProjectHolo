@@ -8,10 +8,10 @@ using UnityEngine.UI;
 public class EHUIOverlay : MonoBehaviour
 {
     [Header("UI Members")] 
-    [SerializeField]
-    private TMP_Text RoundCountText;
-    [SerializeField]
-    private FadeInUI FadeUI;
+    [SerializeField] private TMP_Text RoundCountText;
+    [SerializeField] private EHFadeInUI FadeUI;
+
+    [SerializeField] private RectTransform BorderMask; 
     
     
     private readonly int Anim_MatchStart = Animator.StringToHash("GameIntro_Overlay");
@@ -21,13 +21,43 @@ public class EHUIOverlay : MonoBehaviour
     private readonly int Anim_EndMatch = Animator.StringToHash("EndMatch_Overlay");
     
     [SerializeField] private Animator anim;
-    [SerializeField]
-    private EHMatchIntroCharFrame[] CharFrames;
-    [SerializeField]
-    private EHLocalizedTextComponent WinnerText;
+    [SerializeField] private EHMatchIntroCharFrame[] CharFrames;
+    [SerializeField] private EHLocalizedTextComponent WinnerText;
 
     private FText winnerText = "Gam_Win";
     private FText drawText = "Gam_Draw";
+
+    private void Awake()
+    {
+        float Scale = 16f / 9f;
+        float ScreenRatio = (float)Screen.width / Screen.height;
+        if (ScreenRatio > Scale)
+        {
+            GetComponent<CanvasScaler>().matchWidthOrHeight = 1;
+        }
+    }
+
+    private void Start()
+    {
+        float Scale = 16f / 9f;
+        float ScreenRatio = (float)Screen.width / Screen.height;
+        EHDebugUI.Instance.PrintMessage($"Started Overlay", 60);
+
+        if (Application.platform == RuntimePlatform.Android && BorderMask)
+        {
+            Rect Rect = BorderMask.rect;
+            EHDebugUI.Instance.PrintMessage($"ScreenRatio: {ScreenRatio} Rect.Width", 60);
+            if (ScreenRatio > Scale)
+            {
+                
+                BorderMask.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, Rect.width * ScreenRatio / Scale);
+            }
+            else
+            {
+                BorderMask.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Rect.height * Scale / ScreenRatio);
+            }
+        }
+    }
 
     public void InitializeGameConfig(EHMatchConfig Config)
     {
@@ -78,4 +108,6 @@ public class EHUIOverlay : MonoBehaviour
             WinnerText.SetTextWithParams(winnerText, $"P{Winner + 1}");
         }
     }
+
+    public EHFadeInUI GetFadeInUI() => FadeUI;
 }

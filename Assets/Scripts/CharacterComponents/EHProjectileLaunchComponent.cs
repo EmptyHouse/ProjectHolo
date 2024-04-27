@@ -48,7 +48,6 @@ public class EHProjectileLaunchComponent : EHActorComponent
                     SpawnPosition.X = Mathf.Max(MinX, Mathf.Min(MaxX, SpawnPosition.X));
                 }
                 EHBaseProjectile projectile = AssociatedActor.SpawnActor(ValidProjectilePrefabs[ProjectileIndex], SpawnPosition);
-                projectile.SetOwner(AssociatedActor);
                 projectile.OnLaunchProjectile(LaunchDirection);
             }
         }

@@ -12,7 +12,7 @@ public class EHStageSelectScene : EHBaseScene
     private EHLocalizedTextComponent StageNameText;
 
     [SerializeField] 
-    private FadeInUI FadeInUI;
+    private EHFadeInUI FadeInUI;
 
     private bool IsTransitioning;
 

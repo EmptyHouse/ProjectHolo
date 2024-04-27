@@ -101,16 +101,18 @@ public class EHNetworkedPlayer : NetworkBehaviour
     [Rpc(SendTo.NotOwner, Delivery = RpcDelivery.Unreliable)]
     public void SyncPlayerInputsRPC(FPlayerSerializedInputData InputData)
     {
+        EHNetworkedGameMode_DelayBased GameMode = (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
+        // Remember to REPLACE THIS
+        int ControllerOffset = 0;//GameMode.RoundEndFrame;
         LastSyncedFrame = InputData.LastInputFrame;
         EHBaseController NetworkedController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerData.Value.PlayerId - 1);
         byte[] Inputs = InputData.Inputs;
-        int StartFrame = InputData.LastInputFrame - Inputs.Length + 1;
+        int StartFrame = InputData.LastInputFrame - ControllerOffset - Inputs.Length + 1;
         for (int i = 0; i < Inputs.Length; ++i)
         {
             NetworkedController.AssignTrueButtonInputAtFrame(StartFrame + i, (EHBaseController.EButtonInput)Inputs[i]);
         }
 
-        EHNetworkedGameMode_DelayBased GameMode = (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
         SyncPlayerInputAckRPC(InputData.LastInputFrame);
     }
 
@@ -160,5 +162,36 @@ public class EHNetworkedPlayer : NetworkBehaviour
                 EHNetworkManager.Instance.SetPlayerDataReceived(CharacterData.PlayerId, true);
             }
         }
+    }
+
+    private float TimeOfSendPing;
+
+    public void SendPingRequestToOpponent()
+    {
+        TimeOfSendPing = Time.time;
+        SendRequestPlayerPingRPC();
+    }
+
+
+    [Rpc(SendTo.Owner, Delivery = RpcDelivery.Reliable)]
+    private void SendRequestPlayerPingRPC()
+    {
+        SendReceivePingRequestToServerRPC();
+    }
+
+    [Rpc(SendTo.Server, Delivery = RpcDelivery.Reliable)]
+    private void SendReceivePingRequestToServerRPC()
+    {
+        float Ping = Time.time - TimeOfSendPing;
+        EHNetworkedGameMode_DelayBased NetworkedGameMode = (EHNetworkedGameMode_DelayBased)EHGameInstance.Instance.GameMode;
+        //NetworkedGameMode.StartMatch(Ping/2f);
+        StartMatchRPC();
+    }
+
+    [Rpc(SendTo.Owner, Delivery = RpcDelivery.Reliable)]
+    public void StartMatchRPC()
+    {
+        EHNetworkedGameMode_DelayBased NetworkedGameMode = (EHNetworkedGameMode_DelayBased)EHGameInstance.Instance.GameMode;
+        //NetworkedGameMode.StartMatch(0);
     }
 }

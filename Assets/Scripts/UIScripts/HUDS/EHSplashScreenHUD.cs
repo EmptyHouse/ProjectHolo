@@ -11,7 +11,7 @@ public class EHSplashScreenHUD : EHBaseHUD
     
     [SerializeField] 
     private SceneField MainMenuScene;
-    private FadeInUI FadeIn;
+    private EHFadeInUI FadeIn;
     private bool IsTransitioning;
 
     protected override void Awake()
@@ -19,7 +19,7 @@ public class EHSplashScreenHUD : EHBaseHUD
         base.Awake();
         OnSubmitButtonDel += BeginLoadMainMenu;
         OnConfirmButtonDel += BeginLoadMainMenu;
-        FadeIn = GetComponentInChildren<FadeInUI>();
+        FadeIn = GetComponentInChildren<EHFadeInUI>();
         InputSystem.onDeviceChange += OnPlayerInputDeviceAdded;
     }
 

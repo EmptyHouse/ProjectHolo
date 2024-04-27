@@ -61,6 +61,7 @@ public class EHNetworkMainMenu : EHBaseScene
     public void OnQuickMatchButtonPressed()
     {
         EHGameInstance.Instance.Player1InputDevice = AssociatedHUD.UIPlayerController.LastUsedDevice;
+        EHGameInstance.Instance.Player2InputDevice = AssociatedHUD.UIPlayerController.LastUsedDevice;
         CreateOrJoinAMatch();
     }
 

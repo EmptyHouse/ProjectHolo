@@ -6,13 +6,32 @@ using UnityEngine;
 
 public abstract class EHSelectableSettingsUI : EHSelectableUI
 {
-    [SerializeField]
-    private TMP_Text TitleText;
-    
-    protected override void Start()
+    [SerializeField] private TMP_Text TitleText;
+    [SerializeField] private List<RuntimePlatform> ExcludePlatform;
+
+    protected virtual void Awake()
     {
+        if (DisableOnPlatform())
+        {
+            gameObject.SetActive(false);
+            IsDisabled = true;
+        }
+    }
+
+    protected override void Start()
+    { 
         base.Start();
         InitializeSettingsValue();
+    }
+
+    private bool DisableOnPlatform()
+    {
+        foreach (RuntimePlatform runtimePlatform in ExcludePlatform)
+        {
+            if (Application.platform == runtimePlatform) return true;
+        }
+
+        return false;
     }
 
     public abstract void SaveValue();

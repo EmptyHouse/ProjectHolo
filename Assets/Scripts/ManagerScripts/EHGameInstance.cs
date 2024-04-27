@@ -116,9 +116,10 @@ public class EHGameInstance : MonoBehaviour
             Cursor.visible = false;
         }
 
-        if (Application.isEditor || Application.platform == RuntimePlatform.Android)
+        if (Application.platform == RuntimePlatform.Android)
         {
-            Instantiate(MobileControllerOverlay);
+            if (MobileControllerOverlay)
+                Instantiate(MobileControllerOverlay);
         }
     }
 

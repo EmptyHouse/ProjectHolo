@@ -38,6 +38,12 @@ public class EHInaPortal : EHBaseProjectile, ITickable
         CachedAttackComponent.SetDefaultHitData(IdleHitData);
         ActorStateMachine.ResetTrigger(Anim_DestroyPortal);
         ActorStateMachine.ResetTrigger(Anim_ExplodePortal);
+        if (GetOwner() is EHNinomaeIna Ina)
+        {
+            OwningIna = Ina;
+            OwningIna.AddPortal(this);
+            OwningIna.CharacterDamageComponent.OnCharacterWasHit += OnInaWasHitEvent;
+        }
     }
 
     public override void OnDespawned()
@@ -51,12 +57,6 @@ public class EHInaPortal : EHBaseProjectile, ITickable
     public override void SetOwner(EHActor OwningActor)
     {
         base.SetOwner(OwningActor);
-        if (OwningActor is EHNinomaeIna Ina)
-        {
-            OwningIna = Ina;
-            OwningIna.AddPortal(this);
-            OwningIna.CharacterDamageComponent.OnCharacterWasHit += OnInaWasHitEvent;
-        }
     }
 
     public void BeginDestroyPortal()

@@ -66,18 +66,19 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         // }
     }
 
-    public override void OnDespawned()
-    {
-        base.OnDespawned();
-        OwningGuraCharacter.GuraTrident = null;
-        OwningGuraCharacter = null;
-    }
-
     public override void SetOwner(EHActor OwningActor)
     {
         base.SetOwner(OwningActor);
+        if (OwningGuraCharacter)
+        {
+            OwningGuraCharacter.GuraTrident = this;
+            if (OwningActor)
+            {
+                OwningGuraCharacter.GuraTrident = null;
+                OwningGuraCharacter = null;
+            }
+        }
         OwningGuraCharacter = (EHGawrGura) OwningActor;
-        OwningGuraCharacter.GuraTrident = this;
     }
 
     public override void OnLaunchProjectile(FVector2 LaunchDirection)

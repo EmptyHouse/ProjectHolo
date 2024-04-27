@@ -7,6 +7,10 @@ public class EHAspectRatioAdjuster : MonoBehaviour
 {
     private void Start()
     {
+        if (Application.platform == RuntimePlatform.Android)
+        {
+            return;
+        }
         AdjustAspectRatio();
     }
 

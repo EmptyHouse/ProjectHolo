@@ -61,6 +61,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
 
     public virtual FText[] GetAllAvailableOptions()
     {
+        if (IsDisabled) return new FText[0];
         EHGameUserSettings UserSettings = EHGameInstance.Instance.GetGameUserSettings();
         switch (SettingType)
         {
@@ -89,6 +90,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
 
     public virtual int GetSelectedOption()
     {
+        if (IsDisabled) return 0;
         EHGameUserSettings UserSettings = EHGameInstance.Instance.GetGameUserSettings();
         switch (SettingType)
         {
@@ -124,6 +126,7 @@ public class EHSettingsOption : EHSelectableSettingsUI
     
     public override void SaveValue()
     {
+        if (IsDisabled) return;
         EHGameUserSettings UserSettings = EHGameInstance.Instance.GetGameUserSettings();
         switch (SettingType)
         {
@@ -171,6 +174,8 @@ public class EHSettingsOption : EHSelectableSettingsUI
 
     private void UpdateValue()
     {
+        if (IsDisabled) return;
+        
         if (Options.Length == 0) return;
         OptionText.SetText(Options[CurrentIndex]);
         OnSelectionChanged?.Invoke();

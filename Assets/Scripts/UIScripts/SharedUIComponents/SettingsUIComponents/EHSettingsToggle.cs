@@ -27,8 +27,9 @@ public class EHSettingsToggle : EHSelectableSettingsUI
     
     public bool CachedValue { get; private set; }
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         Button.OnButtonPressedEvent.AddListener(OnButtonPressed);
     }
 

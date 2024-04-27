@@ -316,6 +316,8 @@ public class EHGameUserSettings : ScriptableObject
 
     public void SetActiveDisplay(int ActiveDisplay)
     {
+        if (Application.platform == RuntimePlatform.Android) return;
+        
         if (!CurrentSettings.IsFullScreen) return;
         if (ActiveDisplay >= Display.displays.Length || ActiveDisplay < 0)
         {

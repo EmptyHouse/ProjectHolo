@@ -1892,6 +1892,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 171304910062899528}
     m_Modifications:
+    - target: {fileID: 87802749349881860, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5548795820239543368, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
       propertyPath: m_Name
       value: OverlayUI
@@ -1987,6 +1991,10 @@ PrefabInstance:
     - target: {fileID: 7637445081076891429, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
       propertyPath: isPopupScene
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7684692754082401585, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 271310
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

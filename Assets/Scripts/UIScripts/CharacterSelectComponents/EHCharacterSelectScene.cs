@@ -51,7 +51,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private List<EHCharacterSelectInfo> CharacterInfoList = new List<EHCharacterSelectInfo>();
 
         [SerializeField]
-        private FadeInUI FadeInUI;
+        private EHFadeInUI FadeInUI;
         private ECharacterSelectState CurrentState;
         private int PlayerCount = 0;
         private InputDevice PrimaryPlayerInput;
