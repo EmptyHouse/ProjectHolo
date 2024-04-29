@@ -39,14 +39,15 @@ public class EHCommandScene : EHBaseScene
     {
         if (CachedInputDirection == 0) return;
         
-        CommandScroll.content.anchoredPosition += Vector2.down * (CachedInputDirection * CommandScroll.scrollSensitivity * EHTime.DeltaTime);
+        CommandScroll.content.anchoredPosition = new Vector2(0,  CommandScroll.content.anchoredPosition.y - 
+                                                                 (CachedInputDirection * CommandScroll.scrollSensitivity * Time.deltaTime));
     }
 
     public override void OnShowScene()
     {
         base.OnShowScene();
-        CommandScroll.content.anchoredPosition = Vector2.zero;
         AssociatedHUD.UIPlayerController.OnDirectionalEvent += OnDirectionalEvent;
+        StartCoroutine(ShowAfterOneFrame());
     }
 
     public override void OnHideScene()
@@ -140,5 +141,6 @@ public class EHCommandScene : EHBaseScene
     private IEnumerator ShowAfterOneFrame()
     {
         yield return null;
+        CommandScroll.content.anchoredPosition = Vector2.zero;
     }
 }

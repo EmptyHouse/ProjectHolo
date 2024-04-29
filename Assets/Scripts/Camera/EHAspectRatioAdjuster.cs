@@ -11,7 +11,7 @@ public class EHAspectRatioAdjuster : MonoBehaviour
         {
             return;
         }
-        AdjustAspectRatio();
+        //AdjustAspectRatio();
     }
 
     private void AdjustAspectRatio()

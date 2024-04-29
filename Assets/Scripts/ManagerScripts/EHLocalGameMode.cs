@@ -53,6 +53,14 @@ public class EHLocalGameMode : EHBaseGameMode
     private List<ITickable> PendingTickableActorList = new List<ITickable>();
     private List<ITickable> PendingRemoveTickableActorList = new List<ITickable>();
     #endregion game managers
+    
+    private void Update()
+    {
+        if (Keyboard.current.bKey.wasPressedThisFrame)
+        {
+            GameState.GetPlayerControllerByIndex(0).DebugPrintInputs();
+        }
+    }
 
     #region monobehaviour methods
     protected override void FixedUpdate()
@@ -143,6 +151,11 @@ public class EHLocalGameMode : EHBaseGameMode
         EHBaseController.InputButtonDelay = EHBaseController.DefaultInputButtonDelay;
     }
 
+    protected virtual void UpdateControllerInputs()
+    {
+        UpdateControllerInputs_Internal();
+    }
+
     // private void LateUpdate()
     // {
     //     if (Keyboard.current.rKey.wasPressedThisFrame)
@@ -175,7 +188,7 @@ public class EHLocalGameMode : EHBaseGameMode
         EHGameInstance.Instance.GameHUD.TickHUD();
     }
 
-    private void UpdateControllerInputs()
+    protected void UpdateControllerInputs_Internal()
     {
         foreach (EHBaseController Controller in GameState.PlayerControllers)
         {
@@ -193,6 +206,7 @@ public class EHLocalGameMode : EHBaseGameMode
         {
             TickableActorList.Add(Tickable);
         }
+        
         PendingTickableActorList.Clear();
     }
 
@@ -350,7 +364,7 @@ public class EHLocalGameMode : EHBaseGameMode
     }
     #endregion debug methods
 
-    private void OnMatchStateChanged(EHGameState.EMatchState MatchState)
+    private void OnMatchStateChanged(EHGameState.EMatchState MatchState, EHGameState.EMatchState OldState)
     {
         FramesPassed = 0;
         switch (MatchState)

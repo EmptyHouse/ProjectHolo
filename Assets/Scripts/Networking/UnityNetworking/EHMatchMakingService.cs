@@ -189,6 +189,7 @@ public static class EHMatchmakingService
                 if (CurrentLobby.HostId == EHAuthenticationService.PlayerId)
                 {
                     await Lobbies.Instance.DeleteLobbyAsync(CurrentLobby.Id);
+                    NetworkManager.Singleton.Shutdown();
                 }
                 else
                 {

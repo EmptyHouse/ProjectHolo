@@ -69,7 +69,6 @@ public class EHNetworkMainMenu : EHBaseScene
     {
         EHNetworkMessage MessageScene = (EHNetworkMessage)AssociatedHUD.FindSceneByName("Notice");
         MessageScene.ShowMessage("Searching For Match...");
-        AssociatedHUD.PushScene(MessageScene);
         EHNetworkManager.Instance.CreateOrJoinLobby();
     }
 

@@ -28,7 +28,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
             UIOverlay.transform.SetParent(null);
             UIOverlay.InitializeGameConfig(gameConfig);
-            OnMatchStateChanged(EHGameInstance.Instance.GameState.CurrentMatchState);
+            EHGameState.EMatchState CurrentState = EHGameInstance.Instance.GameState.CurrentMatchState;
+            OnMatchStateChanged(CurrentState, CurrentState);
             EHGameInstance.Instance.GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
         }
 
@@ -48,7 +49,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             TimerText.text = (SecondsRemaining < ushort.MaxValue / 60) ? SecondsRemaining.ToString("00") : "∞";
         }
 
-        private void OnMatchStateChanged(EHGameState.EMatchState MatchState)
+        private void OnMatchStateChanged(EHGameState.EMatchState MatchState, EHGameState.EMatchState OldState)
         {
             UIOverlay.OnMatchStateChanged(MatchState);
         }

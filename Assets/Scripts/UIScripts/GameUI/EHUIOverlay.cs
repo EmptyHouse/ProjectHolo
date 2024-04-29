@@ -38,26 +38,6 @@ public class EHUIOverlay : MonoBehaviour
         }
     }
 
-    private void Start()
-    {
-        float Scale = 16f / 9f;
-        float ScreenRatio = (float)Screen.width / Screen.height;
-
-        if (BorderMask)
-        {
-            Rect Rect = BorderMask.rect;
-            if (ScreenRatio > Scale)
-            {
-                float ScaledWidth = Rect.width * ScreenRatio / Scale;
-                BorderMask.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, ScaledWidth);
-            }
-            else
-            {
-                BorderMask.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Rect.height * Scale / ScreenRatio);
-            }
-        }
-    }
-
     public void SetUnderlayImageVisible(bool Visible)
     {
         UnderlayImage.gameObject.SetActive(Visible);

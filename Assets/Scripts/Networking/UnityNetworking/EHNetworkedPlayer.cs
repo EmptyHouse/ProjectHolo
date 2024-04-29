@@ -35,10 +35,11 @@ public struct FNetworkCharacterData : INetworkSerializable
 
 public class EHNetworkedPlayer : NetworkBehaviour
 {
+    public const int MaxAckDelay = 30;
     private bool IsPlayerDataSet;
     public NetworkVariable<FNetworkCharacterData> PlayerData = new NetworkVariable<FNetworkCharacterData>(writePerm: NetworkVariableWritePermission.Owner);
-    public int LastSyncedFrame;
-    public int LastAckedFrame = -1;
+    public int LastSyncedFrame { get; private set; } = -1;
+    public int LastAckedFrame { get; private set; }= -1;
     private byte[] CachedInputs;
 
     public override void OnNetworkSpawn()
@@ -71,9 +72,9 @@ public class EHNetworkedPlayer : NetworkBehaviour
     {
         if (IsOwner)
         {
-            LastSyncedFrame = 0;
+            LastSyncedFrame = -1;
             LastAckedFrame = -1;
-            CachedInputs = new byte[50];
+            CachedInputs = new byte[MaxAckDelay];
         }
     }
 
@@ -102,24 +103,28 @@ public class EHNetworkedPlayer : NetworkBehaviour
     public void SyncPlayerInputsRPC(FPlayerSerializedInputData InputData)
     {
         EHNetworkedGameMode_DelayBased GameMode = (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
-        // Remember to REPLACE THIS
-        int ControllerOffset = 0;//GameMode.RoundEndFrame;
+        int ControllerOffset = GameMode.RoundFrameOffset;
         LastSyncedFrame = InputData.LastInputFrame;
+        
         EHBaseController NetworkedController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerData.Value.PlayerId - 1);
         byte[] Inputs = InputData.Inputs;
         int StartFrame = InputData.LastInputFrame - ControllerOffset - Inputs.Length + 1;
+        Debug.Log($"Controller Offset: {ControllerOffset} LS: {LastSyncedFrame} SF: {StartFrame} Len: {Inputs.Length}");
         for (int i = 0; i < Inputs.Length; ++i)
         {
-            NetworkedController.AssignTrueButtonInputAtFrame(StartFrame + i, (EHBaseController.EButtonInput)Inputs[i]);
+            int FrameOverride = StartFrame + i;
+            if (FrameOverride >= 0)
+            {
+                NetworkedController.AssignTrueButtonInputAtFrame(FrameOverride, (EHBaseController.EButtonInput)Inputs[i]);
+            }
         }
-
         SyncPlayerInputAckRPC(InputData.LastInputFrame);
     }
 
     [Rpc(SendTo.Owner, Delivery = RpcDelivery.Unreliable)]
     public void SyncPlayerInputAckRPC(ushort LastReceivedFrame)
     {
-        if (LastAckedFrame > LastSyncedFrame)
+        if (LastReceivedFrame > LastSyncedFrame)
         {
             Debug.LogError("LastAcked is Greater than Last Synced. This should never happen");
             return;
@@ -152,9 +157,10 @@ public class EHNetworkedPlayer : NetworkBehaviour
                 (ECharacterType) CharacterData.CharacterId);
             PlayerMatchConfigs[PlayerIndex].ColorPalette = CharacterData.CharacterColor;
             EHControllerCollection ControllerCollection = EHGameInstance.Instance.ControllerCollection;
-            PlayerMatchConfigs[PlayerIndex].CharacterController = IsLocalPlayer
-                ? ControllerCollection.PlayerController
-                : ControllerCollection.DefaultController;
+            // PlayerMatchConfigs[PlayerIndex].CharacterController = IsLocalPlayer
+            //     ? ControllerCollection.PlayerController
+            //     : ControllerCollection.DefaultController;
+            PlayerMatchConfigs[PlayerIndex].CharacterController = ControllerCollection.DefaultController;
             EHGameInstance.Instance.GameConfig.PlayerConfigs = PlayerMatchConfigs;
 
             if (!IsLocalPlayer)
@@ -169,12 +175,12 @@ public class EHNetworkedPlayer : NetworkBehaviour
     public void SendPingRequestToOpponent()
     {
         TimeOfSendPing = Time.time;
-        SendRequestPlayerPingRPC();
+        SendRequestOpponentPingRPC();
     }
 
 
     [Rpc(SendTo.Owner, Delivery = RpcDelivery.Reliable)]
-    private void SendRequestPlayerPingRPC()
+    private void SendRequestOpponentPingRPC()
     {
         SendReceivePingRequestToServerRPC();
     }
@@ -184,7 +190,7 @@ public class EHNetworkedPlayer : NetworkBehaviour
     {
         float Ping = Time.time - TimeOfSendPing;
         EHNetworkedGameMode_DelayBased NetworkedGameMode = (EHNetworkedGameMode_DelayBased)EHGameInstance.Instance.GameMode;
-        //NetworkedGameMode.StartMatch(Ping/2f);
+        NetworkedGameMode.OnOpponentPingReceived(Ping);
         StartMatchRPC();
     }
 
@@ -192,6 +198,6 @@ public class EHNetworkedPlayer : NetworkBehaviour
     public void StartMatchRPC()
     {
         EHNetworkedGameMode_DelayBased NetworkedGameMode = (EHNetworkedGameMode_DelayBased)EHGameInstance.Instance.GameMode;
-        //NetworkedGameMode.StartMatch(0);
+        NetworkedGameMode.SetNetworkedSyncState(ESyncState.Ready);
     }
 }

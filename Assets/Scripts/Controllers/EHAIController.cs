@@ -89,7 +89,7 @@ public class EHAIController : EHBaseController
         }
     }
 
-    private void OnMatchStateChanged(EHGameState.EMatchState NewMatchState)
+    private void OnMatchStateChanged(EHGameState.EMatchState NewMatchState, EHGameState.EMatchState OldMatchState)
     {
         if (NewMatchState != EHGameState.EMatchState.InMatch)
         {

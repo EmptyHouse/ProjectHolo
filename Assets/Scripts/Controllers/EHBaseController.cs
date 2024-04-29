@@ -75,7 +75,7 @@ public class EHBaseController : MonoBehaviour, ITickable
         
     }
 
-    protected virtual void UpdateControllerState()
+    protected void UpdateControllerState()
     {
         // Process our button events
         EButtonInput ButtonEvents = CurrentInput ^ PreviousInput;
@@ -104,12 +104,7 @@ public class EHBaseController : MonoBehaviour, ITickable
 
     protected virtual EButtonInput GetCurrentInputState()
     {
-        // By default, the base controller will add the 
-        if (EmptyHouseGames.ProjectHolo.Network.EHRollbackManager.LastUpdatedFrame >= CurrentFrame)
-        {
-            return GetTrueButtonInputAtFrame(CurrentFrame);// In the case of networked controller we may assign inputs before reaching them in the game
-        }
-        return GetTrueButtonInputAtFrame(CurrentFrame - 1);// else we will assign the previous input as the game frame
+        return GetTrueButtonInputAtFrame(CurrentFrame);// else we will assign the previous input as the game frame
     }
 
     // Returns the button input state at the frame entered without a frame delay
@@ -184,11 +179,21 @@ public class EHBaseController : MonoBehaviour, ITickable
         
         for (int i = 0; i < FramesAhead; ++i)
         {
-            Input = GetButtonInputAtFrame(CurrentFrame + i);
+            Input = GetButtonInputAtFrame(CurrentFrame - i);
             if ((Input & ButtonInput) != 0) return true;
         }
         
         return false;
+    }
+
+    public void DebugPrintInputs()
+    {
+        string DebugString = "";
+        for (int i = 0; i < CurrentFrame; ++i)
+        {
+            DebugString += $"Frame {i} Input {(int)InputHistory[i]}\n";
+        }
+        Debug.Log(DebugString);
     }
 }
 [System.Serializable]

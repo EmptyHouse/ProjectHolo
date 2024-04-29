@@ -452,7 +452,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9f75cb7daf43df47944a4133132e6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowInEditor: 1
+  ShowInEditor: 0
   JoystickOffset: {x: 10, y: 10}
   OnScreenJoystick: {fileID: 4030467937958892334}
   HideIcon: {fileID: 7613977653289610713}

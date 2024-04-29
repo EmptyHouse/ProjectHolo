@@ -222,7 +222,7 @@ namespace EmptyHouseGames.ProjectHolo.AI
             }
         }
 
-        public void OnMatchStateChanged(EHGameState.EMatchState MatchState)
+        public void OnMatchStateChanged(EHGameState.EMatchState MatchState, EHGameState.EMatchState OldMatchState)
         {
             switch (MatchState)
             {

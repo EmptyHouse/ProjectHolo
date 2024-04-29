@@ -7,7 +7,7 @@ using UnityEngine.Events;
 /// </summary>
 public class EHGameState : MonoBehaviour, ISerializable
 {
-    public UnityAction<EMatchState> OnCurrentGameStateChanged; // Event with (NewState, OldState)
+    public UnityAction<EMatchState, EMatchState> OnCurrentGameStateChanged; // Event with (NewState, OldState)
     public UnityAction OnResetRound;
     
     private class EHGameStateStateHolder : EHStateHolder
@@ -33,7 +33,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         VictoryScreen, // Victory Screen
     }
     #region const values
-    public const int TotalSecondsInMatch = 99;
+    public const int TotalSecondsInMatch = 15;
     public const int TicksPerSecond = 60;
     #endregion const values
 
@@ -87,8 +87,10 @@ public class EHGameState : MonoBehaviour, ISerializable
         {
             return;
         }
+
+        EMatchState OldMatchState = CurrentMatchState;
         CurrentMatchState = NewGameState;
-        OnCurrentGameStateChanged?.Invoke(NewGameState);
+        OnCurrentGameStateChanged?.Invoke(NewGameState, OldMatchState);
         if (ResetControls)
         {
             UpdateControllersOnMatchState();

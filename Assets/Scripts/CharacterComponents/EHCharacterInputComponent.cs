@@ -253,11 +253,13 @@ public class EHCharacterInputComponent : EHCharacterComponent
     }
     
     #region override button events
+
+    private const int ComboButtonBuffer = 2;
     protected virtual void OnSpecialButtonPressed()
     {
         // Check for grab input
         if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Light,
-                EHBaseController.InputButtonDelay))
+                ComboButtonBuffer))
         {
             AssociatedActor.ActorStateMachine.SetTrigger(Anim_GrabInputPress, GrabBufferInputFrames);
         }
@@ -267,7 +269,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     {
         // Check for grab input
         if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Special, 
-                EHBaseController.InputButtonDelay))
+                ComboButtonBuffer))
         {
             AssociatedActor.ActorStateMachine.SetTrigger(Anim_GrabInputPress, BufferedInputFrames);
         }
@@ -276,7 +278,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     protected virtual void OnMediumButtonPressed()
     {
         if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Heavy,
-                EHBaseController.InputButtonDelay))
+                ComboButtonBuffer))
         {
             int HorizontalAxis = CachedController.GetHorizontalAxis();
             bool IsFacingLeft = AssociatedCharacter.MovementComponent.r_IsFacingLeft;
@@ -288,7 +290,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     protected virtual void OnHeavyButtonPressed()
     {
         if (CachedController.WasInputPressedWithinFrames(EHBaseController.EButtonInput.Medium, 
-            EHBaseController.InputButtonDelay))
+                ComboButtonBuffer))
         {
             int HorizontalAxis = CachedController.GetHorizontalAxis();
             bool IsFacingLeft = AssociatedCharacter.MovementComponent.r_IsFacingLeft;

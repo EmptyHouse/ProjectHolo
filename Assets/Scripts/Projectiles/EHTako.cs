@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
@@ -21,6 +22,11 @@ public class EHTako : EHBaseProjectile, ITickable
         {
             DamageComponent.OnDeadEvent += OnTakoDead;
         }
+    }
+
+    private void OnDisable()
+    {
+        SpriteComponent.transform.rotation = Quaternion.identity;
     }
 
     public override void OnLaunchProjectile(FVector2 LaunchDirection)

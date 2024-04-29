@@ -98,7 +98,6 @@ public class EHPlayerController : EHBaseController
         InputDevice PlayerDevice = PlayerNum == 1
             ? EHGameInstance.Instance.Player1InputDevice
             : EHGameInstance.Instance.Player2InputDevice;
-        EHDebugUI.Instance.PrintMessage($"Device: {PlayerDevice}", 10);
         bool IsKeyboard = PlayerDevice is Keyboard;
         foreach (var KeybindData in Settings.GetPlayerGamepadInputBindings(PlayerNum - 1))
         {

@@ -37,7 +37,7 @@ namespace EmptyHouseGames.ProjectHolo.Music
         }
 
         // Lower the volume of music if we are paused
-        private void OnGameStateChanged(EHGameState.EMatchState MatchState)
+        private void OnGameStateChanged(EHGameState.EMatchState MatchState, EHGameState.EMatchState OldMatchState)
         {
             switch (MatchState)
             {

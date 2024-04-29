@@ -38,7 +38,8 @@ public class EHNetworkManager : NetworkManager
     public async void CreateOrJoinLobby()
     {
         await EHMatchmakingService.CreateOrJoinLobby();
-        EHGameInstance.Instance.GameHUD.PopScene("Notice");
+        EHBaseScene Notice = EHGameInstance.Instance.GameHUD.FindSceneByName("Notice");
+        EHGameInstance.Instance.GameHUD.PopScene(Notice);
         if (EHMatchmakingService.GetLobby() != null)
         {
             EHGameInstance.Instance.GameHUD.PushScene("MatchWait");
