@@ -41,7 +41,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         // Animator controller values
         private readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
         private readonly int Anim_Jump = Animator.StringToHash("Jump");
-        private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
+        public readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
         private readonly int Anim_DashForward = Animator.StringToHash("DashF");
         private readonly int Anim_DashBackward = Animator.StringToHash("DashB");
         private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");

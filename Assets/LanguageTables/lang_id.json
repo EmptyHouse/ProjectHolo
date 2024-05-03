@@ -201,6 +201,10 @@
             "Value": "Bahasa"
         },
         {
+            "Key": "Sett_ActvDsp",
+            "Value": "Display"
+        },
+        {
             "Key": "Sett_Confirm",
             "Value": "Menerapkan perubahan"
         },
@@ -235,6 +239,10 @@
         {
             "Key": "Char_Ina",
             "Value": "Ninomae Ina'nis"
+        },
+        {
+            "Key": "Char_Kiara",
+            "Value": "Takanashi Kiara"
         },
         {
             "Key": "Trn_Title",
@@ -305,12 +313,72 @@
             "Value": "Skala Waktu"
         },
         {
-            "Key": "",
-            "Value": ""
+            "Key": "Mul_Titl",
+            "Value": "Interaksi daring"
         },
         {
-            "Key": "The title",
-            "Value": ""
+            "Key": "Mul_MkMatch",
+            "Value": "Buat Kecocokan"
+        },
+        {
+            "Key": "Mul_JnMatch",
+            "Value": "Bergabunglah dengan Pertandingan"
+        },
+        {
+            "Key": "Mul_QckPly",
+            "Value": "Putar Cepat"
+        },
+        {
+            "Key": "Mul_ChgChr",
+            "Value": "Ubah Karakter"
+        },
+        {
+            "Key": "Mul_SelChr",
+            "Value": "Pilih Karakter"
+        },
+        {
+            "Key": "Mul_Chr",
+            "Value": "Karakter"
+        },
+        {
+            "Key": "Mul_SnIn",
+            "Value": "Masuk"
+        },
+        {
+            "Key": "Mul_Src",
+            "Value": "Searching For Players"
+        },
+        {
+            "Key": "Mul_WtFrPlr",
+            "Value": "Menunggu Pemain Untuk Bergabung"
+        },
+        {
+            "Key": "Mul_PlrJn",
+            "Value": "Pemain bergabung! Permainan dimulai"
+        },
+        {
+            "Key": "Mul_Dis",
+            "Value": "Terputus Dari Lawan.  Kembali"
+        },
+        {
+            "Key": "Mul_Clr",
+            "Value": "Warna"
+        },
+        {
+            "Key": "Mul_RtrnToLby",
+            "Value": "Kembali ke Lobi"
+        },
+        {
+            "Key": "Mul_Sav",
+            "Value": "Simpan perubahan"
+        },
+        {
+            "Key": "Char_ShrtIna",
+            "Value": "Ina"
+        },
+        {
+            "Key": "Char_ShrtGura",
+            "Value": "Gura"
         }
     ]
 }

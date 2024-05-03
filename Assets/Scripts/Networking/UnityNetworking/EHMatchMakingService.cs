@@ -29,6 +29,7 @@ public static class EHMatchmakingService
     private static Lobby CurrentLobby;
     private static CancellationTokenSource HeartbeatSource;
     private static CancellationTokenSource updateLobbySource;
+    private static ILobbyEvents SubscribedLobbyEvents;
 
     private static UnityTransport Transport
     {
@@ -66,27 +67,48 @@ public static class EHMatchmakingService
         return AvailableLobbies.Results;
     }
 
-    public static async Task CreateOrJoinLobby()
+    public static async Task<bool> CreateOrJoinLobby()
     {
         List<Lobby> Lobbies = await GatherLobbies();
-        if (Lobbies.Count <= 0)
+        if (Lobbies.Count > 0)
+        {
+            foreach (var Lobby in Lobbies)
+            {
+                if (!Lobby.IsLocked && Lobby.Players.Count < Lobby.MaxPlayers)
+                {
+                    try
+                    {
+                        await JoinLobbyWithAllocation(Lobbies[0].Id);
+                        return true;
+                    }
+                    catch (Exception e)
+                    {
+                        Console.WriteLine(e);
+                    }
+                }
+            }
+        }
+
+        try
         {
             await CreateLobbyWithAllocation(new FLobbyData()
             {
                 MaxPlayers = 2,
                 Name = "QuickPlayLobby",
             });
+            return true;
         }
-        else
+        catch (Exception e)
         {
-            await JoinLobbyWithAllocation(Lobbies[0].Id);
+            Console.WriteLine(e);
         }
+        return false;
     }
 
     // Create new matchmaking lobby
     public static async Task CreateLobbyWithAllocation(FLobbyData Data)
     {
-        Allocation a = await RelayService.Instance.CreateAllocationAsync(Data.MaxPlayers, "us-east4");
+        Allocation a = await RelayService.Instance.CreateAllocationAsync(Data.MaxPlayers);
         string JoinCode = await RelayService.Instance.GetJoinCodeAsync(a.AllocationId);
 
         CreateLobbyOptions Options = new CreateLobbyOptions()
@@ -101,7 +123,7 @@ public static class EHMatchmakingService
         LobbyEventCallbacks LobbyCallbacks = new LobbyEventCallbacks();
         LobbyCallbacks.LobbyChanged += OnLobbyChangedEvent;
         LobbyCallbacks.LobbyEventConnectionStateChanged += OnLobbyConnectionStateChanged;
-        await Lobbies.Instance.SubscribeToLobbyEventsAsync(CurrentLobby.Id, LobbyCallbacks);
+        SubscribedLobbyEvents = await Lobbies.Instance.SubscribeToLobbyEventsAsync(CurrentLobby.Id, LobbyCallbacks);
         Transport.SetHostRelayData(a.RelayServer.IpV4, (ushort) a.RelayServer.Port, a.AllocationIdBytes, a.Key,
             a.ConnectionData);
         NetworkManager.Singleton.StartHost();
@@ -181,6 +203,10 @@ public static class EHMatchmakingService
     {
         HeartbeatSource?.Cancel();
         updateLobbySource?.Cancel();
+        if (SubscribedLobbyEvents != null)
+        {
+            await SubscribedLobbyEvents.UnsubscribeAsync();
+        }
 
         if (CurrentLobby != null)
         {
@@ -189,11 +215,12 @@ public static class EHMatchmakingService
                 if (CurrentLobby.HostId == EHAuthenticationService.PlayerId)
                 {
                     await Lobbies.Instance.DeleteLobbyAsync(CurrentLobby.Id);
-                    NetworkManager.Singleton.Shutdown();
+                    EHNetworkManager.Instance.Shutdown();
                 }
                 else
                 {
                     await Lobbies.Instance.RemovePlayerAsync(CurrentLobby.Id, EHAuthenticationService.PlayerId);
+                    EHNetworkManager.Instance.Shutdown();
                 }
                 CurrentLobby = null;
             }
@@ -215,12 +242,12 @@ public static class EHMatchmakingService
     {
         if (LobbyChanges.PlayerJoined.Changed)
         {
-            OnPlayerJoinedEvent.Invoke(LobbyChanges.PlayerJoined.Value);
+            OnPlayerJoinedEvent?.Invoke(LobbyChanges.PlayerJoined.Value);
         }
 
         if (LobbyChanges.PlayerLeft.Changed)
         {
-            OnPlayerLeftEvent.Invoke(LobbyChanges.PlayerLeft.Value);
+            OnPlayerLeftEvent?.Invoke(LobbyChanges.PlayerLeft.Value);
         }
     }
     #endregion 

@@ -1113,11 +1113,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6215695498321716551, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: DefaultText.TextId
-      value: Sett_ActvDsply
+      value: Sett_ActvDsp
       objectReference: {fileID: 0}
     - target: {fileID: 6215695498321716551, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: DefaultText.TextHashCode
-      value: -1295461549
+      value: 170735780
       objectReference: {fileID: 0}
     - target: {fileID: 6986357343266295504, guid: 491cf7ff05504ab489d1841965cf386a, type: 3}
       propertyPath: m_Layer

@@ -10,7 +10,7 @@
         },
         {
             "Key": "Lby_Online",
-            "Value": "Online"
+            "Value": "\u5728\u7dda"
         },
         {
             "Key": "Lby_Training",
@@ -201,6 +201,10 @@
             "Value": "\u8a9e\u8a00"
         },
         {
+            "Key": "Sett_ActvDsp",
+            "Value": "\u5c4f\u5e55"
+        },
+        {
             "Key": "Sett_Confirm",
             "Value": "\u4fdd\u5b58\u8b8a\u66f4"
         },
@@ -235,6 +239,10 @@
         {
             "Key": "Char_Ina",
             "Value": "\u4e00\u4f0a\u90a3\u5c13\u6816"
+        },
+        {
+            "Key": "Char_Kiara",
+            "Value": "\u5c0f\u9e1f\u6e38\u742a\u4e9a\u62c9"
         },
         {
             "Key": "Trn_Title",
@@ -305,12 +313,72 @@
             "Value": "\u6642\u9593"
         },
         {
-            "Key": "",
-            "Value": ""
+            "Key": "Mul_Titl",
+            "Value": "\u5728\u7dda\u4e92\u52d5"
         },
         {
-            "Key": "The title",
-            "Value": ""
+            "Key": "Mul_MkMatch",
+            "Value": "\u8209\u8fa6\u6bd4\u8cfd"
+        },
+        {
+            "Key": "Mul_JnMatch",
+            "Value": "\u52a0\u5165\u5c0d\u6c7a"
+        },
+        {
+            "Key": "Mul_QckPly",
+            "Value": "\u5feb\u901f\u904a\u73a9"
+        },
+        {
+            "Key": "Mul_ChgChr",
+            "Value": "\u66f4\u63db\u89d2\u8272"
+        },
+        {
+            "Key": "Mul_SelChr",
+            "Value": "\u9078\u64c7\u89d2\u8272"
+        },
+        {
+            "Key": "Mul_Chr",
+            "Value": "\u89d2\u8272"
+        },
+        {
+            "Key": "Mul_SnIn",
+            "Value": "\u767b\u5165\u4e2d"
+        },
+        {
+            "Key": "Mul_Src",
+            "Value": "\u5bfb\u627e\u73a9\u5bb6"
+        },
+        {
+            "Key": "Mul_WtFrPlr",
+            "Value": "\u7b49\u5019\u73a9\u5bb6\u524d\u4f86\u6311\u6230"
+        },
+        {
+            "Key": "Mul_PlrJn",
+            "Value": "\u73a9\u5bb6\u52a0\u5165\u4e86!\u6bd4\u8cfd\u958b\u59cb!"
+        },
+        {
+            "Key": "Mul_Dis",
+            "Value": "\u8207\u5c0d\u624b\u65b7\u958b\u9023\u63a5\u4e86!\u8fd4\u56de"
+        },
+        {
+            "Key": "Mul_Clr",
+            "Value": "\u984f\u8272\u98a8\u683c"
+        },
+        {
+            "Key": "Mul_RtrnToLby",
+            "Value": "\u56de\u5230\u4e3b\u5834\u5730"
+        },
+        {
+            "Key": "Mul_Sav",
+            "Value": "\u4fdd\u5b58\u66f4\u6539"
+        },
+        {
+            "Key": "Char_ShrtIna",
+            "Value": "\u4e00\u4f0a\u5a1c\u5c13\u6816"
+        },
+        {
+            "Key": "Char_ShrtGura",
+            "Value": "\u5676\u55da\u00b7\u53e4\u62c9"
         }
     ]
 }

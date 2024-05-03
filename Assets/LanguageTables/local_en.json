@@ -201,6 +201,10 @@
             "Value": "Lagnuage"
         },
         {
+            "Key": "Sett_ActvDsp",
+            "Value": "Display"
+        },
+        {
             "Key": "Sett_Confirm",
             "Value": "Apply Changes"
         },
@@ -235,6 +239,10 @@
         {
             "Key": "Char_Ina",
             "Value": "Ninomae Ina'nis"
+        },
+        {
+            "Key": "Char_Kiara",
+            "Value": "Takanashi Kiara"
         },
         {
             "Key": "Trn_Title",
@@ -305,12 +313,72 @@
             "Value": "Time Scale"
         },
         {
-            "Key": "",
-            "Value": ""
+            "Key": "Mul_Titl",
+            "Value": "Online Versus"
         },
         {
-            "Key": "The title",
-            "Value": ""
+            "Key": "Mul_MkMatch",
+            "Value": "Create Match"
+        },
+        {
+            "Key": "Mul_JnMatch",
+            "Value": "Join Match"
+        },
+        {
+            "Key": "Mul_QckPly",
+            "Value": "Quick Play"
+        },
+        {
+            "Key": "Mul_ChgChr",
+            "Value": "Change Character"
+        },
+        {
+            "Key": "Mul_SelChr",
+            "Value": "Select Character"
+        },
+        {
+            "Key": "Mul_Chr",
+            "Value": "Character"
+        },
+        {
+            "Key": "Mul_SnIn",
+            "Value": "Signing In"
+        },
+        {
+            "Key": "Mul_Src",
+            "Value": "Searching For Players"
+        },
+        {
+            "Key": "Mul_WtFrPlr",
+            "Value": "Waiting For Player To Join"
+        },
+        {
+            "Key": "Mul_PlrJn",
+            "Value": "Player Joined! Match Starting"
+        },
+        {
+            "Key": "Mul_Dis",
+            "Value": "Disconnected From Opponent. Returning"
+        },
+        {
+            "Key": "Mul_Clr",
+            "Value": "Color"
+        },
+        {
+            "Key": "Mul_RtrnToLby",
+            "Value": "Back To Lobby"
+        },
+        {
+            "Key": "Mul_Sav",
+            "Value": "Save Changes"
+        },
+        {
+            "Key": "Char_ShrtIna",
+            "Value": "Ina"
+        },
+        {
+            "Key": "Char_ShrtGura",
+            "Value": "Gura"
         }
     ]
 }

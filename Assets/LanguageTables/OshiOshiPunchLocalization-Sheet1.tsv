@@ -1,7 +1,7 @@
 Key	English	Simple Chinese简体中文	Traditional Chinese繁體中文	Japanese日本語	Bahasa Indonesia	Spanish(Español)
 Spl_PressStart	-Press Start-	-点按以开始游戏-	-點按以開始遊戲-	クリックして開始	Klik Untuk Memulai	-Presiona inicio-
 Lby_Local	Versus	对决	對決	対決	Melawan	Versus
-Lby_Online	Online	Online	Online	Online	Online	Online
+Lby_Online	Online	在线	在線	Online	Online	Online
 Lby_Training	Training	训练	訓練	練習する	Pelatihan	Capacitación
 Lby_Settings	Settings	设置	設置	設定	Pengaturan	Ajustes
 Lby_Exit	Exit	退出游戏	退出遊戲	やめる	Keluar	Salida
@@ -9,7 +9,7 @@ Lby_Crdts	Credits	积分	積分	クレジット	Kredit	Créditos
 Des_Local	Play 1v1 Against A Player or CPU	与玩家或计算机进行一对一大比拼	與玩家或計算機進行1v1比拼	友達と対戦する	Bermain melawan teman	Juega 1v1 contra un jugador o CPU
 Des_Training	Practice combos with no time limit!	不带时间限制地练习连击	練習連擊，沒有時間限制	コンボを練習、時間制限なし	Berlatih kombo tanpa batas waktu	¡Practica combos sin límite de tiempo!
 Des_Settings	Toggle various game settings	切换各种游戏设置	切換各種遊戲設置	さまざまなゲーム設定を切り替えます	Pengaturan untuk mengganti berbagai peraturan permainan	Alternar varias configuraciones del juego
-Des_Exit	Thank you for playing!	感谢您的游玩本游戏	感謝您遊玩本遊戲	ありがとうございます	Terimakasih telah bermain	¡Gracias por jugar!
+Des_Exit	Thank you for playing!	感谢您游玩本游戏	感謝您遊玩本遊戲	ありがとうございます	Terimakasih telah bermain	¡Gracias por jugar!
 ChrSl_Locked	Locked	锁定	鎖定	ロックする	Mengunci	bloqueado
 ChrSl_Title	CHOOSE YOUR OSHI!	选中您的推子	選擇您的推子	推しを選択してください	Pilih pemain Anda	¡ELIGE TU OSHI!
 ChrSl_P1	Player 1	玩家1	玩家1	プレイヤー 1	Pemain1	Jugador 1
@@ -49,6 +49,7 @@ Sett_MusVol	Music Vol	音乐音量	音樂音量	ミュージック Vol	Musik Jil
 Sett_SndFXVol	SoundFx Vol	音效音量	音效音量	サウンドFX Vol	SoundFx Jil	SoundFx Vol
 Sett_Rsltion	Resolution	解析度	解析度	決定	Memutuskan	Resolución
 Sett_Lang	Lagnuage	语言	語言	言語	Bahasa	Idioma
+Sett_ActvDsp	Display	屏幕	屏幕	Display	Display	Display
 Sett_Confirm	Apply Changes	保存变更	保存變更	変更を適用する	Menerapkan perubahan	Aplicar cambios
 Sett_Cancel	Cancel	取消	取消	キャンセル	Membatalkan	Cancelar
 Gam_Hit	Hit!	会心一击!	精準命中!	打つ!	Hit!	Hit!
@@ -58,6 +59,7 @@ Gam_Draw	Draw	双方平手	平局	勝負なし	Draw	Draw
 Gam_lose	Come on!	不要放弃!	多多練習!	心を失わないでください!	Jangan patah semangat	Esforzarse más
 Char_Gura	Gawr Gura	噶呜・古拉	噶呜・古拉	がうる·ぐら	Gawr Gura	Gawr Gura
 Char_Ina	Ninomae Ina'nis	一伊那尓栖	一伊那尓栖	一伊那尓栖	Ninomae Ina'nis	Ninomae Ina'nis
+Char_Kiara	Takanashi Kiara	小鸟游琪亚拉	小鸟游琪亚拉	小鳥遊キアラ	Takanashi Kiara	Takanashi Kiara
 Trn_Title	Training Settings	训练设置	訓練設置	トレーニング設定	Pengaturan Pelatihan	Configuración de entrenamiento
 Trn_Hitbox	Show Hitboxes	显示命中框	顯示命中框	ヒットボックスを表示する	Tampilkan Hitbox	Mostrar hitboxes
 Trn_BotStance	Bot Stance	智能姿态	機器人姿態	ボットスタンス	Posisi Bot	Postura del robot
@@ -75,5 +77,20 @@ Trn_Grab	Grab	抓住	抓住	掴む	Merebut	Agarrar
 Trn_ShwInpt	Training Input	训练输入	訓練輸入	トレーニングのインプット	Masukan Pelatihan	Entrada de capacitación
 Trn_ShwHstry	Input History	历史	歷史	入力履歴	Riwayat Masukan	Historial de entrada
 Trn_TimeScale	Time Scale	时间	時間	時間スケール	Skala Waktu	Escala de tiempo
-						
-The title						
+Mul_Titl	Online Versus	在线互动	在線互動	オンライン交流	Interaksi daring	En línea versus
+Mul_MkMatch	Create Match	举办对决赛	舉辦比賽	決勝戦を主催する	Buat Kecocokan	Crear partido
+Mul_JnMatch	Join Match	参加对决赛	加入對決	試合に参加する	Bergabunglah dengan Pertandingan	Unirse al partido
+Mul_QckPly	Quick Play	快速游玩	快速遊玩	クイックプレイ	Putar Cepat	Juego rápido
+Mul_ChgChr	Change Character	更换角色	更換角色	キャラクターの変更	Ubah Karakter	Cambia de carácter
+Mul_SelChr	Select Character	选择角色	選擇角色	キャラクター選択	Pilih Karakter	Selecciona carácter
+Mul_Chr	Character	角色	角色	キャラクター	Karakter	carácter
+Mul_SnIn	Signing In	登入中	登入中	サインイン	Masuk	Iniciando sesión
+Mul_Src	Searching For Players	寻找玩家	寻找玩家	Searching For Players	Searching For Players	Searching For Players
+Mul_WtFrPlr	Waiting For Player To Join	等候玩家前来挑战	等候玩家前來挑戰	プレイヤーの参加を待っています	Menunggu Pemain Untuk Bergabung	Esperando que el jugador se una
+Mul_PlrJn	Player Joined! Match Starting	玩家加入!比赛开始	玩家加入了!比賽開始!	プレイヤーが参加しました! 試合開始	Pemain bergabung! Permainan dimulai	¡El jugador se unió!  Inicio del partido
+Mul_Dis	Disconnected From Opponent. Returning	与对手断开连接了，返回	與對手斷開連接了!返回	相手との接続が切れました。 戻る	Terputus Dari Lawan.  Kembali	Desconectado del oponente.  Regresando
+Mul_Clr	Color	色彩风格	顏色風格	色指定	Warna	Color
+Mul_RtrnToLby	Back To Lobby	回到大厅	回到主場地	ロビーに戻る	Kembali ke Lobi	Volver al vestíbulo
+Mul_Sav	Save Changes	保存更改	保存更改	変更内容を保存	Simpan perubahan	Guardar cambios
+Char_ShrtIna	Ina	一伊娜尓栖	一伊娜尓栖	一伊那尓栖	Ina	Ina
+Char_ShrtGura	Gura	噶呜·古拉	噶嗚·古拉	がうる·ぐら	Gura	Gura

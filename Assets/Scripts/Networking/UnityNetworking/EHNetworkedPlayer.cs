@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -102,32 +99,34 @@ public class EHNetworkedPlayer : NetworkBehaviour
     [Rpc(SendTo.NotOwner, Delivery = RpcDelivery.Unreliable)]
     public void SyncPlayerInputsRPC(FPlayerSerializedInputData InputData)
     {
-        EHNetworkedGameMode_DelayBased GameMode = (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
-        int ControllerOffset = GameMode.RoundFrameOffset;
-        LastSyncedFrame = InputData.LastInputFrame;
-        
-        EHBaseController NetworkedController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerData.Value.PlayerId - 1);
-        byte[] Inputs = InputData.Inputs;
-        int StartFrame = InputData.LastInputFrame - ControllerOffset - Inputs.Length + 1;
-        Debug.Log($"Controller Offset: {ControllerOffset} LS: {LastSyncedFrame} SF: {StartFrame} Len: {Inputs.Length}");
-        for (int i = 0; i < Inputs.Length; ++i)
+        if (LastSyncedFrame < InputData.LastInputFrame)
         {
-            int FrameOverride = StartFrame + i;
-            if (FrameOverride >= 0)
+            EHNetworkedGameMode_DelayBased GameMode = (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
+            LastSyncedFrame = InputData.LastInputFrame;
+            
+            EHBaseController NetworkedController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerData.Value.PlayerId - 1);
+            byte[] Inputs = InputData.Inputs;
+            int StartFrame = InputData.LastInputFrame - GameMode.RoundFrameOffset - Inputs.Length + 1;
+            for (int i = 0; i < Inputs.Length; ++i)
             {
-                NetworkedController.AssignTrueButtonInputAtFrame(FrameOverride, (EHBaseController.EButtonInput)Inputs[i]);
+                int FrameOverride = StartFrame + i;
+                if (FrameOverride >= 0) NetworkedController.AssignTrueButtonInputAtFrame(FrameOverride, (EHBaseController.EButtonInput)Inputs[i]);
             }
         }
+        
         SyncPlayerInputAckRPC(InputData.LastInputFrame);
     }
 
     [Rpc(SendTo.Owner, Delivery = RpcDelivery.Unreliable)]
     public void SyncPlayerInputAckRPC(ushort LastReceivedFrame)
     {
+        if (LastAckedFrame >= LastReceivedFrame)
+        {
+            return;
+        }
         if (LastReceivedFrame > LastSyncedFrame)
         {
-            Debug.LogError("LastAcked is Greater than Last Synced. This should never happen");
-            return;
+            Debug.LogError($"LastAcked: {LastReceivedFrame} is Greater than Last Synced{LastSyncedFrame}. This should never happen");
         }
         int PreviousAckedFrame = LastAckedFrame;
         LastAckedFrame = LastReceivedFrame;
@@ -157,12 +156,11 @@ public class EHNetworkedPlayer : NetworkBehaviour
                 (ECharacterType) CharacterData.CharacterId);
             PlayerMatchConfigs[PlayerIndex].ColorPalette = CharacterData.CharacterColor;
             EHControllerCollection ControllerCollection = EHGameInstance.Instance.ControllerCollection;
-            // PlayerMatchConfigs[PlayerIndex].CharacterController = IsLocalPlayer
-            //     ? ControllerCollection.PlayerController
-            //     : ControllerCollection.DefaultController;
-            PlayerMatchConfigs[PlayerIndex].CharacterController = ControllerCollection.DefaultController;
+            PlayerMatchConfigs[PlayerIndex].CharacterController = IsLocalPlayer
+                ? ControllerCollection.PlayerController
+                : ControllerCollection.DefaultController;
+            // PlayerMatchConfigs[PlayerIndex].CharacterController = ControllerCollection.DefaultController;
             EHGameInstance.Instance.GameConfig.PlayerConfigs = PlayerMatchConfigs;
-
             if (!IsLocalPlayer)
             {
                 EHNetworkManager.Instance.SetPlayerDataReceived(CharacterData.PlayerId, true);
@@ -182,16 +180,15 @@ public class EHNetworkedPlayer : NetworkBehaviour
     [Rpc(SendTo.Owner, Delivery = RpcDelivery.Reliable)]
     private void SendRequestOpponentPingRPC()
     {
-        SendReceivePingRequestToServerRPC();
+        SendReceivePingRequestToServerRPC(EHGameInstance.Instance.GameMode != null);
     }
 
     [Rpc(SendTo.Server, Delivery = RpcDelivery.Reliable)]
-    private void SendReceivePingRequestToServerRPC()
+    private void SendReceivePingRequestToServerRPC(bool IsGameModeReady)
     {
         float Ping = Time.time - TimeOfSendPing;
         EHNetworkedGameMode_DelayBased NetworkedGameMode = (EHNetworkedGameMode_DelayBased)EHGameInstance.Instance.GameMode;
-        NetworkedGameMode.OnOpponentPingReceived(Ping);
-        StartMatchRPC();
+        NetworkedGameMode.OnOpponentPingReceived(Ping, IsGameModeReady);
     }
 
     [Rpc(SendTo.Owner, Delivery = RpcDelivery.Reliable)]

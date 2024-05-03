@@ -41,7 +41,7 @@ public class EHLocalGameMode : EHBaseGameMode
     
     // DEBUG remove this later...
     [SerializeField]
-    private SceneField CharacterSelectReturnToScene;
+    protected SceneField CharacterSelectReturnToScene;
 
     #endregion member variables
 
@@ -137,13 +137,18 @@ public class EHLocalGameMode : EHBaseGameMode
                 UpdateGameFrame();
                 if (FramesPassed++ >= EndMatchTransitionFrameCount)
                 {
-                    EHGameInstance.Instance.LoadLevel(CharacterSelectReturnToScene);
-                    gameObject.SetActive(false); // Don't allow to update after beginning transitions
+                    ReturnToLobbyAfterMatchEnd();
                 }
                 break;
             case EHGameState.EMatchState.GamePaused:
                 break;
         }
+    }
+
+    public virtual void ReturnToLobbyAfterMatchEnd()
+    {
+        EHGameInstance.Instance.LoadLevel(CharacterSelectReturnToScene);
+        gameObject.SetActive(false); // Don't allow to update after beginning transitions
     }
 
     protected virtual void InitializeInputDelay()
@@ -155,19 +160,6 @@ public class EHLocalGameMode : EHBaseGameMode
     {
         UpdateControllerInputs_Internal();
     }
-
-    // private void LateUpdate()
-    // {
-    //     if (Keyboard.current.rKey.wasPressedThisFrame)
-    //     {
-    //         SaveGameState();
-    //     }
-    //
-    //     if (Keyboard.current.tKey.wasPressedThisFrame)
-    //     {
-    //         ReloadGameState();
-    //     }
-    // }
 
     public virtual void UpdateGameFrame()
     {

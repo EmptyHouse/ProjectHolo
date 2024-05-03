@@ -21,13 +21,22 @@ public class EHNetworkManager : NetworkManager
 
     protected void Awake()
     {
+        if (instance)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
         instance = this;
         EHMatchmakingService.OnPlayerJoinedEvent += OnPlayerJoinedEvent;
     }
 
     protected virtual void OnDestroy()
     {
-        EHMatchmakingService.OnPlayerJoinedEvent -= OnPlayerJoinedEvent;
+        if (instance == this)
+        {
+            instance = null;
+            EHMatchmakingService.OnPlayerJoinedEvent -= OnPlayerJoinedEvent;
+        }
     }
 
     public async void LeaveLobbyAndReturnToMenu()
@@ -37,16 +46,20 @@ public class EHNetworkManager : NetworkManager
 
     public async void CreateOrJoinLobby()
     {
-        await EHMatchmakingService.CreateOrJoinLobby();
-        EHBaseScene Notice = EHGameInstance.Instance.GameHUD.FindSceneByName("Notice");
-        EHGameInstance.Instance.GameHUD.PopScene(Notice);
-        if (EHMatchmakingService.GetLobby() != null)
+        bool Succeeded = await EHMatchmakingService.CreateOrJoinLobby();
+        if (Succeeded)
         {
-            EHGameInstance.Instance.GameHUD.PushScene("MatchWait");
+            EHBaseScene Notice = EHGameInstance.Instance.GameHUD.FindSceneByName("Notice");
+            EHGameInstance.Instance.GameHUD.PopScene(Notice);
+            if (EHMatchmakingService.GetLobby() != null)
+            {
+                EHGameInstance.Instance.GameHUD.PushScene("MatchWait");
+            }
         }
+        
     }
 
-    private void OnPlayerJoinedEvent(List<LobbyPlayerJoined> JoinedPlayers)
+    private async void OnPlayerJoinedEvent(List<LobbyPlayerJoined> JoinedPlayers)
     {
         foreach (LobbyPlayerJoined Player in JoinedPlayers)
         {
@@ -56,8 +69,9 @@ public class EHNetworkManager : NetworkManager
         if (EHMatchmakingService.GetLobby().Players.Count >= 2)
         {
             EHGameInstance.Instance.GameHUD.PopScene("MatchWait");
+            await EHMatchmakingService.LockLobby();
             EHNetworkMessage Notice = (EHNetworkMessage)EHGameInstance.Instance.GameHUD.FindSceneByName("Notice");
-            Notice.ShowMessage("Player Found! Joining!");
+            Notice.ShowMessage("Mul_PlrJn");
         }
     }
 
@@ -86,6 +100,20 @@ public class EHNetworkManager : NetworkManager
         SceneManager.LoadScene(BGWorldData.SceneToLoad, LoadSceneMode.Additive);
     }
 
-    
-    
+    public void BeginExitMatchAndReturnToLobby()
+    {
+        if (!IsHost)
+        {
+            return;
+        }
+        SceneManager.LoadScene("MainMenuOnline", LoadSceneMode.Single);
+        SceneManager.OnLoadEventCompleted += OnMainMenuSceneLoaded;
+
+    }
+
+    private void OnMainMenuSceneLoaded(string Scenename, LoadSceneMode Loadscenemode, List<ulong> Clientscompleted, List<ulong> Clientstimedout)
+    {
+        SceneManager.OnLoadEventCompleted -= OnMainMenuSceneLoaded;
+        EHMatchmakingService.LeaveLobby();
+    }
 }

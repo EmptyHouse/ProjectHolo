@@ -23,7 +23,20 @@ public class EHNetworkMainMenu : EHBaseScene
     protected override void Start()
     {
         base.Start();
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+        {
+            StartCoroutine(ShowWebGLMessage());
+            return;
+        }
         BeginLoginAuthentication();
+    }
+
+    private IEnumerator ShowWebGLMessage()
+    {
+        EHNetworkMessage MessageScene = (EHNetworkMessage)AssociatedHUD.FindSceneByName("Notice");
+        MessageScene.ShowMessage("Please Download the Game To Access Online Features!");
+        yield return new WaitForSecondsRealtime(3.5f);
+        OnReturnToLobbyButtonPressed();
     }
 
     private async void BeginLoginAuthentication()
@@ -34,7 +47,7 @@ public class EHNetworkMainMenu : EHBaseScene
         }
 
         EHNetworkMessage MessageScene = (EHNetworkMessage)AssociatedHUD.FindSceneByName("Notice");
-        MessageScene.ShowMessage("Signing In...");
+        MessageScene.ShowMessage("Mul_SnIn");
         await EHAuthenticationService.Login();
         AssociatedHUD.PopScene(MessageScene);
     }
@@ -68,7 +81,7 @@ public class EHNetworkMainMenu : EHBaseScene
     private void CreateOrJoinAMatch()
     {
         EHNetworkMessage MessageScene = (EHNetworkMessage)AssociatedHUD.FindSceneByName("Notice");
-        MessageScene.ShowMessage("Searching For Match...");
+        MessageScene.ShowMessage("Mul_Src");
         EHNetworkManager.Instance.CreateOrJoinLobby();
     }
 

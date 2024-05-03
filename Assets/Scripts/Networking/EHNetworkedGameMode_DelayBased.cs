@@ -11,6 +11,7 @@ public enum ESyncState
 {
     SyncingOpponent,
     Ready,
+    EndSync,
 }
 
 public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
@@ -23,12 +24,13 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
     private EHNetworkedPlayer NonLocalPlayer;
     private EHPlayerController CachedPlayerController;
     private ESyncState CurrentSyncState;
-    public int RoundFrameOffset { get; private set; }
+    public int RoundFrameOffset { get; private set; } = 0;
 
     protected override void Start()
     {
         base.Start();
         GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
+        GameState.OnResetRound += OnResetRound;
         EHNetworkedPlayer[] Players = FindObjectsOfType<EHNetworkedPlayer>();
         foreach (EHNetworkedPlayer Player in Players)
         {
@@ -49,20 +51,28 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
 
     protected override void FixedUpdate()
     {
-        if (CurrentSyncState == ESyncState.SyncingOpponent)
+        if (CurrentSyncState != ESyncState.Ready)
         {
+            Time++;
+            if (Time > MaxTimeToWait * 3)
+            {
+                // Kill
+                StartCoroutine(PlayerDisconnectedCoroutine());
+            }
             return;
         }
         int Frame = GameState.CurrentFrame + RoundFrameOffset;
-        DebugDisplay();
+        // DebugDisplay();
         bool IsInMatchState = GameState.CurrentMatchState == EHGameState.EMatchState.InMatch;
         if (IsInMatchState)
         {
             if (LocalPlayer.LastSyncedFrame < Frame)
             {
-                // UpdateControllerInputs_Internal();
-                EHBaseController Controller = GameState.GetPlayerControllerByIndex(PlayerId - 1);
-                Controller.AssignTrueButtonInputAtFrame(Frame, (EHBaseController.EButtonInput)UnityEngine.Random.Range(0, 256));
+                UpdateControllerInputs_Internal();
+                // EHBaseController Controller = GameState.GetPlayerControllerByIndex(PlayerId - 1);
+                // EHBaseController.EButtonInput RandomInput =
+                //     (EHBaseController.EButtonInput) UnityEngine.Random.Range(0, 256);
+                // Controller.AssignTrueButtonInputAtFrame(Frame, RandomInput);
                 AttemptSendPlayerInput((ushort)Frame);
             }
             
@@ -73,6 +83,7 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
                 if (Time > MaxTimeToWait)
                 {
                     // Kill
+                    StartCoroutine(PlayerDisconnectedCoroutine());
                 }
 
                 if (Time % DelayBetweenSends == 0)
@@ -83,7 +94,7 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
                 return;
             }
         }
-        else if (LocalPlayer.LastAckedFrame < (RoundFrameOffset - 1))
+        else if (LocalPlayer.LastAckedFrame < RoundFrameOffset - 1 && NonLocalPlayer.LastSyncedFrame < RoundFrameOffset - 1)
         {
             AttemptSendPlayerInput((ushort)(RoundFrameOffset - 1));
             return;
@@ -106,8 +117,8 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
     {
         int PlayerIndex = PlayerId - 1;
         EHBaseController Controller = GameState.GetPlayerControllerByIndex(PlayerIndex);
-        byte Input = (byte) Controller.GetTrueButtonInputAtFrame(Frame);
-        LocalPlayer?.AttemptSendInputs(Frame, Input);
+        byte Input = (byte) Controller.GetTrueButtonInputAtFrame(Frame - RoundFrameOffset);
+        LocalPlayer.AttemptSendInputs(Frame, Input);
     }
 
     private void DebugDisplay()
@@ -121,26 +132,53 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
     {
         if (OldState == EHGameState.EMatchState.InMatch && MatchState != EHGameState.EMatchState.InMatch)
         {
-            RoundFrameOffset += (GameState.CurrentFrame);
+            RoundFrameOffset = LocalPlayer.LastSyncedFrame + 1;
         }
+
+        if (MatchState == EHGameState.EMatchState.EndMatch)
+        {
+            EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+            if (Settings)
+            {
+                bool WasLocalPlayerWinner = GameState.GetWinner() == PlayerId - 1;
+                Settings.IncrementOnlineGamesPlayed(WasLocalPlayerWinner);
+            }
+        }
+    }
+
+    private void OnResetRound()
+    {
+        // if (LocalPlayer)
+        // {
+        //     LocalPlayer.ResetInputData();
+        // }
+        //
+        // if (NonLocalPlayer)
+        // {
+        //     NonLocalPlayer.ResetInputData();
+        // }
     }
 
     private float OpponentPingAverage;
     private int PingCount;
     private const int MaxPingCount = 3;
 
-    public void OnOpponentPingReceived(float Delay)
+    public void OnOpponentPingReceived(float Delay, bool GameModeReady)
     {
         PingCount++;
+        if (!GameModeReady)
+        {
+            NonLocalPlayer?.StartMatchRPC();
+        }
         if (PingCount < MaxPingCount)
         {
-            NonLocalPlayer.SendPingRequestToOpponent();
+            NonLocalPlayer?.SendPingRequestToOpponent();
             OpponentPingAverage += Delay;
         }
 
         float FinalPingAverage = OpponentPingAverage / PingCount;
         StartCoroutine(DelayStartGame(FinalPingAverage / 2f));
-        NonLocalPlayer.StartMatchRPC();
+        NonLocalPlayer?.StartMatchRPC();
     }
 
     private IEnumerator DelayStartGame(float Delay)
@@ -152,5 +190,24 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
     public void SetNetworkedSyncState(ESyncState SyncState)
     {
         CurrentSyncState = SyncState;
+    }
+
+    public override void ReturnToLobbyAfterMatchEnd()
+    {
+        EHMatchmakingService.LeaveLobby();
+        EHGameInstance.Instance.LoadLevel(CharacterSelectReturnToScene);
+        gameObject.SetActive(false); // Don't allow to update after beginning transitions
+    }
+
+    private IEnumerator PlayerDisconnectedCoroutine()
+    {
+        EHBaseScene Scene = EHGameInstance.Instance.GameHUD.FindSceneByName("Notice");
+        if (Scene != null)
+        {
+            EHNetworkMessage MessagePopup = (EHNetworkMessage) Scene;
+            MessagePopup.ShowMessage("Mul_Dis");
+        }
+        yield return new WaitForSecondsRealtime(5);
+        ReturnToLobbyAfterMatchEnd();
     }
 }

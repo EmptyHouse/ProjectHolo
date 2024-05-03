@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine;
 using UnityEngine.Events;
@@ -13,6 +14,8 @@ public class EHTako : EHBaseProjectile, ITickable
     private FVector2 DeadLaunchVector = FVector2.One;
     private EHBoxCollider2D BoxCollider;
     private UnityAction<FHitData> OnHitAction;
+    [SerializeField] private GameObject[] ReactivateObjects;
+    [SerializeField] private GameObject[] DeactivateObjects;
 
     protected override void Awake()
     {
@@ -26,7 +29,8 @@ public class EHTako : EHBaseProjectile, ITickable
 
     private void OnDisable()
     {
-        SpriteComponent.transform.rotation = Quaternion.identity;
+        foreach (GameObject Obj in ReactivateObjects) Obj.SetActive(true);
+        foreach (GameObject Obj in DeactivateObjects) Obj.SetActive(false);
     }
 
     public override void OnLaunchProjectile(FVector2 LaunchDirection)
@@ -66,5 +70,6 @@ public class EHTako : EHBaseProjectile, ITickable
     {
         base.OnDespawned();
         if (BoxCollider) BoxCollider.enabled = true;
+        ActorStateMachine.ResetTrigger(Anim_IsDead);
     }
 }

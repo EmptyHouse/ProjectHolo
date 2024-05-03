@@ -256,22 +256,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05f80ddb4c639bf4da6e8d8a9c6764b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ProjectileHitData:
-    Damage: 500
-    Knockback: {x: 2, y: 0}
-    BlockedKnockback: {x: 0, y: 0}
-    InAirKnockback: {x: 2, y: 20}
-    HitStunFrames: 15
-    ShieldStunFrames: 15
-    HitFreezeFrames: 10
-    AttackType: 0
-    AttackHeight: 0
   LaunchSpeed: 12
   SetDirectionOfOwner: 0
   DespawnBounds: 2
+  TriggerOnHitConfirm: 0
+  SpawnWithinWorldBounds: 0
   DeadLaunchVector:
     X: 1
     Y: 15
+  ReactivateObjects:
+  - {fileID: 1892532809963019447}
+  - {fileID: 3316427445555362146}
+  - {fileID: 6334940154631326339}
+  DeactivateObjects:
+  - {fileID: 5386896489492480838}
 --- !u!114 &7386419113600425494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336,6 +334,7 @@ MonoBehaviour:
     HitFreezeFrames: 0
     AttackType: 0
     AttackHeight: 0
+    HitAudioOverride: {fileID: 0}
 --- !u!114 &5539625010406645724
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -33,6 +33,13 @@ public class AnimPropertyValue
     public bool BoolValue;
     public int IntValue;
     public float FloatValue;
+
+    public void ResetPropertyValue()
+    {
+        BoolValue = false;
+        IntValue = 0;
+        FloatValue = 0f;
+    }
 }
 
 public class FBufferedInput
@@ -189,8 +196,6 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
             SetState(NextStateId);
             return;
         }
-
-        
     }
 
     private void InitializeStateMachine()
@@ -272,11 +277,6 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         }
         foreach (EHState State in AllValidStates)
         {
-            // if (!JsonStateMap.ContainsKey(State.StateId))
-            // {
-            //     Debug.LogWarning("No Associated State Found: " + State.name);
-            //     continue;
-            // }
             EHState StateInstance = Instantiate(State);
             StateInstance.InitializeState(this, JsonStateMap[State.StateId]);
             InstanceStateMap.Add(State.StateId, StateInstance);
@@ -325,6 +325,10 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         CurrentClip.GetClipData(out int ClipId, out float AnimationTime);
         Anim.Play(ClipId);
         Anim.Update(0);
+        foreach (var AnimPropertyKeyVal in PropertyValues)
+        {
+            AnimPropertyKeyVal.Value.ResetPropertyValue();
+        }
     }
 
     public AnimPropertyValue GetAnimProperty(int PropertyId)

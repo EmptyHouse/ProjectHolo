@@ -36,12 +36,15 @@ public static class EHAuthenticationService
 
     public static void Logout()
     {
-        if (AuthenticationService.Instance.IsSignedIn)
+        if (IsSignedIn())
         {
             AuthenticationService.Instance.SignOut();
         }
 
-        GameObject.Destroy(NetworkManager.Singleton.gameObject);
+        if (NetworkManager.Singleton)
+        {
+            GameObject.Destroy(NetworkManager.Singleton.gameObject);
+        }
     }
 
     public static bool IsSignedIn() => UnityServices.State == ServicesInitializationState.Initialized && AuthenticationService.Instance.IsSignedIn;

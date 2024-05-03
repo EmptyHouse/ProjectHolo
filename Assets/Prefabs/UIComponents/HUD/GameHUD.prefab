@@ -1348,6 +1348,8 @@ MonoBehaviour:
     Scene: {fileID: 1845520729794428856}
   - Id: Command
     Scene: {fileID: 8822483403382084036}
+  - Id: Notice
+    Scene: {fileID: 7416493319106698427}
   PlayerUIList:
   - {fileID: 8827208974438084491}
   - {fileID: 404012501651837436}
@@ -2040,6 +2042,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5548795820239543373, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
   m_PrefabInstance: {fileID: 1410302056077078241}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7416493319106698427 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8466427955467498074, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+  m_PrefabInstance: {fileID: 1410302056077078241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6842321ce281eff4d996f0648301a71d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &8822483403382084036 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7637445081076891429, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
