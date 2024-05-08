@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 public class EHCharacterPalette : MonoBehaviour
@@ -39,10 +40,10 @@ public class EHCharacterPalette : MonoBehaviour
             for (int j = 0; j < DefaultTexture.height; ++j)
             {
                 DefaultPixelCol = DefaultTexture.GetPixel(i, j);
-                int redIndex = (int)(255f * (DefaultPixelCol.r));
-                int greenIndex = (int)(255f * (DefaultPixelCol.g));
-                PixelCol = ColorPalette.GetPixel(i, j);
+                int redIndex = Mathf.RoundToInt(255f * (DefaultPixelCol.r));
+                int greenIndex = Mathf.RoundToInt(255f * (DefaultPixelCol.g));
                 
+                PixelCol = ColorPalette.GetPixel(i, j);
                 if (DefaultPixelCol.a != 0)
                 {
                     if (!VerifySet.Add(new Vector2Int(redIndex, greenIndex)))
@@ -56,6 +57,7 @@ public class EHCharacterPalette : MonoBehaviour
                 }
             }
         }
+
         
         swapTexture.Apply();
         SpriteRenderer CharacterRenderer = GetComponentInChildren<SpriteRenderer>();

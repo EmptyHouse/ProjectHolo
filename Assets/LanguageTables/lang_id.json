@@ -45,6 +45,10 @@
             "Value": "Terimakasih telah bermain"
         },
         {
+            "Key": "Des_Online",
+            "Value": "Play 1v1 matches online"
+        },
+        {
             "Key": "ChrSl_Locked",
             "Value": "Mengunci"
         },

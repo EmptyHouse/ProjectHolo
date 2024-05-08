@@ -34,7 +34,7 @@
         },
         {
             "Key": "Des_Training",
-            "Value": "Practice combos with no time limit!"
+            "Value": "Practice combos with no time limit"
         },
         {
             "Key": "Des_Settings",
@@ -43,6 +43,10 @@
         {
             "Key": "Des_Exit",
             "Value": "Thank you for playing!"
+        },
+        {
+            "Key": "Des_Online",
+            "Value": "Play 1v1 matches online"
         },
         {
             "Key": "ChrSl_Locked",

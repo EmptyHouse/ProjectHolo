@@ -45,6 +45,10 @@
             "Value": "\u611f\u8b1d\u60a8\u904a\u73a9\u672c\u904a\u6232"
         },
         {
+            "Key": "Des_Online",
+            "Value": "Play 1v1 matches online"
+        },
+        {
             "Key": "ChrSl_Locked",
             "Value": "\u9396\u5b9a"
         },

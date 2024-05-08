@@ -52,7 +52,9 @@ Shader "Custom/CharacterSprite6Shader"
             fixed4 frag(v2f IN) : SV_Target
             {
                 fixed4 col = tex2D(_MainTex, IN.uv);
-                fixed4 swapCol = tex2D(_SwapTex, float2(col.r, col.g));
+                const float gOffset = floor(col.g + .2) * .001;
+                const float rOffset = floor(col.r + .2) * .001;
+                fixed4 swapCol = tex2D(_SwapTex, float2(col.r - rOffset, col.g - gOffset));
                 fixed4 final = lerp(col, swapCol, swapCol.a);
                 final *= _Color;
                 final.a = col.a;
