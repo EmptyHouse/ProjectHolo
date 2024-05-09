@@ -185,8 +185,9 @@ public class EHState : ScriptableObject
     }
     [SerializeField] protected FPropertyData[] ConsumeTriggersOnEnter = Array.Empty<FPropertyData>();
     [SerializeField] protected FPropertyData[] ActivateBoolsOnEnter = Array.Empty<FPropertyData>();
-    [SerializeField]
-    protected EHClipData[] ClipDataList;
+    [SerializeField] protected EHClipData[] ClipDataList; 
+    public bool DoNotCache;
+
     protected int CurrentIndex = -1;
     private List<EHTransition> Transitions = new List<EHTransition>();
     public UnityAction OnStateEnterDel;

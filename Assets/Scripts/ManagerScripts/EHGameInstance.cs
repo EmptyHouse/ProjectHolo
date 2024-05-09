@@ -17,6 +17,8 @@ public struct FGlobalGameData
     public float CounterHitDamageScale;
     public int CounterHitFrameAdd;
     public int CounterFreezeFrames;
+    public float BurstDamageScaleHit;
+    public float BurstDamageScaleBlock;
 }
 
 /// <summary>

@@ -147,7 +147,11 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     public void IncrementComboCount(int AttackDamage)
     {
         SetComboCount(ComboData.ComboCount + 1, ComboData.ComboDamage + AttackDamage);
+    }
 
+    public void IncrementBurst(float BurstAmount)
+    {
+        SetBurstValue(r_TotalBurst + BurstAmount);
     }
 
     private void SetComboCount(int NewComboCount, int NewComboDamage)

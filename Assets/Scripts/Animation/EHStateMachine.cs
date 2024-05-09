@@ -112,7 +112,12 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
             string[] AvailableStatePaths = UnityEditor.AssetDatabase.FindAssets("t:EHState", new [] { DirectoryName });
             foreach (string StatePath in AvailableStatePaths)
             {
-                AllValidStates.Add(UnityEditor.AssetDatabase.LoadAssetAtPath<EHState>(UnityEditor.AssetDatabase.GUIDToAssetPath(StatePath)));
+                EHState State = UnityEditor.AssetDatabase.LoadAssetAtPath<EHState>(
+                    UnityEditor.AssetDatabase.GUIDToAssetPath(StatePath));
+                if (!State.DoNotCache)
+                {
+                    AllValidStates.Add(State);
+                }
             }
 
             LoadAllValidAnimations = false;

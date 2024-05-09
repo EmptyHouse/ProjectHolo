@@ -257,6 +257,21 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             DashFX.StartHitFX(EHitFXType.Dash, r_IsFacingLeft);
         }
 
+        public void OnBeginDashForward()
+        {
+            SetAdjustedDirectionalVelocity(new FVector2(MaxDashSpeed, 0));
+        }
+
+        public void OnBeginDashBack()
+        {
+            SetAdjustedDirectionalVelocity(new FVector2(-MaxBackDashSpeed, 0));
+        }
+
+        public void OnBeginWalkForward()
+        {
+            SetAdjustedDirectionalVelocity(new FVector2(MaxWalkSpeed, 0));
+        }
+
         public void OnWalkBack()
         {
             SetAdjustedDirectionalVelocity(new FVector2(-MaxBackWalkSpeed, 0));

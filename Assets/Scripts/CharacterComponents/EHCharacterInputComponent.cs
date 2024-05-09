@@ -206,6 +206,11 @@ public class EHCharacterInputComponent : EHCharacterComponent
         DirectionalInput -= (((EHBaseController.EButtonInput.Left & ButtonInput) != 0) ? 1 : 0) * (int)Mathf.Sign(transform.localScale.x);
         return (EDirectionalInput)DirectionalInput;
     }
+
+    public bool IsButtonHeld(EHBaseController.EButtonInput Input)
+    {
+        return CachedController.GetButtonHeld(Input);
+    }
     
     private bool UpdateButtonInputsForAnimator(EHBaseController.EButtonInput ButtonInput, bool PressedEvent)
     {

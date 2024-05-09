@@ -15,6 +15,7 @@ public struct FTridentSpeedData
 
 public class EHGuraTrident : EHBaseProjectile, ITickable
 {
+    private const int HistoryTrackingDelay = 8;
     public int TimesRedirected { get; private set; }
     // This trident should only be owned by gura, but can be made more generic in the future if needed
     protected EHGawrGura OwningGuraCharacter;
@@ -22,6 +23,11 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     private TrailRenderer TridentTrail;
     [SerializeField]
     private FTridentSpeedData[] SpeedData;
+    private EHPlayableCharacter CachedOpponent;
+    private FVector2[] OpponentPositionHistory = new FVector2[HistoryTrackingDelay];
+    private bool IsLaunched;
+    private int CurrentHistoryTrackingIndex;
+    
 
     #region override functions
 
@@ -34,12 +40,85 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         {
             EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
         }
+
+        if (!IsLaunched && CachedOpponent)
+        {
+            int PreviousIndex = EHMath.Mod(CurrentHistoryTrackingIndex - 1, HistoryTrackingDelay);
+            int CurrentIndex = EHMath.Mod(CurrentHistoryTrackingIndex++, HistoryTrackingDelay);
+            OpponentPositionHistory[PreviousIndex] = CachedOpponent.GetActorCenterPoint();
+            FVector2 RightPosition = OpponentPositionHistory[CurrentIndex] - r_Position;
+            transform.right = RightPosition;
+        }
     }
 
     public override void OnSpawned()
     {
         base.OnSpawned();
+        ActorPhysics.Velocity = FVector2.Zero;
+        IsLaunched = false;
+        TridentTrail.gameObject.SetActive(false);
         TimesRedirected = 0;
+        OwningGuraCharacter = (EHGawrGura) GetOwner();
+        CurrentHistoryTrackingIndex = 0;
+        
+        // Get the opponent character
+        CachedOpponent = OwningGuraCharacter.CachedOpponent;
+        if (OwningGuraCharacter)
+        {
+            OwningGuraCharacter.CharacterInputComponent.OnButtonInputPressed += OnSpecialInputReleasedButton;
+            OwningGuraCharacter.CharacterDamageComponent.OnCharacterWasHit += OnCharacterHitEvent;
+        }
+        
+        InitializeOriginalTargetArray();
+        
+        if (!OwningGuraCharacter.CharacterInputComponent.IsButtonHeld(EHBaseController.EButtonInput.Special))
+        {
+            ReleaseGuraTrident();
+        }
+        
+    }
+
+    private void InitializeOriginalTargetArray()
+    {
+        FVector2 OpponentPosition = CachedOpponent.r_Position;
+        FVector2 OriginalRight = r_Position - CachedOpponent.r_Position;
+        for (int i = 0; i < OpponentPositionHistory.Length; ++i)
+        {
+            OpponentPositionHistory[i] = OpponentPosition;
+        }
+
+        transform.right = OriginalRight;
+    }
+
+    public override void OnDespawned()
+    {
+        base.OnDespawned();
+        if (OwningGuraCharacter)
+        {
+            OwningGuraCharacter.CharacterInputComponent.OnButtonInputPressed -= OnSpecialInputReleasedButton;
+            OwningGuraCharacter.CharacterDamageComponent.OnCharacterWasHit -= OnCharacterHitEvent;
+        }
+        CachedOpponent = null;
+    }
+
+    private void OnSpecialInputReleasedButton(EHBaseController.EButtonInput ButtonInput, bool WasPressed)
+    {
+        if (IsLaunched || WasPressed) return;
+        if (ButtonInput != EHBaseController.EButtonInput.Special) return;
+        ReleaseGuraTrident();
+    }
+
+    private void ReleaseGuraTrident()
+    {
+        TridentTrail.gameObject.SetActive(true);
+        TridentTrail.Clear();
+        ActorPhysics.Velocity = transform.right * LaunchSpeed;
+        IsLaunched = true;
+    }
+
+    private void OnCharacterHitEvent(FHitData HitData)
+    {
+        EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
     }
 
     public void RedirectTrident()
@@ -83,10 +162,10 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
 
     public override void OnLaunchProjectile(FVector2 LaunchDirection)
     {
-        base.OnLaunchProjectile(LaunchDirection);
+        //base.OnLaunchProjectile(LaunchDirection);
         transform.right =  LaunchDirection;
-        TridentTrail.Clear();
-        SetSpeedFromFramesHeld(OwningGuraCharacter.TridentChargeStartFrame);
+        
+        //SetSpeedFromFramesHeld(OwningGuraCharacter.TridentChargeStartFrame);
     }
 
     public void SetSpeedFromFramesHeld(int StartFrame)

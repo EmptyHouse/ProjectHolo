@@ -415,6 +415,7 @@ MonoBehaviour:
     HitFreezeFrames: 0
     AttackType: 0
     AttackHeight: 0
+    HitAudioOverride: {fileID: 0}
   GrabPivot: {fileID: 3782483815964823965}
   AnimIsGrabbing: 0
   PushBlockKnockback: {fileID: 11400000, guid: fea3153d966ec344386304763e7932e2, type: 2}
@@ -518,7 +519,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1ab4340c8aa370b40a6aa2183c1bc24f, type: 2}
   - {fileID: 11400000, guid: b0b6287a7e6cece46810b4f49caeb74c, type: 2}
   - {fileID: 11400000, guid: c6c4e298f9facb34dabb644eb98beedb, type: 2}
-  - {fileID: 11400000, guid: 6d72f3b00e304a944880a45a675a25bd, type: 2}
+  - {fileID: 11400000, guid: 9791158c097b47e4b97f4742d7a4b7ab, type: 2}
   - {fileID: 11400000, guid: 07a2c8350938873408e203bc4ea65cd9, type: 2}
   - {fileID: 11400000, guid: 45b79fd967ef2164fbf064116bcfbd05, type: 2}
   - {fileID: 11400000, guid: 1b1e591a83cb84a4eb5fc5dbdf9dae9c, type: 2}

@@ -57,7 +57,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     public override bool TakeDamage(EHAttackComponent AttackSource,  ref FHitData HitData)
     {
         // AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
-        OnCharacterHitEarly?.Invoke(HitData);
+        OnCharacterHitEarly?.Invoke(HitData);// Primarily used for AI to determine if they should block or not
         // Apply hitstun
         HitFromLeft = AttackSource.GetActorPosition().X - GetActorPosition().X < 0;
         bool WasBlocking = false;
@@ -69,10 +69,10 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         }
         
         // Check for was counter hit
+        FGlobalGameData GameData = EHGameInstance.Instance.GlobalGameData;
         bool WasCharacterCountered = false;
         if (CachedCharacter.IsAttacking)
         {
-            FGlobalGameData GameData = EHGameInstance.Instance.GlobalGameData;
             HitData.Damage = (int)(HitData.Damage * GameData.CounterHitDamageScale);
             HitData.HitStunFrames += GameData.CounterHitFrameAdd;
             HitData.HitFreezeFrames += GameData.CounterFreezeFrames;
@@ -105,7 +105,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         
         
         // Incrementing Both Player's meters
-        CachedCharacter.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.BlockedHit : EMeterType.WasHit);
+        EHPlayerState ThisCharacterPlayerState = CachedCharacter.CharacterController.PlayerState;
+        ThisCharacterPlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.BlockedHit : EMeterType.WasHit);
         
         EHActor SourceOwner = AttackSource.GetActorOwner();
         if (SourceOwner != null && SourceOwner is EHPlayableCharacter Character)
@@ -139,6 +140,9 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         // NOTE: We may want draw order to be in the PlayableCharacter instead
         CharacterAnimator.SetDrawOrder(EDrawOrder.BottomCharacter);
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
+        
+        // Add Burst Meter On Hit
+        ThisCharacterPlayerState.IncrementBurst(HitData.Damage * (WasBlocking ? GameData.BurstDamageScaleBlock : GameData.BurstDamageScaleHit));
         
         // Apply the appropriate animation events
         float KnockbackSign = Mathf.Sign(GetActorPosition().X - SourceOwner.r_Position.X);

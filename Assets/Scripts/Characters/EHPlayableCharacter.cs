@@ -243,4 +243,9 @@ public class EHPlayableCharacter : EHActor, ITickable
         CharacterController.PlayerState.AttemptUseMeter(BarsToUse);
         EffectManagerComponent.ApplyEffect(Effect);
     }
+
+    public FVector2 GetActorCenterPoint()
+    {
+        return BoxCollider2D.GetCenterPosition();
+    }
 }

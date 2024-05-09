@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2b6ffad40f540c48bec7178b30ea085, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  MobileControllerOverlay: {fileID: 0}
   WorldSettings:
     GameMode: {fileID: 3358402058102921382, guid: f7ff0870e64e62341905573fca59d90d, type: 3}
     GameState: {fileID: 9094938580873359767, guid: 32f905581d7e1e84f9fa93732c687f94, type: 3}
@@ -74,6 +75,8 @@ MonoBehaviour:
     CounterHitDamageScale: 1.2
     CounterHitFrameAdd: 10
     CounterFreezeFrames: 6
+    BurstDamageScaleHit: 0.05
+    BurstDamageScaleBlock: 0.03
   GameConfig:
     GameModeType: 0
     WorldId: atlantis
