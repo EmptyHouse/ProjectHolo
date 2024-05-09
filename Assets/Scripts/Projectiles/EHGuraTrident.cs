@@ -80,8 +80,8 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
 
     private void InitializeOriginalTargetArray()
     {
-        FVector2 OpponentPosition = CachedOpponent.r_Position;
-        FVector2 OriginalRight = r_Position - CachedOpponent.r_Position;
+        FVector2 OpponentPosition = CachedOpponent.GetActorCenterPoint();
+        FVector2 OriginalRight = CachedOpponent.GetActorCenterPoint() - r_Position;
         for (int i = 0; i < OpponentPositionHistory.Length; ++i)
         {
             OpponentPositionHistory[i] = OpponentPosition;
@@ -163,7 +163,6 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     public override void OnLaunchProjectile(FVector2 LaunchDirection)
     {
         //base.OnLaunchProjectile(LaunchDirection);
-        transform.right =  LaunchDirection;
         
         //SetSpeedFromFramesHeld(OwningGuraCharacter.TridentChargeStartFrame);
     }
