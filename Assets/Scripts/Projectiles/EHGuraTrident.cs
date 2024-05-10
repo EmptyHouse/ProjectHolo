@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Random = System.Random;
 
 [Serializable]
 public struct FTridentSpeedData
@@ -17,6 +18,8 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
 {
     private const int HistoryTrackingDelay = 8;
     public int TimesRedirected { get; private set; }
+
+    [SerializeField] private SpriteRenderer OutlineSpriteRenderer;
     // This trident should only be owned by gura, but can be made more generic in the future if needed
     protected EHGawrGura OwningGuraCharacter;
     [FormerlySerializedAs("TridenTrail")] [SerializeField]
@@ -24,9 +27,13 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     [SerializeField]
     private FTridentSpeedData[] SpeedData;
     private EHPlayableCharacter CachedOpponent;
+    [SerializeField] private float FollowSpeed = .02f;
     private FVector2[] OpponentPositionHistory = new FVector2[HistoryTrackingDelay];
+    [SerializeField] private GameObject HitboxContainer;
     private bool IsLaunched;
     private int CurrentHistoryTrackingIndex;
+    private int ActiveFrames = 0;
+    private readonly int OutlinePropertyId = Shader.PropertyToID("_OutlineColor");
     
 
     #region override functions
@@ -36,19 +43,32 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         EHLocalGameMode GameMode = GetGameMode<EHLocalGameMode>();
         float MinX = GameMode.GameWorldSettings.MinBounds;
         float MaxX = GameMode.GameWorldSettings.MaxBounds;
-        if (r_Position.X > MaxX + DespawnBounds || r_Position.X < MinX - DespawnBounds)
+        if (r_Position.X > MaxX + DespawnBounds || r_Position.X < MinX - DespawnBounds || r_Position.Y < -DespawnBounds)
         {
             EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
         }
 
         if (!IsLaunched && CachedOpponent)
         {
-            int PreviousIndex = EHMath.Mod(CurrentHistoryTrackingIndex - 1, HistoryTrackingDelay);
-            int CurrentIndex = EHMath.Mod(CurrentHistoryTrackingIndex++, HistoryTrackingDelay);
-            OpponentPositionHistory[PreviousIndex] = CachedOpponent.GetActorCenterPoint();
-            FVector2 RightPosition = OpponentPositionHistory[CurrentIndex] - r_Position;
-            transform.right = RightPosition;
+            float OutlineOpacity = Mathf.Abs(Mathf.Sin(.05f * ActiveFrames));
+
+            Color col = OutlineSpriteRenderer.material.GetColor(OutlinePropertyId);
+            col.a = OutlineOpacity;
+            OutlineSpriteRenderer.material.SetColor(OutlinePropertyId, col);
+            FVector2 CurrentRight = transform.right;
+            FVector2 DesiredRight = (CachedOpponent.GetActorCenterPoint() - r_Position).SafeNormalized;
+            transform.right = FVector2.Lerp(CurrentRight, DesiredRight, FollowSpeed);
         }
+        ActiveFrames++;
+
+        // if (!IsLaunched && CachedOpponent)
+        // {
+        //     int PreviousIndex = EHMath.Mod(CurrentHistoryTrackingIndex - 1, HistoryTrackingDelay);
+        //     int CurrentIndex = EHMath.Mod(CurrentHistoryTrackingIndex++, HistoryTrackingDelay);
+        //     OpponentPositionHistory[PreviousIndex] = CachedOpponent.GetActorCenterPoint();
+        //     FVector2 RightPosition = OpponentPositionHistory[CurrentIndex] - r_Position;
+        //     transform.right = RightPosition;
+        // }
     }
 
     public override void OnSpawned()
@@ -56,18 +76,23 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         base.OnSpawned();
         ActorPhysics.Velocity = FVector2.Zero;
         IsLaunched = false;
+        ActorPhysics.UseGravity = false;
         TridentTrail.gameObject.SetActive(false);
         TimesRedirected = 0;
         OwningGuraCharacter = (EHGawrGura) GetOwner();
         CurrentHistoryTrackingIndex = 0;
+        SpriteComponent.color = Color.white;
         
         // Get the opponent character
         CachedOpponent = OwningGuraCharacter.CachedOpponent;
+        OutlineSpriteRenderer.gameObject.SetActive(true);
         if (OwningGuraCharacter)
         {
             OwningGuraCharacter.CharacterInputComponent.OnButtonInputPressed += OnSpecialInputReleasedButton;
             OwningGuraCharacter.CharacterDamageComponent.OnCharacterWasHit += OnCharacterHitEvent;
         }
+
+        HitboxContainer.SetActive(false);
         
         InitializeOriginalTargetArray();
         
@@ -111,14 +136,23 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     private void ReleaseGuraTrident()
     {
         TridentTrail.gameObject.SetActive(true);
+        OutlineSpriteRenderer.gameObject.SetActive(false);
+        HitboxContainer.SetActive(true);
         TridentTrail.Clear();
         ActorPhysics.Velocity = transform.right * LaunchSpeed;
         IsLaunched = true;
+        SpriteComponent.transform.localPosition = FVector2.Zero;
     }
 
     private void OnCharacterHitEvent(FHitData HitData)
     {
-        EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
+        if (IsLaunched) return;
+        ActorPhysics.Velocity = FVector2.Up * 10;
+        SpriteComponent.color = Color.gray;
+        ActorPhysics.UseGravity = true;
+        IsLaunched = true;
+        SpriteComponent.transform.localPosition = FVector2.Zero;
+        OutlineSpriteRenderer.gameObject.SetActive(false);
     }
 
     public void RedirectTrident()

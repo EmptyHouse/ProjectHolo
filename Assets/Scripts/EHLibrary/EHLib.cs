@@ -10,6 +10,7 @@ namespace EmptyHouseGames.ProjectHolo
         public float X, Y;
 
         public FVector2 Normalized => this / Magnitude;
+        public FVector2 SafeNormalized => (X == 0f && Y == 0f) ? FVector2.Zero : Normalized; 
         // For strictly comparison reasons. This will not be good for any kind of geometry math we may need
         public float SqrMagnitude => X * X + Y * Y;
         // Returns the magnitude of the Vector. Keep in mind this is an expensive calculation so use it sparingly if possible
