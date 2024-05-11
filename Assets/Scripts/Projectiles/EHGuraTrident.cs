@@ -16,19 +16,14 @@ public struct FTridentSpeedData
 
 public class EHGuraTrident : EHBaseProjectile, ITickable
 {
-    private const int HistoryTrackingDelay = 8;
     public int TimesRedirected { get; private set; }
-
     [SerializeField] private SpriteRenderer OutlineSpriteRenderer;
     // This trident should only be owned by gura, but can be made more generic in the future if needed
     protected EHGawrGura OwningGuraCharacter;
-    [FormerlySerializedAs("TridenTrail")] [SerializeField]
-    private TrailRenderer TridentTrail;
-    [SerializeField]
-    private FTridentSpeedData[] SpeedData;
+    [SerializeField] private TrailRenderer TridentTrail;
+    [SerializeField] private FTridentSpeedData[] SpeedData;
     private EHPlayableCharacter CachedOpponent;
     [SerializeField] private float FollowSpeed = .02f;
-    private FVector2[] OpponentPositionHistory = new FVector2[HistoryTrackingDelay];
     [SerializeField] private GameObject HitboxContainer;
     private bool IsLaunched;
     private int CurrentHistoryTrackingIndex;
@@ -60,15 +55,6 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
             transform.right = FVector2.Lerp(CurrentRight, DesiredRight, FollowSpeed);
         }
         ActiveFrames++;
-
-        // if (!IsLaunched && CachedOpponent)
-        // {
-        //     int PreviousIndex = EHMath.Mod(CurrentHistoryTrackingIndex - 1, HistoryTrackingDelay);
-        //     int CurrentIndex = EHMath.Mod(CurrentHistoryTrackingIndex++, HistoryTrackingDelay);
-        //     OpponentPositionHistory[PreviousIndex] = CachedOpponent.GetActorCenterPoint();
-        //     FVector2 RightPosition = OpponentPositionHistory[CurrentIndex] - r_Position;
-        //     transform.right = RightPosition;
-        // }
     }
 
     public override void OnSpawned()
@@ -93,26 +79,14 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         }
 
         HitboxContainer.SetActive(false);
-        
-        InitializeOriginalTargetArray();
+        // FVector2 Right = CachedOpponent.GetActorCenterPoint() - r_Position;
+        // transform.right = Right;
         
         if (!OwningGuraCharacter.CharacterInputComponent.IsButtonHeld(EHBaseController.EButtonInput.Special))
         {
             ReleaseGuraTrident();
         }
         
-    }
-
-    private void InitializeOriginalTargetArray()
-    {
-        FVector2 OpponentPosition = CachedOpponent.GetActorCenterPoint();
-        FVector2 OriginalRight = CachedOpponent.GetActorCenterPoint() - r_Position;
-        for (int i = 0; i < OpponentPositionHistory.Length; ++i)
-        {
-            OpponentPositionHistory[i] = OpponentPosition;
-        }
-
-        transform.right = OriginalRight;
     }
 
     public override void OnDespawned()
@@ -140,6 +114,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         HitboxContainer.SetActive(true);
         TridentTrail.Clear();
         ActorPhysics.Velocity = transform.right * LaunchSpeed;
+        SetSpeedFromFramesHeld();
         IsLaunched = true;
         SpriteComponent.transform.localPosition = FVector2.Zero;
     }
@@ -153,30 +128,6 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         IsLaunched = true;
         SpriteComponent.transform.localPosition = FVector2.Zero;
         OutlineSpriteRenderer.gameObject.SetActive(false);
-    }
-
-    public void RedirectTrident()
-    {
-        // if (TimesRedirected >= MaxRedirects)
-        // {
-        //     return;
-        // }
-        //
-        // EHGameState GameState = GetGameState<EHGameState>();
-        //
-        // EHBaseController OpponentController = GameState.GetOpponentController(OwningGuraCharacter.CharacterController);
-        // if (OpponentController)
-        // {
-        //     EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
-        //     if (OpponentCharacter)
-        //     {
-        //         FVector2 TargetPosition = OpponentCharacter.BoxCollider2D.GetCenterPosition();
-        //         FVector2 TargetVector = TargetPosition - r_Position;
-        //         r_ZRotation = Mathf.Atan2(TargetVector.Y, TargetVector.X) * Mathf.Rad2Deg;
-        //         CachedPhysics.Velocity = LaunchSpeed * FVector2.FromRadians(Mathf.Deg2Rad * r_ZRotation);
-        //         ++TimesRedirected;
-        //     }
-        // }
     }
 
     public override void SetOwner(EHActor OwningActor)
@@ -197,16 +148,14 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     public override void OnLaunchProjectile(FVector2 LaunchDirection)
     {
         //base.OnLaunchProjectile(LaunchDirection);
-        
-        //SetSpeedFromFramesHeld(OwningGuraCharacter.TridentChargeStartFrame);
+        transform.right = LaunchDirection;
     }
 
-    public void SetSpeedFromFramesHeld(int StartFrame)
+    public void SetSpeedFromFramesHeld()
     {
-        int DeltaFrame = GetGameState<EHGameState>().CurrentFrame - StartFrame;
         foreach (FTridentSpeedData Data in SpeedData)
         {
-            if (DeltaFrame >= Data.FramesHeld)
+            if (ActiveFrames >= Data.FramesHeld)
             {
                 ActorPhysics.Velocity *= Data.SpeedScale;
                 CachedAttackComponent.SetDefaultHitData(Data.HitData);

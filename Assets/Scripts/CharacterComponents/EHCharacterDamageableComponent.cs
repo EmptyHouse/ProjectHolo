@@ -58,8 +58,10 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     {
         // AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
         OnCharacterHitEarly?.Invoke(HitData);// Primarily used for AI to determine if they should block or not
+        EHActor SourceOwner = AttackSource.GetActorOwner();
+
         // Apply hitstun
-        HitFromLeft = AttackSource.GetActorPosition().X - GetActorPosition().X < 0;
+        HitFromLeft = SourceOwner.r_Position.X - GetActorPosition().X < 0;
         bool WasBlocking = false;
         if (AnimCanBlock)
         {
@@ -108,7 +110,6 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         EHPlayerState ThisCharacterPlayerState = CachedCharacter.CharacterController.PlayerState;
         ThisCharacterPlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.BlockedHit : EMeterType.WasHit);
         
-        EHActor SourceOwner = AttackSource.GetActorOwner();
         if (SourceOwner != null && SourceOwner is EHPlayableCharacter Character)
         {
             Character.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.HitBlocked : EMeterType.HitConfirm);

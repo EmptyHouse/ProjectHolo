@@ -24,18 +24,7 @@ public class EHGawrGura : EHPlayableCharacter
 
     private void OnButtonInputPressed(EHBaseController.EButtonInput ButtonInput, bool PressedEvent)
     {
-        if (!PressedEvent) return;
-
-        switch (ButtonInput)
-        {
-            case EHBaseController.EButtonInput.Special:
-                if (GuraTrident)
-                {
-                    GuraTrident.RedirectTrident();
-                }
-        
-                return;
-        }
+        // No longer being used
     }
 
     public void OnBeginTridentCharge()
