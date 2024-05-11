@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7954415127048511293}
   - component: {fileID: 7954415127048511292}
   m_Layer: 0
-  m_Name: EHTrainingController
+  m_Name: TrainingController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
