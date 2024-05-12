@@ -28,7 +28,7 @@ AnimationClip:
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 0.3
+        time: 0.25
         value: {x: 0.5, y: 2.5, z: 0}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -49,22 +49,18 @@ AnimationClip:
       value: {fileID: 877077810, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
     - time: 0.083333336
       value: {fileID: -135925871, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+    - time: 0.28333333
+      value: {fileID: 1589138255, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
     - time: 0.33333334
-      value: {fileID: 1589138255, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+      value: {fileID: 1849662590, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
     - time: 0.41666666
-      value: {fileID: 1849662590, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+      value: {fileID: -551810488, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
     - time: 0.5
-      value: {fileID: -551810488, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
-    - time: 0.5833333
       value: {fileID: 1589138255, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
-    - time: 0.6666667
+    - time: 0.5833333
       value: {fileID: 1849662590, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
-    - time: 0.75
+    - time: 0.6666667
       value: {fileID: -551810488, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
-    - time: 0.8333333
-      value: {fileID: 1292456999, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
-    - time: 0.9166667
-      value: {fileID: 1292456999, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
     attribute: m_Sprite
     path: Sprite
     classID: 212
@@ -104,14 +100,12 @@ AnimationClip:
     - {fileID: 1589138255, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
     - {fileID: 1849662590, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
     - {fileID: -551810488, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
-    - {fileID: 1292456999, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
-    - {fileID: 1292456999, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.93333334
+    m_StopTime: 0.68333334
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -141,7 +135,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.3
+        time: 0.25
         value: 0.5
         inSlope: 0
         outSlope: 0
@@ -171,7 +165,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.3
+        time: 0.25
         value: 2.5
         inSlope: 0
         outSlope: 0
@@ -201,7 +195,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.3
+        time: 0.25
         value: 0
         inSlope: 0
         outSlope: 0
@@ -221,7 +215,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.35
+  - time: 0.25
     functionName: OnExplodeAllPortals
     data: 
     objectReferenceParameter: {fileID: 0}
