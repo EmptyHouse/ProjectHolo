@@ -1059,30 +1059,6 @@
                     ]
                 },
                 {
-                    "StateName" : "Ina_SDashF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "DashF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SDashB",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "DashB"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Ina_SAtkSuper",
                     "Conditions" : 
                     [
