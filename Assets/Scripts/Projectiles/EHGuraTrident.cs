@@ -25,6 +25,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     private EHPlayableCharacter CachedOpponent;
     [SerializeField] private float FollowSpeed = .02f;
     [SerializeField] private GameObject HitboxContainer;
+    [SerializeField] private int MinimumTimeBeforeLaunch = 10;
     private bool IsLaunched;
     private int CurrentHistoryTrackingIndex;
     private int ActiveFrames = 0;
@@ -147,7 +148,6 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
 
     public override void OnLaunchProjectile(FVector2 LaunchDirection)
     {
-        //base.OnLaunchProjectile(LaunchDirection);
         transform.right = LaunchDirection;
     }
 
