@@ -2543,7 +2543,7 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Ina_Default",
+                    "StateName" : "Ina_CCrouch",
                     "Conditions" : 
                     [
                         {
@@ -2558,11 +2558,6 @@
                     [
                         {
                             "PropertyName" : "Grab"
-                        },
-                        {
-                            "PropertyName" : "EXBars",
-                            "ConditionType" : 2,
-                            "Value" : 0
                         }
                     ]
                 }
@@ -2588,11 +2583,6 @@
                     [
                         {
                             "PropertyName" : "Grab"
-                        },
-                        {
-                            "PropertyName" : "EXBars",
-                            "ConditionType" : 2,
-                            "Value" : 0
                         }
                     ]
                 }
@@ -2618,11 +2608,6 @@
                     [
                         {
                             "PropertyName" : "Grab"
-                        },
-                        {
-                            "PropertyName" : "EXBars",
-                            "ConditionType" : 2,
-                            "Value" : 0
                         }
                     ]
                 }

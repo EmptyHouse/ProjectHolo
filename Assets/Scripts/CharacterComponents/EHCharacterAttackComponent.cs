@@ -84,10 +84,10 @@ public class EHCharacterAttackComponent : EHAttackComponent
     private EHKnockbackEffect PushBlockKnockback;
     public void OnStartPushBlock()
     {
-        if (!CachedCharacter.CharacterController.PlayerState.AttemptUseMeter(1))
-        {
-            return;
-        }
+        // if (!CachedCharacter.CharacterController.PlayerState.AttemptUseMeter(1))
+        // {
+        //     return;
+        // }
 
         if (PushBlockKnockback == null)
         {

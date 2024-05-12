@@ -1871,7 +1871,7 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Gura_Default",
+                    "StateName" : "Gura_CCrouch",
                     "Conditions" : 
                     [
                         {
@@ -1886,11 +1886,6 @@
                     [
                         {
                             "PropertyName" : "Grab"
-                        },
-                        {
-                            "PropertyName" : "EXBars",
-                            "ConditionType" : 2,
-                            "Value" : 0
                         }
                     ]
                 }
@@ -1916,11 +1911,6 @@
                     [
                         {
                             "PropertyName" : "Grab"
-                        },
-                        {
-                            "PropertyName" : "EXBars",
-                            "ConditionType" : 2,
-                            "Value" : 0
                         }
                     ]
                 }
@@ -1946,11 +1936,6 @@
                     [
                         {
                             "PropertyName" : "Grab"
-                        },
-                        {
-                            "PropertyName" : "EXBars",
-                            "ConditionType" : 2,
-                            "Value" : 0
                         }
                     ]
                 }

@@ -283,7 +283,7 @@ MonoBehaviour:
     HitAudioOverride: {fileID: 0}
   GrabPivot: {fileID: 8468358642713545597}
   AnimIsGrabbing: 0
-  PushBlockKnockback: {fileID: 0}
+  PushBlockKnockback: {fileID: 11400000, guid: fea3153d966ec344386304763e7932e2, type: 2}
 --- !u!114 &4332122987340665365
 MonoBehaviour:
   m_ObjectHideFlags: 0
