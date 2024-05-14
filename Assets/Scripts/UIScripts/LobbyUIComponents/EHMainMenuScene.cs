@@ -57,7 +57,6 @@ public class EHMainMenuScene : EHBaseScene
     public void OnNetworkedGamePressed()
     {
         AssociatedHUD.PushScene("Multiplayer");
-        EHGameInstance.Instance.GameConfig.GameModeType = EGameModeType.Networked;
     }
 
     public void OnSettingsPressed()
@@ -73,6 +72,9 @@ public class EHMainMenuScene : EHBaseScene
     public void OnOnlinePressed()
     {
         EHGameInstance.Instance.LoadLevel(OnlineLobbyScene);
+        EHGameInstance.Instance.Player1InputDevice = AssociatedHUD.UIPlayerController.LastUsedDevice;
+        EHGameInstance.Instance.Player2InputDevice = AssociatedHUD.UIPlayerController.LastUsedDevice;
+        EHGameInstance.Instance.GameConfig.GameModeType = EGameModeType.Networked;
     }
     #endregion button events
 

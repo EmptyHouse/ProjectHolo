@@ -335,7 +335,7 @@ public class EHGameInstance : MonoBehaviour
     public EHLocalizedManager GetLocalizedManager() => LocalizedManager;
 
     public InputDevice GetPlayerInputDeviceByIndex(int PlayerIndex) =>
-        PlayerIndex == 0 ? Player1InputDevice : Player2InputDevice;
+        PlayerIndex == 1 ? Player2InputDevice : Player1InputDevice;
 
     public bool IsGameModeTypeSelected(EGameModeType GameModeType)
     {

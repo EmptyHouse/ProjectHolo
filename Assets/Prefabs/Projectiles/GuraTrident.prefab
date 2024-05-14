@@ -308,7 +308,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 68a33993bff0451449c0fc8f71fecf23, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 1}
@@ -415,8 +415,9 @@ MonoBehaviour:
       AttackType: 0
       AttackHeight: 0
       HitAudioOverride: {fileID: 0}
-  FollowSpeed: 0.05
+  FollowSpeed: 0.08
   HitboxContainer: {fileID: 1757025840367149581}
+  MinimumTimeBeforeLaunch: 10
 --- !u!114 &8840709384603431018
 MonoBehaviour:
   m_ObjectHideFlags: 0

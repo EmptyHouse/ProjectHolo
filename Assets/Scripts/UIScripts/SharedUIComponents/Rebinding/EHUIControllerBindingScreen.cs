@@ -14,10 +14,9 @@ public class EHUIControllerBindingScreen : MonoBehaviour
     }
 
     public UnityAction<int> OnRebindScreenClosed;
-    [SerializeField]
-    private List<EHUIControllerBind> ControllerBinds;
-    [SerializeField] 
-    private EHUIControlRebindPopup PopupBindingScreen;
+    [SerializeField] private List<EHUIControllerBind> ControllerBinds;
+    [SerializeField] private EHUIControlRebindPopup PopupBindingScreen;
+    [SerializeField] private bool IsOnlineConfig;
     private InputDevice AssociatedInputDevice;
     private EControllerType ControllerType;
     private FVector2Int PreviousInput;
@@ -31,11 +30,11 @@ public class EHUIControllerBindingScreen : MonoBehaviour
         GameInput?.Dispose();
     }
 
-    private void InitializeGameInput(int PlayerIndex)
+    private void InitializeGameInput()
     {
         GameInput = new HoloGameInput();
         EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
-        List<FKeybindData> AltBindings = Settings.GetPlayerGamepadInputBindings(AssociatedController.Index);
+        List<FKeybindData> AltBindings = Settings.GetPlayerGamepadInputBindings(GetKeybindPlayerIndex());
         foreach (var KeybindData in AltBindings)
         {
             GameInput.FindAction(KeybindData.ActionName)
@@ -49,7 +48,7 @@ public class EHUIControllerBindingScreen : MonoBehaviour
         AssociatedController = Controller;
         if (GameInput == null)
         {
-            InitializeGameInput(Controller.Index);
+            InitializeGameInput();
             foreach (var Keybind in ControllerBinds)
             {
                 Keybind.SetUpInputAction(GameInput);
@@ -67,14 +66,14 @@ public class EHUIControllerBindingScreen : MonoBehaviour
     {
         BindPlayerInput(false);
         gameObject.SetActive(false);
-        OnRebindScreenClosed?.Invoke(AssociatedController.Index);
+        OnRebindScreenClosed?.Invoke(GetKeybindPlayerIndex());
     }
 
     public void OpenKeyRebindPopup(int Index)
     {
         EHUIControllerBind ControllerBind = ControllerBinds[Index];
         PopupBindingScreen.gameObject.SetActive(true);
-        PopupBindingScreen.OpenUIRebindPopup(AssociatedController.Index, ControllerBind, GetKeybindIndex());
+        PopupBindingScreen.OpenUIRebindPopup(GetKeybindPlayerIndex(), ControllerBind, GetKeybindIndex());
         CurrentState = EControllerBindState.ConfigureAll;
     }
 
@@ -169,7 +168,7 @@ public class EHUIControllerBindingScreen : MonoBehaviour
     public void ConfigureAllInputs()
     {
         // If we are using a keyboard we can allow users to change their movement inputs
-        ConfigureAllInputsIndex = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(AssociatedController.Index) is Keyboard ? 0 : 4;
+        ConfigureAllInputsIndex = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(GetKeybindPlayerIndex()) is Keyboard ? 0 : 4;
         OpenKeyRebindPopup(ConfigureAllInputsIndex);
     }
 
@@ -190,7 +189,7 @@ public class EHUIControllerBindingScreen : MonoBehaviour
         }
 
         EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
-        Settings.SetPlayerGamepadInputBindings(AltKeybinds, AssociatedController.Index);
+        Settings.SetPlayerGamepadInputBindings(AltKeybinds, GetKeybindPlayerIndex());
     }
 
     public void ResetToDefaults()
@@ -204,8 +203,13 @@ public class EHUIControllerBindingScreen : MonoBehaviour
         SaveKeybinds();
     }
 
-    public int GetKeybindIndex()
+    private int GetKeybindIndex()
     {
-        return EHGameInstance.Instance.GetPlayerInputDeviceByIndex(AssociatedController.Index) is Keyboard ? 1 : 0;
+        return EHGameInstance.Instance.GetPlayerInputDeviceByIndex(GetKeybindPlayerIndex()) is Keyboard ? 1 : 0;
+    }
+
+    private int GetKeybindPlayerIndex()
+    {
+        return IsOnlineConfig ? -1 : AssociatedController.Index;
     }
 }

@@ -180,7 +180,15 @@ public class EHNetworkedPlayer : NetworkBehaviour
     [Rpc(SendTo.Owner, Delivery = RpcDelivery.Reliable)]
     private void SendRequestOpponentPingRPC()
     {
-        SendReceivePingRequestToServerRPC(EHGameInstance.Instance.GameMode != null);
+
+        bool isReady = EHGameInstance.Instance.GameMode != null &&
+                       EHGameInstance.Instance.GameMode is EHNetworkedGameMode_DelayBased;
+        if (isReady)
+        {
+            EHNetworkedGameMode_DelayBased DelayGameMode = (EHNetworkedGameMode_DelayBased)EHGameInstance.Instance.GameMode;
+            isReady = DelayGameMode.IsBackgroundWorldReady;
+        }
+        SendReceivePingRequestToServerRPC(isReady);
     }
 
     [Rpc(SendTo.Server, Delivery = RpcDelivery.Reliable)]

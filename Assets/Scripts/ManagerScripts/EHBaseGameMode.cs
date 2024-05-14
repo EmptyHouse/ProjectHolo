@@ -45,6 +45,11 @@ namespace EmptyHouseGames.ProjectHolo.Core
         {
             Destroy(Actor.gameObject);
         }
+
+        public virtual void OnBackgroundWorldReady()
+        {
+            
+        }
     }
 }
 

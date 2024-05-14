@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
@@ -12,6 +13,15 @@ public class EHGameWorld : MonoBehaviour
     public float BoundsSize = 10;
     
     #region monobehaviour methods
+
+    public void Start()
+    {
+        if (EHGameInstance.Instance.GameMode)
+        {
+            EHGameInstance.Instance.GameMode.OnBackgroundWorldReady();
+        }
+        
+    }
 
     private void OnDrawGizmos()
     {

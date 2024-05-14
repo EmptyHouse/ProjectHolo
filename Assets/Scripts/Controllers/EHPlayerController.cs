@@ -93,13 +93,16 @@ public class EHPlayerController : EHBaseController
     {
         InGamePlayerInput = new HoloGameInput();
         EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
-       
+        int PlayerMappingIndex = -1;
+        if (!EHGameInstance.Instance.IsGameModeTypeSelected(EGameModeType.Networked))
+        {
+            PlayerMappingIndex = PlayerNum - 1;
+        }
         
         InputDevice PlayerDevice = PlayerNum == 1
             ? EHGameInstance.Instance.Player1InputDevice
             : EHGameInstance.Instance.Player2InputDevice;
-        bool IsKeyboard = PlayerDevice is Keyboard;
-        foreach (var KeybindData in Settings.GetPlayerGamepadInputBindings(PlayerNum - 1))
+        foreach (var KeybindData in Settings.GetPlayerGamepadInputBindings(PlayerMappingIndex))
         {
             InGamePlayerInput.FindAction(KeybindData.ActionName).ApplyBindingOverride(KeybindData.BindingIndex, KeybindData.KeybindPath);
         }

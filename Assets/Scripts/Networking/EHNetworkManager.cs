@@ -94,10 +94,30 @@ public class EHNetworkManager : NetworkManager
 
     private void OnGameSceneLoaded(string Scenename, LoadSceneMode Loadscenemode, List<ulong> Clientscompleted, List<ulong> Clientstimedout)
     {
-        SceneManager.OnLoadEventCompleted -= OnGameSceneLoaded;
-        string BGSceneId = EHMatchmakingService.GetLobby().Data[EHNetworkContants.StageKey].Value;
-        EHWorldDataRow BGWorldData = EHGameInstance.Instance.DataTableManager.GetWorldDataById(BGSceneId);
-        SceneManager.LoadScene(BGWorldData.SceneToLoad, LoadSceneMode.Additive);
+        if (Clientstimedout.Count > 0)
+        {
+            Debug.LogError("There Was a problem loading our game");
+        }
+
+        if (Clientscompleted.Count >= 2 && Loadscenemode == LoadSceneMode.Single)
+        {
+            string BGSceneId = EHMatchmakingService.GetLobby().Data[EHNetworkContants.StageKey].Value;
+            EHWorldDataRow BGWorldData = EHGameInstance.Instance.DataTableManager.GetWorldDataById(BGSceneId);
+            SceneManager.LoadScene(BGWorldData.SceneToLoad, LoadSceneMode.Additive);
+            SceneManager.OnSynchronizeComplete += SceneManagerOnOnSynchronizeComplete;
+        }
+        if (Clientscompleted.Count >= 2 && Loadscenemode == LoadSceneMode.Additive)
+        {
+            SceneManager.OnLoadEventCompleted -= OnGameSceneLoaded;
+            EHNetworkedGameMode_DelayBased NetGameMode =
+                (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
+            NetGameMode.BeginPlayerSync();
+        }
+    }
+
+    private void SceneManagerOnOnSynchronizeComplete(ulong Clientid)
+    {
+        throw new NotImplementedException();
     }
 
     public void BeginExitMatchAndReturnToLobby()

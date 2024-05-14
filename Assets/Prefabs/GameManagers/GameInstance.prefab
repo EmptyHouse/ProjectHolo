@@ -75,8 +75,8 @@ MonoBehaviour:
     CounterHitDamageScale: 1.2
     CounterHitFrameAdd: 10
     CounterFreezeFrames: 6
-    BurstDamageScaleHit: 0.05
-    BurstDamageScaleBlock: 0.03
+    BurstDamageScaleHit: 0.04
+    BurstDamageScaleBlock: 0.02
   GameConfig:
     GameModeType: 0
     WorldId: atlantis

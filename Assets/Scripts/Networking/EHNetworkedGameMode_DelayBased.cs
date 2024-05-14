@@ -42,11 +42,13 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
         {
             PlayerId = LocalPlayer.PlayerData.Value.PlayerId;
         }
+        
+        // InitializeSyncRequestIfHost();
 
-        if (NonLocalPlayer)
-        {
-            NonLocalPlayer.SendPingRequestToOpponent();
-        }
+        // if (NonLocalPlayer)
+        // {
+        //     NonLocalPlayer.SendPingRequestToOpponent();
+        // }
     }
 
     protected override void FixedUpdate()
@@ -165,11 +167,12 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
 
     public void OnOpponentPingReceived(float Delay, bool GameModeReady)
     {
-        PingCount++;
         if (!GameModeReady)
         {
-            NonLocalPlayer?.StartMatchRPC();
+            NonLocalPlayer?.SendPingRequestToOpponent();
+            return;
         }
+        PingCount++;
         if (PingCount < MaxPingCount)
         {
             NonLocalPlayer?.SendPingRequestToOpponent();
@@ -177,7 +180,7 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
         }
 
         float FinalPingAverage = OpponentPingAverage / PingCount;
-        StartCoroutine(DelayStartGame(FinalPingAverage / 2f));
+        StartCoroutine(DelayStartGame(FinalPingAverage * 0.5f));
         NonLocalPlayer?.StartMatchRPC();
     }
 
@@ -207,7 +210,32 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
             EHNetworkMessage MessagePopup = (EHNetworkMessage) Scene;
             MessagePopup.ShowMessage("Mul_Dis");
         }
+
         yield return new WaitForSecondsRealtime(5);
         ReturnToLobbyAfterMatchEnd();
     }
+
+    public bool IsBackgroundWorldReady { get; private set; }
+    public override void OnBackgroundWorldReady()
+    {
+        base.OnBackgroundWorldReady();
+        IsBackgroundWorldReady = true;
+        
+    }
+
+    public void BeginPlayerSync()
+    {
+        if (NonLocalPlayer != null)
+        {
+            NonLocalPlayer.SendPingRequestToOpponent();
+        }
+    }
+
+    // private void InitializeSyncRequestIfHost()
+    // {
+    //     if (LocalPlayer != null && LocalPlayer.IsHost)
+    //     {
+    //         NonLocalPlayer?.SendPingRequestToOpponent();
+    //     }
+    // }
 }

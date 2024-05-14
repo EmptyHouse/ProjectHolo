@@ -50,7 +50,7 @@ public struct FGamePlayData
 [Serializable]
 public class EHSettingsSave
 {
-    public const int SettingsVersion = 6;
+    public const int SettingsVersion = 7;
 
     public bool IsFullScreen { get; set; }
     public int MasterVolume { get; set; } // Added Version 3
@@ -59,10 +59,12 @@ public class EHSettingsSave
     public int MusicVolume { get; set; }
     public string Resolution { get; set; }
     public ELocalizedLanguage Language { get; set; }
-    public List<FKeybindData> Player1GamepadBindings { get; set; }
-    public List<FKeybindData> Player2GamepadBindings { get; set; }
-    public List<FKeybindData> Player1KeyboardBindings { get; set; }
-    public List<FKeybindData> Player2KeyboardBindings { get; set; }
+    public List<FKeybindData> Player1GamepadBindings { get; set; }// Added Version 6
+    public List<FKeybindData> Player2GamepadBindings { get; set; }// Added Version 6
+    public List<FKeybindData> OnlineGamepadBindings { get; set; }// Added Version 7
+    public List<FKeybindData> Player1KeyboardBindings { get; set; }// Added Version 6
+    public List<FKeybindData> Player2KeyboardBindings { get; set; }// Added Version 6
+    public List<FKeybindData> OnlineKeyboardBindings { get; set; }// Added Version 7
     public EHTrainingSettingsSave TrainingSettingsSave { get; set; }
     public FOnlineData OnlineData { get; set; }
     public int SavedSettingsVersion { get; set; }
@@ -81,6 +83,12 @@ public class EHSettingsSave
             Player2GamepadBindings = new List<FKeybindData>();
             Player1KeyboardBindings = new List<FKeybindData>();
             Player2KeyboardBindings = new List<FKeybindData>();
+        }
+
+        if (SavedSettingsVersion < 7)
+        {
+            OnlineGamepadBindings = new List<FKeybindData>();
+            OnlineKeyboardBindings = new List<FKeybindData>();
         }
     }
 }
@@ -186,6 +194,8 @@ public class EHGameUserSettings : ScriptableObject
             Player2GamepadBindings = new List<FKeybindData>(),
             Player1KeyboardBindings = new List<FKeybindData>(),
             Player2KeyboardBindings = new List<FKeybindData>(),
+            OnlineGamepadBindings = new List<FKeybindData>(),
+            OnlineKeyboardBindings = new List<FKeybindData>(),
         };
     }
 
@@ -207,7 +217,14 @@ public class EHGameUserSettings : ScriptableObject
     public void SetPlayerGamepadInputBindings(List<FKeybindData> ReboundInputs, int PlayerIndex)
     {
         bool isKeyboard = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerIndex) is Keyboard;
-        if (PlayerIndex == 0)
+        if (PlayerIndex < 0)
+        {
+            if (isKeyboard)
+                CurrentSettings.OnlineKeyboardBindings = ReboundInputs;
+            else
+                CurrentSettings.OnlineGamepadBindings = ReboundInputs;
+        }
+        else if (PlayerIndex == 0)
         {
             if (isKeyboard)                
                 CurrentSettings.Player1KeyboardBindings = ReboundInputs;
@@ -229,7 +246,12 @@ public class EHGameUserSettings : ScriptableObject
         bool isKeyboard = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerIndex) is Keyboard;
 
         List<FKeybindData> PlayerAltInput;
-        if (PlayerIndex == 0)
+        if (PlayerIndex < 0)
+        {
+            PlayerAltInput =
+                isKeyboard ? CurrentSettings.OnlineKeyboardBindings : CurrentSettings.OnlineGamepadBindings;
+        }
+        else if (PlayerIndex == 0)
         {
             PlayerAltInput =
                 isKeyboard ? CurrentSettings.Player1KeyboardBindings : CurrentSettings.Player1GamepadBindings;

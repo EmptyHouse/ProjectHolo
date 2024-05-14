@@ -83,11 +83,6 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         // FVector2 Right = CachedOpponent.GetActorCenterPoint() - r_Position;
         // transform.right = Right;
         
-        if (!OwningGuraCharacter.CharacterInputComponent.IsButtonHeld(EHBaseController.EButtonInput.Special))
-        {
-            ReleaseGuraTrident();
-        }
-        
     }
 
     public override void OnDespawned()
@@ -149,6 +144,10 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     public override void OnLaunchProjectile(FVector2 LaunchDirection)
     {
         transform.right = LaunchDirection;
+        if (!OwningGuraCharacter.CharacterInputComponent.IsButtonHeld(EHBaseController.EButtonInput.Special))
+        {
+            ReleaseGuraTrident();
+        }
     }
 
     public void SetSpeedFromFramesHeld()
