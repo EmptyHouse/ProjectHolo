@@ -9,6 +9,7 @@ using Unity.Services.Lobbies;
 using Unity.Services.Lobbies.Models;
 using Unity.Services.Relay;
 using Unity.Services.Relay.Models;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 using Object = UnityEngine.Object;
@@ -18,6 +19,7 @@ public struct FLobbyData
 {
     public string Name;
     public int MaxPlayers;
+    public string Version;
 }
 
 public static class EHMatchmakingService
@@ -51,6 +53,8 @@ public static class EHMatchmakingService
         CurrentLobby = null;
     }
 
+    public const string VersionField = "Version";
+
     // Retrieve all available lobbies
     public static async Task<List<Lobby>> GatherLobbies()
     {
@@ -61,6 +65,7 @@ public static class EHMatchmakingService
             {
                 new QueryFilter(QueryFilter.FieldOptions.AvailableSlots, "0", QueryFilter.OpOptions.GT),
                 new QueryFilter(QueryFilter.FieldOptions.IsLocked, "0", QueryFilter.OpOptions.EQ),
+                new QueryFilter(QueryFilter.FieldOptions.S1, Application.version, QueryFilter.OpOptions.EQ),
             }
         };
         QueryResponse AvailableLobbies = await Lobbies.Instance.QueryLobbiesAsync(Options);
@@ -95,6 +100,7 @@ public static class EHMatchmakingService
             {
                 MaxPlayers = 2,
                 Name = "QuickPlayLobby",
+                Version = Application.version
             });
             return true;
         }
@@ -116,8 +122,10 @@ public static class EHMatchmakingService
             Data = new Dictionary<string, DataObject>()
             {
                 {EHNetworkContants.JoinKey, new DataObject(DataObject.VisibilityOptions.Member, JoinCode)},
-                {EHNetworkContants.StageKey, new DataObject(DataObject.VisibilityOptions.Member, EHNetworkContants.StageTypes[Random.Range(0, EHNetworkContants.StageTypes.Count)])}
-            }
+                {EHNetworkContants.StageKey, new DataObject(DataObject.VisibilityOptions.Member, EHNetworkContants.StageTypes[Random.Range(0, EHNetworkContants.StageTypes.Count)])},
+                {EHNetworkContants.VersionKey, new DataObject(DataObject.VisibilityOptions.Public, Data.Version, DataObject.IndexOptions.S1)}
+            },
+            
         };
         CurrentLobby = await Lobbies.Instance.CreateLobbyAsync(Data.Name, Data.MaxPlayers, Options);
         LobbyEventCallbacks LobbyCallbacks = new LobbyEventCallbacks();
@@ -191,6 +199,14 @@ public static class EHMatchmakingService
 
     public static async Task JoinLobbyWithAllocation(string LobbyId)
     {
+        JoinLobbyByIdOptions Options = new JoinLobbyByIdOptions();
+        Options.Player = new Player()
+        {
+            Data = new Dictionary<string, PlayerDataObject>()
+            {
+                {VersionField, new PlayerDataObject(PlayerDataObject.VisibilityOptions.Public, Application.version)}
+            }
+        };
         CurrentLobby = await Lobbies.Instance.JoinLobbyByIdAsync(LobbyId);
         JoinAllocation A =
             await RelayService.Instance.JoinAllocationAsync(CurrentLobby.Data[EHNetworkContants.JoinKey].Value);
@@ -238,7 +254,7 @@ public static class EHMatchmakingService
     public static UnityAction<List<LobbyPlayerJoined>> OnPlayerJoinedEvent;
     public static UnityAction<List<int>> OnPlayerLeftEvent;
     
-    private static void OnLobbyChangedEvent(ILobbyChanges LobbyChanges)
+    private static async void OnLobbyChangedEvent(ILobbyChanges LobbyChanges)
     {
         if (LobbyChanges.PlayerJoined.Changed)
         {

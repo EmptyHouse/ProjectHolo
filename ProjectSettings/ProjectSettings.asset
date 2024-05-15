@@ -139,7 +139,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 1.0.0
+  bundleVersion: 1.0.1
   preloadedAssets:
   - {fileID: 0}
   - {fileID: 0}
@@ -852,10 +852,10 @@ PlayerSettings:
   apiCompatibilityLevel: 6
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
-  cloudProjectId: 8eadac64-c7f2-4866-9790-9a340034ff8f
+  cloudProjectId: 362f4757-9495-4b01-a8dc-674b8e770a89
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: OshiOshiPunch
+  projectName: OshiOshiPunch2
   organizationId: emptyhosuegames
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Unity.Netcode;
 using Unity.Services.Lobbies;
+using Unity.Services.Lobbies.Models;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -81,7 +82,7 @@ public class EHNetworkManager : NetworkManager
             BeginLoadMatch();
     }
 
-    public void BeginLoadMatch()
+    private async void BeginLoadMatch()
     {
         if (!IsHost)
         {
@@ -90,6 +91,17 @@ public class EHNetworkManager : NetworkManager
         
         SceneManager.LoadScene("BaseGameNetworked", LoadSceneMode.Single);
         SceneManager.OnLoadEventCompleted += OnGameSceneLoaded;
+    }
+
+    public static bool VerifyPlayersValidInLobby(Player player)
+    {
+        if (player.Data == null ||
+            !player.Data.ContainsKey(EHMatchmakingService.VersionField) ||
+            player.Data[EHMatchmakingService.VersionField].Value != Application.version)
+        {
+            return false;
+        }
+        return true;
     }
 
     private void OnGameSceneLoaded(string Scenename, LoadSceneMode Loadscenemode, List<ulong> Clientscompleted, List<ulong> Clientstimedout)
