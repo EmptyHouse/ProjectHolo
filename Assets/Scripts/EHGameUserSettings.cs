@@ -655,4 +655,9 @@ public class EHGameUserSettings : ScriptableObject
         CurrentSettings.OnlineData = OnlineData;
         SaveGameSettings();
     }
+    
+    public FOnlineData GetOnlineData()
+    {
+        return CurrentSettings.OnlineData;
+    }
 }

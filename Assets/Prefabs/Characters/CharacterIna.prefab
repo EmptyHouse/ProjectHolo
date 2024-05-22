@@ -201,10 +201,10 @@ MonoBehaviour:
   MaxDoubleJumps: 1
   TechVelocity:
     X: 10
-    Y: 10
+    Y: 12
   BackTechVelocity:
-    X: 10
-    Y: 10
+    X: 12
+    Y: 12
   HorizontalAcceleration: 60
 --- !u!114 &1081429555237270965
 MonoBehaviour:

@@ -1828,6 +1828,18 @@
                     ]
                 },
                 {
+                    "StateName" : "Gura_CCrouch",
+                    "HasExitTime" : true,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_Default",
                     "HasExitTime" : true
                 }

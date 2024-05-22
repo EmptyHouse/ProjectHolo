@@ -16,6 +16,7 @@ public struct FTridentSpeedData
 
 public class EHGuraTrident : EHBaseProjectile, ITickable
 {
+    private readonly int Anim_GuraCanThrow = Animator.StringToHash("CanThrowTrident");
     public int TimesRedirected { get; private set; }
     [SerializeField] private SpriteRenderer OutlineSpriteRenderer;
     // This trident should only be owned by gura, but can be made more generic in the future if needed
@@ -26,9 +27,11 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     [SerializeField] private float FollowSpeed = .02f;
     [SerializeField] private GameObject HitboxContainer;
     [SerializeField] private int MinimumTimeBeforeLaunch = 10;
+    private int TimeRemainingBeforeLaunch;
     private bool IsLaunched;
     private int CurrentHistoryTrackingIndex;
     private int ActiveFrames = 0;
+    private bool WasInitialized = false;
     private readonly int OutlinePropertyId = Shader.PropertyToID("_OutlineColor");
     
 
@@ -36,6 +39,24 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
 
     public void Tick()
     {
+        if (TimeRemainingBeforeLaunch > 0)
+        {
+            TimeRemainingBeforeLaunch--;
+            if (TimeRemainingBeforeLaunch == 0)
+            {
+                if (!IsLaunched && !OwningGuraCharacter.CharacterInputComponent.IsButtonHeld(EHBaseController.EButtonInput.Special))
+                {
+                    ReleaseGuraTrident();
+                }
+                else if (OwningGuraCharacter)
+                {
+                    WasInitialized = true;
+                    OwningGuraCharacter.CharacterInputComponent.OnButtonInputPressed += OnSpecialInputReleasedButton;
+                    OwningGuraCharacter.CharacterDamageComponent.OnCharacterWasHit += OnCharacterHitEvent;
+                }
+            }
+            return;
+        }
         EHLocalGameMode GameMode = GetGameMode<EHLocalGameMode>();
         float MinX = GameMode.GameWorldSettings.MinBounds;
         float MaxX = GameMode.GameWorldSettings.MaxBounds;
@@ -66,30 +87,27 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         ActorPhysics.UseGravity = false;
         TridentTrail.gameObject.SetActive(false);
         TimesRedirected = 0;
+        ActiveFrames = 0;
         OwningGuraCharacter = (EHGawrGura) GetOwner();
         CurrentHistoryTrackingIndex = 0;
         SpriteComponent.color = Color.white;
+        TimeRemainingBeforeLaunch = MinimumTimeBeforeLaunch;
         
         // Get the opponent character
         CachedOpponent = OwningGuraCharacter.CachedOpponent;
         OutlineSpriteRenderer.gameObject.SetActive(true);
-        if (OwningGuraCharacter)
-        {
-            OwningGuraCharacter.CharacterInputComponent.OnButtonInputPressed += OnSpecialInputReleasedButton;
-            OwningGuraCharacter.CharacterDamageComponent.OnCharacterWasHit += OnCharacterHitEvent;
-        }
+        
 
         HitboxContainer.SetActive(false);
-        // FVector2 Right = CachedOpponent.GetActorCenterPoint() - r_Position;
-        // transform.right = Right;
         
     }
 
     public override void OnDespawned()
     {
         base.OnDespawned();
-        if (OwningGuraCharacter)
+        if (WasInitialized && OwningGuraCharacter)
         {
+            WasInitialized = false;
             OwningGuraCharacter.CharacterInputComponent.OnButtonInputPressed -= OnSpecialInputReleasedButton;
             OwningGuraCharacter.CharacterDamageComponent.OnCharacterWasHit -= OnCharacterHitEvent;
         }
@@ -144,10 +162,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     public override void OnLaunchProjectile(FVector2 LaunchDirection)
     {
         transform.right = LaunchDirection;
-        if (!OwningGuraCharacter.CharacterInputComponent.IsButtonHeld(EHBaseController.EButtonInput.Special))
-        {
-            ReleaseGuraTrident();
-        }
+        
     }
 
     public void SetSpeedFromFramesHeld()

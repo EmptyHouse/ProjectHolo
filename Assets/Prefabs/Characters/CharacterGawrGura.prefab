@@ -335,7 +335,7 @@ MonoBehaviour:
   JumpAcceleration: 8.724489
   MaxDoubleJumps: 1
   TechVelocity:
-    X: 6
+    X: 10
     Y: 12
   BackTechVelocity:
     X: 12

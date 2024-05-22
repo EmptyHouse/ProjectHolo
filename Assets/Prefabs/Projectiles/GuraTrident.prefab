@@ -376,48 +376,48 @@ MonoBehaviour:
   OutlineSpriteRenderer: {fileID: 830653950224034350}
   TridentTrail: {fileID: 7914457585034433370}
   SpeedData:
-  - FramesHeld: 20
+  - FramesHeld: 35
     SpeedScale: 1.5
     HitData:
-      Damage: 1650
+      Damage: 1400
       Knockback: {x: 9, y: 0}
       BlockedKnockback: {x: 0, y: 0}
       InAirKnockback: {x: 9, y: 25}
-      HitStunFrames: 16
-      ShieldStunFrames: 14
-      HitFreezeFrames: 5
+      HitStunFrames: 30
+      ShieldStunFrames: 10
+      HitFreezeFrames: 8
       AttackType: 0
       AttackHeight: 0
       HitAudioOverride: {fileID: 0}
-  - FramesHeld: 10
-    SpeedScale: 1
+  - FramesHeld: 15
+    SpeedScale: 0.9
     HitData:
-      Damage: 1200
+      Damage: 1000
       Knockback: {x: 8, y: 0}
       BlockedKnockback: {x: 0, y: 0}
       InAirKnockback: {x: 8, y: 20}
       HitStunFrames: 13
-      ShieldStunFrames: 12
+      ShieldStunFrames: 10
       HitFreezeFrames: 5
       AttackType: 0
       AttackHeight: 0
       HitAudioOverride: {fileID: 0}
   - FramesHeld: 0
-    SpeedScale: 0.8
+    SpeedScale: 0.65
     HitData:
-      Damage: 850
+      Damage: 600
       Knockback: {x: 5, y: 0}
       BlockedKnockback: {x: 0, y: 0}
       InAirKnockback: {x: 5, y: 15}
-      HitStunFrames: 11
-      ShieldStunFrames: 9
+      HitStunFrames: 12
+      ShieldStunFrames: 8
       HitFreezeFrames: 5
       AttackType: 0
       AttackHeight: 0
       HitAudioOverride: {fileID: 0}
-  FollowSpeed: 0.08
+  FollowSpeed: 0.1
   HitboxContainer: {fileID: 1757025840367149581}
-  MinimumTimeBeforeLaunch: 10
+  MinimumTimeBeforeLaunch: 20
 --- !u!114 &8840709384603431018
 MonoBehaviour:
   m_ObjectHideFlags: 0

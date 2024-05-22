@@ -2490,6 +2490,18 @@
                     ]
                 },
                 {
+                    "StateName" : "Ina_CCrouch",
+                    "HasExitTime" : true,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_Default",
                     "HasExitTime" : true
                 }
