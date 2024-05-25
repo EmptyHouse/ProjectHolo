@@ -10,12 +10,18 @@ using UnityEngine.Events;
 public class EHTako : EHBaseProjectile, ITickable
 {
     private readonly int Anim_IsDead = Animator.StringToHash("IsDead");
+    private readonly int Anim_Attack = Animator.StringToHash("Attack");
     [SerializeField]
     private FVector2 DeadLaunchVector = FVector2.One;
     private EHBoxCollider2D BoxCollider;
     private UnityAction<FHitData> OnHitAction;
     [SerializeField] private GameObject[] ReactivateObjects;
     [SerializeField] private GameObject[] DeactivateObjects;
+    private EHPlayableCharacter CachedOpponent;
+    [SerializeField] private float AttackRange = 1.5f;
+    [SerializeField] private FHitData AttackHitData;
+    [SerializeField] private FHitData DefaultHitData;
+    private bool ReadyToAttack;
 
     protected override void Awake()
     {
@@ -46,14 +52,17 @@ public class EHTako : EHBaseProjectile, ITickable
         float MinX = GameMode.GameWorldSettings.MinBounds;
         if (r_Position.X > MaxX + DespawnBounds || r_Position.X < MinX - DespawnBounds)
         {
-            ActorStateMachine.ResetToDefault();
-            EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
+            OnDespawnTako();
         }
 
         if (r_Position.Y < -10)
         {
-            ActorStateMachine.ResetToDefault();
-            EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
+            OnDespawnTako();
+        }
+
+        if (CachedOpponent && Mathf.Abs(r_Position.X - CachedOpponent.r_Position.X) < AttackRange)
+        {
+            SetReadyToAttack();
         }
     }
 
@@ -66,10 +75,43 @@ public class EHTako : EHBaseProjectile, ITickable
         ActorStateMachine.SetTrigger(Anim_IsDead);
     }
 
+    public override void OnSpawned()
+    {
+        base.OnSpawned();
+        EHPlayableCharacter Character = (EHPlayableCharacter) GetOwner();
+        if (Character)
+        {
+            EHBaseController Controller = Character.CharacterController.GetOpponentController();
+            CachedOpponent = Controller.PossessedCharacter;
+        }
+        CachedAttackComponent.SetDefaultHitData(DefaultHitData);
+        ReadyToAttack = false;
+    }
+
     public override void OnDespawned()
     {
         base.OnDespawned();
+        CachedOpponent = null;
         if (BoxCollider) BoxCollider.enabled = true;
         ActorStateMachine.ResetTrigger(Anim_IsDead);
+        ActorStateMachine.ResetTrigger(Anim_Attack);
+    }
+
+    private void SetReadyToAttack()
+    {
+        ReadyToAttack = true;
+        ActorStateMachine.SetTrigger(Anim_Attack);
+    }
+
+    public void OnDespawnTako()
+    {
+        ActorStateMachine.ResetToDefault();
+        EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
+    }
+
+    public void OnStartTakoAttack()
+    {
+        ActorPhysics.Velocity = FVector2.Zero;
+        CachedAttackComponent.SetDefaultHitData(AttackHitData);
     }
 }

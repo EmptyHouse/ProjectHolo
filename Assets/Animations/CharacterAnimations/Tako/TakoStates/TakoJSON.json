@@ -7,6 +7,10 @@
             "PropertyType" : 0
         },
         {
+            "PropertyName" : "Attack",
+            "PropertyType" : 3
+        },
+        {
             "PropertyName" : "IsDead",
             "PropertyType" : 3
         }
@@ -57,7 +61,22 @@
             ]
         },
         {
-            "StateName" : "Tako_Walk"
+            "StateName" : "Tako_Attack"
+        },
+        {
+            "StateName" : "Tako_Walk",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Tako_Attack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Attack"
+                        }
+                    ]
+                }
+            ]
         },
         {
             "StateName" : "Tako_Dead"

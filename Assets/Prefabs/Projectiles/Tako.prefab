@@ -100,7 +100,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6867155125630978784
 Transform:
   m_ObjectHideFlags: 0
@@ -266,10 +266,33 @@ MonoBehaviour:
     Y: 15
   ReactivateObjects:
   - {fileID: 1892532809963019447}
-  - {fileID: 3316427445555362146}
   - {fileID: 6334940154631326339}
   DeactivateObjects:
   - {fileID: 5386896489492480838}
+  - {fileID: 3316427445555362146}
+  AttackRange: 0.5
+  AttackHitData:
+    Damage: 700
+    Knockback: {x: 5, y: 20}
+    BlockedKnockback: {x: 5, y: 0}
+    InAirKnockback: {x: 5, y: 20}
+    HitStunFrames: 30
+    ShieldStunFrames: 12
+    HitFreezeFrames: 10
+    AttackType: 0
+    AttackHeight: 0
+    HitAudioOverride: {fileID: 0}
+  DefaultHitData:
+    Damage: 350
+    Knockback: {x: 2, y: 0}
+    BlockedKnockback: {x: 0, y: 0}
+    InAirKnockback: {x: 2, y: 20}
+    HitStunFrames: 15
+    ShieldStunFrames: 12
+    HitFreezeFrames: 3
+    AttackType: 0
+    AttackHeight: 0
+    HitAudioOverride: {fileID: 0}
 --- !u!114 &7386419113600425494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -384,6 +407,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   StateMachineJson: {fileID: 4900000, guid: 8c8335b151f0da04593f47aeadf75d5b, type: 3}
   AllValidStates:
+  - {fileID: 11400000, guid: 204d0cca2ebb5474d86e6f8a6bc9799f, type: 2}
   - {fileID: 11400000, guid: 01de3885530375c4bbcd1310aa42f86d, type: 2}
   - {fileID: 11400000, guid: e01bdf82d5a272646888f2cbc2c0956b, type: 2}
   - {fileID: 11400000, guid: 837c16c5fc2de954b86103c153bf1378, type: 2}
