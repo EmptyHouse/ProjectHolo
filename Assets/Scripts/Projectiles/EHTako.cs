@@ -22,6 +22,7 @@ public class EHTako : EHBaseProjectile, ITickable
     [SerializeField] private FHitData AttackHitData;
     [SerializeField] private FHitData DefaultHitData;
     private bool ReadyToAttack;
+    private EHMovementComponentBase MovementComponent;
 
     protected override void Awake()
     {
@@ -31,6 +32,7 @@ public class EHTako : EHBaseProjectile, ITickable
         {
             DamageComponent.OnDeadEvent += OnTakoDead;
         }
+        MovementComponent = GetComponent<EHMovementComponentBase>();
     }
 
     private void OnDisable()
@@ -60,7 +62,7 @@ public class EHTako : EHBaseProjectile, ITickable
             OnDespawnTako();
         }
 
-        if (CachedOpponent && Mathf.Abs(r_Position.X - CachedOpponent.r_Position.X) < AttackRange)
+        if (!MovementComponent.r_IsInAir && CachedOpponent && Mathf.Abs(r_Position.X - CachedOpponent.r_Position.X) < AttackRange)
         {
             SetReadyToAttack();
         }
