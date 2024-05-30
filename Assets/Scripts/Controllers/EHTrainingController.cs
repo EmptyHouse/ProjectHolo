@@ -6,6 +6,8 @@ namespace EmptyHouseGames.Training
     // We may have to include something to swap between different types of controllers for our training mode in the future...
     public class EHTrainingController : EHBaseController
     {
+        private int BlockFirstTimeToWait = 30;
+        private int BlockFirstTimer = 0;
         private EButtonInput ButtonInput;
         private int BurstFrame = -1;
         private int FramesToWaitForBurst = 30;
@@ -14,13 +16,26 @@ namespace EmptyHouseGames.Training
         protected void Start()
         {
             OnTrainingSettingsSet();
-            ((EHTrainingGameState)EHGameInstance.Instance.GameState).OnTrainingSettingsUpdated += OnTrainingSettingsSet;
+            EHTrainingGameState TrainingState = GetTrainingGameState();
+            TrainingState.OnTrainingSettingsUpdated += OnTrainingSettingsSet;
+            TrainingState.OnResetRound += OnResetTraining;
+        }
+
+        public override void Tick()
+        {
+            base.Tick();
+            if (BlockFirstTimer > 0) BlockFirstTimer--;
         }
 
         public override void OnCharacterWasPossessed()
         {
             PossessedCharacter.CharacterDamageComponent.OnCharacterHitEarly += OnCharacterWasHit;
             PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnHitstunEffectRemoved;
+        }
+
+        private void OnResetTraining()
+        {
+            OnTrainingSettingsSet();;
         }
         
         public void OnTrainingSettingsSet()
@@ -30,7 +45,6 @@ namespace EmptyHouseGames.Training
             switch (GameState.StanceType)
             {
                 case EOpponentStanceType.Standing:
-                    
                     break;
                 case EOpponentStanceType.Crouching:
                     ButtonInput = EButtonInput.Down;
@@ -47,7 +61,9 @@ namespace EmptyHouseGames.Training
             {
                 BurstFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToWaitForBurst;
             }
-            if (((EHTrainingGameState) EHGameInstance.Instance.GameState).BlockType == EOpponentBlock.None) return;
+
+            EHTrainingGameState TrainingGameState = GetTrainingGameState();
+            if (TrainingGameState.BlockType == EOpponentBlock.None) return;
             
             EHBaseController OpponentController = GetOpponentController();
             if (!OpponentController)
@@ -55,19 +71,21 @@ namespace EmptyHouseGames.Training
                 Debug.LogWarning("Opponent Controller Not Found...");
                 return;
             }
-
-            FVector2 OpponentLocation = OpponentController.PossessedCharacter.r_Position;
-            bool IsOpponentOnLeft = (PossessedCharacter.r_Position.X - OpponentLocation.X) > 0f;
-            EButtonInput ButtonInput = CurrentInput;
-            ButtonInput |= IsOpponentOnLeft ? EButtonInput.Right : EButtonInput.Left;
-            if (HitData.AttackHeight == EAttackHeight.Low)
-                ButtonInput |= EButtonInput.Down;
-            if (CurrentInput == ButtonInput)
+            if (TrainingGameState.BlockType == EOpponentBlock.BlockAll || TrainingGameState.BlockType == EOpponentBlock.BlockFirst && BlockFirstTimer <= 0)
             {
-                return;
+                FVector2 OpponentLocation = OpponentController.PossessedCharacter.r_Position;
+                bool IsOpponentOnLeft = (PossessedCharacter.r_Position.X - OpponentLocation.X) > 0f;
+                ButtonInput = CurrentInput;
+                ButtonInput |= IsOpponentOnLeft ? EButtonInput.Right : EButtonInput.Left;
+                if (HitData.AttackHeight == EAttackHeight.Low)
+                    ButtonInput |= EButtonInput.Down;
+                if (CurrentInput == ButtonInput)
+                {
+                    return;
+                }
+                AssignButtonInputAtFrame(CurrentFrame, ButtonInput);
+                PossessedCharacter.CharacterInputComponent.OnPressedInputEvent(ButtonInput);
             }
-            AssignButtonInputAtFrame(CurrentFrame, ButtonInput);
-            PossessedCharacter.CharacterInputComponent.OnPressedInputEvent(ButtonInput);
         }
 
         private void AttemptBlock(EOpponentBlock BlockType)
@@ -100,7 +118,7 @@ namespace EmptyHouseGames.Training
             EHTrainingGameState GameState = GetTrainingGameState();
             switch (GameState.OpponentAwakeType)
             {
-                case EOpponentAwakeType.None: return;
+                case EOpponentAwakeType.None: break;
                 case EOpponentAwakeType.Attack:
                     ReactionInput = EButtonInput.Light;
                     break;
@@ -108,7 +126,18 @@ namespace EmptyHouseGames.Training
                     ReactionInput = EButtonInput.Light | EButtonInput.Special;
                     break;
             }
-            AssignTrueButtonInputAtFrame(GameState.CurrentFrame - 1, ReactionInput);
+
+            switch (GameState.BlockType)
+            {
+                case EOpponentBlock.BlockFirst:
+                    BlockFirstTimer = BlockFirstTimeToWait;
+                    break;
+            }
+            OnTrainingSettingsSet(); // Reset the button input to the current training setting
+            for (int i = 0; i < EHBaseController.InputButtonDelay; ++i)
+            {
+                AssignTrueButtonInputAtFrame(GameState.CurrentFrame - i, ButtonInput | ReactionInput);
+            }
         }
     }
 }

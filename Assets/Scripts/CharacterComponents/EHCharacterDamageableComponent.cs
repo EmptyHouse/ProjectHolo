@@ -26,8 +26,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     }
 
     // Mark this value true if we can block
-    [HideInInspector]
-    public bool AnimCanBlock = false;
+    [HideInInspector] public bool AnimCanBlock = false;
+    [HideInInspector] public bool AnimOverheadInvulnerable = false;
     
     protected EHCharacterDamageableState CharacterDamageState;
     protected EHPlayableCharacter CachedCharacter;
@@ -54,20 +54,46 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     public MonoBehaviour BaseBehaviour => this;
 
     #region override functions
-    public override bool TakeDamage(EHAttackComponent AttackSource,  ref FHitData HitData)
+    public override bool TakeDamage(EHAttackComponent AttackSource,  ref FHitData HitData, out bool WasHitIgnored)
     {
+        if (AnimOverheadInvulnerable && HitData.AttackHeight == EAttackHeight.Overhead)
+        {
+            WasHitIgnored = true;
+            return false;
+        }
+
+        WasHitIgnored = false;
         // AssociatedActor.ApplyHitFreeze(HitData.HitFreezeFrames);
         OnCharacterHitEarly?.Invoke(HitData);// Primarily used for AI to determine if they should block or not
         EHActor SourceOwner = AttackSource.GetActorOwner();
-
+        
         // Apply hitstun
         HitFromLeft = SourceOwner.r_Position.X - GetActorPosition().X < 0;
         bool WasBlocking = false;
         if (AnimCanBlock)
         {
+            EHHitstunEffect CurrentHitstunEffect = null;
+            if (CachedCharacter.EffectManagerComponent.ContainsEffectOfType(EEffectType.HitStun))
+            {
+                CurrentHitstunEffect = (EHHitstunEffect)CachedCharacter.EffectManagerComponent.GetFirstEffectOfType(EEffectType.HitStun);
+            }
+            
             FVector2Int InputDirection = InputComponent.GetInputDirection();
-            WasBlocking = ((HitFromLeft ? -1 : 1) * InputDirection.X) < 0;
-            WasBlocking = WasBlocking && (HitData.AttackHeight != EAttackHeight.Low || InputDirection.Y < 0);
+            WasBlocking =  (CurrentHitstunEffect && CurrentHitstunEffect.WasBlocked) || (HitFromLeft ? -1 : 1) * InputDirection.X < 0;
+            if (WasBlocking)
+            {
+                if (!CachedCharacter.MovementComponent.r_IsInAir)
+                {
+                    if (HitData.AttackHeight == EAttackHeight.Low)
+                    {
+                        WasBlocking = InputDirection.Y < 0;
+                    }
+                    else if (HitData.AttackHeight == EAttackHeight.Overhead)
+                    {
+                        WasBlocking = InputDirection.Y >= 0;
+                    }
+                }
+            }
         }
         
         // Check for was counter hit
@@ -87,7 +113,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
 
         if (!WasBlocking)
         {
-            base.TakeDamage(AttackSource, ref HitData);
+            base.TakeDamage(AttackSource, ref HitData, out WasHitIgnored);
         }
         else
         {
@@ -101,7 +127,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
                 }
 
                 HitData.Damage = NewDamage;
-                base.TakeDamage(AttackSource, ref HitData);
+                base.TakeDamage(AttackSource, ref HitData, out WasHitIgnored);
             }
         }
         

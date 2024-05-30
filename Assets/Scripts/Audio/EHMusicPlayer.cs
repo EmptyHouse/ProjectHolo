@@ -12,7 +12,10 @@ namespace EmptyHouseGames.ProjectHolo.Music
 
         private void Start()
         {
-            if (EHGameInstance.Instance == null) return;
+            if (EHGameInstance.Instance == null)
+            {
+                return;
+            }
             if (EHGameInstance.Instance.GameState)
             {
                 EHGameInstance.Instance.GameState.OnCurrentGameStateChanged += OnGameStateChanged;

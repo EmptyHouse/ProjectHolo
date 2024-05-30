@@ -550,7 +550,8 @@ public class EHGameUserSettings : ScriptableObject
         return new FText[]
         {
             "Trn_Nne",
-            "Trn_BlckAll"
+            "Trn_BlckAll",
+            "Trn_BlckFrst",
         };
     }
 

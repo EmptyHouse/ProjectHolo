@@ -23,6 +23,7 @@ public class EHTako : EHBaseProjectile, ITickable
     [SerializeField] private FHitData DefaultHitData;
     private bool ReadyToAttack;
     private EHMovementComponentBase MovementComponent;
+    private EHNinomaeIna OwningIna;
 
     protected override void Awake()
     {
@@ -81,6 +82,8 @@ public class EHTako : EHBaseProjectile, ITickable
     {
         base.OnSpawned();
         EHPlayableCharacter Character = (EHPlayableCharacter) GetOwner();
+        OwningIna = (EHNinomaeIna) Character;
+        OwningIna.AddTako(this);
         if (Character)
         {
             EHBaseController Controller = Character.CharacterController.GetOpponentController();
@@ -93,13 +96,15 @@ public class EHTako : EHBaseProjectile, ITickable
     public override void OnDespawned()
     {
         base.OnDespawned();
+        OwningIna.RemoveTako(this);
         CachedOpponent = null;
+        OwningIna = null;
         if (BoxCollider) BoxCollider.enabled = true;
         ActorStateMachine.ResetTrigger(Anim_IsDead);
         ActorStateMachine.ResetTrigger(Anim_Attack);
     }
 
-    private void SetReadyToAttack()
+    public void SetReadyToAttack()
     {
         ReadyToAttack = true;
         ActorStateMachine.SetTrigger(Anim_Attack);

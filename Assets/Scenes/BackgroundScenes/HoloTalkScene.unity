@@ -307,8 +307,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Node: {fileID: 1187217586}
-  MinTimeWait: 0.3
-  MaxTimeWait: 0.3
+  MinTimeWait: 0.02
+  MaxTimeWait: 0.5
   ChatSpacing: 0.3
   ChatNodeCount: 6
 --- !u!1 &164117768
@@ -935,7 +935,7 @@ PrefabInstance:
     - target: {fileID: 2808567432240132362, guid: 3de6af1a961df9144a8935b3b0c1f518, type: 3}
       propertyPath: MusicSet.Array.data[0]
       value: 
-      objectReference: {fileID: 8300000, guid: fb28716f92c205144a8cb2ee10e771e3, type: 3}
+      objectReference: {fileID: 8300000, guid: 35e953a72a0c390469068c48b48d762c, type: 3}
     - target: {fileID: 6444174712582953294, guid: 3de6af1a961df9144a8935b3b0c1f518, type: 3}
       propertyPath: m_Name
       value: MusicPlayer

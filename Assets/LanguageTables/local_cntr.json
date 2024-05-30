@@ -46,7 +46,7 @@
         },
         {
             "Key": "Des_Online",
-            "Value": "Play 1v1 matches online"
+            "Value": "\u548c\u5927\u5bb6\u4e00\u8d77\u5728\u7dda\u5207\u78cb\u5427!"
         },
         {
             "Key": "ChrSl_Locked",
@@ -54,7 +54,7 @@
         },
         {
             "Key": "ChrSl_Title",
-            "Value": "\u9078\u64c7\u60a8\u7684\u63a8\u5b50"
+            "Value": "\u9078\u64c7\u60a8\u7684\u5076\u50cf"
         },
         {
             "Key": "ChrSl_P1",
@@ -79,6 +79,10 @@
         {
             "Key": "Map_NmTrain",
             "Value": "\u8a13\u7df4\u5ba4"
+        },
+        {
+            "Key": "Map_NmHlTlk",
+            "Value": "Holo\u4e92\u804a"
         },
         {
             "Key": "Map_NmRand",
@@ -362,7 +366,7 @@
         },
         {
             "Key": "Mul_Dis",
-            "Value": "\u8207\u5c0d\u624b\u65b7\u958b\u9023\u63a5\u4e86!\u8fd4\u56de"
+            "Value": "\u8207\u5c0d\u624b\u65b7\u958b\u9023\u63a5\u4e86!\u5373\u523b\u8fd4\u56de"
         },
         {
             "Key": "Mul_Clr",

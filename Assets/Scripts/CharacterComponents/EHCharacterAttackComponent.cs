@@ -114,11 +114,11 @@ public class EHCharacterAttackComponent : EHAttackComponent
     }
     #endregion grabbing methods
 
-    public override bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, ref FHitData CharacterHitData)
+    public override bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, ref FHitData CharacterHitData, out bool WasHitIgnored)
     {
         int ComboCount = CachedCharacter.CharacterController.PlayerState.ComboData.ComboCount;
         CharacterHitData.Damage = (int)(EHGameInstance.Instance.GetScaledDamageAtIndex(ComboCount) * CharacterHitData.Damage);
-        bool WasBlocked = base.ApplyDamageToOpponent(DamageComponent, ref CharacterHitData);
+        bool WasBlocked = base.ApplyDamageToOpponent(DamageComponent, ref CharacterHitData, out WasHitIgnored);
         CharacterAnimator.SetTrigger(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
         return WasBlocked;
     }

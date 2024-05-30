@@ -46,7 +46,7 @@
         },
         {
             "Key": "Des_Online",
-            "Value": "Play 1v1 matches online"
+            "Value": "Mainkan pertandingan 1v1 online"
         },
         {
             "Key": "ChrSl_Locked",
@@ -79,6 +79,10 @@
         {
             "Key": "Map_NmTrain",
             "Value": "ruang latihan"
+        },
+        {
+            "Key": "Map_NmHlTlk",
+            "Value": "HoloTalk"
         },
         {
             "Key": "Map_NmRand",

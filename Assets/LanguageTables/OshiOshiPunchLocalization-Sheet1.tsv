@@ -10,15 +10,16 @@ Des_Local	Play 1v1 Against A Player or CPU	与玩家或计算机进行一对一�
 Des_Training	Practice combos with no time limit	不带时间限制地练习连击	練習連擊，沒有時間限制	コンボを練習、時間制限なし	Berlatih kombo tanpa batas waktu	¡Practica combos sin límite de tiempo!
 Des_Settings	Toggle various game settings	切换各种游戏设置	切換各種遊戲設置	さまざまなゲーム設定を切り替えます	Pengaturan untuk mengganti berbagai peraturan permainan	Alternar varias configuraciones del juego
 Des_Exit	Thank you for playing!	感谢您游玩本游戏	感謝您遊玩本遊戲	ありがとうございます	Terimakasih telah bermain	¡Gracias por jugar!
-Des_Online	Play 1v1 matches online	Play 1v1 matches online	Play 1v1 matches online	Play 1v1 matches online	Play 1v1 matches online	Play 1v1 matches online
+Des_Online	Play 1v1 matches online	和大家一起在线切磋能力吧!	和大家一起在線切磋吧!	オンラインで1対1の試合をプレイ	Mainkan pertandingan 1v1 online	Juega partidos 1v1 en línea
 ChrSl_Locked	Locked	锁定	鎖定	ロックする	Mengunci	bloqueado
-ChrSl_Title	CHOOSE YOUR OSHI!	选中您的推子	選擇您的推子	推しを選択してください	Pilih pemain Anda	¡ELIGE TU OSHI!
+ChrSl_Title	CHOOSE YOUR OSHI!	选中您喜欢的偶像	選擇您的偶像	推しを選択してください	Pilih pemain Anda	¡ELIGE TU OSHI!
 ChrSl_P1	Player 1	玩家1	玩家1	プレイヤー 1	Pemain1	Jugador 1
 ChrSl_P2	Player 2	玩家2	玩家2	プレイヤー 2	Pemain2	Jugador 2
 ChrSl_Rebind	Rebind Inputs	重新绑定输入	重新綁定輸入	入力をリバインドする	Gabungkan kembali masukan	Volver a vincular entradas
 Map_SelTitl	SELECT A STAGE	选择场地	選擇場地	会場を選ぶ	Pilih tempat	SELECCIONA UNA ETAPA
 Map_NmShrine	Ancient Ones Shrine	古老神殿	古老神殿	古代神殿	Candi kuno	Ancient Ones Shrine
 Map_NmTrain	Training Room	训练室	訓練室	トレーニングルーム	ruang latihan	Habitación de entrenamiento
+Map_NmHlTlk	HoloTalk	Holo互聊	Holo互聊	HoloTalk	HoloTalk	HoloTalk
 Map_NmRand	Random	随机	隨機	ランダム	Acak	aleatorio
 Map_NmAtl	Atlantis	亚特兰蒂斯	亞特蘭蒂斯	アトランティス	Atlantis	Atlantis
 Key_Up	Up	上	上	上	Ke atas	Arriba
@@ -55,7 +56,7 @@ Sett_Confirm	Apply Changes	保存变更	保存變更	変更を適用する	Mener
 Sett_Cancel	Cancel	取消	取消	キャンセル	Membatalkan	Cancelar
 Gam_Hit	Hit!	会心一击!	精準命中!	打つ!	Hit!	Hit!
 Gam_Lding	Loading...	加载中…	載入中…	読み込み中…	memuat…	Cargando...
-Gam_Win	{0} Wins!	{0} 旗开得胜!	{0} 旗開得勝!	{0}あなたの勝ちです！	{0} Anda menang!	{0}¡Gana!
+Gam_Win	{0} Wins!	{0} 大获成功!	{0} 旗開得勝!	{0}あなたの勝ちです！	{0} Anda menang!	{0}¡Gana!
 Gam_Draw	Draw	双方平手	平局	勝負なし	Draw	Draw
 Gam_lose	Come on!	不要放弃!	多多練習!	心を失わないでください!	Jangan patah semangat	Esforzarse más
 Char_Gura	Gawr Gura	噶呜・古拉	噶呜・古拉	がうる·ぐら	Gawr Gura	Gawr Gura
@@ -89,7 +90,7 @@ Mul_SnIn	Signing In	登入中	登入中	サインイン	Masuk	Iniciando sesión
 Mul_Src	Searching For Players	寻找玩家	寻找玩家	Searching For Players	Searching For Players	Searching For Players
 Mul_WtFrPlr	Waiting For Player To Join	等候玩家前来挑战	等候玩家前來挑戰	プレイヤーの参加を待っています	Menunggu Pemain Untuk Bergabung	Esperando que el jugador se una
 Mul_PlrJn	Player Joined! Match Starting	玩家加入!比赛开始	玩家加入了!比賽開始!	プレイヤーが参加しました! 試合開始	Pemain bergabung! Permainan dimulai	¡El jugador se unió!  Inicio del partido
-Mul_Dis	Disconnected From Opponent. Returning	与对手断开连接了，返回	與對手斷開連接了!返回	相手との接続が切れました。 戻る	Terputus Dari Lawan.  Kembali	Desconectado del oponente.  Regresando
+Mul_Dis	Disconnected From Opponent. Returning	与对手断开连接了，即刻返回	與對手斷開連接了!即刻返回	相手との接続が切れました。 戻る	Terputus Dari Lawan.  Kembali	Desconectado del oponente.  Regresando
 Mul_Clr	Color	色彩风格	顏色風格	色指定	Warna	Color
 Mul_RtrnToLby	Back To Lobby	回到大厅	回到主場地	ロビーに戻る	Kembali ke Lobi	Volver al vestíbulo
 Mul_Sav	Save Changes	保存更改	保存更改	変更内容を保存	Simpan perubahan	Guardar cambios

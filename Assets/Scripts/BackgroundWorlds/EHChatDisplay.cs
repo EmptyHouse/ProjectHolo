@@ -55,6 +55,6 @@ public class EHChatDisplay : MonoBehaviour
             Nodes[(i + CurrentIndex) % Nodes.Length].transform.localPosition = new Vector3(0, -i * ChatSpacing, 0);
         }
         
-        TimeToWait = Random.Range(MinTimeWait, MaxTimeWait);
+        TimeToWait += Random.Range(MinTimeWait, MaxTimeWait);
     }
 }

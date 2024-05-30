@@ -10,6 +10,7 @@ public class EHNetworkContants
     {
         "atlantis",
         "shrine",
+        "holotalk",
         "training",
     };
 }

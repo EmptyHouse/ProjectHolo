@@ -46,7 +46,7 @@
         },
         {
             "Key": "Des_Online",
-            "Value": "Play 1v1 matches online"
+            "Value": "\u30aa\u30f3\u30e9\u30a4\u30f3\u30671\u5bfe1\u306e\u8a66\u5408\u3092\u30d7\u30ec\u30a4"
         },
         {
             "Key": "ChrSl_Locked",
@@ -79,6 +79,10 @@
         {
             "Key": "Map_NmTrain",
             "Value": "\u30c8\u30ec\u30fc\u30cb\u30f3\u30b0\u30eb\u30fc\u30e0"
+        },
+        {
+            "Key": "Map_NmHlTlk",
+            "Value": "HoloTalk"
         },
         {
             "Key": "Map_NmRand",

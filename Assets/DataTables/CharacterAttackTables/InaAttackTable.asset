@@ -24,7 +24,7 @@ MonoBehaviour:
         InAirKnockback: {x: 3.5, y: 5}
         HitStunFrames: 14
         ShieldStunFrames: 14
-        HitFreezeFrames: 10
+        HitFreezeFrames: 8
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
@@ -39,7 +39,7 @@ MonoBehaviour:
         InAirKnockback: {x: 1, y: 5}
         HitStunFrames: 5
         ShieldStunFrames: 5
-        HitFreezeFrames: 5
+        HitFreezeFrames: 4
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
@@ -49,9 +49,9 @@ MonoBehaviour:
         Knockback: {x: 3, y: 0}
         BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 3, y: 10}
-        HitStunFrames: 15
-        ShieldStunFrames: 15
-        HitFreezeFrames: 12
+        HitStunFrames: 14
+        ShieldStunFrames: 14
+        HitFreezeFrames: 8
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
@@ -60,12 +60,12 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 1500
+        Damage: 1400
         Knockback: {x: 2, y: 0}
         BlockedKnockback: {x: 2, y: 0}
         InAirKnockback: {x: 2, y: 8}
-        HitStunFrames: 20
-        ShieldStunFrames: 20
+        HitStunFrames: 18
+        ShieldStunFrames: 18
         HitFreezeFrames: 12
         AttackType: 0
         AttackHeight: 0
@@ -81,7 +81,7 @@ MonoBehaviour:
         InAirKnockback: {x: 2, y: 0}
         HitStunFrames: 6
         ShieldStunFrames: 6
-        HitFreezeFrames: 5
+        HitFreezeFrames: 4
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
@@ -102,7 +102,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 1200
+        Damage: 1300
         Knockback: {x: 1.5, y: 0}
         BlockedKnockback: {x: 1.5, y: 0}
         InAirKnockback: {x: 1.5, y: 14}
@@ -122,8 +122,8 @@ MonoBehaviour:
         BlockedKnockback: {x: -0.75, y: 0}
         InAirKnockback: {x: -1, y: 6}
         HitStunFrames: 10
-        ShieldStunFrames: 5
-        HitFreezeFrames: 4
+        ShieldStunFrames: 10
+        HitFreezeFrames: 3
         AttackType: 0
         AttackHeight: 1
         HitAudioOverride: {fileID: 0}
@@ -193,18 +193,18 @@ MonoBehaviour:
         Knockback: {x: -2, y: 0}
         BlockedKnockback: {x: -2, y: 0}
         InAirKnockback: {x: -2, y: 8}
-        HitStunFrames: 8
-        ShieldStunFrames: 8
-        HitFreezeFrames: 4
+        HitStunFrames: 12
+        ShieldStunFrames: 12
+        HitFreezeFrames: 3
         AttackType: 0
         AttackHeight: 2
         HitAudioOverride: {fileID: 0}
     - NormalizeTimeForHit: 0.5
       HitData:
         Damage: 650
-        Knockback: {x: 3, y: 32}
+        Knockback: {x: 3, y: 30}
         BlockedKnockback: {x: 3, y: 0}
-        InAirKnockback: {x: 3, y: 32}
+        InAirKnockback: {x: 3, y: 30}
         HitStunFrames: 25
         ShieldStunFrames: 15
         HitFreezeFrames: 15
@@ -217,10 +217,10 @@ MonoBehaviour:
     - NormalizeTimeForHit: 0
       HitData:
         Damage: 0
-        Knockback: {x: 0, y: 0}
+        Knockback: {x: 10, y: 0}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
-        HitStunFrames: 0
+        HitStunFrames: 15
         ShieldStunFrames: 0
         HitFreezeFrames: 0
         AttackType: 0

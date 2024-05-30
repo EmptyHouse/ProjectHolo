@@ -5,9 +5,11 @@ using UnityEngine;
 
 public class EHNinomaeIna : EHPlayableCharacter
 {
-    [SerializeField]
-    private int MaxPortals = 2;
+    [SerializeField] private int MaxPortals = 2;
+    [SerializeField] private int MaxTakos = 2;
     public EHInaPortal[] Portals;
+    public EHTako[] Takos;
+    private int CurrentTakoIndex = 0;
     private int CurrentPortalIndex = 0;
     [SerializeField]
     private EHEffect SuperAttackEffect;
@@ -16,6 +18,7 @@ public class EHNinomaeIna : EHPlayableCharacter
     {
         base.Awake();
         Portals = new EHInaPortal[MaxPortals];
+        Takos = new EHTako[MaxTakos];
         CharacterDamageComponent.OnCharacterWasHit += OnCharacterWasHit;
     }
 
@@ -23,6 +26,32 @@ public class EHNinomaeIna : EHPlayableCharacter
     {
         EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
         ActorPhysics.Velocity = FVector2.Zero;
+    }
+
+    public void AddTako(EHTako Tako)
+    {
+        if (Takos[CurrentTakoIndex] != null)
+        {
+            RemoveTako(Takos[CurrentTakoIndex]);
+        }
+
+        Takos[CurrentTakoIndex++] = Tako;
+        CurrentTakoIndex %= Takos.Length;
+    }
+
+    public void RemoveTako(EHTako Tako)
+    {
+        if (!Tako) return;
+        for (int i = 0; i < Takos.Length; ++i)
+        {
+            if (Takos[i] == Tako)
+            {
+                CurrentTakoIndex = i;
+                Takos[i].SetReadyToAttack();
+                Takos[i] = null;
+                return;
+            }
+        }
     }
 
     public void AddPortal(EHInaPortal Portal)
