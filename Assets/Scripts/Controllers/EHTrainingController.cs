@@ -6,7 +6,7 @@ namespace EmptyHouseGames.Training
     // We may have to include something to swap between different types of controllers for our training mode in the future...
     public class EHTrainingController : EHBaseController
     {
-        private int BlockFirstTimeToWait = 30;
+        private int BlockFirstTimeToWait = 20;
         private int BlockFirstTimer = 0;
         private EButtonInput ButtonInput;
         private int BurstFrame = -1;
