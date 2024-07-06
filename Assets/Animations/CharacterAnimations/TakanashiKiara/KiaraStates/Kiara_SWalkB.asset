@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
+  m_Name: Kiara_SWalkB
+  m_EditorClassIdentifier: 
+  ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter: []
+  ClipDataList:
+  - Clips:
+    - {fileID: 7400000, guid: 2cf81964834b68c4a83bf6f9dcbe6f68, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []
+  - Clips:
+    - {fileID: 7400000, guid: 6ccfaab3bd872f04b90fd7640bc07acb, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions:
+    - StateName: 
+      HasExitTime: 0
+      ExitClipIndex: 0
+      Conditions:
+      - PropertyName: HInput
+        ConditionType: 2
+        Value: -1
+  - Clips:
+    - {fileID: 7400000, guid: 441156ae63177f8448927e1de681b9fd, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []
+  DoNotCache: 0
+  StateId: -457926342

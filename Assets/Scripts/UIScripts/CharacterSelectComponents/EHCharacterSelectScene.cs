@@ -160,7 +160,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
             string CharacterId = null;
             EHCharacterIcon CurrentIcon = null;
             CurrentCharacterSelection[PlayerIndex].CharacterIndex = CharacterIndex;
-            if (CharacterIndex >= 0 && CharacterIndex < CurrentCharacterSelection.Length)
+            if (CharacterIndex >= 0 && CharacterIndex < SelectableUIList.Count)
             {
                 CurrentIcon = (EHCharacterIcon)SelectableUIList[CharacterIndex];
                 CharacterId = CurrentIcon.CharacterId;

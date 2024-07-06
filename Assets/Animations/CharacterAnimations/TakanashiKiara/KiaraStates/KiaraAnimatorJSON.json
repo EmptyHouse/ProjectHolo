@@ -1,0 +1,566 @@
+{
+    "DefaultState" : "Kiara_Default",
+    "AnimProperties" : 
+    [
+        {
+            "_comment" : "-----------------------------------Movement Parameters------------------------------------------------",
+            "PropertyName" : "HInput",
+            "PropertyType" : 2
+        },
+        {
+            "PropertyName" : "VInput",
+            "PropertyType" : 2
+        },
+        {
+            "PropertyName" : "VVelocity",
+            "PropertyType" : 1
+        },
+        {
+            "PropertyName" : "IsInAir",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName":  "Jump",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "DashF",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "DashB",
+            "PropertyType" : 3
+        },
+        {
+            "_comment" :"-----------------------------------Attack Parameters------------------------------------------------",
+            "PropertyName" : "AnyAttack",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "LightPress",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "LightRelease",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "Light",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "MediumPress",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "MediumRelease",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "Medium",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "HeavyPress",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "HeavyRelease",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "Heavy",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "SpecialPress",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "SpecialRelease",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "Special",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "Grab",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "GrabId",
+            "PropertyType" : 2
+        },
+        {
+            "PropertyName" : "Burst",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "BlockBurst",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "QCF",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "QCB",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "DoubleQCF",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "DoubleD",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "EXBars",
+            "PropertyType" : 2
+        },
+        {
+            "_comment" :"-----------------------------------Hit Parameters------------------------------------------------",
+            "PropertyName" : "HitConfirm",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "WasHit",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "HitStun",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "IsDead",
+            "PropertyType" : 0
+        },
+        {
+            "PropertyName" : "HitType",
+            "PropertyType" : 2
+        },
+        {
+            "_comment" :"-----------------------------------Other Parameters------------------------------------------------",
+            "PropertyName" : "Win",
+            "PropertyType" : 3
+        }
+    ],
+    "AnyState" : 
+    {
+        "StateName" : "AnyState",
+        "Transitions" : 
+        [
+            {
+                "StateName" : "Kiara_Burst",
+                "Conditions" : 
+                [
+                    {
+                        "PropertyName" : "Burst"
+                    },
+                    {
+                        "PropertyName" : "BlockBurst",
+                        "Value" : 0
+                    }
+                ]
+            }
+        ]
+    },
+    "States" : 
+    [
+        {
+            "_comment" : "_________________________Standing States_______________________",
+            "StateName" : "Kiara_SIdle",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SStandToCrouch",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SWalkF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SWalkB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SWalkF",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SIdle",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Kiara_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SStandToCrouch",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SWalkB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SWalkB",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SIdle",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Kiara_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SStandToCrouch",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SWalkF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SDashF",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }, 
+                {
+                    "StateName" : "Kiara_SJumpStart",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SWalkB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SDashB",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SStandToCrouch",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_CCrouch",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Kiara_CCrouchToStand",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : -1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SJumpStart",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_AInAir"
+                }
+            ]
+        },
+
+        {
+            "_comment" :"_________________________Aerial States_______________________",
+            "StateName" : "Kiara_AInAir",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SIdle",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_AJump",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_ADashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_ADashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_AJump",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_AInAir",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_ADashF",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_ADashB",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "_comment" :"_________________________Crouching States_______________________",
+            "StateName" : "Kiara_CCrouch",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_CCrouchToStand",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : -1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_CCrouchToStand",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SIdle",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Kiara_SStandToCrouch",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "_comment" :"_________________________Hit States_______________________",
+            "StateName" : "Kiara_Burst",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        }
+    ],
+    "Transitions" : 
+    [
+        {
+            "StateName" : "Kiara_Default",
+            "Transitions" :
+            [
+                {
+                    "StateName" : "Kiara_AInAir",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SIdle"
+                }
+            ]
+        }
+    ]
+}

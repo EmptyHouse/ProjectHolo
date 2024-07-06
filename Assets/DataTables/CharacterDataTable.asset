@@ -155,3 +155,78 @@ MonoBehaviour:
     - CommandName: 'Forbidden Magic '
       CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 817022019, guid: 6e37a6f6d15c63e48b6f7a59ea83e15a, type: 3}
+  - Id: kiara
+    CharacterName:
+      TextId: Char_Kiara
+      TextHashCode: 1413313063
+    CharacterStats:
+      MaxHealth: 22000
+    IsLocked: 0
+    CharacterToLoad: {fileID: 3516668926920809225, guid: e557e0e46cea44647ad9d9f5ae00752c, type: 3}
+    CharacterAttackTable: {fileID: 11400000, guid: 0beabd51d818a8646a87d53dfcc9bcf4, type: 2}
+    CharacterIcon: {fileID: 1797604562, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
+    CharacterSelectImage: {fileID: -1621606886, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
+    MatchIntroPortrait: {fileID: -1416915646, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
+    ColorPalettes:
+    - {fileID: 2800000, guid: 854906f21e21bd343a639143e96e2ce3, type: 3}
+    - {fileID: 2800000, guid: e9b902d058763ad408b5f6562ce00403, type: 3}
+    - {fileID: 2800000, guid: ed321d3baf916e74caa263f129b6ba20, type: 3}
+    - {fileID: 2800000, guid: e5e51264ecd699746abba4ec44e9c684, type: 3}
+    - {fileID: 2800000, guid: c7c9b0af160d7114b95722f066904f78, type: 3}
+    - {fileID: 2800000, guid: 79886585b9bd43c4ab4e22521e836704, type: 3}
+    - {fileID: 2800000, guid: 73634894c8b72b444a24f4eb6589de5c, type: 3}
+    CharacterCommandList:
+    - CommandName: 'Book Worm '
+      CommandIcons: {fileID: 793725967, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -1428913076, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+    - CommandName: 'Speed Reader '
+      CommandIcons: {fileID: -1923043989, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 451460340, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+    - CommandName: 'Crow-Bonk  '
+      CommandIcons: {fileID: -2136011396, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -940659435, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
+    - CommandName: 'Tenta-Spin '
+      CommandIcons: {fileID: -1601830860, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -255179121, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+    - CommandName: Tako-Time
+      CommandIcons: {fileID: 884059733, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -623617058, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
+    - CommandName: Dr. Oopsie
+      CommandIcons: {fileID: -1450220267, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -1547655916, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
+    - CommandName: Low Blow
+      CommandIcons: {fileID: -210147804, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1825011717, guid: 63249e231fe5fe74093e90cc4a8c5e9c, type: 3}
+    - CommandName: 'Cursed Ascent '
+      CommandIcons: {fileID: -802573295, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -192749552, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+    - CommandName: Blunt Narrative
+      CommandIcons: {fileID: -2019131704, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1679166952, guid: 5a993911fd3d9884fb54cd9d6a87083c, type: 3}
+    - CommandName: 'Cthulhu''s Reach '
+      CommandIcons: {fileID: -1927231710, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -2027550419, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+    - CommandName: Crushing Descension
+      CommandIcons: {fileID: 572136427, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1631972344, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+    - CommandName: Tako-Time
+      CommandIcons: {fileID: -750711617, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -623617058, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
+    - CommandName: Eldritch Horror
+      CommandIcons: {fileID: -1579710594, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 66154170, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+    - CommandName: Eldritch Horror EX
+      CommandIcons: {fileID: 897791291, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 66154170, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+    - CommandName: Mysic Summon
+      CommandIcons: {fileID: -624711153, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 932854015, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+    - CommandName: Mystic Summon EX
+      CommandIcons: {fileID: 1180573270, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 932854015, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+    - CommandName: Ancient Blast
+      CommandIcons: {fileID: -944684946, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 817347033, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+    - CommandName: 'Forbidden Magic '
+      CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 817022019, guid: 6e37a6f6d15c63e48b6f7a59ea83e15a, type: 3}
