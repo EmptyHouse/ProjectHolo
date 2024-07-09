@@ -148,7 +148,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         protected void SelectCharacterIndex(int CharacterIndex, int PlayerIndex, bool AllowRollover = true)
         {
             int PreviousSelectionIndex = CurrentCharacterSelection[PlayerIndex].CharacterIndex;
-            if (PreviousSelectionIndex >= 0 && PreviousSelectionIndex < CurrentCharacterSelection.Length)
+            if (PreviousSelectionIndex >= 0 && PreviousSelectionIndex < SelectableUIList.Count)
             {
                 EHCharacterIcon PreviousIcon = (EHCharacterIcon) SelectableUIList[PreviousSelectionIndex];
                 PreviousIcon.OnCharacterDeselectPlayerIndex(PlayerIndex);
