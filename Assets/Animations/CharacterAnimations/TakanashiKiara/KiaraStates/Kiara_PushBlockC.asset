@@ -10,12 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
-  m_Name: Ina_HitBlockedS
+  m_Name: Kiara_PushBlockC
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter: []
   ClipDataList:
   - Clips:
-    - {fileID: 7400000, guid: e0c18f9471aa4a44bbdc74f3165a59ba, type: 2}
+    - {fileID: 7400000, guid: 956af736d69e6494a9deeceb12c6561c, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
+  DoNotCache: 0
+  StateId: 1426865023

@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
-  m_Name: Ina_HitA
+  m_Name: Kiara_HitA
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter: []
   ClipDataList:
   - Clips:
-    - {fileID: 7400000, guid: 42ee58c4e2bb7404d8aed092cb7a47c9, type: 2}
+    - {fileID: 7400000, guid: 29e1e10ce8cf71540b48fef8ebdbfae5, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions:
@@ -27,12 +28,14 @@ MonoBehaviour:
         ConditionType: 3
         Value: 0
   - Clips:
-    - {fileID: 7400000, guid: 41af63e922cfa504b908d62afc196ad2, type: 2}
+    - {fileID: 7400000, guid: 287bbb3f89a906840976224b7e7d6afc, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
   - Clips:
-    - {fileID: 7400000, guid: d42b8791306de544d9709ec520f436a1, type: 2}
+    - {fileID: 7400000, guid: 3106cb64babaafa4fa5b237fdc75399a, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
+  DoNotCache: 0
+  StateId: -1564673925

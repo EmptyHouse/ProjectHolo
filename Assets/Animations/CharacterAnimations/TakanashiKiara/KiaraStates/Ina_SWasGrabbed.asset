@@ -13,15 +13,18 @@ MonoBehaviour:
   m_Name: Ina_SWasGrabbed
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter: []
   ClipDataList:
   - Clips:
-    - {fileID: 7400000, guid: e74bb49ba2f3c864e96dd4f7f9d49f95, type: 2}
+    - {fileID: 7400000, guid: ee2279be6e31879428b5687b7aa791ea, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
   - Clips:
-    - {fileID: 7400000, guid: 29e28fead971e3048bed080b3276d4a6, type: 2}
-    - {fileID: 7400000, guid: 63d087b458fe90b48bd225ec24ac00a9, type: 2}
+    - {fileID: 7400000, guid: 68a6200168e529246bbd43723f35d10f, type: 2}
+    - {fileID: 7400000, guid: 813fbf8ae5204074db3421cb77d0bc0e, type: 2}
     PropertyOffset: GrabId
     AlternatingClipType: 2
     ExitTransitions: []
+  DoNotCache: 0
+  StateId: -1980172833
