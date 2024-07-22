@@ -539,6 +539,245 @@
                     "HasExitTime" : true
                 }
             ]
+        },
+        {
+            "StateName" : "Kiara_HitS",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_HitA",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_HitKnockdown",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "VVelocity",
+                            "ConditionType" : 3,
+                            "Value" : 0.1
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_HitTach",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_HitKnockdownStart",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_HitKnockdown",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_HitKnockdown",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_HitKnockdownDead",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsDead",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_CCrouch",
+                    "HasExitTime" : true,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_HitKnockdownDead"
+        },
+        {
+            "StateName" : "Kiara_SWasGrabbed",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Kiara_SGrabTech",
+                    "ExitClipIndex" : 0,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SGrabTech",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+
+        },
+        {
+            "StateName" : "GrabBreak",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_HitBlockedC",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_PushBlock",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_CCrouch",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_HitBlockedA",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_PushBlock",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_HitBlockedS",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_PushBlock",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_Default",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitStun",
+                            "Value" : 0
+                        }
+                    ]
+                }                
+            ]
+        },
+        {
+            "StateName" : "Kiara_PushBlockA",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_PushBlockC",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_PushBlockS",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
         }
     ],
     "Transitions" : 
@@ -559,6 +798,45 @@
                 },
                 {
                     "StateName" : "Kiara_SIdle"
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_StandingAttack"
+        },
+        {
+            "StateName" : "Kiara_CrouchingAttack"
+        },
+        {
+            "StateName" : "Kiara_AirAttack"
+        },
+        {
+            "StateName" : "Kiara_PushBlock",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_PushBlockA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_PushBlockC",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_PushBlockS"
                 }
             ]
         }

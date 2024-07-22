@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85d9842b92b754e42b70a5cd8a7c557c, type: 3}
-  m_Name: Ina_SWasGrabbed
+  m_Name: Kara_SWasGrabbed
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
   ActivateBoolsOnEnter: []
