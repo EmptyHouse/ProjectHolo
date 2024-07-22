@@ -236,12 +236,16 @@ PrefabInstance:
       value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: GameConfig.PlayerConfigs.Array.data[0].PlayerId
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[0].CharacterId
       value: ina
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[1].CharacterId
-      value: gura
+      value: kiara
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[0].ColorPalette

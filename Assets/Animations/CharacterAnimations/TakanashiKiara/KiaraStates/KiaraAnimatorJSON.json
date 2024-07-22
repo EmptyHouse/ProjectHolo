@@ -153,6 +153,15 @@
         "Transitions" : 
         [
             {
+                "StateName" : "Kiara_WasHit",
+                "Conditions" : 
+                [
+                    {
+                        "PropertyName" : "WasHit"
+                    }
+                ]
+            },
+            {
                 "StateName" : "Kiara_Burst",
                 "Conditions" : 
                 [
@@ -578,7 +587,7 @@
             ]
         },
         {
-            "StateName" : "Kiara_HitTach",
+            "StateName" : "Kiara_HitTech",
             "Transitions" : 
             [
                 {
@@ -798,6 +807,118 @@
                 },
                 {
                     "StateName" : "Kiara_SIdle"
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_Blocked",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_HitBlockedA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_HitBlockedC",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_HitBlockedS"
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_WasHit",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SWasGrabbed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitType",
+                            "ConditionType" : 0,
+                            "Value" : 3
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_Blocked",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitType",
+                            "ConditionType" : 0,
+                            "Value" : 2
+                        }
+                    ]
+                }, 
+                {
+                    "StateName" : "Kiara_HitKnockdownStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsDead",
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "VVelocity",
+                            "ConditionType" : 3,
+                            "Value" : 0.001
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_HitKnockdownStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitType",
+                            "ConditionType" : 0,
+                            "Value" : 4
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_HitA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_HitA",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VVelocity",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_HitS"
                 }
             ]
         },

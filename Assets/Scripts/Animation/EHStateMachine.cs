@@ -283,6 +283,10 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         foreach (EHState State in AllValidStates)
         {
             EHState StateInstance = Instantiate(State);
+            if (!JsonStateMap.ContainsKey(State.StateId))
+            {
+                Debug.LogError($"Key Missing For State: {State.name}");
+            }
             StateInstance.InitializeState(this, JsonStateMap[State.StateId]);
             InstanceStateMap.Add(State.StateId, StateInstance);
         }
