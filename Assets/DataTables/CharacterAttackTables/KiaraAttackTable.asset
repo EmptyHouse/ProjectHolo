@@ -13,7 +13,19 @@ MonoBehaviour:
   m_Name: KiaraAttackTable
   m_EditorClassIdentifier: 
   Rows:
-  - Id: Gura_SAtkLight
-    AttackClip: {fileID: 7400000, guid: 495673c2c94a16d42aa62bb2e64ece40, type: 2}
-    HitDataList: []
-  HitConfirmFX: {fileID: 0}
+  - Id: Kiara_Burst
+    AttackClip: {fileID: 7400000, guid: f92899d849fc4ed4396cda6252339de9, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        Knockback: {x: 15, y: 25}
+        BlockedKnockback: {x: 10, y: 0}
+        InAirKnockback: {x: 15, y: 25}
+        HitStunFrames: 30
+        ShieldStunFrames: 20
+        HitFreezeFrames: 20
+        AttackType: 0
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+  HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}

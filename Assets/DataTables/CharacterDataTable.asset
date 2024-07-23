@@ -29,8 +29,9 @@ MonoBehaviour:
     - {fileID: 2800000, guid: 167363c9e0ef47d4e93777ac65ae856d, type: 3}
     - {fileID: 2800000, guid: 62969dcffae8a174aa2ba6a836049058, type: 3}
     - {fileID: 2800000, guid: 535432684dec8e34a93ad5b615c73566, type: 3}
-    - {fileID: 2800000, guid: f7e6ada696b123e4ea270897cae49d06, type: 3}
+    - {fileID: 2800000, guid: 0771557bcc69a3849b6c4fab672b04e0, type: 3}
     - {fileID: 2800000, guid: 32dda168c5b25dc409e32ae630921667, type: 3}
+    - {fileID: 2800000, guid: b491b6f3b63a99a40b241a52734bf802, type: 3}
     - {fileID: 2800000, guid: cec1ebc02513fc541a96aba7cc3a7f67, type: 3}
     CharacterCommandList:
     - CommandName: Wake Up Slap
@@ -96,10 +97,11 @@ MonoBehaviour:
     ColorPalettes:
     - {fileID: 2800000, guid: eb17ee188ba4df24abcecd834619aa3d, type: 3}
     - {fileID: 2800000, guid: 59678b18ac6d6a9439a439ed1aae3596, type: 3}
-    - {fileID: 2800000, guid: 30594f69d658d1c4abc1bb81e8135a8c, type: 3}
     - {fileID: 2800000, guid: 1c497db5a33404047a96a74becba9bad, type: 3}
     - {fileID: 2800000, guid: 462bf98f8b6cfaf49a99f6e8748a0430, type: 3}
     - {fileID: 2800000, guid: 95e093e56d67dc447b8146f8e752bab0, type: 3}
+    - {fileID: 2800000, guid: 7711da2812be2cf49a9a4df5a613a6bc, type: 3}
+    - {fileID: 2800000, guid: 49f5508c7bb51804d8213bf0b5253599, type: 3}
     CharacterCommandList:
     - CommandName: 'Book Worm '
       CommandIcons: {fileID: 793725967, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
@@ -173,7 +175,7 @@ MonoBehaviour:
     - {fileID: 2800000, guid: ed321d3baf916e74caa263f129b6ba20, type: 3}
     - {fileID: 2800000, guid: e5e51264ecd699746abba4ec44e9c684, type: 3}
     - {fileID: 2800000, guid: c7c9b0af160d7114b95722f066904f78, type: 3}
-    - {fileID: 2800000, guid: 79886585b9bd43c4ab4e22521e836704, type: 3}
+    - {fileID: 2800000, guid: be1a76fe285387f40bb615b85e5a7c70, type: 3}
     - {fileID: 2800000, guid: 73634894c8b72b444a24f4eb6589de5c, type: 3}
     CharacterCommandList:
     - CommandName: 'Book Worm '
