@@ -55,7 +55,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         public float AnimVerticalSpeed = 0;
         [HideInInspector]
         public EMovementState AnimMovementState;
-        // Indicates whether or not we are in a state that allows us to change directions
+        // Indicates whether we are in a state that allows us to change directions
         [HideInInspector]
         public bool AnimCanChangeDirections;
         [HideInInspector]
