@@ -173,11 +173,15 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         
         // Apply the appropriate animation events
         float KnockbackSign = Mathf.Sign(GetActorPosition().X - SourceOwner.r_Position.X);
-        EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
-        HitstunEffect.SetDurationFrames(HitStunFrames);
-        HitstunEffect.HitData = HitData;
-        HitstunEffect.HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
-        HitstunEffect.WasBlocked = WasBlocking;
+        EHHitstunEffect HitstunEffect = null;
+        if (HitData.AttackType != EAttackType.NoHitstun)
+        {
+            HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
+            HitstunEffect.SetDurationFrames(HitStunFrames);
+            HitstunEffect.HitData = HitData;
+            HitstunEffect.HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
+            HitstunEffect.WasBlocked = WasBlocking;
+        }
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
         bool IsInAir = CachedCharacter.MovementComponent.r_IsInAir;
         Vector2 KnockbackVel = IsInAir ? HitData.InAirKnockback : HitData.Knockback;
@@ -191,7 +195,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         
         CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitFreeze);
-        CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
+        if (HitstunEffect) CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
+        
         OnCharacterWasHit?.Invoke(HitData);
         return WasBlocking;
     }

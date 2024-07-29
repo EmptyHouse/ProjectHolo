@@ -23,8 +23,9 @@ MonoBehaviour:
   - Clips:
     - {fileID: 7400000, guid: 68a6200168e529246bbd43723f35d10f, type: 2}
     - {fileID: 7400000, guid: 813fbf8ae5204074db3421cb77d0bc0e, type: 2}
+    - {fileID: 7400000, guid: 99f483cbbc04fb943bc378589c4ef374, type: 2}
     PropertyOffset: GrabId
     AlternatingClipType: 2
     ExitTransitions: []
   DoNotCache: 0
-  StateId: -1980172833
+  StateId: -1875269014

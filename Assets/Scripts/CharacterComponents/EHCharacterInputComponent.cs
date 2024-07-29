@@ -82,7 +82,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
                                                              EHBaseController.EButtonInput.Special;
     #endregion const directional inputs
 
-    private enum EDirectionalInput : byte
+    protected enum EDirectionalInput : byte
     {
         DownBack = 0,
         Down = 1,
@@ -117,7 +117,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     }
     #endregion monobehaviour methods
 
-    public void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
+    public virtual void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
         UpdateDirectionalInput(DeltaButtonInput);
         if (UpdateButtonInputsForAnimator(DeltaButtonInput, true))
@@ -127,7 +127,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         CheckForBurstInput(DeltaButtonInput);
     }
 
-    public void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
+    public virtual void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
         UpdateDirectionalInput(DeltaButtonInput);
         UpdateButtonInputsForAnimator(DeltaButtonInput, false);
@@ -197,7 +197,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
         return false;
     }
 
-    private EDirectionalInput ButtonInputToDirectionalInput(EHBaseController.EButtonInput ButtonInput)
+    protected EDirectionalInput ButtonInputToDirectionalInput(EHBaseController.EButtonInput ButtonInput)
     {
         int DirectionalInput = (int)EDirectionalInput.Neutral;
         DirectionalInput += ((EHBaseController.EButtonInput.Up & ButtonInput) != 0) ? 3 : 0;

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9dd99338ca3b3f429b42fdf49541c64, type: 3}
+  m_Name: Kiara_SAtkMedium
+  m_EditorClassIdentifier: 
+  ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter: []
+  ClipDataList:
+  - Clips:
+    - {fileID: 7400000, guid: 18fde211a8aa23140a84dfffbc4edd2c, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []
+  DoNotCache: 0
+  StateId: 1977951955
+  BlockBurst: 0

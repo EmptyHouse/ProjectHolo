@@ -278,7 +278,7 @@ Transform:
   m_GameObject: {fileID: 5222268033736427155}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.35, y: 0, z: 0}
+  m_LocalPosition: {x: 1.5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -576,7 +576,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   StateMachineJson: {fileID: 4900000, guid: 0a3931df14220794abed38ac53b94290, type: 3}
   AllValidStates:
-  - {fileID: 11400000, guid: e54e7c65d28ff694b91c50e65648177e, type: 2}
   - {fileID: 11400000, guid: f03df4f202d83f545a093c1d87f206a9, type: 2}
   - {fileID: 11400000, guid: 8b45ebc03c9e6ab4ca97640915237a5a, type: 2}
   - {fileID: 11400000, guid: f47c9c8f384514a4abffffb7906890f8, type: 2}
@@ -596,13 +595,21 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 12b5f08de6625624f822fe0397ec5d62, type: 2}
   - {fileID: 11400000, guid: b2dbb8345d5fa34479e006fea41f1712, type: 2}
   - {fileID: 11400000, guid: 725d6f07b0512104eb84e5682683e07c, type: 2}
+  - {fileID: 11400000, guid: bd1c5d4e048e9c2438308adb4df1973c, type: 2}
+  - {fileID: 11400000, guid: 33ad1459603207a45879f18ed0117ac6, type: 2}
+  - {fileID: 11400000, guid: 8ecefe87d665fb5468088da1b474f41c, type: 2}
+  - {fileID: 11400000, guid: 3f94732652885a742bc7c570fea8e035, type: 2}
   - {fileID: 11400000, guid: 290839d218b5e0944a3db06d13f833d1, type: 2}
   - {fileID: 11400000, guid: 6ffed342eb2900e40a0adb70092de720, type: 2}
+  - {fileID: 11400000, guid: 1c3ee0383109e2246a0e78b39a077e33, type: 2}
+  - {fileID: 11400000, guid: 3738f81ab85e5844ba6c893b07749fed, type: 2}
+  - {fileID: 11400000, guid: 7adf38c66bd169d4d9ddfb2ded0a79bd, type: 2}
   - {fileID: 11400000, guid: e2c17276809a0084fa164d9cf7570d1a, type: 2}
   - {fileID: 11400000, guid: 2d3c77a55f4a1e349a8f0b97c1f9c3c8, type: 2}
   - {fileID: 11400000, guid: 3b400e8a42d9a974f9aba475a64f8779, type: 2}
   - {fileID: 11400000, guid: 25d85e0d7bb11dc43ab7c5ceb464dd77, type: 2}
   - {fileID: 11400000, guid: 25483ce32d94f6f47bb2cdd568d2a0a0, type: 2}
+  - {fileID: 11400000, guid: e54e7c65d28ff694b91c50e65648177e, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0

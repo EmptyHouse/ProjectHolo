@@ -224,6 +224,15 @@
                     ]
                 },
                 {
+                    "StateName" : "Kiara_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Kiara_SWalkF",
                     "Conditions" : 
                     [
@@ -261,6 +270,15 @@
                     [
                         {
                             "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -317,6 +335,15 @@
                     ]
                 },
                 {
+                    "StateName" : "Kiara_StandingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Kiara_SStandToCrouch",
                     "Conditions" : 
                     [
@@ -368,6 +395,16 @@
                             "PropertyName" : "VInput",
                             "ConditionType" : 2,
                             "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_StandingAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -535,6 +572,78 @@
                             "Value" : 0
                         }
                     ]
+                }
+            ]
+        },
+        {
+            "_comment" : "_______________________Standing Attack States_______________________________",
+            "StateName" : "Kiara_SAtkLight",
+            "Transitions" : 
+            [
+
+            ]
+
+        },
+        {
+            "StateName" : "Kiara_SAtkMedium",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SAtkHeavy",
+            "Transitions" : 
+            [
+
+            ]
+        },
+        {
+            "StateName" : "Kiara_SAtkSpecial",
+            "Transitions" : 
+            [
+
+            ]
+        },
+        {
+            "StateName" : "Kiara_SGrabStart",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SGrabSuccess",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SGrabMiss",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SGrabMiss",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SGrabSuccess",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
                 }
             ]
         },
@@ -923,7 +1032,22 @@
             ]
         },
         {
-            "StateName" : "Kiara_StandingAttack"
+            "StateName" : "Kiara_StandingAttack",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SGrabStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkMedium"
+                }
+            ]
         },
         {
             "StateName" : "Kiara_CrouchingAttack"

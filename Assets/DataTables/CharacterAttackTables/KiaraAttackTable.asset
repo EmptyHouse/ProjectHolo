@@ -13,6 +13,21 @@ MonoBehaviour:
   m_Name: KiaraAttackTable
   m_EditorClassIdentifier: 
   Rows:
+  - Id: Kiara_SAtkMedium
+    AttackClip: {fileID: 7400000, guid: 18fde211a8aa23140a84dfffbc4edd2c, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1400
+        Knockback: {x: 6, y: 0}
+        BlockedKnockback: {x: 6, y: 0}
+        InAirKnockback: {x: 6, y: 8}
+        HitStunFrames: 18
+        ShieldStunFrames: 18
+        HitFreezeFrames: 12
+        AttackType: 0
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
   - Id: Kiara_Burst
     AttackClip: {fileID: 7400000, guid: f92899d849fc4ed4396cda6252339de9, type: 2}
     HitDataList:
@@ -26,6 +41,48 @@ MonoBehaviour:
         ShieldStunFrames: 20
         HitFreezeFrames: 20
         AttackType: 0
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+  - Id: Kiara_GrabSuccess
+    AttackClip: {fileID: 7400000, guid: 2fa3d24b5dec3ff4b881796e08e2fe14, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 100
+        Knockback: {x: 0, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
+        InAirKnockback: {x: 0, y: 0}
+        HitStunFrames: 0
+        ShieldStunFrames: 0
+        HitFreezeFrames: 0
+        AttackType: 5
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+    - NormalizeTimeForHit: 0.8333333
+      HitData:
+        Damage: 1600
+        Knockback: {x: 3, y: 32}
+        BlockedKnockback: {x: 0, y: 0}
+        InAirKnockback: {x: 0, y: 0}
+        HitStunFrames: 60
+        ShieldStunFrames: 0
+        HitFreezeFrames: 15
+        AttackType: 0
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+  - Id: Kiara_GrabStart
+    AttackClip: {fileID: 7400000, guid: 2f804111ad0cf22408a45f1dc4c624ef, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        Knockback: {x: 0, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
+        InAirKnockback: {x: 0, y: 0}
+        HitStunFrames: 120
+        ShieldStunFrames: 0
+        HitFreezeFrames: 0
+        AttackType: 2
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
   HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}
