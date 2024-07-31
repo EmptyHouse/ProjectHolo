@@ -46,7 +46,7 @@ AnimationClip:
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 0.5833333
+        time: 0.6333333
         value: {x: 2, y: 0, z: 0}
         inSlope: {x: Infinity, y: Infinity, z: Infinity}
         outSlope: {x: Infinity, y: Infinity, z: Infinity}
@@ -75,13 +75,13 @@ AnimationClip:
       value: {fileID: 1347644800, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
     - time: 0.33333334
       value: {fileID: -20519004, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
-    - time: 0.41666666
+    - time: 0.45
       value: {fileID: 66154170, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
-    - time: 0.5833333
-      value: {fileID: 1344675981, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
     - time: 0.6333333
+      value: {fileID: 1344675981, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+    - time: 0.7
       value: {fileID: 1432956850, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
-    - time: 0.6666667
+    - time: 0.73333335
       value: {fileID: 1432956850, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
     attribute: m_Sprite
     path: Sprite
@@ -129,7 +129,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.68333334
+    m_StopTime: 0.75
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -177,7 +177,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.5833333
+        time: 0.6333333
         value: 2
         inSlope: Infinity
         outSlope: Infinity
@@ -225,7 +225,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.5833333
+        time: 0.6333333
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -273,7 +273,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.5833333
+        time: 0.6333333
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -307,14 +307,14 @@ AnimationClip:
     floatParameter: 0
     intParameter: 1
     messageOptions: 0
-  - time: 0.45
+  - time: 0.48333332
     functionName: OnLaunchProjectile
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 1
     messageOptions: 0
-  - time: 0.6166667
+  - time: 0.6666667
     functionName: OnLaunchProjectile
     data: 
     objectReferenceParameter: {fileID: 0}
