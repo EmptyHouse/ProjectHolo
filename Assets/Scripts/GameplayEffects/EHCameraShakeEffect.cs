@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "CameraShake", menuName = "GameplayEffects/CameraShake", order = 0)]
 public class EHCameraShakeEffect : EHEffect
 {
     public float ShakeIntensity;
+    public float CameraShakeDecay;
     private EHFollowCamera CameraActor;
 
     #region override methods

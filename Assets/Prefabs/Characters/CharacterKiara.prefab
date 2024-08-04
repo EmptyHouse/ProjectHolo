@@ -350,6 +350,7 @@ MonoBehaviour:
   EXEffect: {fileID: 11400000, guid: c6cc979ea4629c44aa0946e7ebe90ff4, type: 2}
   CharacterId: kiara
   CharacterType: 2
+  ParryEffectPrefab: {fileID: 0}
 --- !u!114 &7618363373520211783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -416,7 +417,7 @@ MonoBehaviour:
   AnimLayer: 0
   ColliderSize:
     X: 1.05
-    Y: 3.5
+    Y: 2.85
   ColliderPosition:
     X: 0
     Y: 0

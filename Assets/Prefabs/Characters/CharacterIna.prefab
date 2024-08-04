@@ -223,7 +223,7 @@ MonoBehaviour:
   AnimLayer: 0
   ColliderSize:
     X: 1
-    Y: 3.4
+    Y: 2.5
   ColliderPosition:
     X: 0
     Y: 0

@@ -356,7 +356,7 @@ MonoBehaviour:
   AnimLayer: 0
   ColliderSize:
     X: 1.05
-    Y: 3.5
+    Y: 2.35
   ColliderPosition:
     X: 0
     Y: 0
@@ -433,6 +433,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MaxHealth: 1
   AnimCanBlock: 0
+  AnimOverheadInvulnerable: 0
 --- !u!114 &8445299807115424223
 MonoBehaviour:
   m_ObjectHideFlags: 0
