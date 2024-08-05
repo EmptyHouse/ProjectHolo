@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: Kiara_SAtkSpecial
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter: []
   ClipDataList:
   - Clips:
-    - {fileID: 7400000, guid: 3be5c053a64260344b29bbf5f9fc1896, type: 2}
+    - {fileID: 7400000, guid: 4484d1dbbb7ac96498b4d880838fab7c, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
+  DoNotCache: 0
+  StateId: 356016885
+  BlockBurst: 0

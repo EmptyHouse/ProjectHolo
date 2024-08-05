@@ -22,6 +22,9 @@
         },
         {
             "StateName" : "HitFX_DashFX"
+        },
+        {
+            "StateName" : "HitFX_ParryFX"
         }
     ]
 }

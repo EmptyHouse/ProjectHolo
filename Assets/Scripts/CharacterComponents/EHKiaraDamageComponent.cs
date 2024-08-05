@@ -3,7 +3,7 @@
 public class EHKiaraDamageComponent : EHCharacterDamageableComponent
 {
     private readonly int Anim_ParryTrigger = Animator.StringToHash("Parry");
-    public bool AnimIsParryActive;
+    [HideInInspector] public bool AnimIsParryActive;
     private EHKiara CachedKiaraActor;
 
     protected override void Awake()

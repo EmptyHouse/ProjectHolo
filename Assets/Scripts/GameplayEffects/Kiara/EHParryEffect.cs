@@ -1,8 +1,10 @@
 ﻿using UnityEngine;
 
+[CreateAssetMenu(fileName = "ParryEffect", menuName = "GameplayEffects/ParryEffect", order = 1)]
 public class EHParryEffect : EHEffect
 {
     [SerializeField] private AnimationClip ParryEndClip;
+    [SerializeField] private EHCameraShakeEffect CameraShakeEffect;
     [SerializeField] private int FramesToFreezeOpponent;
 
     public override void OnBeginEffect()
@@ -13,5 +15,23 @@ public class EHParryEffect : EHEffect
         HitFreeze.SetDurationFrames(FramesFromParryClip + FramesToFreezeOpponent);
         EffectManagerComponent.ApplyEffect(HitFreeze);
         r_ReadyToRemove = true;
+        if (CameraShakeEffect)
+        {
+            EHLocalGameMode LocalGameMode = GetLocalGameMode();
+            if (LocalGameMode)
+            {
+                LocalGameMode.MainGameCamera.EffectManagerComponent.ApplyEffect(Instantiate(CameraShakeEffect));
+            }
+        }
+    }
+
+    private EHLocalGameMode GetLocalGameMode()
+    {
+        if (EHGameInstance.Instance.GameMode is EHLocalGameMode)
+        {
+            return (EHLocalGameMode) EHGameInstance.Instance.GameMode;
+        }
+
+        return null;
     }
 }

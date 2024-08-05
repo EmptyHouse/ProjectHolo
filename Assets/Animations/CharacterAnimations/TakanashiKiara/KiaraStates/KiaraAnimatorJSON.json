@@ -145,6 +145,11 @@
             "_comment" :"-----------------------------------Other Parameters------------------------------------------------",
             "PropertyName" : "Win",
             "PropertyType" : 3
+        },
+        {
+            "_comment" : "--------------------------------Kiara Parameters--------------------------------------------------",
+            "PropertyName" : "Parry",
+            "PropertyType" : 3
         }
     ],
     "AnyState" : 
@@ -591,6 +596,54 @@
                 {
                     "StateName" : "Kiara_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Kiara_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
                 }
             ]
         },
@@ -605,7 +658,29 @@
             "StateName" : "Kiara_SAtkSpecial",
             "Transitions" : 
             [
-
+                {
+                    "StateName" : "Kiara_SAtkSpecialSuccess",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Parry"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SAtkSpecialSuccess",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
             ]
         },
         {
@@ -1041,6 +1116,15 @@
                     [
                         {
                             "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
                         }
                     ]
                 },

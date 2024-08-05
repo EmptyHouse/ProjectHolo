@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 
@@ -25,6 +23,7 @@ public class EHCameraShakeEffect : EHEffect
         float X = Random.Range(-1f, 1f);
         float Y = Random.Range(-1f, 1f);
         FVector2 Offset = new FVector2(X, Y) * ShakeIntensity;
+        ShakeIntensity -= EHTime.DeltaTime * CameraShakeDecay;
         CameraActor.SetLocalCameraOffset(Offset);
     }
 

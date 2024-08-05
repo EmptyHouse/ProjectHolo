@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Gura_SWasGrabbed
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter: []
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: fde983de82ac59d4f82c7ad6b6896660, type: 2}
@@ -22,6 +23,9 @@ MonoBehaviour:
   - Clips:
     - {fileID: 7400000, guid: fa4a47bd323eb234690ce7356aca6a87, type: 2}
     - {fileID: 7400000, guid: a51b94b59130e62489d440d924afb325, type: 2}
+    - {fileID: 7400000, guid: b50b06f82ff94c44d84095fb5c9194cd, type: 2}
     PropertyOffset: GrabId
     AlternatingClipType: 2
     ExitTransitions: []
+  DoNotCache: 0
+  StateId: -1543367018

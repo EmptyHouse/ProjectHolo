@@ -1,5 +1,7 @@
+using System;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace EmptyHouseGames.Training
 {
@@ -21,9 +23,38 @@ namespace EmptyHouseGames.Training
             TrainingState.OnResetRound += OnResetTraining;
         }
 
+        // private void Update()
+        // {
+        //     if (Keyboard.current.gKey.wasPressedThisFrame)
+        //     {
+        //         int Delay = 5;
+        //
+        //         PerformActionForFrames(EButtonInput.Down, Delay + 1);
+        //         PerformActionForFrames(EButtonInput.Down | EButtonInput.Left, Delay + 2);
+        //         PerformActionForFrames(EButtonInput.Left, Delay + 3);
+        //         PerformActionForFrames(EButtonInput.None, Delay + 4);
+        //         PerformActionForFrames(EButtonInput.Down, Delay + 5);
+        //         PerformActionForFrames(EButtonInput.Down | EButtonInput.Left, Delay + 6);
+        //         PerformActionForFrames(EButtonInput.Left, Delay + 7);
+        //         PerformActionForFrames(EButtonInput.Light, Delay + 10);
+        //         PerformActionForFrames(EButtonInput.None, Delay + 11);
+        //     }
+        // }
+        //
+        // public override void TickInput()
+        // {
+        //     // base.TickInput();
+        // }
+        
+        private void PerformActionForFrames(EButtonInput ActionToPerform, int DelayFrames = 0)
+        {
+            AssignButtonInputAtFrame(CurrentFrame + DelayFrames, ActionToPerform);
+        }
+
         public override void Tick()
         {
             base.Tick();
+            
             if (BlockFirstTimer > 0) BlockFirstTimer--;
         }
 
@@ -54,6 +85,8 @@ namespace EmptyHouseGames.Training
                     break;
             }
         }
+
+        
 
         public void OnCharacterWasHit(FHitData HitData)
         {

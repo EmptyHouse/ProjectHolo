@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19493a476246465fb4e93850ed70f1d4, type: 3}
+  m_Name: ParryEffect
+  m_EditorClassIdentifier: 
+  DurationFrames: 0
+  ParryEndClip: {fileID: 7400000, guid: 59fc7d286a78dfa42bf54ba82291e605, type: 2}
+  CameraShakeEffect: {fileID: 11400000, guid: 51eca57e6169f3a44999e719a4816c30, type: 2}
+  FramesToFreezeOpponent: 6
