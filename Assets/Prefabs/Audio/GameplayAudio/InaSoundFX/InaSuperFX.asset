@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56417d2019b68164a9a9e32ad7209564, type: 3}
+  m_Name: InaSuperFX
+  m_EditorClassIdentifier: 
+  audioId: InaSuper
+  AudioClipList:
+  - Clip: {fileID: 8300000, guid: 6cf7cad6e0f7f65419e231f5a15b3d46, type: 3}
+    Frequency: 0
+  MinVolume: 0.9
+  MaxVolume: 0.9
+  MinPitch: 1
+  MaxPitch: 1
+  IsLooping: 0

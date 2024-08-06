@@ -49,6 +49,7 @@ public class EHInaPortal : EHBaseProjectile, ITickable
     public override void OnDespawned()
     {
         base.OnDespawned();
+        SpriteComponent.gameObject.SetActive(true);
         OwningIna?.RemovePortal(this);
         OwningIna.CharacterDamageComponent.OnCharacterWasHit -= OnInaWasHitEvent;
         OwningIna = null;

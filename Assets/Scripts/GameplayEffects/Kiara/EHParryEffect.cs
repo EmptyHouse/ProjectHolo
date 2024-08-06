@@ -20,7 +20,7 @@ public class EHParryEffect : EHEffect
             EHLocalGameMode LocalGameMode = GetLocalGameMode();
             if (LocalGameMode)
             {
-                LocalGameMode.MainGameCamera.EffectManagerComponent.ApplyEffect(Instantiate(CameraShakeEffect));
+                LocalGameMode.MainGameCamera.StartCameraShake(CameraShakeEffect);
             }
         }
     }

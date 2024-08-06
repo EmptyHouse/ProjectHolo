@@ -122,6 +122,12 @@ public class EHFollowCamera : EHActor
         EffectManagerComponent.ApplyEffect(CameraShakeEffect);
     }
 
+    public void StartCameraShake(EHCameraShakeEffect CameraShakePrefab)
+    {
+        EHCameraShakeEffect NewCameraShake = Instantiate(CameraShakePrefab);
+        EffectManagerComponent.ApplyEffect(NewCameraShake);
+    }
+
     public void SetCameraBackgroundColor(Color BackgroundColor)
     {
         CachedMainCamera.backgroundColor = BackgroundColor;

@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b3c3614fdce2d04fbf0b497dc5246a2, type: 3}
   m_Name: ParryCameraShake
   m_EditorClassIdentifier: 
-  DurationFrames: 0
-  ShakeIntensity: 0
+  DurationFrames: 12
+  ShakeIntensity: 0.07
+  CameraShakeDecay: 0.2
