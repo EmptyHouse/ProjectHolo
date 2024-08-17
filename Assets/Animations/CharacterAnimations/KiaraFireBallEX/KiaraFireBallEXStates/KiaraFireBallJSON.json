@@ -1,0 +1,31 @@
+{
+    "DefaultState" : "KiaraFireBallEX_Idle",
+    "AnimProperties" : 
+    [
+        {
+            "PropertyName" : "Destroy",
+            "PropertyType" : 3
+        }
+    ],
+    "States" : 
+    [
+        {
+            "StateName" : "KiaraFireBallEX_Idle",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "KiaraFireBallEX_Destroy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Destroy"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "KiaraFireBallEX_Destroy"
+        }
+    ]
+}

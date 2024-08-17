@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CharacterPortraitSpriteAtlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 49c0a215b6a4edd438d3ad666d2a148b, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - e2d39f9090552aa4ca19229039ae6068: -1694487213
+    - e2d39f9090552aa4ca19229039ae6068: 1574237671
+    - e2d39f9090552aa4ca19229039ae6068: -843764409
+    - 125176072d1f6214fb9bc35a544ffebd: -259692392
+    - 125176072d1f6214fb9bc35a544ffebd: -571530390
+    - 125176072d1f6214fb9bc35a544ffebd: 1250229587
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: -1694487213, guid: e2d39f9090552aa4ca19229039ae6068, type: 3}
+  - {fileID: 1574237671, guid: e2d39f9090552aa4ca19229039ae6068, type: 3}
+  - {fileID: -843764409, guid: e2d39f9090552aa4ca19229039ae6068, type: 3}
+  - {fileID: -259692392, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
+  - {fileID: -571530390, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
+  - {fileID: 1250229587, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - gura_head
+  - gura_match
+  - gura_full
+  - ina_head
+  - ina_full
+  - ina_match
+  m_RenderDataMap: {}
+  m_Tag: CharacterPortraitSpriteAtlas
+  m_IsVariant: 0

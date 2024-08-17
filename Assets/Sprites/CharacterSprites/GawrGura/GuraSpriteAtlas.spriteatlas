@@ -1,0 +1,823 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GuraSpriteAtlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: de783e37cf8cbc447bfbc78bf74dcf16, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - c42b69509833dd9409eb3e3684f016dd: 1815655865
+    - c42b69509833dd9409eb3e3684f016dd: -567037712
+    - c42b69509833dd9409eb3e3684f016dd: -487183702
+    - c42b69509833dd9409eb3e3684f016dd: -2097408037
+    - cec1ebc02513fc541a96aba7cc3a7f67: 21300000
+    - 1ca9d611057c6734ea0dbb378aa20332: -1726640199
+    - 1ca9d611057c6734ea0dbb378aa20332: 1849393218
+    - 1ca9d611057c6734ea0dbb378aa20332: 1086620170
+    - 1ca9d611057c6734ea0dbb378aa20332: -230086745
+    - 1ca9d611057c6734ea0dbb378aa20332: -334493920
+    - 1ca9d611057c6734ea0dbb378aa20332: -271144912
+    - 1ca9d611057c6734ea0dbb378aa20332: -1154304208
+    - 1ca9d611057c6734ea0dbb378aa20332: 93311177
+    - 1ca9d611057c6734ea0dbb378aa20332: -1926447242
+    - c5932e51903e5414f95bbdc5372874c6: 948811950
+    - c5932e51903e5414f95bbdc5372874c6: 1509451544
+    - c5932e51903e5414f95bbdc5372874c6: 1240360741
+    - 2761f36178635934bb30c2575286709d: -94055912
+    - 2761f36178635934bb30c2575286709d: -1023274658
+    - 2761f36178635934bb30c2575286709d: -999507576
+    - 2761f36178635934bb30c2575286709d: 674328179
+    - 2761f36178635934bb30c2575286709d: 1191495476
+    - 2761f36178635934bb30c2575286709d: 1530769315
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 645652221
+    - 3dd5b1721d0532c43bdd6c368eb9a427: -1085098551
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 457222229
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 1044472634
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 2070384202
+    - 3dd5b1721d0532c43bdd6c368eb9a427: -1874660405
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 1982355657
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 575854533
+    - 3dd5b1721d0532c43bdd6c368eb9a427: -1959147139
+    - 3dd5b1721d0532c43bdd6c368eb9a427: -323188521
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 2119212606
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 221220415
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 1958255795
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 1258857103
+    - 3dd5b1721d0532c43bdd6c368eb9a427: -2086540852
+    - 3dd5b1721d0532c43bdd6c368eb9a427: -1913440805
+    - 3dd5b1721d0532c43bdd6c368eb9a427: -1454974103
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 1695357197
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 1410922045
+    - 3dd5b1721d0532c43bdd6c368eb9a427: 996209305
+    - 68a33993bff0451449c0fc8f71fecf23: 21300000
+    - 0a222bd3f6a72e64daf0be8b53d1c494: -1508859525
+    - 0a222bd3f6a72e64daf0be8b53d1c494: -134265356
+    - 0a222bd3f6a72e64daf0be8b53d1c494: -145076946
+    - 0a222bd3f6a72e64daf0be8b53d1c494: 1279732156
+    - 0a222bd3f6a72e64daf0be8b53d1c494: 1156885919
+    - 0a222bd3f6a72e64daf0be8b53d1c494: -1264267999
+    - 0a222bd3f6a72e64daf0be8b53d1c494: -2137637561
+    - 0a222bd3f6a72e64daf0be8b53d1c494: -1083428500
+    - 0a222bd3f6a72e64daf0be8b53d1c494: 980955477
+    - 0a222bd3f6a72e64daf0be8b53d1c494: -1608404682
+    - b491b6f3b63a99a40b241a52734bf802: 21300000
+    - 276c78f340d373b4ea7937e63a02c450: -1718156370
+    - 276c78f340d373b4ea7937e63a02c450: -2021109240
+    - 276c78f340d373b4ea7937e63a02c450: 1013308109
+    - 276c78f340d373b4ea7937e63a02c450: -920059115
+    - 276c78f340d373b4ea7937e63a02c450: -510405266
+    - 276c78f340d373b4ea7937e63a02c450: 192921636
+    - 276c78f340d373b4ea7937e63a02c450: -1394365898
+    - 276c78f340d373b4ea7937e63a02c450: 1090625199
+    - 9f9fb40424f94ee4d9a79082bce670bc: -673367924
+    - 9f9fb40424f94ee4d9a79082bce670bc: 1427229039
+    - 9f9fb40424f94ee4d9a79082bce670bc: 1029456350
+    - 9f9fb40424f94ee4d9a79082bce670bc: 1737916108
+    - 9f9fb40424f94ee4d9a79082bce670bc: 1487730626
+    - 9f9fb40424f94ee4d9a79082bce670bc: -2144317909
+    - 9f9fb40424f94ee4d9a79082bce670bc: 724476211
+    - 9f9fb40424f94ee4d9a79082bce670bc: 1049989168
+    - 9f9fb40424f94ee4d9a79082bce670bc: -2013823549
+    - 9f9fb40424f94ee4d9a79082bce670bc: 1468147999
+    - 9f9fb40424f94ee4d9a79082bce670bc: 248573007
+    - 9f9fb40424f94ee4d9a79082bce670bc: -423681191
+    - 9f9fb40424f94ee4d9a79082bce670bc: -508938031
+    - 9f9fb40424f94ee4d9a79082bce670bc: 1323024501
+    - 9f9fb40424f94ee4d9a79082bce670bc: 1500272058
+    - 9f9fb40424f94ee4d9a79082bce670bc: -412499315
+    - 9f9fb40424f94ee4d9a79082bce670bc: -2091177122
+    - 9f9fb40424f94ee4d9a79082bce670bc: 160506385
+    - 9f9fb40424f94ee4d9a79082bce670bc: 443561567
+    - 9f9fb40424f94ee4d9a79082bce670bc: -1468959790
+    - abfa91448c71c9243b78fb93b22a00ba: -1218215617
+    - abfa91448c71c9243b78fb93b22a00ba: -1657200017
+    - abfa91448c71c9243b78fb93b22a00ba: 383509644
+    - abfa91448c71c9243b78fb93b22a00ba: -1415468474
+    - abfa91448c71c9243b78fb93b22a00ba: 2135897969
+    - abfa91448c71c9243b78fb93b22a00ba: 979407886
+    - b3171d64f2cadaa4bacba5024da363da: 1986805351
+    - b3171d64f2cadaa4bacba5024da363da: -1988442755
+    - 5a3607c4268b2c44b91ab6d17d5f0980: 1983604274
+    - 5a3607c4268b2c44b91ab6d17d5f0980: 1779213178
+    - 5a3607c4268b2c44b91ab6d17d5f0980: -1091384603
+    - 5a3607c4268b2c44b91ab6d17d5f0980: -1355625806
+    - 5a3607c4268b2c44b91ab6d17d5f0980: -299053722
+    - 5a3607c4268b2c44b91ab6d17d5f0980: -287750447
+    - 5a3607c4268b2c44b91ab6d17d5f0980: 1721020505
+    - 5a3607c4268b2c44b91ab6d17d5f0980: -1843847985
+    - 5a3607c4268b2c44b91ab6d17d5f0980: -1443143567
+    - 5a3607c4268b2c44b91ab6d17d5f0980: 1795946511
+    - 0e63eb15d2c883a48b34a7973d3b1dae: 1814318718
+    - 0e63eb15d2c883a48b34a7973d3b1dae: -799059497
+    - 0e63eb15d2c883a48b34a7973d3b1dae: 148840216
+    - 0e63eb15d2c883a48b34a7973d3b1dae: -2059582662
+    - 0e63eb15d2c883a48b34a7973d3b1dae: 1540468600
+    - 0e63eb15d2c883a48b34a7973d3b1dae: -1636438676
+    - 50ad645539ff0354294b770c702fc8aa: -42831584
+    - 50ad645539ff0354294b770c702fc8aa: -145267541
+    - 50ad645539ff0354294b770c702fc8aa: 399341378
+    - 50ad645539ff0354294b770c702fc8aa: 476338046
+    - cee1695535653a947b41d781aaaf4d65: 21300000
+    - f4ea53f50f9daad4fb87012066b43dfa: -189307927
+    - f4ea53f50f9daad4fb87012066b43dfa: -255558503
+    - f4ea53f50f9daad4fb87012066b43dfa: 1557841508
+    - f4ea53f50f9daad4fb87012066b43dfa: 1742694677
+    - 186a457684604594a8692abb06e0d969: -1528380584
+    - 186a457684604594a8692abb06e0d969: 1456559107
+    - 186a457684604594a8692abb06e0d969: -1364588693
+    - 186a457684604594a8692abb06e0d969: 913409135
+    - 186a457684604594a8692abb06e0d969: 1547616366
+    - 186a457684604594a8692abb06e0d969: 691205789
+    - f7e6ada696b123e4ea270897cae49d06: 21300000
+    - 0715cbd63eeafc94b8baec1fb3dcf718: 1318420834
+    - 0715cbd63eeafc94b8baec1fb3dcf718: -1586295944
+    - 0715cbd63eeafc94b8baec1fb3dcf718: 142373415
+    - 0715cbd63eeafc94b8baec1fb3dcf718: 867316526
+    - 0715cbd63eeafc94b8baec1fb3dcf718: 2057376186
+    - 0715cbd63eeafc94b8baec1fb3dcf718: 1806982966
+    - 6f3a4b178532d42418d8c69b9ee28508: -1581116357
+    - 6f3a4b178532d42418d8c69b9ee28508: 1383167006
+    - 6f3a4b178532d42418d8c69b9ee28508: 228324904
+    - 6f3a4b178532d42418d8c69b9ee28508: 1574359611
+    - 6f3a4b178532d42418d8c69b9ee28508: 1500135227
+    - 6f3a4b178532d42418d8c69b9ee28508: 1911713385
+    - 6f3a4b178532d42418d8c69b9ee28508: 1803933474
+    - 6f3a4b178532d42418d8c69b9ee28508: 612702567
+    - 6f3a4b178532d42418d8c69b9ee28508: 370122275
+    - 6f3a4b178532d42418d8c69b9ee28508: 1141019418
+    - 3698aab77288692419a344781f283be6: 54669389
+    - 3698aab77288692419a344781f283be6: -1849716176
+    - 3698aab77288692419a344781f283be6: -418812565
+    - 3698aab77288692419a344781f283be6: 229086409
+    - 3698aab77288692419a344781f283be6: -304299230
+    - 3698aab77288692419a344781f283be6: -124522623
+    - 30fbecc75e5632f458a940897606eb5f: 21300000
+    - f378c7e70f1af8245a353dd994ed75cd: -336576075
+    - f378c7e70f1af8245a353dd994ed75cd: 1263650762
+    - f378c7e70f1af8245a353dd994ed75cd: -2028818126
+    - f378c7e70f1af8245a353dd994ed75cd: 1097125911
+    - f378c7e70f1af8245a353dd994ed75cd: 92577236
+    - f378c7e70f1af8245a353dd994ed75cd: -1028667329
+    - f378c7e70f1af8245a353dd994ed75cd: -238609417
+    - f378c7e70f1af8245a353dd994ed75cd: 1022158990
+    - f378c7e70f1af8245a353dd994ed75cd: -132364616
+    - f378c7e70f1af8245a353dd994ed75cd: -922010499
+    - 32dda168c5b25dc409e32ae630921667: 21300000
+    - 535432684dec8e34a93ad5b615c73566: 21300000
+    - 450aaa7834a93d9488489c6ca963d1b9: 1422380422
+    - 450aaa7834a93d9488489c6ca963d1b9: 1594514765
+    - 450aaa7834a93d9488489c6ca963d1b9: 1409486166
+    - 450aaa7834a93d9488489c6ca963d1b9: 2038886708
+    - 3d148d782f1854d458132e7c44c33469: -392565478
+    - 3d148d782f1854d458132e7c44c33469: -1278509221
+    - 3d148d782f1854d458132e7c44c33469: 1271485004
+    - 3d148d782f1854d458132e7c44c33469: 1541954513
+    - 3d148d782f1854d458132e7c44c33469: 1055838662
+    - 945187b87e4a48d41a370c19a3e6cfcb: 21300000
+    - bb0f4439c2fbb954eb3ee583528d4266: -1372198606
+    - bb0f4439c2fbb954eb3ee583528d4266: -699076561
+    - bb0f4439c2fbb954eb3ee583528d4266: 599436656
+    - bb0f4439c2fbb954eb3ee583528d4266: -1941589343
+    - bc292479a9f863a4bbcda3eec09a70f7: 372835933
+    - bc292479a9f863a4bbcda3eec09a70f7: -1715486079
+    - bc292479a9f863a4bbcda3eec09a70f7: 544082787
+    - 53b9a479aafadd54dbc0699158a4fad3: -1891043555
+    - 53b9a479aafadd54dbc0699158a4fad3: 25238390
+    - 53b9a479aafadd54dbc0699158a4fad3: 363125805
+    - 53b9a479aafadd54dbc0699158a4fad3: -334960510
+    - de312789fe95e5c4f90bc6a1421d989a: 376847031
+    - de312789fe95e5c4f90bc6a1421d989a: 1537636657
+    - de312789fe95e5c4f90bc6a1421d989a: -1642467588
+    - b2b5298988901f044859b4fcd71fbeff: -347001688
+    - b2b5298988901f044859b4fcd71fbeff: -1219471621
+    - b2b5298988901f044859b4fcd71fbeff: -724497216
+    - b2b5298988901f044859b4fcd71fbeff: 230647771
+    - 167363c9e0ef47d4e93777ac65ae856d: 21300000
+    - 4a28b3c992de80b409dcdde838e636e7: -1496030497
+    - 4a28b3c992de80b409dcdde838e636e7: 568171876
+    - 4a28b3c992de80b409dcdde838e636e7: -1171672640
+    - 4a28b3c992de80b409dcdde838e636e7: -99263832
+    - 4a28b3c992de80b409dcdde838e636e7: -1113064986
+    - 4a28b3c992de80b409dcdde838e636e7: -119712994
+    - 4a28b3c992de80b409dcdde838e636e7: -937696512
+    - 4a28b3c992de80b409dcdde838e636e7: 1351394898
+    - 4a28b3c992de80b409dcdde838e636e7: 706647563
+    - 4a28b3c992de80b409dcdde838e636e7: 1246799797
+    - c6537bd998ac2a149b2ead8b8d923d2a: 1112756419
+    - c6537bd998ac2a149b2ead8b8d923d2a: 762898859
+    - c6537bd998ac2a149b2ead8b8d923d2a: -2095517308
+    - c6537bd998ac2a149b2ead8b8d923d2a: -1746427542
+    - c6537bd998ac2a149b2ead8b8d923d2a: -1649031403
+    - c6537bd998ac2a149b2ead8b8d923d2a: 1404538001
+    - 123089e9f2b47dd449219a668ca3c75a: 1225053309
+    - 123089e9f2b47dd449219a668ca3c75a: 494122893
+    - 123089e9f2b47dd449219a668ca3c75a: -14300850
+    - 123089e9f2b47dd449219a668ca3c75a: 1313447091
+    - 123089e9f2b47dd449219a668ca3c75a: -520215607
+    - 7d48a45b568353942bdd14470ba44ac3: 1977753760
+    - 7d48a45b568353942bdd14470ba44ac3: 1599112636
+    - 0771557bcc69a3849b6c4fab672b04e0: 21300000
+    - 5abf516df8b18b94999635f4135e09ee: -1216813744
+    - 5abf516df8b18b94999635f4135e09ee: 617998980
+    - 5abf516df8b18b94999635f4135e09ee: 832266634
+    - 5abf516df8b18b94999635f4135e09ee: 1107510449
+    - 5abf516df8b18b94999635f4135e09ee: 1105443753
+    - 5abf516df8b18b94999635f4135e09ee: 30161957
+    - 5abf516df8b18b94999635f4135e09ee: 1726023059
+    - 1d42cc0e41ef39442b855b6f868d53fc: -922924094
+    - 1d42cc0e41ef39442b855b6f868d53fc: -527622496
+    - 1d42cc0e41ef39442b855b6f868d53fc: 1372561538
+    - fdc78b5e8d7cac841ab156cb56299574: 1305997509
+    - fdc78b5e8d7cac841ab156cb56299574: -1236473593
+    - fdc78b5e8d7cac841ab156cb56299574: 1829134085
+    - fdc78b5e8d7cac841ab156cb56299574: 682796431
+    - fdc78b5e8d7cac841ab156cb56299574: 105885453
+    - fdc78b5e8d7cac841ab156cb56299574: 1937161284
+    - 7a73153f1245c6f41b9e9064e0a8ec72: -793902059
+    - 7a73153f1245c6f41b9e9064e0a8ec72: 1092263242
+    - 7a73153f1245c6f41b9e9064e0a8ec72: 482054781
+    - 7a73153f1245c6f41b9e9064e0a8ec72: -688124575
+    - 7a73153f1245c6f41b9e9064e0a8ec72: -423419592
+    - 7a73153f1245c6f41b9e9064e0a8ec72: 1159179920
+    - 7a73153f1245c6f41b9e9064e0a8ec72: -2085574124
+    - 7a73153f1245c6f41b9e9064e0a8ec72: 1501546219
+    - 7a73153f1245c6f41b9e9064e0a8ec72: 453273606
+    - 7a73153f1245c6f41b9e9064e0a8ec72: 1593759765
+    - 1236284f13f478a4f8a7510eb4bffca6: -2055863988
+    - 1236284f13f478a4f8a7510eb4bffca6: -1117383012
+    - 938a3b7f2b9b78e4b91d4a5341c4d135: 809248457
+    - 938a3b7f2b9b78e4b91d4a5341c4d135: 624899591
+    - 938a3b7f2b9b78e4b91d4a5341c4d135: -545000817
+    - 938a3b7f2b9b78e4b91d4a5341c4d135: 60544566
+    - 938a3b7f2b9b78e4b91d4a5341c4d135: 2043111889
+    - 938a3b7f2b9b78e4b91d4a5341c4d135: -852756217
+    - 938a3b7f2b9b78e4b91d4a5341c4d135: 582819282
+    - a650138f65571a4408a16b07d3ba30a3: 21300000
+    - 62969dcffae8a174aa2ba6a836049058: 21300000
+    - 9ab77fcf732a6a04f80b43fff38fe289: -1226304022
+    - 9ab77fcf732a6a04f80b43fff38fe289: -286709910
+    - 9ab77fcf732a6a04f80b43fff38fe289: -1685343658
+    - 9ab77fcf732a6a04f80b43fff38fe289: -1135332391
+    - 9ab77fcf732a6a04f80b43fff38fe289: 91814656
+    - 9ab77fcf732a6a04f80b43fff38fe289: -2042227549
+    - 9ab77fcf732a6a04f80b43fff38fe289: -1015463906
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 1815655865, guid: c42b69509833dd9409eb3e3684f016dd, type: 3}
+  - {fileID: -567037712, guid: c42b69509833dd9409eb3e3684f016dd, type: 3}
+  - {fileID: -487183702, guid: c42b69509833dd9409eb3e3684f016dd, type: 3}
+  - {fileID: -2097408037, guid: c42b69509833dd9409eb3e3684f016dd, type: 3}
+  - {fileID: 21300000, guid: cec1ebc02513fc541a96aba7cc3a7f67, type: 3}
+  - {fileID: -1726640199, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
+  - {fileID: 1849393218, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
+  - {fileID: 1086620170, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
+  - {fileID: -230086745, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
+  - {fileID: -334493920, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
+  - {fileID: -271144912, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
+  - {fileID: -1154304208, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
+  - {fileID: 93311177, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
+  - {fileID: -1926447242, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
+  - {fileID: 948811950, guid: c5932e51903e5414f95bbdc5372874c6, type: 3}
+  - {fileID: 1509451544, guid: c5932e51903e5414f95bbdc5372874c6, type: 3}
+  - {fileID: 1240360741, guid: c5932e51903e5414f95bbdc5372874c6, type: 3}
+  - {fileID: -94055912, guid: 2761f36178635934bb30c2575286709d, type: 3}
+  - {fileID: -1023274658, guid: 2761f36178635934bb30c2575286709d, type: 3}
+  - {fileID: -999507576, guid: 2761f36178635934bb30c2575286709d, type: 3}
+  - {fileID: 674328179, guid: 2761f36178635934bb30c2575286709d, type: 3}
+  - {fileID: 1191495476, guid: 2761f36178635934bb30c2575286709d, type: 3}
+  - {fileID: 1530769315, guid: 2761f36178635934bb30c2575286709d, type: 3}
+  - {fileID: 645652221, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: -1085098551, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 457222229, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 1044472634, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 2070384202, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: -1874660405, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 1982355657, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 575854533, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: -1959147139, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: -323188521, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 2119212606, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 221220415, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 1958255795, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 1258857103, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: -2086540852, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: -1913440805, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: -1454974103, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 1695357197, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 1410922045, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 996209305, guid: 3dd5b1721d0532c43bdd6c368eb9a427, type: 3}
+  - {fileID: 21300000, guid: 68a33993bff0451449c0fc8f71fecf23, type: 3}
+  - {fileID: -1508859525, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+  - {fileID: -134265356, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+  - {fileID: -145076946, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+  - {fileID: 1279732156, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+  - {fileID: 1156885919, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+  - {fileID: -1264267999, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+  - {fileID: -2137637561, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+  - {fileID: -1083428500, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+  - {fileID: 980955477, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+  - {fileID: -1608404682, guid: 0a222bd3f6a72e64daf0be8b53d1c494, type: 3}
+  - {fileID: 21300000, guid: b491b6f3b63a99a40b241a52734bf802, type: 3}
+  - {fileID: -1718156370, guid: 276c78f340d373b4ea7937e63a02c450, type: 3}
+  - {fileID: -2021109240, guid: 276c78f340d373b4ea7937e63a02c450, type: 3}
+  - {fileID: 1013308109, guid: 276c78f340d373b4ea7937e63a02c450, type: 3}
+  - {fileID: -920059115, guid: 276c78f340d373b4ea7937e63a02c450, type: 3}
+  - {fileID: -510405266, guid: 276c78f340d373b4ea7937e63a02c450, type: 3}
+  - {fileID: 192921636, guid: 276c78f340d373b4ea7937e63a02c450, type: 3}
+  - {fileID: -1394365898, guid: 276c78f340d373b4ea7937e63a02c450, type: 3}
+  - {fileID: 1090625199, guid: 276c78f340d373b4ea7937e63a02c450, type: 3}
+  - {fileID: -673367924, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 1427229039, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 1029456350, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 1737916108, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 1487730626, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: -2144317909, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 724476211, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 1049989168, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: -2013823549, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 1468147999, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 248573007, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: -423681191, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: -508938031, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 1323024501, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 1500272058, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: -412499315, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: -2091177122, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 160506385, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: 443561567, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: -1468959790, guid: 9f9fb40424f94ee4d9a79082bce670bc, type: 3}
+  - {fileID: -1218215617, guid: abfa91448c71c9243b78fb93b22a00ba, type: 3}
+  - {fileID: -1657200017, guid: abfa91448c71c9243b78fb93b22a00ba, type: 3}
+  - {fileID: 383509644, guid: abfa91448c71c9243b78fb93b22a00ba, type: 3}
+  - {fileID: -1415468474, guid: abfa91448c71c9243b78fb93b22a00ba, type: 3}
+  - {fileID: 2135897969, guid: abfa91448c71c9243b78fb93b22a00ba, type: 3}
+  - {fileID: 979407886, guid: abfa91448c71c9243b78fb93b22a00ba, type: 3}
+  - {fileID: 1986805351, guid: b3171d64f2cadaa4bacba5024da363da, type: 3}
+  - {fileID: -1988442755, guid: b3171d64f2cadaa4bacba5024da363da, type: 3}
+  - {fileID: 1983604274, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+  - {fileID: 1779213178, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+  - {fileID: -1091384603, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+  - {fileID: -1355625806, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+  - {fileID: -299053722, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+  - {fileID: -287750447, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+  - {fileID: 1721020505, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+  - {fileID: -1843847985, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+  - {fileID: -1443143567, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+  - {fileID: 1795946511, guid: 5a3607c4268b2c44b91ab6d17d5f0980, type: 3}
+  - {fileID: 1814318718, guid: 0e63eb15d2c883a48b34a7973d3b1dae, type: 3}
+  - {fileID: -799059497, guid: 0e63eb15d2c883a48b34a7973d3b1dae, type: 3}
+  - {fileID: 148840216, guid: 0e63eb15d2c883a48b34a7973d3b1dae, type: 3}
+  - {fileID: -2059582662, guid: 0e63eb15d2c883a48b34a7973d3b1dae, type: 3}
+  - {fileID: 1540468600, guid: 0e63eb15d2c883a48b34a7973d3b1dae, type: 3}
+  - {fileID: -1636438676, guid: 0e63eb15d2c883a48b34a7973d3b1dae, type: 3}
+  - {fileID: -42831584, guid: 50ad645539ff0354294b770c702fc8aa, type: 3}
+  - {fileID: -145267541, guid: 50ad645539ff0354294b770c702fc8aa, type: 3}
+  - {fileID: 399341378, guid: 50ad645539ff0354294b770c702fc8aa, type: 3}
+  - {fileID: 476338046, guid: 50ad645539ff0354294b770c702fc8aa, type: 3}
+  - {fileID: 21300000, guid: cee1695535653a947b41d781aaaf4d65, type: 3}
+  - {fileID: -189307927, guid: f4ea53f50f9daad4fb87012066b43dfa, type: 3}
+  - {fileID: -255558503, guid: f4ea53f50f9daad4fb87012066b43dfa, type: 3}
+  - {fileID: 1557841508, guid: f4ea53f50f9daad4fb87012066b43dfa, type: 3}
+  - {fileID: 1742694677, guid: f4ea53f50f9daad4fb87012066b43dfa, type: 3}
+  - {fileID: -1528380584, guid: 186a457684604594a8692abb06e0d969, type: 3}
+  - {fileID: 1456559107, guid: 186a457684604594a8692abb06e0d969, type: 3}
+  - {fileID: -1364588693, guid: 186a457684604594a8692abb06e0d969, type: 3}
+  - {fileID: 913409135, guid: 186a457684604594a8692abb06e0d969, type: 3}
+  - {fileID: 1547616366, guid: 186a457684604594a8692abb06e0d969, type: 3}
+  - {fileID: 691205789, guid: 186a457684604594a8692abb06e0d969, type: 3}
+  - {fileID: 21300000, guid: f7e6ada696b123e4ea270897cae49d06, type: 3}
+  - {fileID: 1318420834, guid: 0715cbd63eeafc94b8baec1fb3dcf718, type: 3}
+  - {fileID: -1586295944, guid: 0715cbd63eeafc94b8baec1fb3dcf718, type: 3}
+  - {fileID: 142373415, guid: 0715cbd63eeafc94b8baec1fb3dcf718, type: 3}
+  - {fileID: 867316526, guid: 0715cbd63eeafc94b8baec1fb3dcf718, type: 3}
+  - {fileID: 2057376186, guid: 0715cbd63eeafc94b8baec1fb3dcf718, type: 3}
+  - {fileID: 1806982966, guid: 0715cbd63eeafc94b8baec1fb3dcf718, type: 3}
+  - {fileID: -1581116357, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
+  - {fileID: 1383167006, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
+  - {fileID: 228324904, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
+  - {fileID: 1574359611, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
+  - {fileID: 1500135227, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
+  - {fileID: 1911713385, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
+  - {fileID: 1803933474, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
+  - {fileID: 612702567, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
+  - {fileID: 370122275, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
+  - {fileID: 1141019418, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
+  - {fileID: 54669389, guid: 3698aab77288692419a344781f283be6, type: 3}
+  - {fileID: -1849716176, guid: 3698aab77288692419a344781f283be6, type: 3}
+  - {fileID: -418812565, guid: 3698aab77288692419a344781f283be6, type: 3}
+  - {fileID: 229086409, guid: 3698aab77288692419a344781f283be6, type: 3}
+  - {fileID: -304299230, guid: 3698aab77288692419a344781f283be6, type: 3}
+  - {fileID: -124522623, guid: 3698aab77288692419a344781f283be6, type: 3}
+  - {fileID: 21300000, guid: 30fbecc75e5632f458a940897606eb5f, type: 3}
+  - {fileID: -336576075, guid: f378c7e70f1af8245a353dd994ed75cd, type: 3}
+  - {fileID: 1263650762, guid: f378c7e70f1af8245a353dd994ed75cd, type: 3}
+  - {fileID: -2028818126, guid: f378c7e70f1af8245a353dd994ed75cd, type: 3}
+  - {fileID: 1097125911, guid: f378c7e70f1af8245a353dd994ed75cd, type: 3}
+  - {fileID: 92577236, guid: f378c7e70f1af8245a353dd994ed75cd, type: 3}
+  - {fileID: -1028667329, guid: f378c7e70f1af8245a353dd994ed75cd, type: 3}
+  - {fileID: -238609417, guid: f378c7e70f1af8245a353dd994ed75cd, type: 3}
+  - {fileID: 1022158990, guid: f378c7e70f1af8245a353dd994ed75cd, type: 3}
+  - {fileID: -132364616, guid: f378c7e70f1af8245a353dd994ed75cd, type: 3}
+  - {fileID: -922010499, guid: f378c7e70f1af8245a353dd994ed75cd, type: 3}
+  - {fileID: 21300000, guid: 32dda168c5b25dc409e32ae630921667, type: 3}
+  - {fileID: 21300000, guid: 535432684dec8e34a93ad5b615c73566, type: 3}
+  - {fileID: 1422380422, guid: 450aaa7834a93d9488489c6ca963d1b9, type: 3}
+  - {fileID: 1594514765, guid: 450aaa7834a93d9488489c6ca963d1b9, type: 3}
+  - {fileID: 1409486166, guid: 450aaa7834a93d9488489c6ca963d1b9, type: 3}
+  - {fileID: 2038886708, guid: 450aaa7834a93d9488489c6ca963d1b9, type: 3}
+  - {fileID: -392565478, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+  - {fileID: -1278509221, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+  - {fileID: 1271485004, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+  - {fileID: 1541954513, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+  - {fileID: 1055838662, guid: 3d148d782f1854d458132e7c44c33469, type: 3}
+  - {fileID: 21300000, guid: 945187b87e4a48d41a370c19a3e6cfcb, type: 3}
+  - {fileID: -1372198606, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
+  - {fileID: -699076561, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
+  - {fileID: 599436656, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
+  - {fileID: -1941589343, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
+  - {fileID: 372835933, guid: bc292479a9f863a4bbcda3eec09a70f7, type: 3}
+  - {fileID: -1715486079, guid: bc292479a9f863a4bbcda3eec09a70f7, type: 3}
+  - {fileID: 544082787, guid: bc292479a9f863a4bbcda3eec09a70f7, type: 3}
+  - {fileID: -1891043555, guid: 53b9a479aafadd54dbc0699158a4fad3, type: 3}
+  - {fileID: 25238390, guid: 53b9a479aafadd54dbc0699158a4fad3, type: 3}
+  - {fileID: 363125805, guid: 53b9a479aafadd54dbc0699158a4fad3, type: 3}
+  - {fileID: -334960510, guid: 53b9a479aafadd54dbc0699158a4fad3, type: 3}
+  - {fileID: 376847031, guid: de312789fe95e5c4f90bc6a1421d989a, type: 3}
+  - {fileID: 1537636657, guid: de312789fe95e5c4f90bc6a1421d989a, type: 3}
+  - {fileID: -1642467588, guid: de312789fe95e5c4f90bc6a1421d989a, type: 3}
+  - {fileID: -347001688, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: -1219471621, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: -724497216, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: 230647771, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: 21300000, guid: 167363c9e0ef47d4e93777ac65ae856d, type: 3}
+  - {fileID: -1496030497, guid: 4a28b3c992de80b409dcdde838e636e7, type: 3}
+  - {fileID: 568171876, guid: 4a28b3c992de80b409dcdde838e636e7, type: 3}
+  - {fileID: -1171672640, guid: 4a28b3c992de80b409dcdde838e636e7, type: 3}
+  - {fileID: -99263832, guid: 4a28b3c992de80b409dcdde838e636e7, type: 3}
+  - {fileID: -1113064986, guid: 4a28b3c992de80b409dcdde838e636e7, type: 3}
+  - {fileID: -119712994, guid: 4a28b3c992de80b409dcdde838e636e7, type: 3}
+  - {fileID: -937696512, guid: 4a28b3c992de80b409dcdde838e636e7, type: 3}
+  - {fileID: 1351394898, guid: 4a28b3c992de80b409dcdde838e636e7, type: 3}
+  - {fileID: 706647563, guid: 4a28b3c992de80b409dcdde838e636e7, type: 3}
+  - {fileID: 1246799797, guid: 4a28b3c992de80b409dcdde838e636e7, type: 3}
+  - {fileID: 1112756419, guid: c6537bd998ac2a149b2ead8b8d923d2a, type: 3}
+  - {fileID: 762898859, guid: c6537bd998ac2a149b2ead8b8d923d2a, type: 3}
+  - {fileID: -2095517308, guid: c6537bd998ac2a149b2ead8b8d923d2a, type: 3}
+  - {fileID: -1746427542, guid: c6537bd998ac2a149b2ead8b8d923d2a, type: 3}
+  - {fileID: -1649031403, guid: c6537bd998ac2a149b2ead8b8d923d2a, type: 3}
+  - {fileID: 1404538001, guid: c6537bd998ac2a149b2ead8b8d923d2a, type: 3}
+  - {fileID: 1225053309, guid: 123089e9f2b47dd449219a668ca3c75a, type: 3}
+  - {fileID: 494122893, guid: 123089e9f2b47dd449219a668ca3c75a, type: 3}
+  - {fileID: -14300850, guid: 123089e9f2b47dd449219a668ca3c75a, type: 3}
+  - {fileID: 1313447091, guid: 123089e9f2b47dd449219a668ca3c75a, type: 3}
+  - {fileID: -520215607, guid: 123089e9f2b47dd449219a668ca3c75a, type: 3}
+  - {fileID: 1977753760, guid: 7d48a45b568353942bdd14470ba44ac3, type: 3}
+  - {fileID: 1599112636, guid: 7d48a45b568353942bdd14470ba44ac3, type: 3}
+  - {fileID: 21300000, guid: 0771557bcc69a3849b6c4fab672b04e0, type: 3}
+  - {fileID: -1216813744, guid: 5abf516df8b18b94999635f4135e09ee, type: 3}
+  - {fileID: 617998980, guid: 5abf516df8b18b94999635f4135e09ee, type: 3}
+  - {fileID: 832266634, guid: 5abf516df8b18b94999635f4135e09ee, type: 3}
+  - {fileID: 1107510449, guid: 5abf516df8b18b94999635f4135e09ee, type: 3}
+  - {fileID: 1105443753, guid: 5abf516df8b18b94999635f4135e09ee, type: 3}
+  - {fileID: 30161957, guid: 5abf516df8b18b94999635f4135e09ee, type: 3}
+  - {fileID: 1726023059, guid: 5abf516df8b18b94999635f4135e09ee, type: 3}
+  - {fileID: -922924094, guid: 1d42cc0e41ef39442b855b6f868d53fc, type: 3}
+  - {fileID: -527622496, guid: 1d42cc0e41ef39442b855b6f868d53fc, type: 3}
+  - {fileID: 1372561538, guid: 1d42cc0e41ef39442b855b6f868d53fc, type: 3}
+  - {fileID: 1305997509, guid: fdc78b5e8d7cac841ab156cb56299574, type: 3}
+  - {fileID: -1236473593, guid: fdc78b5e8d7cac841ab156cb56299574, type: 3}
+  - {fileID: 1829134085, guid: fdc78b5e8d7cac841ab156cb56299574, type: 3}
+  - {fileID: 682796431, guid: fdc78b5e8d7cac841ab156cb56299574, type: 3}
+  - {fileID: 105885453, guid: fdc78b5e8d7cac841ab156cb56299574, type: 3}
+  - {fileID: 1937161284, guid: fdc78b5e8d7cac841ab156cb56299574, type: 3}
+  - {fileID: -793902059, guid: 7a73153f1245c6f41b9e9064e0a8ec72, type: 3}
+  - {fileID: 1092263242, guid: 7a73153f1245c6f41b9e9064e0a8ec72, type: 3}
+  - {fileID: 482054781, guid: 7a73153f1245c6f41b9e9064e0a8ec72, type: 3}
+  - {fileID: -688124575, guid: 7a73153f1245c6f41b9e9064e0a8ec72, type: 3}
+  - {fileID: -423419592, guid: 7a73153f1245c6f41b9e9064e0a8ec72, type: 3}
+  - {fileID: 1159179920, guid: 7a73153f1245c6f41b9e9064e0a8ec72, type: 3}
+  - {fileID: -2085574124, guid: 7a73153f1245c6f41b9e9064e0a8ec72, type: 3}
+  - {fileID: 1501546219, guid: 7a73153f1245c6f41b9e9064e0a8ec72, type: 3}
+  - {fileID: 453273606, guid: 7a73153f1245c6f41b9e9064e0a8ec72, type: 3}
+  - {fileID: 1593759765, guid: 7a73153f1245c6f41b9e9064e0a8ec72, type: 3}
+  - {fileID: -2055863988, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
+  - {fileID: -1117383012, guid: 1236284f13f478a4f8a7510eb4bffca6, type: 3}
+  - {fileID: 809248457, guid: 938a3b7f2b9b78e4b91d4a5341c4d135, type: 3}
+  - {fileID: 624899591, guid: 938a3b7f2b9b78e4b91d4a5341c4d135, type: 3}
+  - {fileID: -545000817, guid: 938a3b7f2b9b78e4b91d4a5341c4d135, type: 3}
+  - {fileID: 60544566, guid: 938a3b7f2b9b78e4b91d4a5341c4d135, type: 3}
+  - {fileID: 2043111889, guid: 938a3b7f2b9b78e4b91d4a5341c4d135, type: 3}
+  - {fileID: -852756217, guid: 938a3b7f2b9b78e4b91d4a5341c4d135, type: 3}
+  - {fileID: 582819282, guid: 938a3b7f2b9b78e4b91d4a5341c4d135, type: 3}
+  - {fileID: 21300000, guid: a650138f65571a4408a16b07d3ba30a3, type: 3}
+  - {fileID: 21300000, guid: 62969dcffae8a174aa2ba6a836049058, type: 3}
+  - {fileID: -1226304022, guid: 9ab77fcf732a6a04f80b43fff38fe289, type: 3}
+  - {fileID: -286709910, guid: 9ab77fcf732a6a04f80b43fff38fe289, type: 3}
+  - {fileID: -1685343658, guid: 9ab77fcf732a6a04f80b43fff38fe289, type: 3}
+  - {fileID: -1135332391, guid: 9ab77fcf732a6a04f80b43fff38fe289, type: 3}
+  - {fileID: 91814656, guid: 9ab77fcf732a6a04f80b43fff38fe289, type: 3}
+  - {fileID: -2042227549, guid: 9ab77fcf732a6a04f80b43fff38fe289, type: 3}
+  - {fileID: -1015463906, guid: 9ab77fcf732a6a04f80b43fff38fe289, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - GuraBackDash-Sheet_2
+  - GuraBackDash-Sheet_3
+  - GuraBackDash-Sheet_0
+  - GuraBackDash-Sheet_1
+  - gurapalette_shion
+  - GuraAttackHeavyS-Sheet_8
+  - GuraAttackHeavyS-Sheet_7
+  - GuraAttackHeavyS-Sheet_6
+  - GuraAttackHeavyS-Sheet_5
+  - GuraAttackHeavyS-Sheet_4
+  - GuraAttackHeavyS-Sheet_3
+  - GuraAttackHeavyS-Sheet_2
+  - GuraAttackHeavyS-Sheet_1
+  - GuraAttackHeavyS-Sheet_0
+  - GuraForwardDash-Sheet_0
+  - GuraForwardDash-Sheet_1
+  - GuraForwardDash-Sheet_2
+  - GuraHitA-Sheet_3
+  - GuraHitA-Sheet_2
+  - GuraHitA-Sheet_1
+  - GuraHitA-Sheet_0
+  - GuraHitA-Sheet_5
+  - GuraHitA-Sheet_4
+  - GuraAttackSpecialA-Sheet_5
+  - GuraAttackSpecialA-Sheet_4
+  - GuraAttackSpecialA-Sheet_7
+  - GuraAttackSpecialA-Sheet_6
+  - GuraAttackSpecialA-Sheet_1
+  - GuraAttackSpecialA-Sheet_0
+  - GuraAttackSpecialA-Sheet_3
+  - GuraAttackSpecialA-Sheet_2
+  - GuraAttackSpecialA-Sheet_9
+  - GuraAttackSpecialA-Sheet_8
+  - GuraAttackSpecialA-Sheet_18
+  - GuraAttackSpecialA-Sheet_19
+  - GuraAttackSpecialA-Sheet_14
+  - GuraAttackSpecialA-Sheet_15
+  - GuraAttackSpecialA-Sheet_16
+  - GuraAttackSpecialA-Sheet_17
+  - GuraAttackSpecialA-Sheet_10
+  - GuraAttackSpecialA-Sheet_11
+  - GuraAttackSpecialA-Sheet_12
+  - GuraAttackSpecialA-Sheet_13
+  - GuraTrident
+  - GuraAttackHeavyC-Sheet_9
+  - GuraAttackHeavyC-Sheet_8
+  - GuraAttackHeavyC-Sheet_7
+  - GuraAttackHeavyC-Sheet_6
+  - GuraAttackHeavyC-Sheet_5
+  - GuraAttackHeavyC-Sheet_4
+  - GuraAttackHeavyC-Sheet_3
+  - GuraAttackHeavyC-Sheet_2
+  - GuraAttackHeavyC-Sheet_1
+  - GuraAttackHeavyC-Sheet_0
+  - Gurapalette_mococo
+  - GuraAttackHeavyA-Sheet_1
+  - GuraAttackHeavyA-Sheet_0
+  - GuraAttackHeavyA-Sheet_3
+  - GuraAttackHeavyA-Sheet_2
+  - GuraAttackHeavyA-Sheet_5
+  - GuraAttackHeavyA-Sheet_4
+  - GuraAttackHeavyA-Sheet_7
+  - GuraAttackHeavyA-Sheet_6
+  - GuraAttackSpecialS-Sheet_16
+  - GuraAttackSpecialS-Sheet_17
+  - GuraAttackSpecialS-Sheet_14
+  - GuraAttackSpecialS-Sheet_15
+  - GuraAttackSpecialS-Sheet_12
+  - GuraAttackSpecialS-Sheet_13
+  - GuraAttackSpecialS-Sheet_10
+  - GuraAttackSpecialS-Sheet_11
+  - GuraAttackSpecialS-Sheet_18
+  - GuraAttackSpecialS-Sheet_19
+  - GuraAttackSpecialS-Sheet_3
+  - GuraAttackSpecialS-Sheet_2
+  - GuraAttackSpecialS-Sheet_1
+  - GuraAttackSpecialS-Sheet_0
+  - GuraAttackSpecialS-Sheet_7
+  - GuraAttackSpecialS-Sheet_6
+  - GuraAttackSpecialS-Sheet_5
+  - GuraAttackSpecialS-Sheet_4
+  - GuraAttackSpecialS-Sheet_9
+  - GuraAttackSpecialS-Sheet_8
+  - Wave-Sheet_3
+  - Wave-Sheet_2
+  - Wave-Sheet_1
+  - Wave-Sheet_0
+  - Wave-Sheet_5
+  - Wave-Sheet_4
+  - ChloeWhale_0
+  - Full_Chloe
+  - GuraAttackMediumS-Sheet_9
+  - GuraAttackMediumS-Sheet_8
+  - GuraAttackMediumS-Sheet_7
+  - GuraAttackMediumS-Sheet_6
+  - GuraAttackMediumS-Sheet_5
+  - GuraAttackMediumS-Sheet_4
+  - GuraAttackMediumS-Sheet_3
+  - GuraAttackMediumS-Sheet_2
+  - GuraAttackMediumS-Sheet_1
+  - GuraAttackMediumS-Sheet_0
+  - GuraWalkF-Sheet_4
+  - GuraWalkF-Sheet_5
+  - GuraWalkF-Sheet_0
+  - GuraWalkF-Sheet_1
+  - GuraWalkF-Sheet_2
+  - GuraWalkF-Sheet_3
+  - GuraBurstBubble-Sheet_3
+  - GuraBurstBubble-Sheet_2
+  - GuraBurstBubble-Sheet_1
+  - GuraBurstBubble-Sheet_0
+  - GuraDefault
+  - GuraCrouch-Sheet_1
+  - GuraCrouch-Sheet_0
+  - GuraCrouch-Sheet_3
+  - GuraCrouch-Sheet_2
+  - GuraDodgeRoll-Sheet_5
+  - GuraDodgeRoll-Sheet_4
+  - GuraDodgeRoll-Sheet_3
+  - GuraDodgeRoll-Sheet_2
+  - GuraDodgeRoll-Sheet_1
+  - GuraDodgeRoll-Sheet_0
+  - gurapalette_kiara
+  - GuraAttackLightA-Sheet_4
+  - GuraAttackLightA-Sheet_5
+  - GuraAttackLightA-Sheet_2
+  - GuraAttackLightA-Sheet_3
+  - GuraAttackLightA-Sheet_0
+  - GuraAttackLightA-Sheet_1
+  - GuraIdle-Sheet_9
+  - GuraIdle-Sheet_8
+  - GuraIdle-Sheet_5
+  - GuraIdle-Sheet_4
+  - GuraIdle-Sheet_7
+  - GuraIdle-Sheet_6
+  - GuraIdle-Sheet_1
+  - GuraIdle-Sheet_0
+  - GuraIdle-Sheet_3
+  - GuraIdle-Sheet_2
+  - GuraAttackMediumA-Sheet_1
+  - GuraAttackMediumA-Sheet_0
+  - GuraAttackMediumA-Sheet_3
+  - GuraAttackMediumA-Sheet_2
+  - GuraAttackMediumA-Sheet_5
+  - GuraAttackMediumA-Sheet_4
+  - GuraGrab-Sheet
+  - GuraWin-Sheet_9
+  - GuraWin-Sheet_8
+  - GuraWin-Sheet_1
+  - GuraWin-Sheet_0
+  - GuraWin-Sheet_3
+  - GuraWin-Sheet_2
+  - GuraWin-Sheet_5
+  - GuraWin-Sheet_4
+  - GuraWin-Sheet_7
+  - GuraWin-Sheet_6
+  - gurapalette_biboo
+  - gurapalette_amelia
+  - GuraAttackLightS-Sheet_0
+  - GuraAttackLightS-Sheet_1
+  - GuraAttackLightS-Sheet_2
+  - GuraAttackLightS-Sheet_3
+  - GuraKnockDown-Sheet_4
+  - GuraKnockDown-Sheet_3
+  - GuraKnockDown-Sheet_2
+  - GuraKnockDown-Sheet_1
+  - GuraKnockDown-Sheet_0
+  - GuraIdle
+  - GuraBurst-Sheet_1
+  - GuraBurst-Sheet_0
+  - GuraBurst-Sheet_3
+  - GuraBurst-Sheet_2
+  - GuraGrabMiss-Sheet_1
+  - GuraGrabMiss-Sheet_0
+  - GuraGrabMiss-Sheet_2
+  - GuraTech-Sheet_3
+  - GuraTech-Sheet_2
+  - GuraTech-Sheet_1
+  - GuraTech-Sheet_0
+  - GuraAttackLightC-Sheet_0
+  - GuraAttackLightC-Sheet_1
+  - GuraAttackLightC-Sheet_2
+  - GuraTechFX-Sheet_1
+  - GuraTechFX-Sheet_0
+  - GuraTechFX-Sheet_3
+  - GuraTechFX-Sheet_2
+  - GuraDefaultPalette
+  - GuraGrabStart-Sheet_9
+  - GuraGrabStart-Sheet_8
+  - GuraGrabStart-Sheet_5
+  - GuraGrabStart-Sheet_4
+  - GuraGrabStart-Sheet_7
+  - GuraGrabStart-Sheet_6
+  - GuraGrabStart-Sheet_1
+  - GuraGrabStart-Sheet_0
+  - GuraGrabStart-Sheet_3
+  - GuraGrabStart-Sheet_2
+  - GuraWalkB-Sheet_0
+  - GuraWalkB-Sheet_1
+  - GuraWalkB-Sheet_2
+  - GuraWalkB-Sheet_3
+  - GuraWalkB-Sheet_4
+  - GuraWalkB-Sheet_5
+  - GuraAttackMediumCShark-Sheet_4
+  - GuraAttackMediumCShark-Sheet_0
+  - GuraAttackMediumCShark-Sheet_1
+  - GuraAttackMediumCShark-Sheet_2
+  - GuraAttackMediumCShark-Sheet_3
+  - GuraHitC-Sheet_1
+  - GuraHitC-Sheet_0
+  - gurapalette_mumei
+  - GuraAttackMediumC-Sheet_6
+  - GuraAttackMediumC-Sheet_5
+  - GuraAttackMediumC-Sheet_4
+  - GuraAttackMediumC-Sheet_3
+  - GuraAttackMediumC-Sheet_2
+  - GuraAttackMediumC-Sheet_1
+  - GuraAttackMediumC-Sheet_0
+  - GuraBlock-Sheet_0
+  - GuraBlock-Sheet_1
+  - GuraBlock-Sheet_2
+  - GuraJump-Sheet_3
+  - GuraJump-Sheet_2
+  - GuraJump-Sheet_1
+  - GuraJump-Sheet_0
+  - GuraJump-Sheet_5
+  - GuraJump-Sheet_4
+  - GuraRun-Sheet_8
+  - GuraRun-Sheet_9
+  - GuraRun-Sheet_4
+  - GuraRun-Sheet_5
+  - GuraRun-Sheet_6
+  - GuraRun-Sheet_7
+  - GuraRun-Sheet_0
+  - GuraRun-Sheet_1
+  - GuraRun-Sheet_2
+  - GuraRun-Sheet_3
+  - GuraHit-Sheet_0
+  - GuraHit-Sheet_1
+  - GuraAttackSuper-Sheet_2
+  - GuraAttackSuper-Sheet_3
+  - GuraAttackSuper-Sheet_0
+  - GuraAttackSuper-Sheet_1
+  - GuraAttackSuper-Sheet_6
+  - GuraAttackSuper-Sheet_4
+  - GuraAttackSuper-Sheet_5
+  - gurapalette_rushia
+  - GuraRedPalette
+  - GuraPortal-Sheet_1
+  - GuraPortal-Sheet_0
+  - GuraPortal-Sheet_3
+  - GuraPortal-Sheet_2
+  - GuraPortal-Sheet_5
+  - GuraPortal-Sheet_4
+  - GuraPortal-Sheet_6
+  m_RenderDataMap: {}
+  m_Tag: GuraSpriteAtlas
+  m_IsVariant: 0

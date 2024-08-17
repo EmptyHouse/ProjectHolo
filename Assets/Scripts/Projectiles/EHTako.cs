@@ -50,19 +50,14 @@ public class EHTako : EHBaseProjectile, ITickable
 
     public void Tick()
     {
-        EHLocalGameMode GameMode = GetGameMode<EHLocalGameMode>();
-        float MaxX = GameMode.GameWorldSettings.MaxBounds;
-        float MinX = GameMode.GameWorldSettings.MinBounds;
-        if (r_Position.X > MaxX + DespawnBounds || r_Position.X < MinX - DespawnBounds)
+        if (CheckOutsideWorldBounds())
         {
             OnDespawnTako();
         }
-
         if (r_Position.Y < -10)
         {
             OnDespawnTako();
         }
-
         if (!MovementComponent.r_IsInAir && CachedOpponent && Mathf.Abs(r_Position.X - CachedOpponent.r_Position.X) < AttackRange)
         {
             SetReadyToAttack();

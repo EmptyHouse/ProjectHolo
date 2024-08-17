@@ -535,7 +535,8 @@ MonoBehaviour:
   LaunchPointTransforms:
   - {fileID: 2886825844466170097}
   ValidProjectilePrefabs:
-  - {fileID: 4850815579498418228, guid: fb70178b158fd504f83c33659c45701f, type: 3}
+  - {fileID: 4476427468552583360, guid: c6963c01939b801448515574799acaf7, type: 3}
+  - {fileID: 1383482976346533502, guid: 12bc7a36d6e9a1f468addff9f0e3cceb, type: 3}
 --- !u!114 &4044441273607439465
 MonoBehaviour:
   m_ObjectHideFlags: 0

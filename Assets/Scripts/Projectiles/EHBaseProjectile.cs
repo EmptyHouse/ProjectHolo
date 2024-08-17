@@ -81,4 +81,18 @@ public class EHBaseProjectile : EHSpawnableActor
         
         OnBeginDespawnProjectile();
     }
+
+    protected bool CheckOutsideWorldBounds()
+    {
+        EHLocalGameMode GameMode = GetGameMode<EHLocalGameMode>();
+        if (!GameMode)
+        {
+            Debug.LogWarning("Invalid GameMode");
+            return false;
+        }
+
+        float MaxX = GameMode.GameWorldSettings.MaxBounds;
+        float MinX = GameMode.GameWorldSettings.MinBounds;
+        return r_Position.X > MaxX + DespawnBounds || r_Position.X < MinX - DespawnBounds;
+    }
 }

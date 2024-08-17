@@ -1,20 +1,17 @@
-using System.Collections;
-using System.Collections.Generic;
-using EmptyHouseGames.ProjectHolo.AI;
-using UnityEngine;
+using ProjectHolo.AI;
 
 public class EHAIController2_0 : EHBaseController
 {
-    private EHAIStateMachine AIStateMachine;
-    protected override void Awake()
+    private EHAIBehaviorTree BehaviorTreeInstance;
+    
+    public void ApplyAIStateMachine(EHAIBehaviorTree BehaviorTreePrefab)
     {
-        base.Awake();
-        AIStateMachine = GetComponent<EHAIStateMachine>();
+        BehaviorTreeInstance = Instantiate(BehaviorTreePrefab);
+        BehaviorTreeInstance.InitializeBehaviorTree(this);
     }
 
     public override void Tick()
     {
         base.Tick();
-        AIStateMachine.TickStateMachine();
     }
 }

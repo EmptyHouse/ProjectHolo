@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace EmptyHouseGames.AIBehaviour
+namespace ProjectHolo.AI
 {
     public class EHAISequenceNode : EHAIBehaviourNode
     {
