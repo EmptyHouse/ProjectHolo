@@ -7,24 +7,15 @@ using UnityEngine.Serialization;
 public class EHGawrGura : EHPlayableCharacter
 {
     public EHGuraTrident GuraTrident { get; set; }
-    [SerializeField]
-    private EHTridentHoldEffect GuraTridentHoldEffect;
-    [SerializeField]
-    private float MaxDodgeRollSpeed = 10;
-    [SerializeField] 
-    private EHSuperAttackEffect GreatSakamataStrikeEffect;
+    [SerializeField] private EHTridentHoldEffect GuraTridentHoldEffect;
+    [SerializeField] private float MaxDodgeRollSpeed = 10;
+    [SerializeField] private EHSuperAttackEffect GreatSakamataStrikeEffect;
     public int TridentChargeStartFrame { get; private set; }
 
     protected override void Awake()
     {
         base.Awake();
-        CharacterInputComponent.OnButtonInputPressed += OnButtonInputPressed;
         SpriteComponent.shadowCastingMode = ShadowCastingMode.On;
-    }
-
-    private void OnButtonInputPressed(EHBaseController.EButtonInput ButtonInput, bool PressedEvent)
-    {
-        // No longer being used
     }
 
     public void OnBeginTridentCharge()

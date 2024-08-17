@@ -367,7 +367,7 @@ public class EHLocalGameMode : EHBaseGameMode
                     if (Controller.PlayerState.r_RoundsWon >= GameState.TotalRoundsToWin)
                     {
                         // Since this only ever happens once per match, we will hardcode
-                        Controller.PossessedCharacter.ActorStateMachine.SetTrigger(Animator.StringToHash("Win"));
+                        Controller.PossessedCharacter.OnCharacterWin();;
                     }
                 }
                 return;

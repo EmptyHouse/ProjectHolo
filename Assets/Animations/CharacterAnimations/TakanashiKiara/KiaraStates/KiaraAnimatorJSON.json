@@ -147,6 +147,10 @@
             "PropertyType" : 3
         },
         {
+            "PropertyName" : "WinFrame",
+            "PropertyType" : 2
+        },
+        {
             "_comment" : "--------------------------------Kiara Parameters--------------------------------------------------",
             "PropertyName" : "Parry",
             "PropertyType" : 3
@@ -278,6 +282,15 @@
                             "PropertyName" : "HInput",
                             "ConditionType" : 3,
                             "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_Win",
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "Win"
                         }
                     ]
                 }
@@ -503,7 +516,34 @@
                 }
             ]
         },
-
+        {
+            "StateName" : "Kiara_Win",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Win1",
+                    "HasExitTime" : true,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "WinFrame",
+                            "ConditionType" : 0,
+                            "Value" : 1
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_Win2",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_Win1"
+        },
+        {
+            "StateName" : "Kiara_Win2"
+        },
         {
             "_comment" :"_________________________Aerial States_______________________",
             "StateName" : "Kiara_AInAir",

@@ -351,6 +351,8 @@ MonoBehaviour:
   CharacterId: kiara
   CharacterType: 2
   ParryEffectPrefab: {fileID: 11400000, guid: 96b3ddb03df330444846f9a83ec200c6, type: 2}
+  KiaraSuperEffect: {fileID: 0}
+  VerticalChargeLaunchVelocity: {x: 0, y: 0}
 --- !u!114 &2211449244740936985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -623,6 +625,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 25d85e0d7bb11dc43ab7c5ceb464dd77, type: 2}
   - {fileID: 11400000, guid: 25483ce32d94f6f47bb2cdd568d2a0a0, type: 2}
   - {fileID: 11400000, guid: e54e7c65d28ff694b91c50e65648177e, type: 2}
+  - {fileID: 11400000, guid: 3cfda951bc44c96409415a3297258405, type: 2}
+  - {fileID: 11400000, guid: 724577176fe4c2943bbfb20a04123083, type: 2}
+  - {fileID: 11400000, guid: fed7917ec0873e5499d74a8cd269ca5a, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0

@@ -18,6 +18,7 @@ public enum ECharacterType : byte
 
 public class EHPlayableCharacter : EHActor, ITickable
 {
+    private readonly int Anim_CharacterWin = Animator.StringToHash("Win");
     public UnityAction<byte, int> OnStatChangedEvent;
     
     public enum ECharacterStats : byte
@@ -247,5 +248,10 @@ public class EHPlayableCharacter : EHActor, ITickable
     public FVector2 GetActorCenterPoint()
     {
         return BoxCollider2D.GetCenterPosition();
+    }
+
+    public virtual void OnCharacterWin()
+    {
+        ActorStateMachine.SetTrigger(Anim_CharacterWin);
     }
 }
