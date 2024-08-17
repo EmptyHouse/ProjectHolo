@@ -17,7 +17,15 @@ MonoBehaviour:
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: 6ccee48ac73e37c438a296f520ecb381, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []
+  - Clips:
     - {fileID: 7400000, guid: 4f493613323356144ba603addfb55f86, type: 2}
+    PropertyOffset: 
+    AlternatingClipType: 0
+    ExitTransitions: []
+  - Clips:
     - {fileID: 7400000, guid: ee199c7541bf119409f365fbd0ac6821, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0

@@ -150,6 +150,14 @@
             "_comment" : "--------------------------------Kiara Parameters--------------------------------------------------",
             "PropertyName" : "Parry",
             "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "ChargeH",
+            "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "ChargeV",
+            "PropertyType" : 3
         }
     ],
     "AnyState" : 

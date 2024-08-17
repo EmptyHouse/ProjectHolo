@@ -16,6 +16,7 @@ public class EHBaseController : MonoBehaviour, ITickable
         Medium = 0x20,
         Heavy = 0x40,
         Special = 0x80,
+        DirectionButtons = 0x0f,
         FaceButtons = 0xf0,
         All = 0xff,
     }

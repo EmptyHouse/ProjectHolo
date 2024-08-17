@@ -98,7 +98,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
 
     public UnityAction<EHBaseController.EButtonInput, bool> OnButtonInputPressed;
     private EHBaseController CachedController;
-    private EHStateMachine CachedAnimator;
+    protected EHStateMachine CachedAnimator;
     private InputTree DirectionalInputTree;
 
     #region monobehaviour methods

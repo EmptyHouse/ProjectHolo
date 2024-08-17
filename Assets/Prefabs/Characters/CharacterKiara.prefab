@@ -294,7 +294,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4125023811694457852}
   - component: {fileID: 3516668926920809225}
-  - component: {fileID: 7618363373520211783}
+  - component: {fileID: 2211449244740936985}
   - component: {fileID: 8122843866380591970}
   - component: {fileID: 1325467773830498838}
   - component: {fileID: 5612960014106091465}
@@ -351,7 +351,7 @@ MonoBehaviour:
   CharacterId: kiara
   CharacterType: 2
   ParryEffectPrefab: {fileID: 11400000, guid: 96b3ddb03df330444846f9a83ec200c6, type: 2}
---- !u!114 &7618363373520211783
+--- !u!114 &2211449244740936985
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -360,9 +360,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 5620881546929493166}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 365230da63e83d0409493192d3340f97, type: 3}
+  m_Script: {fileID: 11500000, guid: b5927ce08f1f7984fad216bee4f53e55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  RequiredChargeFrames: 60
+  ChargeInputBuffer: 8
 --- !u!114 &8122843866380591970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -623,7 +625,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e54e7c65d28ff694b91c50e65648177e, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
-  DebugShowState: 1
+  DebugShowState: 0
   DebugShowTransitionEvents: 0
 --- !u!95 &1219235700907862417
 Animator:
