@@ -585,6 +585,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f47c9c8f384514a4abffffb7906890f8, type: 2}
   - {fileID: 11400000, guid: aea8508dff9bc8c4091597cd44823ca1, type: 2}
   - {fileID: 11400000, guid: 5b8e531f29a7a6d4cb33a80c79a4b700, type: 2}
+  - {fileID: 11400000, guid: 4fb2fbd78ad89484da4d93721c40203e, type: 2}
+  - {fileID: 11400000, guid: 5b3454ca627bb3a4c996a67d65b1360a, type: 2}
+  - {fileID: 11400000, guid: cc0a210f45e19a141b00db2483116082, type: 2}
+  - {fileID: 11400000, guid: 5efaec30db6a0a046b1734f433023e16, type: 2}
   - {fileID: 11400000, guid: f710b22d43705774cbac8c99ab395192, type: 2}
   - {fileID: 11400000, guid: 1911dec4fa7471841bee71abd31379fa, type: 2}
   - {fileID: 11400000, guid: 21c9c0a90d5f7504593c85ff81c6f689, type: 2}
@@ -600,6 +604,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b2dbb8345d5fa34479e006fea41f1712, type: 2}
   - {fileID: 11400000, guid: 725d6f07b0512104eb84e5682683e07c, type: 2}
   - {fileID: 11400000, guid: bd1c5d4e048e9c2438308adb4df1973c, type: 2}
+  - {fileID: 11400000, guid: 27a6561c9cc72104f811d1be280896e0, type: 2}
   - {fileID: 11400000, guid: 33ad1459603207a45879f18ed0117ac6, type: 2}
   - {fileID: 11400000, guid: 8ecefe87d665fb5468088da1b474f41c, type: 2}
   - {fileID: 11400000, guid: df435e1ff2186414d9aad238cd7145d2, type: 2}
@@ -609,6 +614,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1c3ee0383109e2246a0e78b39a077e33, type: 2}
   - {fileID: 11400000, guid: 3738f81ab85e5844ba6c893b07749fed, type: 2}
   - {fileID: 11400000, guid: 7adf38c66bd169d4d9ddfb2ded0a79bd, type: 2}
+  - {fileID: 11400000, guid: f5b67f7eea9b9b045a66eba9dcb87cc8, type: 2}
   - {fileID: 11400000, guid: e2c17276809a0084fa164d9cf7570d1a, type: 2}
   - {fileID: 11400000, guid: 2d3c77a55f4a1e349a8f0b97c1f9c3c8, type: 2}
   - {fileID: 11400000, guid: 3b400e8a42d9a974f9aba475a64f8779, type: 2}
@@ -617,7 +623,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e54e7c65d28ff694b91c50e65648177e, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
-  DebugShowState: 0
+  DebugShowState: 1
   DebugShowTransitionEvents: 0
 --- !u!95 &1219235700907862417
 Animator:

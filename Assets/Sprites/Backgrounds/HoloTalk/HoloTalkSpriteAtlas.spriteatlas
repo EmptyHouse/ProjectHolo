@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: HoloTalkSpriteAtlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 2
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: b51a5022e24a43c45a376c7491b018e1, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 462dead05365ed9459ae17b8c83a9960: 21300000
+    - a72c1fd197d47214a935969b8eff151a: 918579555
+    - a72c1fd197d47214a935969b8eff151a: 812129643
+    - a72c1fd197d47214a935969b8eff151a: -1776381465
+    - 93272d12cf6312246bf60d83c6a4e1f0: 1580527585
+    - 93272d12cf6312246bf60d83c6a4e1f0: 1199977088
+    - 93272d12cf6312246bf60d83c6a4e1f0: -610291389
+    - 93272d12cf6312246bf60d83c6a4e1f0: -139698809
+    - 93272d12cf6312246bf60d83c6a4e1f0: 639309375
+    - d1fb9d22362e21b4d9b01a78c79a426f: 21300000
+    - 2d7f8515303104a44937403c8e9da704: -495150746
+    - 2d7f8515303104a44937403c8e9da704: 1170509042
+    - 2d7f8515303104a44937403c8e9da704: -273663160
+    - 2d7f8515303104a44937403c8e9da704: -181149045
+    - 2d7f8515303104a44937403c8e9da704: -1666204547
+    - 2d7f8515303104a44937403c8e9da704: 1535843008
+    - 2d7f8515303104a44937403c8e9da704: -395803465
+    - 2d7f8515303104a44937403c8e9da704: 872053230
+    - 2d7f8515303104a44937403c8e9da704: -503580182
+    - ffd623655ed7f7c4d8275893d883e4ff: 2060695408
+    - ffd623655ed7f7c4d8275893d883e4ff: -795784429
+    - ffd623655ed7f7c4d8275893d883e4ff: 1286196089
+    - 86aefc07cba49cd4e994e19f03e29259: -159694725
+    - 86aefc07cba49cd4e994e19f03e29259: 1350852791
+    - 86aefc07cba49cd4e994e19f03e29259: -1985544649
+    - 86aefc07cba49cd4e994e19f03e29259: -1939206519
+    - 286ac8c8edfe710498aa641a43217698: 1238302952
+    - 286ac8c8edfe710498aa641a43217698: 365824007
+    - 286ac8c8edfe710498aa641a43217698: -1688293066
+    - 286ac8c8edfe710498aa641a43217698: 760914611
+    - 286ac8c8edfe710498aa641a43217698: -1463466472
+    - 2a4974fd449c62846af19896161e1d83: 21300000
+    - 51a86c4f7e65ffa4aa25de1a74d011a5: 21300000
+    - d19d087f8f2c0ad4e986fe3d8d4fe6a2: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 462dead05365ed9459ae17b8c83a9960, type: 3}
+  - {fileID: 918579555, guid: a72c1fd197d47214a935969b8eff151a, type: 3}
+  - {fileID: 812129643, guid: a72c1fd197d47214a935969b8eff151a, type: 3}
+  - {fileID: -1776381465, guid: a72c1fd197d47214a935969b8eff151a, type: 3}
+  - {fileID: 1580527585, guid: 93272d12cf6312246bf60d83c6a4e1f0, type: 3}
+  - {fileID: 1199977088, guid: 93272d12cf6312246bf60d83c6a4e1f0, type: 3}
+  - {fileID: -610291389, guid: 93272d12cf6312246bf60d83c6a4e1f0, type: 3}
+  - {fileID: -139698809, guid: 93272d12cf6312246bf60d83c6a4e1f0, type: 3}
+  - {fileID: 639309375, guid: 93272d12cf6312246bf60d83c6a4e1f0, type: 3}
+  - {fileID: 21300000, guid: d1fb9d22362e21b4d9b01a78c79a426f, type: 3}
+  - {fileID: -495150746, guid: 2d7f8515303104a44937403c8e9da704, type: 3}
+  - {fileID: 1170509042, guid: 2d7f8515303104a44937403c8e9da704, type: 3}
+  - {fileID: -273663160, guid: 2d7f8515303104a44937403c8e9da704, type: 3}
+  - {fileID: -181149045, guid: 2d7f8515303104a44937403c8e9da704, type: 3}
+  - {fileID: -1666204547, guid: 2d7f8515303104a44937403c8e9da704, type: 3}
+  - {fileID: 1535843008, guid: 2d7f8515303104a44937403c8e9da704, type: 3}
+  - {fileID: -395803465, guid: 2d7f8515303104a44937403c8e9da704, type: 3}
+  - {fileID: 872053230, guid: 2d7f8515303104a44937403c8e9da704, type: 3}
+  - {fileID: -503580182, guid: 2d7f8515303104a44937403c8e9da704, type: 3}
+  - {fileID: 2060695408, guid: ffd623655ed7f7c4d8275893d883e4ff, type: 3}
+  - {fileID: -795784429, guid: ffd623655ed7f7c4d8275893d883e4ff, type: 3}
+  - {fileID: 1286196089, guid: ffd623655ed7f7c4d8275893d883e4ff, type: 3}
+  - {fileID: -159694725, guid: 86aefc07cba49cd4e994e19f03e29259, type: 3}
+  - {fileID: 1350852791, guid: 86aefc07cba49cd4e994e19f03e29259, type: 3}
+  - {fileID: -1985544649, guid: 86aefc07cba49cd4e994e19f03e29259, type: 3}
+  - {fileID: -1939206519, guid: 86aefc07cba49cd4e994e19f03e29259, type: 3}
+  - {fileID: 1238302952, guid: 286ac8c8edfe710498aa641a43217698, type: 3}
+  - {fileID: 365824007, guid: 286ac8c8edfe710498aa641a43217698, type: 3}
+  - {fileID: -1688293066, guid: 286ac8c8edfe710498aa641a43217698, type: 3}
+  - {fileID: 760914611, guid: 286ac8c8edfe710498aa641a43217698, type: 3}
+  - {fileID: -1463466472, guid: 286ac8c8edfe710498aa641a43217698, type: 3}
+  - {fileID: 21300000, guid: 2a4974fd449c62846af19896161e1d83, type: 3}
+  - {fileID: 21300000, guid: 51a86c4f7e65ffa4aa25de1a74d011a5, type: 3}
+  - {fileID: 21300000, guid: d19d087f8f2c0ad4e986fe3d8d4fe6a2, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - HoloTalk_Wall
+  - HoloTalkCrewBoomMic-Sheet_2
+  - HoloTalkCrewBoomMic-Sheet_1
+  - HoloTalkCrewBoomMic-Sheet_0
+  - HoloTalkCharactersHair-Sheet_4
+  - HoloTalkCharactersHair-Sheet_2
+  - HoloTalkCharactersHair-Sheet_3
+  - HoloTalkCharactersHair-Sheet_0
+  - HoloTalkCharactersHair-Sheet_1
+  - HoloTalk_CityFront
+  - HoloTalk_StageMain_8
+  - HoloTalk_StageMain_4
+  - HoloTalk_StageMain_5
+  - HoloTalk_StageMain_6
+  - HoloTalk_StageMain_7
+  - HoloTalk_StageMain_0
+  - HoloTalk_StageMain_1
+  - HoloTalk_StageMain_2
+  - HoloTalk_StageMain_3
+  - HoloTalkCrewCamera-Sheet_0
+  - HoloTalkCrewCamera-Sheet_1
+  - HoloTalkCrewCamera-Sheet_2
+  - HoloTalkCharactersGuest-Sheet_0
+  - HoloTalkCharactersGuest-Sheet_1
+  - HoloTalkCharactersGuest-Sheet_2
+  - HoloTalkCharactersGuest-Sheet_3
+  - HoloTalkCharactersHost-Sheet_4
+  - HoloTalkCharactersHost-Sheet_0
+  - HoloTalkCharactersHost-Sheet_1
+  - HoloTalkCharactersHost-Sheet_2
+  - HoloTalkCharactersHost-Sheet_3
+  - HoloTalk_StageLights
+  - HoloTalk_CityBack
+  - HoloTalk_Sky
+  m_RenderDataMap: {}
+  m_Tag: HoloTalkSpriteAtlas
+  m_IsVariant: 0

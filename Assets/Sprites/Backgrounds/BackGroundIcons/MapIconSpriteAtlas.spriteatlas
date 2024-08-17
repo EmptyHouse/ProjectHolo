@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: MapIconSpriteAtlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 2
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: f9443ad2a9046004b963afe8df4a3b8d, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 7f19354080f56954eb5691ec57bf4f9b: 21300000
+    - e2b95f548f2a31744a3a26e7c6682363: 21300000
+    - e2a0e9a70abe4d0429b1a853d1dea11c: 21300000
+    - afde2ca89dbba064ab5cfeefb31580a9: 21300000
+    - 5d82e07a05f7633429444d9dd67e10f8: 21300000
+    - 6872bf6bd46a4c64a8283927537a3227: 21300000
+    - de9bc4fb3e4785046bfb2cdce1fd8346: 21300000
+    - 0c70e60f2caba694e985511bd7d84c0d: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 7f19354080f56954eb5691ec57bf4f9b, type: 3}
+  - {fileID: 21300000, guid: e2b95f548f2a31744a3a26e7c6682363, type: 3}
+  - {fileID: 21300000, guid: e2a0e9a70abe4d0429b1a853d1dea11c, type: 3}
+  - {fileID: 21300000, guid: afde2ca89dbba064ab5cfeefb31580a9, type: 3}
+  - {fileID: 21300000, guid: 5d82e07a05f7633429444d9dd67e10f8, type: 3}
+  - {fileID: 21300000, guid: 6872bf6bd46a4c64a8283927537a3227, type: 3}
+  - {fileID: 21300000, guid: de9bc4fb3e4785046bfb2cdce1fd8346, type: 3}
+  - {fileID: 21300000, guid: 0c70e60f2caba694e985511bd7d84c0d, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - HoloTalk_SelectSub
+  - ShrineOfAncients_SmallIcont
+  - Atlantis_icon_small
+  - Atlantis_icon
+  - HoloTalk_SelectMain
+  - TrainingBG_Icon
+  - ShrineOfAncients_MedIcont
+  - TrainingBG_IconMed
+  m_RenderDataMap: {}
+  m_Tag: MapIconSpriteAtlas
+  m_IsVariant: 0

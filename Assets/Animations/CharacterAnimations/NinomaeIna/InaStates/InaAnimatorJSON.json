@@ -633,15 +633,6 @@
                             "PropertyName" : "AnyAttack"
                         }
                     ]
-                },
-                {
-                    "StateName" : "Ina_CrouchAttack",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "AnyAttack"
-                        }
-                    ]
                 }
             ]
         },

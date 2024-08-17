@@ -229,6 +229,20 @@
                     ]
                 },
                 {
+                    "StateName" : "Kiara_CrouchingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Kiara_StandingAttack",
                     "Conditions" : 
                     [
@@ -404,6 +418,21 @@
                     ]
                 },
                 {
+                    "StateName" : "Kiara_CrouchingAttack",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Kiara_StandingAttack",
                     "ExitClipIndex" : 1,
                     "Conditions" : 
@@ -547,6 +576,20 @@
             "Transitions" : 
             [
                 {
+                    "StateName" : "Kiara_CrouchingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Kiara_CCrouchToStand",
                     "Conditions" : 
                     [
@@ -585,7 +628,10 @@
             "StateName" : "Kiara_SAtkLight",
             "Transitions" : 
             [
-
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
             ]
 
         },
@@ -651,7 +697,31 @@
             "StateName" : "Kiara_SAtkHeavy",
             "Transitions" : 
             [
-
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Kiara_SAtkHeavyEarly",
+                    "ExitClipIndex" : 1,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Heavy",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SAtkHeavyEarly",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
             ]
         },
         {
@@ -714,6 +784,58 @@
         },
         {
             "StateName" : "Kiara_SGrabSuccess",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "_comment" : "_________________________Crouching Attack States______________________________",
+            "StateName" : "Kiara_CAtkLight",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_CAtkMedium",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_CAtkHeavy",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Kiara_CAtkHeavyEarly",
+                    "ExitClipIndex" : 1,
+                    "Conditions" :
+                    [
+                        {
+                            "PropertyName" : "Heavy",
+                            "Value" : 0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_CAtkHeavyEarly",
             "Transitions" : 
             [
                 {
@@ -1129,12 +1251,72 @@
                     ]
                 },
                 {
-                    "StateName" : "Kiara_SAtkMedium"
+                    "StateName" : "Kiara_SAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkLight"
                 }
             ]
         },
         {
-            "StateName" : "Kiara_CrouchingAttack"
+            "StateName" : "Kiara_CrouchingAttack",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_CAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_CAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_CAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_CAtkLight"
+                }
+            ]
         },
         {
             "StateName" : "Kiara_AirAttack"
