@@ -353,6 +353,27 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Kiara_FirePillar-Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 358145bdebff79a4caffdca632148161
+      internalID: 1938469926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -367,6 +388,7 @@ TextureImporter:
       Kiara_FirePillar-Sheet_0: -1015965184
       Kiara_FirePillar-Sheet_1: 1236496918
       Kiara_FirePillar-Sheet_10: 102258187
+      Kiara_FirePillar-Sheet_11: 1938469926
       Kiara_FirePillar-Sheet_2: 1575972793
       Kiara_FirePillar-Sheet_3: 243212493
       Kiara_FirePillar-Sheet_4: -463727716

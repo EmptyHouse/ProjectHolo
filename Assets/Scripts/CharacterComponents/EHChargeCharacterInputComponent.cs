@@ -26,14 +26,12 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
         if (DirectionId <= 2)
         {
             VerticalChargeLastHoldFrame = VerticalChargeLastReleaseFrame < VerticalChargeLastHoldFrame ? VerticalChargeLastHoldFrame : CurrentFrame;
-            EHDebugUI.Instance.PrintMessage("Charge Vertical Hold Start", 2);
         }
         else if (DirectionId >= 6)
         {
             if (ValidateChargeInput(VerticalChargeLastHoldFrame, VerticalChargeLastReleaseFrame, CurrentFrame))
             {
                 CachedAnimator.SetTrigger(Anim_ChargeVertical, BufferedInputFrames);
-                EHDebugUI.Instance.PrintMessage("Charge Vertical Initialized ", 2);
             }
         }
 
@@ -41,7 +39,6 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
         {
             HorizontalChargeLastHoldFrame = HorizontalChargeLastReleaseFrame < HorizontalChargeLastHoldFrame
                 ? HorizontalChargeLastHoldFrame : CurrentFrame;
-            EHDebugUI.Instance.PrintMessage("Charge Horizontal Hold Started", 2);
 
         }
         else if (DirectionId % 3 == 2)
@@ -49,7 +46,6 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
             if (ValidateChargeInput(HorizontalChargeLastHoldFrame, HorizontalChargeLastReleaseFrame, CurrentFrame))
             {
                 CachedAnimator.SetTrigger(Anim_ChargeHorizontal, BufferedInputFrames);
-                EHDebugUI.Instance.PrintMessage("Charge Horizontal Initialized", 2);
             }
         }
     }
@@ -67,14 +63,12 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
             VerticalChargeLastReleaseFrame = VerticalChargeLastHoldFrame < VerticalChargeLastReleaseFrame
                 ? VerticalChargeLastReleaseFrame
                 : CurrentFrame;
-            EHDebugUI.Instance.PrintMessage("Charge Vertical Ended", 2);
         }
 
         if (DirectionId % 3 == 0)
         {
             HorizontalChargeLastReleaseFrame = HorizontalChargeLastHoldFrame < HorizontalChargeLastReleaseFrame
                 ? HorizontalChargeLastReleaseFrame : CurrentFrame;
-            EHDebugUI.Instance.PrintMessage("Charge Horizontal Ended", 2);
         }
     }
 

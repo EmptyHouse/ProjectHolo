@@ -1,7 +1,6 @@
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 using UnityEngine.Rendering;
-using UnityEngine.Serialization;
 
 
 public class EHGawrGura : EHPlayableCharacter

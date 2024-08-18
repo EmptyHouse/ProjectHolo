@@ -841,6 +841,16 @@
             ]
         },
         {
+            "StateName" : "Kiara_SAtkSuper",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "_comment" : "_________________________Crouching Attack States______________________________",
             "StateName" : "Kiara_CAtkLight",
             "Transitions" : 
@@ -1280,6 +1290,23 @@
             "StateName" : "Kiara_StandingAttack",
             "Transitions" : 
             [
+                {
+                    "StateName" : "Kiara_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Kiara_SGrabStart",
                     "Conditions" : 

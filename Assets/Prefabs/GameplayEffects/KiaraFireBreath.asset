@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c3e705284005a0488e6ff9b857b419d, type: 3}
+  m_Name: KiaraFireBreath
+  m_EditorClassIdentifier: 
+  DurationFrames: 0
+  DefaultOffset: 2.2
+  SpacingBetweenFire: 1.2
+  FirePillarCount: 15
+  DelayFramesBetweenFire: 6
+  CameraShakeEffect: {fileID: 11400000, guid: 847fb843c10188342be443581fc15542, type: 2}
+  FirePillarPrefab: {fileID: 540249155068770584, guid: 5d377310aa6802f489120edf4c336bc3, type: 3}

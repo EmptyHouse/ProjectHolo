@@ -6,6 +6,7 @@ public class EHKiara : EHPlayableCharacter
     private readonly int Anim_CharacterWinFrame = Animator.StringToHash("WinFrame");
     [SerializeField] private EHParryEffect ParryEffectPrefab;
     [SerializeField] private EHSuperAttackEffect KiaraSuperEffect;
+    [SerializeField] private EHKiaraSuperFireBreath KiaraFireBreath;
     [SerializeField] private Vector2 VerticalChargeLaunchVelocity;
 
     public EHParryEffect GetParryEffect() => ParryEffectPrefab;
@@ -34,6 +35,12 @@ public class EHKiara : EHPlayableCharacter
         }
 
         EHSuperAttackEffect AttackEffect = Instantiate(KiaraSuperEffect);
+        EffectManagerComponent.ApplyEffect(AttackEffect);
+    }
+
+    public void OnKiaraBeginSuperFireBreadth()
+    {
+        EHKiaraSuperFireBreath AttackEffect = Instantiate(KiaraFireBreath);
         EffectManagerComponent.ApplyEffect(AttackEffect);
     }
 

@@ -436,7 +436,8 @@ MonoBehaviour:
   CharacterId: kiara
   CharacterType: 2
   ParryEffectPrefab: {fileID: 11400000, guid: 96b3ddb03df330444846f9a83ec200c6, type: 2}
-  KiaraSuperEffect: {fileID: 0}
+  KiaraSuperEffect: {fileID: 11400000, guid: b8fc43f1b73fc8f4f88d089eed168cf6, type: 2}
+  KiaraFireBreath: {fileID: 11400000, guid: 8de5eb4933a4eee4ebb14f82559821bc, type: 2}
   VerticalChargeLaunchVelocity: {x: 0, y: 0}
 --- !u!114 &2211449244740936985
 MonoBehaviour:
@@ -698,6 +699,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8ecefe87d665fb5468088da1b474f41c, type: 2}
   - {fileID: 11400000, guid: df435e1ff2186414d9aad238cd7145d2, type: 2}
   - {fileID: 11400000, guid: 0e8c0cb9a91c3af4f89ceb2044b6777f, type: 2}
+  - {fileID: 11400000, guid: 2c3fd1beb2fa55b469e70fd132499000, type: 2}
   - {fileID: 11400000, guid: 290839d218b5e0944a3db06d13f833d1, type: 2}
   - {fileID: 11400000, guid: 6ffed342eb2900e40a0adb70092de720, type: 2}
   - {fileID: 11400000, guid: 1c3ee0383109e2246a0e78b39a077e33, type: 2}

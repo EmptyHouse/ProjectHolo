@@ -1,0 +1,12 @@
+{
+    "DefaultState" : "KiaraFirePillar_Idle",
+    "AnimProperties" : 
+    [
+    ],
+    "States" : 
+    [
+        {
+            "StateName" : "KiaraFirePillar_Idle"
+        }
+    ]
+}

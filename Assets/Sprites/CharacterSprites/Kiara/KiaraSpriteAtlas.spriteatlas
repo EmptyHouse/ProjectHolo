@@ -192,6 +192,7 @@ SpriteAtlas:
     - 879802990038c6c488da8ac497dfbc34: -1638168773
     - 879802990038c6c488da8ac497dfbc34: 222263936
     - e7e9b0da877bb2646afbfeb5ab4c1637: 102258187
+    - e7e9b0da877bb2646afbfeb5ab4c1637: 1938469926
     - e7e9b0da877bb2646afbfeb5ab4c1637: -2016264328
     - e7e9b0da877bb2646afbfeb5ab4c1637: -463727716
     - e7e9b0da877bb2646afbfeb5ab4c1637: 1527264922
@@ -465,6 +466,7 @@ SpriteAtlas:
   - {fileID: -1638168773, guid: 879802990038c6c488da8ac497dfbc34, type: 3}
   - {fileID: 222263936, guid: 879802990038c6c488da8ac497dfbc34, type: 3}
   - {fileID: 102258187, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1938469926, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
   - {fileID: -2016264328, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
   - {fileID: -463727716, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
   - {fileID: 1527264922, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
@@ -737,6 +739,7 @@ SpriteAtlas:
   - Kiara_Block-Sheet_0
   - Kiara_Block-Sheet_1
   - Kiara_FirePillar-Sheet_10
+  - Kiara_FirePillar-Sheet_11
   - Kiara_FirePillar-Sheet_5
   - Kiara_FirePillar-Sheet_4
   - Kiara_FirePillar-Sheet_7
