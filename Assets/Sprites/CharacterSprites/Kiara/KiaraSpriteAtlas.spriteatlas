@@ -68,6 +68,11 @@ SpriteAtlas:
     - 67544ae1a01161e41980c5d388263dd5: 1417088654
     - 67544ae1a01161e41980c5d388263dd5: -982230565
     - 854906f21e21bd343a639143e96e2ce3: 21300000
+    - 6eb9f7f29a65059479c998b95b6d6ef1: -878450361
+    - 6eb9f7f29a65059479c998b95b6d6ef1: -1584553278
+    - 6eb9f7f29a65059479c998b95b6d6ef1: -1076878433
+    - 6eb9f7f29a65059479c998b95b6d6ef1: -1100548926
+    - 6eb9f7f29a65059479c998b95b6d6ef1: 495444386
     - 2e5f3003e24f73f4fb6f8311fffc26bc: -333190545
     - 2e5f3003e24f73f4fb6f8311fffc26bc: -2011268432
     - 2e5f3003e24f73f4fb6f8311fffc26bc: 1785093327
@@ -186,7 +191,17 @@ SpriteAtlas:
     - 879802990038c6c488da8ac497dfbc34: 52413768
     - 879802990038c6c488da8ac497dfbc34: -1638168773
     - 879802990038c6c488da8ac497dfbc34: 222263936
-    - e7e9b0da877bb2646afbfeb5ab4c1637: 21300000
+    - e7e9b0da877bb2646afbfeb5ab4c1637: 102258187
+    - e7e9b0da877bb2646afbfeb5ab4c1637: -2016264328
+    - e7e9b0da877bb2646afbfeb5ab4c1637: -463727716
+    - e7e9b0da877bb2646afbfeb5ab4c1637: 1527264922
+    - e7e9b0da877bb2646afbfeb5ab4c1637: 332415996
+    - e7e9b0da877bb2646afbfeb5ab4c1637: 1236496918
+    - e7e9b0da877bb2646afbfeb5ab4c1637: -1015965184
+    - e7e9b0da877bb2646afbfeb5ab4c1637: 243212493
+    - e7e9b0da877bb2646afbfeb5ab4c1637: 1575972793
+    - e7e9b0da877bb2646afbfeb5ab4c1637: 1028751028
+    - e7e9b0da877bb2646afbfeb5ab4c1637: 1939594527
     - fa48822b1757719489ef4dda2e7a1097: 1355623118
     - fa48822b1757719489ef4dda2e7a1097: -1350600868
     - ed321d3baf916e74caa263f129b6ba20: 21300000
@@ -263,6 +278,28 @@ SpriteAtlas:
     - ebaedc0e764065241b44735aa030d296: 2014050153
     - ebaedc0e764065241b44735aa030d296: 513456872
     - ebaedc0e764065241b44735aa030d296: -687996843
+    - 1ab9947ec23a70a46b8f47f74d8c0022: 342736741
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -908807333
+    - 1ab9947ec23a70a46b8f47f74d8c0022: 1220895607
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -87381810
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -1845957638
+    - 1ab9947ec23a70a46b8f47f74d8c0022: 182704577
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -1010681830
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -755898201
+    - 1ab9947ec23a70a46b8f47f74d8c0022: 1550060777
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -24370636
+    - 1ab9947ec23a70a46b8f47f74d8c0022: 510840869
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -826656754
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -1857111074
+    - 1ab9947ec23a70a46b8f47f74d8c0022: 763071803
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -951705855
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -2111875686
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -168673678
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -420913076
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -1833714144
+    - 1ab9947ec23a70a46b8f47f74d8c0022: 504026463
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -153205214
+    - 1ab9947ec23a70a46b8f47f74d8c0022: -71063329
     - 0a6154bedb0b14a40b39279e25dcb7bf: -811706266
     - 0a6154bedb0b14a40b39279e25dcb7bf: -935068700
     - 0a6154bedb0b14a40b39279e25dcb7bf: 1873878018
@@ -304,6 +341,11 @@ SpriteAtlas:
   - {fileID: 1417088654, guid: 67544ae1a01161e41980c5d388263dd5, type: 3}
   - {fileID: -982230565, guid: 67544ae1a01161e41980c5d388263dd5, type: 3}
   - {fileID: 21300000, guid: 854906f21e21bd343a639143e96e2ce3, type: 3}
+  - {fileID: -878450361, guid: 6eb9f7f29a65059479c998b95b6d6ef1, type: 3}
+  - {fileID: -1584553278, guid: 6eb9f7f29a65059479c998b95b6d6ef1, type: 3}
+  - {fileID: -1076878433, guid: 6eb9f7f29a65059479c998b95b6d6ef1, type: 3}
+  - {fileID: -1100548926, guid: 6eb9f7f29a65059479c998b95b6d6ef1, type: 3}
+  - {fileID: 495444386, guid: 6eb9f7f29a65059479c998b95b6d6ef1, type: 3}
   - {fileID: -333190545, guid: 2e5f3003e24f73f4fb6f8311fffc26bc, type: 3}
   - {fileID: -2011268432, guid: 2e5f3003e24f73f4fb6f8311fffc26bc, type: 3}
   - {fileID: 1785093327, guid: 2e5f3003e24f73f4fb6f8311fffc26bc, type: 3}
@@ -422,7 +464,17 @@ SpriteAtlas:
   - {fileID: 52413768, guid: 879802990038c6c488da8ac497dfbc34, type: 3}
   - {fileID: -1638168773, guid: 879802990038c6c488da8ac497dfbc34, type: 3}
   - {fileID: 222263936, guid: 879802990038c6c488da8ac497dfbc34, type: 3}
-  - {fileID: 21300000, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 102258187, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: -2016264328, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: -463727716, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1527264922, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 332415996, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1236496918, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: -1015965184, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 243212493, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1575972793, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1028751028, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1939594527, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
   - {fileID: 1355623118, guid: fa48822b1757719489ef4dda2e7a1097, type: 3}
   - {fileID: -1350600868, guid: fa48822b1757719489ef4dda2e7a1097, type: 3}
   - {fileID: 21300000, guid: ed321d3baf916e74caa263f129b6ba20, type: 3}
@@ -499,6 +551,28 @@ SpriteAtlas:
   - {fileID: 2014050153, guid: ebaedc0e764065241b44735aa030d296, type: 3}
   - {fileID: 513456872, guid: ebaedc0e764065241b44735aa030d296, type: 3}
   - {fileID: -687996843, guid: ebaedc0e764065241b44735aa030d296, type: 3}
+  - {fileID: 342736741, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -908807333, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: 1220895607, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -87381810, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -1845957638, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: 182704577, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -1010681830, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -755898201, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: 1550060777, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -24370636, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: 510840869, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -826656754, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -1857111074, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: 763071803, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -951705855, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -2111875686, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -168673678, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -420913076, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -1833714144, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: 504026463, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -153205214, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+  - {fileID: -71063329, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
   - {fileID: -811706266, guid: 0a6154bedb0b14a40b39279e25dcb7bf, type: 3}
   - {fileID: -935068700, guid: 0a6154bedb0b14a40b39279e25dcb7bf, type: 3}
   - {fileID: 1873878018, guid: 0a6154bedb0b14a40b39279e25dcb7bf, type: 3}
@@ -539,6 +613,11 @@ SpriteAtlas:
   - Kiara_Idle01-Sheet_0
   - Kiara_Idle01-Sheet_1
   - Kiara_DefaultPalette
+  - Kiara_PhoenixFireBreath-Sheet_4
+  - Kiara_PhoenixFireBreath-Sheet_2
+  - Kiara_PhoenixFireBreath-Sheet_3
+  - Kiara_PhoenixFireBreath-Sheet_0
+  - Kiara_PhoenixFireBreath-Sheet_1
   - Kiara_SHeavy-Sheet_5
   - Kiara_SHeavy-Sheet_4
   - Kiara_SHeavy-Sheet_7
@@ -657,7 +736,17 @@ SpriteAtlas:
   - Kiara_Block-Sheet_2
   - Kiara_Block-Sheet_0
   - Kiara_Block-Sheet_1
-  - Kiara_FirePillar-Sheet
+  - Kiara_FirePillar-Sheet_10
+  - Kiara_FirePillar-Sheet_5
+  - Kiara_FirePillar-Sheet_4
+  - Kiara_FirePillar-Sheet_7
+  - Kiara_FirePillar-Sheet_6
+  - Kiara_FirePillar-Sheet_1
+  - Kiara_FirePillar-Sheet_0
+  - Kiara_FirePillar-Sheet_3
+  - Kiara_FirePillar-Sheet_2
+  - Kiara_FirePillar-Sheet_9
+  - Kiara_FirePillar-Sheet_8
   - Kiara_HitS-Sheet_1
   - Kiara_HitS-Sheet_0
   - Kiara_ChimeraW
@@ -734,6 +823,28 @@ SpriteAtlas:
   - Kiara_Knockdown-Sheet_0
   - Kiara_Knockdown-Sheet_3
   - Kiara_Knockdown-Sheet_2
+  - Kiara_SuperPhoenix-Sheet_21
+  - Kiara_SuperPhoenix-Sheet_20
+  - Kiara_SuperPhoenix-Sheet_3
+  - Kiara_SuperPhoenix-Sheet_2
+  - Kiara_SuperPhoenix-Sheet_1
+  - Kiara_SuperPhoenix-Sheet_0
+  - Kiara_SuperPhoenix-Sheet_7
+  - Kiara_SuperPhoenix-Sheet_6
+  - Kiara_SuperPhoenix-Sheet_5
+  - Kiara_SuperPhoenix-Sheet_4
+  - Kiara_SuperPhoenix-Sheet_9
+  - Kiara_SuperPhoenix-Sheet_8
+  - Kiara_SuperPhoenix-Sheet_16
+  - Kiara_SuperPhoenix-Sheet_17
+  - Kiara_SuperPhoenix-Sheet_14
+  - Kiara_SuperPhoenix-Sheet_15
+  - Kiara_SuperPhoenix-Sheet_12
+  - Kiara_SuperPhoenix-Sheet_13
+  - Kiara_SuperPhoenix-Sheet_10
+  - Kiara_SuperPhoenix-Sheet_11
+  - Kiara_SuperPhoenix-Sheet_18
+  - Kiara_SuperPhoenix-Sheet_19
   - Kiara_CMedium-Sheet_7
   - Kiara_CMedium-Sheet_6
   - Kiara_CMedium-Sheet_5
