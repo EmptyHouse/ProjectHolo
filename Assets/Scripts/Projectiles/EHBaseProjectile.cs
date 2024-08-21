@@ -74,6 +74,7 @@ public class EHBaseProjectile : EHSpawnableActor
     {
         EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
     }
+    
 
     protected virtual void OnRoundReset()
     {

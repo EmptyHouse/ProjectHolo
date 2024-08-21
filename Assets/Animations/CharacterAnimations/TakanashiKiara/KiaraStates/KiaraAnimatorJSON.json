@@ -512,7 +512,8 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Kiara_AInAir"
+                    "StateName" : "Kiara_AInAir",
+                    "HasExitTime" : true
                 }
             ]
         },
@@ -657,6 +658,42 @@
                 {
                     "StateName" : "Kiara_SIdle",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeVEXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "ChargeV"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeVMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "ChargeV"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeV",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "ChargeV"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
                 },
                 {
                     "StateName" : "Kiara_SStandToCrouch",
@@ -841,6 +878,66 @@
             ]
         },
         {
+            "StateName" : "Kiara_SAtkChargeV",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SAtkChargeVMed",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SAtkChargeVEX",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SAtkChargeH",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SAtkChargeHMed",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SAtkChargeHEX",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                }
+            ]
+        },
+        {
             "StateName" : "Kiara_SAtkSuper",
             "Transitions" : 
             [
@@ -856,7 +953,7 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Kiara_Default",
+                    "StateName" : "Kiara_CCrouch",
                     "HasExitTime" : true
                 }
             ]
@@ -866,7 +963,7 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Kiara_Default",
+                    "StateName" : "Kiara_CCrouch",
                     "HasExitTime" : true
                 }
             ]
@@ -876,7 +973,7 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Kiara_Default",
+                    "StateName" : "Kiara_CCrouch",
                     "HasExitTime" : true
                 },
                 {
@@ -897,7 +994,7 @@
             "Transitions" : 
             [
                 {
-                    "StateName" : "Kiara_Default",
+                    "StateName" : "Kiara_CCrouch",
                     "HasExitTime" : true
                 }
             ]
@@ -1175,6 +1272,46 @@
             ]
         },
         {
+            "StateName" : "Kiara_SAtkChargeHEXTrans",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SAtkChargeHEX",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeHMed"
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_SAtkChargeVEXTrans",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SAtkChargeVEX",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeVMed"
+                }
+            ]
+        },
+        {
             "StateName" : "Kiara_Blocked",
             "Transitions" : 
             [
@@ -1308,6 +1445,78 @@
                     ]
                 },
                 {
+                    "StateName" : "Kiara_SAtkChargeVEXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "ChargeV"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeVMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "ChargeV"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeV",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "ChargeV"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeHEXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "ChargeH"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeHMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "ChargeH"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeH",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        },
+                        {
+                            "PropertyName" : "ChargeH"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Kiara_SGrabStart",
                     "Conditions" : 
                     [
@@ -1361,6 +1570,78 @@
             "StateName" : "Kiara_CrouchingAttack",
             "Transitions" : 
             [
+                {
+                    "StateName" : "Kiara_SAtkChargeVEXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "ChargeV"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeVMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "ChargeV"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeV",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "ChargeV"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeHEXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "ChargeH"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeHMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "ChargeH"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SAtkChargeH",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        },
+                        {
+                            "PropertyName" : "ChargeH"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Kiara_CAtkHeavy",
                     "Conditions" : 

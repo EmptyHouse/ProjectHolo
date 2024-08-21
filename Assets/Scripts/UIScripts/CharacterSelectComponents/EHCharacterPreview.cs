@@ -10,6 +10,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         private const string CharacterSelectScreenId = "SelectionScreen";
         
         private Animator PreviewAnimator;
+        private AudioSource PreviewAudioSource;
         private EHCharacterPalette CharacterPalette;
         public int PlayerIndex => playerIndex;
         [SerializeField]
@@ -17,12 +18,15 @@ namespace EmptyHouseGames.ProjectHolo.UI
         [SerializeField]
         private string DefaultId;
         private string CurrentCharacterId;
+        private SpriteRenderer PreviewSprite;
 
         #region monobehaviour methods
         private void Awake()
         {
             PreviewAnimator = GetComponent<Animator>();
             CharacterPalette = GetComponent<EHCharacterPalette>();
+            PreviewAudioSource = GetComponent<AudioSource>();
+            PreviewSprite = GetComponentInChildren<SpriteRenderer>();
         }
 
         private void Start()
@@ -43,6 +47,10 @@ namespace EmptyHouseGames.ProjectHolo.UI
             
             CurrentCharacterId = CharacterId;
             PreviewAnimator?.Play(CharacterId + IdleTag);
+            
+            // Hack because kiara is the only character scaled up :(. if you make more characters update this to be better.
+            Vector3 Scale = CharacterId == "kiara" ? new Vector3(1.2f, 1.2f, 1) : Vector3.one;
+            PreviewSprite.transform.localScale = Scale;
         }
         
         public void SetCharacterColorPalette(int Index)
@@ -51,11 +59,29 @@ namespace EmptyHouseGames.ProjectHolo.UI
                 EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CurrentCharacterId);
             if (CharacterData == null)
             {
-                // Debug.LogWarning("Invalid CharacterId: " + CurrentCharacterId);
                 return;
             }
             
             CharacterPalette?.AssignColorPalette(CharacterData.Id, Index);
+        }
+
+        public void PlayVoiceLine()
+        {
+            // TODO - Maybe add voice lines in the future when selecting characters
+            // EHCharacterData CharacterData =
+            //     EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CurrentCharacterId);
+            // EHAudioSoundFX Audio = CharacterData.CharacterSelectAudio;
+            // FAudioData Data = Audio.GetAudioData();
+            // PreviewAudioSource.clip = Data.Clip;
+            // PreviewAudioSource.volume = Data.Volume;
+            // PreviewAudioSource.pitch = Data.Pitch;
+            // PreviewAudioSource.loop = Data.IsLooping;
+            //PreviewAudioSource.PlayDelayed(0.5f);
+        }
+
+        public void StopVoiceLine()
+        {
+            PreviewAudioSource.Stop();
         }
     }
 }

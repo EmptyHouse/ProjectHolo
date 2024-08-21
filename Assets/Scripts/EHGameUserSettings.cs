@@ -605,7 +605,8 @@ public class EHGameUserSettings : ScriptableObject
         return new FText[]
         {
             "Char_ShrtGura",
-            "Char_ShrtIna"
+            "Char_ShrtIna",
+            "Char_ShrtKiara"
         };
     }
 

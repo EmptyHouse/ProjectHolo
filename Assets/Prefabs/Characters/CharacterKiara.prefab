@@ -438,7 +438,8 @@ MonoBehaviour:
   ParryEffectPrefab: {fileID: 11400000, guid: 96b3ddb03df330444846f9a83ec200c6, type: 2}
   KiaraSuperEffect: {fileID: 11400000, guid: b8fc43f1b73fc8f4f88d089eed168cf6, type: 2}
   KiaraFireBreath: {fileID: 11400000, guid: 8de5eb4933a4eee4ebb14f82559821bc, type: 2}
-  VerticalChargeLaunchVelocity: {x: 0, y: 0}
+  KiaraChargeUppercutEffect: {fileID: 11400000, guid: 37e02f4428294274a98a5b93f3bf9ce1, type: 2}
+  KiaraChargeUppercutMedEffect: {fileID: 11400000, guid: 501656b14fef02f43b1482f0dd100fd5, type: 2}
 --- !u!114 &2211449244740936985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -451,7 +452,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5927ce08f1f7984fad216bee4f53e55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  RequiredChargeFrames: 60
+  RequiredChargeFrames: 35
   ChargeInputBuffer: 8
 --- !u!114 &8122843866380591970
 MonoBehaviour:
@@ -626,6 +627,7 @@ MonoBehaviour:
   - {fileID: 2886825844466170097}
   ValidProjectilePrefabs:
   - {fileID: 4476427468552583360, guid: c6963c01939b801448515574799acaf7, type: 3}
+  - {fileID: 5328388859039664708, guid: 049323f64a0f49c44bac3cd653a42aa3, type: 3}
   - {fileID: 1383482976346533502, guid: 12bc7a36d6e9a1f468addff9f0e3cceb, type: 3}
 --- !u!114 &4044441273607439465
 MonoBehaviour:
@@ -693,6 +695,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 12b5f08de6625624f822fe0397ec5d62, type: 2}
   - {fileID: 11400000, guid: b2dbb8345d5fa34479e006fea41f1712, type: 2}
   - {fileID: 11400000, guid: 725d6f07b0512104eb84e5682683e07c, type: 2}
+  - {fileID: 11400000, guid: d19f363b683480c4186bced544f5d3cc, type: 2}
+  - {fileID: 11400000, guid: c3785ef67ef7be045a508cf708c29e9b, type: 2}
+  - {fileID: 11400000, guid: 551c1ccd5e6b3a64ea11bf742c05bb04, type: 2}
+  - {fileID: 11400000, guid: 94f5d2f4a84517544bb06ff332243529, type: 2}
+  - {fileID: 11400000, guid: 65ed47440f924c949bd7cbece6c8ec4a, type: 2}
+  - {fileID: 11400000, guid: ab89081b18c1efe48b1b527ac6df031e, type: 2}
   - {fileID: 11400000, guid: bd1c5d4e048e9c2438308adb4df1973c, type: 2}
   - {fileID: 11400000, guid: 27a6561c9cc72104f811d1be280896e0, type: 2}
   - {fileID: 11400000, guid: 33ad1459603207a45879f18ed0117ac6, type: 2}
@@ -1000,8 +1008,8 @@ Transform:
   m_GameObject: {fileID: 7538055071245234860}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.75, z: 0}
-  m_LocalScale: {x: 1.2, y: 3.5, z: 1}
+  m_LocalPosition: {x: 0, y: 1.8, z: 0}
+  m_LocalScale: {x: 1.2, y: 3.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6741691419438977215}

@@ -60,8 +60,8 @@ public class EHStateMachineStateHolder : EHStateHolder
 public class EHStateMachine : EHActorComponent, ITickable, ISerializable
 {
     private EHStateMachineStateHolder stateMachineStateHolder;
-    
     public UnityAction<int, int> OnIntValueChangedDel;
+    public UnityAction<int> OnStateChangedDel;
     [SerializeField] 
     private TextAsset StateMachineJson;
     [SerializeField]
@@ -318,6 +318,7 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         else
         {
             CurrentClip.OnStateEnter();
+            OnStateChangedDel?.Invoke(CurrentClip.StateId);
         }
 #if UNITY_EDITOR
         if (DebugShowTransitionEvents)

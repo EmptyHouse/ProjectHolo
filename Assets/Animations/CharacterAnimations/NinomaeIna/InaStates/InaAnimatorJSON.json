@@ -614,6 +614,15 @@
             "StateName" : "Ina_CCrouch",
             "Transitions" : 
             [
+                                {
+                    "StateName" : "Ina_CrouchAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
                 {
                     "StateName" : "Ina_CCrouchToStand",
                     "Conditions" : 
@@ -622,15 +631,6 @@
                             "PropertyName" : "VInput",
                             "ConditionType" : 2,
                             "Value" : -1
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_CrouchAttack",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 }
@@ -643,6 +643,17 @@
                 {
                     "StateName" : "Ina_SIdle",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 2,
+                            "Value" : 0
+                        }
+                    ]
                 },
                 {
                     "StateName" : "Ina_SStandToCrouch",

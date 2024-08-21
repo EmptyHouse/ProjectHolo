@@ -25,6 +25,7 @@ MonoBehaviour:
     CharacterIcon: {fileID: -1694487213, guid: e2d39f9090552aa4ca19229039ae6068, type: 3}
     CharacterSelectImage: {fileID: -843764409, guid: e2d39f9090552aa4ca19229039ae6068, type: 3}
     MatchIntroPortrait: {fileID: 1574237671, guid: e2d39f9090552aa4ca19229039ae6068, type: 3}
+    CharacterSelectAudio: {fileID: 11400000, guid: d2fbbd098c039bc4fb34592152d73aa0, type: 2}
     ColorPalettes:
     - {fileID: 2800000, guid: 167363c9e0ef47d4e93777ac65ae856d, type: 3}
     - {fileID: 2800000, guid: 62969dcffae8a174aa2ba6a836049058, type: 3}
@@ -94,6 +95,7 @@ MonoBehaviour:
     CharacterIcon: {fileID: -259692392, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
     CharacterSelectImage: {fileID: -571530390, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
     MatchIntroPortrait: {fileID: 1250229587, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
+    CharacterSelectAudio: {fileID: 11400000, guid: 4416e94ea6c0d5042ac7a2d0b6fcf2ad, type: 2}
     ColorPalettes:
     - {fileID: 2800000, guid: eb17ee188ba4df24abcecd834619aa3d, type: 3}
     - {fileID: 2800000, guid: 59678b18ac6d6a9439a439ed1aae3596, type: 3}
@@ -169,6 +171,7 @@ MonoBehaviour:
     CharacterIcon: {fileID: 1797604562, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
     CharacterSelectImage: {fileID: -1621606886, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
     MatchIntroPortrait: {fileID: -1416915646, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
+    CharacterSelectAudio: {fileID: 11400000, guid: 0fcf119f0d20e6f4093722d199b7626a, type: 2}
     ColorPalettes:
     - {fileID: 2800000, guid: 854906f21e21bd343a639143e96e2ce3, type: 3}
     - {fileID: 2800000, guid: e9b902d058763ad408b5f6562ce00403, type: 3}

@@ -88,6 +88,7 @@ public class EHEffect : ScriptableObject, ISerializable
 
     public bool IsEffectSameType(EHEffect Effect)
     {
+        if (Effect.EffectType == EEffectType.Default) return false;
         return EffectType == Effect.EffectType;
     }
 

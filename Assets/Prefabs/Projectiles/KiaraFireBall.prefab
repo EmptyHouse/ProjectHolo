@@ -83,7 +83,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c310e2e79599a9a42a29956537886d2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LaunchSpeed: 5
+  LaunchSpeed: 8.5
   SetDirectionOfOwner: 1
   DespawnBounds: 1
   TriggerOnHitConfirm: 0
@@ -157,7 +157,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c76da83dac665e44a97915562e4e19ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DefaultHitFX: {fileID: 0}
+  DefaultHitFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}
   DefaultHitData:
     Damage: 850
     Knockback: {x: 5, y: 0}
@@ -184,7 +184,7 @@ MonoBehaviour:
   UseTerminalVelocity: 0
   TerminalVelocity: 10
   GravityScale: 1
-  UseGravity: 1
+  UseGravity: 0
 --- !u!1 &4581116673053662388
 GameObject:
   m_ObjectHideFlags: 0
@@ -247,7 +247,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8262973348111615918}
   - component: {fileID: 1654669110927749425}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -309,10 +309,10 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 3
   m_Sprite: {fileID: -1217011106, guid: f679778ca95d8844eb4b14676098a038, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 1}

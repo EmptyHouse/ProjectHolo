@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: KiaraFireBallEX_Idle
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
+  ActivateBoolsOnEnter: []
   ClipDataList:
   - Clips:
-    - {fileID: 7400000, guid: f06806c441860ce448fb2457b3f3377f, type: 2}
+    - {fileID: 7400000, guid: 98f34e87220e32e48bb81bedfebbc219, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
+  DoNotCache: 0
+  StateId: -1365847187

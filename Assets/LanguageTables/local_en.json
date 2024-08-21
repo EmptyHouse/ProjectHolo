@@ -387,6 +387,14 @@
         {
             "Key": "Char_ShrtGura",
             "Value": "Gura"
+        },
+        {
+            "Key": "Char_ShrtKiara",
+            "Value": "Kiara"
+        },
+        {
+            "Key": "",
+            "Value": "Oshi Oshi Punch!"
         }
     ]
 }

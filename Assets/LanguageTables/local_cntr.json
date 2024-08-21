@@ -26,7 +26,7 @@
         },
         {
             "Key": "Lby_Crdts",
-            "Value": "\u7a4d\u5206"
+            "Value": "\u88fd\u4f5c\u7d44"
         },
         {
             "Key": "Des_Local",
@@ -82,7 +82,7 @@
         },
         {
             "Key": "Map_NmHlTlk",
-            "Value": "Holo\u4e92\u804a"
+            "Value": "Holo\u4e92\u804a\u5c4b"
         },
         {
             "Key": "Map_NmRand",
@@ -387,6 +387,14 @@
         {
             "Key": "Char_ShrtGura",
             "Value": "\u5676\u55da\u00b7\u53e4\u62c9"
+        },
+        {
+            "Key": "Char_ShrtKiara",
+            "Value": "\u5c0f\u9e1f\u6e38\u742a\u4e9a\u62c9"
+        },
+        {
+            "Key": "",
+            "Value": ""
         }
     ]
 }

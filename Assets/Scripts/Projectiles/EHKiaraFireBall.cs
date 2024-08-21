@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
 
 public class EHKiaraFireBall : EHBaseProjectile, ITickable
@@ -10,6 +11,7 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
     [SerializeField] private EHHitbox Hitbox;
     private int CurrentHits;
     private int FramesRemaining;
+    private FVector2 CachedVelocity;
     
     protected override void Awake()
     {
@@ -31,6 +33,7 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
             if (FramesRemaining <= 0)
             {
                 Hitbox.gameObject.SetActive(true);
+                ActorPhysics.Velocity = CachedVelocity;
             }
         }
     }
@@ -40,6 +43,7 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
         base.OnSpawned();
         Hitbox.gameObject.SetActive(true);
         FramesRemaining = 0;
+        CurrentHits = 0;
     }
 
     public void OnDespawnFireball()
@@ -58,11 +62,19 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
         }
 
         Hitbox.gameObject.SetActive(false);
+        ActorPhysics.Velocity = FVector2.Zero;
         FramesRemaining = DelayBetweenHits;
+    }
+
+    public override void OnLaunchProjectile(FVector2 LaunchDirection)
+    {
+        base.OnLaunchProjectile(LaunchDirection);
+        CachedVelocity = ActorPhysics.Velocity;
     }
 
     private void StartFireBallDestroy()
     {
         ActorStateMachine.SetTrigger(Anim_DestroyFireBall);
+        ActorPhysics.Velocity = FVector2.Zero;
     }
 }

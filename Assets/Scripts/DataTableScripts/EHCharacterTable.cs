@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -49,6 +50,7 @@ public class EHCharacterData  : EHTableRow
     public Sprite CharacterIcon;
     public Sprite CharacterSelectImage;
     public Sprite MatchIntroPortrait;
+    public EHAudioSoundFX CharacterSelectAudio;
     public List<Texture2D> ColorPalettes;
     public List<EHCharacterCommandData> CharacterCommandList;
 }
@@ -59,6 +61,13 @@ public class EHCharacterCommandData
     public string CommandName;
     public Sprite CommandIcons;
     public Sprite CommandImage;
+}
+
+[System.Serializable]
+public class EHColorPaletteData
+{
+    public EHAudioSoundFX OverrideCharacterSelect;
+    public Texture2D ColorPalette;
 }
 
 [System.Serializable]

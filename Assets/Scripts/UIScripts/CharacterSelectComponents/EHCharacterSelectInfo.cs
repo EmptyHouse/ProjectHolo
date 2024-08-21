@@ -105,6 +105,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
                     CharacterPortraitGroup.SetPortraitOpacity(.5f);
                     PreviewCharacter.gameObject.SetActive(true);
                     PreviewCharacter.UpdateCharacterPreview(CachedCharacterData.Id);
+                    PreviewCharacter.PlayVoiceLine();
                     UpdateCharacterColorSelection(CachedColorPalette);
                     ReadyText.gameObject.SetActive(false);
                     RebindContextAction.gameObject.SetActive(false);

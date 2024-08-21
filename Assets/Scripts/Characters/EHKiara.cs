@@ -7,14 +7,26 @@ public class EHKiara : EHPlayableCharacter
     [SerializeField] private EHParryEffect ParryEffectPrefab;
     [SerializeField] private EHSuperAttackEffect KiaraSuperEffect;
     [SerializeField] private EHKiaraSuperFireBreath KiaraFireBreath;
-    [SerializeField] private Vector2 VerticalChargeLaunchVelocity;
+    [SerializeField] private EHKiaraChargeUppercut KiaraChargeUppercutEffect;
+    [SerializeField] private EHKiaraChargeUppercut KiaraChargeUppercutMedEffect;
 
     public EHParryEffect GetParryEffect() => ParryEffectPrefab;
 
     public void OnBeginVerticalChargeAttack()
     {
-        OnBeginEXMove(1);
-        ActorPhysics.Velocity = VerticalChargeLaunchVelocity;
+        EHKiaraChargeUppercut ChargeEffect = Instantiate(KiaraChargeUppercutEffect);
+        EffectManagerComponent.ApplyEffect(ChargeEffect);
+    }
+
+    public void OnBeginVerticalChargeAttackEX()
+    {
+        OnBeginVerticalChargeAttackMed();
+    }
+
+    public void OnBeginVerticalChargeAttackMed()
+    {
+        EHKiaraChargeUppercut ChargeEffect = Instantiate(KiaraChargeUppercutMedEffect);
+        EffectManagerComponent.ApplyEffect(ChargeEffect);
     }
 
     public void OnBeginHorizontalChargeAttack()
