@@ -78,4 +78,12 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
         if (CurrentFrame - LastReleasedFrame > ChargeInputBuffer) return false;
         return true;
     }
+    
+    public override void ResetCharacterInput()
+    {
+        HorizontalChargeLastHoldFrame = 0;
+        HorizontalChargeLastReleaseFrame = 0;
+        VerticalChargeLastHoldFrame = 0;
+        VerticalChargeLastReleaseFrame = 0;
+    }
 }

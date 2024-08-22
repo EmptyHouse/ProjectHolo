@@ -168,9 +168,9 @@ MonoBehaviour:
     IsLocked: 0
     CharacterToLoad: {fileID: 3516668926920809225, guid: e557e0e46cea44647ad9d9f5ae00752c, type: 3}
     CharacterAttackTable: {fileID: 11400000, guid: 0beabd51d818a8646a87d53dfcc9bcf4, type: 2}
-    CharacterIcon: {fileID: 1797604562, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
-    CharacterSelectImage: {fileID: -1621606886, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
-    MatchIntroPortrait: {fileID: -1416915646, guid: 101d37cc6c69bd34cace0d00d945f1d4, type: 3}
+    CharacterIcon: {fileID: 1056555407, guid: 8927c72b102d9bb4eb37bd3f0966147d, type: 3}
+    CharacterSelectImage: {fileID: 624253853, guid: 8927c72b102d9bb4eb37bd3f0966147d, type: 3}
+    MatchIntroPortrait: {fileID: -1292697156, guid: 8927c72b102d9bb4eb37bd3f0966147d, type: 3}
     CharacterSelectAudio: {fileID: 11400000, guid: 0fcf119f0d20e6f4093722d199b7626a, type: 2}
     ColorPalettes:
     - {fileID: 2800000, guid: 854906f21e21bd343a639143e96e2ce3, type: 3}

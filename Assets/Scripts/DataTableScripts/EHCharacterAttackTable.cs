@@ -110,4 +110,6 @@ public struct FHitData
     public EAttackHeight AttackHeight;
     [Tooltip("If no override is set, we will use the default hit SoundFX")]
     public EHAudioSoundFX HitAudioOverride;
+    [Tooltip("")]
+    public EHCameraShakeEffect CameraShakeOverride;
 }

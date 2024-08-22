@@ -126,6 +126,10 @@ public class EHCharacterInputComponent : EHCharacterComponent
         }
         CheckForBurstInput(DeltaButtonInput);
     }
+    
+    public virtual void ResetCharacterInput()
+    {
+    }
 
     public virtual void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
@@ -393,8 +397,6 @@ public class EHCharacterInputComponent : EHCharacterComponent
             }
             return DirectionCommandId;
         }
-
-        
 
         private class InputNode
         {

@@ -356,6 +356,8 @@ MonoBehaviour:
     HitFreezeFrames: 18
     AttackType: 0
     AttackHeight: 0
+    HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 11400000, guid: 45c64f3728ef95c439520667b04d4581, type: 2}
 --- !u!114 &6889316246176319339
 MonoBehaviour:
   m_ObjectHideFlags: 0

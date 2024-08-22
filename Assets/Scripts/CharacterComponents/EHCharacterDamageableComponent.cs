@@ -192,6 +192,12 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         KnockbackEffect.KnockbackVelocity = new FVector2(KnockbackSign * KnockbackVel.x, KnockbackVel.y);
         KnockbackEffect.SetDurationFrames(HitStunFrames);
         KnockbackEffect.KnockbackInstigator = AttackSource.GetAssociatedActor();
+
+        if (HitData.CameraShakeOverride)
+        {
+            EHLocalGameMode GameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
+            GameMode.MainGameCamera.StartCameraShake(HitData.CameraShakeOverride);
+        }
         
         CachedCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitFreeze);

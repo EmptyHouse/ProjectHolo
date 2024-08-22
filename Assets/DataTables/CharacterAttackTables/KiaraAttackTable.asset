@@ -13,6 +13,22 @@ MonoBehaviour:
   m_Name: KiaraAttackTable
   m_EditorClassIdentifier: 
   Rows:
+  - Id: Kiara_SAtkLight
+    AttackClip: {fileID: 7400000, guid: 7025f6e805b98c34ea53919f4d335e6c, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1000
+        Knockback: {x: 5, y: 0}
+        BlockedKnockback: {x: 5, y: 0}
+        InAirKnockback: {x: 5, y: 6}
+        HitStunFrames: 14
+        ShieldStunFrames: 14
+        HitFreezeFrames: 8
+        AttackType: 0
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Kiara_SAtkMedium
     AttackClip: {fileID: 7400000, guid: 18fde211a8aa23140a84dfffbc4edd2c, type: 2}
     HitDataList:
@@ -20,14 +36,217 @@ MonoBehaviour:
       HitData:
         Damage: 1400
         Knockback: {x: 6, y: 0}
-        BlockedKnockback: {x: 6, y: 0}
-        InAirKnockback: {x: 6, y: 8}
+        BlockedKnockback: {x: 5, y: 0}
+        InAirKnockback: {x: 6, y: 10}
         HitStunFrames: 18
         ShieldStunFrames: 18
+        HitFreezeFrames: 10
+        AttackType: 0
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_SAtkHeavyEarlyHit
+    AttackClip: {fileID: 7400000, guid: 853aa0a5de9330745a1ea82c2c6ee4b5, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1300
+        Knockback: {x: 2.5, y: 0}
+        BlockedKnockback: {x: 2.5, y: 0}
+        InAirKnockback: {x: 2.5, y: 10}
+        HitStunFrames: 20
+        ShieldStunFrames: 20
         HitFreezeFrames: 12
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_SAtkHeavyHoldHit
+    AttackClip: {fileID: 7400000, guid: 3f45c138706cd64408a76b503d662ed4, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1800
+        Knockback: {x: 4, y: 0}
+        BlockedKnockback: {x: 4, y: 0}
+        InAirKnockback: {x: 4, y: 20}
+        HitStunFrames: 25
+        ShieldStunFrames: 25
+        HitFreezeFrames: 16
+        AttackType: 0
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 11400000, guid: 94a8ee4c43ddaf84f90573f344091a53, type: 2}
+  - Id: Kiara_AAtkLight
+    AttackClip: {fileID: 7400000, guid: 5b72595facd9cf841b35c8be27e754b5, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1100
+        Knockback: {x: 1.5, y: 0}
+        BlockedKnockback: {x: 1.5, y: 0}
+        InAirKnockback: {x: 1.5, y: 12}
+        HitStunFrames: 15
+        ShieldStunFrames: 15
+        HitFreezeFrames: 12
+        AttackType: 0
+        AttackHeight: 1
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_AAtkMedium
+    AttackClip: {fileID: 7400000, guid: 97a5444271c8f6244a093766734193bb, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1500
+        Knockback: {x: 4, y: 0}
+        BlockedKnockback: {x: 4, y: 0}
+        InAirKnockback: {x: 4, y: 20}
+        HitStunFrames: 20
+        ShieldStunFrames: 20
+        HitFreezeFrames: 10
+        AttackType: 0
+        AttackHeight: 1
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_CAtkLight
+    AttackClip: {fileID: 7400000, guid: ad148575ddc44e844b4bd8e88642bf74, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1500
+        Knockback: {x: 4, y: 0}
+        BlockedKnockback: {x: 4, y: 0}
+        InAirKnockback: {x: 4, y: 20}
+        HitStunFrames: 20
+        ShieldStunFrames: 20
+        HitFreezeFrames: 10
+        AttackType: 0
+        AttackHeight: 2
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_CAtkMedium
+    AttackClip: {fileID: 7400000, guid: 48e67a07642920c4399c5f818b66619b, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1300
+        Knockback: {x: 3, y: 0}
+        BlockedKnockback: {x: 3, y: 0}
+        InAirKnockback: {x: 3, y: 5}
+        HitStunFrames: 20
+        ShieldStunFrames: 20
+        HitFreezeFrames: 10
+        AttackType: 0
+        AttackHeight: 2
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_CAtkHeavyEarlyHit
+    AttackClip: {fileID: 7400000, guid: 7d59c29722de71d48a54acf543184262, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1400
+        Knockback: {x: 3.5, y: 25}
+        BlockedKnockback: {x: 3.5, y: 0}
+        InAirKnockback: {x: 3.5, y: 20}
+        HitStunFrames: 20
+        ShieldStunFrames: 20
+        HitFreezeFrames: 12
+        AttackType: 1
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_CAtkHeavyHoldHit
+    AttackClip: {fileID: 7400000, guid: ee199c7541bf119409f365fbd0ac6821, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1800
+        Knockback: {x: 5, y: 32}
+        BlockedKnockback: {x: 5, y: 0}
+        InAirKnockback: {x: 5, y: 30}
+        HitStunFrames: 25
+        ShieldStunFrames: 25
+        HitFreezeFrames: 16
+        AttackType: 1
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 11400000, guid: 94a8ee4c43ddaf84f90573f344091a53, type: 2}
+  - Id: Kiara_SAtkChargeV
+    AttackClip: {fileID: 7400000, guid: 89853155a3ae6074b8019aeb0832a81f, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 700
+        Knockback: {x: 5, y: 20}
+        BlockedKnockback: {x: 5, y: 0}
+        InAirKnockback: {x: 5, y: 20}
+        HitStunFrames: 25
+        ShieldStunFrames: 25
+        HitFreezeFrames: 16
+        AttackType: 1
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_SAtkChargeVMed
+    AttackClip: {fileID: 7400000, guid: 89e5acd6bef57d3498195fbe8f978474, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 700
+        Knockback: {x: -0.5, y: 25}
+        BlockedKnockback: {x: -0.5, y: 0}
+        InAirKnockback: {x: -0.5, y: 25}
+        HitStunFrames: 20
+        ShieldStunFrames: 20
+        HitFreezeFrames: 8
+        AttackType: 1
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+    - NormalizeTimeForHit: 0.3404255
+      HitData:
+        Damage: 750
+        Knockback: {x: 7, y: 15}
+        BlockedKnockback: {x: 7, y: 0}
+        InAirKnockback: {x: 7, y: 15}
+        HitStunFrames: 30
+        ShieldStunFrames: 20
+        HitFreezeFrames: 8
+        AttackType: 1
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_SAtkChargeVEX
+    AttackClip: {fileID: 7400000, guid: 5a2610e823eb232449256cdbe7ccc37a, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 400
+        Knockback: {x: 1, y: 20}
+        BlockedKnockback: {x: 1, y: 0}
+        InAirKnockback: {x: 1, y: 20}
+        HitStunFrames: 15
+        ShieldStunFrames: 15
+        HitFreezeFrames: 8
+        AttackType: 1
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
+    - NormalizeTimeForHit: 0.3673469
+      HitData:
+        Damage: 850
+        Knockback: {x: 7, y: 25}
+        BlockedKnockback: {x: 1, y: 0}
+        InAirKnockback: {x: 7, y: 25}
+        HitStunFrames: 15
+        ShieldStunFrames: 15
+        HitFreezeFrames: 16
+        AttackType: 1
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 11400000, guid: 94a8ee4c43ddaf84f90573f344091a53, type: 2}
   - Id: Kiara_Burst
     AttackClip: {fileID: 7400000, guid: f92899d849fc4ed4396cda6252339de9, type: 2}
     HitDataList:
@@ -43,6 +262,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Kiara_GrabSuccess
     AttackClip: {fileID: 7400000, guid: 2fa3d24b5dec3ff4b881796e08e2fe14, type: 2}
     HitDataList:
@@ -58,10 +278,11 @@ MonoBehaviour:
         AttackType: 5
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
     - NormalizeTimeForHit: 0.8333333
       HitData:
         Damage: 1600
-        Knockback: {x: 3, y: 32}
+        Knockback: {x: 3, y: 28}
         BlockedKnockback: {x: 0, y: 0}
         InAirKnockback: {x: 0, y: 0}
         HitStunFrames: 60
@@ -70,6 +291,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Kiara_GrabStart
     AttackClip: {fileID: 7400000, guid: 2f804111ad0cf22408a45f1dc4c624ef, type: 2}
     HitDataList:
@@ -85,4 +307,5 @@ MonoBehaviour:
         AttackType: 2
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}

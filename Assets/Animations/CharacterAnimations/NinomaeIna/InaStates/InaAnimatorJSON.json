@@ -614,7 +614,7 @@
             "StateName" : "Ina_CCrouch",
             "Transitions" : 
             [
-                                {
+                {
                     "StateName" : "Ina_CrouchAttack",
                     "Conditions" : 
                     [

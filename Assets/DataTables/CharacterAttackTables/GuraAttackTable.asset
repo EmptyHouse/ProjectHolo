@@ -28,6 +28,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_SAtkMedium
     AttackClip: {fileID: 7400000, guid: c1bdebfff762fb446b7842c62f91573c, type: 2}
     HitDataList:
@@ -43,6 +44,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_SAtkHeavy
     AttackClip: {fileID: 7400000, guid: 45bfcb7463127b5459ebd6d2e3bfadd7, type: 2}
     HitDataList:
@@ -51,13 +53,14 @@ MonoBehaviour:
         Damage: 1600
         Knockback: {x: 1.2, y: 0}
         BlockedKnockback: {x: 1.2, y: 0}
-        InAirKnockback: {x: 0, y: 0}
+        InAirKnockback: {x: 1.2, y: 6}
         HitStunFrames: 20
         ShieldStunFrames: 20
-        HitFreezeFrames: 13
+        HitFreezeFrames: 12
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_AAtkLight
     AttackClip: {fileID: 7400000, guid: d60d8d4610c683b4e888d7f615a5a4a5, type: 2}
     HitDataList:
@@ -73,6 +76,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 1
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_AAtkMedium
     AttackClip: {fileID: 7400000, guid: ce23d54d6235c1544b31ef6a8ce0862a, type: 2}
     HitDataList:
@@ -88,11 +92,12 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 1
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
     - NormalizeTimeForHit: 0.5666667
       HitData:
         Damage: 500
         Knockback: {x: 5, y: 0}
-        BlockedKnockback: {x: 0, y: 0}
+        BlockedKnockback: {x: 5, y: 0}
         InAirKnockback: {x: 5, y: 20}
         HitStunFrames: 20
         ShieldStunFrames: 20
@@ -100,6 +105,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 1
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_AAtkHeavy
     AttackClip: {fileID: 7400000, guid: 17d10769f0d6c2643808f5d82d821c22, type: 2}
     HitDataList:
@@ -115,6 +121,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 1
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_CAtkLight
     AttackClip: {fileID: 7400000, guid: ce050f213bd9c1c4f855b9a2cb51208d, type: 2}
     HitDataList:
@@ -130,6 +137,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 2
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_CAtkMedium
     AttackClip: {fileID: 7400000, guid: cecd700290d022d43bc4a5e95d76be62, type: 2}
     HitDataList:
@@ -145,6 +153,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_CAtkHeavy
     AttackClip: {fileID: 7400000, guid: 17cc28dd4fb587f449cd795f04835b78, type: 2}
     HitDataList:
@@ -160,6 +169,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 2
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
     - NormalizeTimeForHit: 0.5238096
       HitData:
         Damage: 850
@@ -172,6 +182,7 @@ MonoBehaviour:
         AttackType: 1
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_GrabStart
     AttackClip: {fileID: 7400000, guid: e65af2c7db07af742a84bfb40323396f, type: 2}
     HitDataList:
@@ -187,6 +198,7 @@ MonoBehaviour:
         AttackType: 2
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_GrabSuccess
     AttackClip: {fileID: 7400000, guid: 54b59bf7c2785ee4eb82d08f099cebb1, type: 2}
     HitDataList:
@@ -202,6 +214,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_Burst
     AttackClip: {fileID: 7400000, guid: ad5a88f8c3e05a14e8029f99859393de, type: 2}
     HitDataList:
@@ -217,6 +230,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_QCBRollEX
     AttackClip: {fileID: 7400000, guid: 7a009b6e66417fb4d8104f68ea51436f, type: 2}
     HitDataList:
@@ -232,6 +246,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_GrabTech
     AttackClip: {fileID: 7400000, guid: 71abfcde66ac0ae4b87d2cf0ce85055f, type: 2}
     HitDataList:
@@ -247,6 +262,7 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Gura_QCBRollMedAttack
     AttackClip: {fileID: 7400000, guid: b009decdc16086541a93540fbbd512dc, type: 2}
     HitDataList:
@@ -262,4 +278,5 @@ MonoBehaviour:
         AttackType: 0
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}

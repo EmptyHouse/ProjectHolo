@@ -49,7 +49,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
             PreviewAnimator?.Play(CharacterId + IdleTag);
             
             // Hack because kiara is the only character scaled up :(. if you make more characters update this to be better.
-            Vector3 Scale = CharacterId == "kiara" ? new Vector3(1.2f, 1.2f, 1) : Vector3.one;
+            float Sign = Mathf.Sign(PreviewSprite.transform.localScale.x);
+            Vector3 Scale = CharacterId == "kiara" ? new Vector3(Sign * 1.2f, 1.2f, 1) : new Vector3(Sign, 1, 1);
             PreviewSprite.transform.localScale = Scale;
         }
         

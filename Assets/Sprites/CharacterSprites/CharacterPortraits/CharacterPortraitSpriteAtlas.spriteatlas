@@ -56,6 +56,9 @@ SpriteAtlas:
     - 125176072d1f6214fb9bc35a544ffebd: -259692392
     - 125176072d1f6214fb9bc35a544ffebd: -571530390
     - 125176072d1f6214fb9bc35a544ffebd: 1250229587
+    - 8927c72b102d9bb4eb37bd3f0966147d: 624253853
+    - 8927c72b102d9bb4eb37bd3f0966147d: -1292697156
+    - 8927c72b102d9bb4eb37bd3f0966147d: 1056555407
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: -1694487213, guid: e2d39f9090552aa4ca19229039ae6068, type: 3}
@@ -64,6 +67,9 @@ SpriteAtlas:
   - {fileID: -259692392, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
   - {fileID: -571530390, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
   - {fileID: 1250229587, guid: 125176072d1f6214fb9bc35a544ffebd, type: 3}
+  - {fileID: 624253853, guid: 8927c72b102d9bb4eb37bd3f0966147d, type: 3}
+  - {fileID: -1292697156, guid: 8927c72b102d9bb4eb37bd3f0966147d, type: 3}
+  - {fileID: 1056555407, guid: 8927c72b102d9bb4eb37bd3f0966147d, type: 3}
   m_PackedSpriteNamesToIndex:
   - gura_head
   - gura_match
@@ -71,6 +77,9 @@ SpriteAtlas:
   - ina_head
   - ina_full
   - ina_match
+  - kirara_Full
+  - kirara_Match
+  - kirara_headshot
   m_RenderDataMap: {}
   m_Tag: CharacterPortraitSpriteAtlas
   m_IsVariant: 0
