@@ -38,7 +38,6 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0, g: 0, b: 0, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -442,6 +441,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2cbf8998e6dfd1b408d8631407eb2a87, type: 3}
+--- !u!114 &817878428 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6911947765104758212, guid: 2cbf8998e6dfd1b408d8631407eb2a87, type: 3}
+  m_PrefabInstance: {fileID: 817878427}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b9a305e18de0c04dbd257a21cd47087, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &826571392
 GameObject:
   m_ObjectHideFlags: 0
@@ -10494,6 +10504,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 540af9d7a84344a4396ee1879b30cd91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Volume: {fileID: 817878428}
   BackgroundLayers:
   - SpriteRenderer: {fileID: 127168469}
   - SpriteRenderer: {fileID: 1795398541}

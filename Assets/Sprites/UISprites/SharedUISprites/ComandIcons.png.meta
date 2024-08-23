@@ -3,7 +3,7 @@ guid: fc96d940a46e098438bdb6af97e432ba
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
-  serializedVersion: 12
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -112,6 +112,19 @@ TextureImporter:
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -530,7 +543,7 @@ TextureImporter:
         width: 80
         height: 10
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -538,6 +551,90 @@ TextureImporter:
       bones: []
       spriteID: c28af4a9afee58544aed368acce5d3c6
       internalID: -944684946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ComandIcons_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 46
+        width: 80
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b6500a6ceea6d47a2d5396ec7c7374
+      internalID: -1663550418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ComandIcons_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 36
+        width: 80
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8228c3d03b4320b4f8e20f49e5c3e64a
+      internalID: -1407190802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ComandIcons_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 26
+        width: 80
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f19db9fa7f047f84eaa2ed526ec79b75
+      internalID: -2066739948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ComandIcons_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 80
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f0bcf98eb90b3c4d9440e2eef92811b
+      internalID: 1918169051
       vertices: []
       indices: 
       edges: []
@@ -566,6 +663,10 @@ TextureImporter:
       ComandIcons_18: 1133678604
       ComandIcons_19: -944684946
       ComandIcons_2: -1601830860
+      ComandIcons_20: -1663550418
+      ComandIcons_21: -1407190802
+      ComandIcons_22: -2066739948
+      ComandIcons_23: 1918169051
       ComandIcons_3: 884059733
       ComandIcons_4: -1450220267
       ComandIcons_5: -210147804

@@ -471,9 +471,9 @@ MonoBehaviour:
   AnimMovementState: 0
   AnimCanChangeDirections: 0
   AnimIgnoreMovementUpdate: 0
-  MaxWalkSpeed: 6.5
-  MaxBackWalkSpeed: 4.5
-  MaxDashSpeed: 14
+  MaxWalkSpeed: 6
+  MaxBackWalkSpeed: 4
+  MaxDashSpeed: 13
   MaxBackDashSpeed: 10
   MaxAirDashSpeed: 19
   MaxBackAirDashSpeed: 13
@@ -648,17 +648,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 479a1f32f5c7d86468a43f4897367bb1, type: 2}
   - {fileID: 11400000, guid: f35a65a3be65d444ba0553ad9b3960fa, type: 2}
   - {fileID: 11400000, guid: 50a2bd8f4ea278b49ac9e34f2d4b4775, type: 2}
-  - {fileID: 11400000, guid: db8d1912770902d4087164efe70bd53e, type: 2}
-  - {fileID: 11400000, guid: 18d39d6a133561a4e8d67dbd6e447938, type: 2}
-  - {fileID: 11400000, guid: 39f7494a75e5de94089768717c6cfd7b, type: 2}
-  - {fileID: 11400000, guid: 595989e75d8faeb458479107f3f1c441, type: 2}
-  - {fileID: 11400000, guid: ae713f8ef3a8a5d479a7dad19e8fe557, type: 2}
   - {fileID: 11400000, guid: bc0f5581f5b6f214e8b53b688defbeb8, type: 2}
   - {fileID: 11400000, guid: 7cb27311310c6fa48896247a0f8e3c42, type: 2}
   - {fileID: 11400000, guid: f494b4ea94cdaef4bb8084cf30f955b5, type: 2}
   - {fileID: 11400000, guid: 8874cc783517f1e46a9cb7c523f1ee58, type: 2}
   - {fileID: 11400000, guid: 97e894732afc94746a82209ac9aa7978, type: 2}
   - {fileID: 11400000, guid: 59278db2347d6114ba8b0bc8101011f1, type: 2}
+  - {fileID: 11400000, guid: e432ad4bf0f00f044bfbaee3e34e84e0, type: 2}
+  - {fileID: 11400000, guid: d6cd76f1bb1affc408afda41cb23decf, type: 2}
 --- !u!114 &7588632756626239439
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -495,6 +495,15 @@
                     "HasExitTime" : true
                 },
                 {
+                    "StateName" : "Kiara_CrouchingAttack",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "AnyAttack"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Kiara_CCrouchToStand",
                     "Conditions" : 
                     [
@@ -689,38 +698,11 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Kiara_SAtkChargeVEXTrans",
+                    "StateName" : "Kiara_StandingAttack",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "ChargeV"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Kiara_SAtkChargeVMed",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "ChargeV"
-                        },
-                        {
-                            "PropertyName" : "MediumPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Kiara_SAtkChargeV",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "ChargeV"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
+                            "PropertyName" : "AnyAttack"
                         }
                     ]
                 },
@@ -2208,6 +2190,7 @@
             [
                 {
                     "StateName" : "Kiara_CAtkHeavyEarly",
+                    "ExitClipIndex" : 1,
                     "Conditions" : 
                     [
                         {
@@ -3099,6 +3082,23 @@
             "Transitions" : 
             [
                 {
+                    "StateName" : "Kiara_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Kiara_SAtkChargeVEXTrans",
                     "Conditions" : 
                     [
@@ -3167,6 +3167,15 @@
                         },
                         {
                             "PropertyName" : "ChargeH"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_SGrabStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Grab"
                         }
                     ]
                 },

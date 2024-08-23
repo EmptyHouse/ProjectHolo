@@ -11,7 +11,8 @@ public class EHCommandScene : EHBaseScene
     private string[] CharacterIdList = new[]
     {
         "gura",
-        "ina"
+        "ina",
+        "kiara"
     };
 
     [SerializeField] 

@@ -181,57 +181,54 @@ MonoBehaviour:
     - {fileID: 2800000, guid: c7c9b0af160d7114b95722f066904f78, type: 3}
     - {fileID: 2800000, guid: 73634894c8b72b444a24f4eb6589de5c, type: 3}
     CharacterCommandList:
-    - CommandName: 'Book Worm '
+    - CommandName: Shield Bash
       CommandIcons: {fileID: 793725967, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: -1428913076, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
-    - CommandName: 'Speed Reader '
-      CommandIcons: {fileID: -1923043989, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: 451460340, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
-    - CommandName: 'Crow-Bonk  '
+      CommandImage: {fileID: -666408232, guid: 2ff50f6dd4768c348936fb1b3c934f5d, type: 3}
+    - CommandName: Kikeri-Kick
       CommandIcons: {fileID: -2136011396, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: -940659435, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
-    - CommandName: 'Tenta-Spin '
-      CommandIcons: {fileID: -1601830860, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: -255179121, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
-    - CommandName: Tako-Time
+      CommandImage: {fileID: 1911025963, guid: a72f48d5b047ca34d946ea491257cc35, type: 3}
+    - CommandName: Dancing Blade
+      CommandIcons: {fileID: 1918169051, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -817866090, guid: 2e5f3003e24f73f4fb6f8311fffc26bc, type: 3}
+    - CommandName: Retribution
       CommandIcons: {fileID: 884059733, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: -623617058, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
-    - CommandName: Dr. Oopsie
+      CommandImage: {fileID: 1736791334, guid: 268a00f65a2b1314ebcd9e2a778cfdf7, type: 3}
+    - CommandName: Phoenix Wit's End
       CommandIcons: {fileID: -1450220267, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: -1547655916, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
-    - CommandName: Low Blow
+      CommandImage: {fileID: -1836678948, guid: 3305e76dc0f69b74a95532e275ff81f4, type: 3}
+    - CommandName: Low Ball
       CommandIcons: {fileID: -210147804, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: 1825011717, guid: 63249e231fe5fe74093e90cc4a8c5e9c, type: 3}
-    - CommandName: 'Cursed Ascent '
-      CommandIcons: {fileID: -802573295, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: -192749552, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
-    - CommandName: Blunt Narrative
+      CommandImage: {fileID: 1093750873, guid: 0a6154bedb0b14a40b39279e25dcb7bf, type: 3}
+    - CommandName: Vermillioni Ember
+      CommandIcons: {fileID: 1918169051, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 1047281517, guid: 5bf44294c46a432459ff1db402d838ff, type: 3}
+    - CommandName: Swooping Talon
       CommandIcons: {fileID: -2019131704, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: 1679166952, guid: 5a993911fd3d9884fb54cd9d6a87083c, type: 3}
+      CommandImage: {fileID: 809278667, guid: 4227449d8fcdc024eac4c66158fb87a4, type: 3}
     - CommandName: 'Cthulhu''s Reach '
       CommandIcons: {fileID: -1927231710, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: -2027550419, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+      CommandImage: {fileID: 1313702498, guid: 822184ac8015cab439cda549e1ea75ce, type: 3}
     - CommandName: Crushing Descension
       CommandIcons: {fileID: 572136427, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 1631972344, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
-    - CommandName: Tako-Time
+    - CommandName: Retribution
       CommandIcons: {fileID: -750711617, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: -623617058, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
-    - CommandName: Eldritch Horror
-      CommandIcons: {fileID: -1579710594, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: 66154170, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
-    - CommandName: Eldritch Horror EX
-      CommandIcons: {fileID: 897791291, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: 66154170, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
-    - CommandName: Mysic Summon
-      CommandIcons: {fileID: -624711153, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: 932854015, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
-    - CommandName: Mystic Summon EX
-      CommandIcons: {fileID: 1180573270, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: 932854015, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
-    - CommandName: Ancient Blast
+      CommandImage: {fileID: -1958757232, guid: 268a00f65a2b1314ebcd9e2a778cfdf7, type: 3}
+    - CommandName: Phoenix-Feuerkugel
       CommandIcons: {fileID: -944684946, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: 817347033, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
-    - CommandName: 'Forbidden Magic '
+      CommandImage: {fileID: 9365428, guid: ff36baecef6c817498fd0e9fe3537a34, type: 3}
+    - CommandName: Phoenix-Feuerkugel EX
+      CommandIcons: {fileID: -1663550418, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 9365428, guid: ff36baecef6c817498fd0e9fe3537a34, type: 3}
+    - CommandName: Revolving Fire Dance
+      CommandIcons: {fileID: -1407190802, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 586466081, guid: 3a73784d5b5bf184eabd4ef930e2e22a, type: 3}
+    - CommandName: Revolving Fire Dance EX
+      CommandIcons: {fileID: -2066739948, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: 586466081, guid: 3a73784d5b5bf184eabd4ef930e2e22a, type: 3}
+    - CommandName: Ancient Blast
+      CommandIcons: {fileID: 1133678604, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandImage: {fileID: -1010681830, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
+    - CommandName: Phoenix Rebirth
       CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: 817022019, guid: 6e37a6f6d15c63e48b6f7a59ea83e15a, type: 3}
+      CommandImage: {fileID: -298372905, guid: 2918b4b852e700446ad0220496c642f9, type: 3}

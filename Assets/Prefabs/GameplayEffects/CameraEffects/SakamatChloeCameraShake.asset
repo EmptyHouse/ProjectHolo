@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: SakamatChloeCameraShake
   m_EditorClassIdentifier: 
   DurationFrames: 12
-  ShakeIntensity: 3.5
-  CameraShakeDecay: 0.1
+  ShakeIntensity: 0.15
+  CameraShakeDecay: 0.05

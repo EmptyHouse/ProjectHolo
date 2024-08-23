@@ -73,6 +73,7 @@ SpriteAtlas:
     - 6eb9f7f29a65059479c998b95b6d6ef1: -1076878433
     - 6eb9f7f29a65059479c998b95b6d6ef1: -1100548926
     - 6eb9f7f29a65059479c998b95b6d6ef1: 495444386
+    - 2e5f3003e24f73f4fb6f8311fffc26bc: -817866090
     - 2e5f3003e24f73f4fb6f8311fffc26bc: -333190545
     - 2e5f3003e24f73f4fb6f8311fffc26bc: -2011268432
     - 2e5f3003e24f73f4fb6f8311fffc26bc: 1785093327
@@ -99,6 +100,7 @@ SpriteAtlas:
     - 225c0384a1c73a246a2b9045f4b07bd6: -1413536208
     - 5bf44294c46a432459ff1db402d838ff: 620390211
     - 5bf44294c46a432459ff1db402d838ff: -1533001955
+    - 5bf44294c46a432459ff1db402d838ff: 1047281517
     - 5bf44294c46a432459ff1db402d838ff: 1435302953
     - 5bf44294c46a432459ff1db402d838ff: 1781452167
     - 5bf44294c46a432459ff1db402d838ff: 273203118
@@ -381,6 +383,7 @@ SpriteAtlas:
   - {fileID: -1076878433, guid: 6eb9f7f29a65059479c998b95b6d6ef1, type: 3}
   - {fileID: -1100548926, guid: 6eb9f7f29a65059479c998b95b6d6ef1, type: 3}
   - {fileID: 495444386, guid: 6eb9f7f29a65059479c998b95b6d6ef1, type: 3}
+  - {fileID: -817866090, guid: 2e5f3003e24f73f4fb6f8311fffc26bc, type: 3}
   - {fileID: -333190545, guid: 2e5f3003e24f73f4fb6f8311fffc26bc, type: 3}
   - {fileID: -2011268432, guid: 2e5f3003e24f73f4fb6f8311fffc26bc, type: 3}
   - {fileID: 1785093327, guid: 2e5f3003e24f73f4fb6f8311fffc26bc, type: 3}
@@ -407,6 +410,7 @@ SpriteAtlas:
   - {fileID: -1413536208, guid: 225c0384a1c73a246a2b9045f4b07bd6, type: 3}
   - {fileID: 620390211, guid: 5bf44294c46a432459ff1db402d838ff, type: 3}
   - {fileID: -1533001955, guid: 5bf44294c46a432459ff1db402d838ff, type: 3}
+  - {fileID: 1047281517, guid: 5bf44294c46a432459ff1db402d838ff, type: 3}
   - {fileID: 1435302953, guid: 5bf44294c46a432459ff1db402d838ff, type: 3}
   - {fileID: 1781452167, guid: 5bf44294c46a432459ff1db402d838ff, type: 3}
   - {fileID: 273203118, guid: 5bf44294c46a432459ff1db402d838ff, type: 3}
@@ -688,6 +692,7 @@ SpriteAtlas:
   - Kiara_PhoenixFireBreath-Sheet_3
   - Kiara_PhoenixFireBreath-Sheet_0
   - Kiara_PhoenixFireBreath-Sheet_1
+  - Kiara_SHeavy-Sheet_8
   - Kiara_SHeavy-Sheet_5
   - Kiara_SHeavy-Sheet_4
   - Kiara_SHeavy-Sheet_7
@@ -714,6 +719,7 @@ SpriteAtlas:
   - Kiara_DashF-Sheet_8
   - Kiara_CHeavy-Sheet_5
   - Kiara_CHeavy-Sheet_4
+  - Kiara_CHeavy-Sheet_7
   - Kiara_CHeavy-Sheet_6
   - Kiara_CHeavy-Sheet_1
   - Kiara_CHeavy-Sheet_0

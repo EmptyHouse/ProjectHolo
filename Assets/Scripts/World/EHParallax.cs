@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.Serialization;
 
 public class EHParallax : MonoBehaviour
 {
+    [SerializeField] private PostProcessVolume Volume;
     public ParallaxNode[] BackgroundLayers;
     [SerializeField]
     private Transform CameraTransform;
@@ -32,6 +34,18 @@ public class EHParallax : MonoBehaviour
         {
             enabled = false;
         }
+
+        
+        
+#if UNITY_ANDROID
+        if (Volume)
+        {
+            if (Volume.profile.TryGetSettings(out ColorGrading PpColorGrading)) PpColorGrading.active = false;
+            if (Volume.profile.TryGetSettings(out DepthOfField PpDepthOfField)) PpDepthOfField.active = false;
+            if (Volume.profile.TryGetSettings(out Bloom PpBloom)) PpBloom.active = false;
+            if (Volume.profile.TryGetSettings(out Grain PpGrain)) PpGrain.active = false;
+        }
+#endif
     }
 
     private void OnValidate()
