@@ -16,7 +16,7 @@ public class EHFPSCounter : MonoBehaviour
         SetTextFromCachedDeltaTime();
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
         ++CurrentFrameCount;
         if (CurrentFrameCount >= FrameAverageCount)

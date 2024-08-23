@@ -154,7 +154,7 @@ MonoBehaviour:
       CommandIcons: {fileID: 1180573270, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 932854015, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
     - CommandName: Ancient Blast
-      CommandIcons: {fileID: -944684946, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandIcons: {fileID: 1995978116, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 817347033, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
     - CommandName: 'Forbidden Magic '
       CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
