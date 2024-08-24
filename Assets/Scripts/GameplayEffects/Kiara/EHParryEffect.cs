@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using EmptyHouseGames.ProjectHolo;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "ParryEffect", menuName = "GameplayEffects/ParryEffect", order = 1)]
 public class EHParryEffect : EHEffect
@@ -6,7 +7,7 @@ public class EHParryEffect : EHEffect
     [SerializeField] private AnimationClip ParryEndClip;
     [SerializeField] private EHCameraShakeEffect CameraShakeEffect;
     [SerializeField] private int FramesToFreezeOpponent;
-
+    
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
@@ -14,7 +15,6 @@ public class EHParryEffect : EHEffect
         EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
         HitFreeze.SetDurationFrames(FramesFromParryClip + FramesToFreezeOpponent);
         EffectManagerComponent.ApplyEffect(HitFreeze);
-        r_ReadyToRemove = true;
         if (CameraShakeEffect)
         {
             EHLocalGameMode LocalGameMode = GetLocalGameMode();
@@ -23,6 +23,8 @@ public class EHParryEffect : EHEffect
                 LocalGameMode.MainGameCamera.StartCameraShake(CameraShakeEffect);
             }
         }
+
+        r_ReadyToRemove = true;
     }
 
     private EHLocalGameMode GetLocalGameMode()

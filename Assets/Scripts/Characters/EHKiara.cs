@@ -4,6 +4,7 @@ using UnityEngine;
 public class EHKiara : EHPlayableCharacter
 {
     private readonly int Anim_CharacterWinFrame = Animator.StringToHash("WinFrame");
+    [SerializeField] private EHParryStartEffect ParryStartEffectPrefab;
     [SerializeField] private EHParryEffect ParryEffectPrefab;
     [SerializeField] private EHSuperAttackEffect KiaraSuperEffect;
     [SerializeField] private EHKiaraSuperFireBreath KiaraFireBreath;
@@ -11,6 +12,12 @@ public class EHKiara : EHPlayableCharacter
     [SerializeField] private EHKiaraChargeUppercut KiaraChargeUppercutMedEffect;
 
     public EHParryEffect GetParryEffect() => ParryEffectPrefab;
+
+    public void OnBeginParryStart()
+    {
+        EHParryStartEffect ParryStartEffect = Instantiate(ParryStartEffectPrefab);
+        EffectManagerComponent.ApplyEffect(ParryStartEffect);
+    }
 
     public void OnBeginVerticalChargeAttack()
     {

@@ -435,6 +435,7 @@ MonoBehaviour:
   EXEffect: {fileID: 11400000, guid: c6cc979ea4629c44aa0946e7ebe90ff4, type: 2}
   CharacterId: kiara
   CharacterType: 2
+  ParryStartEffectPrefab: {fileID: 11400000, guid: 812c677fe9085f44eb8b3102edadae73, type: 2}
   ParryEffectPrefab: {fileID: 11400000, guid: 96b3ddb03df330444846f9a83ec200c6, type: 2}
   KiaraSuperEffect: {fileID: 11400000, guid: b8fc43f1b73fc8f4f88d089eed168cf6, type: 2}
   KiaraFireBreath: {fileID: 11400000, guid: 8de5eb4933a4eee4ebb14f82559821bc, type: 2}

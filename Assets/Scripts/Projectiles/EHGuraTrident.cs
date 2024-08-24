@@ -29,7 +29,6 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     [SerializeField] private int MinimumTimeBeforeLaunch = 10;
     private int TimeRemainingBeforeLaunch;
     private bool IsLaunched;
-    private int CurrentHistoryTrackingIndex;
     private int ActiveFrames = 0;
     private bool WasInitialized = false;
     private readonly int OutlinePropertyId = Shader.PropertyToID("_OutlineColor");
@@ -89,7 +88,6 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         TimesRedirected = 0;
         ActiveFrames = 0;
         OwningGuraCharacter = (EHGawrGura) GetOwner();
-        CurrentHistoryTrackingIndex = 0;
         SpriteComponent.color = Color.white;
         TimeRemainingBeforeLaunch = MinimumTimeBeforeLaunch;
         

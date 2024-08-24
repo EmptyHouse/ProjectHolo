@@ -13,26 +13,18 @@ public class EHSpecialEffect : EHEffect
         public Sprite Sprite;
     }
     
-    [SerializeField]
-    private Material OutlineMat;
+    [SerializeField] private Material OutlineMat;
 
-    [SerializeField] 
-    private Material SolidColorMat;
-
+    [SerializeField] private Material SolidColorMat;
     [SerializeField] private SpriteRenderer SpriteRef;
-
     [SerializeField] private int DelayBetweenSprites = 10;
-
     private SpriteRenderer OutlineSprite;
     
-    [SerializeField]
-    private bool ShowOutline;
+    [SerializeField] private bool ShowOutline;
 
-    [SerializeField] 
-    private bool ShowFadedAfterEffect;
+    [SerializeField] private bool ShowFadedAfterEffect;
 
-    [SerializeField] 
-    private Color OutlineColor;
+    [SerializeField] private Color OutlineColor;
     private List<SpriteRenderer> AfterEffectSprites;
     private FAfterEffectTrailingData[] AfterEffectTrailingData;
 

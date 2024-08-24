@@ -11,6 +11,7 @@ public enum EEffectType
     Combo,
     Super,
     Dash,
+    CameraShake,
     
     // Gura Specific
     GuraTridentHold,

@@ -23,17 +23,17 @@ public class EHKnockbackEffect : EHEffect
         base.OnBeginEffect();
         EHPlayableCharacter Actor = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
         TargetCharacterForKnockback = Actor;
-        if (Actor.BoxCollider2D.r_WallCollisionState != EWallCollision.None)
+        float XKnockbackCheck = KnockbackVelocity.X * (int)(Actor.BoxCollider2D.r_WallCollisionState);
+        if (XKnockbackCheck > 0.001f)
         {
+            
             EHBaseController OpponentController = Actor.CharacterController.GetOpponentController();
             EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
+            
             if (KnockbackInstigator == OpponentCharacter &&
                 !OpponentCharacter.MovementComponent.r_IsInAir)
             {
-                // Still want to apply a knockback to the base actor regardless
-                Actor.ActorPhysics.Velocity = KnockbackVelocity;
-                TargetCharacterForKnockback = OpponentCharacter;
-                KnockbackVelocity.X = -KnockbackVelocity.X;
+                ApplyKnockbackEffectToOpponent(OpponentCharacter.EffectManagerComponent);
                 KnockbackVelocity.Y = TargetCharacterForKnockback.ActorPhysics.Velocity.Y;
             }
         }
@@ -60,5 +60,16 @@ public class EHKnockbackEffect : EHEffect
         FVector2 UpdatedVelocity = TargetCharacterForKnockback.ActorPhysics.Velocity;
         UpdatedVelocity.X = KnockbackVelocity.X;
         TargetCharacterForKnockback.ActorPhysics.Velocity = UpdatedVelocity;
+    }
+
+    private void ApplyKnockbackEffectToOpponent(EHEffectManagerComponent OpponentEffectManager)
+    {
+        EHKnockbackEffect OpponentKnockbackEffect = CreateInstance<EHKnockbackEffect>();
+        OpponentKnockbackEffect.KnockbackInstigator = KnockbackInstigator;
+        float XVelocity = -KnockbackVelocity.X;
+        OpponentKnockbackEffect.KnockbackVelocity = new FVector2(XVelocity, 0);
+        OpponentKnockbackEffect.DurationFrames = DurationFrames;
+        OpponentEffectManager.ApplyEffect(OpponentKnockbackEffect);
+        r_ReadyToRemove = true;
     }
 }

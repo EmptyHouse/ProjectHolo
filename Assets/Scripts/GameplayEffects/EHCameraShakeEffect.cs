@@ -14,6 +14,7 @@ public class EHCameraShakeEffect : EHEffect
         base.InitializeEffect(EffectManagerComponent);
         DurationType = EEffectDuration.Duration;
         CameraActor = (EHFollowCamera) EffectManagerComponent.GetAssociatedActor();
+        EffectType = EEffectType.CameraShake;
     }
 
     public override void TickEffect()
