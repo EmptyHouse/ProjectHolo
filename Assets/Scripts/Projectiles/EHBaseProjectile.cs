@@ -39,6 +39,24 @@ public class EHBaseProjectile : EHSpawnableActor
     #endregion monobehaviour methods
 
     #region override methods
+
+    public override void OnSpawned()
+    {
+        base.OnSpawned();
+        if (SpawnWithinWorldBounds)
+        {
+            EHLocalGameMode LocalGameMode = (EHLocalGameMode) EHGameInstance.Instance.GameMode;
+            float MinX = LocalGameMode.GameWorldSettings.MinBounds;
+            float MaxX = LocalGameMode.GameWorldSettings.MaxBounds;
+            float X = Mathf.Max(MinX, Mathf.Min(MaxX, r_Position.X));
+            r_Position = new FVector2(X, r_Position.Y);
+        }
+        if (SetDirectionOfOwner && GetOwner())
+        {
+            r_Scale = new FVector2(Mathf.Sign(GetOwner().r_Scale.X), r_Scale.Y);
+        }
+    }
+
     public override void OnDespawned()
     {
         SetOwner(null);
@@ -62,10 +80,7 @@ public class EHBaseProjectile : EHSpawnableActor
     public virtual void OnLaunchProjectile(FVector2 LaunchDirection)
     {
         CachedPhysics.Velocity = LaunchDirection * LaunchSpeed;
-        if (SetDirectionOfOwner && GetOwner())
-        {
-            r_Scale = new FVector2(Mathf.Sign(GetOwner().r_Scale.X), r_Scale.Y);
-        }
+        
     }
 
     public bool GetSpawnWithinBounds() => SpawnWithinWorldBounds;

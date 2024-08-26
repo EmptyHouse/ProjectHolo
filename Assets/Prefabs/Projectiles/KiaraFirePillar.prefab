@@ -223,7 +223,7 @@ MonoBehaviour:
   SetDirectionOfOwner: 0
   DespawnBounds: 1
   TriggerOnHitConfirm: 0
-  SpawnWithinWorldBounds: 0
+  SpawnWithinWorldBounds: 1
 --- !u!114 &2998595466338414295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271,12 +271,13 @@ MonoBehaviour:
     Knockback: {x: 8.2, y: 0}
     BlockedKnockback: {x: 8.2, y: 0}
     InAirKnockback: {x: 8.2, y: 6}
-    HitStunFrames: 25
-    ShieldStunFrames: 25
-    HitFreezeFrames: 0
+    HitStunFrames: 20
+    ShieldStunFrames: 20
+    HitFreezeFrames: 2
     AttackType: 0
     AttackHeight: 0
     HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
 --- !u!114 &7459227578735055553
 MonoBehaviour:
   m_ObjectHideFlags: 0

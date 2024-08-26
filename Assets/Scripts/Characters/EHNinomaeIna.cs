@@ -7,6 +7,10 @@ public class EHNinomaeIna : EHPlayableCharacter
 {
     [SerializeField] private int MaxPortals = 2;
     [SerializeField] private int MaxTakos = 2;
+    [SerializeField] private EHInaTentacleEffect LightTentacleEffect;
+    [SerializeField] private EHInaTentacleEffect MedTentacleEffect;
+    [SerializeField] private EHInaTentacleEffect EXTentacleEffect;
+    
     public EHInaPortal[] Portals;
     public EHTako[] Takos;
     private int CurrentTakoIndex = 0;
@@ -19,7 +23,6 @@ public class EHNinomaeIna : EHPlayableCharacter
         base.Awake();
         Portals = new EHInaPortal[MaxPortals];
         Takos = new EHTako[MaxTakos];
-        CharacterDamageComponent.OnCharacterWasHit += OnCharacterWasHit;
     }
 
     public void OnInaStartSpecialAttack()
@@ -90,19 +93,6 @@ public class EHNinomaeIna : EHPlayableCharacter
         CurrentPortalIndex = 0;
     }
 
-    private void OnCharacterWasHit(FHitData HitData)
-    {
-        // EHEffect Effect = EffectManagerComponent.GetFirstEffectOfType(EEffectType.HitStun);
-        // if (!Effect) return;
-        // EHHitstunEffect HitstunEffect = (EHHitstunEffect)Effect;
-        // if (HitstunEffect.WasBlocked) return;
-        //
-        // foreach (EHInaPortal Portal in Portals)
-        // {
-        //     RemovePortal(Portal);
-        // }
-    }
-
     public void OnBeginInaSuper()
     {
         EHPlayerState PlayerState = CharacterController.PlayerState;
@@ -120,5 +110,23 @@ public class EHNinomaeIna : EHPlayableCharacter
         EHEffect SuperAttack = Instantiate(SuperAttackEffect);
         EffectManagerComponent.ApplyEffect(SuperAttack);
         ActorPhysics.Velocity = FVector2.Zero;
+    }
+
+    public void OnInaTentacleAttackLight()
+    {
+        EHEffect TentacleAttack = Instantiate(LightTentacleEffect);
+        EffectManagerComponent.ApplyEffect(TentacleAttack);
+    }
+
+    public void OnInaTentacleAttackMedium()
+    {
+        EHEffect TentacleAttack = Instantiate(MedTentacleEffect);
+        EffectManagerComponent.ApplyEffect(TentacleAttack);
+    }
+
+    public void OnInaTentacleAttackEX()
+    {
+        EHEffect TentacleAttack = Instantiate(EXTentacleEffect);
+        EffectManagerComponent.ApplyEffect(TentacleAttack);
     }
 }

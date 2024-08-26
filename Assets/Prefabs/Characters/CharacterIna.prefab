@@ -154,6 +154,9 @@ MonoBehaviour:
   CharacterType: 1
   MaxPortals: 2
   MaxTakos: 2
+  LightTentacleEffect: {fileID: 11400000, guid: 2fd6e8e894859a6458c97ed5e375254c, type: 2}
+  MedTentacleEffect: {fileID: 11400000, guid: f9d10ec3b85cb104f82b30458c8f699c, type: 2}
+  EXTentacleEffect: {fileID: 11400000, guid: 4287220a8b0827a478bfbd6df898f0fe, type: 2}
   Portals: []
   Takos: []
   SuperAttackEffect: {fileID: 11400000, guid: 777bfb789b72e9849a4a989e8bae80a4, type: 2}
@@ -223,7 +226,7 @@ MonoBehaviour:
   AnimLayer: 0
   ColliderSize:
     X: 1
-    Y: 2.5
+    Y: 2.6
   ColliderPosition:
     X: 0
     Y: 0
@@ -283,6 +286,7 @@ MonoBehaviour:
     AttackType: 0
     AttackHeight: 0
     HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
   GrabPivot: {fileID: 8468358642713545597}
   AnimIsGrabbing: 0
   PushBlockKnockback: {fileID: 11400000, guid: fea3153d966ec344386304763e7932e2, type: 2}

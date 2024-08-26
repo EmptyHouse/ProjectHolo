@@ -3180,6 +3180,15 @@
                     ]
                 },
                 {
+                    "StateName" : "Kiara_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Kiara_CAtkHeavy",
                     "Conditions" : 
                     [

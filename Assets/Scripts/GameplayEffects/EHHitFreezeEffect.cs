@@ -5,7 +5,7 @@ using UnityEngine;
 public class EHHitFreezeEffect : EHEffect
 {
     public bool ShakeCharacter = false;
-    private const float OffsetCharacterShake = .08f;
+    private const float OffsetCharacterShake = .05f;
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
     {
@@ -19,7 +19,6 @@ public class EHHitFreezeEffect : EHEffect
         base.OnBeginEffect();
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
         AssociatedActor.SetActorTimeScale(0);
-        // Update the animation to the next frame
     }
 
     public override void TickEffect()
@@ -29,7 +28,7 @@ public class EHHitFreezeEffect : EHEffect
         if (ShakeCharacter)
         {
             EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
-            AssociatedActor.SpriteComponent.transform.localPosition = Vector2.right * (Mathf.Sin(DurationFrames * Mathf.PI / 2f + (Mathf.PI / 2f)) * OffsetCharacterShake);
+            AssociatedActor.SpriteComponent.transform.localPosition = Vector2.right * (Mathf.Sin(r_FramesPassed * Mathf.PI / 2f + (Mathf.PI / 2f)) * OffsetCharacterShake);
         }
     }
 
@@ -47,6 +46,6 @@ public class EHHitFreezeEffect : EHEffect
             }
         }
         AssociatedActor?.SetActorTimeScale(1);
-
+        AssociatedActor.SpriteComponent.transform.localPosition = Vector2.zero;
     }
 }

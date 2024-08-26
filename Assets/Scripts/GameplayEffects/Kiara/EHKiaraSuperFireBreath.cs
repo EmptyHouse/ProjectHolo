@@ -45,7 +45,7 @@ public class EHKiaraSuperFireBreath : EHEffect
         TotalFramesSinceLastSpawn = 0;
         CachedKiaraActor.SpawnActor(FirePillarPrefab, new FVector2(PositionOfLastSpawn));
         PositionOfLastSpawn += Mathf.Sign(CachedKiaraActor.r_Scale.X) * SpacingBetweenFire;
-        if (CurrentPillarCount > FirePillarCount)
+        if (CurrentPillarCount >= FirePillarCount)
         {
             r_ReadyToRemove = true;
         }

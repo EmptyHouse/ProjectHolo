@@ -10,6 +10,7 @@ public class EHKnockbackEffect : EHEffect
     public EHActor KnockbackInstigator;
     public FVector2 KnockbackVelocity;
     private EHPlayableCharacter TargetCharacterForKnockback;
+    private EHPlayableCharacter CachedOpponentCharacter;
     
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
     {
@@ -31,10 +32,10 @@ public class EHKnockbackEffect : EHEffect
             EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
             
             if (KnockbackInstigator == OpponentCharacter &&
-                !OpponentCharacter.MovementComponent.r_IsInAir)
+                !OpponentCharacter.MovementComponent.r_IsInAir &&
+                KnockbackVelocity.Y < 0.001f)
             {
                 ApplyKnockbackEffectToOpponent(OpponentCharacter.EffectManagerComponent);
-                KnockbackVelocity.Y = TargetCharacterForKnockback.ActorPhysics.Velocity.Y;
             }
         }
 

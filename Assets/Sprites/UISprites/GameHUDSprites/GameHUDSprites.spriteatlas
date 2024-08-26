@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GameHUDSprites
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 0
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 0
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 32cf55734fde9234e8d3d591e8c28378, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 647b5a306f2245c419e29d1cc80fabea: -546357303
+    - 647b5a306f2245c419e29d1cc80fabea: 552431418
+    - 647b5a306f2245c419e29d1cc80fabea: 936612833
+    - 3c778854269f99a448e79328f0c9c7c5: 520378132
+    - 3c778854269f99a448e79328f0c9c7c5: 1921322945
+    - 3c778854269f99a448e79328f0c9c7c5: 278194856
+    - 3c778854269f99a448e79328f0c9c7c5: 1152571431
+    - 3c778854269f99a448e79328f0c9c7c5: -1022886072
+    - 54a32e261cbef8346bddc3144ca0ce1c: -667055758
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: 1337202882
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: 990993713
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: 154685123
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: -516471093
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: -580803727
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: -1072805360
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: 430329430
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: 696698898
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: 1899015107
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: 1352864334
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: 1284751917
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: 753100821
+    - f5fd13a72dfdf2f44aad7a8a0f769d1e: -431753779
+    - a605134bac97d2b4db455f8a7ffe5dbe: -1208559030
+    - a605134bac97d2b4db455f8a7ffe5dbe: 691957900
+    - c86945cfb292c9046af40f9b88d7131c: 792465395
+    - c86945cfb292c9046af40f9b88d7131c: 1572073250
+    - c86945cfb292c9046af40f9b88d7131c: -45269273
+    - c86945cfb292c9046af40f9b88d7131c: -1058880196
+    - c86945cfb292c9046af40f9b88d7131c: -1174601983
+    - c86945cfb292c9046af40f9b88d7131c: -447286403
+    - c86945cfb292c9046af40f9b88d7131c: 640194543
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: -546357303, guid: 647b5a306f2245c419e29d1cc80fabea, type: 3}
+  - {fileID: 552431418, guid: 647b5a306f2245c419e29d1cc80fabea, type: 3}
+  - {fileID: 936612833, guid: 647b5a306f2245c419e29d1cc80fabea, type: 3}
+  - {fileID: 520378132, guid: 3c778854269f99a448e79328f0c9c7c5, type: 3}
+  - {fileID: 1921322945, guid: 3c778854269f99a448e79328f0c9c7c5, type: 3}
+  - {fileID: 278194856, guid: 3c778854269f99a448e79328f0c9c7c5, type: 3}
+  - {fileID: 1152571431, guid: 3c778854269f99a448e79328f0c9c7c5, type: 3}
+  - {fileID: -1022886072, guid: 3c778854269f99a448e79328f0c9c7c5, type: 3}
+  - {fileID: -667055758, guid: 54a32e261cbef8346bddc3144ca0ce1c, type: 3}
+  - {fileID: 1337202882, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: 990993713, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: 154685123, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: -516471093, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: -580803727, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: -1072805360, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: 430329430, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: 696698898, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: 1899015107, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: 1352864334, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: 1284751917, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: 753100821, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: -431753779, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
+  - {fileID: -1208559030, guid: a605134bac97d2b4db455f8a7ffe5dbe, type: 3}
+  - {fileID: 691957900, guid: a605134bac97d2b4db455f8a7ffe5dbe, type: 3}
+  - {fileID: 792465395, guid: c86945cfb292c9046af40f9b88d7131c, type: 3}
+  - {fileID: 1572073250, guid: c86945cfb292c9046af40f9b88d7131c, type: 3}
+  - {fileID: -45269273, guid: c86945cfb292c9046af40f9b88d7131c, type: 3}
+  - {fileID: -1058880196, guid: c86945cfb292c9046af40f9b88d7131c, type: 3}
+  - {fileID: -1174601983, guid: c86945cfb292c9046af40f9b88d7131c, type: 3}
+  - {fileID: -447286403, guid: c86945cfb292c9046af40f9b88d7131c, type: 3}
+  - {fileID: 640194543, guid: c86945cfb292c9046af40f9b88d7131c, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - RoundTransitionUI_2
+  - RoundTransitionUI_1
+  - RoundTransitionUI_0
+  - TransitionScreens_0
+  - TransitionScreens_1
+  - TransitionScreens_2
+  - TransitionScreens_3
+  - TransitionScreens_4
+  - PauseMenu_0
+  - P1_HealthBar
+  - RoundIcon_Off
+  - HealthBarFrame
+  - BurstFull_02
+  - BurstFull_01
+  - Supachat_FrameP2
+  - RoundIcon_On
+  - Portrait_Mask
+  - SupaChat_Fill
+  - SupaChat_Frame
+  - P1_RegenHealthBar
+  - BurstMeter_P1
+  - BurstMeter_P2
+  - StreamText
+  - RoundEndTransition_0
+  - MatchIntroFrame
+  - MatchIntro_VS
+  - P2_IntroBG
+  - MatchIntro_1
+  - MatchIntro_0
+  - MatchIntro_Title
+  - P1_IntroBG
+  m_RenderDataMap: {}
+  m_Tag: GameHUDSprites
+  m_IsVariant: 0

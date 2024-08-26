@@ -54,15 +54,24 @@ public class EHLocalGameMode : EHBaseGameMode
     private List<ITickable> PendingRemoveTickableActorList = new List<ITickable>();
     #endregion game managers
     
-    private void Update()
-    {
-        if (Keyboard.current.bKey.wasPressedThisFrame)
-        {
-            GameState.GetPlayerControllerByIndex(0).DebugPrintInputs();
-        }
-    }
+    // private void Update()
+    // {
+    //     if (Keyboard.current.bKey.wasPressedThisFrame)
+    //     {
+    //         GameState.GetPlayerControllerByIndex(0).DebugPrintInputs();
+    //     }
+    // }
 
     #region monobehaviour methods
+
+    protected override void Awake()
+    {
+        base.Awake();
+        #if UNITY_ANDROID
+        Application.targetFrameRate = 60;
+        #endif
+    }
+
     protected override void FixedUpdate()
     {
         base.FixedUpdate();

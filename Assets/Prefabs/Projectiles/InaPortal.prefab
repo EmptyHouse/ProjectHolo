@@ -209,6 +209,7 @@ MonoBehaviour:
     AttackType: 0
     AttackHeight: 0
     HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
   ExplodeHitData:
     Damage: 900
     Knockback: {x: -8, y: 0}
@@ -220,6 +221,7 @@ MonoBehaviour:
     AttackType: 0
     AttackHeight: 0
     HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
   RotationSpeed: 15
 --- !u!114 &1136753118608732441
 MonoBehaviour:
@@ -274,6 +276,7 @@ MonoBehaviour:
     AttackType: 0
     AttackHeight: 0
     HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
 --- !u!114 &1266834420080737496
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -325,7 +328,7 @@ AudioSource:
   m_GameObject: {fileID: 5402367856027108967}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -6334164376489000424, guid: 9ffe8a0a82640294e868d9c098a3cd1f, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1

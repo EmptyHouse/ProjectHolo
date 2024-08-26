@@ -28,7 +28,7 @@ AnimationClip:
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
-        time: 0.31666666
+        time: 0.3
         value: {x: 2, y: 0, z: 0}
         inSlope: {x: Infinity, y: Infinity, z: Infinity}
         outSlope: {x: Infinity, y: Infinity, z: Infinity}
@@ -51,7 +51,7 @@ AnimationClip:
       value: {fileID: 1785180367, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
     - time: 0.13333334
       value: {fileID: 813657107, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
-    - time: 0.25
+    - time: 0.23333333
       value: {fileID: -1466725458, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
     - time: 0.33333334
       value: {fileID: 1347644800, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
@@ -141,7 +141,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.31666666
+        time: 0.3
         value: 2
         inSlope: Infinity
         outSlope: Infinity
@@ -171,7 +171,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.31666666
+        time: 0.3
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -201,7 +201,7 @@ AnimationClip:
         inWeight: 0.33333334
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.31666666
+        time: 0.3
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -222,7 +222,7 @@ AnimationClip:
   m_HasMotionFloatCurves: 0
   m_Events:
   - time: 0.35
-    functionName: OnLaunchProjectile
+    functionName: OnInaTentacleAttackLight
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

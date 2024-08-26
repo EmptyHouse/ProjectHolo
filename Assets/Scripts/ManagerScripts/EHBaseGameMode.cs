@@ -12,7 +12,9 @@ namespace EmptyHouseGames.ProjectHolo.Core
         
         protected virtual void Awake()
         {
-
+            #if UNITY_ANDROID
+            Application.targetFrameRate = 30;
+            #endif
         }
         
         protected virtual void Start()

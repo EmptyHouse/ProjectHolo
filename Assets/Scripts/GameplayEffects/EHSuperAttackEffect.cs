@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.UI;
@@ -13,6 +12,7 @@ public class EHSuperAttackEffect : EHEffect
         EndIntro,
         Complete,
     }
+    
     [SerializeField]
     private int FramesForIntro;
     [SerializeField]
