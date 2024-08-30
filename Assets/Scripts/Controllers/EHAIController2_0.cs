@@ -1,17 +1,17 @@
-using ProjectHolo.AI;
+using UnityEngine;
 
 public class EHAIController2_0 : EHBaseController
 {
-    private EHAIBehaviorTree BehaviorTreeInstance;
+    [SerializeField] private int TickRate = 10;
+    private int FramesPassed;
     
-    public void ApplyAIStateMachine(EHAIBehaviorTree BehaviorTreePrefab)
-    {
-        BehaviorTreeInstance = Instantiate(BehaviorTreePrefab);
-        BehaviorTreeInstance.InitializeBehaviorTree(this);
-    }
-
     public override void Tick()
     {
         base.Tick();
+        if (FramesPassed >= TickRate)
+        {
+            
+        }
+        FramesPassed++;
     }
 }
