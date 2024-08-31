@@ -107,6 +107,7 @@ public class EHGameInstance : MonoBehaviour
             Destroy(this.gameObject);
             return;
         }
+        Application.targetFrameRate = 60;
         instance = this;
         LocalizedManager = GetComponent<EHLocalizedManager>();
         LocalizedManager.LoadLanguage(ELocalizedLanguage.EN);
@@ -187,6 +188,9 @@ public class EHGameInstance : MonoBehaviour
         {
             Destroy(SpawnPoolManager.gameObject);
         }
+        #if UNITY_ANDROID
+        Application.targetFrameRate = 30;
+        #endif
         // Iniitialialize all components to null, they may be left over from the previous scene
         GameHUD = null;
         GameMode = null;
