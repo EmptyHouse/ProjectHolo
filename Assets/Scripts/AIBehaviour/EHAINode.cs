@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using UnityEngine;
 
 namespace ProjectHolo.AIBehaviour
 {
@@ -10,7 +11,52 @@ namespace ProjectHolo.AIBehaviour
     }
     public class EHAINode
     {
+        public string NodeId; // For Debugging
         public List<EHAINode> Children;
         public ENodeStatus NodeStatus { get; private set; }
+        public EHAINode ActiveChild { get; private set; }
+        public int ActiveChildIndex { get; private set; }
+
+        public virtual void OnBeginNodeProcess()
+        {
+            
+        }
+
+        public virtual void OnEndNodeProcess()
+        {
+            
+        }
+
+        public virtual ENodeStatus ProcessNode()
+        {
+            return ENodeStatus.Failure;
+        }
+
+        public virtual void AddChild(EHAINode Node)
+        {
+            Debug.LogWarning("No Child Should be added to this type of AINode");
+        }
+
+        public void SetActiveChild(int ChildIndex)
+        {
+            EHAINode NewNode;
+            if (ChildIndex < 0 && ChildIndex >= Children.Count)
+            {
+                NewNode = null;
+            }
+            else
+            {
+                NewNode = Children[ChildIndex];
+            }
+            
+            if (NewNode != ActiveChild)
+            {
+                ActiveChild?.OnEndNodeProcess();
+                NewNode?.OnBeginNodeProcess();
+                ActiveChild = NewNode;
+            }
+
+            ActiveChildIndex = ChildIndex;
+        }
     }
 }
