@@ -4,9 +4,9 @@ namespace ProjectHolo.AIBehaviour.DecoratorNode
 {
     public abstract class EHDecoratorNode : EHAINode
     {
-        public override void OnBeginNodeProcess()
+        public override void OnBeginNodeProcess(EHBlackboard Context)
         {
-            base.OnBeginNodeProcess();
+            base.OnBeginNodeProcess(Context);
             SetActiveChild(0);
         }
 

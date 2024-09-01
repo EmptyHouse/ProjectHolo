@@ -16,10 +16,11 @@ namespace ProjectHolo.AIBehaviour
         public ENodeStatus NodeStatus { get; private set; }
         public EHAINode ActiveChild { get; private set; }
         public int ActiveChildIndex { get; private set; }
+        public EHBlackboard Context;
 
-        public virtual void OnBeginNodeProcess()
+        public virtual void OnBeginNodeProcess(EHBlackboard Context)
         {
-            
+            this.Context = Context;
         }
 
         public virtual void OnEndNodeProcess()
@@ -52,7 +53,7 @@ namespace ProjectHolo.AIBehaviour
             if (NewNode != ActiveChild)
             {
                 ActiveChild?.OnEndNodeProcess();
-                NewNode?.OnBeginNodeProcess();
+                NewNode?.OnBeginNodeProcess(Context);
                 ActiveChild = NewNode;
             }
 
