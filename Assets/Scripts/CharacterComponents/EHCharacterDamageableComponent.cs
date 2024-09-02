@@ -172,7 +172,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         ThisCharacterPlayerState.IncrementBurst(HitData.Damage * (WasBlocking ? GameData.BurstDamageScaleBlock : GameData.BurstDamageScaleHit));
         
         // Apply the appropriate animation events
-        float KnockbackSign = Mathf.Sign(GetActorPosition().X - SourceOwner.r_Position.X);
+        float KnockbackSign = Mathf.Sign(AttackSource.GetAssociatedActor().GetActorAttackDirection());
         EHHitstunEffect HitstunEffect = null;
         if (HitData.AttackType != EAttackType.NoHitstun)
         {

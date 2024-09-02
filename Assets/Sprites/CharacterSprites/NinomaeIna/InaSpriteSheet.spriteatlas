@@ -6,7 +6,7 @@ SpriteAtlas:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: InsSpriteSheet
+  m_Name: InaSpriteSheet
   m_EditorData:
     serializedVersion: 2
     textureSettings:
@@ -963,5 +963,5 @@ SpriteAtlas:
   - Ina_SSuper-Sheet_12
   - inapalette_sana
   m_RenderDataMap: {}
-  m_Tag: InsSpriteSheet
+  m_Tag: InaSpriteSheet
   m_IsVariant: 0

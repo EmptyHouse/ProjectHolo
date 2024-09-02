@@ -1819,6 +1819,18 @@
                             "PropertyName" : "MediumPress"
                         }
                     ]
+                },
+                {
+                    "StateName" : "Kiara_AAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
                 }
             ]
         },
@@ -1885,6 +1897,74 @@
                         },
                         {
                             "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_AAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Kiara_AAtkHeavy",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Kiara_SIdle",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "IsInAir",
+                            "Value" : 0
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Kiara_AJump",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "Jump"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_ADashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_ADashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "DashB"
                         }
                     ]
                 }
@@ -3230,6 +3310,15 @@
                     [
                         {
                             "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Kiara_AAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
                         }
                     ]
                 },

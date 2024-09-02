@@ -126,6 +126,11 @@ public class EHActor : EHSceneComponent
         return null;
     }
 
+    public virtual float GetActorAttackDirection()
+    {
+        return r_Scale.X;
+    }
+
     #region audio methods
 
     public void OnPlayAudioById(string AudioId)

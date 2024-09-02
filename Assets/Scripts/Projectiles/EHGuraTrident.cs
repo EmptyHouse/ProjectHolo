@@ -175,5 +175,11 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
             }
         }
     }
+
+    public override float GetActorAttackDirection()
+    {
+        return transform.right.x;
+    }
+
     #endregion override functions
 }

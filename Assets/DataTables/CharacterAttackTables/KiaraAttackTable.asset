@@ -109,6 +109,22 @@ MonoBehaviour:
         AttackHeight: 1
         HitAudioOverride: {fileID: 0}
         CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_AAtkHeavy
+    AttackClip: {fileID: 7400000, guid: a11896eb4cdd0ab429ae7a23f75d3323, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 1700
+        Knockback: {x: 4, y: 0}
+        BlockedKnockback: {x: 4, y: 0}
+        InAirKnockback: {x: 4, y: 0}
+        HitStunFrames: 30
+        ShieldStunFrames: 25
+        HitFreezeFrames: 12
+        AttackType: 0
+        AttackHeight: 1
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   - Id: Kiara_CAtkLight
     AttackClip: {fileID: 7400000, guid: ad148575ddc44e844b4bd8e88642bf74, type: 2}
     HitDataList:

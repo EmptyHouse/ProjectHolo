@@ -91,4 +91,9 @@ public class EHInaPortal : EHBaseProjectile, ITickable
         if (!HitstunEffect || HitstunEffect.WasBlocked) return;
         OwningIna.RemovePortal(this);
     }
+
+    public override float GetActorAttackDirection()
+    {
+        return OwningIna.r_Position.X - r_Position.X;
+    }
 }

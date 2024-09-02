@@ -671,13 +671,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   StateMachineJson: {fileID: 4900000, guid: 0a3931df14220794abed38ac53b94290, type: 3}
   AllValidStates:
+  - {fileID: 11400000, guid: e590cedbd6a6fdd49961930fc9cd83b0, type: 2}
   - {fileID: 11400000, guid: b229a84ec86a2d741a52dfef62803c7a, type: 2}
   - {fileID: 11400000, guid: f99a370087276d443bb16db8c3af2e29, type: 2}
-  - {fileID: 11400000, guid: 274975cde4f30c649a9a6341f382ecb2, type: 2}
   - {fileID: 11400000, guid: f03df4f202d83f545a093c1d87f206a9, type: 2}
   - {fileID: 11400000, guid: 8b45ebc03c9e6ab4ca97640915237a5a, type: 2}
   - {fileID: 11400000, guid: f47c9c8f384514a4abffffb7906890f8, type: 2}
   - {fileID: 11400000, guid: aea8508dff9bc8c4091597cd44823ca1, type: 2}
+  - {fileID: 11400000, guid: 274975cde4f30c649a9a6341f382ecb2, type: 2}
   - {fileID: 11400000, guid: 5b8e531f29a7a6d4cb33a80c79a4b700, type: 2}
   - {fileID: 11400000, guid: 4fb2fbd78ad89484da4d93721c40203e, type: 2}
   - {fileID: 11400000, guid: 5b3454ca627bb3a4c996a67d65b1360a, type: 2}

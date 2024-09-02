@@ -723,99 +723,7 @@
             "Transitions" :
             [
                 {
-                    "StateName" : "Gura_SIdle",
-                    "HasExitTime" : true
-                },
-                {
-                    "StateName" : "Gura_SJumpStart",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "Jump"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SDashF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "DashF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SDashB",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "DashB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_CAtkMedium",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "VInput",
-                            "ConditionType" : 3,
-                            "Value" : 0
-                        },
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "MediumPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_CAtkHeavy",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "VInput",
-                            "ConditionType" : 3,
-                            "Value" : 0
-                        },
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_StandingAttack",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "AnyAttack"
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "StateName" : "Gura_SAtkMedium",
-            "Transitions" : 
-            [
-                {
-                    "StateName" : "Gura_SIdle",
+                    "StateName" : "Gura_Default",
                     "HasExitTime" : true
                 },
                 {
@@ -832,42 +740,6 @@
                         },
                         {
                             "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SJumpStart",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "Jump"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SDashF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "DashF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SDashB",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "DashB"
                         }
                     ]
                 },
@@ -917,9 +789,60 @@
                     ]
                 },
                 {
+                    "StateName" : "Gura_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Jump"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Gura_CAtkHeavy",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
                         {
                             "PropertyName" : "VInput",
                             "ConditionType" : 3,
@@ -927,9 +850,23 @@
                         },
                         {
                             "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_CAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
                         },
                         {
-                            "PropertyName" : "HeavyPress"
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -938,10 +875,183 @@
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "StateName" : "Gura_SAtkMedium",
+            "Transitions" : 
+            [
+                {
+                    "StateName" : "Gura_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Gura_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollEXTrans",
+                    "Conditions" : 
+                    [
+                        {
                             "PropertyName" : "HitConfirm"
                         },
                         {
+                            "PropertyName" : "QCB"
+                        },
+                        {
                             "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Jump"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_CAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 }
@@ -952,8 +1062,118 @@
             "Transitions" :
             [
                 {
-                    "StateName" : "Gura_SIdle",
+                    "StateName" : "Gura_Default",
                     "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Gura_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollEXTrans",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Jump"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
                 }
             ]
         },
@@ -1423,14 +1643,76 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Gura_SJumpStart",
+                    "StateName" : "Gura_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollEXTrans",
                     "Conditions" : 
                     [
                         {
                             "PropertyName" : "HitConfirm"
                         },
                         {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "HeavyPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_QCBRollMed",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
                             "PropertyName" : "Jump"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1439,10 +1721,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashF"
                         },
                         {
-                            "PropertyName" : "DashF"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1451,17 +1733,32 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashB"
                         },
                         {
-                            "PropertyName" : "DashB"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
                 {
-                    "StateName" : "Gura_CrouchAttack",
+                    "StateName" : "Gura_SAtkSpecial",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_CAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
                         {
                             "PropertyName" : "VInput",
                             "ConditionType" : 3,
@@ -1469,22 +1766,76 @@
                         },
                         {
                             "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "AnyAttack"
                         }
-                        
                     ]
                 },
                 {
-                    "StateName" : "Gura_StandingAttack",
+                    "StateName" : "Gura_CAtkMedium",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "MediumPress"
                         },
                         {
-                            "PropertyName" : "AnyAttack"
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_CAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        },
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkHeavy",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HeavyPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 }
@@ -1574,13 +1925,13 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "QCB"
                         },
                         {
-                            "PropertyName" : "LightPress"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1589,13 +1940,13 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "QCB"
                         },
                         {
                             "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1609,10 +1960,10 @@
                             "Value" : 0
                         },
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "HeavyPress"
                         },
                         {
-                            "PropertyName" : "HeavyPress"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1621,10 +1972,22 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "HeavyPress"
                         },
                         {
-                            "PropertyName" : "HeavyPress"
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 }
@@ -1643,9 +2006,6 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "EXBars",
                             "ConditionType" : 2,
                             "Value" : 1
@@ -1655,42 +2015,6 @@
                         },
                         {
                             "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SJumpStart",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "Jump"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SDashF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "DashF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SDashB",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "DashB"
                         }
                     ]
                 },
@@ -1736,6 +2060,54 @@
                         },
                         {
                             "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Jump"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Gura_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 }
