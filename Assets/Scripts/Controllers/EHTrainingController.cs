@@ -8,12 +8,13 @@ namespace EmptyHouseGames.Training
     // We may have to include something to swap between different types of controllers for our training mode in the future...
     public class EHTrainingController : EHBaseController
     {
-        private int BlockFirstTimeToWait = 20;
+        private const int BlockFirstTimeToWait = 20;
         private int BlockFirstTimer = 0;
         private EButtonInput ButtonInput;
         private int BurstFrame = -1;
-        private int FramesToWaitForBurst = 30;
+        private const int FramesToWaitForBurst = 30;
         private ushort LastHitFrame;// Frame of when the player was hit last
+        private int BlockAfterHitTimer;
         
         protected void Start()
         {
@@ -56,6 +57,7 @@ namespace EmptyHouseGames.Training
             base.Tick();
             
             if (BlockFirstTimer > 0) BlockFirstTimer--;
+            if (BlockAfterHitTimer > 0) BlockAfterHitTimer--;
         }
 
         public override void OnCharacterWasPossessed()
@@ -104,7 +106,8 @@ namespace EmptyHouseGames.Training
                 Debug.LogWarning("Opponent Controller Not Found...");
                 return;
             }
-            if (TrainingGameState.BlockType == EOpponentBlock.BlockAll || TrainingGameState.BlockType == EOpponentBlock.BlockFirst && BlockFirstTimer <= 0)
+            if (TrainingGameState.BlockType == EOpponentBlock.BlockAll || (TrainingGameState.BlockType == EOpponentBlock.BlockFirst && BlockFirstTimer <= 0) ||
+                TrainingGameState.BlockType == EOpponentBlock.BlockAfterFirst && BlockAfterHitTimer > 0)
             {
                 FVector2 OpponentLocation = OpponentController.PossessedCharacter.r_Position;
                 bool IsOpponentOnLeft = (PossessedCharacter.r_Position.X - OpponentLocation.X) > 0f;
@@ -143,6 +146,7 @@ namespace EmptyHouseGames.Training
             return (EHTrainingGameState)EHGameInstance.Instance.GameState;
         }
 
+
         private void OnHitstunEffectRemoved(EEffectType EffectType)
         {
             if (EffectType != EEffectType.HitStun) return;
@@ -164,6 +168,9 @@ namespace EmptyHouseGames.Training
             {
                 case EOpponentBlock.BlockFirst:
                     BlockFirstTimer = BlockFirstTimeToWait;
+                    break;
+                case EOpponentBlock.BlockAfterFirst:
+                    BlockAfterHitTimer = BlockFirstTimeToWait;
                     break;
             }
             OnTrainingSettingsSet(); // Reset the button input to the current training setting

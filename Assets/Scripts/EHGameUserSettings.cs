@@ -552,6 +552,7 @@ public class EHGameUserSettings : ScriptableObject
             "Trn_Nne",
             "Trn_BlckAll",
             "Trn_BlckFrst",
+            "Trn_BlckAftrHit"
         };
     }
 

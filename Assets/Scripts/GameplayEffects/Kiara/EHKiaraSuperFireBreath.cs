@@ -16,13 +16,15 @@ public class EHKiaraSuperFireBreath : EHEffect
     private int CurrentPillarCount;
     private EHKiara CachedKiaraActor;
     private float PositionOfLastSpawn;
+    private float DirectionOfAttack;
 
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
         CachedKiaraActor = (EHKiara) EffectManagerComponent.GetAssociatedActor();
+        DirectionOfAttack = Mathf.Sign(CachedKiaraActor.r_Scale.X);
         PositionOfLastSpawn = CachedKiaraActor.r_Position.X;
-        PositionOfLastSpawn += Mathf.Sign(CachedKiaraActor.r_Scale.X) * DefaultOffset;
+        PositionOfLastSpawn += DirectionOfAttack * DefaultOffset;
         CurrentPillarCount = 0;
         EHLocalGameMode LocalGameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
         LocalGameMode.MainGameCamera.StartCameraShake(CameraShakeEffect);
@@ -43,8 +45,9 @@ public class EHKiaraSuperFireBreath : EHEffect
     {
         CurrentPillarCount++;
         TotalFramesSinceLastSpawn = 0;
-        CachedKiaraActor.SpawnActor(FirePillarPrefab, new FVector2(PositionOfLastSpawn));
-        PositionOfLastSpawn += Mathf.Sign(CachedKiaraActor.r_Scale.X) * SpacingBetweenFire;
+        EHKiaraFirePillar Pillar = CachedKiaraActor.SpawnActor(FirePillarPrefab, new FVector2(PositionOfLastSpawn));
+        Pillar.r_Scale = new FVector2(DirectionOfAttack * Mathf.Abs(Pillar.r_Scale.X), Pillar.r_Scale.Y);
+        PositionOfLastSpawn += DirectionOfAttack * SpacingBetweenFire;
         if (CurrentPillarCount >= FirePillarCount)
         {
             r_ReadyToRemove = true;

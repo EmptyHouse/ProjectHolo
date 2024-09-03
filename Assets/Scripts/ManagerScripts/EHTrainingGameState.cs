@@ -11,6 +11,7 @@ namespace EmptyHouseGames.Training
         None,
         BlockAll,
         BlockFirst,
+        BlockAfterFirst,
         BlockLow,
         BlockHigh,
         Count,

@@ -268,7 +268,7 @@ MonoBehaviour:
     HitDataList:
     - NormalizeTimeForHit: 0
       HitData:
-        Damage: 2000
+        Damage: 1200
         Knockback: {x: 10, y: 0}
         BlockedKnockback: {x: 3, y: 0}
         InAirKnockback: {x: 10, y: 10}

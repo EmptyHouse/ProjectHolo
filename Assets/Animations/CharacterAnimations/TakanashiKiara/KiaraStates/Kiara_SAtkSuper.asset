@@ -22,4 +22,4 @@ MonoBehaviour:
     ExitTransitions: []
   DoNotCache: 0
   StateId: 651727094
-  BlockBurst: 0
+  BlockBurst: 1

@@ -218,6 +218,7 @@ SpriteAtlas:
     - 9e487e5b5bfb6024589602fe636c1c27: -129251148
     - 9e487e5b5bfb6024589602fe636c1c27: -145913982
     - 9e487e5b5bfb6024589602fe636c1c27: 1491740157
+    - 638fa46b0c1266b49969423e574064d9: -1036593966
     - 638fa46b0c1266b49969423e574064d9: -313433677
     - 638fa46b0c1266b49969423e574064d9: 372630782
     - 638fa46b0c1266b49969423e574064d9: -131096080
@@ -540,6 +541,7 @@ SpriteAtlas:
   - {fileID: -129251148, guid: 9e487e5b5bfb6024589602fe636c1c27, type: 3}
   - {fileID: -145913982, guid: 9e487e5b5bfb6024589602fe636c1c27, type: 3}
   - {fileID: 1491740157, guid: 9e487e5b5bfb6024589602fe636c1c27, type: 3}
+  - {fileID: -1036593966, guid: 638fa46b0c1266b49969423e574064d9, type: 3}
   - {fileID: -313433677, guid: 638fa46b0c1266b49969423e574064d9, type: 3}
   - {fileID: 372630782, guid: 638fa46b0c1266b49969423e574064d9, type: 3}
   - {fileID: -131096080, guid: 638fa46b0c1266b49969423e574064d9, type: 3}
@@ -861,6 +863,7 @@ SpriteAtlas:
   - Kiara_SGrab-Sheet_1
   - Kiara_SGrab-Sheet_2
   - Kiara_SGrab-Sheet_3
+  - Kiara_AHeavy-Sheet_8
   - Kiara_AHeavy-Sheet_7
   - Kiara_AHeavy-Sheet_6
   - Kiara_AHeavy-Sheet_5

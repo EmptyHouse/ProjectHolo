@@ -94,6 +94,6 @@ public class EHInaPortal : EHBaseProjectile, ITickable
 
     public override float GetActorAttackDirection()
     {
-        return OwningIna.r_Position.X - r_Position.X;
+        return -OwningIna.r_Position.X + r_Position.X;
     }
 }

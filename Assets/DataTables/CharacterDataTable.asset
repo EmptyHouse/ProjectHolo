@@ -188,7 +188,7 @@ MonoBehaviour:
       CommandIcons: {fileID: -2136011396, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 1911025963, guid: a72f48d5b047ca34d946ea491257cc35, type: 3}
     - CommandName: Dancing Blade
-      CommandIcons: {fileID: 1918169051, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
+      CommandIcons: {fileID: -1201141284, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: -817866090, guid: 2e5f3003e24f73f4fb6f8311fffc26bc, type: 3}
     - CommandName: Retribution
       CommandIcons: {fileID: 884059733, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
@@ -205,12 +205,12 @@ MonoBehaviour:
     - CommandName: Swooping Talon
       CommandIcons: {fileID: -2019131704, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 809278667, guid: 4227449d8fcdc024eac4c66158fb87a4, type: 3}
-    - CommandName: 'Cthulhu''s Reach '
+    - CommandName: Rising Rush
       CommandIcons: {fileID: -1927231710, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 1313702498, guid: 822184ac8015cab439cda549e1ea75ce, type: 3}
-    - CommandName: Crushing Descension
+    - CommandName: Scorching Strike
       CommandIcons: {fileID: 572136427, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
-      CommandImage: {fileID: 1631972344, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+      CommandImage: {fileID: -1036593966, guid: 638fa46b0c1266b49969423e574064d9, type: 3}
     - CommandName: Retribution
       CommandIcons: {fileID: -750711617, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: -1958757232, guid: 268a00f65a2b1314ebcd9e2a778cfdf7, type: 3}
@@ -226,9 +226,9 @@ MonoBehaviour:
     - CommandName: Revolving Fire Dance EX
       CommandIcons: {fileID: -2066739948, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: 586466081, guid: 3a73784d5b5bf184eabd4ef930e2e22a, type: 3}
-    - CommandName: Ancient Blast
+    - CommandName: Rainbow Phoenix's Hell Fire
       CommandIcons: {fileID: 1133678604, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: -1010681830, guid: 1ab9947ec23a70a46b8f47f74d8c0022, type: 3}
-    - CommandName: Phoenix Rebirth
+    - CommandName: Rebirth
       CommandIcons: {fileID: 1720997756, guid: fc96d940a46e098438bdb6af97e432ba, type: 3}
       CommandImage: {fileID: -298372905, guid: 2918b4b852e700446ad0220496c642f9, type: 3}

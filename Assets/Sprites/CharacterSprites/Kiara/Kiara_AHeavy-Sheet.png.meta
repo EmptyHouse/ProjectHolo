@@ -290,6 +290,27 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Kiara_AHeavy-Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 96
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 248bb11a626c56441908f957b6a1f50b
+      internalID: -1036593966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -309,6 +330,7 @@ TextureImporter:
       Kiara_AHeavy-Sheet_5: -131096080
       Kiara_AHeavy-Sheet_6: 372630782
       Kiara_AHeavy-Sheet_7: -313433677
+      Kiara_AHeavy-Sheet_8: -1036593966
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

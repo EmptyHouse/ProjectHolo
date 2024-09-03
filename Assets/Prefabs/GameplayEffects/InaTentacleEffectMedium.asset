@@ -15,7 +15,7 @@ MonoBehaviour:
   DurationFrames: 0
   InaTentaclePrefab: {fileID: -7696752460249054112, guid: 6cbabab6a04612f41a9b23f5e0bcd9ce, type: 3}
   DefaultFrameDelay: 0
-  DefaultTentacleCount: 0
+  DefaultTentacleCount: 1
   DelayBetweenTentacles: 0
-  DefaultSpawnOffset: 0
+  DefaultSpawnOffset: 7
   OffsetBetweenTentacles: 0
