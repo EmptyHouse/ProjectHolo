@@ -1,7 +1,12 @@
-﻿namespace ProjectHolo.AIBehaviour.LeafNode
+﻿using UnityEngine;
+
+namespace ProjectHolo.AIBehaviour.LeafNode
 {
-    public class EHLeafNode : EHAINode
+    public abstract class EHLeafNode : EHAINode
     {
-        
+        public override void AddChild(EHAINode Node)
+        {
+            Debug.LogError("[AI] Leaf Nodes Should NOT contain any children");
+        }
     }
 }

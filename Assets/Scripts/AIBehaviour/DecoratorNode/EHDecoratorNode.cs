@@ -7,6 +7,11 @@ namespace ProjectHolo.AIBehaviour.DecoratorNode
         public override void OnBeginNodeProcess(EHBlackboard Context)
         {
             base.OnBeginNodeProcess(Context);
+            if (Children.Count == 0)
+            {
+                Debug.LogError($"[AI] Decorator Node Must Have At Least One Child");
+                return;
+            }
             SetActiveChild(0);
         }
 

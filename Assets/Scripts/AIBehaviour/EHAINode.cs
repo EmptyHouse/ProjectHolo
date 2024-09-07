@@ -9,7 +9,7 @@ namespace ProjectHolo.AIBehaviour
         Success,
         Running,
     }
-    public class EHAINode
+    public abstract class EHAINode
     {
         public string NodeId; // For Debugging
         public List<EHAINode> Children;
@@ -28,10 +28,7 @@ namespace ProjectHolo.AIBehaviour
             
         }
 
-        public virtual ENodeStatus ProcessNode()
-        {
-            return ENodeStatus.Failure;
-        }
+        public abstract ENodeStatus ProcessNode();
 
         public virtual void AddChild(EHAINode Node)
         {
@@ -58,6 +55,12 @@ namespace ProjectHolo.AIBehaviour
             }
 
             ActiveChildIndex = ChildIndex;
+        }
+
+        public void ResetNode()
+        {
+            OnEndNodeProcess();
+            OnBeginNodeProcess(Context);
         }
     }
 }

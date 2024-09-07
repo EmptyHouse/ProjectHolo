@@ -497,33 +497,6 @@
                 {
                     "StateName" : "Gura_AInAir",
                     "HasExitTime" : true
-                },
-                {
-                    "StateName" : "Gura_ADashF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "DashF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_ADashB",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "DashB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_AirAttack",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "AnyAttack"
-                        }
-                    ]
                 }
             ]
         },
@@ -1133,18 +1106,6 @@
                     [
                         {
                             "PropertyName" : "Jump"
-                        },
-                        {
-                            "PropertyName" : "HitConfirm"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Gura_SDashF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "DashF"
                         },
                         {
                             "PropertyName" : "HitConfirm"

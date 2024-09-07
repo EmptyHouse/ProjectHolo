@@ -40,6 +40,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     public UnityAction<int> OnRoundWonEvent;
     public UnityAction<float> OnBurstUpdated;
     public UnityAction<FComboData> OnComboCountUpdated;
+    public UnityAction OnComboBreakStarted;
     public UnityAction<EEventNoticeType> OnEventNotice;
     #endregion events
     
@@ -70,9 +71,16 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         get => PlayerStateStateHolder.ComboData;
         private set => PlayerStateStateHolder.ComboData = value;
     }
+    
     private EHPlayerStateStateHolder PlayerStateStateHolder = new EHPlayerStateStateHolder();
     private int NumberOfFramesToFillBurst = 3600;
     public EHBaseController OwningController;
+    
+    // Combo Tracker Values
+    private int[] ComboMoveTracker = new int[4];
+    private int ComboTrackerIndex = 0;
+    private int ComboBreakCount; // the number of hits in the combo before the repeat condition was met
+    private bool ComboBreakInitiated;
     
 
     public void IncrementMeter(int MeterToAdd, EMeterType MeterType)
@@ -142,11 +150,54 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     public void ResetComboCount()
     {
         SetComboCount(0, 0);
+        ComboTrackerIndex = 0;
+        for (int i = 0; i < ComboMoveTracker.Length; ++i) ComboMoveTracker[i] = 0;
+        ComboBreakInitiated = false;
+        ComboBreakCount = 0;
     }
 
-    public void IncrementComboCount(int AttackDamage)
+    public void IncrementComboCount(int AttackDamage, EHActor Instigator)
     {
         SetComboCount(ComboData.ComboCount + 1, ComboData.ComboDamage + AttackDamage);
+        if (Instigator == OwningController.PossessedCharacter)
+        {
+            int AttackId = OwningController.PossessedCharacter.ActorStateMachine.GetCurrentAnimationId();
+            if (!ComboBreakInitiated && AttackId != 0)
+            {
+                if (VerifyRepeatAttack(AttackId))
+                {
+                    ComboBreakCount = ComboData.ComboCount;
+                    ComboBreakInitiated = true;
+                    OnComboBreakStarted?.Invoke();
+                }
+                else
+                {
+                }
+            }
+        }
+    }
+
+    private bool VerifyRepeatAttack(int AttackId)
+    {
+        bool isInAir = OwningController.PossessedCharacter.MovementComponent.r_IsInAir;
+        if (ComboMoveTracker[ComboTrackerIndex] == AttackId) return false;
+        if (!isInAir)
+        {
+            for (int i = 0; i < ComboMoveTracker.Length; ++i)
+            {
+                if (ComboMoveTracker[i] == AttackId) return true;
+            }
+        }
+        ComboTrackerIndex++;
+        ComboTrackerIndex %= ComboMoveTracker.Length;
+        ComboMoveTracker[ComboTrackerIndex] = AttackId;
+        return false;
+    }
+
+    public int GetComboBreakPenalty()
+    {
+        if (!ComboBreakInitiated) return 0;
+        return (ComboData.ComboCount - ComboBreakCount + 1);
     }
 
     public void IncrementBurst(float BurstAmount)

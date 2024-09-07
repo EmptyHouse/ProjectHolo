@@ -671,6 +671,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   StateMachineJson: {fileID: 4900000, guid: 0a3931df14220794abed38ac53b94290, type: 3}
   AllValidStates:
+  - {fileID: 11400000, guid: 6d09d76ffe4ae8d4a888190de26201ab, type: 2}
   - {fileID: 11400000, guid: e590cedbd6a6fdd49961930fc9cd83b0, type: 2}
   - {fileID: 11400000, guid: b229a84ec86a2d741a52dfef62803c7a, type: 2}
   - {fileID: 11400000, guid: f99a370087276d443bb16db8c3af2e29, type: 2}

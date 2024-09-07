@@ -187,6 +187,8 @@ public class EHState : ScriptableObject
     [SerializeField] protected FPropertyData[] ActivateBoolsOnEnter = Array.Empty<FPropertyData>();
     [SerializeField] protected EHClipData[] ClipDataList; 
     public bool DoNotCache;
+    [SerializeField] private bool isGrabState;
+    public bool IsGrabState => isGrabState;
 
     protected int CurrentIndex = -1;
     private List<EHTransition> Transitions = new List<EHTransition>();

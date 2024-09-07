@@ -1748,6 +1748,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0.0000076293945
       objectReference: {fileID: 0}
+    - target: {fileID: 1964691346258054674, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
+      propertyPath: ComboBreakColor.a
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1989727974917333601, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
       propertyPath: m_FontData.m_Alignment
       value: 3
@@ -1855,6 +1859,18 @@ PrefabInstance:
     - target: {fileID: 5069392735288555400, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6659930274595344275, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6659930274595344275, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6659930274595344275, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6659930274595344275, guid: bab3a47eb06a0034880ca218b96d63cd, type: 3}
       propertyPath: m_fontColor32.rgba

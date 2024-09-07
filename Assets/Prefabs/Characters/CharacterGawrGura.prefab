@@ -356,7 +356,7 @@ MonoBehaviour:
   AnimLayer: 0
   ColliderSize:
     X: 1.05
-    Y: 2.35
+    Y: 2.6
   ColliderPosition:
     X: 0
     Y: 0
@@ -1048,7 +1048,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 945187b87e4a48d41a370c19a3e6cfcb, type: 3}
+  m_Sprite: {fileID: 612702567, guid: 6f3a4b178532d42418d8c69b9ee28508, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0

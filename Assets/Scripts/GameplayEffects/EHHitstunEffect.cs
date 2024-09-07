@@ -13,6 +13,7 @@ public class EHHitstunEffect : EHEffect
     
     // Serialize
     public EHCharacterDamageableComponent.EHitStunType HitStunType;
+    public EHActor Instigator;
     public FHitData HitData;
     public bool WasBlocked;
     private EHActor AssociatedActor;
@@ -53,7 +54,10 @@ public class EHHitstunEffect : EHEffect
                 EHGameInstance.Instance.GameState.GetOpponentController(AssociatedCharacter.CharacterController);
             if (OpponentController != null)
             {
-                OpponentController.PlayerState.IncrementComboCount(HitData.Damage);
+                OpponentController.PlayerState.IncrementComboCount(HitData.Damage, Instigator);
+                
+                int HitstunPenalty = OpponentController.PlayerState.GetComboBreakPenalty();
+                DurationFrames = Mathf.Max(DurationFrames - HitstunPenalty, 0);
             }
         }
     }

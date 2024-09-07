@@ -20,6 +20,10 @@ namespace EmptyHouseGames.Training
         private int FrameTimeScale = 1;
         private int TrainingFramesPassed = 0;
         [SerializeField] private EHTrainingHitbox TrainingHitbox;
+        [SerializeField] private EHTrainingCollider2D TrainingCollider;
+
+        private ESpawnRegion TrainingSpawnRegion;
+        private bool IsSpawnFlipped;
 
         public override void InitializeGameMode(FWorldSettings WorldSettings)
         {
@@ -27,6 +31,16 @@ namespace EmptyHouseGames.Training
             EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
             SetTrainingGameModeTimeScale(Settings.GetTrainingTimeScale());
             Settings.OnTrainingOptionsChanged += OnTrainingGameUserSettingsChanged;
+        }
+
+        public void SetTrainingSpawnRegion(ESpawnRegion Region)
+        {
+            this.TrainingSpawnRegion = Region;
+        }
+
+        public void FlipSpawnPositions()
+        {
+            IsSpawnFlipped = !IsSpawnFlipped;
         }
 
         public void OnDestroy()
@@ -74,7 +88,12 @@ namespace EmptyHouseGames.Training
             }
             base.LoadFromMatchConfig(gameConfig, WorldSettings);
         }
-        
+
+        protected override FSpawnPointData GetSpawnPointData()
+        {
+            return GameWorldSettings.GetSpawnPointDataByRegion(TrainingSpawnRegion, IsSpawnFlipped);
+        }
+
         public override void UpdateGameFrame()
         {
             if (TrainingFramesPassed % FrameTimeScale == 0)
@@ -84,6 +103,7 @@ namespace EmptyHouseGames.Training
         }
 
         public EHTrainingHitbox GetTrainingHitboxSprite() => TrainingHitbox;
+        public EHTrainingCollider2D GetTrainingColliderSprite() => TrainingCollider;
 
         private void SetTrainingGameModeTimeScale(ETrainingTimeScale TimeScale)
         {

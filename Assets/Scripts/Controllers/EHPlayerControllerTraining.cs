@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
@@ -32,6 +30,17 @@ namespace EmptyHouseGames.Training
                 return;
             }
             EHTrainingGameMode TrainingGameMode = (EHTrainingGameMode)EHGameInstance.Instance.GameMode;
+            int Vertical = GetVerticalAxis();
+            int Horizontal = GetHorizontalAxis();
+            if (Vertical > 0)
+            {
+                TrainingGameMode.FlipSpawnPositions();
+            }
+
+            if (Vertical < 0) TrainingGameMode.SetTrainingSpawnRegion(ESpawnRegion.Center);
+            else if (Horizontal < 0) TrainingGameMode.SetTrainingSpawnRegion(ESpawnRegion.Left);
+            else if (Horizontal > 0) TrainingGameMode.SetTrainingSpawnRegion(ESpawnRegion.Right);
+            
             TrainingGameMode.ResetGameForRound(true);
         }
     }

@@ -324,4 +324,20 @@ MonoBehaviour:
         AttackHeight: 0
         HitAudioOverride: {fileID: 0}
         CameraShakeOverride: {fileID: 0}
+  - Id: Kiara_GrabTech
+    AttackClip: {fileID: 7400000, guid: 36b844d24b1a01e4ba406ea09a4e8dee, type: 2}
+    HitDataList:
+    - NormalizeTimeForHit: 0
+      HitData:
+        Damage: 0
+        Knockback: {x: 10, y: 0}
+        BlockedKnockback: {x: 0, y: 0}
+        InAirKnockback: {x: 0, y: 0}
+        HitStunFrames: 15
+        ShieldStunFrames: 0
+        HitFreezeFrames: 0
+        AttackType: 0
+        AttackHeight: 0
+        HitAudioOverride: {fileID: 0}
+        CameraShakeOverride: {fileID: 0}
   HitConfirmFX: {fileID: 1658591910101349520, guid: 35d3b8531f2faf0458ced1702e67f9b2, type: 3}

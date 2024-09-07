@@ -240,15 +240,16 @@ public class EHLocalGameMode : EHBaseGameMode
     protected virtual void LoadFromMatchConfig(EHMatchConfig gameConfig, FWorldSettings WorldSettings)
     {
         GameWorldSettings = FindObjectOfType<EHGameWorld>();
-        EHSpawnPoint[] SpawnPoints = GameWorldSettings.CharacterSpawnPoints;
-        EHCameraSpawnPoint CameraSpawnPoint = GameWorldSettings.CameraSpawnPoint;
+        FSpawnPointData SpawnData = GetSpawnPointData();
+        EHSpawnPoint[] SpawnPoints = SpawnData.CharacterSpawnPoints;
+        EHCameraSpawnPoint CameraSpawnPoint = SpawnData.CameraSpawnPoint;
         
         int index = 0;
         foreach (FPlayerMatchConfig PlayerConfig in gameConfig.PlayerConfigs)
         {
             if (PlayerConfig.CharacterController != null)
             {
-                EHSpawnPoint CharacterSpawnPoint = GameWorldSettings.CharacterSpawnPoints[index];
+                EHSpawnPoint CharacterSpawnPoint = SpawnData.CharacterSpawnPoints[index];
                 EHBaseController Controller = InstantiateObject(PlayerConfig.CharacterController, CharacterSpawnPoint.transform.position);
                 EHCharacterData CharacterData = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(PlayerConfig.CharacterId);
                 if (CharacterData == null)
@@ -385,19 +386,25 @@ public class EHLocalGameMode : EHBaseGameMode
 
     public void ResetGameForRound(bool IgnoreResetGameState = false)
     {
-        MainGameCamera.r_Position = GameWorldSettings.CameraSpawnPoint.transform.position;
+        FSpawnPointData SpawnData = GetSpawnPointData();
+        MainGameCamera.r_Position = SpawnData.CameraSpawnPoint.transform.position;
         if (!IgnoreResetGameState) GameState.ResetForRound();
         else GameState.OnResetRound?.Invoke();
         for (int i = 0; i < GameState.PlayerControllers.Count; ++i)
         {
             EHPlayableCharacter Character = GameState.PlayerControllers[i].PossessedCharacter;
             Character.ResetPlayerCharacter();
-            EHSpawnPoint spawnPoint = GameWorldSettings.CharacterSpawnPoints[i];
+            EHSpawnPoint spawnPoint = SpawnData.CharacterSpawnPoints[i];
             Character.r_Position = spawnPoint.transform.position;
             Character.MovementComponent.SetIsFacingLeft(spawnPoint.IsFacingLeft);
             EHGameHUD GameHUD = (EHGameHUD)EHGameInstance.Instance.GameHUD;
             GameHUD.GetCinematicUI().SetState(EHCinematicUI.ECinematicState.None);
         }
+    }
+
+    protected virtual FSpawnPointData GetSpawnPointData()
+    {
+        return GameWorldSettings.GetSpawnPointDataByRegion();
     }
 
     private void OnCharacterHealthUpdate(FHitData HitData)

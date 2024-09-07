@@ -15,11 +15,13 @@ MonoBehaviour:
   ConsumeTriggersOnEnter: []
   ActivateBoolsOnEnter:
   - PropertyName: BlockBurst
-    PropertyId: 0
+    PropertyId: 1760144900
   ClipDataList:
   - Clips:
-    - {fileID: 7400000, guid: 37ea5e87b8ccf18408b32f740f174b9a, type: 2}
+    - {fileID: 7400000, guid: 36b844d24b1a01e4ba406ea09a4e8dee, type: 2}
     PropertyOffset: 
     AlternatingClipType: 0
     ExitTransitions: []
-  StateId: 430586189
+  DoNotCache: 0
+  isGrabState: 0
+  StateId: 401008935

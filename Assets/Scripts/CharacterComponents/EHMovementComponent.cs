@@ -229,11 +229,13 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         public virtual void OnStandingForwardDash()
         {
+            AssociatedActor.EffectManagerComponent.RemoveEffectByType(EEffectType.Knockback);
             SetAdjustedDirectionalVelocity(new FVector2(MaxDashSpeed, 0));
         }
 
         public void OnStandingBackDash()
         {
+            AssociatedActor.EffectManagerComponent.RemoveEffectByType(EEffectType.Knockback);
             SetAdjustedDirectionalVelocity(new FVector2(-MaxBackDashSpeed, 0));
         }
 

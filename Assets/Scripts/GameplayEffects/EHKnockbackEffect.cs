@@ -24,21 +24,26 @@ public class EHKnockbackEffect : EHEffect
         base.OnBeginEffect();
         EHPlayableCharacter Actor = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
         TargetCharacterForKnockback = Actor;
+        EHBaseController OpponentController = Actor.CharacterController.GetOpponentController();
+        EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
         float XKnockbackCheck = KnockbackVelocity.X * (int)(Actor.BoxCollider2D.r_WallCollisionState);
         if (XKnockbackCheck > 0.001f)
         {
             
-            EHBaseController OpponentController = Actor.CharacterController.GetOpponentController();
-            EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
             
             if (KnockbackInstigator == OpponentCharacter &&
-                !OpponentCharacter.MovementComponent.r_IsInAir &&
-                KnockbackVelocity.Y < 0.001f)
+                !OpponentCharacter.MovementComponent.r_IsInAir
+                && OpponentCharacter.ActorPhysics.Velocity.Y < .001f)
             {
-                ApplyKnockbackEffectToOpponent(OpponentCharacter.EffectManagerComponent);
+                // The only time we won't give knockback to an opponent is if its a grab state
+                int AttackId = OpponentCharacter.ActorStateMachine.GetCurrentAnimationId();
+                if (!OpponentCharacter.ActorStateMachine.GetStateById(AttackId).IsGrabState)
+                {
+                    ApplyKnockbackEffectToOpponent(OpponentCharacter.EffectManagerComponent);
+                }
             }
+            
         }
-
         TargetCharacterForKnockback.ActorPhysics.Velocity = KnockbackVelocity;
         TargetCharacterForKnockback.MovementComponent.AnimIgnoreMovementUpdate = true;
     }

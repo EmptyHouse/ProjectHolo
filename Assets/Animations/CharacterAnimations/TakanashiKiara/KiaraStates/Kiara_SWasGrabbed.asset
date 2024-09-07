@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Kiara_SWasGrabbed
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
-  ActivateBoolsOnEnter: []
+  ActivateBoolsOnEnter:
+  - PropertyName: BlockBurst
+    PropertyId: 0
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: ee2279be6e31879428b5687b7aa791ea, type: 2}
@@ -28,4 +30,5 @@ MonoBehaviour:
     AlternatingClipType: 2
     ExitTransitions: []
   DoNotCache: 0
+  isGrabState: 0
   StateId: -1875269014

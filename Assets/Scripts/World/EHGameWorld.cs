@@ -1,15 +1,26 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
+
+[Serializable]
+public struct FSpawnPointData
+{
+    public EHSpawnPoint[] CharacterSpawnPoints;
+    public EHCameraSpawnPoint CameraSpawnPoint;
+}
+
+public enum ESpawnRegion
+{
+    Center,
+    Left,
+    Right,
+}
 
 public class EHGameWorld : MonoBehaviour
 {
     public float MinBounds => -BoundsSize;
     public float MaxBounds => BoundsSize;
-    public EHSpawnPoint[] CharacterSpawnPoints;
-    public EHCameraSpawnPoint CameraSpawnPoint;
+    public FSpawnPointData[] SpawnRegionData;
     public float BoundsSize = 10;
     
     #region monobehaviour methods
@@ -21,6 +32,21 @@ public class EHGameWorld : MonoBehaviour
             EHGameInstance.Instance.GameMode.OnBackgroundWorldReady();
         }
         
+    }
+
+    public FSpawnPointData GetSpawnPointDataByRegion(ESpawnRegion SpawnRegion = ESpawnRegion.Center, bool IsFlipped = false)
+    {
+        int SpawnRegionIndex = (int) SpawnRegion;
+        FSpawnPointData SpawnData = SpawnRegionData[SpawnRegionIndex];
+        if (IsFlipped)
+        {
+            SpawnData.CharacterSpawnPoints = new EHSpawnPoint[]
+            {
+                SpawnData.CharacterSpawnPoints[1],
+                SpawnData.CharacterSpawnPoints[0]
+            };
+        }
+        return SpawnData;
     }
 
     private void OnDrawGizmos()

@@ -23,4 +23,5 @@ MonoBehaviour:
     AlternatingClipType: 0
     ExitTransitions: []
   DoNotCache: 0
+  isGrabState: 1
   StateId: -1763426588

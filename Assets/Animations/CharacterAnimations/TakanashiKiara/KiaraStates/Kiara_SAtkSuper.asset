@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: Kiara_SAtkSuper
   m_EditorClassIdentifier: 
   ConsumeTriggersOnEnter: []
-  ActivateBoolsOnEnter: []
+  ActivateBoolsOnEnter:
+  - PropertyName: BlockBurst
+    PropertyId: 0
   ClipDataList:
   - Clips:
     - {fileID: 7400000, guid: ee7e3c2ac72fff2438b2d638e8b33d6a, type: 2}
@@ -22,4 +24,3 @@ MonoBehaviour:
     ExitTransitions: []
   DoNotCache: 0
   StateId: 651727094
-  BlockBurst: 1

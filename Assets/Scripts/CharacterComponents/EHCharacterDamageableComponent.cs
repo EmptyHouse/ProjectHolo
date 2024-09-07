@@ -72,6 +72,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         bool WasBlocking = false;
         if (AnimCanBlock)
         {
+            // Need the old hitstun to know if we should for the player to continue blocking
             EHHitstunEffect CurrentHitstunEffect = null;
             if (CachedCharacter.EffectManagerComponent.ContainsEffectOfType(EEffectType.HitStun))
             {
@@ -181,6 +182,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             HitstunEffect.HitData = HitData;
             HitstunEffect.HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
             HitstunEffect.WasBlocked = WasBlocking;
+            HitstunEffect.Instigator = AttackSource.GetAssociatedActor();
         }
         EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
         bool IsInAir = CachedCharacter.MovementComponent.r_IsInAir;

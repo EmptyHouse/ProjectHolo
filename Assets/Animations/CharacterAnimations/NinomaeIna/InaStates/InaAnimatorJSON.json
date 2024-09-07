@@ -678,106 +678,14 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Ina_SAtkSuper",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "EXBars",
-                            "ConditionType" : 2,
-                            "Value" : 1
-                        },
-                        {
-                            "PropertyName" : "DoubleQCF"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF_EXTrans",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCB_EXTrans",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF_M",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "MediumPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SJumpStart",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "Jump"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Ina_SDashF",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashF"
                         },
                         {
-                            "PropertyName" : "DashF"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -786,27 +694,42 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashB"
                         },
                         {
-                            "PropertyName" : "DashB"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
                 {
-                    "StateName" : "Ina_CAtkMedium",
+                    "StateName" : "Ina_SJumpStart",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "VInput",
-                            "ConditionType" : 3,
-                            "Value" : 0
+                            "PropertyName" : "Jump"
                         },
                         {
                             "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkSuper",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
-                            "PropertyName" : "MediumPress"
+                            "PropertyName" : "LightPress"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -828,38 +751,31 @@
                     ]
                 },
                 {
-                    "StateName" : "Ina_SAtkSpecial",
+                    "StateName" : "Ina_CAtkMedium",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
                         },
-                        {
-                            "PropertyName" : "SpecialPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SAtkLight_FollowUp",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SAtkMedium",
-                    "Conditions" : 
-                    [
                         {
                             "PropertyName" : "HitConfirm"
                         },
                         {
                             "PropertyName" : "MediumPress"
+                        }
+                    ]   
+                },
+                {
+                    "StateName" : "Ina_SAtkSpecial",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -868,10 +784,34 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "HeavyPress"
                         },
                         {
-                            "PropertyName" : "HeavyPress"
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkLight_FollowUp",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 }
@@ -886,46 +826,14 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Ina_SAtkSuper",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "EXBars",
-                            "ConditionType" : 2,
-                            "Value" : 1
-                        },
-                        {
-                            "PropertyName" : "DoubleQCF"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SJumpStart",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "Jump"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Ina_SDashF",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashF"
                         },
                         {
-                            "PropertyName" : "DashF"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -934,70 +842,42 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "DashB"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
                 {
-                    "StateName" : "Ina_SQCF_EXTrans",
+                    "StateName" : "Ina_SJumpStart",
                     "Conditions" : 
                     [
                         {
+                            "PropertyName" : "Jump"
+                        },
+                        {
                             "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
                         }
                     ]
                 },
                 {
-                    "StateName" : "Ina_SQCB_EXTrans",
+                    "StateName" : "Ina_SAtkSuper",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF_M",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "MediumPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DoubleQCF"
                         },
                         {
                             "PropertyName" : "LightPress"
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1023,10 +903,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "SpecialPress"
                         },
                         {
-                            "PropertyName" : "SpecialPress"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1035,10 +915,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "HeavyPress"
                         },
                         {
-                            "PropertyName" : "HeavyPress"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 }
@@ -1049,14 +929,42 @@
             "Transitions" : 
             [
                 {
+                    "StateName" : "Ina_Default",
+                    "HasExitTime" : true
+                },
+                {
+                    "StateName" : "Ina_SDashF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashF"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SDashB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "DashB"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Ina_SJumpStart",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "Jump"
                         },
                         {
-                            "PropertyName" : "Jump"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1065,7 +973,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DoubleQCF"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -1073,70 +984,7 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "DoubleQCF"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF_EXTrans",
-                    "Conditions" : 
-                    [
-                        {
                             "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCB_EXTrans",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF_M",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "MediumPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
                         }
                     ]
                 },
@@ -1145,16 +993,12 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "SpecialPress"
                         },
                         {
-                            "PropertyName" : "SpecialPress"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
-                },
-                {
-                    "StateName" : "Ina_Default",
-                    "HasExitTime" : true
                 }
             ]
         },
@@ -1167,26 +1011,14 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Ina_SJumpStart",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "Jump"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Ina_SDashF",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashF"
                         },
                         {
-                            "PropertyName" : "DashF"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1195,10 +1027,22 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashB"
                         },
                         {
-                            "PropertyName" : "DashB"
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Jump"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1207,7 +1051,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DoubleQCF"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -1215,70 +1062,24 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "DoubleQCF"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
                 {
-                    "StateName" : "Ina_SQCF_EXTrans",
+                    "StateName" : "Ina_CAtkHeavy",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
                         {
                             "PropertyName" : "HitConfirm"
                         },
                         {
                             "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCB_EXTrans",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF_M",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "MediumPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
                         }
                     ]
                 },
@@ -1297,46 +1098,17 @@
                         {
                             "PropertyName" : "MediumPress"
                         }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_CAtkHeavy",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "VInput",
-                            "ConditionType" : 3,
-                            "Value" : 0
-                        },
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        }
-                    ]
+                    ]   
                 },
                 {
                     "StateName" : "Ina_SAtkSpecial",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "SpecialPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SAtkMedium",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
                         },
                         {
-                            "PropertyName" : "MediumPress"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1345,10 +1117,22 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "HeavyPress"
                         },
                         {
-                            "PropertyName" : "HeavyPress"
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 }
@@ -1874,26 +1658,14 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Ina_SJumpStart",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "Jump"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Ina_SDashF",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashF"
                         },
                         {
-                            "PropertyName" : "DashF"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1902,10 +1674,22 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashB"
                         },
                         {
-                            "PropertyName" : "DashB"
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Jump"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1914,7 +1698,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DoubleQCF"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -1922,82 +1709,24 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "DoubleQCF"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
                 {
-                    "StateName" : "Ina_SQCF_EXTrans",
+                    "StateName" : "Ina_CAtkHeavy",
                     "Conditions" : 
                     [
+                        {
+                            "PropertyName" : "VInput",
+                            "ConditionType" : 3,
+                            "Value" : 0
+                        },
                         {
                             "PropertyName" : "HitConfirm"
                         },
                         {
                             "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCB_EXTrans",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF_M",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "MediumPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SAtkSpecial",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "SpecialPress"
                         }
                     ]
                 },
@@ -2016,51 +1745,17 @@
                         {
                             "PropertyName" : "MediumPress"
                         }
-                    ]
+                    ]   
                 },
                 {
-                    "StateName" : "Ina_CAtkHeavy",
+                    "StateName" : "Ina_SAtkSpecial",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "VInput",
-                            "ConditionType" : 3,
-                            "Value" : 0
+                            "PropertyName" : "SpecialPress"
                         },
                         {
                             "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SAtkLight",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "VInput",
-                            "ConditionType" : "2",
-                            "Value" : -1
-                        },
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SAtkMedium",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "MediumPress"
                         }
                     ]
                 },
@@ -2069,10 +1764,34 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "HeavyPress"
                         },
                         {
-                            "PropertyName" : "HeavyPress"
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkLight",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "LightPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 }
@@ -2087,26 +1806,14 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Ina_SJumpStart",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "Jump"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Ina_SDashF",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashF"
                         },
                         {
-                            "PropertyName" : "DashF"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -2115,10 +1822,22 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashB"
                         },
                         {
-                            "PropertyName" : "DashB"
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Jump"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -2127,7 +1846,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DoubleQCF"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -2135,70 +1857,7 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "DoubleQCF"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF_EXTrans",
-                    "Conditions" : 
-                    [
-                        {
                             "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCB_EXTrans",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF_M",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "MediumPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
                         }
                     ]
                 },
@@ -2224,22 +1883,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "SpecialPress"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SAtkMedium",
-                    "Conditions" :
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
                         },
                         {
-                            "PropertyName" : "MediumPress"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -2248,10 +1895,22 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "HeavyPress"
                         },
                         {
-                            "PropertyName" : "HeavyPress"
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SAtkMedium",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "MediumPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 }
@@ -2266,26 +1925,14 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Ina_SJumpStart",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "Jump"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Ina_SDashF",
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashF"
                         },
                         {
-                            "PropertyName" : "DashF"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -2294,10 +1941,22 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DashB"
                         },
                         {
-                            "PropertyName" : "DashB"
+                            "PropertyName" : "HitConfirm"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SJumpStart",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "Jump"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -2306,7 +1965,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
+                            "PropertyName" : "DoubleQCF"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -2314,10 +1976,7 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "DoubleQCF"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -2326,70 +1985,22 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "SpecialPress"
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
                 {
-                    "StateName" : "Ina_SQCF_EXTrans",
+                    "StateName" : "Ina_SAtkHeavy",
                     "Conditions" : 
                     [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
                         {
                             "PropertyName" : "HeavyPress"
                         },
                         {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCB_EXTrans",
-                    "Conditions" : 
-                    [
-                        {
                             "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "HeavyPress"
-                        },
-                        {
-                            "PropertyName" : "QCB"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF_M",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "MediumPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        }
-                    ]
-                },
-                {
-                    "StateName" : "Ina_SQCF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        },
-                        {
-                            "PropertyName" : "QCF"
                         }
                     ]
                 }

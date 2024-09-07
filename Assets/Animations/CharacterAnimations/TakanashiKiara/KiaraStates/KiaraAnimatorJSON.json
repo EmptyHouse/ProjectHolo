@@ -755,15 +755,20 @@
                 {
                     "StateName" : "Kiara_SAtkSuper",
                     "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
+                    [ 
                         {
                             "PropertyName" : "QCF"
                         },
                         {
                             "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -991,13 +996,18 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "QCF"
                         },
                         {
                             "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1194,13 +1204,18 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "QCF"
                         },
                         {
                             "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -1357,13 +1372,18 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "QCF"
                         },
                         {
                             "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -2065,10 +2085,6 @@
                     "HasExitTime" : true
                 },
                 {
-                    "StateName" : "Kiara_Default",
-                    "HasExitTime" : true
-                },
-                {
                     "StateName" : "Kiara_SDashF",
                     "Conditions" : 
                     [
@@ -2104,6 +2120,10 @@
                         },
                         {
                             "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2
                         }
                     ]
                 },
@@ -2312,13 +2332,18 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "QCF"
                         },
                         {
                             "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },
@@ -2463,13 +2488,18 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
                             "PropertyName" : "QCF"
                         },
                         {
                             "PropertyName" : "Grab"
+                        },
+                        {
+                            "PropertyName" : "EXBars",
+                            "ConditionType" : 2,
+                            "Value" : 1
+                        },
+                        {
+                            "PropertyName" : "HitConfirm"
                         }
                     ]
                 },

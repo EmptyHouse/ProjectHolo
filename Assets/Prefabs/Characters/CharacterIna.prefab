@@ -225,8 +225,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AnimLayer: 0
   ColliderSize:
-    X: 1
-    Y: 2.6
+    X: 1.05
+    Y: 2.8
   ColliderPosition:
     X: 0
     Y: 0

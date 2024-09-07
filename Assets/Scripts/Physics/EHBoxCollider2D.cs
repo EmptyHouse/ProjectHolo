@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.Training;
 using UnityEngine.Serialization;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
@@ -82,6 +83,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             UpdateColliderSize();
             r_PreviousRect = r_BoxRect;
             CachedPhysics = GetComponent<EHPhysics2D>();
+            InitializeColliderForTrainingMode();
         }
 
         private void OnEnable()
@@ -223,6 +225,21 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             EHDebug.DebugDrawBox2D(r_BoxRect, DebugDrawColor, false);
         }
         #endregion Debug Methods
+        
+        #region training mode
+
+        private void InitializeColliderForTrainingMode()
+        {
+            if (!(EHGameInstance.Instance.GameMode is EHTrainingGameMode))
+            {
+                return;
+            }
+
+            EHTrainingGameMode TrainingGameMode = (EHTrainingGameMode) EHGameInstance.Instance.GameMode;
+            EHTrainingCollider2D TrainingCollider = Instantiate(TrainingGameMode.GetTrainingColliderSprite(), transform);
+            TrainingCollider.InitializeTrainingCollider(this);
+        }
+        #endregion
     }
 }
 
