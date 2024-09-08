@@ -68,12 +68,13 @@ namespace EmptyHouseGames.Training
 
         private void OnResetTraining()
         {
-            OnTrainingSettingsSet();;
+            OnTrainingSettingsSet();
         }
         
         public void OnTrainingSettingsSet()
         {
             EHTrainingGameState GameState = GetTrainingGameState();
+            AssignTrueButtonInputAtFrame(GameState.CurrentFrame - 1, EButtonInput.None);
             ButtonInput = EButtonInput.None;
             switch (GameState.StanceType)
             {
