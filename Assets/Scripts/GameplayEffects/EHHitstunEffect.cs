@@ -1,5 +1,4 @@
 using System;
-using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using UnityEngine;
 
 [Serializable]
@@ -55,9 +54,6 @@ public class EHHitstunEffect : EHEffect
             if (OpponentController != null)
             {
                 OpponentController.PlayerState.IncrementComboCount(HitData.Damage, Instigator);
-                
-                int HitstunPenalty = OpponentController.PlayerState.GetComboBreakPenalty();
-                DurationFrames = Mathf.Max(DurationFrames - HitstunPenalty, 0);
             }
         }
     }
@@ -74,4 +70,6 @@ public class EHHitstunEffect : EHEffect
         EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
         AssociatedActor?.ActorStateMachine?.SetBool(Anim_Hitstun, false);
     }
+
+    public int GetHitstunFramesRemaining() => DurationFrames - r_FramesPassed;
 }

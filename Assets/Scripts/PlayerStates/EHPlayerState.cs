@@ -170,9 +170,6 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
                     ComboBreakInitiated = true;
                     OnComboBreakStarted?.Invoke();
                 }
-                else
-                {
-                }
             }
         }
     }

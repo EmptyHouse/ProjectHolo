@@ -238,6 +238,10 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             EHTrainingGameMode TrainingGameMode = (EHTrainingGameMode) EHGameInstance.Instance.GameMode;
             EHTrainingCollider2D TrainingCollider = Instantiate(TrainingGameMode.GetTrainingColliderSprite(), transform);
             TrainingCollider.InitializeTrainingCollider(this);
+            EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+            bool ShouldShowHitboxes = Settings.GetShowTrainingHitboxes();
+            TrainingCollider.gameObject.SetActive(ShouldShowHitboxes);
+
         }
         #endregion
     }

@@ -74,3 +74,4 @@ MonoBehaviour:
   DontOverrideTrainingController: 0
   TrainingHitbox: {fileID: 2155398939900495574, guid: 8d001b060fc78d048a1b4a4325e6d64b, type: 3}
   TrainingCollider: {fileID: 6000671111436227328, guid: caf693019171d1f419343cd7d2cc3bd3, type: 3}
+  TrainingHitstunMeter: {fileID: 3107203642160660387, guid: 3b83ec58ed91d11418c086b3a6484e4b, type: 3}

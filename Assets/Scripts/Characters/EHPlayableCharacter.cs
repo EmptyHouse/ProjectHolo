@@ -2,6 +2,8 @@ using UnityEngine;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Physics;
+using EmptyHouseGames.Training;
+using Unity.VisualScripting;
 using UnityEngine.Events;
 
 public struct FCharacterStatData
@@ -85,6 +87,7 @@ public class EHPlayableCharacter : EHActor, ITickable
             AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);
         }
         CharacterDamageComponent.OnDeadEvent += OnCharacterDeadEvent;
+        InitializeTrainingHitstunMeter();
     }
     
     protected virtual void Start()
@@ -256,5 +259,19 @@ public class EHPlayableCharacter : EHActor, ITickable
     public virtual void OnCharacterWin()
     {
         ActorStateMachine.SetTrigger(Anim_CharacterWin);
+    }
+
+    public void InitializeTrainingHitstunMeter()
+    {
+        if (EHGameInstance.Instance.GameMode is EHTrainingGameMode)
+        {
+            EHTrainingGameMode TrainingGameMode = (EHTrainingGameMode) EHGameInstance.Instance.GameMode;
+            EHTrainingHitstunMeter Meter = TrainingGameMode.GetTrainingHitstunMeter();
+            EHTrainingHitstunMeter NewMeter = Instantiate(Meter);
+            
+            NewMeter.transform.SetParent(transform);
+            NewMeter.transform.localPosition = Vector3.zero;
+            NewMeter.InitializeHistunMeter(this);
+        }
     }
 }

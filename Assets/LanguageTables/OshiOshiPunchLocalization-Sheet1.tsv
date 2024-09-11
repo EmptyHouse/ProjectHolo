@@ -71,11 +71,13 @@ Trn_Stnd	Standing	站起	站起	立っている	Kedudukan	De pie
 Trn_Jmp	Jumping	跳跃	跳躍	ジャンピング	Melompat	Saltando
 Trn_Crch	Crouching	蹲下	蹲下	しゃがむ	Berjongkok	Agachado
 Trn_Nne	None	无	無	なし	Tidak ada	Ninguno
-Trn_BlckAftrHit	Block After Hit	命中后格挡	擊中後格擋	ヒット後のブロック	Blokir Setelah Pukulan	Bloquear después del golpe
+Trn_BlckAftrHit	Block After	命中后格挡	擊中後格擋	ヒット後のブロック	Blokir Setelah Pukulan	Bloquear después del golpe
 Trn_BlckFrst	Block First	首次格挡	首次格擋	最初にブロックする	Blokir Pertama	Bloquear primero
 Trn_BlckAll	Block All	全面格挡	全面格擋	すべてブロック	Memblokir semua	Bloquear todo
 Trn_Atk	Attack	攻击	攻擊	攻撃	Menyerang	Ataque
 Trn_Grab	Grab	抓住	抓住	掴む	Merebut	Agarrar
+Trn_BkDsh	Back Dash	Back Dash	Back Dash	Back Dash	Back Dash	Back Dash
+Trn_Supa	Supa	Supa	Supa	Supa	Supa	Supa
 Trn_ShwInpt	Training Input	训练输入	訓練輸入	トレーニングのインプット	Masukan Pelatihan	Entrada de capacitación
 Trn_ShwHstry	Input History	历史	歷史	入力履歴	Riwayat Masukan	Historial de entrada
 Trn_TimeScale	Time Scale	时间	時間	時間スケール	Skala Waktu	Escala de tiempo

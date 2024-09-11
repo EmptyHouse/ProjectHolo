@@ -11,6 +11,7 @@ public class EHAudioActorComponent : EHActorComponent
     #region const variales
     public const string DashSoundFX = "Dash";
     public const string HitConfirmSoundFX = "HitConfirm";
+    public const string HitConfirmPenaltyFX = "penalty";
     public const string HitBlockSoundFX = "HitBlock";
     public const string JumpSoundFX = "Jump";
     #endregion const variables

@@ -32,13 +32,13 @@ public class EHComboCounter : MonoBehaviour
 
     private void OnComboCountUpdated(FComboData ComboData)
     {
-        if (PreviousCount == 0) ComboCountText.color = DefaultColor;
         if (ComboData.ComboCount <= 1)
         {
-            PreviousCount = ComboData.ComboCount;
+            PreviousCount = 0;
             return;
         }
-        
+        if (PreviousCount == 0) ComboCountText.color = DefaultColor;
+
         ComboCountText.text = ComboData.ComboCount.ToString();
         DamageText.text = ComboData.ComboDamage.ToString();
         Anim.Play(Anim_HitComboAnimation, -1, 0f);

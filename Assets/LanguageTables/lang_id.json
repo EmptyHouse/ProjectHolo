@@ -309,6 +309,14 @@
             "Value": "Merebut"
         },
         {
+            "Key": "Trn_BkDsh",
+            "Value": "Back Dash"
+        },
+        {
+            "Key": "Trn_Supa",
+            "Value": "Supa"
+        },
+        {
             "Key": "Trn_ShwInpt",
             "Value": "Masukan Pelatihan"
         },

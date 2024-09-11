@@ -290,7 +290,7 @@
         },
         {
             "Key": "Trn_BlckAftrHit",
-            "Value": "Block After Hit"
+            "Value": "Block After"
         },
         {
             "Key": "Trn_BlckFrst",
@@ -307,6 +307,14 @@
         {
             "Key": "Trn_Grab",
             "Value": "Grab"
+        },
+        {
+            "Key": "Trn_BkDsh",
+            "Value": "Back Dash"
+        },
+        {
+            "Key": "Trn_Supa",
+            "Value": "Supa"
         },
         {
             "Key": "Trn_ShwInpt",

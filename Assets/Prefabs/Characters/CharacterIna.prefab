@@ -363,6 +363,7 @@ MonoBehaviour:
   SoundFXList:
   - {fileID: 11400000, guid: 3115c8ae2f994164b8935ad523bafbda, type: 2}
   - {fileID: 11400000, guid: c49999b1a854b4b47b441930b302f075, type: 2}
+  - {fileID: 11400000, guid: fa20835e901b1774a99071c1737cc66f, type: 2}
   - {fileID: 11400000, guid: 479a1f32f5c7d86468a43f4897367bb1, type: 2}
   - {fileID: 11400000, guid: f35a65a3be65d444ba0553ad9b3960fa, type: 2}
   - {fileID: 11400000, guid: 896b799eb7928374fa4ad369d5e3f796, type: 2}

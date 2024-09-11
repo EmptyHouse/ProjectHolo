@@ -21,6 +21,7 @@ namespace EmptyHouseGames.Training
         private int TrainingFramesPassed = 0;
         [SerializeField] private EHTrainingHitbox TrainingHitbox;
         [SerializeField] private EHTrainingCollider2D TrainingCollider;
+        [SerializeField] private EHTrainingHitstunMeter TrainingHitstunMeter;
 
         private ESpawnRegion TrainingSpawnRegion;
         private bool IsSpawnFlipped;
@@ -104,6 +105,7 @@ namespace EmptyHouseGames.Training
 
         public EHTrainingHitbox GetTrainingHitboxSprite() => TrainingHitbox;
         public EHTrainingCollider2D GetTrainingColliderSprite() => TrainingCollider;
+        public EHTrainingHitstunMeter GetTrainingHitstunMeter() => TrainingHitstunMeter;
 
         private void SetTrainingGameModeTimeScale(ETrainingTimeScale TimeScale)
         {

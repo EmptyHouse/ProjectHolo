@@ -30,6 +30,9 @@ namespace EmptyHouseGames.Training
         None,
         Attack,
         Grab,
+        Burst,
+        BackStep,
+        Super,
     }
 
     public class EHTrainingGameState : EHGameState
@@ -115,6 +118,8 @@ namespace EmptyHouseGames.Training
             UpdateBlockingType(Settings.GetTrainingBotBlockType());
             UpdateBotAwakeType(Settings.GetBotAwakeType());
         }
+        
+        
     }
 }
 

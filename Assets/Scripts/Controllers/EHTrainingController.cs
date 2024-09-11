@@ -125,18 +125,6 @@ namespace EmptyHouseGames.Training
             }
         }
 
-        private void AttemptBlock(EOpponentBlock BlockType)
-        {
-            switch (BlockType)
-            {
-                case EOpponentBlock.BlockAll:
-
-                    break;
-                case EOpponentBlock.BlockFirst:
-                    break;
-            }
-        }
-
         protected override EButtonInput GetCurrentInputState()
         {
             return ButtonInput;
@@ -162,6 +150,15 @@ namespace EmptyHouseGames.Training
                     break;
                 case EOpponentAwakeType.Grab:
                     ReactionInput = EButtonInput.Light | EButtonInput.Special;
+                    break;
+                case EOpponentAwakeType.Burst:
+                    ReactionInput = EButtonInput.FaceButtons;
+                    break;
+                case EOpponentAwakeType.BackStep:
+                    EHPlayableCharacter OpponentCharacter = GetOpponentController().PossessedCharacter;
+                    bool IsOpponentOnLeft = (PossessedCharacter.r_Position.X - OpponentCharacter.r_Position.X) > 0f;
+                    ReactionInput = EButtonInput.Medium | EButtonInput.Heavy |
+                                    (IsOpponentOnLeft ? EButtonInput.Right : EButtonInput.Left);
                     break;
             }
 

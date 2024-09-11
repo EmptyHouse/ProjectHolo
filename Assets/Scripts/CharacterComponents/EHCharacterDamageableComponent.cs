@@ -144,6 +144,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             {
                 Character.CharacterController.PlayerState.OnEventNotice?.Invoke(EEventNoticeType.Counter);
             }
+
+            HitData.HitStunFrames -= Character.CharacterController.PlayerState.GetComboBreakPenalty();
         }
         
         // Play Audio On Hit ///////////////////////////////////////////////////////////////////////////////////////////

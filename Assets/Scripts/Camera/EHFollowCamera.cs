@@ -93,19 +93,6 @@ public class EHFollowCamera : EHActor
         r_ZoomValue = followCameraState.ZoomValue;
         cameraContainer.localPosition = followCameraState.LocalCameraOffset;
     }
-
-    public FRect2D GetCameraBounds()
-    {
-        float AspectRatio = CachedMainCamera.aspect;
-        float Size = CachedMainCamera.orthographicSize * 2f;
-        FVector2 BoundsSize = new FVector2(Size * AspectRatio, Size);
-        FRect2D Bounds = new FRect2D();
-
-        Bounds.RectPosition = r_Position - BoundsSize / 2f;
-        Bounds.RectSize = BoundsSize;
-        
-        return Bounds;
-    }
     #endregion override methods
 
     public void SetLocalCameraOffset(FVector2 LocalOffset)
