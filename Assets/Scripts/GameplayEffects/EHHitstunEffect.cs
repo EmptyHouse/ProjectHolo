@@ -35,7 +35,6 @@ public class EHHitstunEffect : EHEffect
             AssociatedActor.ActorStateMachine.SetInteger(Anim_HitStunType, (int) HitStunType);
             AssociatedActor.ActorStateMachine.SetTrigger(Anim_WasHit);
             AssociatedActor.ActorStateMachine.SetBool(Anim_Hitstun, true);
-            // AssociatedActor.CharacterAnimator.SetInteger(Anim_AttackType, (int)HitData.AttackType);
             if (AssociatedActor.ActorPhysics != null)
             {
                 AssociatedActor?.ActorStateMachine.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);

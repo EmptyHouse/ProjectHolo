@@ -16,6 +16,12 @@ public class EHCharacterAttackTable : EHDataTable<EHHitDataRow>
             if (Row.AttackClip != null)
             {
                 Row.Id = Row.AttackClip.name;
+                for (int i = 0; i < Row.HitDataList.Length; ++i)
+                {
+                    FHitData HitData = Row.HitDataList[i].HitData;
+                    HitData.TechStunFrames = HitData.HitStunFrames;
+                    Row.HitDataList[i].HitData = HitData;
+                }
             }
         }
     }
@@ -100,6 +106,9 @@ public struct FHitData
     public Vector2 InAirKnockback;
     [Tooltip("The number of frames that our opponent will be locked in hitstun when hit")]
     public int HitStunFrames;
+    [Tooltip("The number of frames that our opponent will be locked into tech stun. This will only be applied to a character in the air")]
+    public int TechStunFrames;
+    public int HitstunPenalty { get; set; }
     [Tooltip("The number of frames that our opponent will be locked in shield stun")]
     public int ShieldStunFrames;
     [Tooltip("The initial frames that our characters will be frozen on hit")]
@@ -112,4 +121,9 @@ public struct FHitData
     public EHAudioSoundFX HitAudioOverride;
     [Tooltip("")]
     public EHCameraShakeEffect CameraShakeOverride;
+
+    public int GetAdjustedHitstun(bool IsTechStun)
+    {
+        return (IsTechStun ? TechStunFrames : HitStunFrames) + HitstunPenalty;
+    }
 }

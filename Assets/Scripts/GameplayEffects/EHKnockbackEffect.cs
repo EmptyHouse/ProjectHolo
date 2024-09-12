@@ -9,6 +9,7 @@ public class EHKnockbackEffect : EHEffect
 {
     public EHActor KnockbackInstigator;
     public FVector2 KnockbackVelocity;
+    public FHitData HitData { get; set; }
     private EHPlayableCharacter TargetCharacterForKnockback;
     private EHPlayableCharacter CachedOpponentCharacter;
     

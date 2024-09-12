@@ -22,6 +22,7 @@ public class EHPlayableCharacter : EHActor, ITickable
 {
     private readonly int Anim_CharacterWin = Animator.StringToHash("Win");
     public UnityAction<byte, int> OnStatChangedEvent;
+    public UnityAction OnCharacterResetEvent;
     
     public enum ECharacterStats : byte
     {
@@ -214,6 +215,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         // Updating meter every round to be sure
         CharacterController.PlayerState.IncrementMeter(0, EMeterType.NoAdjustment);
         CharacterInputComponent.ResetCharacterInput();
+        OnCharacterResetEvent?.Invoke();
     }
 
     public void OnCharacterBurst()

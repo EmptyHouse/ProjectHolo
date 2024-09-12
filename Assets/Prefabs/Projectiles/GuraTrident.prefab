@@ -368,7 +368,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4972e85836f857c419c8516988e8c905, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LaunchSpeed: 30
+  LaunchSpeed: 45
   SetDirectionOfOwner: 0
   DespawnBounds: 17
   TriggerOnHitConfirm: 0
@@ -377,13 +377,14 @@ MonoBehaviour:
   TridentTrail: {fileID: 7914457585034433370}
   SpeedData:
   - FramesHeld: 35
-    SpeedScale: 1.5
+    SpeedScale: 1.35
     HitData:
       Damage: 1400
       Knockback: {x: 9, y: 0}
       BlockedKnockback: {x: 0, y: 0}
       InAirKnockback: {x: 9, y: 25}
       HitStunFrames: 30
+      TechStunFrames: 0
       ShieldStunFrames: 10
       HitFreezeFrames: 8
       AttackType: 0
@@ -391,13 +392,14 @@ MonoBehaviour:
       HitAudioOverride: {fileID: 0}
       CameraShakeOverride: {fileID: 0}
   - FramesHeld: 15
-    SpeedScale: 0.9
+    SpeedScale: 0.75
     HitData:
       Damage: 1000
       Knockback: {x: 8, y: 0}
       BlockedKnockback: {x: 0, y: 0}
       InAirKnockback: {x: 8, y: 20}
       HitStunFrames: 13
+      TechStunFrames: 0
       ShieldStunFrames: 10
       HitFreezeFrames: 5
       AttackType: 0
@@ -405,13 +407,14 @@ MonoBehaviour:
       HitAudioOverride: {fileID: 0}
       CameraShakeOverride: {fileID: 0}
   - FramesHeld: 0
-    SpeedScale: 0.65
+    SpeedScale: 0.5
     HitData:
       Damage: 600
       Knockback: {x: 5, y: 0}
       BlockedKnockback: {x: 0, y: 0}
       InAirKnockback: {x: 5, y: 15}
       HitStunFrames: 12
+      TechStunFrames: 0
       ShieldStunFrames: 8
       HitFreezeFrames: 5
       AttackType: 0
@@ -469,6 +472,7 @@ MonoBehaviour:
     BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 8, y: 20}
     HitStunFrames: 15
+    TechStunFrames: 0
     ShieldStunFrames: 12
     HitFreezeFrames: 10
     AttackType: 0

@@ -146,7 +146,10 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             }
 
             HitData.HitStunFrames -= Character.CharacterController.PlayerState.GetComboBreakPenalty();
+            CachedCharacter.MovementComponent.SetIsFacingLeft(!Character.MovementComponent.r_IsFacingLeft, true);
         }
+        
+        
         
         // Play Audio On Hit ///////////////////////////////////////////////////////////////////////////////////////////
         if (WasBlocking)

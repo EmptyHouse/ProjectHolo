@@ -54,6 +54,7 @@ public class EHTrainingHitstunMeter : MonoBehaviour
     public void InitializeHistunMeter(EHPlayableCharacter Character)
     {
         CachedCharacter = Character;
+        CachedCharacter.OnCharacterResetEvent += OnCharacterResetEvent;
         CachedCharacter.EffectManagerComponent.OnEffectAdded += OnEffectAdded;
         CachedCharacter.EffectManagerComponent.OnEffectRemoved += OnEffectRemoved;
         HitboxSpriteRenderer.gameObject.SetActive(false);
@@ -81,5 +82,10 @@ public class EHTrainingHitstunMeter : MonoBehaviour
         if (HitstunFrames <= 5) return LessThan5Color;
         if (HitstunFrames <= 10) return LessThan10Color;
         return DefaultColor;
+    }
+
+    private void OnCharacterResetEvent()
+    {
+        HitboxSpriteRenderer.gameObject.SetActive(false);
     }
 }
