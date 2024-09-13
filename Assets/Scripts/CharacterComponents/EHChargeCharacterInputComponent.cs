@@ -6,6 +6,22 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
 {
     private static readonly int Anim_ChargeHorizontal = Animator.StringToHash("ChargeH");
     private static readonly int Anim_ChargeVertical = Animator.StringToHash("ChargeV");
+    private static readonly int Anim_HCF = Animator.StringToHash("HCF");
+    private const byte HalfCircleEvent = 8;
+
+    private readonly EDirectionalInput[] Input_HalfCF =
+    {
+        EDirectionalInput.Back, EDirectionalInput.DownBack, EDirectionalInput.Down, EDirectionalInput.DownForward,
+        EDirectionalInput.Forward
+    };
+    private readonly EDirectionalInput[] Input_HalfCFAlt =
+    {
+        EDirectionalInput.Back, EDirectionalInput.DownBack, EDirectionalInput.Down, EDirectionalInput.Forward
+    };
+    private readonly EDirectionalInput[] Input_HalfCFAlt2 =
+    {
+        EDirectionalInput.Back, EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward
+    };
 
     [SerializeField] private int RequiredChargeFrames = 60;
     [SerializeField] private int ChargeInputBuffer = 8;
@@ -70,6 +86,26 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
             HorizontalChargeLastReleaseFrame = HorizontalChargeLastHoldFrame < HorizontalChargeLastReleaseFrame
                 ? HorizontalChargeLastReleaseFrame : CurrentFrame;
         }
+    }
+
+    protected override void GenerateDirectionalInputTree()
+    {
+        base.GenerateDirectionalInputTree();
+        DirectionalInputTree.AddDirectionalCommand(HalfCircleEvent, Input_HalfCF);
+        DirectionalInputTree.AddDirectionalCommand(HalfCircleEvent, Input_HalfCFAlt);
+        DirectionalInputTree.AddDirectionalCommand(HalfCircleEvent, Input_HalfCFAlt2);
+    }
+
+    protected override bool PerformDirectionalInputEvent(byte DirectionalInputEvent)
+    {
+        if (base.PerformDirectionalInputEvent(DirectionalInputEvent))
+            return true;
+        if (DirectionalInputEvent == HalfCircleEvent)
+        {
+            CachedAnimator.SetTrigger(Anim_HCF, BufferedInputFrames);
+            return true;
+        }
+        return false;
     }
 
     private bool ValidateChargeInput(int LastHeldFrame, int LastReleasedFrame, int CurrentFrame)

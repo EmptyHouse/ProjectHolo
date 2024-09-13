@@ -55,7 +55,9 @@ public class EHCharacterInputComponent : EHCharacterComponent
     private readonly EDirectionalInput[] Input_DoubleBAlt2 = {EDirectionalInput.Neutral, EDirectionalInput.UpBack, EDirectionalInput.Back, EDirectionalInput.Neutral, EDirectionalInput.Back};
     private readonly EDirectionalInput[] Input_DoubleD = { EDirectionalInput.Neutral, EDirectionalInput.Down, EDirectionalInput.Neutral, EDirectionalInput.Down };
     private readonly EDirectionalInput[] Input_QCF = { EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward };
+    private readonly EDirectionalInput[] Input_QCFAlt = {EDirectionalInput.Down, EDirectionalInput.Forward};
     private readonly EDirectionalInput[] Input_QCB = { EDirectionalInput.Down, EDirectionalInput.DownBack, EDirectionalInput.Back };
+    private readonly EDirectionalInput[] Input_QCBAlt = { EDirectionalInput.Down, EDirectionalInput.Back };
     private readonly EDirectionalInput[] Input_DoubleQCF =
     {
         EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward, EDirectionalInput.Neutral,
@@ -99,7 +101,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     public UnityAction<EHBaseController.EButtonInput, bool> OnButtonInputPressed;
     private EHBaseController CachedController;
     protected EHStateMachine CachedAnimator;
-    private InputTree DirectionalInputTree;
+    protected InputTree DirectionalInputTree;
 
     #region monobehaviour methods
     protected override void Awake()
@@ -319,7 +321,9 @@ public class EHCharacterInputComponent : EHCharacterComponent
     {
         DirectionalInputTree = new InputTree();
         DirectionalInputTree.AddDirectionalCommand(QuarterCircleForwardEvent, Input_QCF);
+        DirectionalInputTree.AddDirectionalCommand(QuarterCircleForwardEvent, Input_QCFAlt);
         DirectionalInputTree.AddDirectionalCommand(QuarterCircleBackEvent, Input_QCB);
+        DirectionalInputTree.AddDirectionalCommand(QuarterCircleBackEvent, Input_QCBAlt);
         DirectionalInputTree.AddDirectionalCommand(DoubleForwardEvent, Input_DoubleF);
         DirectionalInputTree.AddDirectionalCommand(DoubleForwardEvent, Input_DoubleFAlt);
         DirectionalInputTree.AddDirectionalCommand(DoubleForwardEvent, Input_DoubleFAlt2);
@@ -355,7 +359,7 @@ public class EHCharacterInputComponent : EHCharacterComponent
     }
     
     // NOTE: Refactor Input
-    private class InputTree
+    protected class InputTree
     {
         private InputNode HeadNode = new InputNode();
 

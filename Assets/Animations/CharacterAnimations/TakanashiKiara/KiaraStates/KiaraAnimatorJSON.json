@@ -109,6 +109,10 @@
             "PropertyType" : 3
         },
         {
+            "PropertyName" : "HCF",
+            "PropertyType" : 3
+        },
+        {
             "PropertyName" : "DoubleQCF",
             "PropertyType" : 3
         },
@@ -757,10 +761,10 @@
                     "Conditions" : 
                     [ 
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "HCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -996,10 +1000,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "HCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -1204,10 +1208,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "HCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -1372,10 +1376,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "HCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -2116,10 +2120,10 @@
                             "PropertyName" : "HitConfirm"
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "HCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -2332,10 +2336,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "HCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -2488,10 +2492,10 @@
                     "Conditions" : 
                     [
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "HCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         },
                         {
                             "PropertyName" : "EXBars",
@@ -3058,10 +3062,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "HCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -3201,10 +3205,10 @@
                             "Value" : 1
                         },
                         {
-                            "PropertyName" : "QCF"
+                            "PropertyName" : "HCF"
                         },
                         {
-                            "PropertyName" : "Grab"
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
