@@ -99,3 +99,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HitboxColor: {r: 1, g: 0, b: 0, a: 0.5019608}
   HurtboxColor: {r: 0, g: 1, b: 1, a: 0.5019608}
+  HitstunColor: {r: 1, g: 0.92855203, b: 0, a: 0.5019608}

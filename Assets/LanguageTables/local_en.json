@@ -301,6 +301,10 @@
             "Value": "Block All"
         },
         {
+            "Key": "Trn_ShwHitstun",
+            "Value": "Show Hitstun"
+        },
+        {
             "Key": "Trn_Atk",
             "Value": "Attack"
         },

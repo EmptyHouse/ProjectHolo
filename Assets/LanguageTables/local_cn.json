@@ -301,6 +301,10 @@
             "Value": "\u5168\u9762\u683c\u6321"
         },
         {
+            "Key": "Trn_ShwHitstun",
+            "Value": "Show Hitstun"
+        },
+        {
             "Key": "Trn_Atk",
             "Value": "\u653b\u51fb"
         },

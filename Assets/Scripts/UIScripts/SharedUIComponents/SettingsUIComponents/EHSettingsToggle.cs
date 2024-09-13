@@ -12,6 +12,7 @@ public class EHSettingsToggle : EHSelectableSettingsUI
         Training_ShowHitBoxes,
         Training_ShowUserInput,
         Training_ShowInputHistory,
+        Training_ShowHitstun,
     }
 
     [SerializeField] 
@@ -77,6 +78,9 @@ public class EHSettingsToggle : EHSelectableSettingsUI
             case ESettingsType.Training_ShowUserInput:
                 UserSettings.SetShowTrainingUserInput(CachedValue);
                 return;
+            case ESettingsType.Training_ShowHitstun:
+                UserSettings.SetShowTrainingHitstun(CachedValue);
+                return;
         }
     }
     #endregion
@@ -95,6 +99,8 @@ public class EHSettingsToggle : EHSelectableSettingsUI
                 return UserSettings.GetFullScreen();
             case ESettingsType.Training_ShowHitBoxes:
                 return UserSettings.GetShowTrainingHitboxes();
+            case ESettingsType.Training_ShowHitstun:
+                return UserSettings.GetShowTrainingHitstun();
             case ESettingsType.Training_ShowInputHistory:
                 return UserSettings.GetShowTrainingInputHistory();
             case ESettingsType.Training_ShowUserInput:

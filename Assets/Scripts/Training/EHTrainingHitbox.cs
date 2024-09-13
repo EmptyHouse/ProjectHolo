@@ -9,6 +9,7 @@ public class EHTrainingHitbox : MonoBehaviour
     private Color HitboxColor;
     [SerializeField]
     private Color HurtboxColor;
+    [SerializeField] private Color HitstunColor;
 
     private SpriteRenderer HitboxSprite;
     private EHHitbox AssociatedHitbox;
@@ -44,6 +45,13 @@ public class EHTrainingHitbox : MonoBehaviour
         Hitbox.OnHitboxEnabled += OnHitboxEnabled;
         HitboxSprite.color = Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox ? HitboxColor : HurtboxColor;
         HitboxSprite.sortingOrder = Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox ? 10 : 9;
+        EHActor OwningActor = (EHActor) AssociatedHitbox.CachedHitboxComponent.GetActorOwner();
+        if (OwningActor is EHPlayableCharacter Character)
+        {
+            Character.EffectManagerComponent.OnEffectAdded += OnHitstunApplied;
+            Character.EffectManagerComponent.OnEffectRemoved += OnHitstunRemoved;
+            Character.OnCharacterResetEvent += OnResetEvent;
+        }
     }
 
     private void OnHitboxEnabled(bool IsEnabled)
@@ -56,5 +64,25 @@ public class EHTrainingHitbox : MonoBehaviour
         EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
         bool ShouldShowHitbox = Settings.GetShowTrainingHitboxes() && AssociatedHitbox.gameObject.activeSelf;
         gameObject.SetActive(ShouldShowHitbox);
+    }
+
+    private void OnHitstunApplied(EEffectType EffectType)
+    {
+        if (EffectType != EEffectType.HitStun) return;
+        if (AssociatedHitbox.HitboxType != EHHitbox.EHitboxType.Hurtbox) return;
+        HitboxSprite.color = HitstunColor;
+    }
+
+    private void OnHitstunRemoved(EEffectType EffectType)
+    {
+        if (EffectType != EEffectType.HitStun) return;
+        if (AssociatedHitbox.HitboxType != EHHitbox.EHitboxType.Hurtbox) return;
+        HitboxSprite.color = HurtboxColor;
+    }
+
+    private void OnResetEvent()
+    {
+        if (AssociatedHitbox.HitboxType == EHHitbox.EHitboxType.Hurtbox)
+            HitboxSprite.color = HurtboxColor;
     }
 }

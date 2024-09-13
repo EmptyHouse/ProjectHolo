@@ -73,7 +73,7 @@ public class EHTrainingHitstunMeter : MonoBehaviour
     private void OnTrainingSettingsUpdated()
     {
         EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
-        bool ShouldShowMeter = Settings.GetShowTrainingHitboxes();
+        bool ShouldShowMeter = Settings.GetShowTrainingHitstun();
         gameObject.SetActive(ShouldShowMeter);
     }
 

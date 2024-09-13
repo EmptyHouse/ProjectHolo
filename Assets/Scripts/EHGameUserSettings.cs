@@ -99,6 +99,7 @@ public class EHTrainingSettingsSave
     public bool Training_ShowHitboxes { get; set; } = false;
     public bool Training_ShowUserInput { get; set; } = true;
     public bool Training_ShowInputHistory { get; set; } = true;
+    public bool Training_ShowHitstun { get; set; } = false;
     public ETrainingTimeScale Training_TimeScale { get; set; } = 0;
     public EOpponentStanceType Training_BotStance { get; set; } = 0;
     public EOpponentBlock Training_BotBlock { get; set; } = 0;
@@ -495,6 +496,11 @@ public class EHGameUserSettings : ScriptableObject
         return CurrentSettings.TrainingSettingsSave.Training_ShowHitboxes;
     }
 
+    public bool GetShowTrainingHitstun()
+    {
+        return CurrentSettings.TrainingSettingsSave.Training_ShowHitstun;
+    }
+
     public void SetShowTrainingHitboxes(bool ShowHitboxes)
     {
         CurrentSettings.TrainingSettingsSave.Training_ShowHitboxes = ShowHitboxes;
@@ -508,6 +514,11 @@ public class EHGameUserSettings : ScriptableObject
     public void SetShowTrainingUserInput(bool ShowUserInput)
     {
         CurrentSettings.TrainingSettingsSave.Training_ShowUserInput = ShowUserInput;
+    }
+
+    public void SetShowTrainingHitstun(bool ShowHitstun)
+    {
+        CurrentSettings.TrainingSettingsSave.Training_ShowHitstun = ShowHitstun;
     }
 
     public bool GetShowTrainingInputHistory()
