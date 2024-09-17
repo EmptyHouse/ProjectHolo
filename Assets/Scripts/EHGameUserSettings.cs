@@ -586,6 +586,7 @@ public class EHGameUserSettings : ScriptableObject
             "Trn_Grab",
             "Key_Brst",
             "Trn_BkDsh",
+            "Trn_Supa"
         };
     }
 

@@ -1184,21 +1184,6 @@
                     ]
                 },
                 {
-                    "StateName" : "Ina_SQCF",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "QCF"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Ina_SQCF_M",
                     "Conditions" : 
                     [
@@ -1210,6 +1195,21 @@
                         },
                         {
                             "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SQCF",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCF"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },
@@ -1229,21 +1229,6 @@
                     ]
                 },
                 {
-                    "StateName" : "Ina_SQCB",
-                    "Conditions" : 
-                    [
-                        {
-                            "PropertyName" : "HitConfirm"
-                        },
-                        {
-                            "PropertyName" : "QCB"
-                        },
-                        {
-                            "PropertyName" : "LightPress"
-                        }
-                    ]
-                },
-                {
                     "StateName" : "Ina_SQCB_M",
                     "Conditions" : 
                     [
@@ -1255,6 +1240,21 @@
                         },
                         {
                             "PropertyName" : "MediumPress"
+                        }
+                    ]
+                },
+                {
+                    "StateName" : "Ina_SQCB",
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "HitConfirm"
+                        },
+                        {
+                            "PropertyName" : "QCB"
+                        },
+                        {
+                            "PropertyName" : "LightPress"
                         }
                     ]
                 },

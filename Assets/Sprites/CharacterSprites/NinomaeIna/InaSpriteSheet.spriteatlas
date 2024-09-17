@@ -50,6 +50,7 @@ SpriteAtlas:
     isAtlasV2: 0
     cachedData: {fileID: 0}
     packedSpriteRenderDataKeys:
+    - 78b29ad0f8b285d498e471782e31546a: 21300000
     - 24ac4ed023f7728498a7266958ed3207: -731380579
     - 24ac4ed023f7728498a7266958ed3207: -1962796031
     - 24ac4ed023f7728498a7266958ed3207: -1547655916
@@ -355,6 +356,7 @@ SpriteAtlas:
     - 462bf98f8b6cfaf49a99f6e8748a0430: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
+  - {fileID: 21300000, guid: 78b29ad0f8b285d498e471782e31546a, type: 3}
   - {fileID: -731380579, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
   - {fileID: -1962796031, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
   - {fileID: -1547655916, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
@@ -659,6 +661,7 @@ SpriteAtlas:
   - {fileID: 817347033, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
   - {fileID: 21300000, guid: 462bf98f8b6cfaf49a99f6e8748a0430, type: 3}
   m_PackedSpriteNamesToIndex:
+  - Ina_CHeavyTentacles-Sheet
   - Ina_CLight-Sheet_0
   - Ina_CLight-Sheet_1
   - Ina_CLight-Sheet_2
