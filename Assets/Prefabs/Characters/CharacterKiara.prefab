@@ -564,6 +564,7 @@ MonoBehaviour:
     BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 0, y: 0}
     HitStunFrames: 0
+    TechStunFrames: 0
     ShieldStunFrames: 0
     HitFreezeFrames: 0
     AttackType: 0

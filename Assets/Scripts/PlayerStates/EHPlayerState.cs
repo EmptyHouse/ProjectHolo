@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 public struct FComboData
 {
@@ -81,6 +82,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     private int ComboTrackerIndex = 0;
     private int ComboBreakCount; // the number of hits in the combo before the repeat condition was met
     private bool ComboBreakInitiated;
+    [FormerlySerializedAs("ComboDecayManager")] [SerializeField] private EHComboManager ComboScaleManager;
     
 
     public void IncrementMeter(int MeterToAdd, EMeterType MeterType)
@@ -264,4 +266,12 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         return PlayerStateStateHolder;
     }
     #endregion override functions
+    
+    #region combo methods
+
+    public float GetComboHitScale()
+    {
+        return ComboScaleManager.GetComboDecay(ComboData.ComboCount);
+    }
+    #endregion
 }

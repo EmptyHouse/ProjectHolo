@@ -15,8 +15,7 @@ public enum EAttackType : byte
 [RequireComponent(typeof(EHHitboxComponent))]
 public class EHAttackComponent : EHActorComponent
 {
-    [SerializeField]
-    protected EHHitFX DefaultHitFX;
+    [SerializeField] protected EHHitFX DefaultHitFX;
     // Callback whenever our character has initiated an attack
     public UnityAction OnAttackEvent;
     // The draw orders for our characters upon getting and receiving hits
@@ -90,8 +89,8 @@ public class EHAttackComponent : EHActorComponent
         EHActor Owner = GetActorOwner();
         if (Owner is EHPlayableCharacter CharacterOwner)
         {
-            int ComboCount = CharacterOwner.CharacterController.PlayerState.ComboData.ComboCount;
-            CharacterHitData.Damage = (int)(EHGameInstance.Instance.GetScaledDamageAtIndex(ComboCount) * CharacterHitData.Damage);
+            float ComboHitScale = CharacterOwner.CharacterController.PlayerState.GetComboHitScale();
+            CharacterHitData.Damage = (int)(ComboHitScale * CharacterHitData.Damage);
         }
         return DamageComponent.TakeDamage(this, ref CharacterHitData, out WasHitIgnored);
     }

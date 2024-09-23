@@ -12,19 +12,15 @@ public class EHClipData
         OnEnter,
     }
     
-    [SerializeField]
-    public AnimationClip[] Clips;
-    [SerializeField]
-    private string PropertyOffset;
-    [SerializeField] 
-    private EClipAlternatingType AlternatingClipType;
+    [SerializeField] public AnimationClip[] Clips;
+    [SerializeField] private string PropertyOffset;
+    [SerializeField] private EClipAlternatingType AlternatingClipType;
     private int[] ClipHashIds;
     private int[] ClipTime;
     public int CurrentTime { get; set; }
     public int CurrentClipIndex { get; set; }
     private int PropertyOffsetId;
-    [SerializeField]
-    private Transition[] ExitTransitions;
+    [SerializeField] private Transition[] ExitTransitions;
     private EHTransition[] Transitions;
     private bool HasExitTime;
     private EHStateMachine StateMachine;

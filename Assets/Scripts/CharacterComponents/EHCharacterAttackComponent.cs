@@ -116,8 +116,8 @@ public class EHCharacterAttackComponent : EHAttackComponent
 
     public override bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, ref FHitData CharacterHitData, out bool WasHitIgnored)
     {
-        int ComboCount = CachedCharacter.CharacterController.PlayerState.ComboData.ComboCount;
-        CharacterHitData.Damage = (int)(EHGameInstance.Instance.GetScaledDamageAtIndex(ComboCount) * CharacterHitData.Damage);
+        float ComboDamageDecay = CachedCharacter.CharacterController.PlayerState.GetComboHitScale();
+        CharacterHitData.Damage = (int)(ComboDamageDecay * CharacterHitData.Damage);
         bool WasBlocked = base.ApplyDamageToOpponent(DamageComponent, ref CharacterHitData, out WasHitIgnored);
         CharacterAnimator.SetTrigger(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
         return WasBlocked;

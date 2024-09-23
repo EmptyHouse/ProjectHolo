@@ -13,7 +13,6 @@ using UnityEngine.InputSystem;
 [System.Serializable]
 public struct FGlobalGameData
 {
-    public float[] ComboScaling;
     public float CounterHitDamageScale;
     public int CounterHitFrameAdd;
     public int CounterFreezeFrames;
@@ -51,7 +50,6 @@ public class EHGameInstance : MonoBehaviour
     #endregion game instance events
 
     #region game config members
-    public float[] AttackScalingList => globalGameData.ComboScaling;
     [SerializeField] private FGlobalGameData globalGameData;
     public FGlobalGameData GlobalGameData => globalGameData;
     
@@ -318,22 +316,8 @@ public class EHGameInstance : MonoBehaviour
         {
             AllValidInputDevices.Add(Keyboard.current);
         }
+
         return AllValidInputDevices.ToArray();
-    }
-
-    public float GetScaledDamageAtIndex(int Index)
-    {
-        if (Index >= globalGameData.ComboScaling.Length)
-        {
-            Index = globalGameData.ComboScaling.Length - 1;
-        }
-
-        if (Index < 0)
-        {
-            Index = 0;
-        }
-
-        return globalGameData.ComboScaling[Index];
     }
 
     public EHLocalizedManager GetLocalizedManager() => LocalizedManager;
