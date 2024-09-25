@@ -30,6 +30,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 643079199751019319}
+  - {fileID: 9144226116063089947}
   m_Father: {fileID: 7492203064666815060}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3120838154670974031
@@ -47,6 +48,7 @@ GameObject:
   - component: {fileID: 4434139001455019470}
   - component: {fileID: 7659922612520017454}
   - component: {fileID: 5917204426380499877}
+  - component: {fileID: 6795257847183630989}
   m_Layer: 0
   m_Name: KiaraFireBall
   m_TagString: Untagged
@@ -164,11 +166,13 @@ MonoBehaviour:
     BlockedKnockback: {x: 5, y: 0}
     InAirKnockback: {x: 5, y: 20}
     HitStunFrames: 25
+    TechStunFrames: 0
     ShieldStunFrames: 20
     HitFreezeFrames: 6
     AttackType: 0
     AttackHeight: 0
     HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
 --- !u!114 &5917204426380499877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185,6 +189,71 @@ MonoBehaviour:
   TerminalVelocity: 10
   GravityScale: 1
   UseGravity: 0
+--- !u!114 &6795257847183630989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3120838154670974031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bfd87fbbfeefc40bcea16860407397, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MaxHealth: 100
+--- !u!1 &3543960919272494662
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9144226116063089947}
+  - component: {fileID: 1535121962720478467}
+  m_Layer: 0
+  m_Name: Hurtbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9144226116063089947
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3543960919272494662}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4085452941001309843}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1535121962720478467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3543960919272494662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  HitboxState:
+    HitboxPosition:
+      X: 0
+      Y: 0
+    HitboxSize:
+      X: 1
+      Y: 1.03
+  hitboxType: 1
 --- !u!1 &4581116673053662388
 GameObject:
   m_ObjectHideFlags: 0

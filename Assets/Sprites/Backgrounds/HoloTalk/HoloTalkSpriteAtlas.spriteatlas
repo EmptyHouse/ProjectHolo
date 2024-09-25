@@ -55,6 +55,7 @@ SpriteAtlas:
     - a72c1fd197d47214a935969b8eff151a: 812129643
     - a72c1fd197d47214a935969b8eff151a: -1776381465
     - 93272d12cf6312246bf60d83c6a4e1f0: 1580527585
+    - 93272d12cf6312246bf60d83c6a4e1f0: -347965309
     - 93272d12cf6312246bf60d83c6a4e1f0: 1199977088
     - 93272d12cf6312246bf60d83c6a4e1f0: -610291389
     - 93272d12cf6312246bf60d83c6a4e1f0: -139698809
@@ -91,6 +92,7 @@ SpriteAtlas:
   - {fileID: 812129643, guid: a72c1fd197d47214a935969b8eff151a, type: 3}
   - {fileID: -1776381465, guid: a72c1fd197d47214a935969b8eff151a, type: 3}
   - {fileID: 1580527585, guid: 93272d12cf6312246bf60d83c6a4e1f0, type: 3}
+  - {fileID: -347965309, guid: 93272d12cf6312246bf60d83c6a4e1f0, type: 3}
   - {fileID: 1199977088, guid: 93272d12cf6312246bf60d83c6a4e1f0, type: 3}
   - {fileID: -610291389, guid: 93272d12cf6312246bf60d83c6a4e1f0, type: 3}
   - {fileID: -139698809, guid: 93272d12cf6312246bf60d83c6a4e1f0, type: 3}
@@ -126,6 +128,7 @@ SpriteAtlas:
   - HoloTalkCrewBoomMic-Sheet_1
   - HoloTalkCrewBoomMic-Sheet_0
   - HoloTalkCharactersHair-Sheet_4
+  - HoloTalkCharactersHair-Sheet_5
   - HoloTalkCharactersHair-Sheet_2
   - HoloTalkCharactersHair-Sheet_3
   - HoloTalkCharactersHair-Sheet_0

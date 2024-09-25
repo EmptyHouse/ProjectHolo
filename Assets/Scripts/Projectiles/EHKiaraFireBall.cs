@@ -16,7 +16,7 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
     protected override void Awake()
     {
         base.Awake();
-        CachedAttackComponent.OnAttackEvent += OnFireBallHitPlayer;
+        CachedAttackComponent.OnAttackEvent += OnFireballWasHit;
     }
 
     public void Tick()
@@ -41,9 +41,21 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
     public override void OnSpawned()
     {
         base.OnSpawned();
+        DamageComponent.OnHealthUpdatedEvent += OnHealthUpdatedEvent;
         Hitbox.gameObject.SetActive(true);
         FramesRemaining = 0;
         CurrentHits = 0;
+    }
+
+    private void OnHealthUpdatedEvent(FHitData Arg0)
+    {
+        OnFireballWasHit();
+    }
+
+    public override void OnDespawned()
+    {
+        base.OnDespawned();
+        DamageComponent.OnHealthUpdatedEvent -= OnHealthUpdatedEvent;
     }
 
     public void OnDespawnFireball()
@@ -52,7 +64,7 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
         EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);;
     }
 
-    private void OnFireBallHitPlayer()
+    private void OnFireballWasHit()
     {
         ++CurrentHits;
         if (CurrentHits >= MaxHits)
@@ -76,5 +88,13 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
     {
         ActorStateMachine.SetTrigger(Anim_DestroyFireBall);
         ActorPhysics.Velocity = FVector2.Zero;
+    }
+
+    private void OnHitboxEntered(EHHitbox OurHitbox, EHHitbox OtherHitbox)
+    {
+        if (OtherHitbox.HitboxType == EHHitbox.EHitboxType.Hitbox)
+        {
+            OnFireballWasHit();
+        }
     }
 }

@@ -5,6 +5,10 @@
         {
             "PropertyName" : "Destroy",
             "PropertyType" : 3
+        },
+        {
+            "PropertyName" : "IsDead",
+            "PropertyType" : 0
         }
     ],
     "States" : 
