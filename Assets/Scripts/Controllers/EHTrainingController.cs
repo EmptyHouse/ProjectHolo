@@ -119,10 +119,6 @@ namespace EmptyHouseGames.Training
             if (TrainingGameState.BlockType == EOpponentBlock.BlockAll || (TrainingGameState.BlockType == EOpponentBlock.BlockFirst && BlockFirstTimer <= 0) ||
                 TrainingGameState.BlockType == EOpponentBlock.BlockAfterFirst && BlockAfterHitTimer > 0)
             {
-                if (HitData.AttackHeight == EAttackHeight.Overhead)
-                {
-                    Debug.LogWarning("I am here");
-                }
                 FVector2 OpponentLocation = OpponentController.PossessedCharacter.r_Position;
                 bool IsOpponentOnLeft = (PossessedCharacter.r_Position.X - OpponentLocation.X) > 0f;
                 ButtonInput = CurrentInput;
