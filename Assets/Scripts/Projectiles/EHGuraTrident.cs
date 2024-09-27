@@ -1,10 +1,6 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
-using UnityEngine.Serialization;
-using Random = System.Random;
 
 [Serializable]
 public struct FTridentSpeedData
@@ -129,6 +125,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         SetSpeedFromFramesHeld();
         IsLaunched = true;
         SpriteComponent.transform.localPosition = FVector2.Zero;
+        AudioActorComponent.PlayAudioClipById("trirelease");
     }
 
     private void OnCharacterHitEvent(FHitData HitData)

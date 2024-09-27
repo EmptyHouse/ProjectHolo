@@ -45,6 +45,7 @@ namespace EmptyHouseGames.Training
         public EOpponentAwakeType OpponentAwakeType { get; private set; }
         
         public override int TicksRemaining => UInt16.MaxValue;
+        private EHTrainingController CachedTrainingController;
 
         public override void InitializeGameState()
         {
@@ -118,8 +119,17 @@ namespace EmptyHouseGames.Training
             UpdateBlockingType(Settings.GetTrainingBotBlockType());
             UpdateBotAwakeType(Settings.GetBotAwakeType());
         }
-        
-        
+
+        public override void AddPlayerController(EHBaseController PlayerController)
+        {
+            base.AddPlayerController(PlayerController);
+            if (PlayerController is EHTrainingController TrainingController)
+            {
+                CachedTrainingController = TrainingController;
+            }
+        }
+
+        public EHTrainingController GetTrainingController() => CachedTrainingController;
     }
 }
 

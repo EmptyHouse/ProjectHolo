@@ -116,6 +116,24 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TrainingRecord"",
+                    ""type"": ""Button"",
+                    ""id"": ""7bb62082-9218-400f-a2da-284e16db4dab"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""TrainingPlayback"",
+                    ""type"": ""Button"",
+                    ""id"": ""d4564eb2-b4da-46a9-a757-7fbc41b8e3f4"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -393,6 +411,28 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
                     ""action"": ""Burst"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""048b4c61-7472-4770-918f-14f23be4610f"",
+                    ""path"": ""<Gamepad>/leftStickPress"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TrainingRecord"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4654214c-7de7-415e-85ae-a42cdb88237f"",
+                    ""path"": ""<Gamepad>/rightStickPress"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TrainingPlayback"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -434,6 +474,8 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
         m_Player_Grab = m_Player.FindAction("Grab", throwIfNotFound: true);
         m_Player_Burst = m_Player.FindAction("Burst", throwIfNotFound: true);
         m_Player_TrainingReset = m_Player.FindAction("TrainingReset", throwIfNotFound: true);
+        m_Player_TrainingRecord = m_Player.FindAction("TrainingRecord", throwIfNotFound: true);
+        m_Player_TrainingPlayback = m_Player.FindAction("TrainingPlayback", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -505,6 +547,8 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Grab;
     private readonly InputAction m_Player_Burst;
     private readonly InputAction m_Player_TrainingReset;
+    private readonly InputAction m_Player_TrainingRecord;
+    private readonly InputAction m_Player_TrainingPlayback;
     public struct PlayerActions
     {
         private @HoloGameInput m_Wrapper;
@@ -519,6 +563,8 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
         public InputAction @Grab => m_Wrapper.m_Player_Grab;
         public InputAction @Burst => m_Wrapper.m_Player_Burst;
         public InputAction @TrainingReset => m_Wrapper.m_Player_TrainingReset;
+        public InputAction @TrainingRecord => m_Wrapper.m_Player_TrainingRecord;
+        public InputAction @TrainingPlayback => m_Wrapper.m_Player_TrainingPlayback;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -558,6 +604,12 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
             @TrainingReset.started += instance.OnTrainingReset;
             @TrainingReset.performed += instance.OnTrainingReset;
             @TrainingReset.canceled += instance.OnTrainingReset;
+            @TrainingRecord.started += instance.OnTrainingRecord;
+            @TrainingRecord.performed += instance.OnTrainingRecord;
+            @TrainingRecord.canceled += instance.OnTrainingRecord;
+            @TrainingPlayback.started += instance.OnTrainingPlayback;
+            @TrainingPlayback.performed += instance.OnTrainingPlayback;
+            @TrainingPlayback.canceled += instance.OnTrainingPlayback;
         }
 
         private void UnregisterCallbacks(IPlayerActions instance)
@@ -592,6 +644,12 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
             @TrainingReset.started -= instance.OnTrainingReset;
             @TrainingReset.performed -= instance.OnTrainingReset;
             @TrainingReset.canceled -= instance.OnTrainingReset;
+            @TrainingRecord.started -= instance.OnTrainingRecord;
+            @TrainingRecord.performed -= instance.OnTrainingRecord;
+            @TrainingRecord.canceled -= instance.OnTrainingRecord;
+            @TrainingPlayback.started -= instance.OnTrainingPlayback;
+            @TrainingPlayback.performed -= instance.OnTrainingPlayback;
+            @TrainingPlayback.canceled -= instance.OnTrainingPlayback;
         }
 
         public void RemoveCallbacks(IPlayerActions instance)
@@ -639,5 +697,7 @@ public partial class @HoloGameInput: IInputActionCollection2, IDisposable
         void OnGrab(InputAction.CallbackContext context);
         void OnBurst(InputAction.CallbackContext context);
         void OnTrainingReset(InputAction.CallbackContext context);
+        void OnTrainingRecord(InputAction.CallbackContext context);
+        void OnTrainingPlayback(InputAction.CallbackContext context);
     }
 }

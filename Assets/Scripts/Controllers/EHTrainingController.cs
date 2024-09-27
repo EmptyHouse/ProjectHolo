@@ -1,13 +1,22 @@
 using System;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 namespace EmptyHouseGames.Training
 {
+    public enum ERecordingState
+    {
+        None,
+        Recording,
+        Playback
+    }
+    
     // We may have to include something to swap between different types of controllers for our training mode in the future...
     public class EHTrainingController : EHBaseController
     {
+        
         private const int BlockFirstTimeToWait = 20;
         private int BlockFirstTimer = 0;
         private EButtonInput ButtonInput;
@@ -16,6 +25,7 @@ namespace EmptyHouseGames.Training
         private ushort LastHitFrame;// Frame of when the player was hit last
         private int BlockAfterHitTimer;
         private int SuperTimer;
+        
         
         protected void Start()
         {
@@ -45,6 +55,8 @@ namespace EmptyHouseGames.Training
         //
         public override void TickInput()
         {
+            if (RecordingState != ERecordingState.None) return;
+            
             if (SuperTimer > 0)
             {
                 SuperTimer--;
@@ -62,10 +74,21 @@ namespace EmptyHouseGames.Training
             AssignButtonInputAtFrame(CurrentFrame + DelayFrames, ActionToPerform);
         }
 
+        private int Temp_WaitTimeForFireball;
+
         public override void Tick()
         {
             base.Tick();
-            
+            if (RecordingState == ERecordingState.Playback)
+            {
+                int FrameIndex = GetRecordingIndex();
+                if (FrameIndex >= RecordingData.RecordingLength)
+                {
+                    EndPlayback();
+                }
+                AssignTrueButtonInputAtFrame(CurrentFrame, RecordingData.ControllerInputs[FrameIndex]);
+                return;
+            }
             if (BlockFirstTimer > 0) BlockFirstTimer--;
             if (BlockAfterHitTimer > 0) BlockAfterHitTimer--;
         }
@@ -102,6 +125,8 @@ namespace EmptyHouseGames.Training
 
         public void OnCharacterWasHit(FHitData HitData)
         {
+            if (RecordingState != ERecordingState.None) return;
+            
             if (BurstFrame < EHGameInstance.Instance.GameState.CurrentFrame)
             {
                 BurstFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToWaitForBurst;
@@ -151,6 +176,8 @@ namespace EmptyHouseGames.Training
 
         private void OnHitstunEffectRemoved(EEffectType EffectType)
         {
+            if (RecordingState != ERecordingState.None) return;
+            
             if (EffectType != EEffectType.HitStun) return;
             
             EButtonInput ReactionInput = EButtonInput.None;
@@ -233,5 +260,80 @@ namespace EmptyHouseGames.Training
                     return;
             }
         }
+        
+        #region controller recording
+
+        private const int MaxRecordingLength = 600;
+        public UnityAction<ERecordingState> OnRecordingStateUpdated;
+        public ERecordingState RecordingState { get; private set; }
+        private FRecordingData RecordingData;
+        
+        struct FRecordingData
+        {
+            public int RecordingLength;
+            public EButtonInput[] ControllerInputs;
+        }
+        private int RecordingStartFrame;
+
+        public void UpdateRecordedInput(EButtonInput ButtonInput)
+        {
+            int FrameIndex = GetRecordingIndex();
+            if (FrameIndex >= MaxRecordingLength)
+            {
+                EndRecording();
+                return;
+            }
+            AssignTrueButtonInputAtFrame(CurrentFrame, ButtonInput);
+            RecordingData.ControllerInputs[FrameIndex] = ButtonInput;
+        }
+        
+        public void BeginRecording()
+        {
+            if (RecordingState != ERecordingState.None) return;
+            SetRecordingState(ERecordingState.Recording);
+            RecordingData = new FRecordingData()
+            {
+                RecordingLength = 0,
+                ControllerInputs = new EButtonInput[MaxRecordingLength]
+            };
+            RecordingStartFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+        }
+
+        public void EndRecording()
+        {
+            if (RecordingState != ERecordingState.Recording) return;
+            int FrameLength = GetRecordingIndex();
+            RecordingData.RecordingLength = FrameLength;
+            SetRecordingState(ERecordingState.None);
+        }
+
+        public void BeginPlayback()
+        {
+            if (RecordingState != ERecordingState.None) return;
+            SetRecordingState(ERecordingState.Playback);
+            RecordingStartFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+            
+        }
+
+        public int GetRecordingIndex() => CurrentFrame - RecordingStartFrame;
+        public int GetMaxRecordingTime() => MaxRecordingLength;
+        public int GetPlaybackLength() => RecordingData.RecordingLength;
+
+        public void EndPlayback()
+        {
+            if (RecordingState != ERecordingState.Playback) return;
+            SetRecordingState(ERecordingState.None);
+        }
+
+        private void SetRecordingState(ERecordingState NewState)
+        {
+            if (RecordingState == NewState)
+            {
+                return;
+            }
+            RecordingState = NewState;
+            OnRecordingStateUpdated?.Invoke(NewState);
+        }
+        #endregion
     }
 }

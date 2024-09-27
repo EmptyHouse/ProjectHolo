@@ -8,7 +8,7 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
     private readonly int Anim_DestroyFireBall = Animator.StringToHash("Destroy");
     [SerializeField] private int MaxHits;
     [SerializeField] private int DelayBetweenHits;
-    [SerializeField] private EHHitbox Hitbox;
+    [SerializeField] private EHHitbox[] Hitboxes;
     private int CurrentHits;
     private int FramesRemaining;
     private FVector2 CachedVelocity;
@@ -32,7 +32,7 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
             FramesRemaining--;
             if (FramesRemaining <= 0)
             {
-                Hitbox.gameObject.SetActive(true);
+                SetHitboxesActive(true);
                 ActorPhysics.Velocity = CachedVelocity;
             }
         }
@@ -42,9 +42,10 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
     {
         base.OnSpawned();
         DamageComponent.OnHealthUpdatedEvent += OnHealthUpdatedEvent;
-        Hitbox.gameObject.SetActive(true);
+        SetHitboxesActive(true);
         FramesRemaining = 0;
         CurrentHits = 0;
+        AudioActorComponent.PlayAudioClipById("burn");
     }
 
     private void OnHealthUpdatedEvent(FHitData Arg0)
@@ -73,7 +74,7 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
             return;
         }
 
-        Hitbox.gameObject.SetActive(false);
+        SetHitboxesActive(false);
         ActorPhysics.Velocity = FVector2.Zero;
         FramesRemaining = DelayBetweenHits;
     }
@@ -88,6 +89,7 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
     {
         ActorStateMachine.SetTrigger(Anim_DestroyFireBall);
         ActorPhysics.Velocity = FVector2.Zero;
+        SetHitboxesActive(false);
     }
 
     private void OnHitboxEntered(EHHitbox OurHitbox, EHHitbox OtherHitbox)
@@ -95,6 +97,14 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
         if (OtherHitbox.HitboxType == EHHitbox.EHitboxType.Hitbox)
         {
             OnFireballWasHit();
+        }
+    }
+
+    private void SetHitboxesActive(bool Active)
+    {
+        foreach (EHHitbox Hitbox in Hitboxes)
+        {
+            Hitbox.gameObject.SetActive(Active);
         }
     }
 }

@@ -1519,6 +1519,16 @@
             "Transitions" : 
             [
                 {
+                    "StateName" : "Kiara_SAtkSpecial",
+                    "HasExitTime" : true,
+                    "Conditions" : 
+                    [
+                        {
+                            "PropertyName" : "SpecialPress"
+                        }
+                    ]
+                },
+                {
                     "StateName" : "Kiara_Default",
                     "HasExitTime" : true
                 }

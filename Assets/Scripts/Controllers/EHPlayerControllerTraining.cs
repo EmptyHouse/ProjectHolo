@@ -7,23 +7,54 @@ namespace EmptyHouseGames.Training
     public class EHPlayerControllerTraining : EHPlayerController
     {
         private const string TrainingResetName = "TrainingReset";
+        private const string TrainingRecordStartEnd = "TrainingRecord";
+        private const string TrainingPlayback = "TrainingPlayback";
+
+        protected override void Start()
+        {
+            base.Start();
+            if (EHGameInstance.Instance.GameState is EHTrainingGameState TrainingGameState)
+            {
+                OpponentTrainingController = TrainingGameState.GetTrainingController();
+                if (OpponentTrainingController)
+                {
+                    OpponentTrainingController.OnRecordingStateUpdated += OnRecordingStateUpdated;
+                }
+            }
+        }
+
+        
+
 
         protected override void InitializePlayerInputs()
         {
             base.InitializePlayerInputs();
             InputAction TrainingResetAction = InGamePlayerInput.FindAction(TrainingResetName);
-            TrainingResetAction.started += OnTrainingButtonPressed;
+            InputAction TrainingRecordAction = InGamePlayerInput.FindAction(TrainingRecordStartEnd);
+            InputAction TrainingPlaybackAction = InGamePlayerInput.FindAction(TrainingPlayback);
+            
+            TrainingResetAction.started += OnTrainingResetPressed;
+            TrainingRecordAction.started += OnTrainingRecordPressed;
+            TrainingPlaybackAction.started += OnTrainingPlaybackPressed;
         }
 
         protected override void UninitializePlayerInputs()
         {
             base.UninitializePlayerInputs();
             InputAction TrainingResetAction = InGamePlayerInput.FindAction(TrainingResetName);
-            TrainingResetAction.started -= OnTrainingButtonPressed;
+            InputAction TrainingRecordAction = InGamePlayerInput.FindAction(TrainingRecordStartEnd);
+            InputAction TrainingPlaybackAction = InGamePlayerInput.FindAction(TrainingPlayback);
+            
+            TrainingResetAction.started -= OnTrainingResetPressed;
+            TrainingRecordAction.started -= OnTrainingRecordPressed;
+            TrainingPlaybackAction.started -= OnTrainingPlaybackPressed;
         }
 
-        private void OnTrainingButtonPressed(CallbackContext context)
+        private void OnTrainingResetPressed(CallbackContext context)
         {
+            if ((OpponentTrainingController && OpponentTrainingController.RecordingState != ERecordingState.None) || 
+                EHGameInstance.Instance.GameState.CurrentMatchState != EHGameState.EMatchState.InMatch) return;
+
             if (EHGameInstance.Instance.GameMode == null || !(EHGameInstance.Instance.GameMode is EHTrainingGameMode))
             {
                 Debug.LogWarning("Invalid GameMode Used for this functionality");
@@ -43,6 +74,62 @@ namespace EmptyHouseGames.Training
             
             TrainingGameMode.ResetGameForRound(true);
         }
+        
+        #region training recording
+        private EHTrainingController OpponentTrainingController;
+        public override void TickInput()
+        {
+            if (IsRecording)
+            {
+                OpponentTrainingController.UpdateRecordedInput(CachedButtonInput);
+                AssignTrueButtonInputAtFrame(CurrentFrame, EButtonInput.None);
+                return;
+            }
+            base.TickInput();
+        }
+
+        private bool IsRecording;
+        private void OnTrainingRecordPressed(CallbackContext Context)
+        {
+            if (OpponentTrainingController)
+            {
+                if (OpponentTrainingController.RecordingState == ERecordingState.None)
+                    OpponentTrainingController.BeginRecording();
+                else if (OpponentTrainingController.RecordingState == ERecordingState.Recording)
+                    OpponentTrainingController.EndRecording();
+            }
+        }
+
+        private void OnTrainingPlaybackPressed(CallbackContext Context)
+        {
+            if (EHGameInstance.Instance.GameState.CurrentMatchState != EHGameState.EMatchState.InMatch) return;
+            if (OpponentTrainingController)
+            {
+                if (OpponentTrainingController.RecordingState == ERecordingState.None) 
+                    OpponentTrainingController.BeginPlayback();
+                else if (OpponentTrainingController.RecordingState == ERecordingState.Playback)
+                    OpponentTrainingController.EndPlayback();
+            }
+        }
+        
+        private void OnRecordingStateUpdated(ERecordingState NewRecordingState)
+        {
+            if (IsRecording && NewRecordingState == ERecordingState.None) OnTrainingRecordEnded();
+            if (!IsRecording && NewRecordingState == ERecordingState.Recording) OnTrainingRecordStarted();
+        }
+
+        private void OnTrainingRecordStarted()
+        {
+            if (EHGameInstance.Instance.GameState.CurrentMatchState != EHGameState.EMatchState.InMatch) return;
+            AssignTrueButtonInputAtFrame(CurrentFrame, EButtonInput.None);
+            IsRecording = true;
+        }
+
+        private void OnTrainingRecordEnded()
+        {
+            IsRecording = false;
+        }
+        #endregion
     }
 }
 

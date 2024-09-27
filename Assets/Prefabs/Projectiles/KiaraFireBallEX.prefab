@@ -100,6 +100,8 @@ GameObject:
   - component: {fileID: 8245685159181761779}
   - component: {fileID: 5310649842904226729}
   - component: {fileID: 8917102807284829612}
+  - component: {fileID: 5236064890523497713}
+  - component: {fileID: 2493374089590710159}
   m_Layer: 0
   m_Name: KiaraFireBallEX
   m_TagString: Untagged
@@ -143,7 +145,9 @@ MonoBehaviour:
   SpawnWithinWorldBounds: 0
   MaxHits: 3
   DelayBetweenHits: 8
-  Hitbox: {fileID: 3169242326348635260}
+  Hitboxes:
+  - {fileID: 3169242326348635260}
+  - {fileID: 4822177703906615051}
 --- !u!114 &3135206065400134335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,7 +226,7 @@ MonoBehaviour:
     HitFreezeFrames: 8
     AttackType: 0
     AttackHeight: 0
-    HitAudioOverride: {fileID: 0}
+    HitAudioOverride: {fileID: 11400000, guid: 6d8abe2a286ff20488d585e54cdb25a9, type: 2}
     CameraShakeOverride: {fileID: 0}
 --- !u!114 &5310649842904226729
 MonoBehaviour:
@@ -253,6 +257,116 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MaxHealth: 0
+--- !u!82 &5236064890523497713
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2693940597782403095}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -6334164376489000424, guid: 9ffe8a0a82640294e868d9c098a3cd1f, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &2493374089590710159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2693940597782403095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9f6f185da8dc0f44b98e8a715b04590, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SoundFXList:
+  - {fileID: 11400000, guid: f621c6daf757c9148907b05a1068968d, type: 2}
 --- !u!1 &3294293080513033103
 GameObject:
   m_ObjectHideFlags: 0

@@ -33,12 +33,12 @@ public class EHPlayerController : EHBaseController
 
     // Since this is on an event system we will cache the values and update on every tick to the base controller
     private InputAction MoveInputAction;
-    private EButtonInput CachedButtonInput;
+    protected EButtonInput CachedButtonInput;
     private EButtonInput ClearNextFrame;
     private EButtonInput ClearThisFrame;
     
     #region monobehaivour methods
-    protected void Start()
+    protected virtual void Start()
     {
         InitializePlayerInputs();
     }
