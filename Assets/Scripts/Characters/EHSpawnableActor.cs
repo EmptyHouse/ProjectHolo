@@ -9,7 +9,15 @@ public class EHSpawnableActor : EHActor
         public bool IsSpawned = false;
     }
 
-    public bool IsSpawned { get { return CachedSpawnableActorState.IsSpawned; } set { CachedSpawnableActorState.IsSpawned = value; this.gameObject.SetActive(value); } }
+    public bool r_IsSpawned
+    {
+        get => CachedSpawnableActorState.IsSpawned;
+        set
+        {
+            CachedSpawnableActorState.IsSpawned = value; 
+            this.gameObject.SetActive(value);
+        } 
+    }
 
     // There are cases where we want our spawnable actor to be tied to an actor owner.
     // for example if we have bullets and they despawn we still want them to know their previous owner in case we need to rollback
@@ -19,7 +27,7 @@ public class EHSpawnableActor : EHActor
     {
         base.Awake();
         CachedSpawnableActorState = (SpawnableActorState)actorState;
-        CachedSpawnableActorState.IsSpawned = this.gameObject.activeSelf;
+        CachedSpawnableActorState.IsSpawned = gameObject.activeSelf;
     }
     #endregion monobehaviour methods
     #region override methods
@@ -31,12 +39,12 @@ public class EHSpawnableActor : EHActor
     public override void LoadStateHolder(EHStateHolder ReloadedState)
     {
         base.LoadStateHolder(ReloadedState);
-        bool PreviousIsSpawned = IsSpawned;
+        bool PreviousIsSpawned = r_IsSpawned;
         CachedSpawnableActorState = (SpawnableActorState) ReloadedState;
         SetOwner(CachedSpawnableActorState.Owner);
-        if (IsSpawned != PreviousIsSpawned)
+        if (r_IsSpawned != PreviousIsSpawned)
         {
-            if (IsSpawned)
+            if (r_IsSpawned)
             {
                 EHGameInstance.Instance.SpawnPoolManager.RemoveFromSpawnpool(this);
             }
@@ -50,11 +58,16 @@ public class EHSpawnableActor : EHActor
 
     public virtual void OnSpawned()
     {
-        IsSpawned = true;
+        r_IsSpawned = true;
     }
 
     public virtual void OnDespawned()
     {
-        IsSpawned = false;
+        r_IsSpawned = false;
+    }
+
+    public void DespawnMe()
+    {
+        EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
     }
 }

@@ -14,15 +14,13 @@ public class EHCharacterAttackComponent : EHAttackComponent
     // This will be active during the duration of our grab interaction with the opponent
     public bool AnimIsGrabbing;
     protected EHPlayableCharacter CachedCharacter;
-    public UnityAction OnCharacterLandedCounter;
 
     protected override void Awake()
     {
         base.Awake();
         CachedCharacter = (EHPlayableCharacter)AssociatedActor;
     }
-
-
+    
     #region override methods
     protected override bool OnAttack(EHHitbox OurHitbox, EHHitbox OtherHurtbox)
     {
@@ -127,6 +125,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
     #region event functions
     
     #endregion event functions
+    
     private EHPlayableCharacter GetOpponentCharacter()
     {
         return CachedCharacter.CachedOpponent;

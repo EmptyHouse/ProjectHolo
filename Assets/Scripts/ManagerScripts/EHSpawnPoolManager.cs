@@ -35,7 +35,7 @@ public class EHSpawnPoolManager : MonoBehaviour
             return null;
         }
         EHSpawnableActor NewObject = GetNextAvailablePooledObject(Prefab, Owner);
-        NewObject.IsSpawned = true;
+        NewObject.r_IsSpawned = true;
         NewObject.transform.SetParent(null);
         NewObject.r_Position = Position;
         NewObject.OnSpawned();
@@ -49,7 +49,7 @@ public class EHSpawnPoolManager : MonoBehaviour
             Debug.LogWarning("Our spawnable object was null");
             return;
         }
-        InstanceObj.IsSpawned = false;
+        InstanceObj.r_IsSpawned = false;
         InstanceObj.transform.SetParent(transform);
         if (SpawnPoolDictionary.TryGetValue(InstanceObj.name, out EHQueue<EHSpawnableActor> SpawnQueue))
         {
@@ -83,7 +83,7 @@ public class EHSpawnPoolManager : MonoBehaviour
         if (NewObject != null)
         {
             NewObject.transform.position = Vector3.zero;
-            NewObject.IsSpawned = false;
+            NewObject.r_IsSpawned = false;
             NewObject.transform.parent = this.transform;
         }
         else

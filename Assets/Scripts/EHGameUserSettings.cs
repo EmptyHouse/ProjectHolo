@@ -271,7 +271,7 @@ public class EHGameUserSettings : ScriptableObject
         InitializeGameUserSettings();
     }
 
-    private void InitializeGameUserSettings()
+    public void InitializeGameUserSettings()
     {
         SetMasterVolume(CurrentSettings.MasterVolume);
         SetMusicVolume(CurrentSettings.MusicVolume);

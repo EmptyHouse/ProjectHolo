@@ -9,24 +9,15 @@ namespace EmptyHouseGames.ProjectHolo.UI
     public class EHPlayerUI : MonoBehaviour
     {
         [Header("UI References")]
-        [SerializeField]
-        private Image CharacterPortrait;
-        [SerializeField]
-        private EHLocalizedTextComponent CharacterName;
-        [SerializeField] 
-        private TMP_Text CharacterNameTextComponent;
-        [SerializeField]
-        private EHHealthBar HealthBarDisplay;
-        [SerializeField] 
-        private bool IsFlipped;
-        [SerializeField] 
-        private EHRoundIconContainer RoundIconContainer;
-        [SerializeField] 
-        private EHComboCounter ComboCounter;
-        [SerializeField] 
-        private EHGameEventNotice EventNotice;
-        [SerializeField] 
-        private EHPlayerMeter PlayerMeter;
+        [SerializeField] private Image CharacterPortrait;
+        [SerializeField] private EHLocalizedTextComponent CharacterName;
+        [SerializeField] private TMP_Text CharacterNameTextComponent;
+        [SerializeField] private EHHealthBar HealthBarDisplay;
+        [SerializeField] private bool IsFlipped;
+        [SerializeField] private EHRoundIconContainer RoundIconContainer;
+        [SerializeField] private EHComboCounter ComboCounter;
+        [SerializeField] private EHGameEventNotice EventNotice;
+        [SerializeField] private EHPlayerMeter PlayerMeter;
 
         private string CachedCharacterId;
         private RectTransform rectTransform;

@@ -1,4 +1,3 @@
-using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -10,10 +9,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
         public EHPlayerUI[] PlayerUIList;
         public TMP_Text TimerText;
         
-        [SerializeField] 
-        private EHUIOverlay UIOverlay;
-        [SerializeField]
-        private EHCinematicUI CinematicUI;
+        [SerializeField] private EHUIOverlay UIOverlay;
+        [SerializeField] private EHCinematicUI CinematicUI;
 
         public override void InitializeGameHUD(EHMatchConfig gameConfig)
         {
@@ -38,7 +35,6 @@ namespace EmptyHouseGames.ProjectHolo.UI
         {
             base.TickHUD();
             UpdateTimerText();
-        
         }
         #endregion override methods
 

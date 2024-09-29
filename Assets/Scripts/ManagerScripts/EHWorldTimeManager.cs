@@ -24,7 +24,7 @@ public class EHWorldTimeManager : MonoBehaviour, ITickable, ISerializable
     {
         if (!TimedEventNodeList.IsEmpty())
         {
-            if (TimedEventNodeList.Peek().EndFrame > EHGameInstance.Instance.GameState.TotalTicksForMatch)
+            if (TimedEventNodeList.Peek().EndFrame > EHGameState.TotalTicksForMatch)
             {
                 return;
             }
@@ -34,12 +34,6 @@ public class EHWorldTimeManager : MonoBehaviour, ITickable, ISerializable
                 Node.OnTimerEndEvent.Invoke();
             }
         }
-    }
-
-    private bool UpdateNode()
-    {
-
-        return false;
     }
 
     public MonoBehaviour BaseBehaviour { get { return this; } }

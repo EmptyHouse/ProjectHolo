@@ -25,6 +25,9 @@
         },
         {
             "StateName" : "HitFX_ParryFX"
+        },
+        {
+            "StateName" : "HitFX_GuraSplashFX"
         }
     ]
 }

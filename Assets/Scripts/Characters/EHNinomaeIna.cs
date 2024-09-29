@@ -5,24 +5,50 @@ using UnityEngine;
 
 public class EHNinomaeIna : EHPlayableCharacter
 {
+    private class InaStateHolder : PlayableCharacterState
+    {
+        public EHInaPortal[] Portals;
+        public EHTako[] Takos;
+        public int CurrentTakoIndex;
+        public int CurrentPortalIndex;
+    }
+    
     [SerializeField] private int MaxPortals = 2;
     [SerializeField] private int MaxTakos = 2;
     [SerializeField] private EHInaTentacleEffect LightTentacleEffect;
     [SerializeField] private EHInaTentacleEffect MedTentacleEffect;
     [SerializeField] private EHInaTentacleEffect EXTentacleEffect;
-    
-    public EHInaPortal[] Portals;
-    public EHTako[] Takos;
-    private int CurrentTakoIndex = 0;
-    private int CurrentPortalIndex = 0;
-    [SerializeField]
-    private EHEffect SuperAttackEffect;
+    [SerializeField] private EHEffect SuperAttackEffect;
+    private InaStateHolder inaStateHolder;
+
+    private EHInaPortal[] Portals;
+
+    private EHTako[] Takos;
+
+    private int r_CurrentTakoIndex
+    {
+        get => inaStateHolder.CurrentTakoIndex;
+        set => inaStateHolder.CurrentTakoIndex = value;
+    }
+
+    private int r_CurrentPortalIndex
+    {
+        get => inaStateHolder.CurrentPortalIndex;
+        set => inaStateHolder.CurrentPortalIndex = value;
+    }
 
     protected override void Awake()
     {
         base.Awake();
+        inaStateHolder = actorState as InaStateHolder;
+        
         Portals = new EHInaPortal[MaxPortals];
         Takos = new EHTako[MaxTakos];
+    }
+
+    protected override SceneComponentState InitializeActorStateHolder()
+    {
+        return new InaStateHolder();
     }
 
     public void OnInaStartSpecialAttack()
@@ -33,13 +59,13 @@ public class EHNinomaeIna : EHPlayableCharacter
 
     public void AddTako(EHTako Tako)
     {
-        if (Takos[CurrentTakoIndex] != null)
+        if (Takos[r_CurrentTakoIndex] != null)
         {
-            RemoveTako(Takos[CurrentTakoIndex]);
+            RemoveTako(Takos[r_CurrentTakoIndex]);
         }
 
-        Takos[CurrentTakoIndex++] = Tako;
-        CurrentTakoIndex %= Takos.Length;
+        Takos[r_CurrentTakoIndex++] = Tako;
+        r_CurrentTakoIndex %= Takos.Length;
     }
 
     public void RemoveTako(EHTako Tako)
@@ -49,7 +75,7 @@ public class EHNinomaeIna : EHPlayableCharacter
         {
             if (Takos[i] == Tako)
             {
-                CurrentTakoIndex = i;
+                r_CurrentTakoIndex = i;
                 Takos[i].SetReadyToAttack();
                 Takos[i] = null;
                 return;
@@ -59,13 +85,13 @@ public class EHNinomaeIna : EHPlayableCharacter
 
     public void AddPortal(EHInaPortal Portal)
     {
-        if (Portals[CurrentPortalIndex] != null)
+        if (Portals[r_CurrentPortalIndex] != null)
         {
-            RemovePortal(Portals[CurrentPortalIndex]);
+            RemovePortal(Portals[r_CurrentPortalIndex]);
         }
 
-        Portals[CurrentPortalIndex++] = Portal;
-        CurrentPortalIndex %= Portals.Length;
+        Portals[r_CurrentPortalIndex++] = Portal;
+        r_CurrentPortalIndex %= Portals.Length;
     }
 
     public void RemovePortal(EHInaPortal Portal)
@@ -75,7 +101,7 @@ public class EHNinomaeIna : EHPlayableCharacter
         {
             if (Portals[i] == Portal)
             {
-                CurrentPortalIndex = i;
+                r_CurrentPortalIndex = i;
                 Portals[i].BeginDestroyPortal();
                 Portals[i] = null;
                 return;
@@ -90,7 +116,7 @@ public class EHNinomaeIna : EHPlayableCharacter
             Portals[i]?.BeginExplodePortal();
             Portals[i] = null;
         }
-        CurrentPortalIndex = 0;
+        r_CurrentPortalIndex = 0;
     }
 
     public void OnBeginInaSuper()
@@ -128,5 +154,21 @@ public class EHNinomaeIna : EHPlayableCharacter
     {
         EHEffect TentacleAttack = Instantiate(EXTentacleEffect);
         EffectManagerComponent.ApplyEffect(TentacleAttack);
+    }
+
+    public override EHStateHolder SaveStateHolder()
+    {
+        inaStateHolder.Portals = new EHInaPortal[MaxPortals];
+        inaStateHolder.Takos = new EHTako[MaxTakos];
+        for (int i = 0; i < Portals.Length; ++i)
+        {
+            inaStateHolder.Portals[i] = Portals[i];
+        }
+
+        for (int i = 0; i < Takos.Length; ++i)
+        {
+            inaStateHolder.Takos[i] = Takos[i];
+        }
+        return base.SaveStateHolder();
     }
 }

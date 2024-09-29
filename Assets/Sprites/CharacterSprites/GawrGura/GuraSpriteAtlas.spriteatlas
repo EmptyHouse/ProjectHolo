@@ -54,6 +54,10 @@ SpriteAtlas:
     - c42b69509833dd9409eb3e3684f016dd: -567037712
     - c42b69509833dd9409eb3e3684f016dd: -487183702
     - c42b69509833dd9409eb3e3684f016dd: -2097408037
+    - fd1af3b03a8aac9418c628b6fe86a58f: 1637965914
+    - fd1af3b03a8aac9418c628b6fe86a58f: 1461149090
+    - fd1af3b03a8aac9418c628b6fe86a58f: -1741341139
+    - fd1af3b03a8aac9418c628b6fe86a58f: -437920561
     - cec1ebc02513fc541a96aba7cc3a7f67: 21300000
     - 1ca9d611057c6734ea0dbb378aa20332: -1726640199
     - 1ca9d611057c6734ea0dbb378aa20332: 1849393218
@@ -311,6 +315,10 @@ SpriteAtlas:
   - {fileID: -567037712, guid: c42b69509833dd9409eb3e3684f016dd, type: 3}
   - {fileID: -487183702, guid: c42b69509833dd9409eb3e3684f016dd, type: 3}
   - {fileID: -2097408037, guid: c42b69509833dd9409eb3e3684f016dd, type: 3}
+  - {fileID: 1637965914, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
+  - {fileID: 1461149090, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
+  - {fileID: -1741341139, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
+  - {fileID: -437920561, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
   - {fileID: 21300000, guid: cec1ebc02513fc541a96aba7cc3a7f67, type: 3}
   - {fileID: -1726640199, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
   - {fileID: 1849393218, guid: 1ca9d611057c6734ea0dbb378aa20332, type: 3}
@@ -567,6 +575,10 @@ SpriteAtlas:
   - GuraBackDash-Sheet_3
   - GuraBackDash-Sheet_0
   - GuraBackDash-Sheet_1
+  - GuraTridentEffect-Sheet_0
+  - GuraTridentEffect-Sheet_1
+  - GuraTridentEffect-Sheet_2
+  - GuraTridentEffect-Sheet_3
   - gurapalette_shion
   - GuraAttackHeavyS-Sheet_8
   - GuraAttackHeavyS-Sheet_7

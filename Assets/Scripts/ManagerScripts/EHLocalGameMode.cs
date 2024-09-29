@@ -5,6 +5,7 @@ using UnityEngine;
 
 using EmptyHouseGames.ProjectHolo.Core;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -14,6 +15,7 @@ public class EHLocalGameMode : EHBaseGameMode
     #region debug 
     [SerializeField]
     protected EHMatchConfig DebugGameConfig = new EHMatchConfig();
+
     #endregion debug
 
     #region member variables
@@ -53,14 +55,6 @@ public class EHLocalGameMode : EHBaseGameMode
     private List<ITickable> PendingTickableActorList = new List<ITickable>();
     private List<ITickable> PendingRemoveTickableActorList = new List<ITickable>();
     #endregion game managers
-    
-    // private void Update()
-    // {
-    //     if (Keyboard.current.bKey.wasPressedThisFrame)
-    //     {
-    //         GameState.GetPlayerControllerByIndex(0).DebugPrintInputs();
-    //     }
-    // }
 
     #region monobehaviour methods
 
@@ -298,35 +292,21 @@ public class EHLocalGameMode : EHBaseGameMode
     }
 
     #region override methods
+
     public override T InstantiateObject<T>(T Actor, FVector2 Position)
     {
-        T NewActor =  base.InstantiateObject(Actor, Position);
+        T NewActor = base.InstantiateObject(Actor, Position);
         foreach (ITickable TickComponent in NewActor.GetComponentsInChildren<ITickable>())
         {
             PendingTickableActorList.Add(TickComponent);
         }
 
-        // Debug... remove when done
-        // foreach (ISerializable Serializable in NewActor.GetComponentsInChildren<ISerializable>())
-        // {
-        //     Debug_GameSerializationManager.AddSerializable(Serializable);
-        // }
-        return NewActor;
-    }
-
-    public override void DestroyActor(MonoBehaviour Actor)
-    {
-        base.DestroyActor(Actor);
-        foreach (ITickable TickComponent in Actor.GetComponentsInChildren<ITickable>())
+        foreach (ISerializable Serializable in NewActor.GetComponentsInChildren<ISerializable>())
         {
-            PendingRemoveTickableActorList.Add(TickComponent);
+            Debug_GameSerializationManager.AddSerializable(Serializable);
         }
 
-        // Debug... remove when done
-        // foreach (ISerializable Serializable in Actor.GetComponentsInChildren<ISerializable>())
-        // {
-        //     Debug_GameSerializationManager.RemoveSerializable(Serializable);
-        // }
+        return NewActor;
     }
 
     public List<EHActor> GetAllSpawnedActors()
@@ -351,8 +331,23 @@ public class EHLocalGameMode : EHBaseGameMode
     }
 
     #region debug methods
+
+    private void Update()
+    {
+        if (Keyboard.current.qKey.wasPressedThisFrame)
+        {
+            SaveGameState();
+        }
+
+        if (Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            ReloadGameState();
+        }
+    }
+
     // REMOVE THIS LATER. SHOULD ONLY BE IN NETWORKED GAME MODE
     private EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager Debug_GameSerializationManager = new EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager();
+    
     private void SaveGameState()
     {
         Debug_GameSerializationManager.SaveGameState();

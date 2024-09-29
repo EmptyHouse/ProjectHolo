@@ -26,7 +26,7 @@ public class AnimProperty
     public EPropertyType PropertyType;
 }
 
-public class AnimPropertyValue
+public struct AnimPropertyValue
 {
     // public string DebugPropertyName;
     public EPropertyType PropertyType;
@@ -48,24 +48,56 @@ public class FBufferedInput
     public int BufferedFrames;
 }
 
+public struct FPropertySerializeData
+{
+    public int PropertyId;
+    public AnimPropertyValue Value;
+}
+
 public class EHStateMachineStateHolder : EHStateHolder
 {
     public int CurrentStateId;
     public int CurrentStateClipIndex;
     public int CurrentClipFrame;
     public int CurrentClipIndex;
-    public Dictionary<int, AnimPropertyValue> PropertyValues;
+    public FPropertySerializeData[] SerializedProperties;
 }
+
 
 public class EHStateMachine : EHActorComponent, ITickable, ISerializable
 {
+    #region replicated values
+
+    private int r_CurrentStateId
+    {
+        get => stateMachineStateHolder.CurrentStateId;
+        set => stateMachineStateHolder.CurrentStateId = value;
+    }
+
+    private int r_CurrentStateClipIndex
+    {
+        get => stateMachineStateHolder.CurrentStateClipIndex;
+        set => stateMachineStateHolder.CurrentStateClipIndex = value;
+    }
+
+    private int r_CurrentClipFrame
+    {
+        get => stateMachineStateHolder.CurrentClipFrame;
+        set => stateMachineStateHolder.CurrentClipFrame = value;
+    }
+
+    private int r_CurrentClipIndex
+    {
+        get => stateMachineStateHolder.CurrentClipIndex;
+        set => stateMachineStateHolder.CurrentClipIndex = value;
+    }
+    #endregion
+    
     private EHStateMachineStateHolder stateMachineStateHolder;
     public UnityAction<int, int> OnIntValueChangedDel;
     public UnityAction<int> OnStateChangedDel;
-    [SerializeField] 
-    private TextAsset StateMachineJson;
-    [SerializeField]
-    private List<EHState> AllValidStates;
+    [SerializeField] private TextAsset StateMachineJson;
+    [SerializeField] private List<EHState> AllValidStates;
     private Animator Anim;
     private SpriteRenderer ActorSprite;
     private EHState CurrentClip;
@@ -422,7 +454,9 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
             Debug.LogWarning("Could not find Property Id: " + PropertyId);
             return;
         }
-        PropertyValues[PropertyId].FloatValue = Value;
+        AnimPropertyValue Property = PropertyValues[PropertyId];
+        Property.FloatValue = Value;
+        PropertyValues[PropertyId] = Property;
     }
 
     public float GetFloat(int PropertyId)
@@ -437,7 +471,10 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
             Debug.LogWarning("Could not find Property ID: " + PropertyId);
             return;
         }
-        PropertyValues[PropertyId].IntValue = Value;
+
+        AnimPropertyValue Property = PropertyValues[PropertyId];
+        Property.IntValue = Value;
+        PropertyValues[PropertyId] = Property;
         OnIntValueChangedDel?.Invoke(PropertyId, Value);
     }
 
@@ -496,7 +533,10 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
             Debug.LogWarning("Could not find Property ID: " + PropertyId);
             return;
         }
-        PropertyValues[PropertyId].BoolValue = Value;
+
+        AnimPropertyValue PropertyValue = PropertyValues[PropertyId];
+        PropertyValue.BoolValue = Value;
+        PropertyValues[PropertyId] = PropertyValue;
     }
 
     public bool GetBool(int PropertyId)
@@ -512,20 +552,18 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
 
     public EHStateHolder SaveStateHolder()
     {
-        CurrentClip.GetStateReloadData(out stateMachineStateHolder.CurrentStateClipIndex, out stateMachineStateHolder.CurrentClipFrame, out stateMachineStateHolder.CurrentClipIndex );
-        stateMachineStateHolder.CurrentStateId = CurrentClip.StateId;
-        stateMachineStateHolder.PropertyValues = new Dictionary<int, AnimPropertyValue>();
+        CurrentClip.GetStateReloadData(out stateMachineStateHolder.CurrentStateClipIndex, 
+            out stateMachineStateHolder.CurrentClipFrame, out stateMachineStateHolder.CurrentClipIndex );
+        stateMachineStateHolder.SerializedProperties = new FPropertySerializeData[PropertyValues.Count];
+        r_CurrentStateId = CurrentClip.StateId;
+        int PropertyIndex = 0;
         foreach (var PropertyValue in PropertyValues)
         {
-            AnimPropertyValue OriginalProp = PropertyValue.Value;
-            AnimPropertyValue Prop = new AnimPropertyValue()
+            stateMachineStateHolder.SerializedProperties[PropertyIndex++] = new FPropertySerializeData()
             {
-                PropertyType = OriginalProp.PropertyType,
-                BoolValue = OriginalProp.BoolValue,
-                FloatValue = OriginalProp.FloatValue,
-                IntValue = OriginalProp.IntValue
+                PropertyId = PropertyValue.Key,
+                Value = PropertyValue.Value,
             };
-            stateMachineStateHolder.PropertyValues.Add(PropertyValue.Key, Prop);
         }
         return stateMachineStateHolder;
     }
@@ -533,10 +571,12 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
         stateMachineStateHolder = (EHStateMachineStateHolder) ReloadState;
-        CurrentClip = GetStateById(stateMachineStateHolder.CurrentStateId);
-        CurrentClip.LoadStateReloadData(stateMachineStateHolder.CurrentStateClipIndex,
-            stateMachineStateHolder.CurrentClipFrame, stateMachineStateHolder.CurrentClipIndex);
-        PropertyValues = stateMachineStateHolder.PropertyValues;
+        CurrentClip = GetStateById(r_CurrentStateId);
+        CurrentClip.LoadStateReloadData(r_CurrentStateClipIndex, r_CurrentClipFrame, r_CurrentClipIndex);
+        foreach (FPropertySerializeData SerializedProperty in stateMachineStateHolder.SerializedProperties)
+        {
+            PropertyValues[SerializedProperty.PropertyId] = SerializedProperty.Value;
+        }
     }
 }
 

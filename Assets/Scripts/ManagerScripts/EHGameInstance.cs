@@ -91,8 +91,7 @@ public class EHGameInstance : MonoBehaviour
 
     [Header("Global Assets")] 
     public EHHitFX VisualFX;
-    [SerializeField]
-    private EHGameUserSettings GameUserSettings;
+    [SerializeField] private EHGameUserSettings GameUserSettings;
     #endregion scene loading members
 
     #region monobehaviour methods
@@ -109,6 +108,7 @@ public class EHGameInstance : MonoBehaviour
         instance = this;
         LocalizedManager = GetComponent<EHLocalizedManager>();
         LocalizedManager.LoadLanguage(ELocalizedLanguage.EN);
+        GameUserSettings.LoadGameSettings();
         InitializeFromWorldSettings(ref WorldSettings);
         InitializeManagers();
         DontDestroyOnLoad(this.gameObject);
@@ -120,10 +120,11 @@ public class EHGameInstance : MonoBehaviour
         if (MobileControllerOverlay)
             Instantiate(MobileControllerOverlay);
     }
+    
 
     private void Start()
     {
-        GameUserSettings.LoadGameSettings();
+        GameUserSettings.InitializeGameUserSettings();
     }
 
     private void OnDestroy()
@@ -291,17 +292,6 @@ public class EHGameInstance : MonoBehaviour
         T NewActor = InstantiateObject(Actor, Position);
         NewActor.SetOwner(Owner);
         return NewActor;
-    }
-
-    public static void DestroyActor(MonoBehaviour Actor)
-    {
-        if (Instance.GameMode != null)
-        {
-            Instance.GameMode.DestroyActor(Actor);
-            return;
-        }
-
-        Destroy(Actor.gameObject);
     }
 
     public static InputDevice[] GetAllValidDevices()

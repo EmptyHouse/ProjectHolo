@@ -5,16 +5,32 @@ using UnityEngine.Rendering;
 
 public class EHGawrGura : EHPlayableCharacter
 {
+    private class GuraStateHolder : PlayableCharacterState
+    {
+        public int TridentChargeFrames;
+    }
     public EHGuraTrident GuraTrident { get; set; }
     [SerializeField] private EHTridentHoldEffect GuraTridentHoldEffect;
     [SerializeField] private float MaxDodgeRollSpeed = 10;
     [SerializeField] private EHSuperAttackEffect GreatSakamataStrikeEffect;
-    public int TridentChargeStartFrame { get; private set; }
+    private GuraStateHolder guraStateHolder;
+
+    public int TridentChargeStartFrame
+    {
+        get => guraStateHolder.TridentChargeFrames;
+        private set => guraStateHolder.TridentChargeFrames = value;
+    }
 
     protected override void Awake()
     {
         base.Awake();
         SpriteComponent.shadowCastingMode = ShadowCastingMode.On;
+        guraStateHolder = actorState as GuraStateHolder;
+    }
+
+    protected override SceneComponentState InitializeActorStateHolder()
+    {
+        return new GuraStateHolder();
     }
 
     public void OnBeginTridentCharge()

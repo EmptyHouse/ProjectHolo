@@ -47,7 +47,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         private set => gameStateHolder.CurrentFrame = value; 
     }
     
-    public ushort TotalTicksForMatch { get; private set; } = TotalSecondsInMatch * TicksPerSecond;
+    public const ushort TotalTicksForMatch = TotalSecondsInMatch * TicksPerSecond;
     public int TotalRoundsToWin { get; private set; } = 2;
     public int CurrentMatchRound { get; private set; }
     public EMatchState CurrentMatchState 

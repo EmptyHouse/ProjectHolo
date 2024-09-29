@@ -14,6 +14,7 @@ public enum EHitFXType
     PushBlock,
     SuperEffect,
     Dash,
+    GuraSplash,
 }
 
 public class EHHitFX : EHSpawnableActor
@@ -43,6 +44,12 @@ public class EHHitFX : EHSpawnableActor
         }
     }
 
+    public override void OnSpawned()
+    {
+        base.OnSpawned();
+        transform.rotation = Quaternion.identity;
+    }
+
     public void StartHitFX(EHitFXType HitFXType, bool ShouldFlip = false)
     {
         this.HitFXType = HitFXType;
@@ -69,7 +76,7 @@ public class EHHitFX : EHSpawnableActor
     // Called by the animator and will tell us to destroy our effect. This will have to be replaced by a spawnpool that will play nicely with rollback
     public void OnFXAnimationComplete()
     {
-        EHGameInstance.DestroyActor(this);
+        DespawnMe();
     }
 
     [System.Serializable]

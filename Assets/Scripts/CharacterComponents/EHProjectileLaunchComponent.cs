@@ -10,13 +10,6 @@ public class EHProjectileLaunchComponent : EHActorComponent
     [Tooltip("All valid projectiles that the character launch"), SerializeField]
     private EHBaseProjectile[] ValidProjectilePrefabs = new EHBaseProjectile[1];
 
-
-    #region monobehaviour methods
-    protected override void Awake()
-    {
-        base.Awake();
-    }
-    #endregion monobehaivour methods
     public void OnLaunchProjectile(int ProjectileIndex = 0)
     {
         if (ProjectileIndex < 0 || ProjectileIndex >= ValidProjectilePrefabs.Length)
@@ -43,12 +36,5 @@ public class EHProjectileLaunchComponent : EHActorComponent
                 projectile.OnLaunchProjectile(LaunchDirection);
             }
         }
-    }
-
-
-    // Set up all projectiles to be spawnpooled
-    private void InitializeProjectiles()
-    {
-
     }
 }

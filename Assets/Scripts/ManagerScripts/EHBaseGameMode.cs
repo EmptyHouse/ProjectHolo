@@ -40,11 +40,6 @@ namespace EmptyHouseGames.ProjectHolo.Core
             return Instantiate(Actor, new Vector3(Position.X, Position.Y, Actor.transform.position.z), Quaternion.identity);
         }
 
-        public virtual void DestroyActor(MonoBehaviour Actor)
-        {
-            Destroy(Actor.gameObject);
-        }
-
         public virtual void OnBackgroundWorldReady()
         {
             

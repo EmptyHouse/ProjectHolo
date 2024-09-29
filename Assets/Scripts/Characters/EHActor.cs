@@ -12,7 +12,9 @@ public class EHActor : EHSceneComponent
         public float ActorTimeScale = 1;
         public EHActor Owner;
     }
+    
     protected ActorState actorState;
+    
     public float r_ActorTimeScale 
     { 
         get => actorState.ActorTimeScale;

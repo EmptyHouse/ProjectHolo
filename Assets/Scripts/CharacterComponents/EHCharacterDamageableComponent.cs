@@ -17,30 +17,18 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         Knockdown,
     }
 
-    public class EHCharacterDamageableState : EHDamageableState
-    {
-        public int RegenHealth;//The health that can be regenerated over time. 
-        public int HitstunEndFrame = -1;
-        public int ShieldStunFrames = -1;
-        public EHitStunType HitStunType = EHitStunType.None;
-    }
-
     // Mark this value true if we can block
     [HideInInspector] public bool AnimCanBlock = false;
     [HideInInspector] public bool AnimOverheadInvulnerable = false;
     
-    protected EHCharacterDamageableState CharacterDamageState;
     protected EHPlayableCharacter CachedCharacter;
 
-    // Make sure these are added to save state if this workstata
-    private bool HitFromLeft = false;
     private EHCharacterInputComponent InputComponent;
 
     protected override void Awake()
     {
         base.Awake();
         InputComponent = GetComponent<EHCharacterInputComponent>();
-        CharacterDamageState = (EHCharacterDamageableState)damageState;
         CachedCharacter = (EHPlayableCharacter) AssociatedActor;
         if (CachedCharacter != null)
         {
@@ -68,7 +56,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         EHActor SourceOwner = AttackSource.GetActorOwner();
         
         // Apply hitstun
-        HitFromLeft = SourceOwner.r_Position.X - GetActorPosition().X < 0;
+        bool HitFromLeft = SourceOwner.r_Position.X - GetActorPosition().X < 0;
         bool WasBlocking = false;
         if (AnimCanBlock)
         {
@@ -212,11 +200,6 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         
         OnCharacterWasHit?.Invoke(HitData);
         return WasBlocking;
-    }
-
-    protected override EHDamageableState InitializeDamageableState()
-    {
-        return new EHCharacterDamageableState();
     }
     #endregion override functions
 

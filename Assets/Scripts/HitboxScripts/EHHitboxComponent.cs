@@ -3,8 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class EHHitboxComponent : EHActorComponent
+public class EHHitboxComponent : EHActorComponent, ISerializable
 {
+    private class HitboxComponentStateHolder : EHStateHolder
+    {
+        public EHHitboxComponent[] AttackedHitboxComponents;
+    }
+
+    private HitboxComponentStateHolder hitboxComponentStateHolder;
+    
     [SerializeField, Tooltip("Mark this true, if you do not want hitboxes to interact with friendly owners")]
     private bool IgnoreFriendlyOwner;
     // Intersection events
@@ -29,6 +36,7 @@ public class EHHitboxComponent : EHActorComponent
         }
         AttackComponent = GetComponent<EHAttackComponent>();
         DamageableComponent = GetComponent<EHDamageableComponent>();
+        hitboxComponentStateHolder = new HitboxComponentStateHolder();
     }
 
     private void OnEnable()
@@ -135,4 +143,30 @@ public class EHHitboxComponent : EHActorComponent
             }
         }
     }
+    
+    #region serializable methods
+
+    public EHStateHolder SaveStateHolder()
+    {
+        EHHitboxComponent[] AttackComponentList = new EHHitboxComponent[AttackedHitboxComponents.Count];
+        int i = 0;
+        foreach (EHHitboxComponent AttackComponent in AttackedHitboxComponents)
+        {
+            AttackComponentList[i++] = AttackComponent;
+        }
+
+        hitboxComponentStateHolder.AttackedHitboxComponents = AttackComponentList;
+        return hitboxComponentStateHolder;
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        hitboxComponentStateHolder = ReloadState as HitboxComponentStateHolder;
+        AttackedHitboxComponents.Clear();
+        foreach (EHHitboxComponent HitboxComponent in hitboxComponentStateHolder.AttackedHitboxComponents)
+        {
+            AttackedHitboxComponents.Add(HitboxComponent);
+        }
+    }
+    #endregion
 }

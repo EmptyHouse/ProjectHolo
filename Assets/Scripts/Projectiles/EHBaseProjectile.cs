@@ -9,19 +9,15 @@ using UnityEngine.Serialization;
 public class EHBaseProjectile : EHSpawnableActor
 {
     private readonly int Anim_HitConfirm = Animator.StringToHash("HitConfirm");
-   
 
-    public float LaunchSpeed = 5f;
     protected EHPhysics2D CachedPhysics;
     protected EHAttackComponent CachedAttackComponent;
-    [SerializeField]
-    private bool SetDirectionOfOwner = false;
-    [SerializeField] 
-    protected float DespawnBounds = 1;
-    [SerializeField]
-    protected bool TriggerOnHitConfirm;
-    [SerializeField] 
-    protected bool SpawnWithinWorldBounds;
+    
+    [SerializeField] protected float LaunchSpeed = 5f;
+    [SerializeField] private bool SetDirectionOfOwner = false;
+    [SerializeField] protected float DespawnBounds = 1;
+    [SerializeField] protected bool TriggerOnHitConfirm;
+    [SerializeField] protected bool SpawnWithinWorldBounds;
 
     #region monobehaviour methods
     protected override void Awake()
@@ -93,7 +89,7 @@ public class EHBaseProjectile : EHSpawnableActor
 
     protected virtual void OnRoundReset()
     {
-        if (!IsSpawned) return;
+        if (!r_IsSpawned) return;
         
         OnBeginDespawnProjectile();
     }

@@ -20,6 +20,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             public FVector2Int PlayerInput;
             public FVector2Int RawPlayerInput;
             public bool IsInAir;
+            public float MaxCustomSpeed;
         }
         #endregion classes
 
@@ -47,19 +48,14 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
         #endregion const values
         
-        [HideInInspector]
         // Indicates the desired horizontal speed of our character
-        public float AnimHorizontalSpeed = 0;
-        [HideInInspector]
+        [HideInInspector] public float AnimHorizontalSpeed = 0;
         // Indicates the desired Vertical speed of our character
-        public float AnimVerticalSpeed = 0;
-        [HideInInspector]
-        public EMovementState AnimMovementState;
+        [HideInInspector] public float AnimVerticalSpeed = 0;
+        [HideInInspector] public EMovementState AnimMovementState;
         // Indicates whether we are in a state that allows us to change directions
-        [HideInInspector]
-        public bool AnimCanChangeDirections;
-        [HideInInspector]
-        public bool AnimIgnoreMovementUpdate;
+        [HideInInspector] public bool AnimCanChangeDirections;
+        [HideInInspector] public bool AnimIgnoreMovementUpdate;
 
         [SerializeField]
         private EHMovementStateHolder MovementStateHolder = new EHMovementStateHolder();
@@ -117,7 +113,11 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         private EHPhysics2D CachedPhysics;
         public bool r_IsInAir { get => MovementStateHolder.IsInAir; private set => MovementStateHolder.IsInAir = value; }
 
-        private float MaxCustomSpeed;
+        private float r_MaxCustomSpeed
+        {
+            get => MovementStateHolder.MaxCustomSpeed;
+            set => MovementStateHolder.MaxCustomSpeed = value;
+        }
 
         #region monobehaviour methods
         private void Start()
@@ -361,14 +361,14 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
                 EMovementState.DashBack => MaxBackDashSpeed,
                 EMovementState.AirDashForward => MaxAirDashSpeed,
                 EMovementState.AirDashBack => MaxBackAirDashSpeed,
-                EMovementState.Custom => MaxCustomSpeed,
+                EMovementState.Custom => r_MaxCustomSpeed,
                 _ => MaxWalkSpeed
             };
         }
 
         public void SetMaxCustomSpeed(float MaxCustomSpeed)
         {
-            this.MaxCustomSpeed = MaxCustomSpeed;
+            this.r_MaxCustomSpeed = MaxCustomSpeed;
         }
 
         public void OnSetVelocityImmediate()

@@ -33,7 +33,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     }
 
     private readonly int Anim_MeterCount = Animator.StringToHash("EXBars");
-    private class PlayableCharacterState : ActorState
+    protected class PlayableCharacterState : ActorState
     {
         public FCharacterStatData[] CharacterStats;
         public bool IsAttacking;

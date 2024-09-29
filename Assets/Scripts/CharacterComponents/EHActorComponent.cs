@@ -13,6 +13,7 @@ public abstract class EHActorComponent : MonoBehaviour
     protected EHActor AssociatedActor;
     public float ActorDeltaTime => AssociatedActor.ActorDeltaTime;
     public float ActorTimeScale => AssociatedActor.r_ActorTimeScale;
+    
 
     #region monobehaviour methods
     protected virtual void Awake()

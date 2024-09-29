@@ -1,9 +1,15 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class EHChargeCharacterInputComponent : EHCharacterInputComponent
+public class EHChargeCharacterInputComponent : EHCharacterInputComponent, ISerializable
 {
+    private class ChargeInputStateHolder : CharacterInputStateHolder
+    {
+        public int HorizontalChargeLastHoldFrame = 0;
+        public int HorizontalChargeLastReleaseFrame = 0;
+        public int VerticalChargeLastHoldFrame = 0;
+        public int VerticalChargeLastReleaseFrame = 0;
+    }
+    
     private static readonly int Anim_ChargeHorizontal = Animator.StringToHash("ChargeH");
     private static readonly int Anim_ChargeVertical = Animator.StringToHash("ChargeV");
     private static readonly int Anim_HCF = Animator.StringToHash("HCF");
@@ -26,10 +32,48 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
     [SerializeField] private int RequiredChargeFrames = 60;
     [SerializeField] private int ChargeInputBuffer = 8;
 
-    private int HorizontalChargeLastHoldFrame = 0;
-    private int HorizontalChargeLastReleaseFrame = 0;
-    private int VerticalChargeLastHoldFrame = 0;
-    private int VerticalChargeLastReleaseFrame = 0;
+    private ChargeInputStateHolder chargeStateHolder;
+    #region replicated values
+
+    private int r_HorizontalChargeLastHoldFrame
+    {
+        get => chargeStateHolder.HorizontalChargeLastHoldFrame;
+        set => chargeStateHolder.HorizontalChargeLastHoldFrame = value;
+    }
+
+    private int r_HorizontalChargeLastReleaseFrame
+    {
+        get => chargeStateHolder.HorizontalChargeLastReleaseFrame;
+        set => chargeStateHolder.HorizontalChargeLastReleaseFrame = value;
+    }
+
+    private int r_VerticalChargeLastHoldFrame
+    {
+        get => chargeStateHolder.VerticalChargeLastHoldFrame;
+        set => chargeStateHolder.VerticalChargeLastHoldFrame = value;
+    }
+
+    private int r_VerticalChargeLastReleaseFrame
+    {
+        get => chargeStateHolder.VerticalChargeLastReleaseFrame;
+        set => chargeStateHolder.VerticalChargeLastReleaseFrame = value;
+    }
+    #endregion
+    
+    #region monobehaviour methods
+
+    protected override void Awake()
+    {
+        base.Awake();
+        chargeStateHolder = characterInputStateHolder as ChargeInputStateHolder;
+    }
+
+    protected override CharacterInputStateHolder InitializeInputStateHolder()
+    {
+        return new ChargeInputStateHolder();
+    }
+
+    #endregion
 
     public override void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
     {
@@ -41,11 +85,11 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
         int DirectionId = (int) Direction;
         if (DirectionId <= 2)
         {
-            VerticalChargeLastHoldFrame = VerticalChargeLastReleaseFrame < VerticalChargeLastHoldFrame ? VerticalChargeLastHoldFrame : CurrentFrame;
+            r_VerticalChargeLastHoldFrame = r_VerticalChargeLastReleaseFrame < r_VerticalChargeLastHoldFrame ? r_VerticalChargeLastHoldFrame : CurrentFrame;
         }
         else if (DirectionId >= 6)
         {
-            if (ValidateChargeInput(VerticalChargeLastHoldFrame, VerticalChargeLastReleaseFrame, CurrentFrame))
+            if (ValidateChargeInput(r_VerticalChargeLastHoldFrame, r_VerticalChargeLastReleaseFrame, CurrentFrame))
             {
                 CachedAnimator.SetTrigger(Anim_ChargeVertical, BufferedInputFrames);
             }
@@ -53,13 +97,13 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
 
         if (DirectionId % 3 == 0)
         {
-            HorizontalChargeLastHoldFrame = HorizontalChargeLastReleaseFrame < HorizontalChargeLastHoldFrame
-                ? HorizontalChargeLastHoldFrame : CurrentFrame;
+            r_HorizontalChargeLastHoldFrame = r_HorizontalChargeLastReleaseFrame < r_HorizontalChargeLastHoldFrame
+                ? r_HorizontalChargeLastHoldFrame : CurrentFrame;
 
         }
         else if (DirectionId % 3 == 2)
         {
-            if (ValidateChargeInput(HorizontalChargeLastHoldFrame, HorizontalChargeLastReleaseFrame, CurrentFrame))
+            if (ValidateChargeInput(r_HorizontalChargeLastHoldFrame, r_HorizontalChargeLastReleaseFrame, CurrentFrame))
             {
                 CachedAnimator.SetTrigger(Anim_ChargeHorizontal, BufferedInputFrames);
             }
@@ -76,15 +120,15 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
         int DirectionId = (int) Direction;
         if (DirectionId <= 2)
         {
-            VerticalChargeLastReleaseFrame = VerticalChargeLastHoldFrame < VerticalChargeLastReleaseFrame
-                ? VerticalChargeLastReleaseFrame
+            r_VerticalChargeLastReleaseFrame = r_VerticalChargeLastHoldFrame < r_VerticalChargeLastReleaseFrame
+                ? r_VerticalChargeLastReleaseFrame
                 : CurrentFrame;
         }
 
         if (DirectionId % 3 == 0)
         {
-            HorizontalChargeLastReleaseFrame = HorizontalChargeLastHoldFrame < HorizontalChargeLastReleaseFrame
-                ? HorizontalChargeLastReleaseFrame : CurrentFrame;
+            r_HorizontalChargeLastReleaseFrame = r_HorizontalChargeLastHoldFrame < r_HorizontalChargeLastReleaseFrame
+                ? r_HorizontalChargeLastReleaseFrame : CurrentFrame;
         }
     }
 
@@ -117,9 +161,18 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent
     
     public override void ResetCharacterInput()
     {
-        HorizontalChargeLastHoldFrame = 0;
-        HorizontalChargeLastReleaseFrame = 0;
-        VerticalChargeLastHoldFrame = 0;
-        VerticalChargeLastReleaseFrame = 0;
+        r_HorizontalChargeLastHoldFrame = 0;
+        r_HorizontalChargeLastReleaseFrame = 0;
+        r_VerticalChargeLastHoldFrame = 0;
+        r_VerticalChargeLastReleaseFrame = 0;
     }
+    
+    #region serialize functions
+
+    public override void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        base.LoadStateHolder(ReloadState);
+        chargeStateHolder = ReloadState as ChargeInputStateHolder;
+    }
+    #endregion
 }

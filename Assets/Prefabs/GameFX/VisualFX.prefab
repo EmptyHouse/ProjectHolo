@@ -78,7 +78,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 4, y: 4}
+  m_Size: {x: 6, y: 6}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
@@ -146,6 +146,8 @@ MonoBehaviour:
     ClipHash: -305396846
   - Clip: {fileID: 11400000, guid: b5b863908cb5ab1489545e4f5d82cd51, type: 2}
     ClipHash: -1424936010
+  - Clip: {fileID: 11400000, guid: 99d519825bc83684ba09fab1b25fd23c, type: 2}
+    ClipHash: -1280246578
   FXSprite: {fileID: 1445261196}
 --- !u!114 &5300418927642408526
 MonoBehaviour:
@@ -162,6 +164,7 @@ MonoBehaviour:
   StateMachineJson: {fileID: 4900000, guid: eebbef558b194044bbe0d5b23300e2e9, type: 3}
   AllValidStates:
   - {fileID: 11400000, guid: b5b863908cb5ab1489545e4f5d82cd51, type: 2}
+  - {fileID: 11400000, guid: 99d519825bc83684ba09fab1b25fd23c, type: 2}
   - {fileID: 11400000, guid: 311ac9cdba1d0604db29fcffcab55528, type: 2}
   - {fileID: 11400000, guid: 7d2072e8a9c43f644b53f3d577866d93, type: 2}
   - {fileID: 11400000, guid: 6cb797519323b1d43b46c5a75d4d265f, type: 2}

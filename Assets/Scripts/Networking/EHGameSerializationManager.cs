@@ -62,6 +62,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         public void ReloadSavedGameStateAtFrame(int Frame)
         {
+            
             foreach (FStateHolderFrame SavedFrame in StateHolderFrameList)
             {
                 if (SavedFrame.Frame == Frame)
@@ -81,7 +82,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 }
             }
         }
-
+        
         public void ClearStatesAtFrame(int Frame)
         {
             while (StateHolderFrameList.Count > 0 && Frame >= StateHolderFrameList[0].Frame)
@@ -105,12 +106,13 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 SerializedObjectList.Remove(SerializableObject);
             }
         }
-
+        
         private struct FStateHolderFrame
         {
             public EHStateHolder[] StateHolderList;
             public int Frame;
         }
+        
     }
 }
 
@@ -119,9 +121,10 @@ namespace EmptyHouseGames.ProjectHolo.Network
 /// approach storing object references. References that may not exist and need to be restored or instantiated objects that
 /// may be changed over the course of the game before rollback can take place may effect the outcome of our player rollback
 /// </summary>
-[System.Serializable]
 public class EHStateHolder : ICloneable
 {
+    public int FrameCreated;
+    
     public object Clone()
     {
         return this.MemberwiseClone();

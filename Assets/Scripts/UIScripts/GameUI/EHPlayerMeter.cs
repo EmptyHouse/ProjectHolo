@@ -1,9 +1,14 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EHPlayerMeter : MonoBehaviour
+public class EHPlayerMeter : MonoBehaviour, ISerializable
 {
+    private class PlayerMeterStateHolder : EHStateHolder
+    {
+        public float TotalMeter;
+    }
     [SerializeField]
     private Color[] MeterColors;
     [SerializeField] 
@@ -14,13 +19,21 @@ public class EHPlayerMeter : MonoBehaviour
     private TMP_Text MeterText;
     [SerializeField]
     private int TestMeterProgress;
-    
-    
-    #region monobehaviour methods
-    private void OnValidate()
+
+    #region replicated values
+    private PlayerMeterStateHolder playerMeterStateHolder;
+
+    private float r_TotalMeter
     {
-        if (Application.isPlaying) return;
-        SetMeterProgress(TestMeterProgress);
+        get => playerMeterStateHolder.TotalMeter;
+        set => playerMeterStateHolder.TotalMeter = value;
+    }
+    #endregion
+    #region monobehaviour methods
+
+    private void Awake()
+    {
+        playerMeterStateHolder = new PlayerMeterStateHolder();
     }
     #endregion monobehaviour methods
 
@@ -35,21 +48,24 @@ public class EHPlayerMeter : MonoBehaviour
         int AdjustedMeterLevel = Mathf.Clamp(MeterLevel, 0, MeterColors.Length - 1);
         MeterText.text = MeterLevel.ToString();
         MeterFrontImage.color = MeterColors[AdjustedMeterLevel];
-        //MeterBackImage.color = MeterColors[AdjustedMeterLevel] - new Color(.5f, .5f, .5f, 0);;
     }
 
     private void SetMeterProgress(float TotalMeter)
     {
+        r_TotalMeter = TotalMeter;
         SetMeterLevel(EHPlayerState.MeterToBars(TotalMeter));
         float RemainingMeter = TotalMeter;
-        // if (TotalMeter >= EHPlayerState.MeterIncrements * EHPlayerState.MaxMeterBars)
-        // {
-        //     RemainingMeter = EHPlayerState.MeterIncrements;
-        // }
-        // else
-        // {
-        //     RemainingMeter = TotalMeter % EHPlayerState.MeterIncrements;
-        // }
         MeterFrontImage.fillAmount = RemainingMeter / (EHPlayerState.MaxMeterBars * EHPlayerState.MeterIncrements);
+    }
+
+    public EHStateHolder SaveStateHolder()
+    {
+        return playerMeterStateHolder;
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        playerMeterStateHolder = ReloadState as PlayerMeterStateHolder;
+        SetMeterProgress(playerMeterStateHolder.TotalMeter);
     }
 }

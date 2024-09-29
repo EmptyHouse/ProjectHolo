@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,12 +5,9 @@ namespace EmptyHouseGames.ProjectHolo.UI
 {
     public class EHRoundIcon : MonoBehaviour
     {
-        [SerializeField]
-        private bool CachedPlayerWonRound;
-        [SerializeField]
-        private Sprite WinIcon;
-        [SerializeField]
-        private Sprite LoseIcon;
+        [SerializeField] private bool CachedPlayerWonRound;
+        [SerializeField] private Sprite WinIcon;
+        [SerializeField] private Sprite LoseIcon;
         private Image RoundImage;
 
         #region monobehaviour methods

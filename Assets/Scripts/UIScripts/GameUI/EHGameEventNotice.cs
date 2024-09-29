@@ -6,8 +6,7 @@ public class EHGameEventNotice : MonoBehaviour
     private readonly int Anim_EventNoticeShow = Animator.StringToHash("EventNoticeShow");
     
     private Animator Anim = new();
-    [SerializeField] 
-    private TMP_Text EventNoticeText;
+    [SerializeField] private TMP_Text EventNoticeText;
 
     private void Awake()
     {

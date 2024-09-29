@@ -26,8 +26,16 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
     private EHHealthBarState HealthStateHolder = new EHHealthBarState();
     private EHDamageableComponent CachedCharacterDamageComponent;
 
-    private int CachedHealth { get { return HealthStateHolder.CachedHealth; } set { HealthStateHolder.CachedHealth = value; }  }
-    private int CurrentDisplayedHealth { get { return HealthStateHolder.CurrentDisplayedHealth; } set { HealthStateHolder.CurrentDisplayedHealth = value; } }
+    private int r_CachedHealth 
+    {
+        get => HealthStateHolder.CachedHealth;
+        set => HealthStateHolder.CachedHealth = value;
+    }
+    private int CurrentDisplayedHealth 
+    {
+        get => HealthStateHolder.CurrentDisplayedHealth;
+        set => HealthStateHolder.CurrentDisplayedHealth = value;
+    }
 
 
     public void InitializeHealthBar(EHPlayableCharacter Character)
@@ -45,7 +53,7 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
         }
         CachedCharacterDamageComponent = CharacterDamageableComponent;
         CharacterDamageableComponent.OnHealthUpdatedEvent += OnCharacterHealthUpdated;
-        TopSliderBar.SetMaxValue(CharacterDamageableComponent.MaxHealth);
+        TopSliderBar.SetMaxValue(CharacterDamageableComponent.GetMaxHealth());
         TopSliderBar.SetValue(CharacterDamageableComponent.Health);
 
         EHPlayerState AssociatedPlayerState = Character.CharacterController.PlayerState;

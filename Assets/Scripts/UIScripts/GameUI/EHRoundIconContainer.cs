@@ -1,15 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo.UI;
 using UnityEngine;
 
 public class EHRoundIconContainer : MonoBehaviour
 {
-    [SerializeField]
-    private int TotalRounds = 1;
-    
-    [SerializeField]
-    private EHRoundIcon[] RoundIconList;
+    [SerializeField] private int TotalRounds = 1;
+    [SerializeField] private EHRoundIcon[] RoundIconList;
     
     #region monobehaviour methods
 

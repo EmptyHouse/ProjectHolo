@@ -8,8 +8,13 @@ using UnityEngine.Events;
 
 [RequireComponent(typeof(EHPlayableCharacter))]
 [RequireComponent(typeof(EHStateMachine))]
-public class EHCharacterInputComponent : EHCharacterComponent
+public class EHCharacterInputComponent : EHCharacterComponent, ISerializable
 {
+    protected class CharacterInputStateHolder : EHStateHolder
+    {
+        public UnityAction<EHBaseController.EButtonInput, bool> OnButtonInputPressed;
+    }
+    
     private const EHBaseController.EButtonInput ValidateDirectionalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
     public const int BufferedInputFrames = 12;
     private const int GrabBufferInputFrames = 3;
@@ -103,11 +108,19 @@ public class EHCharacterInputComponent : EHCharacterComponent
     protected EHStateMachine CachedAnimator;
     protected InputTree DirectionalInputTree;
 
+    protected CharacterInputStateHolder characterInputStateHolder;
+
     #region monobehaviour methods
     protected override void Awake()
     {
         base.Awake();
         GenerateDirectionalInputTree();
+        characterInputStateHolder = InitializeInputStateHolder();
+    }
+
+    protected virtual CharacterInputStateHolder InitializeInputStateHolder()
+    {
+        return new CharacterInputStateHolder();
     }
 
     public void Start()
@@ -358,6 +371,18 @@ public class EHCharacterInputComponent : EHCharacterComponent
         return CachedController.GetButtonInputAtFrame(GameState.CurrentFrame);
     }
     
+    public EHStateHolder SaveStateHolder()
+    {
+        characterInputStateHolder.OnButtonInputPressed = OnButtonInputPressed;
+        return characterInputStateHolder;
+    }
+
+    public virtual void LoadStateHolder(EHStateHolder ReloadState)
+    { 
+        characterInputStateHolder = ReloadState as CharacterInputStateHolder;
+        OnButtonInputPressed = characterInputStateHolder.OnButtonInputPressed;
+    }
+    
     // NOTE: Refactor Input
     protected class InputTree
     {
@@ -401,6 +426,8 @@ public class EHCharacterInputComponent : EHCharacterComponent
             }
             return DirectionCommandId;
         }
+
+       
 
         private class InputNode
         {
