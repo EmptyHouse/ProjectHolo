@@ -1,8 +1,5 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
-using EmptyHouseGames.ProjectHolo.Core;
 using UnityEngine;
 
 public class EHActor : EHSceneComponent
@@ -35,6 +32,7 @@ public class EHActor : EHSceneComponent
     public SpriteRenderer SpriteComponent { get; private set; }
     public EHAudioActorComponent AudioActorComponent { get; private set; }
     public EHDamageableComponent DamageComponent { get; private set; }
+    public int FrameCreated { get; private set; }
 
 
 
@@ -55,6 +53,8 @@ public class EHActor : EHSceneComponent
         r_Position = transform.position;
         r_Scale = transform.localScale;
         r_ZRotation = transform.eulerAngles.z;
+
+        FrameCreated = EHGameInstance.Instance.GameState.CurrentFrame;
     }
 
     #endregion monobehaviour methods
@@ -118,15 +118,6 @@ public class EHActor : EHSceneComponent
         return EHGameInstance.Instance.SpawnPoolManager.SpawnObject<T>(Actor, Position, this);
     }
     #endregion tickable overrides
-
-    public EHWorldTimeManager GetWorldTimeManager()
-    {
-        if (EHGameInstance.Instance.GameMode)
-        {
-            
-        }
-        return null;
-    }
 
     public virtual float GetActorAttackDirection()
     {

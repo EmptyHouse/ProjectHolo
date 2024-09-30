@@ -61,6 +61,9 @@ public class EHStateMachineStateHolder : EHStateHolder
     public int CurrentClipFrame;
     public int CurrentClipIndex;
     public FPropertySerializeData[] SerializedProperties;
+
+    public UnityAction<int, int> OnIntValueChangedDel;
+    public UnityAction<int> OnStateChangedDel;
 }
 
 
@@ -565,14 +568,20 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
                 Value = PropertyValue.Value,
             };
         }
+
+        stateMachineStateHolder.OnStateChangedDel = OnStateChangedDel;
+        stateMachineStateHolder.OnIntValueChangedDel = OnIntValueChangedDel;
         return stateMachineStateHolder;
     }
 
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
         stateMachineStateHolder = (EHStateMachineStateHolder) ReloadState;
+        CurrentClip.ResetStateForReload();
         CurrentClip = GetStateById(r_CurrentStateId);
         CurrentClip.LoadStateReloadData(r_CurrentStateClipIndex, r_CurrentClipFrame, r_CurrentClipIndex);
+        OnStateChangedDel = stateMachineStateHolder.OnStateChangedDel;
+        OnIntValueChangedDel = stateMachineStateHolder.OnIntValueChangedDel;
         foreach (FPropertySerializeData SerializedProperty in stateMachineStateHolder.SerializedProperties)
         {
             PropertyValues[SerializedProperty.PropertyId] = SerializedProperty.Value;

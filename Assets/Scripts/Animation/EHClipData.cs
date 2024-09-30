@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
+
 [System.Serializable]
 public class EHClipData
 {
@@ -12,7 +14,24 @@ public class EHClipData
         OnEnter,
     }
     
-    [SerializeField] public AnimationClip[] Clips;
+    [Serializable]
+    struct FAnimationEvent
+    {
+        public int EventFrame;
+        public UnityEvent AnimationEvent;
+    }
+
+    [Serializable]
+    struct FAnimClipData
+    {
+        public AnimationClip Clip;
+        public FAnimationEvent[] AnimactionEvents;
+    }
+
+    
+    
+    [SerializeField] private AnimationClip[] Clips;
+    [SerializeField] private UnityEvent AnimationEvent;
     [SerializeField] private string PropertyOffset;
     [SerializeField] private EClipAlternatingType AlternatingClipType;
     private int[] ClipHashIds;

@@ -6,7 +6,7 @@ using EmptyHouseGames.ProjectHolo.Core;
 
 
 /// <summary>
-/// Base class of a an object that exists in the scene. This default object does not have any kind of display. Good objects such as cameras, that exist in the world, but do not
+/// Base class of an object that exists in the scene. This default object does not have any kind of display. Good objects such as cameras, that exist in the world, but do not
 /// have a visual component to them.
 /// For Objects that exist in the world with a visual component, you may want to use BaseActor instead
 /// </summary>

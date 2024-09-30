@@ -364,9 +364,17 @@ public class EHState : ScriptableObject
 
     public void LoadStateReloadData(int CurrentStateClipIndex, int CurrentClipFrame, int CurrentClipIndex)
     {
+        
         CurrentIndex = CurrentStateClipIndex;
         ClipDataList[CurrentIndex].CurrentTime = CurrentClipFrame;
         ClipDataList[CurrentIndex].CurrentClipIndex = CurrentClipIndex;
+    }
+
+    public void ResetStateForReload()
+    {
+        ClipDataList[CurrentIndex].CurrentTime = 0;
+        ClipDataList[CurrentIndex].CurrentClipIndex = 0;
+        CurrentIndex = -1;
     }
 
     #region debug

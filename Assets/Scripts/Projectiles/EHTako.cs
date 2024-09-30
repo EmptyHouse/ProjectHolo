@@ -11,19 +11,20 @@ public class EHTako : EHBaseProjectile, ITickable
 {
     private readonly int Anim_IsDead = Animator.StringToHash("IsDead");
     private readonly int Anim_Attack = Animator.StringToHash("Attack");
-    [SerializeField]
-    private FVector2 DeadLaunchVector = FVector2.One;
-    private EHBoxCollider2D BoxCollider;
-    private UnityAction<FHitData> OnHitAction;
-    [SerializeField] private GameObject[] ReactivateObjects;
-    [SerializeField] private GameObject[] DeactivateObjects;
-    private EHPlayableCharacter CachedOpponent;
+    [SerializeField] private FVector2 DeadLaunchVector = FVector2.One;
     [SerializeField] private float AttackRange = 1.5f;
     [SerializeField] private FHitData AttackHitData;
     [SerializeField] private FHitData DefaultHitData;
+    private EHBoxCollider2D BoxCollider;
+    [SerializeField] private GameObject[] ReactivateObjects;
+    [SerializeField] private GameObject[] DeactivateObjects;
+    private EHPlayableCharacter CachedOpponent;
+    
     private bool ReadyToAttack;
     private EHMovementComponentBase MovementComponent;
     private EHNinomaeIna OwningIna;
+    
+    private UnityAction<FHitData> OnHitAction;
 
     protected override void Awake()
     {

@@ -197,13 +197,13 @@ public class EHGameInstance : MonoBehaviour
         SpawnPoolManager = null;
         PhysicsManager = new EHPhysicsManager();
         HitboxManager = new EHHitboxManager();
-        if (WorldSettings.GameMode)
-        {
-            GameMode = InstantiateObject(WorldSettings.GameMode, FVector2.Zero);
-        }
         if (WorldSettings.GameState != null)
         {
             GameState = InstantiateObject(WorldSettings.GameState, FVector2.Zero);
+        }
+        if (WorldSettings.GameMode)
+        {
+            GameMode = InstantiateObject(WorldSettings.GameMode, FVector2.Zero);
         }
         if (WorldSettings.GameHUD)
         {

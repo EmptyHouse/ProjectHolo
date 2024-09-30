@@ -5,7 +5,6 @@ using UnityEngine;
 
 using EmptyHouseGames.ProjectHolo.Core;
 using EmptyHouseGames.ProjectHolo;
-using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -48,12 +47,17 @@ public class EHLocalGameMode : EHBaseGameMode
     #endregion member variables
 
     #region game managers
+
+    private struct FTickableWrapper
+    {
+        public int FrameAdded;
+        public ITickable Tickable;
+    }
     public EHFollowCamera MainGameCamera { get; private set; }
-    public EHSpawnPoolManager SpawnPool { get; private set; }
     // A list of all our tickable actors in the game
-    private List<ITickable> TickableActorList = new List<ITickable>();
+    private List<FTickableWrapper> TickableActorList = new List<FTickableWrapper>();
     private List<ITickable> PendingTickableActorList = new List<ITickable>();
-    private List<ITickable> PendingRemoveTickableActorList = new List<ITickable>();
+    private List<EHActor> ActiveActors = new List<EHActor>();
     #endregion game managers
 
     #region monobehaviour methods
@@ -68,6 +72,7 @@ public class EHLocalGameMode : EHBaseGameMode
 
     protected override void FixedUpdate()
     {
+        EHDebugUI.Instance.PrintMessage($"Tickable Actor List: {TickableActorList.Count}");
         base.FixedUpdate();
         switch (GameState.CurrentMatchState)
         {
@@ -166,13 +171,11 @@ public class EHLocalGameMode : EHBaseGameMode
 
     public virtual void UpdateGameFrame()
     {
-        AddPendingTickableComponents();
-        RemovePendingTickableComponents();
-        foreach (ITickable Tickable in TickableActorList)
+        foreach (FTickableWrapper Tickable in TickableActorList)
         {
-            if (Tickable.BaseBehaviour.isActiveAndEnabled)
+            if (Tickable.Tickable.BaseBehaviour.isActiveAndEnabled)
             {
-                Tickable.Tick();
+                Tickable.Tickable.Tick();
             }
         }
         
@@ -181,6 +184,7 @@ public class EHLocalGameMode : EHBaseGameMode
         EHGameInstance.Instance.GameState.TickGameState();
         MainGameCamera.TickCamera();
         EHGameInstance.Instance.GameHUD.TickHUD();
+        AddPendingTickableComponents();
     }
 
     protected void UpdateControllerInputs_Internal()
@@ -199,21 +203,14 @@ public class EHLocalGameMode : EHBaseGameMode
         }
         foreach (ITickable Tickable in PendingTickableActorList)
         {
-            TickableActorList.Add(Tickable);
+            TickableActorList.Add(new FTickableWrapper()
+            {
+                FrameAdded = GameState.CurrentFrame,
+                Tickable =  Tickable
+            });
         }
         
         PendingTickableActorList.Clear();
-    }
-
-    private void RemovePendingTickableComponents()
-    {
-        if (PendingRemoveTickableActorList.Count <= 0) return;
-
-        foreach (ITickable Tickable in PendingRemoveTickableActorList)
-        {
-            TickableActorList.Remove(Tickable);
-        }
-        PendingRemoveTickableActorList.Clear();
     }
     #endregion monobehaviour methods
 
@@ -291,32 +288,67 @@ public class EHLocalGameMode : EHBaseGameMode
         ResetGameForRound();
     }
 
+    private void DeleteTickableComponentsFromFrame(int FrameToReturn)
+    {
+        for (int i = TickableActorList.Count - 1; i >= 0; --i)
+        {
+            if (TickableActorList[i].FrameAdded >= FrameToReturn)
+            {
+                TickableActorList.RemoveAt(i);
+            }
+            else
+            {
+                return;
+            }
+        }
+    }
+
+    private void DeleteActorsFromFrame(int FrameToReturn)
+    {
+        for (int i = ActiveActors.Count - 1; i >= 0; --i)
+        {
+            if (ActiveActors[i].FrameCreated >= FrameToReturn)
+            {
+                Destroy(ActiveActors[i].gameObject);
+                ActiveActors.RemoveAt(i);
+            }
+            else
+            {
+                return;
+            }
+        }
+    }
+
     #region override methods
 
     public override T InstantiateObject<T>(T Actor, FVector2 Position)
     {
-        T NewActor = base.InstantiateObject(Actor, Position);
-        foreach (ITickable TickComponent in NewActor.GetComponentsInChildren<ITickable>())
+        T NewObject = base.InstantiateObject(Actor, Position);
+        if (NewObject is EHActor NewActor)
+        {
+            ActiveActors.Add(NewActor);
+        }
+        foreach (ITickable TickComponent in NewObject.GetComponentsInChildren<ITickable>())
         {
             PendingTickableActorList.Add(TickComponent);
         }
 
-        foreach (ISerializable Serializable in NewActor.GetComponentsInChildren<ISerializable>())
+        foreach (ISerializable Serializable in NewObject.GetComponentsInChildren<ISerializable>())
         {
-            Debug_GameSerializationManager.AddSerializable(Serializable);
+            Debug_GameSerializationManager.AddSerializable(GameState.CurrentFrame, Serializable);
         }
 
-        return NewActor;
+        return NewObject;
     }
 
     public List<EHActor> GetAllSpawnedActors()
     {
         List<EHActor> ActorList = new List<EHActor>();
-        foreach (ITickable TickableActor in TickableActorList)
+        foreach (FTickableWrapper TickableActor in TickableActorList)
         {
-            if (TickableActor.BaseBehaviour is EHActor)
+            if (TickableActor.Tickable.BaseBehaviour is EHActor)
             {
-                ActorList.Add((EHActor) TickableActor.BaseBehaviour);
+                ActorList.Add((EHActor) TickableActor.Tickable.BaseBehaviour);
             }
         }
 
@@ -347,15 +379,19 @@ public class EHLocalGameMode : EHBaseGameMode
 
     // REMOVE THIS LATER. SHOULD ONLY BE IN NETWORKED GAME MODE
     private EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager Debug_GameSerializationManager = new EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager();
-    
+    private int LastSavedFrame;
     private void SaveGameState()
     {
+        LastSavedFrame = GameState.CurrentFrame;
         Debug_GameSerializationManager.SaveGameState();
         EHDebugUI.Instance.PrintMessage("Game Saved", 3);
     }
 
     private void ReloadGameState()
     {
+        Debug_GameSerializationManager.DeleteSerializableAtFrame(LastSavedFrame);
+        DeleteActorsFromFrame(LastSavedFrame);
+        DeleteTickableComponentsFromFrame(LastSavedFrame);
         Debug_GameSerializationManager.ReloadLastSavedGameState();
         EHDebugUI.Instance.PrintMessage("Game Reloaded", 3);
     }
