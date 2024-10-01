@@ -78,7 +78,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 6, y: 6}
+  m_Size: {x: 4, y: 4}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
@@ -147,7 +147,7 @@ MonoBehaviour:
   - Clip: {fileID: 11400000, guid: b5b863908cb5ab1489545e4f5d82cd51, type: 2}
     ClipHash: -1424936010
   - Clip: {fileID: 11400000, guid: 99d519825bc83684ba09fab1b25fd23c, type: 2}
-    ClipHash: -1280246578
+    ClipHash: 1664668925
   FXSprite: {fileID: 1445261196}
 --- !u!114 &5300418927642408526
 MonoBehaviour:
@@ -172,6 +172,178 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a8da3ccc19cffa640a9914f581969d1a, type: 2}
   - {fileID: 11400000, guid: c221fa7dd195ef543920405ec83c4003, type: 2}
   - {fileID: 11400000, guid: 22604c0b7a4557b43b114463d8cfc0cd, type: 2}
+  ClipEvents:
+  - Name: DashFX
+    Clip: {fileID: 7400000, guid: fa61e256a67f04d4da8ba3a92132a94a, type: 2}
+    AnimationEvents:
+    - EventFrame: 14
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1658591910101349520}
+            m_TargetAssemblyTypeName: EHHitFX, Assembly-CSharp
+            m_MethodName: OnFXAnimationComplete
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: GuraSplashFX
+    Clip: {fileID: 7400000, guid: 6ba65e4069f0b1443bdab1884104d19a, type: 2}
+    AnimationEvents:
+    - EventFrame: 12
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1658591910101349520}
+            m_TargetAssemblyTypeName: EHHitFX, Assembly-CSharp
+            m_MethodName: OnFXAnimationComplete
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: JumpFX
+    Clip: {fileID: 7400000, guid: 31210d169e0e6304e93d0eb29011cfc7, type: 2}
+    AnimationEvents:
+    - EventFrame: 24
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1658591910101349520}
+            m_TargetAssemblyTypeName: EHHitFX, Assembly-CSharp
+            m_MethodName: OnFXAnimationComplete
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: OnBlockFX
+    Clip: {fileID: 7400000, guid: 3da714f6b7fa846498433f33383d89b1, type: 2}
+    AnimationEvents:
+    - EventFrame: 14
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1658591910101349520}
+            m_TargetAssemblyTypeName: EHHitFX, Assembly-CSharp
+            m_MethodName: OnFXAnimationComplete
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: OnHitConfirmFX
+    Clip: {fileID: 7400000, guid: 2d130d09c05b3184c83176d102c0b1d2, type: 2}
+    AnimationEvents:
+    - EventFrame: 14
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1658591910101349520}
+            m_TargetAssemblyTypeName: EHHitFX, Assembly-CSharp
+            m_MethodName: OnFXAnimationComplete
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: ParryFX
+    Clip: {fileID: 7400000, guid: 0d6e646fe9152f945abc0c88e2b9efbf, type: 2}
+    AnimationEvents:
+    - EventFrame: 15
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1658591910101349520}
+            m_TargetAssemblyTypeName: EHHitFX, Assembly-CSharp
+            m_MethodName: OnFXAnimationComplete
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: PushBlockFX
+    Clip: {fileID: 7400000, guid: baedcbe5a0a66854fb6603f478d795d4, type: 2}
+    AnimationEvents:
+    - EventFrame: 12
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1658591910101349520}
+            m_TargetAssemblyTypeName: EHHitFX, Assembly-CSharp
+            m_MethodName: OnFXAnimationComplete
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: SuperFX
+    Clip: {fileID: 7400000, guid: 3f1e14104730fb54f82389fac960f258, type: 2}
+    AnimationEvents:
+    - EventFrame: 21
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1658591910101349520}
+            m_TargetAssemblyTypeName: EHHitFX, Assembly-CSharp
+            m_MethodName: OnFXAnimationComplete
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: TechFX
+    Clip: {fileID: 7400000, guid: e17173e01a2b1ee47bfa34451c7bfd9e, type: 2}
+    AnimationEvents:
+    - EventFrame: 12
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1658591910101349520}
+            m_TargetAssemblyTypeName: EHHitFX, Assembly-CSharp
+            m_MethodName: OnFXAnimationComplete
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0

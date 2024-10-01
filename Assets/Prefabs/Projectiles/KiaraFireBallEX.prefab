@@ -164,6 +164,26 @@ MonoBehaviour:
   AllValidStates:
   - {fileID: 11400000, guid: acd49c151c4c40c42a321f56b861b805, type: 2}
   - {fileID: 11400000, guid: 269797352a845b249aff51901b61e353, type: 2}
+  ClipEvents:
+  - Name: KiaraFireBallEX_Destroy
+    Clip: {fileID: 7400000, guid: 5b910e3a9c23b6b48b9a440f39ad0dc9, type: 2}
+    AnimationEvents:
+    - EventFrame: 20
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1383482976346533502}
+            m_TargetAssemblyTypeName: EHKiaraFireBall, Assembly-CSharp
+            m_MethodName: OnDespawnFireball
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
@@ -411,13 +431,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1.6
-      Y: 1.6
   hitboxType: 1
 --- !u!1 &3384598766051898539
 GameObject:
@@ -496,11 +509,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1.6
-      Y: 1.6
   hitboxType: 0

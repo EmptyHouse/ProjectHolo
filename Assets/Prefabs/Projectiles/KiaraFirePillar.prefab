@@ -128,13 +128,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &7095079152089628571
 GameObject:
@@ -296,6 +289,26 @@ MonoBehaviour:
   StateMachineJson: {fileID: 4900000, guid: cb97d48f396bbf14ab62fac4719c65ad, type: 3}
   AllValidStates:
   - {fileID: 11400000, guid: 333f3dd0387957c4d925ccd72e0e21e6, type: 2}
+  ClipEvents:
+  - Name: KiaraFirePillar_Idle
+    Clip: {fileID: 7400000, guid: 40c87e1fc18fdb64898a0e50a7f7d2da, type: 2}
+    AnimationEvents:
+    - EventFrame: 51
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 540249155068770584}
+            m_TargetAssemblyTypeName: EHBaseProjectile, Assembly-CSharp
+            m_MethodName: OnBeginDespawnProjectile
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
