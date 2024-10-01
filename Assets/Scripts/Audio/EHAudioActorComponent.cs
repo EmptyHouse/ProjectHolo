@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,20 +17,26 @@ public class EHAudioActorComponent : EHActorComponent
     public const string JumpSoundFX = "Jump";
     #endregion const variables
     
-    
     private AudioSource AssociatedAudioSource;
     [SerializeField] 
     private List<EHAudioSoundFX> SoundFXList;
 
     private Dictionary<string, int> LookUpAudioDictionary = new Dictionary<string, int>();
+    private bool IsRollingBack;
 
     protected override void Awake()
     {
         base.Awake();
         AssociatedAudioSource = GetComponent<AudioSource>();
         InitializeAudio();
+        BindIfNetworkedType(true);
     }
-    
+
+    private void OnDestroy()
+    {
+        BindIfNetworkedType(false);
+    }
+
     public void PlayAudioClipById(string AudioId)
     {
         EHAudioSoundFX SoundFXObj = GetAudioSoundFX(AudioId);
@@ -43,6 +50,8 @@ public class EHAudioActorComponent : EHActorComponent
 
     public void PlayAudioClip(EHAudioSoundFX AudioFX)
     {
+        if (IsRollingBack) return;
+        
         StopAudio();
         FAudioData AudioData = AudioFX.GetAudioData();
         AssociatedAudioSource.clip = AudioData.Clip;
@@ -82,5 +91,26 @@ public class EHAudioActorComponent : EHActorComponent
     private EHAudioSoundFX GetAudioSoundFX(string AudioId)
     {
         return LookUpAudioDictionary.ContainsKey(AudioId) ? SoundFXList[LookUpAudioDictionary[AudioId]] : null;
+    }
+
+    private void BindIfNetworkedType(bool IsBinding)
+    {
+        if (EHGameInstance.Instance.IsGameModeTypeSelected(EGameModeType.Networked))
+        {
+            EHNetworkedGameMode_DelayBased NetworkedGameMode = EHGameInstance.Instance.GameMode as EHNetworkedGameMode_DelayBased;
+            if (IsBinding)
+            {
+                NetworkedGameMode.OnRollbackStateChanged += OnRollbackStateChanged;
+            }
+            else
+            {
+                NetworkedGameMode.OnRollbackStateChanged -= OnRollbackStateChanged;
+            }
+        }
+    }
+
+    private void OnRollbackStateChanged(bool IsRollingBack)
+    {
+        this.IsRollingBack = IsRollingBack;
     }
 }

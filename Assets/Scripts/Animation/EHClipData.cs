@@ -14,24 +14,11 @@ public class EHClipData
         OnEnter,
     }
     
-    [Serializable]
-    struct FAnimationEvent
-    {
-        public int EventFrame;
-        public UnityEvent AnimationEvent;
-    }
-
-    [Serializable]
-    struct FAnimClipData
-    {
-        public AnimationClip Clip;
-        public FAnimationEvent[] AnimactionEvents;
-    }
+    
 
     
     
     [SerializeField] private AnimationClip[] Clips;
-    [SerializeField] private UnityEvent AnimationEvent;
     [SerializeField] private string PropertyOffset;
     [SerializeField] private EClipAlternatingType AlternatingClipType;
     private int[] ClipHashIds;
@@ -43,9 +30,11 @@ public class EHClipData
     private EHTransition[] Transitions;
     private bool HasExitTime;
     private EHStateMachine StateMachine;
+    private EHAnimClipEvent ClipEvent;
 
     public void InitializeClipData(EHStateMachine StateMachine)
     {
+        ClipEvent = StateMachine.GetClipEventForClipId(Clips[0]);
         this.StateMachine = StateMachine;
         ClipHashIds = new int[Clips.Length];
         ClipTime = new int[Clips.Length];
@@ -100,6 +89,7 @@ public class EHClipData
 
     public void TickClipTime()
     {
+        ClipEvent?.PlayEventAtFrame(CurrentTime);
         CurrentTime++;
     }
 

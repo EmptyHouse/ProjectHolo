@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public enum ESyncState
 {
@@ -10,6 +11,7 @@ public enum ESyncState
 
 public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
 {
+    public UnityAction<bool> OnRollbackStateChanged;
     private const int MaxTimeToWait = 600;
     private const int DelayBetweenSends = 5;
     private int Time = 0;

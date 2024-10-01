@@ -44,13 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 1
 --- !u!1 &4493743564773214954
 GameObject:
@@ -96,13 +89,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &4707487837687093567
 GameObject:
@@ -729,6 +715,487 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3cfda951bc44c96409415a3297258405, type: 2}
   - {fileID: 11400000, guid: 724577176fe4c2943bbfb20a04123083, type: 2}
   - {fileID: 11400000, guid: fed7917ec0873e5499d74a8cd269ca5a, type: 2}
+  ClipEvents:
+  - Name: Kiara_Burst
+    Clip: {fileID: 7400000, guid: f92899d849fc4ed4396cda6252339de9, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHPlayableCharacter, Assembly-CSharp
+            m_MethodName: OnCharacterBurst
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_GrabSuccess
+    Clip: {fileID: 7400000, guid: 2fa3d24b5dec3ff4b881796e08e2fe14, type: 2}
+    AnimationEvents:
+    - EventFrame: 50
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHPlayableCharacter, Assembly-CSharp
+            m_MethodName: OnHardLanding
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SAtkChargeH
+    Clip: {fileID: 7400000, guid: 08045e7426dc3c94d83f5ddb4e7c4676, type: 2}
+    AnimationEvents:
+    - EventFrame: 13
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 2699660378246800062}
+            m_TargetAssemblyTypeName: EHProjectileLaunchComponent, Assembly-CSharp
+            m_MethodName: OnLaunchProjectile
+            m_Mode: 3
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SAtkChargeHEX
+    Clip: {fileID: 7400000, guid: d2577f09ae76c384d8d792aca11acd36, type: 2}
+    AnimationEvents:
+    - EventFrame: 10
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 2699660378246800062}
+            m_TargetAssemblyTypeName: EHProjectileLaunchComponent, Assembly-CSharp
+            m_MethodName: OnLaunchProjectile
+            m_Mode: 3
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 2
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SAtkChargeHMed
+    Clip: {fileID: 7400000, guid: 83d012b82c6a65242874dc4d90bc1cb4, type: 2}
+    AnimationEvents:
+    - EventFrame: 13
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 2699660378246800062}
+            m_TargetAssemblyTypeName: EHProjectileLaunchComponent, Assembly-CSharp
+            m_MethodName: OnLaunchProjectile
+            m_Mode: 3
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 1
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SAtkChargeV
+    Clip: {fileID: 7400000, guid: 89853155a3ae6074b8019aeb0832a81f, type: 2}
+    AnimationEvents:
+    - EventFrame: 7
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHKiara, Assembly-CSharp
+            m_MethodName: OnBeginVerticalChargeAttack
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SAtkChargeVEX
+    Clip: {fileID: 7400000, guid: 5a2610e823eb232449256cdbe7ccc37a, type: 2}
+    AnimationEvents:
+    - EventFrame: 7
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHKiara, Assembly-CSharp
+            m_MethodName: OnBeginVerticalChargeAttackEX
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SAtkChargeVMed
+    Clip: {fileID: 7400000, guid: 89e5acd6bef57d3498195fbe8f978474, type: 2}
+    AnimationEvents:
+    - EventFrame: 7
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHKiara, Assembly-CSharp
+            m_MethodName: OnBeginVerticalChargeAttackMed
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_ADashB
+    Clip: {fileID: 7400000, guid: d0958ff7a0c1e6d46bfaa70f1cd883b9, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnAirDashBack
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_ADashF
+    Clip: {fileID: 7400000, guid: 8766b1de05605e04587c09b1ce0b1623, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnAirDashForward
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_AJump
+    Clip: {fileID: 7400000, guid: 37428db45ae667846bb4ced0d5aaa205, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnJump
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_Knockdown
+    Clip: {fileID: 7400000, guid: 68a572dcfd59e144d8c1a5a07f8aa180, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHPlayableCharacter, Assembly-CSharp
+            m_MethodName: OnHardLanding
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_PushblockA
+    Clip: {fileID: 7400000, guid: 7716eede497a5f54686f33a78e1942b3, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8721357365809006894}
+            m_TargetAssemblyTypeName: EHCharacterAttackComponent, Assembly-CSharp
+            m_MethodName: OnStartPushBlock
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_PushblockC
+    Clip: {fileID: 7400000, guid: 956af736d69e6494a9deeceb12c6561c, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8721357365809006894}
+            m_TargetAssemblyTypeName: EHCharacterAttackComponent, Assembly-CSharp
+            m_MethodName: OnStartPushBlock
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_PushblockS
+    Clip: {fileID: 7400000, guid: 0011ff5ba219b2049a7a6ad84ca34989, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8721357365809006894}
+            m_TargetAssemblyTypeName: EHCharacterAttackComponent, Assembly-CSharp
+            m_MethodName: OnStartPushBlock
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SAtkSuper
+    Clip: {fileID: 7400000, guid: ee7e3c2ac72fff2438b2d638e8b33d6a, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHKiara, Assembly-CSharp
+            m_MethodName: OnKiaraSuperAttack
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 62
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHKiara, Assembly-CSharp
+            m_MethodName: OnKiaraBeginSuperFireBreadth
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SDashB
+    Clip: {fileID: 7400000, guid: 1c16b68b12b09df4290cc1dfdd728bec, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnStandingBackDash
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SDashF_Start
+    Clip: {fileID: 7400000, guid: 14e4938cd408d9848804df0cd1466d30, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnBeginDashForward
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SJumpEnd
+    Clip: {fileID: 7400000, guid: cbbabcb24f0cc2f4bb3df8d960092bc1, type: 2}
+    AnimationEvents:
+    - EventFrame: 1
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnJump
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SJumpStart
+    Clip: {fileID: 7400000, guid: d3de3d3572d0cbb4a9f478a0e9e7e023, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnJump
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SWalkB_Start
+    Clip: {fileID: 7400000, guid: 2cf81964834b68c4a83bf6f9dcbe6f68, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnWalkBack
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SWalkF_Start
+    Clip: {fileID: 7400000, guid: c7a9169cf43cf834aabdc15c6eea33e7, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnBeginWalkForward
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_Tech
+    Clip: {fileID: 7400000, guid: 1a8915f163dca264b8a48379b09fe120, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnCharacterTech
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 20
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8122843866380591970}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnCharacterEndTech
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
@@ -928,13 +1395,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &7045511549403855610
 GameObject:
@@ -980,13 +1440,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &7538055071245234860
 GameObject:
@@ -1032,13 +1485,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 1
 --- !u!1 &8042862017871604929
 GameObject:
@@ -1084,13 +1530,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 1
 --- !u!1 &8522487774834852013
 GameObject:

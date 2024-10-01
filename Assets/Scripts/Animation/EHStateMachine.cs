@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 public enum EPropertyType
 {
@@ -54,6 +55,32 @@ public struct FPropertySerializeData
     public AnimPropertyValue Value;
 }
 
+[Serializable]
+public struct FAnimationEvent
+{
+    public int EventFrame;
+    public UnityEvent AnimationEvent;
+}
+
+[Serializable]
+public class EHAnimClipEvent
+{
+    #if UNITY_EDITOR
+    [HideInInspector] public string Name;
+    #endif
+    public AnimationClip Clip;
+    public FAnimationEvent[] AnimationEvents;
+
+    public void PlayEventAtFrame(int Frame)
+    {
+        foreach (FAnimationEvent Event in AnimationEvents)
+        {
+            if (Event.EventFrame == Frame) Event.AnimationEvent?.Invoke();
+            if (Event.EventFrame > Frame) return;
+        }
+    }
+}
+
 public class EHStateMachineStateHolder : EHStateHolder
 {
     public int CurrentStateId;
@@ -101,6 +128,7 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
     public UnityAction<int> OnStateChangedDel;
     [SerializeField] private TextAsset StateMachineJson;
     [SerializeField] private List<EHState> AllValidStates;
+    [SerializeField] private EHAnimClipEvent[] ClipEvents = Array.Empty<EHAnimClipEvent>();
     private Animator Anim;
     private SpriteRenderer ActorSprite;
     private EHState CurrentClip;
@@ -139,6 +167,14 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
 
     private void OnValidate()
     {
+
+        foreach (EHAnimClipEvent AnimationEvent in ClipEvents)
+        {
+            if (AnimationEvent.Clip)
+            {
+                AnimationEvent.Name = AnimationEvent.Clip.name;
+            }
+        }
         if (LoadAllValidAnimations && StateMachineJson)
         {
             AllValidStates.Clear();
@@ -327,6 +363,20 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         }
 
         SetState(DefaultStateId);
+    }
+
+    public EHAnimClipEvent GetClipEventForClipId(AnimationClip Clip)
+    {
+        foreach (EHAnimClipEvent ClipEvent in ClipEvents)
+        {
+            if (ClipEvent.Clip == Clip)
+            {
+                EHDebugUI.Instance.PrintMessage("Match Found", 3);
+                return ClipEvent;
+            }
+        }
+
+        return null;
     }
 
     private void SetState(int NewStateId)

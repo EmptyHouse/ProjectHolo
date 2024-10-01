@@ -78,13 +78,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &1460395085516514919
 GameObject:
@@ -130,13 +123,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 1
 --- !u!1 &1925007446199407122
 GameObject:
@@ -213,13 +199,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &4009537659570296339
 GameObject:
@@ -411,6 +390,7 @@ MonoBehaviour:
     BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 0, y: 0}
     HitStunFrames: 0
+    TechStunFrames: 0
     ShieldStunFrames: 0
     HitFreezeFrames: 0
     AttackType: 0
@@ -568,8 +548,515 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cff30b57c7757fa4687bfb8f4a016822, type: 2}
   - {fileID: 11400000, guid: f181a97adc8be8443b5d53c67ab6895c, type: 2}
   - {fileID: 11400000, guid: b9b5ffa0a3ecb5b4abbba2142d56ec49, type: 2}
+  ClipEvents:
+  - Name: Gura_AAtkSpecial_Start
+    Clip: {fileID: 7400000, guid: 5c3382ec65410bc4da8f70a1c3b02b8a, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnTridentAttackStart
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 12
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnBeginTridentCharge
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_AAtkSpecial_Throw_Center
+    Clip: {fileID: 7400000, guid: d0f844f5b15efeb4f904700d77318f07, type: 2}
+    AnimationEvents:
+    - EventFrame: 5
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4637000348130447691}
+            m_TargetAssemblyTypeName: EHProjectileLaunchComponent, Assembly-CSharp
+            m_MethodName: OnLaunchProjectile
+            m_Mode: 3
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_QCBRollEX
+    Clip: {fileID: 7400000, guid: 7a009b6e66417fb4d8104f68ea51436f, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnBeginDodgeRollEX
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 16
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnEndDodgeRoll
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_QCBRollLight
+    Clip: {fileID: 7400000, guid: 111f5f21d93ed5e4faaf18a3f70f2a94, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnBeginDodgeRoll
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 13
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnEndDodgeRoll
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_QCBRollMedium
+    Clip: {fileID: 7400000, guid: 1feb225dae672484890a51a178324f51, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnBeginDodgeRoll
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 13
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnEndDodgeRoll
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SAtkHeavy
+    Clip: {fileID: 7400000, guid: 45bfcb7463127b5459ebd6d2e3bfadd7, type: 2}
+    AnimationEvents:
+    - EventFrame: 14
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnSetVelocityImmediate
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SAtkSpecial_Start
+    Clip: {fileID: 7400000, guid: bef7f4ca00ec7db4e9bfab263e7237c1, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnTridentAttackStart
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 12
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnBeginTridentCharge
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SAtkSpecial_Throw_Center
+    Clip: {fileID: 7400000, guid: 033aa7883d021fb438a71373ffe10fdb, type: 2}
+    AnimationEvents:
+    - EventFrame: 5
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4637000348130447691}
+            m_TargetAssemblyTypeName: EHProjectileLaunchComponent, Assembly-CSharp
+            m_MethodName: OnLaunchProjectile
+            m_Mode: 3
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SAtkSuper
+    Clip: {fileID: 7400000, guid: 8f1187ce4b1c6ff4da6091264a8b7017, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EHGawrGura, Assembly-CSharp
+            m_MethodName: OnGreatSakamataStrike
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_ADashB
+    Clip: {fileID: 7400000, guid: b441f3ae4b47fd244a28b581be554176, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnAirDashBack
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_ADashF
+    Clip: {fileID: 7400000, guid: 8eecd7716861dde4399932d92c422e2f, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnAirDashForward
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_AJump
+    Clip: {fileID: 7400000, guid: d5534d782dd0eea4b8498527ee60fe4f, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnJump
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_PushblockA
+    Clip: {fileID: 7400000, guid: b206681a699435b48b361fd8d75d823b, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4886144038383900026}
+            m_TargetAssemblyTypeName: EHCharacterAttackComponent, Assembly-CSharp
+            m_MethodName: OnStartPushBlock
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_PushblockC
+    Clip: {fileID: 7400000, guid: 91a345e753b7f8544b2b971300ada35a, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4886144038383900026}
+            m_TargetAssemblyTypeName: EHCharacterAttackComponent, Assembly-CSharp
+            m_MethodName: OnStartPushBlock
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_PushblockS
+    Clip: {fileID: 7400000, guid: fa1c35f1c390c694d9f706922b83834d, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4886144038383900026}
+            m_TargetAssemblyTypeName: EHCharacterAttackComponent, Assembly-CSharp
+            m_MethodName: OnStartPushBlock
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SDashB
+    Clip: {fileID: 7400000, guid: 2128e7edd7dfa6e4fa76cd2a8e35b3cd, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnStandingBackDash
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SDashF_Start
+    Clip: {fileID: 7400000, guid: dc2af59ee1f80ce489a2bc2204b0f38a, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnBeginDashForward
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SJumpStart
+    Clip: {fileID: 7400000, guid: d7d6fde5d49607c4eba061b0ee9aecf7, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnJump
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SWalkB_Start
+    Clip: {fileID: 7400000, guid: 920c501bde7d5eb4b9f039cee21c08b1, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnWalkBack
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SWalkB_Start
+    Clip: {fileID: 7400000, guid: 920c501bde7d5eb4b9f039cee21c08b1, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnBeginWalkForward
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_Tech
+    Clip: {fileID: 7400000, guid: 7484110c62f19f94a9231ca21500405e, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnCharacterTech
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 20
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 7791645053212015585}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
+              Assembly-CSharp
+            m_MethodName: OnCharacterEndTech
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
   LoadAllValidAnimations: 0
-  DebugShowTransitions: 0
+  DebugShowTransitions: 1
   DebugShowState: 0
   DebugShowTransitionEvents: 0
 --- !u!95 &4328858013073965577
@@ -798,13 +1285,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &6872586867613666121
 GameObject:
@@ -884,13 +1364,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 1
 --- !u!1 &8098673896017520545
 GameObject:
@@ -1104,13 +1577,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 1
 --- !u!1001 &7042741840066570865
 PrefabInstance:
