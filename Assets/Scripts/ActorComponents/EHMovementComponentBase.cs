@@ -2,14 +2,30 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHMovementComponentBase : EHActorComponent, ITickable
+public class EHMovementComponentBase : EHActorComponent, ITickable, ISerializable
 {
+    class MovementStateHolder : EHStateHolder
+    {
+        public bool IsInAir;
+    }
     #region const variables
-    public readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
+    private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
     #endregion
-    
-    public bool r_IsInAir { get; private set; }
-    
+
+    private MovementStateHolder movementStateHolder;
+
+    public bool r_IsInAir
+    {
+        get => movementStateHolder.IsInAir;
+        set => movementStateHolder.IsInAir = value;
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
+        movementStateHolder = new MovementStateHolder();
+    }
+
     public void Tick()
     {
         float YPosition = GetActorPosition().Y;
@@ -21,4 +37,13 @@ public class EHMovementComponentBase : EHActorComponent, ITickable
     }
 
     public MonoBehaviour BaseBehaviour => this;
+    public EHStateHolder SaveStateHolder()
+    {
+        return movementStateHolder;
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        movementStateHolder = ReloadState as MovementStateHolder;
+    }
 }

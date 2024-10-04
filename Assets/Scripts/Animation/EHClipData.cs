@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -13,10 +11,6 @@ public class EHClipData
         EveryTick,
         OnEnter,
     }
-    
-    
-
-    
     
     [SerializeField] private AnimationClip[] Clips;
     [SerializeField] private string PropertyOffset;
