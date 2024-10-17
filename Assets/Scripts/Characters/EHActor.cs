@@ -4,25 +4,25 @@ using UnityEngine;
 
 public class EHActor : EHSceneComponent
 {
-    protected class ActorState : SceneComponentState
+    protected class ActorStateHolder : SceneComponentState
     {
         public float ActorTimeScale = 1;
         public EHActor Owner;
     }
     
-    protected ActorState actorState;
+    protected ActorStateHolder actorStateHolder;
     
     public float r_ActorTimeScale 
     { 
-        get => actorState.ActorTimeScale;
-        private set => actorState.ActorTimeScale = value;
+        get => actorStateHolder.ActorTimeScale;
+        private set => actorStateHolder.ActorTimeScale = value;
     }
     
     // Set upon character creation. Does not need to be serialized
     private EHActor r_Owner
     {
-        get => actorState.Owner;
-        set => actorState.Owner = value;
+        get => actorStateHolder.Owner;
+        set => actorStateHolder.Owner = value;
     }
     
     public float ActorDeltaTime => EHTime.DeltaTime * r_ActorTimeScale;
@@ -32,6 +32,7 @@ public class EHActor : EHSceneComponent
     public SpriteRenderer SpriteComponent { get; private set; }
     public EHAudioActorComponent AudioActorComponent { get; private set; }
     public EHDamageableComponent DamageComponent { get; private set; }
+    public EHHitboxComponent HitboxComponent { get; private set; }
     public int FrameCreated { get; private set; }
 
 
@@ -46,18 +47,26 @@ public class EHActor : EHSceneComponent
         ActorPhysics = GetComponent<EHPhysics2D>();
         AudioActorComponent = GetComponent<EHAudioActorComponent>();
         DamageComponent = GetComponent<EHDamageableComponent>();
+        HitboxComponent = GetComponent<EHHitboxComponent>();
+        AddHitboxComponent();
         
-        actorState = (ActorState) sceneComponentState;
+        actorStateHolder = (ActorStateHolder) sceneComponentState;
 
         r_Owner = this;
         r_Position = transform.position;
         r_Scale = transform.localScale;
         r_ZRotation = transform.eulerAngles.z;
 
-        FrameCreated = EHGameInstance.Instance.GameState.CurrentFrame;
+        FrameCreated = EHGameInstance.Instance.GameState.r_CurrentFrame;
     }
 
     #endregion monobehaviour methods
+
+    protected virtual void AddHitboxComponent()
+    {
+        if (HitboxComponent)
+            EHGameInstance.Instance.HitboxManager.AddHitboxComponent(HitboxComponent);
+    }
 
     public void SetActorTimeScale(float ActorTimeScale)
     {
@@ -66,20 +75,20 @@ public class EHActor : EHSceneComponent
     // This will default to our ActorState. If we need to save more information override this function and return a new state of type ActorState
     protected override SceneComponentState InitializeActorStateHolder()
     {
-        return new ActorState();
+        return new ActorStateHolder();
     }
 
     #region serialization overrides
     public override EHStateHolder SaveStateHolder()
     {
-        return actorState;
+        return actorStateHolder;
     }
 
     public override void LoadStateHolder(EHStateHolder ReloadedState)
     {
         base.LoadStateHolder(ReloadedState);
-        actorState = (ActorState)ReloadedState;
-        transform.position = actorState.Position;
+        actorStateHolder = ReloadedState as ActorStateHolder;
+        transform.position = actorStateHolder.Position;
     }
 
     public EHActor GetOwner() => r_Owner;

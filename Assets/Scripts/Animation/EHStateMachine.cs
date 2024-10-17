@@ -29,15 +29,13 @@ public class AnimProperty
 
 public struct AnimPropertyValue
 {
-    // public string DebugPropertyName;
     public EPropertyType PropertyType;
-    public bool BoolValue;
     public int IntValue;
     public float FloatValue;
+    public bool BoolValue => IntValue != 0;
 
     public void ResetPropertyValue()
     {
-        BoolValue = false;
         IntValue = 0;
         FloatValue = 0f;
     }
@@ -222,8 +220,8 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         EvaluateTransitionState();
         CurrentClip.GetClipData(out int AnimationHash, out float AnimationTime);
         Anim.Play(AnimationHash, 0, AnimationTime);
-        CurrentClip.TickState();
         Anim.Update(0);
+        CurrentClip.TickState();
     }
 
     private void UpdateBufferedInputs()
@@ -371,7 +369,6 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         {
             if (ClipEvent.Clip == Clip)
             {
-                EHDebugUI.Instance.PrintMessage("Match Found", 3);
                 return ClipEvent;
             }
         }
@@ -588,7 +585,7 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         }
 
         AnimPropertyValue PropertyValue = PropertyValues[PropertyId];
-        PropertyValue.BoolValue = Value;
+        PropertyValue.IntValue = Value ? 1 : 0;
         PropertyValues[PropertyId] = PropertyValue;
     }
 

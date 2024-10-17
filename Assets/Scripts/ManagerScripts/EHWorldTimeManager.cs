@@ -61,7 +61,7 @@ public class EHWorldTimeManager : MonoBehaviour, ITickable, ISerializable
     {
         FWorldTimerNode Node = new FWorldTimerNode()
         {
-            EndFrame = EHGameInstance.Instance.GameState.CurrentFrame + Mathf.RoundToInt(TimerInSeconds/ EHTime.FixedDeltaTime),
+            EndFrame = EHGameInstance.Instance.GameState.r_CurrentFrame + Mathf.RoundToInt(TimerInSeconds/ EHTime.FixedDeltaTime),
             OnTimerEndEvent = OnTimerEndEvent,
         };
 

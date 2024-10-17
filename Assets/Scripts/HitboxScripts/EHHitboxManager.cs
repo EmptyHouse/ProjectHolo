@@ -2,14 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHHitboxManager : EHBaseGameManager
+public class EHHitboxManager : EHBaseGameManager, ISerializable
 {
-    private List<EHHitboxComponent> HitboxComponentList { get; set; } = new List<EHHitboxComponent>();
+    private class HitboxManagerStateHolder : EHStateHolder
+    {
+        public List<EHHitboxComponent> HitboxComponentList;
+    }
+
+    private HitboxManagerStateHolder hitboxManagerStateHolder;
+    private List<EHHitboxComponent> HitboxComponentList = new List<EHHitboxComponent>();
 
     #region override methods
     public override void Initialize() 
     {
         base.Initialize();
+        hitboxManagerStateHolder = new HitboxManagerStateHolder();
     }
 
     public override void TickManager()
@@ -61,5 +68,17 @@ public class EHHitboxManager : EHBaseGameManager
     private struct FHitboxInteraction
     {
         public EHHitbox[] Hitboxes;
+    }
+
+    public EHStateHolder SaveStateHolder()
+    {
+        hitboxManagerStateHolder.HitboxComponentList = new List<EHHitboxComponent>(HitboxComponentList);
+        return hitboxManagerStateHolder;
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        hitboxManagerStateHolder = ReloadState as HitboxManagerStateHolder;
+        HitboxComponentList = hitboxManagerStateHolder.HitboxComponentList;
     }
 }

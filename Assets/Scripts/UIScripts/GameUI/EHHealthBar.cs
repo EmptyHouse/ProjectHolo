@@ -52,7 +52,7 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
             return;
         }
         CachedCharacterDamageComponent = CharacterDamageableComponent;
-        CharacterDamageableComponent.OnHealthUpdatedEvent += OnCharacterHealthUpdated;
+        CharacterDamageableComponent.r_OnHealthUpdatedEvent += OnCharacterHealthUpdated;
         TopSliderBar.SetMaxValue(CharacterDamageableComponent.GetMaxHealth());
         TopSliderBar.SetValue(CharacterDamageableComponent.Health);
 

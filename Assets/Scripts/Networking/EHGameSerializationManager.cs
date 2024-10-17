@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Object = UnityEngine.Object;
 
 
 namespace EmptyHouseGames.ProjectHolo.Network
@@ -29,14 +30,14 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         public void SaveGameState()
         {
-            EHStateHolder[] SerializedStateList = new EHStateHolder[SerializedObjectList.Count];
+            object[] SerializedStateList = new object[SerializedObjectList.Count];
             EHStateHolder StateHolder;
             for (int i = 0; i < SerializedStateList.Length; ++i)
             {
                 StateHolder = SerializedObjectList[i].Serializable.SaveStateHolder();
                 if (StateHolder != null)
                 {
-                    SerializedStateList[i] = ((EHStateHolder)StateHolder.Clone());
+                    SerializedStateList[i] = StateHolder.Clone();
                 }
                 else
                 {
@@ -45,7 +46,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             }
             FStateHolderFrame StateHolderFrame = new FStateHolderFrame()
             {
-                Frame = EHGameInstance.Instance.GameState.CurrentFrame,
+                Frame = EHGameInstance.Instance.GameState.r_CurrentFrame,
                 StateHolderList = SerializedStateList,
             };
             while (StateHolderFrameList.Count > 20)
@@ -66,7 +67,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         public void ReloadSavedGameStateAtFrame(int Frame)
         {
-            EHDebugUI.Instance.PrintMessage($"Reload Frame: { Frame } StateHolder Size: {StateHolderFrameList.Count}");
+            EHDebugUI.Instance.PrintMessage($"Reload Frame: { Frame } StateHolder Size: {StateHolderFrameList.Count}", 5);
+            DeleteSerializableAtFrame(Frame);
             foreach (FStateHolderFrame SavedFrame in StateHolderFrameList)
             {
                 if (SavedFrame.Frame == Frame)
@@ -75,7 +77,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
                     {
                         if (i < SavedFrame.StateHolderList.Length)
                         {
-                            SerializedObjectList[i].Serializable.LoadStateHolder((EHStateHolder)SavedFrame.StateHolderList[i].Clone());
+                            SerializedObjectList[i].Serializable.LoadStateHolder((EHStateHolder)SavedFrame.StateHolderList[i]);
                         }
                         else
                         {
@@ -121,10 +123,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         
         private struct FStateHolderFrame
         {
-            public EHStateHolder[] StateHolderList;
+            public object[] StateHolderList;
             public int Frame;
         }
-        
+
+        public int DebugSerializedObjectCount() => SerializedObjectList.Count;
     }
 }
 

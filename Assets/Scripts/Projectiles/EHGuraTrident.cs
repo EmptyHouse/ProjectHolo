@@ -12,7 +12,7 @@ public struct FTridentSpeedData
 
 public class EHGuraTrident : EHBaseProjectile, ITickable
 {
-    private class GuraTridentStateHolder : SpawnableActorState
+    private class GuraTridentStateHolder : SpawnableStateHolder
     {
         public int TimeRemainingBeforeLaunch;
         public bool IsLaunched;
@@ -71,7 +71,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     protected override void Awake()
     {
         base.Awake();
-        guraTridentStateHolder = actorState as GuraTridentStateHolder;
+        guraTridentStateHolder = actorStateHolder as GuraTridentStateHolder;
     }
 
     protected override SceneComponentState InitializeActorStateHolder()
@@ -95,7 +95,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
                 {
                     r_WasInitialized = true;
                     r_OwningGuraCharacter.CharacterInputComponent.OnButtonInputPressed += OnSpecialInputReleasedButton;
-                    r_OwningGuraCharacter.CharacterDamageComponent.OnCharacterWasHit += OnCharacterHitEvent;
+                    r_OwningGuraCharacter.CharacterDamageComponent.r_OnCharacterWasHit += OnCharacterHitEvent;
                 }
             }
             return;
@@ -125,9 +125,9 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     public override void OnSpawned()
     {
         base.OnSpawned();
-        ActorPhysics.Velocity = FVector2.Zero;
+        ActorPhysics.r_Velocity = FVector2.Zero;
         r_IsLaunched = false;
-        ActorPhysics.UseGravity = false;
+        ActorPhysics.r_UseGravity = false;
         TridentTrail.gameObject.SetActive(false);
         r_ActiveFrames = 0;
         r_OwningGuraCharacter = (EHGawrGura) GetOwner();
@@ -150,7 +150,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         {
             r_WasInitialized = false;
             r_OwningGuraCharacter.CharacterInputComponent.OnButtonInputPressed -= OnSpecialInputReleasedButton;
-            r_OwningGuraCharacter.CharacterDamageComponent.OnCharacterWasHit -= OnCharacterHitEvent;
+            r_OwningGuraCharacter.CharacterDamageComponent.r_OnCharacterWasHit -= OnCharacterHitEvent;
         }
         CachedOpponent = null;
     }
@@ -168,7 +168,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         OutlineSpriteRenderer.gameObject.SetActive(false);
         HitboxContainer.SetActive(true);
         TridentTrail.Clear();
-        ActorPhysics.Velocity = transform.right * LaunchSpeed;
+        ActorPhysics.r_Velocity = transform.right * LaunchSpeed;
         SetSpeedFromFramesHeld();
         r_IsLaunched = true;
         SpriteComponent.transform.localPosition = FVector2.Zero;
@@ -182,9 +182,9 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     private void OnCharacterHitEvent(FHitData HitData)
     {
         if (r_IsLaunched) return;
-        ActorPhysics.Velocity = FVector2.Up * 10;
+        ActorPhysics.r_Velocity = FVector2.Up * 10;
         SpriteComponent.color = Color.gray;
-        ActorPhysics.UseGravity = true;
+        ActorPhysics.r_UseGravity = true;
         r_IsLaunched = true;
         SpriteComponent.transform.localPosition = FVector2.Zero;
         OutlineSpriteRenderer.gameObject.SetActive(false);
@@ -217,7 +217,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
         {
             if (r_ActiveFrames >= Data.FramesHeld)
             {
-                ActorPhysics.Velocity *= Data.SpeedScale;
+                ActorPhysics.r_Velocity *= Data.SpeedScale;
                 CachedAttackComponent.SetDefaultHitData(Data.HitData);
                 return;
             }
@@ -227,6 +227,12 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
     public override float GetActorAttackDirection()
     {
         return transform.right.x;
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        base.LoadStateHolder(ReloadedState);
+        guraTridentStateHolder = ReloadedState as GuraTridentStateHolder;
     }
 
     #endregion override functions

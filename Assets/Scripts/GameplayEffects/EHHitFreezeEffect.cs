@@ -1,23 +1,40 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class EHHitFreezeEffect : EHEffect
 {
-    public bool ShakeCharacter = false;
+    private class HitFreezeStateHolder : EffectStateHolder
+    {
+        public bool ShakeCharacter;
+    }
+
+    private HitFreezeStateHolder hitFreezeStateHolder;
+
+    public bool r_ShakeCharacter
+    {
+        get => hitFreezeStateHolder.ShakeCharacter;
+        set => hitFreezeStateHolder.ShakeCharacter = value;
+    }
+    
     private const float OffsetCharacterShake = .05f;
 
-    public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
+    protected override EffectStateHolder CreateNewEffectSaveState()
     {
-        base.InitializeEffect(EffectManagerComponentComponent);
+        return new HitFreezeStateHolder();
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
         EffectType = EEffectType.HitFreeze;
         DurationType = EEffectDuration.Duration;
+        hitFreezeStateHolder = EffectSaveState as HitFreezeStateHolder;
     }
 
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
-        EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
+        EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
         AssociatedActor.SetActorTimeScale(0);
     }
 
@@ -25,9 +42,9 @@ public class EHHitFreezeEffect : EHEffect
     {
         base.TickEffect();
         
-        if (ShakeCharacter)
+        if (r_ShakeCharacter)
         {
-            EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
+            EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
             AssociatedActor.SpriteComponent.transform.localPosition = Vector2.right * (Mathf.Sin(r_FramesPassed * Mathf.PI / 2f + (Mathf.PI / 2f)) * OffsetCharacterShake);
         }
     }
@@ -35,7 +52,7 @@ public class EHHitFreezeEffect : EHEffect
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
+        EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
         if (AssociatedActor is EHPlayableCharacter)
         {
             EHPlayableCharacter Char = (EHPlayableCharacter) AssociatedActor;
@@ -47,5 +64,11 @@ public class EHHitFreezeEffect : EHEffect
         }
         AssociatedActor?.SetActorTimeScale(1);
         AssociatedActor.SpriteComponent.transform.localPosition = Vector2.zero;
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        base.LoadStateHolder(ReloadState);
+        hitFreezeStateHolder = ReloadState as HitFreezeStateHolder;
     }
 }

@@ -116,7 +116,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     public void Initialize()
     {
         if (!OwningController) return;
-        OwningController.PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnHitstunEnd;
+        OwningController.PossessedCharacter.EffectManagerComponent.r_OnEffectRemoved += OnHitstunEnd;
     }
 
     public void SetMeterToMax()

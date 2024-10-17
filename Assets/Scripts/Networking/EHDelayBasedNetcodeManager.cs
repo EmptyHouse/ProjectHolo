@@ -58,7 +58,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 Controller.AssignTrueButtonInputAtFrame(StartFrame + i, (EHBaseController.EButtonInput)Inputs[i]);
             }
             EHNetworkedGameMode GameMode = (EHNetworkedGameMode)EHGameInstance.Instance.GameMode;
-            int CurrentGameFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+            int CurrentGameFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
             for (int i = EndFrame + 1; i <= CurrentGameFrame+1; ++i)
             {
                 Controller.AssignTrueButtonInputAtFrame(i, Controller.GetTrueButtonInputAtFrame(i - 1));// Assign all inputs up to the game's current frame to be the last known input
@@ -68,7 +68,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             if (RollbackFrame + EHBaseController.InputButtonDelay < CurrentGameFrame)
             {
                 GameMode.ReloadStateAtFrame(RollbackFrame);
-                while (EHGameInstance.Instance.GameState.CurrentFrame < CurrentGameFrame)
+                while (EHGameInstance.Instance.GameState.r_CurrentFrame < CurrentGameFrame)
                 {
                     GameMode.UpdateGameFrame();
                 }

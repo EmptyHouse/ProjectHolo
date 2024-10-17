@@ -19,19 +19,29 @@ public enum EHitFXType
 
 public class EHHitFX : EHSpawnableActor
 {
-    private int GameFXLayer;
+    private int GameFXLayer;// Should make these serialized...
     private int DefaultLayer;
-    [SerializeField]
-    private List<FAnimProperties> FXClips = new List<FAnimProperties>();
-    public EHitFXType HitFXType { get; private set; }
-    [SerializeField] 
-    private SpriteRenderer FXSprite;
+    [SerializeField] private List<FAnimProperties> FXClips = new List<FAnimProperties>();
+    [SerializeField] private SpriteRenderer FXSprite;
+
+    private class HitFXStateHolder : SpawnableStateHolder
+    {
+        public int Layer;
+    }
+
+    private HitFXStateHolder hitFXStateHolder;
 
     protected override void Awake()
     {
         base.Awake();
         GameFXLayer = LayerMask.NameToLayer("GameFX");
         DefaultLayer = LayerMask.NameToLayer("Default");
+        hitFXStateHolder = actorStateHolder as HitFXStateHolder;
+    }
+
+    protected override SceneComponentState InitializeActorStateHolder()
+    {
+        return new HitFXStateHolder();
     }
 
     protected void OnValidate()
@@ -52,7 +62,6 @@ public class EHHitFX : EHSpawnableActor
 
     public void StartHitFX(EHitFXType HitFXType, bool ShouldFlip = false)
     {
-        this.HitFXType = HitFXType;
         int FXIndex = (int) HitFXType;
         if (FXIndex >= FXClips.Count)
         {
@@ -85,5 +94,19 @@ public class EHHitFX : EHSpawnableActor
         public EHState Clip;
         [HideInInspector, SerializeField] 
         public int ClipHash;
+    }
+
+    public override EHStateHolder SaveStateHolder()
+    {
+        base.SaveStateHolder();
+        hitFXStateHolder.Layer = FXSprite.gameObject.layer;
+        return hitFXStateHolder;
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        base.LoadStateHolder(ReloadedState);
+        hitFXStateHolder = ReloadedState as HitFXStateHolder;
+        FXSprite.gameObject.layer = hitFXStateHolder.Layer;
     }
 }

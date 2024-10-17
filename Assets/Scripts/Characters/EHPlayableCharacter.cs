@@ -20,9 +20,16 @@ public enum ECharacterType : byte
 
 public class EHPlayableCharacter : EHActor, ITickable
 {
-    private readonly int Anim_CharacterWin = Animator.StringToHash("Win");
-    public UnityAction<byte, int> OnStatChangedEvent;
-    public UnityAction OnCharacterResetEvent;
+    protected class PlayableCharacterStateHolder : ActorStateHolder
+    {
+        public FCharacterStatData[] CharacterStats;
+        public bool IsAttacking;
+    }
+    
+    private static readonly int Anim_CharacterWin = Animator.StringToHash("Win");
+    private static readonly int Anim_MeterCount = Animator.StringToHash("EXBars");
+
+    public UnityAction OnCharacterResetEvent; // Only used for training. Does not need to be serialized
     
     public enum ECharacterStats : byte
     {
@@ -32,14 +39,9 @@ public class EHPlayableCharacter : EHActor, ITickable
         Size,
     }
 
-    private readonly int Anim_MeterCount = Animator.StringToHash("EXBars");
-    protected class PlayableCharacterState : ActorState
-    {
-        public FCharacterStatData[] CharacterStats;
-        public bool IsAttacking;
-    }
+    
 
-    private PlayableCharacterState playableCharacterState;
+    private PlayableCharacterStateHolder playableCharacterStateHolder;
     [SerializeField] 
     private EHEffect EXEffect;
     [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
@@ -58,13 +60,13 @@ public class EHPlayableCharacter : EHActor, ITickable
     public EHProjectileLaunchComponent ProjectileLaunchComponent { get; private set; }
     public FCharacterStatData[] r_CharacterStats
     {
-        get => playableCharacterState.CharacterStats;
-        set => playableCharacterState.CharacterStats = value;
+        get => playableCharacterStateHolder.CharacterStats;
+        set => playableCharacterStateHolder.CharacterStats = value;
     }
     public bool IsAttacking 
     { 
-        get => playableCharacterState.IsAttacking;
-        set => playableCharacterState.IsAttacking = value;
+        get => playableCharacterStateHolder.IsAttacking;
+        set => playableCharacterStateHolder.IsAttacking = value;
     }
 
     #region override methods
@@ -81,13 +83,13 @@ public class EHPlayableCharacter : EHActor, ITickable
         MovementComponent = GetComponent<EHMovementComponent>();
         CharacterPalette = GetComponent<EHCharacterPalette>();
         CharacterInputComponent = GetComponent<EHCharacterInputComponent>();
-        playableCharacterState = (PlayableCharacterState)actorState;
+        playableCharacterStateHolder = (PlayableCharacterStateHolder)actorStateHolder;
         ProjectileLaunchComponent = GetComponent<EHProjectileLaunchComponent>();
         if (characterDataEntry != null)
         {
             AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);
         }
-        CharacterDamageComponent.OnDeadEvent += OnCharacterDeadEvent;
+        CharacterDamageComponent.r_OnDeadEvent += OnCharacterDeadEvent;
         InitializeTrainingHitstunMeter();
     }
     
@@ -121,7 +123,7 @@ public class EHPlayableCharacter : EHActor, ITickable
 
     protected override SceneComponentState InitializeActorStateHolder()
     {
-        return new PlayableCharacterState();
+        return new PlayableCharacterStateHolder();
     }
 
     #endregion override methods
@@ -188,7 +190,6 @@ public class EHPlayableCharacter : EHActor, ITickable
         }
 
         r_CharacterStats[CharacterStat].Value = Value;
-        OnStatChangedEvent.Invoke(CharacterStat, Value);
     }
     
     public void SetLocationIgnoreSweep(FVector2 Location)
@@ -208,7 +209,7 @@ public class EHPlayableCharacter : EHActor, ITickable
     {
         ActorStateMachine.ResetToDefault();
         SpriteComponent.material.SetColor("_Color", new Color(1, 1, 1, 1));
-        ActorPhysics.Velocity = Vector2.zero;
+        ActorPhysics.r_Velocity = Vector2.zero;
         CharacterDamageComponent.ResetDamageComponent();
         EffectManagerComponent.RemoveAllEffects();
         CharacterController.PlayerState.ResetComboCount(); 
@@ -248,7 +249,7 @@ public class EHPlayableCharacter : EHActor, ITickable
 
     public void OnBeginEXMove(int BarsToUse)
     {
-        EHEffect Effect = Instantiate(EXEffect);
+        EHEffect Effect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(EXEffect);
         CharacterController.PlayerState.AttemptUseMeter(BarsToUse);
         EffectManagerComponent.ApplyEffect(Effect);
     }
@@ -275,5 +276,11 @@ public class EHPlayableCharacter : EHActor, ITickable
             NewMeter.transform.localPosition = Vector3.zero;
             NewMeter.InitializeHistunMeter(this);
         }
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        base.LoadStateHolder(ReloadedState);
+        playableCharacterStateHolder = ReloadedState as PlayableCharacterStateHolder;
     }
 }

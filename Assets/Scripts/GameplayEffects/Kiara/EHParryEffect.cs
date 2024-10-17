@@ -12,28 +12,20 @@ public class EHParryEffect : EHEffect
     {
         base.OnBeginEffect();
         int FramesFromParryClip = Mathf.RoundToInt(ParryEndClip.length / EHTime.FixedDeltaTime);
-        EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
+        EHLocalGameMode GameMode = GetLocalGameMode();
+        EHHitFreezeEffect HitFreeze =
+            EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GameMode.DefaultHitFreezEffect);
         HitFreeze.SetDurationFrames(FramesFromParryClip + FramesToFreezeOpponent);
-        EffectManagerComponent.ApplyEffect(HitFreeze);
+        r_EffectManagerComponent.ApplyEffect(HitFreeze);
         if (CameraShakeEffect)
         {
-            EHLocalGameMode LocalGameMode = GetLocalGameMode();
-            if (LocalGameMode)
+            if (GameMode)
             {
-                LocalGameMode.MainGameCamera.StartCameraShake(CameraShakeEffect);
+                GameMode.MainGameCamera.StartCameraShake(CameraShakeEffect);
             }
         }
 
         r_ReadyToRemove = true;
     }
-
-    private EHLocalGameMode GetLocalGameMode()
-    {
-        if (EHGameInstance.Instance.GameMode is EHLocalGameMode)
-        {
-            return (EHLocalGameMode) EHGameInstance.Instance.GameMode;
-        }
-
-        return null;
-    }
+    
 }

@@ -59,9 +59,9 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
             }
             return;
         }
-        int Frame = GameState.CurrentFrame + RoundFrameOffset;
+        int Frame = GameState.r_CurrentFrame + RoundFrameOffset;
         // DebugDisplay();
-        bool IsInMatchState = GameState.CurrentMatchState == EHGameState.EMatchState.InMatch;
+        bool IsInMatchState = GameState.r_MatchState == EHGameState.EMatchState.InMatch;
         if (IsInMatchState)
         {
             if (LocalPlayer.LastSyncedFrame < Frame)
@@ -121,7 +121,7 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
 
     private void DebugDisplay()
     {
-        EHDebugUI.Instance.PrintMessage($"CurrentFrame {GameState.CurrentFrame} \n" +
+        EHDebugUI.Instance.PrintMessage($"CurrentFrame {GameState.r_CurrentFrame} \n" +
                                         $"Last Synced Frame {LocalPlayer.LastSyncedFrame}\n" +
                                         $"Last Acked Frame {LocalPlayer.LastAckedFrame}");
     }

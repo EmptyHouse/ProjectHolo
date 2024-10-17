@@ -40,12 +40,12 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         #region const values
         // Animator controller values
-        private readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
-        private readonly int Anim_Jump = Animator.StringToHash("Jump");
-        public readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
-        private readonly int Anim_DashForward = Animator.StringToHash("DashF");
-        private readonly int Anim_DashBackward = Animator.StringToHash("DashB");
-        private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
+        private static readonly int Anim_VerticalVelocity = Animator.StringToHash("VVelocity");
+        private static readonly int Anim_Jump = Animator.StringToHash("Jump");
+        private static readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
+        private static readonly int Anim_DashForward = Animator.StringToHash("DashF");
+        private static readonly int Anim_DashBackward = Animator.StringToHash("DashB");
+        private static readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
         #endregion const values
         
         // Indicates the desired horizontal speed of our character
@@ -59,65 +59,76 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         [SerializeField]
         private EHMovementStateHolder MovementStateHolder = new EHMovementStateHolder();
-        public bool r_IsFacingLeft { get { return MovementStateHolder.IsFacingLeft; } set { MovementStateHolder.IsFacingLeft = value; } }
-        private byte r_CurrentDoubleJumpCount { get { return MovementStateHolder.CurrentDoubleJumpCount; } set { MovementStateHolder.CurrentDoubleJumpCount = value; } }
-        private byte r_AirDashCount { get { return MovementStateHolder.AirDashCount; } set { MovementStateHolder.AirDashCount = value; } }
+        public bool r_IsFacingLeft 
+        {
+            get => MovementStateHolder.IsFacingLeft;
+            set => MovementStateHolder.IsFacingLeft = value;
+        }
+        private byte r_CurrentDoubleJumpCount 
+        {
+            get => MovementStateHolder.CurrentDoubleJumpCount;
+            set => MovementStateHolder.CurrentDoubleJumpCount = value;
+        }
+        private byte r_AirDashCount 
+        {
+            get => MovementStateHolder.AirDashCount;
+            set => MovementStateHolder.AirDashCount = value;
+        }
         // Adjusted directional input that the player is currently holding. Sets the x value based on the character's direction
-        private FVector2Int r_PlayerInput { get => MovementStateHolder.PlayerInput; set => MovementStateHolder.PlayerInput = value; }
+        private FVector2Int r_PlayerInput
+        {
+            get => MovementStateHolder.PlayerInput; 
+            set => MovementStateHolder.PlayerInput = value;
+        }
         // The raw direction that the player is currently holding down
-        private FVector2Int r_RawPlayerInput { get => MovementStateHolder.RawPlayerInput; set => MovementStateHolder.RawPlayerInput = value; }
-        
+        private FVector2Int r_RawPlayerInput
+        {
+            get => MovementStateHolder.RawPlayerInput;
+            set => MovementStateHolder.RawPlayerInput = value;
+        }
 
-        [Header("Ground Movement")]
-        [SerializeField]
-        protected float MaxWalkSpeed = 5;
-        [SerializeField]
-        protected float MaxBackWalkSpeed = 3;
-        [SerializeField]
-        protected float MaxDashSpeed = 10;
-        [SerializeField]
-        protected float MaxBackDashSpeed = 8;
-
-        [Header("Air Movement")]
-        [SerializeField]
-        protected float MaxAirDashSpeed = 10;
-        [SerializeField]
-        protected float MaxBackAirDashSpeed = 8;
-        [SerializeField]
-        protected byte MaxAirDashes = 1;
-        [SerializeField] private EHEffect DashForwardEffect;
-        [SerializeField] private EHEffect DashBackEffect;
-
-        [Header("Jump Variables")]
-        [SerializeField]
-        protected float JumpHeight = 1;
-        [SerializeField]
-        protected float JumpApexTime = 1;
-        [SerializeField] 
-        protected float HorizontalJumpSpeed = 5f;
-        [SerializeField, HideInInspector]
-        private float JumpVelocity = 1f;
-        [SerializeField, HideInInspector]
-        private float JumpAcceleration = 1f;
-        [SerializeField]
-        protected byte MaxDoubleJumps = 1;
-
-        [Header("Tech Variables")] 
-        [SerializeField, Tooltip("The direction that our character will be pushed when performing a tech")]
-        private FVector2 TechVelocity = new FVector2(10, 10);
-        [SerializeField]
-        private FVector2 BackTechVelocity = new FVector2(10, 10);
-        [SerializeField]
-        private float HorizontalAcceleration = 25f;
-
-        private EHPhysics2D CachedPhysics;
-        public bool r_IsInAir { get => MovementStateHolder.IsInAir; private set => MovementStateHolder.IsInAir = value; }
+        public bool r_IsInAir
+        {
+            get => MovementStateHolder.IsInAir; 
+            private set => MovementStateHolder.IsInAir = value;
+        }
 
         private float r_MaxCustomSpeed
         {
             get => MovementStateHolder.MaxCustomSpeed;
             set => MovementStateHolder.MaxCustomSpeed = value;
         }
+        
+
+        [Header("Ground Movement")]
+        [SerializeField] protected float MaxWalkSpeed = 5;
+        [SerializeField] protected float MaxBackWalkSpeed = 3;
+        [SerializeField] protected float MaxDashSpeed = 10;
+        [SerializeField] protected float MaxBackDashSpeed = 8;
+
+        [Header("Air Movement")]
+        [SerializeField] protected float MaxAirDashSpeed = 10;
+        [SerializeField] protected float MaxBackAirDashSpeed = 8;
+        [SerializeField] protected byte MaxAirDashes = 1;
+        [SerializeField] private EHEffect DashForwardEffect;
+        [SerializeField] private EHEffect DashBackEffect;
+
+        [Header("Jump Variables")]
+        [SerializeField] protected float JumpHeight = 1;
+        [SerializeField] protected float JumpApexTime = 1;
+        [SerializeField] protected float HorizontalJumpSpeed = 5f;
+        [SerializeField, HideInInspector] private float JumpVelocity = 1f;
+        [SerializeField, HideInInspector] private float JumpAcceleration = 1f;
+        [SerializeField] protected byte MaxDoubleJumps = 1;
+
+        [Header("Tech Variables")] 
+        [SerializeField, Tooltip("The direction that our character will be pushed when performing a tech")] 
+        private FVector2 TechVelocity = new FVector2(10, 10);
+        [SerializeField] private FVector2 BackTechVelocity = new FVector2(10, 10);
+        [SerializeField] private float HorizontalAcceleration = 25f;
+
+        private EHPhysics2D CachedPhysics;
+        
 
         #region monobehaviour methods
         private void Start()
@@ -158,7 +169,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             {
                 UpdateMovement();
             }
-            AssociatedCharacter.ActorStateMachine.SetFloat(Anim_VerticalVelocity, CachedPhysics.Velocity.Y);
+            AssociatedCharacter.ActorStateMachine.SetFloat(Anim_VerticalVelocity, CachedPhysics.r_Velocity.Y);
         }
 
         MonoBehaviour ITickable.BaseBehaviour => this;
@@ -178,9 +189,9 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             // May need to revisit this to figure out a better way to update movement
             if (!r_IsInAir || AnimMovementState != EMovementState.Walking)
             {
-                float XVelocity = CachedPhysics.Velocity.X;
+                float XVelocity = CachedPhysics.r_Velocity.X;
                 XVelocity = Mathf.MoveTowards(XVelocity, GetGoalSpeedFromMovementState() * AnimHorizontalSpeed * (r_IsFacingLeft ? -1 : 1), ActorDeltaTime * HorizontalAcceleration);
-                CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
+                CachedPhysics.r_Velocity = new FVector2(XVelocity, CachedPhysics.r_Velocity.Y);
             }
         }
 
@@ -218,12 +229,12 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             {
                 float InputDirectionSign = Mathf.Sign(r_RawPlayerInput.X);
                 // If our current speed is faster than our default jump horizontal speed we will retain momentum instead
-                if (InputDirectionSign * CachedPhysics.Velocity.X > InputDirectionSign * JumpHorizontalSpeed)
+                if (InputDirectionSign * CachedPhysics.r_Velocity.X > InputDirectionSign * JumpHorizontalSpeed)
                 {
-                    JumpHorizontalSpeed = CachedPhysics.Velocity.X;
+                    JumpHorizontalSpeed = CachedPhysics.r_Velocity.X;
                 }
             }
-            CachedPhysics.Velocity = new FVector2(JumpHorizontalSpeed, JumpVelocity);
+            CachedPhysics.r_Velocity = new FVector2(JumpHorizontalSpeed, JumpVelocity);
             AssociatedCharacter.ActorStateMachine.ResetTrigger(Anim_Jump);
         }
 
@@ -241,8 +252,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         public void OnAirDashForward()
         {
-            //SetAdjustedDirectionalVelocity(new FVector2(MaxAirDashSpeed, 0));
-            EHEffect DashEffect = Instantiate(DashForwardEffect);
+            EHEffect DashEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(DashForwardEffect);
             GetAssociatedActor().EffectManagerComponent.ApplyEffect(DashEffect);
             ++r_AirDashCount;
             EHHitFX DashFX = AssociatedActor.SpawnActor(EHGameInstance.Instance.VisualFX, GetActorPosition() + FVector2.Up * 2);
@@ -252,7 +262,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         public void OnAirDashBack()
         {
             // SetAdjustedDirectionalVelocity(new FVector2(-MaxBackAirDashSpeed, 0));
-            EHEffect DashEffect = Instantiate(DashBackEffect);
+            EHEffect DashEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(DashBackEffect);
             GetAssociatedActor().EffectManagerComponent.ApplyEffect(DashEffect);
             ++r_AirDashCount;
             EHHitFX DashFX = AssociatedActor.SpawnActor(EHGameInstance.Instance.VisualFX, GetActorPosition() + FVector2.Up * 2);
@@ -298,7 +308,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             {
                 TechKnockbackDirection.X *= Mathf.Sign(r_RawPlayerInput.X);
             }
-            CachedPhysics.Velocity = TechKnockbackDirection;
+            CachedPhysics.r_Velocity = TechKnockbackDirection;
             
             EHHitFX VisualFX = AssociatedActor.SpawnActor(EHGameInstance.Instance.VisualFX, GetActorPosition());
             VisualFX?.StartHitFX(EHitFXType.TechEffect);
@@ -313,7 +323,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         private void SetAdjustedDirectionalVelocity(FVector2 DesiredVelocity)
         {
             DesiredVelocity.X = (r_IsFacingLeft ? -1 : 1) * DesiredVelocity.X;
-            CachedPhysics.Velocity = DesiredVelocity;
+            CachedPhysics.r_Velocity = DesiredVelocity;
         }
 
         private bool CanDoubleJump()
@@ -375,7 +385,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         {
             float XVelocity = GetGoalSpeedFromMovementState(); 
             XVelocity *= AnimHorizontalSpeed * (r_IsFacingLeft ? -1f : 1f);
-            CachedPhysics.Velocity = new FVector2(XVelocity, CachedPhysics.Velocity.Y);
+            CachedPhysics.r_Velocity = new FVector2(XVelocity, CachedPhysics.r_Velocity.Y);
         }
     }
 }

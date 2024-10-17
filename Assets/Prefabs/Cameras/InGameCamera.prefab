@@ -54,6 +54,7 @@ MonoBehaviour:
   - {fileID: 8846248992150644597}
   - {fileID: 5871515115742618656}
   cameraContainer: {fileID: 2107083379104087565}
+  DefaultCameraShakeEffect: {fileID: 11400000, guid: c11c893ac1b14164289cf05810d5480e, type: 2}
 --- !u!114 &8754795372653438060
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6,39 +6,80 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ParryStartEffect", menuName = "GameplayEffects/ParryStartEffect", order = 1)]
 public class EHParryStartEffect : EHEffect
 {
+    private class ParryStartStateHolder : EffectStateHolder
+    {
+        public EHPhysics2D CachedActorPhysics;
+        public EHStateMachine CachedStateMachine;
+        public int CachedStateId;
+    }
     [SerializeField] private float CachedGravityScale;
     [SerializeField] private float GravityScale;
 
-    private EHPhysics2D CachedActorPhysics;
-    private EHStateMachine CachedStateMachine;
-    private int CachedStateId;
+    private ParryStartStateHolder parryStartStateHolder;
     
-    
+    private EHPhysics2D r_CachedActorPhysics
+    {
+        get => parryStartStateHolder.CachedActorPhysics;
+        set => parryStartStateHolder.CachedActorPhysics = value;
+    }
+
+    private EHStateMachine r_CachedStateMachine
+    {
+        get => parryStartStateHolder.CachedStateMachine;
+        set => parryStartStateHolder.CachedStateMachine = value;
+    }
+
+    private int r_CachedStateId
+    {
+        get => parryStartStateHolder.CachedStateId;
+        set => parryStartStateHolder.CachedStateId = value;
+    }
+
+    protected override EffectStateHolder CreateNewEffectSaveState()
+    {
+        return new ParryStartStateHolder();
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
+        parryStartStateHolder = EffectSaveState as ParryStartStateHolder;
+    }
+
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
-        EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
-        CachedStateMachine = EffectManagerComponent.GetAssociatedActor().ActorStateMachine;
-        CachedStateId = CachedStateMachine.GetCurrentAnimationId();
-        CachedStateMachine.GetStateById(CachedStateId).OnStateExitDel += OnParryStateExit;
-        CachedActorPhysics = EffectManagerComponent.GetAssociatedActor().ActorPhysics;
+        r_EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
+        r_CachedStateMachine = r_EffectManagerComponent.GetAssociatedActor().ActorStateMachine;
+        r_CachedStateId = r_CachedStateMachine.GetCurrentAnimationId();
+        r_CachedActorPhysics = r_EffectManagerComponent.GetAssociatedActor().ActorPhysics;
+        r_CachedStateMachine.OnStateChangedDel += OnStateChangedEvent;
         
-        if (CachedActorPhysics)
+        if (r_CachedActorPhysics)
         {
-            CachedActorPhysics.Velocity = FVector2.Zero;
-            CachedGravityScale = CachedActorPhysics.GravityScale;
-            CachedActorPhysics.GravityScale = GravityScale * CachedActorPhysics.GravityScale;
+            r_CachedActorPhysics.r_Velocity = FVector2.Zero;
+            CachedGravityScale = r_CachedActorPhysics.r_GravityScale;
+            r_CachedActorPhysics.r_GravityScale = GravityScale * r_CachedActorPhysics.r_GravityScale;
         }
     }
     
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        CachedActorPhysics.GravityScale = CachedGravityScale;
-        CachedStateMachine.GetStateById(CachedStateId).OnStateExitDel -= OnParryStateExit;
+        r_CachedActorPhysics.GravityScale = CachedGravityScale;
+        r_CachedStateMachine.OnStateChangedDel -= OnStateChangedEvent;
     }
 
-    private void OnParryStateExit()
+    public override void TickEffect()
+    {
+        base.TickEffect();
+        if (r_CachedStateId != r_CachedStateMachine.GetCurrentAnimationId())
+        {
+            r_ReadyToRemove = true;
+        }
+    }
+
+    private void OnStateChangedEvent(int StateId)
     {
         r_ReadyToRemove = true;
     }

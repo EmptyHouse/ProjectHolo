@@ -80,7 +80,7 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent, ISeria
         base.OnPressedInputEvent(DeltaButtonInput);
         if ((DeltaButtonInput & EHBaseController.EButtonInput.DirectionButtons) ==
             EHBaseController.EButtonInput.None) return;
-        int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+        int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
         EDirectionalInput Direction = ButtonInputToDirectionalInput(DeltaButtonInput);
         int DirectionId = (int) Direction;
         if (DirectionId <= 2)
@@ -115,7 +115,7 @@ public class EHChargeCharacterInputComponent : EHCharacterInputComponent, ISeria
         base.OnReleaseInputEvent(DeltaButtonInput);
         if ((DeltaButtonInput & EHBaseController.EButtonInput.DirectionButtons) ==
             EHBaseController.EButtonInput.None) return;
-        int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+        int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
         EDirectionalInput Direction = ButtonInputToDirectionalInput(DeltaButtonInput);
         int DirectionId = (int) Direction;
         if (DirectionId <= 2)

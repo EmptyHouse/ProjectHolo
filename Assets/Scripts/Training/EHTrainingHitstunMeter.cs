@@ -55,8 +55,8 @@ public class EHTrainingHitstunMeter : MonoBehaviour
     {
         CachedCharacter = Character;
         CachedCharacter.OnCharacterResetEvent += OnCharacterResetEvent;
-        CachedCharacter.EffectManagerComponent.OnEffectAdded += OnEffectAdded;
-        CachedCharacter.EffectManagerComponent.OnEffectRemoved += OnEffectRemoved;
+        CachedCharacter.EffectManagerComponent.r_OnEffectAdded += OnEffectAdded;
+        CachedCharacter.EffectManagerComponent.r_OnEffectRemoved += OnEffectRemoved;
         HitboxSpriteRenderer.gameObject.SetActive(false);
         OnTrainingSettingsUpdated(); // turn it on or off based on the current setting
     }

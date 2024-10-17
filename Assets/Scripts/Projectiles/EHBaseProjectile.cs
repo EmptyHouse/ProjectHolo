@@ -1,8 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
-using UnityEngine.Serialization;
 
 [RequireComponent (typeof(EHPhysics2D))]
 [RequireComponent (typeof(EHAttackComponent))]
@@ -12,6 +9,7 @@ public class EHBaseProjectile : EHSpawnableActor
 
     protected EHPhysics2D CachedPhysics;
     protected EHAttackComponent CachedAttackComponent;
+    private EHHitboxComponent HitboxComponent;
     
     [SerializeField] protected float LaunchSpeed = 5f;
     [SerializeField] private bool SetDirectionOfOwner = false;
@@ -25,7 +23,8 @@ public class EHBaseProjectile : EHSpawnableActor
         base.Awake();
         CachedPhysics = GetComponent<EHPhysics2D>();
         CachedAttackComponent = GetComponent<EHAttackComponent>();
-        CachedAttackComponent.OnAttackEvent += OnProjectileHitTarget;
+        HitboxComponent = GetComponent<EHHitboxComponent>();
+        CachedAttackComponent.r_OnAttackEvent += OnProjectileHitTarget;
         if (EHGameInstance.Instance.GameState)
         {
             EHGameInstance.Instance.GameState.OnResetRound += OnRoundReset;
@@ -51,11 +50,14 @@ public class EHBaseProjectile : EHSpawnableActor
         {
             r_Scale = new FVector2(Mathf.Sign(GetOwner().r_Scale.X), r_Scale.Y);
         }
+
+        EHGameInstance.Instance.HitboxManager.AddHitboxComponent(HitboxComponent);
     }
 
     public override void OnDespawned()
     {
         SetOwner(null);
+        EHGameInstance.Instance.HitboxManager.RemoveHitboxComponent(HitboxComponent);
         base.OnDespawned();
     }
 
@@ -75,7 +77,7 @@ public class EHBaseProjectile : EHSpawnableActor
     // 
     public virtual void OnLaunchProjectile(FVector2 LaunchDirection)
     {
-        CachedPhysics.Velocity = LaunchDirection * LaunchSpeed;
+        CachedPhysics.r_Velocity = LaunchDirection * LaunchSpeed;
         
     }
 

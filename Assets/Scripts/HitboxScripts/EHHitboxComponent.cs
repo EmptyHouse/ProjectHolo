@@ -7,7 +7,8 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
 {
     private class HitboxComponentStateHolder : EHStateHolder
     {
-        public EHHitboxComponent[] AttackedHitboxComponents;
+        public UnityAction<EHHitbox, EHHitbox> OnHitboxEntered;
+        public List<EHHitboxComponent> AttackedHitboxComponents;
     }
 
     private HitboxComponentStateHolder hitboxComponentStateHolder;
@@ -21,8 +22,7 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
     // List of Owned Hitboxes. This number should not fluctuate after first initialized
     private EHHitbox[] HitboxList;
     // Adding a set of hitbox components that we have already hit so that we do not hit the same component multiple times
-    private HashSet<EHHitboxComponent> AttackedHitboxComponents = new HashSet<EHHitboxComponent>();
-    private EHAttackComponent AttackComponent { get; set; }
+    private List<EHHitboxComponent> AttackedHitboxComponents = new List<EHHitboxComponent>();
     public EHDamageableComponent DamageableComponent { get; private set; }
 
     #region monobehaviour methods
@@ -34,26 +34,10 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
         {
             HitboxDictionary.Add((EHHitbox.EHitboxType)i, new HashSet<EHHitbox>());
         }
-        AttackComponent = GetComponent<EHAttackComponent>();
         DamageableComponent = GetComponent<EHDamageableComponent>();
         hitboxComponentStateHolder = new HitboxComponentStateHolder();
     }
 
-    private void OnEnable()
-    {
-        if (EHGameInstance.Instance)
-        {
-            EHGameInstance.Instance.HitboxManager.AddHitboxComponent(this);
-        }
-    }
-
-    private void OnDisable()
-    {
-        if (EHGameInstance.Instance)
-        {
-            EHGameInstance.Instance.HitboxManager.RemoveHitboxComponent(this);
-        }
-    }
     #endregion monobehaviour methods
 
     public void UpdateHitboxComponent()
@@ -148,25 +132,16 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
 
     public EHStateHolder SaveStateHolder()
     {
-        EHHitboxComponent[] AttackComponentList = new EHHitboxComponent[AttackedHitboxComponents.Count];
-        int i = 0;
-        foreach (EHHitboxComponent AttackComponent in AttackedHitboxComponents)
-        {
-            AttackComponentList[i++] = AttackComponent;
-        }
-
-        hitboxComponentStateHolder.AttackedHitboxComponents = AttackComponentList;
+        hitboxComponentStateHolder.AttackedHitboxComponents = new List<EHHitboxComponent>(AttackedHitboxComponents);
+        hitboxComponentStateHolder.OnHitboxEntered = OnHitboxEntered;
         return hitboxComponentStateHolder;
     }
 
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
         hitboxComponentStateHolder = ReloadState as HitboxComponentStateHolder;
-        AttackedHitboxComponents.Clear();
-        foreach (EHHitboxComponent HitboxComponent in hitboxComponentStateHolder.AttackedHitboxComponents)
-        {
-            AttackedHitboxComponents.Add(HitboxComponent);
-        }
+        AttackedHitboxComponents = hitboxComponentStateHolder.AttackedHitboxComponents;
+        OnHitboxEntered = hitboxComponentStateHolder.OnHitboxEntered;
     }
     #endregion
 }

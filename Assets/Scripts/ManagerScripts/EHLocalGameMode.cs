@@ -9,8 +9,12 @@ using EmptyHouseGames.ProjectHolo.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
-public class EHLocalGameMode : EHBaseGameMode
+public class EHLocalGameMode : EHBaseGameMode, ISerializable
 {
+    private class GameModeStateHolder : EHStateHolder
+    {
+        public int FramesPassed;
+    }
     #region debug 
     [SerializeField]
     protected EHMatchConfig DebugGameConfig = new EHMatchConfig();
@@ -21,28 +25,25 @@ public class EHLocalGameMode : EHBaseGameMode
     public EHGameWorld GameWorldSettings { get; private set; }
 
     [Header("Match State Times")] 
-    [SerializeField]
-    private int PregameFrameCount = 300;
-    [SerializeField]
-    private int IntroFrameCount = 90;
-    [SerializeField]
-    private int RoundStartFrameCount = 60;
-    [SerializeField] 
-    private int EndRoundFrameCount = 60;
-    [SerializeField] 
-    private int EndRoundTransitionFrameCount = 60;
-    [SerializeField] 
-    private int EndMatchFrameCount = 120;
-    [FormerlySerializedAs("EndMatchWinPose")] [SerializeField]
-    private int EndMatchWinPoseFrameCount = 150;
-    [SerializeField]
-    private int EndMatchTransitionFrameCount = 180;
+    [SerializeField] private int PregameFrameCount = 300;
+    [SerializeField] private int IntroFrameCount = 90;
+    [SerializeField] private int RoundStartFrameCount = 60;
+    [SerializeField] private int EndRoundFrameCount = 60;
+    [SerializeField] private int EndRoundTransitionFrameCount = 60;
+    [SerializeField] private int EndMatchFrameCount = 120;
+    [FormerlySerializedAs("EndMatchWinPose")] [SerializeField] private int EndMatchWinPoseFrameCount = 150;
+    [SerializeField] private int EndMatchTransitionFrameCount = 180;
 
-    private int FramesPassed = 0;
+    private GameModeStateHolder gameModeStateHolder;
+
+    private int FramesPassed
+    {
+        get => gameModeStateHolder.FramesPassed;
+        set => gameModeStateHolder.FramesPassed = value;
+    }
     
     // DEBUG remove this later...
-    [SerializeField]
-    protected SceneField CharacterSelectReturnToScene;
+    [SerializeField] protected SceneField CharacterSelectReturnToScene;
 
     #endregion member variables
 
@@ -58,6 +59,11 @@ public class EHLocalGameMode : EHBaseGameMode
     private List<FTickableWrapper> TickableActorList = new List<FTickableWrapper>();
     private List<ITickable> PendingTickableActorList = new List<ITickable>();
     private List<EHActor> ActiveActors = new List<EHActor>();
+    
+    // Premade Effects. May want to move this somewhere else later...
+    public EHKnockbackEffect DefaultKnockbackEffect { get; private set; }
+    public EHHitstunEffect DefaultHitstunEffect { get; private set; }
+    public EHHitFreezeEffect DefaultHitFreezEffect { get; private set; }
     #endregion game managers
 
     #region monobehaviour methods
@@ -68,13 +74,21 @@ public class EHLocalGameMode : EHBaseGameMode
         #if UNITY_ANDROID
         Application.targetFrameRate = 60;
         #endif
+        // Need to set up default scriptable objects for the spawn pool. May move this later
+        DefaultKnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
+        DefaultKnockbackEffect.name = "KnockbackEffect";
+        DefaultHitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
+        DefaultHitstunEffect.name = "HitstunEffect";
+        DefaultHitFreezEffect = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
+        DefaultHitFreezEffect.name = "HitFreezeEffect";
     }
 
     protected override void FixedUpdate()
     {
         EHDebugUI.Instance.PrintMessage($"Tickable Actor List: {TickableActorList.Count}");
+        EHDebugUI.Instance.PrintMessage($"Serialized Object List: {Debug_GameSerializationManager.DebugSerializedObjectCount()}");
         base.FixedUpdate();
-        switch (GameState.CurrentMatchState)
+        switch (GameState.r_MatchState)
         {
             case EHGameState.EMatchState.PreGame:
                 UpdateGameFrame();
@@ -205,7 +219,7 @@ public class EHLocalGameMode : EHBaseGameMode
         {
             TickableActorList.Add(new FTickableWrapper()
             {
-                FrameAdded = GameState.CurrentFrame,
+                FrameAdded = GameState.r_CurrentFrame,
                 Tickable =  Tickable
             });
         }
@@ -219,7 +233,9 @@ public class EHLocalGameMode : EHBaseGameMode
         base.InitializeGameMode(WorldSettings);
         InitializeInputDelay();
         LoadFromMatchConfig(EHGameInstance.Instance.GameConfig, WorldSettings);
+        
         GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
+        gameModeStateHolder = new GameModeStateHolder();
         // REMOVE THIS FOR BUILDS
         // Debug_GameSerializationManager.Initialize();
     }
@@ -232,7 +248,6 @@ public class EHLocalGameMode : EHBaseGameMode
     {
         GameWorldSettings = FindObjectOfType<EHGameWorld>();
         FSpawnPointData SpawnData = GetSpawnPointData();
-        EHSpawnPoint[] SpawnPoints = SpawnData.CharacterSpawnPoints;
         EHCameraSpawnPoint CameraSpawnPoint = SpawnData.CameraSpawnPoint;
         
         int index = 0;
@@ -253,7 +268,7 @@ public class EHLocalGameMode : EHBaseGameMode
                 PlayerState.OwningController = Controller;
                 Character.PossessCharacter(Controller);
                 Character.ActorStateMachine.SetDrawOrder(PlayerConfig.PlayerId == 0 ? EDrawOrder.TopCharacter : EDrawOrder.BottomCharacter);
-                Character.CharacterDamageComponent.OnHealthUpdatedEvent += OnCharacterHealthUpdate;
+                Character.CharacterDamageComponent.r_OnHealthUpdatedEvent += OnCharacterHealthUpdate;
                 Character.MovementComponent.r_IsFacingLeft = CharacterSpawnPoint.IsFacingLeft;
                 Character.CharacterPalette.AssignColorPalette(CharacterData.Id, PlayerConfig.ColorPalette);
                 PlayerState.Initialize();
@@ -263,22 +278,30 @@ public class EHLocalGameMode : EHBaseGameMode
         }
         // Assign our camera object so we can tick it last.
         MainGameCamera = InstantiateObject(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
+        AddSerializable(EHGameInstance.Instance.SpawnPoolManager);
+        EHGameInstance.Instance.SpawnPoolManager.InitializeSpawnPool();
+        AddSerializable(this);
+        AddSerializable(GameState);
+        AddSerializable(EHGameInstance.Instance.HitboxManager);
+        AddSerializable(EHGameInstance.Instance.PhysicsManager);
         StartIntro();
     }
 
+    private const string PauseMenuSceneName = "PauseMenu";
+
     public virtual void PauseGame(int PlayerNum)
     {
-        switch (EHGameInstance.Instance.GameState.CurrentMatchState)
+        switch (EHGameInstance.Instance.GameState.r_MatchState)
         {
             case EHGameState.EMatchState.InMatch:
                 EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.GamePaused, false);
-                EHGameInstance.Instance.GameHUD.PushScene("PauseMenu");
+                EHGameInstance.Instance.GameHUD.PushScene(PauseMenuSceneName);
                 ((EHPauseScreen)EHGameInstance.Instance.GameHUD.ActiveScene).AssignPlayerControllerFromPlayerNum(PlayerNum);
                 return;
             case EHGameState.EMatchState.GamePaused:
                 if (!(EHGameInstance.Instance.GameHUD.ActiveScene is EHPauseScreen)) return;
                 EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.InMatch, false);
-                EHGameInstance.Instance.GameHUD.PopScene("PauseMenu");
+                EHGameInstance.Instance.GameHUD.PopScene(PauseMenuSceneName);
                 return;
         }
     }
@@ -335,7 +358,7 @@ public class EHLocalGameMode : EHBaseGameMode
 
         foreach (ISerializable Serializable in NewObject.GetComponentsInChildren<ISerializable>())
         {
-            Debug_GameSerializationManager.AddSerializable(GameState.CurrentFrame, Serializable);
+            AddSerializable(Serializable);
         }
 
         return NewObject;
@@ -382,18 +405,17 @@ public class EHLocalGameMode : EHBaseGameMode
     private int LastSavedFrame;
     private void SaveGameState()
     {
-        LastSavedFrame = GameState.CurrentFrame;
+        LastSavedFrame = GameState.r_CurrentFrame;
         Debug_GameSerializationManager.SaveGameState();
         EHDebugUI.Instance.PrintMessage("Game Saved", 3);
     }
 
     private void ReloadGameState()
     {
-        Debug_GameSerializationManager.DeleteSerializableAtFrame(LastSavedFrame);
         DeleteActorsFromFrame(LastSavedFrame);
         DeleteTickableComponentsFromFrame(LastSavedFrame);
         Debug_GameSerializationManager.ReloadLastSavedGameState();
-        EHDebugUI.Instance.PrintMessage("Game Reloaded", 3);
+        SaveGameState();
     }
     #endregion debug methods
 
@@ -408,7 +430,7 @@ public class EHLocalGameMode : EHBaseGameMode
                     if (Controller.PlayerState.r_RoundsWon >= GameState.TotalRoundsToWin)
                     {
                         // Since this only ever happens once per match, we will hardcode
-                        Controller.PossessedCharacter.OnCharacterWin();;
+                        Controller.PossessedCharacter.OnCharacterWin();
                     }
                 }
                 return;
@@ -440,7 +462,7 @@ public class EHLocalGameMode : EHBaseGameMode
 
     private void OnCharacterHealthUpdate(FHitData HitData)
     {
-        if (GameState.CurrentMatchState != EHGameState.EMatchState.InMatch) return;
+        if (GameState.r_MatchState != EHGameState.EMatchState.InMatch) return;
         for (int i = 0; i < GameState.PlayerControllers.Count; ++i)
         {
             if (GameState.PlayerControllers[i].PossessedCharacter.CharacterDamageComponent.Health < 0)
@@ -477,6 +499,21 @@ public class EHLocalGameMode : EHBaseGameMode
             }
         }
         GameState.SetMatchState(EHGameState.EMatchState.EndRound);
+    }
+
+    public void AddSerializable(ISerializable Serializable)
+    {
+        Debug_GameSerializationManager.AddSerializable(GameState.r_CurrentFrame, Serializable);
+    }
+
+    public EHStateHolder SaveStateHolder()
+    {
+        return gameModeStateHolder;
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        gameModeStateHolder = ReloadState as GameModeStateHolder;
     }
 }
 

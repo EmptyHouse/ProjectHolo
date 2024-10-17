@@ -11,7 +11,7 @@
 
         public override ENodeStatus ProcessNode()
         {
-            int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+            int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
             if (CurrentFrame < GameFrameEndTime) return ENodeStatus.Running;
             return ENodeStatus.Success;
         }

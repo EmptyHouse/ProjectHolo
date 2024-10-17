@@ -1,55 +1,48 @@
 
 public class EHSpawnableActor : EHActor
 {
-    protected class SpawnableActorState : ActorState
+    protected class SpawnableStateHolder : ActorStateHolder
     {
         public bool IsSpawned = false;
     }
 
     public bool r_IsSpawned
     {
-        get => CachedSpawnableActorState.IsSpawned;
+        get => spawnableStateHolder.IsSpawned;
         set
         {
-            CachedSpawnableActorState.IsSpawned = value; 
+            spawnableStateHolder.IsSpawned = value; 
             this.gameObject.SetActive(value);
         } 
     }
 
     // There are cases where we want our spawnable actor to be tied to an actor owner.
     // for example if we have bullets and they despawn we still want them to know their previous owner in case we need to rollback
-    private SpawnableActorState CachedSpawnableActorState;
+    private SpawnableStateHolder spawnableStateHolder;
     #region monobehaviour methods
     protected override void Awake()
     {
         base.Awake();
-        CachedSpawnableActorState = (SpawnableActorState)actorState;
-        CachedSpawnableActorState.IsSpawned = gameObject.activeSelf;
+        spawnableStateHolder = (SpawnableStateHolder)actorStateHolder;
+        spawnableStateHolder.IsSpawned = gameObject.activeSelf;
     }
     #endregion monobehaviour methods
     #region override methods
+
+    protected override void AddHitboxComponent()
+    {
+        // Hitbox Components will be added on spawned and removed on despawn instead...
+    }
+
     protected override SceneComponentState InitializeActorStateHolder()
     {
-        return new SpawnableActorState();
+        return new SpawnableStateHolder();
     }
 
     public override void LoadStateHolder(EHStateHolder ReloadedState)
     {
         base.LoadStateHolder(ReloadedState);
-        bool PreviousIsSpawned = r_IsSpawned;
-        CachedSpawnableActorState = (SpawnableActorState) ReloadedState;
-        SetOwner(CachedSpawnableActorState.Owner);
-        if (r_IsSpawned != PreviousIsSpawned)
-        {
-            if (r_IsSpawned)
-            {
-                EHGameInstance.Instance.SpawnPoolManager.RemoveFromSpawnpool(this);
-            }
-            else
-            {
-                EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);
-            }
-        }
+        spawnableStateHolder = ReloadedState as SpawnableStateHolder;
     }
     #endregion override methods
 

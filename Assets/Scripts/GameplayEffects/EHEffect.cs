@@ -32,17 +32,24 @@ public enum EEffectDuration
     Infinite, // Must be manually removed
 }
 
-public class EHEffectSaveState : EHStateHolder
+public class EffectStateHolder : EHStateHolder
 {
     public bool ReadyToRemove;
     public int FramesPassed;
+    public EHEffectManagerComponent EffectManagerComponent;
 }
 
 [Serializable]
 public class EHEffect : ScriptableObject, ISerializable
 {
-    public EHEffectSaveState EffectSaveState;
-    protected EHEffectManagerComponent EffectManagerComponent;
+    public EffectStateHolder EffectSaveState;
+
+    protected EHEffectManagerComponent r_EffectManagerComponent
+    {
+        get => EffectSaveState.EffectManagerComponent;
+        set => EffectSaveState.EffectManagerComponent = value;
+    }
+    
     public EEffectType EffectType { get; protected set; } = EEffectType.Default;
     public EStackType StackType { get; protected set; } = EStackType.SingleCount;
     public EEffectDuration DurationType { get; protected set; } = EEffectDuration.Infinite;
@@ -60,12 +67,18 @@ public class EHEffect : ScriptableObject, ISerializable
         set => EffectSaveState.FramesPassed = value;
     }
 
-    protected EHEffectSaveState CreateNewEffectSaveState() => new EHEffectSaveState();
+    protected virtual EffectStateHolder CreateNewEffectSaveState() => new EffectStateHolder();
+
+    protected virtual void Awake()
+    {
+        EffectSaveState = CreateNewEffectSaveState();
+    }
+
 
     public virtual void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
     {
-        EffectSaveState = CreateNewEffectSaveState();
-        this.EffectManagerComponent = EffectManagerComponent;
+        r_EffectManagerComponent = EffectManagerComponent;
+        r_ReadyToRemove = false;
     }
 
     public virtual void OnBeginEffect()
@@ -106,8 +119,17 @@ public class EHEffect : ScriptableObject, ISerializable
 
     public virtual void LoadStateHolder(EHStateHolder ReloadState)
     {
-        EHEffectSaveState ReloadEffectSaveState = (EHEffectSaveState) ReloadState;
+        EffectStateHolder ReloadEffectSaveState = (EffectStateHolder) ReloadState;
         EffectSaveState = ReloadEffectSaveState;
     }
     #endregion
+    protected EHLocalGameMode GetLocalGameMode()
+    {
+        if (EHGameInstance.Instance.GameMode is EHLocalGameMode)
+        {
+            return (EHLocalGameMode) EHGameInstance.Instance.GameMode;
+        }
+
+        return null;
+    }
 }

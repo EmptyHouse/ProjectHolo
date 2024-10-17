@@ -46,8 +46,8 @@ namespace EmptyHouseGames.ProjectHolo.AI
             CachedGameState = EHGameInstance.Instance.GameState;
             OpponentCharacter = CachedGameState.GetOpponentController(CachedController).PossessedCharacter;
 
-            CachedCharacter.EffectManagerComponent.OnEffectAdded += OnEffectAdded;
-            CachedCharacter.EffectManagerComponent.OnEffectRemoved += OnEffectRemoved;
+            CachedCharacter.EffectManagerComponent.r_OnEffectAdded += OnEffectAdded;
+            CachedCharacter.EffectManagerComponent.r_OnEffectRemoved += OnEffectRemoved;
             CachedGameState.OnCurrentGameStateChanged += OnMatchStateChanged;
             CachedCharacter.CharacterDamageComponent.OnCharacterHitEarly += OnCharacterWasHit;
             InitializeStateMachine();
@@ -257,7 +257,7 @@ namespace EmptyHouseGames.ProjectHolo.AI
         #region command inputs
         public void PerformAction(EHBaseController.EButtonInput ActionToPerform, int DelayFrames = 0)
         {
-            CachedController.AssignTrueButtonInputAtFrame(CachedGameState.CurrentFrame + DelayFrames, ActionToPerform);
+            CachedController.AssignTrueButtonInputAtFrame(CachedGameState.r_CurrentFrame + DelayFrames, ActionToPerform);
         }
         
         // Direction 0 will jump straight up, -1 will jump away from opponent, 1 will jump toward

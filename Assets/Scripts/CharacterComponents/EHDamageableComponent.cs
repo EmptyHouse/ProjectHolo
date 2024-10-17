@@ -10,22 +10,24 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     private static readonly int Anim_IsDead = Animator.StringToHash("IsDead");
     
     [System.Serializable]
-    public class EHDamageableState : EHStateHolder
+    protected class DamageableStateHolder : EHStateHolder
     {
         public int CurrentHealth;
+        public UnityAction<EHAttackComponent> OnDeadEvent;
+        public UnityAction<FHitData> OnHealthUpdatedEvent;
     }
 
-    public UnityAction<EHAttackComponent> OnDeadEvent;
-    public UnityAction<FHitData> OnHealthUpdatedEvent;
+    public UnityAction<EHAttackComponent> r_OnDeadEvent;
+    public UnityAction<FHitData> r_OnHealthUpdatedEvent;
 
-    protected EHDamageableState damageState;
+    protected DamageableStateHolder damageStateHolder;
     [SerializeField] protected int MaxHealth = 100;
     public int GetMaxHealth() => MaxHealth;
     
     public int Health 
     { 
-        get => damageState.CurrentHealth; 
-        protected set => damageState.CurrentHealth = value; 
+        get => damageStateHolder.CurrentHealth; 
+        protected set => damageStateHolder.CurrentHealth = value; 
     }
     
     protected EHStateMachine CharacterAnimator;
@@ -35,7 +37,7 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     protected override void Awake()
     {
         base.Awake();
-        damageState = InitializeDamageableState();
+        damageStateHolder = InitializeDamageableState();
         Health = MaxHealth;
         CharacterAnimator = GetComponent<EHStateMachine>();
         CachedPhysics = GetComponent<EHPhysics2D>();
@@ -43,27 +45,31 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     #endregion monobehaviour methods
 
     #region override methods
-    public EHStateHolder SaveStateHolder()
+    public virtual EHStateHolder SaveStateHolder()
     {
-        return damageState;
+        damageStateHolder.OnDeadEvent = r_OnDeadEvent;
+        damageStateHolder.OnHealthUpdatedEvent = r_OnHealthUpdatedEvent;
+        return damageStateHolder;
     }
 
     public virtual void LoadStateHolder(EHStateHolder ReloadedState)
     {
-        damageState = (EHDamageableState)ReloadedState;
+        damageStateHolder = (DamageableStateHolder)ReloadedState;
+        r_OnDeadEvent = damageStateHolder.OnDeadEvent;
+        r_OnHealthUpdatedEvent = damageStateHolder.OnHealthUpdatedEvent;
     }
     #endregion override methods
 
-    // Returns whether or not our damageable component should receive damage. False if not
+    // Returns whether our damageable component should receive damage. False if not
     public virtual bool TakeDamage(EHAttackComponent AttackSource, ref FHitData HitData, out bool WasHitIgnored)
     {
         WasHitIgnored = false;
         SetHealth(Health - HitData.Damage);
-        OnHealthUpdatedEvent?.Invoke(HitData);
+        r_OnHealthUpdatedEvent?.Invoke(HitData);
         if (Health <= 0)
         {
             SetHealth(0);
-            OnDeadEvent?.Invoke(AttackSource);
+            r_OnDeadEvent?.Invoke(AttackSource);
         }
         return false;
     }
@@ -74,14 +80,14 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
         CharacterAnimator?.SetBool(Anim_IsDead, this.Health <= 0);
     }
 
-    protected virtual EHDamageableState InitializeDamageableState()
+    protected virtual DamageableStateHolder InitializeDamageableState()
     {
-        return new EHDamageableState();
+        return new DamageableStateHolder();
     }
 
     public void ResetDamageComponent()
     {
         Health = MaxHealth;
-        OnHealthUpdatedEvent?.Invoke(new FHitData());
+        r_OnHealthUpdatedEvent?.Invoke(new FHitData());
     }
 }

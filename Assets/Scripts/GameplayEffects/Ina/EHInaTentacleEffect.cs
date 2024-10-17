@@ -13,45 +13,96 @@ public class EHInaTentacleEffect : EHEffect
     [SerializeField] private float DefaultSpawnOffset;
     [SerializeField] private float OffsetBetweenTentacles;
 
-    private int CurrentTentacleCount;
-    private int CurrentTimeRemaining;
-    private float CachedDirection;
-    private float CurrentOffset;
+    private class InaTentacleStateHolder : EffectStateHolder
+    {
+        public int CurrentTentacleCount;
+        public int CurrentTimeRemaining;
+        public float CachedDirection;
+        public float CurrentOffset;
+    }
+
+    private InaTentacleStateHolder inaTentacleStateHolder;
+
+    private int r_CurrentTentacleCount
+    {
+        get => inaTentacleStateHolder.CurrentTentacleCount;
+        set => inaTentacleStateHolder.CurrentTentacleCount = value;
+    }
+
+    private int r_CurrentTimeRemaining
+    {
+        get => inaTentacleStateHolder.CurrentTimeRemaining;
+        set => inaTentacleStateHolder.CurrentTimeRemaining = value;
+    }
+
+    private float r_CachedDirection
+    {
+        get => inaTentacleStateHolder.CachedDirection;
+        set => inaTentacleStateHolder.CachedDirection = value;
+    }
+
+    private float r_CurrentOffset
+    {
+        get => inaTentacleStateHolder.CurrentOffset;
+        set => inaTentacleStateHolder.CurrentOffset = value;
+    }
     private EHActor CachedInaCharacter;
+
+    protected override EffectStateHolder CreateNewEffectSaveState()
+    {
+        return new InaTentacleStateHolder();
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
+        inaTentacleStateHolder = EffectSaveState as InaTentacleStateHolder;
+    }
+
+    public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
+    {
+        base.InitializeEffect(EffectManagerComponent);
+        CachedInaCharacter = EffectManagerComponent.GetAssociatedActor();
+    }
 
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
-        CachedInaCharacter = EffectManagerComponent.GetAssociatedActor();
-        CachedDirection = Mathf.Sign(CachedInaCharacter.r_Scale.X);
-        CurrentOffset = CachedInaCharacter.r_Position.X + (CachedDirection * DefaultSpawnOffset);
+        r_CachedDirection = Mathf.Sign(CachedInaCharacter.r_Scale.X);
+        r_CurrentOffset = CachedInaCharacter.r_Position.X + (r_CachedDirection * DefaultSpawnOffset);
         if (DefaultFrameDelay <= 0)
         {
             SpawnTentacleProjectile();
         }
         else
         {
-            CurrentTimeRemaining = DefaultFrameDelay;
+            r_CurrentTimeRemaining = DefaultFrameDelay;
         }
     }
 
     public override void TickEffect()
     {
         base.TickEffect();
-        if (CurrentTimeRemaining <= 0)
+        if (r_CurrentTimeRemaining <= 0)
         {
             SpawnTentacleProjectile();
         }
 
-        CurrentTimeRemaining--;
+        r_CurrentTimeRemaining--;
     }
 
     private void SpawnTentacleProjectile()
     {
-        CurrentTentacleCount++;
-        if (CurrentTentacleCount >= DefaultTentacleCount) r_ReadyToRemove = true;
-        CachedInaCharacter.SpawnActor(InaTentaclePrefab, new FVector2(CurrentOffset, 0));
-        CurrentOffset += (OffsetBetweenTentacles * CachedDirection);
-        CurrentTimeRemaining = DelayBetweenTentacles;
+        r_CurrentTentacleCount++;
+        if (r_CurrentTentacleCount >= DefaultTentacleCount) r_ReadyToRemove = true;
+        CachedInaCharacter.SpawnActor(InaTentaclePrefab, new FVector2(r_CurrentOffset, 0));
+        r_CurrentOffset += (OffsetBetweenTentacles * r_CachedDirection);
+        r_CurrentTimeRemaining = DelayBetweenTentacles;
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        base.LoadStateHolder(ReloadState);
+        inaTentacleStateHolder = ReloadState as InaTentacleStateHolder;
     }
 }

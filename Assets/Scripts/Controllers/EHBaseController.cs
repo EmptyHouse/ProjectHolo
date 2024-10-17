@@ -35,7 +35,7 @@ public class EHBaseController : MonoBehaviour, ITickable
     public EHPlayerState PlayerState { get; set; }
     // The input history throughout one round
     protected EButtonInput[] InputHistory = new EButtonInput[InputHistorySize];
-    protected int CurrentFrame => EHGameInstance.Instance.GameState.CurrentFrame;
+    protected int CurrentFrame => EHGameInstance.Instance.GameState.r_CurrentFrame;
     public EButtonInput CurrentInput => InputHistory[EHMath.Mod(CurrentFrame, InputHistorySize)];
     public EButtonInput PreviousInput => InputHistory[EHMath.Mod(CurrentFrame - 1, InputHistorySize)];
     public byte PlayerNum { get; set; }

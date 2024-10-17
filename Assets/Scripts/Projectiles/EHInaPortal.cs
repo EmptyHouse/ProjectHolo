@@ -1,48 +1,74 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EHInaPortal : EHBaseProjectile, ITickable
 {
+    private class InaPortalStateHolder : SpawnableStateHolder
+    {
+        public float SpriteRotation;
+        public bool IsArmed;
+        public EHNinomaeIna OwningIna;
+    }
+    
     private readonly int Anim_DestroyPortal = Animator.StringToHash("Destroy");
     private readonly int Anim_ExplodePortal = Animator.StringToHash("Explode");
+    
 
-    [SerializeField]
-    private FHitData IdleHitData;
-    [SerializeField]
-    private FHitData ExplodeHitData;
-    [SerializeField]
-    private float RotationSpeed;
-    private float SpriteRotation;
-    private bool IsArmed;
-    private EHNinomaeIna OwningIna;
+    [SerializeField] private FHitData IdleHitData;
+    [SerializeField] private FHitData ExplodeHitData;
+    [SerializeField] private float RotationSpeed;
+
+    private InaPortalStateHolder inaPortalStateHolder;
+
+    private float r_SpriteRotation
+    {
+        get => inaPortalStateHolder.SpriteRotation;
+        set => inaPortalStateHolder.SpriteRotation = value;
+    }
+
+    private bool r_IsArmed
+    {
+        get => inaPortalStateHolder.IsArmed;
+        set => inaPortalStateHolder.IsArmed = value;
+    }
+
+    private EHNinomaeIna r_OwningIna
+    {
+        get => inaPortalStateHolder.OwningIna;
+        set => inaPortalStateHolder.OwningIna = value;
+    }
 
     protected override void Awake()
     {
         base.Awake();
-        CachedAttackComponent.OnAttackEvent += OnPortalAttack;
+        CachedAttackComponent.r_OnAttackEvent += OnPortalAttack;
+        inaPortalStateHolder = actorStateHolder as InaPortalStateHolder;
+    }
+
+    protected override SceneComponentState InitializeActorStateHolder()
+    {
+        return new InaPortalStateHolder();
     }
 
     public void Tick()
     {
-        if (!IsArmed) return;
-        SpriteRotation += RotationSpeed * ActorDeltaTime;
-        SpriteComponent.transform.localRotation = Quaternion.Euler(0, 0, SpriteRotation);
+        if (!r_IsArmed) return;
+        r_SpriteRotation += RotationSpeed * ActorDeltaTime;
+        SpriteComponent.transform.localRotation = Quaternion.Euler(0, 0, r_SpriteRotation);
     }
 
     public override void OnSpawned()
     {
         base.OnSpawned();
-        IsArmed = true;
-        SpriteRotation = 0;
+        r_IsArmed = true;
+        r_SpriteRotation = 0;
         CachedAttackComponent.SetDefaultHitData(IdleHitData);
         ActorStateMachine.ResetTrigger(Anim_DestroyPortal);
         ActorStateMachine.ResetTrigger(Anim_ExplodePortal);
         if (GetOwner() is EHNinomaeIna Ina)
         {
-            OwningIna = Ina;
-            OwningIna.AddPortal(this);
-            OwningIna.CharacterDamageComponent.OnCharacterWasHit += OnInaWasHitEvent;
+            r_OwningIna = Ina;
+            r_OwningIna.AddPortal(this);
+            r_OwningIna.CharacterDamageComponent.r_OnCharacterWasHit += OnInaWasHitEvent;
         }
     }
 
@@ -50,9 +76,9 @@ public class EHInaPortal : EHBaseProjectile, ITickable
     {
         base.OnDespawned();
         SpriteComponent.gameObject.SetActive(true);
-        OwningIna?.RemovePortal(this);
-        OwningIna.CharacterDamageComponent.OnCharacterWasHit -= OnInaWasHitEvent;
-        OwningIna = null;
+        r_OwningIna?.RemovePortal(this);
+        r_OwningIna.CharacterDamageComponent.r_OnCharacterWasHit -= OnInaWasHitEvent;
+        r_OwningIna = null;
     }
 
     public override void SetOwner(EHActor OwningActor)
@@ -63,14 +89,14 @@ public class EHInaPortal : EHBaseProjectile, ITickable
     public void BeginDestroyPortal()
     {
         ActorStateMachine.SetTrigger(Anim_DestroyPortal);
-        IsArmed = false;
+        r_IsArmed = false;
     }
 
     public void BeginExplodePortal()
     {
         ActorStateMachine.SetTrigger(Anim_ExplodePortal);
         CachedAttackComponent.SetDefaultHitData(ExplodeHitData);
-        IsArmed = false;
+        r_IsArmed = false;
     }
 
     public void OnDespawnPortal()
@@ -80,20 +106,26 @@ public class EHInaPortal : EHBaseProjectile, ITickable
 
     private void OnPortalAttack()
     {
-        if (OwningIna) OwningIna.RemovePortal(this);
+        if (r_OwningIna) r_OwningIna.RemovePortal(this);
     }
 
     private void OnInaWasHitEvent(FHitData HitData)
     {
-        if (!OwningIna) return;
+        if (!r_OwningIna) return;
         EHHitstunEffect HitstunEffect =
-            (EHHitstunEffect) OwningIna.EffectManagerComponent.GetFirstEffectOfType(EEffectType.HitStun);
-        if (!HitstunEffect || HitstunEffect.WasBlocked) return;
-        OwningIna.RemovePortal(this);
+            (EHHitstunEffect) r_OwningIna.EffectManagerComponent.GetFirstEffectOfType(EEffectType.HitStun);
+        if (!HitstunEffect || HitstunEffect.r_WasBlocked) return;
+        r_OwningIna.RemovePortal(this);
     }
 
     public override float GetActorAttackDirection()
     {
-        return -OwningIna.r_Position.X + r_Position.X;
+        return -r_OwningIna.r_Position.X + r_Position.X;
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        base.LoadStateHolder(ReloadedState);
+        inaPortalStateHolder = ReloadedState as InaPortalStateHolder;
     }
 }

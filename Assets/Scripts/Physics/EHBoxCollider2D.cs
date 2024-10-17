@@ -161,7 +161,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             r_WallCollisionState = WallCollisionState;
             
             r_WallCollisionFrame = WallCollisionState == EWallCollision.None ? 
-                Int32.MaxValue : EHGameInstance.Instance.GameState.CurrentFrame;
+                Int32.MaxValue : EHGameInstance.Instance.GameState.r_CurrentFrame;
         }
 
         public FVector2 GetCenterPosition()

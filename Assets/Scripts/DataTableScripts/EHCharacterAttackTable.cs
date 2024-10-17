@@ -108,7 +108,6 @@ public struct FHitData
     public int HitStunFrames;
     [Tooltip("The number of frames that our opponent will be locked into tech stun. This will only be applied to a character in the air")]
     public int TechStunFrames;
-    public int HitstunPenalty { get; set; }
     [Tooltip("The number of frames that our opponent will be locked in shield stun")]
     public int ShieldStunFrames;
     [Tooltip("The initial frames that our characters will be frozen on hit")]
@@ -119,11 +118,6 @@ public struct FHitData
     public EAttackHeight AttackHeight;
     [Tooltip("If no override is set, we will use the default hit SoundFX")]
     public EHAudioSoundFX HitAudioOverride;
-    [Tooltip("")]
+    [Tooltip("This will activate a Camera Shake on a successful hit")]
     public EHCameraShakeEffect CameraShakeOverride;
-
-    public int GetAdjustedHitstun(bool IsTechStun)
-    {
-        return (IsTechStun ? TechStunFrames : HitStunFrames) + HitstunPenalty;
-    }
 }

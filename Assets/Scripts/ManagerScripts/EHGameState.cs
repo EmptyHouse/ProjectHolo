@@ -7,15 +7,17 @@ using UnityEngine.Events;
 /// </summary>
 public class EHGameState : MonoBehaviour, ISerializable
 {
-    public UnityAction<EMatchState, EMatchState> OnCurrentGameStateChanged; // Event with (NewState, OldState)
+    public UnityAction<EMatchState, EMatchState> OnCurrentGameStateChanged; // always assigned at start of match. not needed for serialization
     public UnityAction OnResetRound;
     
     private class EHGameStateStateHolder : EHStateHolder
     {
         // The current input frame for our game. This will start incrementing until the match starts
         public int CurrentFrame;
+        public int CurrentMatchRound;
         // The current game state
-        public EMatchState CurrentMatchState;
+        public EMatchState MatchState;
+        public UnityAction OnResetRound;
     }
     
     public enum EMatchState 
@@ -35,25 +37,30 @@ public class EHGameState : MonoBehaviour, ISerializable
     #region const values
     public const int TotalSecondsInMatch = 99;
     public const int TicksPerSecond = 60;
+    public const ushort TotalTicksForMatch = TotalSecondsInMatch * TicksPerSecond;
     #endregion const values
 
     private EHGameStateStateHolder gameStateHolder = new EHGameStateStateHolder();
     public List<EHBaseController> PlayerControllers { get; set; } = new List<EHBaseController>();
-    public virtual int TicksRemaining => (TotalTicksForMatch - CurrentFrame);
+    public virtual int TicksRemaining => (TotalTicksForMatch - r_CurrentFrame);
     
-    public int CurrentFrame 
+    public int r_CurrentFrame 
     { 
         get => gameStateHolder.CurrentFrame;
         private set => gameStateHolder.CurrentFrame = value; 
     }
     
-    public const ushort TotalTicksForMatch = TotalSecondsInMatch * TicksPerSecond;
     public int TotalRoundsToWin { get; private set; } = 2;
-    public int CurrentMatchRound { get; private set; }
-    public EMatchState CurrentMatchState 
+
+    public int r_CurrentMatchRound
     {
-        get => gameStateHolder.CurrentMatchState; 
-        private set => gameStateHolder.CurrentMatchState = value;  
+        get => gameStateHolder.CurrentMatchRound;
+        private set => gameStateHolder.CurrentMatchRound = value;
+    }
+    public EMatchState r_MatchState 
+    {
+        get => gameStateHolder.MatchState; 
+        private set => gameStateHolder.MatchState = value;  
     }
 
     public virtual void InitializeGameState()
@@ -63,33 +70,35 @@ public class EHGameState : MonoBehaviour, ISerializable
     #region override methods
     public void TickGameState()
     {
-        if (CurrentMatchState == EMatchState.InMatch)
+        if (r_MatchState == EMatchState.InMatch)
         {
-            ++CurrentFrame;
+            ++r_CurrentFrame;
         }
     }
 
     public EHStateHolder SaveStateHolder()
     {
-        return (EHStateHolder)gameStateHolder.Clone();
+        gameStateHolder.OnResetRound = OnResetRound;
+        return gameStateHolder;
     }
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
         gameStateHolder = (EHGameStateStateHolder)ReloadedState;
+        OnResetRound = gameStateHolder.OnResetRound;
     }
     #endregion override methods
 
     // Set a new game state. will send an event to notify that the state has changed
     public void SetMatchState(EMatchState NewGameState, bool ResetControls = true)
     {
-        if (CurrentMatchState == NewGameState)
+        if (r_MatchState == NewGameState)
         {
             return;
         }
 
-        EMatchState OldMatchState = CurrentMatchState;
-        CurrentMatchState = NewGameState;
+        EMatchState OldMatchState = r_MatchState;
+        r_MatchState = NewGameState;
         OnCurrentGameStateChanged?.Invoke(NewGameState, OldMatchState);
         if (ResetControls)
         {
@@ -101,7 +110,7 @@ public class EHGameState : MonoBehaviour, ISerializable
     {
         foreach (EHBaseController Controller in PlayerControllers)
         {
-            Controller.AssignButtonInputAtFrame(CurrentFrame, EHBaseController.EButtonInput.None);
+            Controller.AssignButtonInputAtFrame(r_CurrentFrame, EHBaseController.EButtonInput.None);
         }
     }
 
@@ -146,13 +155,13 @@ public class EHGameState : MonoBehaviour, ISerializable
 
     public void IncrementTotalRounds()
     {
-        CurrentMatchRound++;
-        CurrentMatchRound = Mathf.Clamp(CurrentMatchRound, 0, 99);
+        r_CurrentMatchRound++;
+        r_CurrentMatchRound = Mathf.Clamp(r_CurrentMatchRound, 0, 99);
     }
 
     public void ResetForRound()
     {
-        CurrentFrame = 0;
+        r_CurrentFrame = 0;
         OnResetRound?.Invoke();
     }
 
@@ -175,8 +184,4 @@ public class EHGameState : MonoBehaviour, ISerializable
 
         return Winner;
     }
-    
-    #region override methods
-
-    #endregion override methods
 }

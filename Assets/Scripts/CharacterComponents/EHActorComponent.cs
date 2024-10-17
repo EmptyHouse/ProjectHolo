@@ -1,5 +1,6 @@
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Core;
 
 
 /// <summary>
@@ -12,7 +13,6 @@ public abstract class EHActorComponent : MonoBehaviour
     // The associated actor. 
     protected EHActor AssociatedActor;
     public float ActorDeltaTime => AssociatedActor.ActorDeltaTime;
-    public float ActorTimeScale => AssociatedActor.r_ActorTimeScale;
     
 
     #region monobehaviour methods
@@ -74,5 +74,10 @@ public abstract class EHActorComponent : MonoBehaviour
     public float GetActorTimeScale()
     {
         return AssociatedActor.r_ActorTimeScale;
+    }
+
+    public T GetGameMode<T>() where T : EHBaseGameMode
+    {
+        return EHGameInstance.Instance.GameMode as T;
     }
 }

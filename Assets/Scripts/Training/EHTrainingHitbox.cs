@@ -48,8 +48,8 @@ public class EHTrainingHitbox : MonoBehaviour
         EHActor OwningActor = (EHActor) AssociatedHitbox.CachedHitboxComponent.GetActorOwner();
         if (OwningActor is EHPlayableCharacter Character)
         {
-            Character.EffectManagerComponent.OnEffectAdded += OnHitstunApplied;
-            Character.EffectManagerComponent.OnEffectRemoved += OnHitstunRemoved;
+            Character.EffectManagerComponent.r_OnEffectAdded += OnHitstunApplied;
+            Character.EffectManagerComponent.r_OnEffectRemoved += OnHitstunRemoved;
             Character.OnCharacterResetEvent += OnResetEvent;
         }
     }

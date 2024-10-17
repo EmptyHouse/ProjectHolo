@@ -9,7 +9,7 @@ public class EHMovementComponentBase : EHActorComponent, ITickable, ISerializabl
         public bool IsInAir;
     }
     #region const variables
-    private readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
+    private static readonly int Anim_IsInAir = Animator.StringToHash("IsInAir");
     #endregion
 
     private MovementStateHolder movementStateHolder;

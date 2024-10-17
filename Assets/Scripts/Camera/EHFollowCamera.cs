@@ -5,24 +5,22 @@ using UnityEngine.Serialization;
 
 public class EHFollowCamera : EHActor
 {
-    protected class FollowCameraState : ActorState
+    protected class FollowCameraState : ActorStateHolder
     {
         public float ZoomValue;
         public FVector2 LocalCameraOffset;
+        public bool IsEnabled;
     }
 
-    private FollowCameraState followCameraState;
-    [SerializeField, Range(0.0f, 1.0f)]
-    private float CameraFollowSpeed = 1f;
-    public FVector2 CameraOffset;
-    private List<EHPlayableCharacter> CachedCharacterList = new List<EHPlayableCharacter>();
-    [SerializeField]
-    private List<Camera> AssociatedCameras;
+    [SerializeField, Range(0.0f, 1.0f)] private float CameraFollowSpeed = 1f;
+    [SerializeField] private FVector2 CameraOffset; private List<EHPlayableCharacter> CachedCharacterList = new List<EHPlayableCharacter>();
+    [SerializeField] private List<Camera> AssociatedCameras; 
+    [SerializeField] private Transform cameraContainer;
+    [SerializeField] private EHCameraShakeEffect DefaultCameraShakeEffect;
     private Camera CachedMainCamera;
-    [SerializeField]
-    private Transform cameraContainer;
-    public Transform CameraContainer => cameraContainer;
     private float DefaultOrthographicSize;
+    
+    private FollowCameraState followCameraState;
     public float r_ZoomValue
     {
         get => followCameraState.ZoomValue;
@@ -32,14 +30,26 @@ public class EHFollowCamera : EHActor
             foreach (Camera Cam in AssociatedCameras) Cam.orthographicSize = DefaultOrthographicSize * value;
         }
     }
+
+    public bool r_IsEnabled
+    {
+        get => followCameraState.IsEnabled;
+        set
+        {
+            followCameraState.IsEnabled = value;
+            this.enabled = value;
+        }
+    }
     private float ZOffset;
 
     #region monobehaviour methods
     protected override void Awake()
     {
         base.Awake();
-        followCameraState = (FollowCameraState)actorState;
+        followCameraState = (FollowCameraState)actorStateHolder;
         followCameraState.ZoomValue = 1;
+        followCameraState.IsEnabled = true;
+        
         CachedMainCamera = AssociatedCameras[0];
         DefaultOrthographicSize = CachedMainCamera.orthographicSize;
         ZOffset = transform.position.z;
@@ -92,6 +102,7 @@ public class EHFollowCamera : EHActor
         transform.position = new Vector3(followCameraState.Position.X, followCameraState.Position.Y, ZOffset);
         r_ZoomValue = followCameraState.ZoomValue;
         cameraContainer.localPosition = followCameraState.LocalCameraOffset;
+        r_IsEnabled = followCameraState.IsEnabled;
     }
     #endregion override methods
 
@@ -103,15 +114,13 @@ public class EHFollowCamera : EHActor
 
     public void StartCameraShake()
     {
-        EHCameraShakeEffect CameraShakeEffect = ScriptableObject.CreateInstance<EHCameraShakeEffect>();
-        CameraShakeEffect.ShakeIntensity = .1f;
-        CameraShakeEffect.SetDurationFrames(10);
-        EffectManagerComponent.ApplyEffect(CameraShakeEffect);
+        EHCameraShakeEffect NewDefaultCameraShake = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(DefaultCameraShakeEffect);
+        EffectManagerComponent.ApplyEffect(NewDefaultCameraShake);
     }
 
     public void StartCameraShake(EHCameraShakeEffect CameraShakePrefab)
     {
-        EHCameraShakeEffect NewCameraShake = Instantiate(CameraShakePrefab);
+        EHCameraShakeEffect NewCameraShake = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(CameraShakePrefab);
         EffectManagerComponent.ApplyEffect(NewCameraShake);
     }
 

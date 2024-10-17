@@ -22,7 +22,7 @@ public class EHKiaraDamageComponent : EHCharacterDamageableComponent
             WasHitIgnored = true;
             if (AttackSource.GetAssociatedActor() is EHPlayableCharacter)
             {
-                EHParryEffect ParryEffect = Instantiate(CachedKiaraActor.GetParryEffect());
+                EHParryEffect ParryEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(CachedKiaraActor.GetParryEffect());
                 AttackSource.GetActorOwner().EffectManagerComponent.ApplyEffect(ParryEffect);
             }
             return false;

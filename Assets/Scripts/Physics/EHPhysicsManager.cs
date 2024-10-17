@@ -5,10 +5,18 @@ using EmptyHouseGames.ProjectHolo;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
 {
-    public class EHPhysicsManager : EHBaseGameManager
+    public class EHPhysicsManager : EHBaseGameManager, ISerializable
     {
+        private class PhysicsManagerStateHolder : EHStateHolder
+        {
+            public HashSet<EHPhysics2D> PhysicsList;
+            public List<EHBoxCollider2D> BoxColliderList;
+        }
+
+        private PhysicsManagerStateHolder physicsManagerStateHolder;
         // List of all physics components in our scene. 
         private HashSet<EHPhysics2D> PhysicsList = new HashSet<EHPhysics2D>();
+        
         // NOTE: Make this a specific Physics collider list instead of just every type of collider. Static colliders do not need to updated every frame like physics colilders
         private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
         // A reference to the game world. Primarily used to calculate the bounds of the world so players can not go passed them
@@ -20,6 +28,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             if (EHGameInstance.Instance.GameMode == null || !(EHGameInstance.Instance.GameMode is EHLocalGameMode))
                 return;
             CachedGameWorld = ((EHLocalGameMode) EHGameInstance.Instance.GameMode).GameWorldSettings;
+            physicsManagerStateHolder = new PhysicsManagerStateHolder();
         }
 
         // 
@@ -44,7 +53,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                 if (Collider.GetActorPosition().Y < 0)
                 {
                     Collider.SetActorPosition(new FVector2(Collider.GetActorPosition().X, 0));
-                    Collider.CachedPhysics.Velocity = new FVector2(Collider.CachedPhysics.Velocity.X, 0);
+                    Collider.CachedPhysics.r_Velocity = new FVector2(Collider.CachedPhysics.r_Velocity.X, 0);
                     anyEnvironmentAdjustment = true;
                 }
                 
@@ -54,7 +63,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                 {
                     Collider.SetActorPosition(new FVector2(MinX + Collider.ColliderSize.X / 2f
                         , Collider.GetActorPosition().Y));
-                    Collider.CachedPhysics.Velocity = new FVector2(0, Collider.CachedPhysics.Velocity.Y);
+                    Collider.CachedPhysics.r_Velocity = new FVector2(0, Collider.CachedPhysics.r_Velocity.Y);
                     anyEnvironmentAdjustment = true;
                     Collider.SetWallCollisionState(EWallCollision.WallLeft);
                 }
@@ -63,7 +72,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                 {
                     Collider.SetActorPosition(new FVector2(MaxX - Collider.ColliderSize.X / 2f,
                         Collider.GetActorPosition().Y));
-                    Collider.CachedPhysics.Velocity = new FVector2(0, Collider.CachedPhysics.Velocity.Y);
+                    Collider.CachedPhysics.r_Velocity = new FVector2(0, Collider.CachedPhysics.r_Velocity.Y);
                     anyEnvironmentAdjustment = true;
                     Collider.SetWallCollisionState(EWallCollision.WallRight);
                 }
@@ -106,8 +115,8 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             if (!Collider1.IsIntersectingCollider(Collider2)) return;
             if (!Collider1.CachedPhysics || !Collider2.CachedPhysics) return;
             
-            float X1Vel = Collider1.CachedPhysics.Velocity.X * Collider1.ActorDeltaTime;
-            float X2Vel = Collider2.CachedPhysics.Velocity.X * Collider2.ActorDeltaTime;
+            float X1Vel = Collider1.CachedPhysics.r_Velocity.X * Collider1.ActorDeltaTime;
+            float X2Vel = Collider2.CachedPhysics.r_Velocity.X * Collider2.ActorDeltaTime;
             
             float VelOffset;
             if (Mathf.Sign(X1Vel) == Mathf.Sign(X2Vel))
@@ -261,6 +270,20 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             float Mid = (Player1X + Player2X) * 0.5f;
             MaxX = Mathf.Min(Mid + HalfMaxDistance, MaxX);
             MinX = Mathf.Max(Mid - HalfMaxDistance, MinX);
+        }
+
+        public EHStateHolder SaveStateHolder()
+        {
+            physicsManagerStateHolder.PhysicsList = new HashSet<EHPhysics2D>(PhysicsList);
+            physicsManagerStateHolder.BoxColliderList = new List<EHBoxCollider2D>(BoxColliderList);
+            return physicsManagerStateHolder;
+        }
+
+        public void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            physicsManagerStateHolder = ReloadState as PhysicsManagerStateHolder;
+            PhysicsList = physicsManagerStateHolder.PhysicsList;
+            BoxColliderList = physicsManagerStateHolder.BoxColliderList;
         }
     }
 }

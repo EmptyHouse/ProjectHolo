@@ -15,13 +15,13 @@ public class EHKiara : EHPlayableCharacter
 
     public void OnBeginParryStart()
     {
-        EHParryStartEffect ParryStartEffect = Instantiate(ParryStartEffectPrefab);
+        EHParryStartEffect ParryStartEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(ParryStartEffectPrefab);
         EffectManagerComponent.ApplyEffect(ParryStartEffect);
     }
 
     public void OnBeginVerticalChargeAttack()
     {
-        EHKiaraChargeUppercut ChargeEffect = Instantiate(KiaraChargeUppercutEffect);
+        EHKiaraChargeUppercut ChargeEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(KiaraChargeUppercutEffect);
         EffectManagerComponent.ApplyEffect(ChargeEffect);
     }
 
@@ -32,7 +32,7 @@ public class EHKiara : EHPlayableCharacter
 
     public void OnBeginVerticalChargeAttackMed()
     {
-        EHKiaraChargeUppercut ChargeEffect = Instantiate(KiaraChargeUppercutMedEffect);
+        EHKiaraChargeUppercut ChargeEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(KiaraChargeUppercutMedEffect);
         EffectManagerComponent.ApplyEffect(ChargeEffect);
     }
 
@@ -53,13 +53,13 @@ public class EHKiara : EHPlayableCharacter
             }
         }
 
-        EHSuperAttackEffect AttackEffect = Instantiate(KiaraSuperEffect);
+        EHSuperAttackEffect AttackEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(KiaraSuperEffect);
         EffectManagerComponent.ApplyEffect(AttackEffect);
     }
 
     public void OnKiaraBeginSuperFireBreadth()
     {
-        EHKiaraSuperFireBreath AttackEffect = Instantiate(KiaraFireBreath);
+        EHKiaraSuperFireBreath AttackEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(KiaraFireBreath);
         EffectManagerComponent.ApplyEffect(AttackEffect);
     }
 
@@ -69,7 +69,7 @@ public class EHKiara : EHPlayableCharacter
         EHGameState State = GetGameState<EHGameState>();
         if (State)
         {
-            ActorStateMachine.SetInteger(Anim_CharacterWinFrame, State.CurrentFrame % 2);
+            ActorStateMachine.SetInteger(Anim_CharacterWinFrame, State.r_CurrentFrame % 2);
         }
     }
 }

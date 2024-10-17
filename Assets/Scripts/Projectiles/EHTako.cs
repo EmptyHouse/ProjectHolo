@@ -1,16 +1,18 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
-using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class EHTako : EHBaseProjectile, ITickable
 {
-    private readonly int Anim_IsDead = Animator.StringToHash("IsDead");
-    private readonly int Anim_Attack = Animator.StringToHash("Attack");
+    private class TakoStateHolder : SpawnableStateHolder
+    {
+        public bool ReadyToAttack;
+        public EHNinomaeIna OwningIna;
+        public EHPlayableCharacter CachedOpponent;
+    }
+    
+    private static readonly int Anim_IsDead = Animator.StringToHash("IsDead");
+    private static readonly int Anim_Attack = Animator.StringToHash("Attack");
     [SerializeField] private FVector2 DeadLaunchVector = FVector2.One;
     [SerializeField] private float AttackRange = 1.5f;
     [SerializeField] private FHitData AttackHitData;
@@ -18,13 +20,28 @@ public class EHTako : EHBaseProjectile, ITickable
     private EHBoxCollider2D BoxCollider;
     [SerializeField] private GameObject[] ReactivateObjects;
     [SerializeField] private GameObject[] DeactivateObjects;
-    private EHPlayableCharacter CachedOpponent;
-    
-    private bool ReadyToAttack;
     private EHMovementComponentBase MovementComponent;
-    private EHNinomaeIna OwningIna;
+
+    private TakoStateHolder takoStateHolder;
+    private bool r_ReadyToAttack
+    {
+        get => takoStateHolder.ReadyToAttack;
+        set => takoStateHolder.ReadyToAttack = value;
+    }
+
+    private EHNinomaeIna OwningIna
+    {
+        get => takoStateHolder.OwningIna;
+        set => takoStateHolder.OwningIna = value;
+    }
+
+    private EHPlayableCharacter CachedOpponent
+    {
+        get => takoStateHolder.CachedOpponent;
+        set => takoStateHolder.CachedOpponent = value;
+    }
+
     
-    private UnityAction<FHitData> OnHitAction;
 
     protected override void Awake()
     {
@@ -32,9 +49,15 @@ public class EHTako : EHBaseProjectile, ITickable
         BoxCollider = GetComponent<EHBoxCollider2D>();
         if (DamageComponent)
         {
-            DamageComponent.OnDeadEvent += OnTakoDead;
+            DamageComponent.r_OnDeadEvent += OnTakoDead;
         }
         MovementComponent = GetComponent<EHMovementComponentBase>();
+        takoStateHolder = actorStateHolder as TakoStateHolder;
+    }
+
+    protected override SceneComponentState InitializeActorStateHolder()
+    {
+        return new TakoStateHolder();
     }
 
     private void OnDisable()
@@ -70,7 +93,7 @@ public class EHTako : EHBaseProjectile, ITickable
         BoxCollider.enabled = false;
         FVector2 AdjustedLaunchSpeed = DeadLaunchVector;
         AdjustedLaunchSpeed.X *= Mathf.Sign(r_Position.X - Instigator.GetActorPosition().X);
-        ActorPhysics.Velocity = AdjustedLaunchSpeed;
+        ActorPhysics.r_Velocity = AdjustedLaunchSpeed;
         ActorStateMachine.SetTrigger(Anim_IsDead);
     }
 
@@ -86,7 +109,7 @@ public class EHTako : EHBaseProjectile, ITickable
             CachedOpponent = Controller.PossessedCharacter;
         }
         CachedAttackComponent.SetDefaultHitData(DefaultHitData);
-        ReadyToAttack = false;
+        r_ReadyToAttack = false;
     }
 
     public override void OnDespawned()
@@ -102,7 +125,7 @@ public class EHTako : EHBaseProjectile, ITickable
 
     public void SetReadyToAttack()
     {
-        ReadyToAttack = true;
+        r_ReadyToAttack = true;
         ActorStateMachine.SetTrigger(Anim_Attack);
     }
 
@@ -114,7 +137,13 @@ public class EHTako : EHBaseProjectile, ITickable
 
     public void OnStartTakoAttack()
     {
-        ActorPhysics.Velocity = FVector2.Zero;
+        ActorPhysics.r_Velocity = FVector2.Zero;
         CachedAttackComponent.SetDefaultHitData(AttackHitData);
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        base.LoadStateHolder(ReloadedState);
+        takoStateHolder = ReloadedState as TakoStateHolder;
     }
 }

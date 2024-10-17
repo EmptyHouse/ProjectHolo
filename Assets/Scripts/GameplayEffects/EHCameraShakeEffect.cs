@@ -4,16 +4,54 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "CameraShake", menuName = "GameplayEffects/CameraShake", order = 0)]
 public class EHCameraShakeEffect : EHEffect
 {
-    public float ShakeIntensity;
-    public float CameraShakeDecay;
-    private EHFollowCamera CameraActor;
+    [SerializeField] private float ShakeIntensity;
+    [SerializeField] private float CameraShakeDecay;
+
+
+    private class CameraShakeStateHolder : EffectStateHolder
+    {
+        public float RealShakeIntensity;
+        public EHFollowCamera CameraActor;
+    }
+
+    private CameraShakeStateHolder cameraShakeStateHolder;
+
+    private float r_RealShakeIntensity
+    {
+        get => cameraShakeStateHolder.RealShakeIntensity;
+        set => cameraShakeStateHolder.RealShakeIntensity = value;
+    }
+    
+    private EHFollowCamera r_CameraActor
+    {
+        get => cameraShakeStateHolder.CameraActor;
+        set => cameraShakeStateHolder.CameraActor = value;
+    }
 
     #region override methods
+
+    protected override EffectStateHolder CreateNewEffectSaveState()
+    {
+        return new CameraShakeStateHolder();
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
+        cameraShakeStateHolder = EffectSaveState as CameraShakeStateHolder;
+    }
+
+    public override void OnBeginEffect()
+    {
+        base.OnBeginEffect();
+        r_RealShakeIntensity = ShakeIntensity;
+    }
+
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
     {
         base.InitializeEffect(EffectManagerComponent);
         DurationType = EEffectDuration.Duration;
-        CameraActor = (EHFollowCamera) EffectManagerComponent.GetAssociatedActor();
+        r_CameraActor = (EHFollowCamera) EffectManagerComponent.GetAssociatedActor();
         EffectType = EEffectType.CameraShake;
     }
 
@@ -24,14 +62,20 @@ public class EHCameraShakeEffect : EHEffect
         float X = Random.Range(-1f, 1f);
         float Y = Random.Range(-1f, 1f);
         FVector2 Offset = new FVector2(X, Y) * ShakeIntensity;
-        ShakeIntensity -= EHTime.DeltaTime * CameraShakeDecay;
-        CameraActor.SetLocalCameraOffset(Offset);
+        r_RealShakeIntensity -= EHTime.DeltaTime * CameraShakeDecay;
+        r_CameraActor.SetLocalCameraOffset(Offset);
     }
 
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        CameraActor.SetLocalCameraOffset(FVector2.Zero);
+        r_CameraActor.SetLocalCameraOffset(FVector2.Zero);
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        base.LoadStateHolder(ReloadState);
+        cameraShakeStateHolder = ReloadState as CameraShakeStateHolder;
     }
 
     #endregion override methods

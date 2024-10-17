@@ -5,14 +5,12 @@ using UnityEngine.Events;
 
 public class EHCharacterAttackComponent : EHAttackComponent
 {
-    private readonly int AnimHitConfirm = Animator.StringToHash("HitConfirm");
-    private readonly int Anim_GrabId = Animator.StringToHash("GrabId");
+    private static readonly int AnimHitConfirm = Animator.StringToHash("HitConfirm");
+    private static readonly int Anim_GrabId = Animator.StringToHash("GrabId");
     
     [Header("Grabbing")]
     [Tooltip("The pivot point where we will hold grabbed opponents")]
-    public Transform GrabPivot;
-    // This will be active during the duration of our grab interaction with the opponent
-    public bool AnimIsGrabbing;
+    [SerializeField] private Transform GrabPivot;
     protected EHPlayableCharacter CachedCharacter;
 
     protected override void Awake()
@@ -62,14 +60,16 @@ public class EHCharacterAttackComponent : EHAttackComponent
                 }
                 OpponentCharacter.ActorStateMachine.SetInteger(Anim_GrabId, (int)CachedCharacter.GetCharacterType());
                 CachedCharacter.ActorStateMachine.SetTrigger(AnimHitConfirm, 5);
-                CachedCharacter.ActorPhysics.Velocity = FVector2.Zero;
-                OpponentCharacter.ActorPhysics.Velocity = FVector2.Zero;
+                CachedCharacter.ActorPhysics.r_Velocity = FVector2.Zero;
+                OpponentCharacter.ActorPhysics.r_Velocity = FVector2.Zero;
                 WasGrabbed = true;
                 OpponentCharacter.SetLocationIgnoreSweep(GrabPivot.position);
-                EHHitstunEffect HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
-                HitstunEffect.HitData = HitData;
-                HitstunEffect.WasBlocked = false;
-                HitstunEffect.HitStunType = EHCharacterDamageableComponent.EHitStunType.Grab;
+                EHLocalGameMode GameMode = GetGameMode<EHLocalGameMode>();
+                EHHitstunEffect HitstunEffect =
+                    EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GameMode.DefaultHitstunEffect);
+                HitstunEffect.r_HitData = HitData;
+                HitstunEffect.r_WasBlocked = false;
+                HitstunEffect.r_HitStunType = EHCharacterDamageableComponent.EHitStunType.Grab;
                 OpponentCharacter.EffectManagerComponent.RemoveEffectByType(EEffectType.Knockback);
                 CachedCharacter.EffectManagerComponent.RemoveEffectByType(EEffectType.Knockback);
                 OpponentCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
@@ -78,15 +78,9 @@ public class EHCharacterAttackComponent : EHAttackComponent
         return true;
     }
 
-    [SerializeField]
-    private EHKnockbackEffect PushBlockKnockback;
+    [SerializeField] private EHKnockbackEffect PushBlockKnockback;
     public void OnStartPushBlock()
     {
-        // if (!CachedCharacter.CharacterController.PlayerState.AttemptUseMeter(1))
-        // {
-        //     return;
-        // }
-
         if (PushBlockKnockback == null)
         {
             Debug.LogWarning("PushBlock has not been setup for our CharacterAttackComponent");
@@ -94,38 +88,27 @@ public class EHCharacterAttackComponent : EHAttackComponent
         }
 
         float PushBlockDirection = Mathf.Sign(GetActorLocalScale().X);
-        
-        EHKnockbackEffect KnockbackEffect = Instantiate(PushBlockKnockback);
-        KnockbackEffect.KnockbackVelocity =
-            new Vector2(KnockbackEffect.KnockbackVelocity.X * PushBlockDirection,
-                KnockbackEffect.KnockbackVelocity.Y);
+        EHLocalGameMode GameMode = GetGameMode<EHLocalGameMode>();
+        EHKnockbackEffect KnockbackEffect =
+            EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GameMode.DefaultKnockbackEffect);
+        KnockbackEffect.r_KnockbackVelocity =
+            new Vector2(KnockbackEffect.r_KnockbackVelocity.X * PushBlockDirection,
+                KnockbackEffect.r_KnockbackVelocity.Y);
         GetOpponentCharacter().EffectManagerComponent.ApplyEffect(KnockbackEffect);
         EHHitFX VisualFX = AssociatedActor.SpawnActor(EHGameInstance.Instance.VisualFX, GetActorPosition());
         VisualFX?.StartHitFX(EHitFXType.PushBlock, PushBlockDirection < 0);
     }
-    
-    #region grabbing methods
 
-    private void GrabSuccess(EHCharacterDamageableComponent OtherDamagedCharacter)
-    {
-        OtherDamagedCharacter.SetActorPosition(GrabPivot.position);
-    }
-    #endregion grabbing methods
-
-    public override bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, ref FHitData CharacterHitData, out bool WasHitIgnored)
+    public override bool ApplyDamageToOpponent(EHDamageableComponent DamageComponent, ref FHitData CharacterHitData,
+        out bool WasHitIgnored)
     {
         float ComboDamageDecay = CachedCharacter.CharacterController.PlayerState.GetComboHitScale();
-        CharacterHitData.Damage = (int)(ComboDamageDecay * CharacterHitData.Damage);
+        CharacterHitData.Damage = (int) (ComboDamageDecay * CharacterHitData.Damage);
         bool WasBlocked = base.ApplyDamageToOpponent(DamageComponent, ref CharacterHitData, out WasHitIgnored);
         CharacterAnimator.SetTrigger(AnimHitConfirm, CharacterHitData.HitFreezeFrames + 5);
         return WasBlocked;
     }
 
-
-    #region event functions
-    
-    #endregion event functions
-    
     private EHPlayableCharacter GetOpponentCharacter()
     {
         return CachedCharacter.CachedOpponent;

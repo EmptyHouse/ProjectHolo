@@ -13,26 +13,32 @@ public enum EAttackType : byte
 }
 
 [RequireComponent(typeof(EHHitboxComponent))]
-public class EHAttackComponent : EHActorComponent
+public class EHAttackComponent : EHActorComponent, ISerializable
 {
+    protected class AttackStateHolder : EHStateHolder
+    {
+        public UnityAction OnAttackEvent;
+    }
     [SerializeField] protected EHHitFX DefaultHitFX;
     // Callback whenever our character has initiated an attack
-    public UnityAction OnAttackEvent;
+    public UnityAction r_OnAttackEvent;
     // The draw orders for our characters upon getting and receiving hits
     #region member variables
     [SerializeField, Tooltip("Our default hit data if there is no animation attached to our attack")]
     protected FHitData DefaultHitData;
     public EHCharacterAttackTable CachedAttackTable { get; protected set; }
     protected EHStateMachine CharacterAnimator;
-    protected EHHitboxComponent HitboxComponent;
+    protected EHHitboxComponent CachedHitboxComponent;
     #endregion member variables
+
+    protected AttackStateHolder attackStateHolder;
     
     #region monobehaviour methods
     protected override void Awake()
     {
         base.Awake();
-        HitboxComponent = GetComponent<EHHitboxComponent>();
-        HitboxComponent.OnHitboxEntered += OnHitboxEntered;
+        CachedHitboxComponent = AssociatedActor.HitboxComponent;
+        CachedHitboxComponent.OnHitboxEntered += OnHitboxEntered;
         CharacterAnimator = GetComponent<EHStateMachine>();
     }
     #endregion monobehaiour methods
@@ -70,16 +76,21 @@ public class EHAttackComponent : EHActorComponent
         if (WasHitIgnored) return false;
         
         EHEffectManagerComponent EffectManager = AssociatedActor.EffectManagerComponent;
-        EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
-        HitFreeze.SetDurationFrames(CharacterHitData.HitFreezeFrames);
-        EffectManager?.ApplyEffect(HitFreeze);
+        EHLocalGameMode GameMode = GetGameMode<EHLocalGameMode>();
+        if (EffectManager)
+        {
+            EHHitFreezeEffect HitFreeze =
+                EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GameMode.DefaultHitFreezEffect);
+            HitFreeze.SetDurationFrames(CharacterHitData.HitFreezeFrames);
+            EffectManager.ApplyEffect(HitFreeze);
+        }
 
         FVector2 HitPosition = Hitbox.GetOverlappingPoint(OtherHitbox);
         EHHitFX PrefabHitFX = CachedAttackTable ? CachedAttackTable.HitConfirmFX : DefaultHitFX;
         EHHitFX hitFX = AssociatedActor.SpawnActor(PrefabHitFX, HitPosition);
         hitFX?.StartHitFX(WasBlocked ? EHitFXType.HitBlocked : EHitFXType.HitConfirm);
         
-        OnAttackEvent?.Invoke();
+        r_OnAttackEvent?.Invoke();
         return !WasBlocked;
     }
 
@@ -98,5 +109,17 @@ public class EHAttackComponent : EHActorComponent
     public void SetDefaultHitData(FHitData HitData)
     {
         DefaultHitData = HitData;
+    }
+
+    public EHStateHolder SaveStateHolder()
+    {
+        attackStateHolder.OnAttackEvent = r_OnAttackEvent;
+        return attackStateHolder;
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        attackStateHolder = ReloadState as AttackStateHolder;
+        r_OnAttackEvent = attackStateHolder.OnAttackEvent;
     }
 }

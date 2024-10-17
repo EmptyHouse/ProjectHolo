@@ -32,8 +32,8 @@ public class EHAIController : EHBaseController
         StateDictionary.Add(EAIState.HitStunned, new HitStunnedState(this));
         StateDictionary.Add(EAIState.LongRangeAttack, new LongRangeAttack(this));
         StateDictionary.Add(EAIState.ShortRangeAttack, new ShortRangeAttack(this));
-        PossessedCharacter.EffectManagerComponent.OnEffectAdded += OnEffectAdded;
-        PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnEffectRemoved;
+        PossessedCharacter.EffectManagerComponent.r_OnEffectAdded += OnEffectAdded;
+        PossessedCharacter.EffectManagerComponent.r_OnEffectRemoved += OnEffectRemoved;
         EHGameInstance.Instance.GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
         PossessedCharacter.CharacterDamageComponent.OnCharacterHitEarly += OnCharacterWasHit;
         SetNewState(EAIState.Idle);
@@ -268,7 +268,7 @@ public class EHAIController : EHBaseController
         public override void OnStateTick()
         {
             base.OnStateTick();
-            if (EHGameInstance.Instance.GameState.CurrentMatchState == EHGameState.EMatchState.InMatch)
+            if (EHGameInstance.Instance.GameState.r_MatchState == EHGameState.EMatchState.InMatch)
             {
                 Controller.SetNewState(EAIState.Combat);
             }

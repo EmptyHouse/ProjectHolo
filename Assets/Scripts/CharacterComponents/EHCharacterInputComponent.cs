@@ -46,9 +46,9 @@ public class EHCharacterInputComponent : EHCharacterComponent, ISerializable
     private static readonly int Anim_QCB = Animator.StringToHash("QCB");// Quarter Circle Back
     private static readonly int Anim_DoubleQCF = Animator.StringToHash("DoubleQCF");
     private static readonly int Anim_DoubleD = Animator.StringToHash("DoubleD");// Double Tap Down
-    private readonly int Anim_Burst = Animator.StringToHash("Burst");
-    private readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
-    private readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
+    private static readonly int Anim_Burst = Animator.StringToHash("Burst");
+    private static readonly int Anim_VerticalInput = Animator.StringToHash("VInput");
+    private static readonly int Anim_HorizontalInput = Animator.StringToHash("HInput");
 
 
     #region const directional inputs
@@ -160,7 +160,7 @@ public class EHCharacterInputComponent : EHCharacterComponent, ISerializable
             return;
         }
         //Generate list of directional inputs and check against tree
-        int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+        int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
         EHBaseController.EButtonInput LastButtonInput = CachedController.GetButtonInputAtFrame(CurrentFrame) & ValidateDirectionalInput;
         EDirectionalInput LastDirectionalInput = ButtonInputToDirectionalInput(LastButtonInput);
         int ButtonInputValue = (int) LastDirectionalInput;
@@ -171,7 +171,7 @@ public class EHCharacterInputComponent : EHCharacterComponent, ISerializable
 
     private void CheckDirectionalInputs(EHBaseController.EButtonInput LastButtonInput, EDirectionalInput LastDirectionalInput)
     {
-        int CurrentFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+        int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
         int EndSearchFrame = Mathf.Max(CurrentFrame - DirectionalInputBuffer, 0);
         List<EDirectionalInput> DirectionalInputList = new List<EDirectionalInput> {LastDirectionalInput};
         for (int i = CurrentFrame; i > EndSearchFrame; --i)
@@ -368,7 +368,7 @@ public class EHCharacterInputComponent : EHCharacterComponent, ISerializable
     private EHBaseController.EButtonInput GetCurrentInput()
     {
         EHGameState GameState = EHGameInstance.Instance.GameState;
-        return CachedController.GetButtonInputAtFrame(GameState.CurrentFrame);
+        return CachedController.GetButtonInputAtFrame(GameState.r_CurrentFrame);
     }
     
     public EHStateHolder SaveStateHolder()

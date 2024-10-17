@@ -1,24 +1,36 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class EHEffectManagerComponent : EHActorComponent, ITickable
+public class EHEffectManagerComponent : EHActorComponent, ITickable, ISerializable
 {
-    public UnityAction<EEffectType> OnEffectAdded;
-    public UnityAction<EEffectType> OnEffectRemoved;
-    // Serialize
-    private List<EHEffect> ActiveEffects = new List<EHEffect>();
-    private List<EHStateHolder> StateHolderList;
+    private class EffectManagerStateHolder : EHStateHolder
+    {
+        public UnityAction<EEffectType> OnEffectAdded;
+        public UnityAction<EEffectType> OnEffectRemoved;
+        public List<EHEffect> ActiveEffects;
+    }
+
+    private EffectManagerStateHolder effectManagerStateHolder;
+    
+    public UnityAction<EEffectType> r_OnEffectAdded;
+    public UnityAction<EEffectType> r_OnEffectRemoved;
+    private List<EHEffect> r_ActiveEffects = new List<EHEffect>();
+
+    protected override void Awake()
+    {
+        base.Awake();
+        effectManagerStateHolder = new EffectManagerStateHolder();
+    }
 
     public void ApplyEffect(EHEffect Effect)
     {
         Effect.InitializeEffect(this);
-        if (ActiveEffects.Count > 0)
+        if (r_ActiveEffects.Count > 0)
         {
-            for (int i = ActiveEffects.Count - 1; i >= 0; --i)
+            for (int i = r_ActiveEffects.Count - 1; i >= 0; --i)
             {
-                EHEffect OtherEffect = ActiveEffects[i];
+                EHEffect OtherEffect = r_ActiveEffects[i];
                 if (Effect.IsEffectSameType(OtherEffect))
                 {
                     switch (Effect.StackType)
@@ -44,38 +56,38 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
 
     private void AddEffect(EHEffect Effect)
     {
-        ActiveEffects.Add(Effect);
-        OnEffectAdded?.Invoke(Effect.EffectType);
+        r_ActiveEffects.Add(Effect);
+        r_OnEffectAdded?.Invoke(Effect.EffectType);
     }
 
     public void RemoveAllEffects()
     {
-        foreach (EHEffect Effect in ActiveEffects)
+        foreach (EHEffect Effect in r_ActiveEffects)
         {
             Effect.OnEndEffect();
-            Destroy(Effect);
+            EHGameInstance.Instance.SpawnPoolManager.DespawnEffect(Effect);
         }
-        ActiveEffects.Clear();
+        r_ActiveEffects.Clear();
     }
 
     public void RemoveEffect(EHEffect Effect, bool IgnoreEndEffect = false)
     {
-        if (ActiveEffects.Contains(Effect))
+        if (r_ActiveEffects.Contains(Effect))
         {
             Effect.OnEndEffect();
-            ActiveEffects.Remove(Effect);
-            Destroy(Effect);
+            r_ActiveEffects.Remove(Effect);
+            EHGameInstance.Instance.SpawnPoolManager.DespawnEffect(Effect);
         }
         if (!IgnoreEndEffect)
         {
-            OnEffectRemoved?.Invoke(Effect.EffectType);
+            r_OnEffectRemoved?.Invoke(Effect.EffectType);
         }
     }
 
     public void RemoveEffectByType(EEffectType EffectType)
     {
         EHEffect EffectToRemove = null;
-        foreach (EHEffect Effect in ActiveEffects)
+        foreach (EHEffect Effect in r_ActiveEffects)
         {
             if (Effect.EffectType == EffectType)
             {
@@ -92,7 +104,7 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
 
     public bool ContainsEffectOfType(EEffectType EffectType)
     {
-        foreach (EHEffect Effect in ActiveEffects)
+        foreach (EHEffect Effect in r_ActiveEffects)
         {
             if (Effect.EffectType == EffectType) return true;
         }
@@ -103,9 +115,9 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
     #region override methods
     public void Tick()
     {
-        for (int i = ActiveEffects.Count - 1; i >= 0; --i)
+        for (int i = r_ActiveEffects.Count - 1; i >= 0; --i)
         {
-            EHEffect Effect = ActiveEffects[i];
+            EHEffect Effect = r_ActiveEffects[i];
             if (Effect.r_ReadyToRemove)
             {
                 RemoveEffect(Effect);
@@ -117,11 +129,9 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
 
     public MonoBehaviour BaseBehaviour => this;
 
-    public List<EHEffect> GetActiveEffects() => ActiveEffects;
-
     public EHEffect GetFirstEffectOfType(EEffectType EffectType)
     {
-        foreach (EHEffect Effect in ActiveEffects)
+        foreach (EHEffect Effect in r_ActiveEffects)
         {
             if (Effect.EffectType == EffectType)
             {
@@ -133,13 +143,19 @@ public class EHEffectManagerComponent : EHActorComponent, ITickable
     }
     #endregion override methods
 
-    public T SpawnEffectInstance<T>(T EffectToSpawn) where T : EHEffectSaveState
+    public EHStateHolder SaveStateHolder()
     {
-        return null;
+        effectManagerStateHolder.OnEffectAdded = r_OnEffectAdded;
+        effectManagerStateHolder.OnEffectRemoved = r_OnEffectRemoved;
+        effectManagerStateHolder.ActiveEffects = new List<EHEffect>(r_ActiveEffects);
+        return effectManagerStateHolder;
     }
 
-    public void DespawnEffectInstance(EHEffect EffectToDespawn)
+    public void LoadStateHolder(EHStateHolder ReloadState)
     {
-
+        effectManagerStateHolder = ReloadState as EffectManagerStateHolder;
+        r_OnEffectAdded = effectManagerStateHolder.OnEffectAdded;
+        r_OnEffectRemoved = effectManagerStateHolder.OnEffectRemoved;
+        r_ActiveEffects = effectManagerStateHolder.ActiveEffects;
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class EHNinomaeIna : EHPlayableCharacter
 {
-    private class InaStateHolder : PlayableCharacterState
+    private class InaStateHolder : PlayableCharacterStateHolder
     {
         public EHInaPortal[] Portals;
         public EHTako[] Takos;
@@ -21,9 +21,9 @@ public class EHNinomaeIna : EHPlayableCharacter
     [SerializeField] private EHEffect SuperAttackEffect;
     private InaStateHolder inaStateHolder;
 
-    private EHInaPortal[] Portals;
+    private EHInaPortal[] r_Portals;
 
-    private EHTako[] Takos;
+    private EHTako[] r_Takos;
 
     private int r_CurrentTakoIndex
     {
@@ -40,10 +40,10 @@ public class EHNinomaeIna : EHPlayableCharacter
     protected override void Awake()
     {
         base.Awake();
-        inaStateHolder = actorState as InaStateHolder;
+        inaStateHolder = actorStateHolder as InaStateHolder;
         
-        Portals = new EHInaPortal[MaxPortals];
-        Takos = new EHTako[MaxTakos];
+        r_Portals = new EHInaPortal[MaxPortals];
+        r_Takos = new EHTako[MaxTakos];
     }
 
     protected override SceneComponentState InitializeActorStateHolder()
@@ -54,30 +54,30 @@ public class EHNinomaeIna : EHPlayableCharacter
     public void OnInaStartSpecialAttack()
     {
         EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
-        ActorPhysics.Velocity = FVector2.Zero;
+        ActorPhysics.r_Velocity = FVector2.Zero;
     }
 
     public void AddTako(EHTako Tako)
     {
-        if (Takos[r_CurrentTakoIndex] != null)
+        if (r_Takos[r_CurrentTakoIndex] != null)
         {
-            RemoveTako(Takos[r_CurrentTakoIndex]);
+            RemoveTako(r_Takos[r_CurrentTakoIndex]);
         }
 
-        Takos[r_CurrentTakoIndex++] = Tako;
-        r_CurrentTakoIndex %= Takos.Length;
+        r_Takos[r_CurrentTakoIndex++] = Tako;
+        r_CurrentTakoIndex %= r_Takos.Length;
     }
 
     public void RemoveTako(EHTako Tako)
     {
         if (!Tako) return;
-        for (int i = 0; i < Takos.Length; ++i)
+        for (int i = 0; i < r_Takos.Length; ++i)
         {
-            if (Takos[i] == Tako)
+            if (r_Takos[i] == Tako)
             {
                 r_CurrentTakoIndex = i;
-                Takos[i].SetReadyToAttack();
-                Takos[i] = null;
+                r_Takos[i].SetReadyToAttack();
+                r_Takos[i] = null;
                 return;
             }
         }
@@ -85,25 +85,25 @@ public class EHNinomaeIna : EHPlayableCharacter
 
     public void AddPortal(EHInaPortal Portal)
     {
-        if (Portals[r_CurrentPortalIndex] != null)
+        if (r_Portals[r_CurrentPortalIndex] != null)
         {
-            RemovePortal(Portals[r_CurrentPortalIndex]);
+            RemovePortal(r_Portals[r_CurrentPortalIndex]);
         }
 
-        Portals[r_CurrentPortalIndex++] = Portal;
-        r_CurrentPortalIndex %= Portals.Length;
+        r_Portals[r_CurrentPortalIndex++] = Portal;
+        r_CurrentPortalIndex %= r_Portals.Length;
     }
 
     public void RemovePortal(EHInaPortal Portal)
     {
         if (!Portal) return;
-        for (int i = 0; i < Portals.Length; ++i)
+        for (int i = 0; i < r_Portals.Length; ++i)
         {
-            if (Portals[i] == Portal)
+            if (r_Portals[i] == Portal)
             {
                 r_CurrentPortalIndex = i;
-                Portals[i].BeginDestroyPortal();
-                Portals[i] = null;
+                r_Portals[i].BeginDestroyPortal();
+                r_Portals[i] = null;
                 return;
             }
         }
@@ -111,10 +111,10 @@ public class EHNinomaeIna : EHPlayableCharacter
 
     public void OnExplodeAllPortals()
     {
-        for (int i = 0; i < Portals.Length; ++i)
+        for (int i = 0; i < r_Portals.Length; ++i)
         {
-            Portals[i]?.BeginExplodePortal();
-            Portals[i] = null;
+            r_Portals[i]?.BeginExplodePortal();
+            r_Portals[i] = null;
         }
         r_CurrentPortalIndex = 0;
     }
@@ -133,26 +133,26 @@ public class EHNinomaeIna : EHPlayableCharacter
             }
         }
 
-        EHEffect SuperAttack = Instantiate(SuperAttackEffect);
+        EHEffect SuperAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(SuperAttackEffect);
         EffectManagerComponent.ApplyEffect(SuperAttack);
-        ActorPhysics.Velocity = FVector2.Zero;
+        ActorPhysics.r_Velocity = FVector2.Zero;
     }
 
     public void OnInaTentacleAttackLight()
     {
-        EHEffect TentacleAttack = Instantiate(LightTentacleEffect);
+        EHEffect TentacleAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(LightTentacleEffect);
         EffectManagerComponent.ApplyEffect(TentacleAttack);
     }
 
     public void OnInaTentacleAttackMedium()
     {
-        EHEffect TentacleAttack = Instantiate(MedTentacleEffect);
+        EHEffect TentacleAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(MedTentacleEffect);
         EffectManagerComponent.ApplyEffect(TentacleAttack);
     }
 
     public void OnInaTentacleAttackEX()
     {
-        EHEffect TentacleAttack = Instantiate(EXTentacleEffect);
+        EHEffect TentacleAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(EXTentacleEffect);
         EffectManagerComponent.ApplyEffect(TentacleAttack);
     }
 
@@ -160,15 +160,23 @@ public class EHNinomaeIna : EHPlayableCharacter
     {
         inaStateHolder.Portals = new EHInaPortal[MaxPortals];
         inaStateHolder.Takos = new EHTako[MaxTakos];
-        for (int i = 0; i < Portals.Length; ++i)
+        for (int i = 0; i < r_Portals.Length; ++i)
         {
-            inaStateHolder.Portals[i] = Portals[i];
+            inaStateHolder.Portals[i] = r_Portals[i];
         }
 
-        for (int i = 0; i < Takos.Length; ++i)
+        for (int i = 0; i < r_Takos.Length; ++i)
         {
-            inaStateHolder.Takos[i] = Takos[i];
+            inaStateHolder.Takos[i] = r_Takos[i];
         }
         return base.SaveStateHolder();
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        base.LoadStateHolder(ReloadedState);
+        r_Portals = inaStateHolder.Portals;
+        r_Takos = inaStateHolder.Takos;
+        inaStateHolder = ReloadedState as InaStateHolder;
     }
 }

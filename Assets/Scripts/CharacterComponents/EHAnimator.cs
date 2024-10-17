@@ -1,10 +1,7 @@
 
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
-using Debug = UnityEngine.Debug;
 
 public enum EDrawLayer
 {
@@ -22,15 +19,12 @@ public enum EDrawLayer
 [Obsolete("Please Use EHStateMachine instead")]
 public class EHAnimator : EHActorComponent, ITickable, ISerializable
 {
-    private readonly int Anim_MotionTime = Animator.StringToHash("MotionTime");
+    private static readonly int Anim_MotionTime = Animator.StringToHash("MotionTime");
     #region const values
     private const int DefaultLayer = 8;
     private const int Character1Layer = 6;
     private const int Character2Layer = 7;
     #endregion const values
-    
-    #region enums
-    #endregion enums
     
     [System.Serializable]
     private class EHCharacterAnimatorState : EHStateHolder

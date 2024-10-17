@@ -51,7 +51,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             T NewActor = base.InstantiateObject(Actor, Position);
             foreach(ISerializable SerializableComponent in NewActor.GetComponentsInChildren<ISerializable>())
             {
-                SerializationManager.AddSerializable(GameState.CurrentFrame, SerializableComponent);
+                SerializationManager.AddSerializable(GameState.r_CurrentFrame, SerializableComponent);
             }
             return NewActor;
         }

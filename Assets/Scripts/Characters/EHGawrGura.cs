@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 
 public class EHGawrGura : EHPlayableCharacter
 {
-    private class GuraStateHolder : PlayableCharacterState
+    private class GuraStateHolder : PlayableCharacterStateHolder
     {
         public int TridentChargeFrames;
     }
@@ -25,7 +25,7 @@ public class EHGawrGura : EHPlayableCharacter
     {
         base.Awake();
         SpriteComponent.shadowCastingMode = ShadowCastingMode.On;
-        guraStateHolder = actorState as GuraStateHolder;
+        guraStateHolder = actorStateHolder as GuraStateHolder;
     }
 
     protected override SceneComponentState InitializeActorStateHolder()
@@ -35,20 +35,20 @@ public class EHGawrGura : EHPlayableCharacter
 
     public void OnBeginTridentCharge()
     {
-        TridentChargeStartFrame = GetGameState<EHGameState>().CurrentFrame;
+        TridentChargeStartFrame = GetGameState<EHGameState>().r_CurrentFrame;
     }
 
     public void OnTridentAttackStart()
     {
         EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
-        EHTridentHoldEffect TridentHoldEffect = Instantiate(GuraTridentHoldEffect);
+        EHTridentHoldEffect TridentHoldEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GuraTridentHoldEffect);
         EffectManagerComponent.ApplyEffect(TridentHoldEffect);
     }
     
     public void OnBeginDodgeRoll()
     {
         MovementComponent.SetMaxCustomSpeed(MaxDodgeRollSpeed);
-        ActorPhysics.Velocity = new FVector2(Mathf.Sign(GetScale().X) * MaxDodgeRollSpeed, ActorPhysics.Velocity.Y);
+        ActorPhysics.r_Velocity = new FVector2(Mathf.Sign(GetScale().X) * MaxDodgeRollSpeed, ActorPhysics.r_Velocity.Y);
         EffectManagerComponent.RemoveEffectByType(EEffectType.Knockback);
     }
 
@@ -67,7 +67,7 @@ public class EHGawrGura : EHPlayableCharacter
         //     EHGameInstance.Instance.PhysicsManager.PushOutHorizontally(OpponentCharacter.BoxCollider2D, BoxCollider2D, true);
         // }
 
-        ActorPhysics.Velocity = FVector2.Zero;
+        ActorPhysics.r_Velocity = FVector2.Zero;
     }
 
     public void OnGreatSakamataStrike()
@@ -82,7 +82,13 @@ public class EHGawrGura : EHPlayableCharacter
             }
         }
 
-        EHSuperAttackEffect AttackEffect = Instantiate(GreatSakamataStrikeEffect);
+        EHSuperAttackEffect AttackEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GreatSakamataStrikeEffect);
         EffectManagerComponent.ApplyEffect(AttackEffect);
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        base.LoadStateHolder(ReloadedState);
+        guraStateHolder = ReloadedState as GuraStateHolder;
     }
 }

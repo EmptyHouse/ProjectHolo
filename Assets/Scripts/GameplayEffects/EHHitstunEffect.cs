@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [Serializable]
 public class EHHitstunEffect : EHEffect
@@ -9,66 +10,111 @@ public class EHHitstunEffect : EHEffect
     private static readonly int Anim_WasHit = Animator.StringToHash("WasHit");
     private static readonly int Anim_HitStunType = Animator.StringToHash("HitType");
 
+    private class HitStunStateHolder : EffectStateHolder
+    {
+        public EHCharacterDamageableComponent.EHitStunType HitStunType;
+        public EHActor Instigator;
+        public EHActor AssociatedActor;
+        public FHitData HitData;
+        public bool WasBlocked;
+    }
     
     // Serialize
-    public EHCharacterDamageableComponent.EHitStunType HitStunType;
-    public EHActor Instigator;
-    public FHitData HitData;
-    public bool WasBlocked;
-    private EHActor AssociatedActor;
-
-    public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponentComponent)
+    private HitStunStateHolder hitStunStateHolder;
+    public EHCharacterDamageableComponent.EHitStunType r_HitStunType
     {
-        base.InitializeEffect(EffectManagerComponentComponent);
+        get => hitStunStateHolder.HitStunType;
+        set => hitStunStateHolder.HitStunType = value;
+    }
+
+    public EHActor r_Instigator
+    {
+        get => hitStunStateHolder.Instigator;
+        set => hitStunStateHolder.Instigator = value;
+    }
+
+    public FHitData r_HitData
+    {
+        get => hitStunStateHolder.HitData;
+        set => hitStunStateHolder.HitData = value;
+    }
+
+    public bool r_WasBlocked
+    {
+        get => hitStunStateHolder.WasBlocked;
+        set => hitStunStateHolder.WasBlocked = value;
+    }
+
+    private EHActor r_AssociatedActor
+    {
+        get => hitStunStateHolder.AssociatedActor;
+        set => hitStunStateHolder.AssociatedActor = value;
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
         EffectType = EEffectType.HitStun;
         DurationType = EEffectDuration.Duration;
+        hitStunStateHolder = EffectSaveState as HitStunStateHolder;
+    }
+
+    protected override EffectStateHolder CreateNewEffectSaveState()
+    {
+        return new HitStunStateHolder();
     }
 
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
-        AssociatedActor = EffectManagerComponent.GetAssociatedActor();
-        if (!AssociatedActor) return;
+        r_AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
+        if (!r_AssociatedActor) return;
 
-        if (AssociatedActor.ActorStateMachine)
+        if (r_AssociatedActor.ActorStateMachine)
         {
-            AssociatedActor.ActorStateMachine.SetInteger(Anim_HitStunType, (int) HitStunType);
-            AssociatedActor.ActorStateMachine.SetTrigger(Anim_WasHit);
-            AssociatedActor.ActorStateMachine.SetBool(Anim_Hitstun, true);
-            if (AssociatedActor.ActorPhysics != null)
+            r_AssociatedActor.ActorStateMachine.SetInteger(Anim_HitStunType, (int) r_HitStunType);
+            r_AssociatedActor.ActorStateMachine.SetTrigger(Anim_WasHit);
+            r_AssociatedActor.ActorStateMachine.SetBool(Anim_Hitstun, true);
+            if (r_AssociatedActor.ActorPhysics != null)
             {
-                AssociatedActor?.ActorStateMachine.SetFloat(Anim_VerticalVelocity, AssociatedActor.ActorPhysics.Velocity.Y);
+                r_AssociatedActor?.ActorStateMachine.SetFloat(Anim_VerticalVelocity, r_AssociatedActor.ActorPhysics.r_Velocity.Y);
             }
-            AssociatedActor.ActorStateMachine.UpdateAnimationFrame();
+            r_AssociatedActor.ActorStateMachine.UpdateAnimationFrame();
         }
         
         // NOTE: revisit this in case we need to manually update the animator after being hit
         //AssociatedActor?.CharacterAnimator.UpdateAnimatorZeroTime();
         r_ReadyToRemove = false;
-        EHPlayableCharacter AssociatedCharacter = (EHPlayableCharacter) AssociatedActor;
-        if (!WasBlocked)
+        EHPlayableCharacter AssociatedCharacter = (EHPlayableCharacter) r_AssociatedActor;
+        if (!r_WasBlocked)
         {
             EHBaseController OpponentController =
                 EHGameInstance.Instance.GameState.GetOpponentController(AssociatedCharacter.CharacterController);
             if (OpponentController != null)
             {
-                OpponentController.PlayerState.IncrementComboCount(HitData.Damage, Instigator);
+                OpponentController.PlayerState.IncrementComboCount(r_HitData.Damage, r_Instigator);
             }
         }
     }
 
     public override void TickEffect()
     {
-        if (AssociatedActor.r_ActorTimeScale <= 0) return;
+        if (r_AssociatedActor.r_ActorTimeScale <= 0) return;
         base.TickEffect();
     }
 
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        EHActor AssociatedActor = EffectManagerComponent.GetAssociatedActor();
+        EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
         AssociatedActor?.ActorStateMachine?.SetBool(Anim_Hitstun, false);
     }
 
     public int GetHitstunFramesRemaining() => DurationFrames - r_FramesPassed;
+
+    public override void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        base.LoadStateHolder(ReloadState);
+        hitStunStateHolder = ReloadState as HitStunStateHolder;
+    }
 }

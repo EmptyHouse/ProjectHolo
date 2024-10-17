@@ -53,7 +53,7 @@ namespace EmptyHouseGames.Training
         private void OnTrainingResetPressed(CallbackContext context)
         {
             if ((OpponentTrainingController && OpponentTrainingController.RecordingState != ERecordingState.None) || 
-                EHGameInstance.Instance.GameState.CurrentMatchState != EHGameState.EMatchState.InMatch) return;
+                EHGameInstance.Instance.GameState.r_MatchState != EHGameState.EMatchState.InMatch) return;
 
             if (EHGameInstance.Instance.GameMode == null || !(EHGameInstance.Instance.GameMode is EHTrainingGameMode))
             {
@@ -102,7 +102,7 @@ namespace EmptyHouseGames.Training
 
         private void OnTrainingPlaybackPressed(CallbackContext Context)
         {
-            if (EHGameInstance.Instance.GameState.CurrentMatchState != EHGameState.EMatchState.InMatch) return;
+            if (EHGameInstance.Instance.GameState.r_MatchState != EHGameState.EMatchState.InMatch) return;
             if (OpponentTrainingController)
             {
                 if (OpponentTrainingController.RecordingState == ERecordingState.None) 
@@ -120,7 +120,7 @@ namespace EmptyHouseGames.Training
 
         private void OnTrainingRecordStarted()
         {
-            if (EHGameInstance.Instance.GameState.CurrentMatchState != EHGameState.EMatchState.InMatch) return;
+            if (EHGameInstance.Instance.GameState.r_MatchState != EHGameState.EMatchState.InMatch) return;
             AssignTrueButtonInputAtFrame(CurrentFrame, EButtonInput.None);
             IsRecording = true;
         }

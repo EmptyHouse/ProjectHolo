@@ -8,7 +8,7 @@ public class EHComboEffect : EHStackableEffect
     {
         base.InitializeEffect(EffectManager);
         EffectType = EEffectType.Combo;
-        EffectManager.OnEffectRemoved += OnHitstunEffectRemoved;
+        EffectManager.r_OnEffectRemoved += OnHitstunEffectRemoved;
     }
 
     public void OnHitstunEffectRemoved(EEffectType EffectType)

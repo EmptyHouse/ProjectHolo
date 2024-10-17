@@ -14,14 +14,13 @@ public class EHHitbox : MonoBehaviour
     }
     #endregion enums
 
-    public UnityAction<bool> OnHitboxEnabled;
+    public UnityAction<bool> OnHitboxEnabled; // Only used for training does not need to be serialized
     [Tooltip("Indicates the type of hitbox we are using. This should not change after at runtime")]
     [SerializeField] private EHitboxType hitboxType;
     public EHitboxType HitboxType => hitboxType;
     private Transform CachedParentTransform;
     public EHHitboxComponent CachedHitboxComponent { get; private set; }
 
-    // State referenced variables
     private FRect2D HitboxRect;
 
     #region monobehaviour method

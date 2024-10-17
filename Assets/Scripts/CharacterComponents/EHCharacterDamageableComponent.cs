@@ -5,8 +5,13 @@ using UnityEngine.Events;
 
 public class EHCharacterDamageableComponent : EHDamageableComponent
 {
-    public UnityAction<FHitData> OnCharacterHitEarly; // Should be used primarily for AI controllers
-    public UnityAction<FHitData> OnCharacterWasHit;
+    protected class CharacterDamageableStateHolder : DamageableStateHolder
+    {
+        public UnityAction<FHitData> OnCharacterWasHit;
+    }
+    
+    public UnityAction<FHitData> OnCharacterHitEarly; // Should be used primarily for AI controllers. Don't worry about serializing this value
+    public UnityAction<FHitData> r_OnCharacterWasHit;
     
     public enum EHitStunType
     {
@@ -22,8 +27,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     [HideInInspector] public bool AnimOverheadInvulnerable = false;
     
     protected EHPlayableCharacter CachedCharacter;
-
     private EHCharacterInputComponent InputComponent;
+    protected CharacterDamageableStateHolder characterDamageStateHolder;
 
     protected override void Awake()
     {
@@ -37,6 +42,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             MaxHealth = Stats.MaxHealth;
             Health = MaxHealth;
         }
+
+        characterDamageStateHolder = damageStateHolder as CharacterDamageableStateHolder;
     }
 
     public MonoBehaviour BaseBehaviour => this;
@@ -68,7 +75,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             }
             
             FVector2Int InputDirection = InputComponent.GetInputDirection();
-            WasBlocking =  (CurrentHitstunEffect && CurrentHitstunEffect.WasBlocked) || (HitFromLeft ? -1 : 1) * InputDirection.X < 0;
+            WasBlocking =  (CurrentHitstunEffect && CurrentHitstunEffect.r_WasBlocked) || (HitFromLeft ? -1 : 1) * InputDirection.X < 0;
             if (WasBlocking)
             {
                 if (!CachedCharacter.MovementComponent.r_IsInAir)
@@ -84,6 +91,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
                 }
             }
         }
+        EHLocalGameMode GameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
         
         // Check for was counter hit
         FGlobalGameData GameData = EHGameInstance.Instance.GlobalGameData;
@@ -95,10 +103,11 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             HitData.HitFreezeFrames += GameData.CounterFreezeFrames;
             WasCharacterCountered = true;
         }
-        
-        EHHitFreezeEffect HitFreeze = ScriptableObject.CreateInstance<EHHitFreezeEffect>();
+
+        EHHitFreezeEffect HitFreeze =
+            EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GameMode.DefaultHitFreezEffect);
         HitFreeze.SetDurationFrames(HitData.HitFreezeFrames);
-        HitFreeze.ShakeCharacter = !WasBlocking;
+        HitFreeze.r_ShakeCharacter = !WasBlocking;
 
         if (!WasBlocking)
         {
@@ -157,7 +166,6 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             }
         }
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-        
         // NOTE: We may want draw order to be in the PlayableCharacter instead
         CharacterAnimator.SetDrawOrder(EDrawOrder.BottomCharacter);
         int HitStunFrames = WasBlocking ? HitData.ShieldStunFrames : HitData.HitStunFrames;
@@ -170,27 +178,26 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         EHHitstunEffect HitstunEffect = null;
         if (HitData.AttackType != EAttackType.NoHitstun)
         {
-            HitstunEffect = ScriptableObject.CreateInstance<EHHitstunEffect>();
+            HitstunEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GameMode.DefaultHitstunEffect);
             HitstunEffect.SetDurationFrames(HitStunFrames);
-            HitstunEffect.HitData = HitData;
-            HitstunEffect.HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
-            HitstunEffect.WasBlocked = WasBlocking;
-            HitstunEffect.Instigator = AttackSource.GetAssociatedActor();
+            HitstunEffect.r_HitData = HitData;
+            HitstunEffect.r_HitStunType = WasBlocking ? EHitStunType.ShieldStun : EHitStunType.HitStun;
+            HitstunEffect.r_WasBlocked = WasBlocking;
+            HitstunEffect.r_Instigator = AttackSource.GetAssociatedActor();
         }
-        EHKnockbackEffect KnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
+        EHKnockbackEffect KnockbackEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GameMode.DefaultKnockbackEffect);
         bool IsInAir = CachedCharacter.MovementComponent.r_IsInAir;
         Vector2 KnockbackVel = IsInAir ? HitData.InAirKnockback : HitData.Knockback;
         if (WasBlocking)
         {
             KnockbackVel = HitData.BlockedKnockback;
         }
-        KnockbackEffect.KnockbackVelocity = new FVector2(KnockbackSign * KnockbackVel.x, KnockbackVel.y);
+        KnockbackEffect.r_KnockbackVelocity = new FVector2(KnockbackSign * KnockbackVel.x, KnockbackVel.y);
         KnockbackEffect.SetDurationFrames(HitStunFrames);
         KnockbackEffect.KnockbackInstigator = AttackSource.GetAssociatedActor();
 
         if (HitData.CameraShakeOverride)
         {
-            EHLocalGameMode GameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
             GameMode.MainGameCamera.StartCameraShake(HitData.CameraShakeOverride);
         }
         
@@ -198,7 +205,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         CachedCharacter.EffectManagerComponent.ApplyEffect(HitFreeze);
         if (HitstunEffect) CachedCharacter.EffectManagerComponent.ApplyEffect(HitstunEffect);
         
-        OnCharacterWasHit?.Invoke(HitData);
+        r_OnCharacterWasHit?.Invoke(HitData);
         return WasBlocking;
     }
     #endregion override functions
@@ -206,5 +213,24 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     public void ResetHealth()
     {
         Health = MaxHealth;
+    }
+
+    protected override DamageableStateHolder InitializeDamageableState()
+    {
+        return new CharacterDamageableStateHolder();
+    }
+
+    public override EHStateHolder SaveStateHolder()
+    {
+        base.SaveStateHolder();
+        characterDamageStateHolder.OnCharacterWasHit = r_OnCharacterWasHit;
+        return characterDamageStateHolder;
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    {
+        base.LoadStateHolder(ReloadedState);
+        characterDamageStateHolder = damageStateHolder as CharacterDamageableStateHolder;
+        r_OnCharacterWasHit = characterDamageStateHolder.OnCharacterWasHit;
     }
 }

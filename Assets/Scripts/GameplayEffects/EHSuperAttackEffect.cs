@@ -6,6 +6,16 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "GameplayEffects/SuperAttack", fileName = "SuperAttack", order = 1)]
 public class EHSuperAttackEffect : EHEffect
 {
+    private class SuperAttackStateHolder : EffectStateHolder
+    {
+        public float CachedZoomSize;
+        public FVector2 CachedCameraPosition;
+        public ESuperAttackStates CurrentState;
+        public int TimeThatPassed;
+        public List<EHActor> ActorsToFreeze;
+        public EHPlayableCharacter CachedActorTarget;
+        public EHFollowCamera CachedCamera;
+    }
     private enum ESuperAttackStates
     {
         Intro,
@@ -13,68 +23,99 @@ public class EHSuperAttackEffect : EHEffect
         Complete,
     }
     
-    [SerializeField]
-    private int FramesForIntro;
-    [SerializeField]
-    private int FramesForEndIntro;
-    [SerializeField] 
-    private EHHitFX SuperFX;
-    [SerializeField] 
-    private FVector2 FXSpawnPoint;
-
-    [SerializeField] 
-    private float MaxZoomSize = .6f;
-
-    [SerializeField]
-    private FVector2 CameraOffset;
-
+    [SerializeField] private int FramesForIntro;
+    [SerializeField] private int FramesForEndIntro;
+    [SerializeField] private EHHitFX SuperFX;
+    [SerializeField] private FVector2 FXSpawnPoint;
+    [SerializeField] private float MaxZoomSize = .6f;
+    [SerializeField] private FVector2 CameraOffset;
     [SerializeField] private AnimationCurve ZoomInCurve;
     [SerializeField] private AnimationCurve ZoomOutCurve;
     [SerializeField] private EHBaseProjectile ProjectileToLaunch;
-
-    private float CachedZoomSize;
-    private FVector2 CachedCameraPosition;
-    private ESuperAttackStates CurrentState;
-    private int TimeThatHasPassed;
-    private EHFollowCamera CachedCamera;
-    private EHPlayableCharacter CachedActorTarget;
-    private List<EHActor> ActorsToFreeze;
     private EHCinematicUI CinematicUI;
-    
+
+    private SuperAttackStateHolder superAttackStateHolder;
+
+    private float r_CachedZoomSize
+    {
+        get => superAttackStateHolder.CachedZoomSize;
+        set => superAttackStateHolder.CachedZoomSize = value;
+    }
+
+    private FVector2 r_CachedCameraPosition
+    {
+        get => superAttackStateHolder.CachedCameraPosition;
+        set => superAttackStateHolder.CachedCameraPosition = value;
+    }
+
+    private ESuperAttackStates r_CurrentState
+    {
+        get => superAttackStateHolder.CurrentState;
+        set => superAttackStateHolder.CurrentState = value;
+    }
+
+    private int r_TimeThatHasPassed
+    {
+        get => superAttackStateHolder.TimeThatPassed;
+        set => superAttackStateHolder.TimeThatPassed = value;
+    }
+
+    private List<EHActor> r_ActorsToFreeze;
+
+
+    private EHFollowCamera r_CachedCamera
+    {
+        get => superAttackStateHolder.CachedCamera;
+        set => superAttackStateHolder.CachedCamera = value;
+    }
+
+    private EHPlayableCharacter r_CachedActorTarget
+    {
+        get => superAttackStateHolder.CachedActorTarget;
+        set => superAttackStateHolder.CachedActorTarget = value;
+    }
+
+
     #region override methods
+
+    protected override void Awake()
+    {
+        base.Awake();
+        EffectType = EEffectType.Super;
+        CinematicUI = ((EHGameHUD) EHGameInstance.Instance.GameHUD).GetCinematicUI();
+    }
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
     {
         base.InitializeEffect(EffectManagerComponent);
-        EffectType = EEffectType.Super;
+        EHLocalGameMode GameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
+        r_CachedCamera = GameMode.MainGameCamera;
     }
 
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
-        TimeThatHasPassed = 0;
+        r_TimeThatHasPassed = 0;
         EHLocalGameMode GameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
-        CurrentState = ESuperAttackStates.Intro;
-        CachedCamera = GameMode.MainGameCamera;
-        CachedCamera.enabled = false;
-        CachedCameraPosition = CachedCamera.r_Position;
-        CachedZoomSize = CachedCamera.r_ZoomValue;
-        CachedActorTarget = (EHPlayableCharacter)EffectManagerComponent.GetAssociatedActor();
-        ActorsToFreeze = GameMode.GetAllSpawnedActors();
-        CinematicUI = ((EHGameHUD) EHGameInstance.Instance.GameHUD).GetCinematicUI();
+        r_CurrentState = ESuperAttackStates.Intro;
+        r_CachedCamera.enabled = false;
+        r_CachedCameraPosition = r_CachedCamera.r_Position;
+        r_CachedZoomSize = r_CachedCamera.r_ZoomValue;
+        r_CachedActorTarget = (EHPlayableCharacter)r_EffectManagerComponent.GetAssociatedActor();
+        r_ActorsToFreeze = GameMode.GetAllSpawnedActors();
         CinematicUI.SetState(EHCinematicUI.ECinematicState.Intro);
-        foreach (EHActor Actor in ActorsToFreeze)
+        foreach (EHActor Actor in r_ActorsToFreeze)
         {
-            if(Actor != CachedActorTarget) Actor.SetActorTimeScale(0);
+            if(Actor != r_CachedActorTarget) Actor.SetActorTimeScale(0);
         }
     }
 
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        CachedCamera.enabled = true;
-        CachedCamera.r_ZoomValue = CachedZoomSize;
-        foreach (EHActor Actor in ActorsToFreeze)
+        r_CachedCamera.enabled = true;
+        r_CachedCamera.r_ZoomValue = r_CachedZoomSize;
+        foreach (EHActor Actor in r_ActorsToFreeze)
         {
             if (Actor)
             {
@@ -100,61 +141,75 @@ public class EHSuperAttackEffect : EHEffect
         float StartZoom = 0;
         float EndZoom = 0;
         int MaxFrames = 0;
-        switch (CurrentState)
+        switch (r_CurrentState)
         {
             case ESuperAttackStates.Intro:
                 ZoomCurve = ZoomInCurve;
-                StartPoint = CachedCameraPosition;
-                EndPoint = CachedActorTarget.r_Position + CameraOffset;
-                StartZoom = CachedZoomSize;
+                StartPoint = r_CachedCameraPosition;
+                EndPoint = r_CachedActorTarget.r_Position + CameraOffset;
+                StartZoom = r_CachedZoomSize;
                 EndZoom = MaxZoomSize;
                 MaxFrames = FramesForIntro;
-                if (TimeThatHasPassed >= FramesForIntro)
+                if (r_TimeThatHasPassed >= FramesForIntro)
                 {
-                    CurrentState = ESuperAttackStates.EndIntro;
+                    r_CurrentState = ESuperAttackStates.EndIntro;
                     CinematicUI.SetState(EHCinematicUI.ECinematicState.Outro);
-                    FVector2 NewFXSpawn = CachedActorTarget.r_Position +
-                                            new FVector2(Mathf.Sign(CachedActorTarget.r_Scale.X) * this.FXSpawnPoint.X, this.FXSpawnPoint.Y);
-                    EHHitFX SpawnedFX = CachedActorTarget.SpawnActor(SuperFX, NewFXSpawn);
+                    FVector2 NewFXSpawn = r_CachedActorTarget.r_Position +
+                                            new FVector2(Mathf.Sign(r_CachedActorTarget.r_Scale.X) * this.FXSpawnPoint.X, this.FXSpawnPoint.Y);
+                    EHHitFX SpawnedFX = r_CachedActorTarget.SpawnActor(SuperFX, NewFXSpawn);
                     SpawnedFX.StartHitFX(EHitFXType.SuperEffect);
                     if (ProjectileToLaunch)
                     {
-                        EHBaseProjectile Projectile = CachedActorTarget.SpawnActor(ProjectileToLaunch, CachedActorTarget.r_Position);
-                        Projectile.SetOwner(CachedActorTarget);
+                        EHBaseProjectile Projectile = r_CachedActorTarget.SpawnActor(ProjectileToLaunch, r_CachedActorTarget.r_Position);
+                        Projectile.SetOwner(r_CachedActorTarget);
                         Projectile.OnLaunchProjectile(FVector2.Zero);
                     }
                 }
                 break;
             case ESuperAttackStates.EndIntro:
                 ZoomCurve = ZoomOutCurve;
-                StartPoint = CachedActorTarget.r_Position + CameraOffset;
-                EndPoint = CachedCameraPosition;
+                StartPoint = r_CachedActorTarget.r_Position + CameraOffset;
+                EndPoint = r_CachedCameraPosition;
                 StartZoom = MaxZoomSize;
-                EndZoom = CachedZoomSize;
+                EndZoom = r_CachedZoomSize;
                 MaxFrames = FramesForEndIntro;
-                if (TimeThatHasPassed >= FramesForEndIntro)
+                if (r_TimeThatHasPassed >= FramesForEndIntro)
                 {
-                    CurrentState = ESuperAttackStates.Complete;
+                    r_CurrentState = ESuperAttackStates.Complete;
                 }
                 break;
             case ESuperAttackStates.Complete:
                 r_ReadyToRemove = true;
                 return;
         }
-        float Evaluate = ZoomCurve.Evaluate((float)TimeThatHasPassed/FramesForIntro);
+        float Evaluate = ZoomCurve.Evaluate((float)r_TimeThatHasPassed/FramesForIntro);
         FVector2 CameraPosition = Vector2.Lerp(StartPoint, EndPoint, Evaluate);
         float ZoomValue = Mathf.Lerp(StartZoom, EndZoom, Evaluate);
-        CachedCamera.r_Position = CameraPosition;
-        CachedCamera.r_ZoomValue = ZoomValue;
-        if (TimeThatHasPassed >= MaxFrames)
+        r_CachedCamera.r_Position = CameraPosition;
+        r_CachedCamera.r_ZoomValue = ZoomValue;
+        if (r_TimeThatHasPassed >= MaxFrames)
         {
-            TimeThatHasPassed = 0;
+            r_TimeThatHasPassed = 0;
         }
         else
         {
-            TimeThatHasPassed++;
+            r_TimeThatHasPassed++;
         }
         CinematicUI.UpdateCinematic();
     }
     #endregion
+
+    protected override EffectStateHolder CreateNewEffectSaveState()
+    {
+        List<EHActor> ActorsToFreezeCopy = new List<EHActor>(r_ActorsToFreeze);
+        superAttackStateHolder.ActorsToFreeze = ActorsToFreezeCopy;
+        return base.CreateNewEffectSaveState();
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        base.LoadStateHolder(ReloadState);
+        superAttackStateHolder = ReloadState as SuperAttackStateHolder;
+        r_ActorsToFreeze = superAttackStateHolder.ActorsToFreeze;
+    }
 }

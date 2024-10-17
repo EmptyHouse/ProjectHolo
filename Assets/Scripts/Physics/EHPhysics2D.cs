@@ -9,33 +9,69 @@ public class EHPhysics2D : EHActorComponent, ISerializable
     public const float GravityConst = 9.8f;
     #endregion
 
-    [System.Serializable]
     private class EHPhysicsState : EHStateHolder
     {
-        [HideInInspector]
         public FVector2 Velocity;
+        public bool UseGravity;
+        public float GravityScale;
+        public bool UseTerminalVelocity;
+        public float TerminalVelocity;
     }
     private EHPhysicsState physicsStateHolder = new EHPhysicsState();
 
-    public FVector2 Velocity 
+    public FVector2 r_Velocity 
     { 
         get => physicsStateHolder.Velocity; 
         set => physicsStateHolder.Velocity = value;  
     }
     
     [Tooltip("Toggles whether or not we want to limit the fall speed of our character. If set to false, our character will continuously increase velocity until they touch the ground")]
-    public bool UseTerminalVelocity = false;
+    [SerializeField] private bool UseTerminalVelocity = false;
+
+    public bool r_UseTerminalVelocity
+    {
+        get => physicsStateHolder.UseTerminalVelocity;
+        set => physicsStateHolder.UseTerminalVelocity = value;
+    }
     [Tooltip("The maximum fall velocity our character can reach before we cap out")]
-    public float TerminalVelocity = 10;
+    [SerializeField] private float TerminalVelocity = 10;
+
+    public float r_TerminalVelocity
+    {
+        get => physicsStateHolder.TerminalVelocity;
+        set => physicsStateHolder.TerminalVelocity = value;
+    }
     [Tooltip("The Scale at which we will apply gravity to our character")]
     public float GravityScale = 1;
     [Tooltip("If this is false we will not update velocity based on gravity")]
-    public bool UseGravity = true;
+    [SerializeField] private bool UseGravity = true;
+
+    public bool r_UseGravity
+    {
+        get => physicsStateHolder.UseGravity;
+        set => physicsStateHolder.UseGravity = value;
+    }
+
+    public float r_GravityScale
+    {
+        get => physicsStateHolder.GravityScale;
+        set => physicsStateHolder.GravityScale = value;
+    }
 
 
 
 
     #region monobehaviour methods
+
+    protected override void Awake()
+    {
+        base.Awake();
+        r_UseGravity = UseGravity;
+        r_GravityScale = GravityScale;
+        r_UseTerminalVelocity = UseTerminalVelocity;
+        r_TerminalVelocity = TerminalVelocity;
+    }
+
     private void OnEnable()
     {
         if (EHGameInstance.Instance)
@@ -55,20 +91,20 @@ public class EHPhysics2D : EHActorComponent, ISerializable
 
     private void UpdateVelocityFromGravity()
     {
-        if (!UseGravity) return;
+        if (!r_UseGravity) return;
 
-        FVector2 updatedVelocity = Velocity;
-        updatedVelocity.Y -= GravityScale * GravityConst * ActorDeltaTime;
-        if (UseTerminalVelocity)
+        FVector2 updatedVelocity = r_Velocity;
+        updatedVelocity.Y -= r_GravityScale * GravityConst * ActorDeltaTime;
+        if (r_UseTerminalVelocity)
         {
-            updatedVelocity.Y = Mathf.Max(updatedVelocity.Y, -TerminalVelocity);
+            updatedVelocity.Y = Mathf.Max(updatedVelocity.Y, -r_TerminalVelocity);
         }
-        Velocity = updatedVelocity;
+        r_Velocity = updatedVelocity;
     }
 
     private void UpdatePositionFromVelocity()
     {
-        SetActorPosition(GetActorPosition() + (Velocity * ActorDeltaTime));
+        SetActorPosition(GetActorPosition() + (r_Velocity * ActorDeltaTime));
     }
 
     #region override methods

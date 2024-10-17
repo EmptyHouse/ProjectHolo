@@ -61,7 +61,7 @@ public class EHUIOverlay : MonoBehaviour
                 anim.Play(Anim_MatchStart);
                 return;
             case EHGameState.EMatchState.RoundStart:
-                RoundCountText.text = (EHGameInstance.Instance.GameState.CurrentMatchRound + 1).ToString();
+                RoundCountText.text = (EHGameInstance.Instance.GameState.r_CurrentMatchRound + 1).ToString();
                 anim.Play(Anim_RoundStart);
                 return;
             case EHGameState.EMatchState.EndRound:

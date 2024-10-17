@@ -12,20 +12,73 @@ public class EHKiaraSuperFireBreath : EHEffect
     [SerializeField] private int DelayFramesBetweenFire;
     [SerializeField] private EHCameraShakeEffect CameraShakeEffect;
     [SerializeField] private EHKiaraFirePillar FirePillarPrefab;
-    private int TotalFramesSinceLastSpawn;
-    private int CurrentPillarCount;
-    private EHKiara CachedKiaraActor;
-    private float PositionOfLastSpawn;
-    private float DirectionOfAttack;
+
+    private class KiaraSuperFireBreathStateHolder : EffectStateHolder
+    {
+        public int TotalFramesSinceLastSpawn;
+        public int CurrentPillarCount;
+        public float PositionOfLastSpawn;
+        public float DirectionOfAttack;
+        public EHKiara CachedKiara;
+    }
+
+    private KiaraSuperFireBreathStateHolder kiaraSuperStateHolder;
+
+    private int r_TotalFramesSinceLastSpawn
+    {
+        get => kiaraSuperStateHolder.TotalFramesSinceLastSpawn;
+        set => kiaraSuperStateHolder.TotalFramesSinceLastSpawn = value;
+    }
+
+    private int r_CurrentPillarCount
+    {
+        get => kiaraSuperStateHolder.CurrentPillarCount;
+        set => kiaraSuperStateHolder.CurrentPillarCount = value;
+    }
+
+    private float r_PositionOfLastSpawn
+    {
+        get => kiaraSuperStateHolder.PositionOfLastSpawn;
+        set => kiaraSuperStateHolder.PositionOfLastSpawn = value;
+    }
+
+    private float r_DirectionOfAttack
+    {
+        get => kiaraSuperStateHolder.DirectionOfAttack;
+        set => kiaraSuperStateHolder.DirectionOfAttack = value;
+    }
+
+    private EHKiara r_CachedKiaraActor
+    {
+        get => kiaraSuperStateHolder.CachedKiara;
+        set => kiaraSuperStateHolder.CachedKiara = value;
+    }
+
+
+    public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
+    {
+        base.InitializeEffect(EffectManagerComponent);
+        r_CachedKiaraActor = EffectManagerComponent.GetAssociatedActor() as EHKiara;
+    }
+
+    protected override EffectStateHolder CreateNewEffectSaveState()
+    {
+        return new KiaraSuperFireBreathStateHolder();
+    }
+
+    protected override void Awake()
+    {
+        base.Awake();
+        kiaraSuperStateHolder = EffectSaveState as KiaraSuperFireBreathStateHolder;
+    }
 
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
-        CachedKiaraActor = (EHKiara) EffectManagerComponent.GetAssociatedActor();
-        DirectionOfAttack = Mathf.Sign(CachedKiaraActor.r_Scale.X);
-        PositionOfLastSpawn = CachedKiaraActor.r_Position.X;
-        PositionOfLastSpawn += DirectionOfAttack * DefaultOffset;
-        CurrentPillarCount = 0;
+        r_DirectionOfAttack = Mathf.Sign(r_CachedKiaraActor.r_Scale.X);
+        r_PositionOfLastSpawn = r_CachedKiaraActor.r_Position.X;
+        r_PositionOfLastSpawn += r_DirectionOfAttack * DefaultOffset;
+        r_CurrentPillarCount = 0;
         EHLocalGameMode LocalGameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
         LocalGameMode.MainGameCamera.StartCameraShake(CameraShakeEffect);
         SpawnFirePillar();
@@ -34,8 +87,8 @@ public class EHKiaraSuperFireBreath : EHEffect
     public override void TickEffect()
     {
         base.TickEffect();
-        TotalFramesSinceLastSpawn++;
-        if (TotalFramesSinceLastSpawn >= DelayFramesBetweenFire)
+        r_TotalFramesSinceLastSpawn++;
+        if (r_TotalFramesSinceLastSpawn >= DelayFramesBetweenFire)
         {
             SpawnFirePillar();
         }
@@ -43,14 +96,20 @@ public class EHKiaraSuperFireBreath : EHEffect
 
     private void SpawnFirePillar()
     {
-        CurrentPillarCount++;
-        TotalFramesSinceLastSpawn = 0;
-        EHKiaraFirePillar Pillar = CachedKiaraActor.SpawnActor(FirePillarPrefab, new FVector2(PositionOfLastSpawn));
-        Pillar.r_Scale = new FVector2(DirectionOfAttack * Mathf.Abs(Pillar.r_Scale.X), Pillar.r_Scale.Y);
-        PositionOfLastSpawn += DirectionOfAttack * SpacingBetweenFire;
-        if (CurrentPillarCount >= FirePillarCount)
+        r_CurrentPillarCount++;
+        r_TotalFramesSinceLastSpawn = 0;
+        EHKiaraFirePillar Pillar = r_CachedKiaraActor.SpawnActor(FirePillarPrefab, new FVector2(r_PositionOfLastSpawn));
+        Pillar.r_Scale = new FVector2(r_DirectionOfAttack * Mathf.Abs(Pillar.r_Scale.X), Pillar.r_Scale.Y);
+        r_PositionOfLastSpawn += r_DirectionOfAttack * SpacingBetweenFire;
+        if (r_CurrentPillarCount >= FirePillarCount)
         {
             r_ReadyToRemove = true;
         }
+    }
+
+    public override void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        base.LoadStateHolder(ReloadState);
+        kiaraSuperStateHolder = ReloadState as KiaraSuperFireBreathStateHolder;
     }
 }

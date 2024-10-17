@@ -96,7 +96,7 @@ namespace EmptyHouseGames.Training
         public override void OnCharacterWasPossessed()
         {
             PossessedCharacter.CharacterDamageComponent.OnCharacterHitEarly += OnCharacterWasHit;
-            PossessedCharacter.EffectManagerComponent.OnEffectRemoved += OnHitstunEffectRemoved;
+            PossessedCharacter.EffectManagerComponent.r_OnEffectRemoved += OnHitstunEffectRemoved;
         }
 
         private void OnResetTraining()
@@ -107,7 +107,7 @@ namespace EmptyHouseGames.Training
         public void OnTrainingSettingsSet()
         {
             EHTrainingGameState GameState = GetTrainingGameState();
-            AssignTrueButtonInputAtFrame(GameState.CurrentFrame - 1, EButtonInput.None);
+            AssignTrueButtonInputAtFrame(GameState.r_CurrentFrame - 1, EButtonInput.None);
             ButtonInput = EButtonInput.None;
             switch (GameState.StanceType)
             {
@@ -127,9 +127,9 @@ namespace EmptyHouseGames.Training
         {
             if (RecordingState != ERecordingState.None) return;
             
-            if (BurstFrame < EHGameInstance.Instance.GameState.CurrentFrame)
+            if (BurstFrame < EHGameInstance.Instance.GameState.r_CurrentFrame)
             {
-                BurstFrame = EHGameInstance.Instance.GameState.CurrentFrame + FramesToWaitForBurst;
+                BurstFrame = EHGameInstance.Instance.GameState.r_CurrentFrame + FramesToWaitForBurst;
             }
 
             EHTrainingGameState TrainingGameState = GetTrainingGameState();
@@ -217,7 +217,7 @@ namespace EmptyHouseGames.Training
             OnTrainingSettingsSet(); // Reset the button input to the current training setting
             for (int i = 0; i < EHBaseController.InputButtonDelay; ++i)
             {
-                AssignTrueButtonInputAtFrame(GameState.CurrentFrame - i, ButtonInput | ReactionInput);
+                AssignTrueButtonInputAtFrame(GameState.r_CurrentFrame - i, ButtonInput | ReactionInput);
             }
         }
 
@@ -296,7 +296,7 @@ namespace EmptyHouseGames.Training
                 RecordingLength = 0,
                 ControllerInputs = new EButtonInput[MaxRecordingLength]
             };
-            RecordingStartFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+            RecordingStartFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
         }
 
         public void EndRecording()
@@ -311,7 +311,7 @@ namespace EmptyHouseGames.Training
         {
             if (RecordingState != ERecordingState.None) return;
             SetRecordingState(ERecordingState.Playback);
-            RecordingStartFrame = EHGameInstance.Instance.GameState.CurrentFrame;
+            RecordingStartFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
             
         }
 
