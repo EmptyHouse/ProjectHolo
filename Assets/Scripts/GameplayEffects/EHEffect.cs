@@ -112,24 +112,18 @@ public class EHEffect : ScriptableObject, ISerializable
     }
     
     #region override functions
-    public EHStateHolder SaveStateHolder()
+    public virtual EHStateHolder SaveStateHolder()
     {
         return EffectSaveState;
     }
 
     public virtual void LoadStateHolder(EHStateHolder ReloadState)
     {
-        EffectStateHolder ReloadEffectSaveState = (EffectStateHolder) ReloadState;
-        EffectSaveState = ReloadEffectSaveState;
+        EffectSaveState = ReloadState as EffectStateHolder;
     }
     #endregion
     protected EHLocalGameMode GetLocalGameMode()
     {
-        if (EHGameInstance.Instance.GameMode is EHLocalGameMode)
-        {
-            return (EHLocalGameMode) EHGameInstance.Instance.GameMode;
-        }
-
-        return null;
+        return EHGameInstance.Instance.GameMode as EHLocalGameMode;
     }
 }

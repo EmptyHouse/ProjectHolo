@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class EHKiaraFireBall : EHBaseProjectile, ITickable
 {
-    private class KiaraFireBallStateHolder : SpawnableStateHolder
+    private class KiaraFireBallStateHolder : ActorStateHolder
     {
         public int CurrentHits;
         public int FramesRemaining;

@@ -32,7 +32,7 @@ public class EHSuperAttackEffect : EHEffect
     [SerializeField] private AnimationCurve ZoomInCurve;
     [SerializeField] private AnimationCurve ZoomOutCurve;
     [SerializeField] private EHBaseProjectile ProjectileToLaunch;
-    private EHCinematicUI CinematicUI;
+    private EHCinematicUI CinematicUI;// doesn't need to be replicated since it will be the same object at any point
 
     private SuperAttackStateHolder superAttackStateHolder;
 
@@ -82,14 +82,15 @@ public class EHSuperAttackEffect : EHEffect
     {
         base.Awake();
         EffectType = EEffectType.Super;
-        CinematicUI = ((EHGameHUD) EHGameInstance.Instance.GameHUD).GetCinematicUI();
+        superAttackStateHolder = EffectSaveState as SuperAttackStateHolder;
     }
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
     {
         base.InitializeEffect(EffectManagerComponent);
-        EHLocalGameMode GameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
+        EHLocalGameMode GameMode = GetLocalGameMode();
         r_CachedCamera = GameMode.MainGameCamera;
+        CinematicUI = ((EHGameHUD) EHGameInstance.Instance.GameHUD).GetCinematicUI();
     }
 
     public override void OnBeginEffect()
@@ -201,9 +202,14 @@ public class EHSuperAttackEffect : EHEffect
 
     protected override EffectStateHolder CreateNewEffectSaveState()
     {
+        return new SuperAttackStateHolder();
+    }
+
+    public override EHStateHolder SaveStateHolder()
+    {
         List<EHActor> ActorsToFreezeCopy = new List<EHActor>(r_ActorsToFreeze);
         superAttackStateHolder.ActorsToFreeze = ActorsToFreezeCopy;
-        return base.CreateNewEffectSaveState();
+        return base.SaveStateHolder();
     }
 
     public override void LoadStateHolder(EHStateHolder ReloadState)

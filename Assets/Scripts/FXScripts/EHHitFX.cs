@@ -24,7 +24,7 @@ public class EHHitFX : EHSpawnableActor
     [SerializeField] private List<FAnimProperties> FXClips = new List<FAnimProperties>();
     [SerializeField] private SpriteRenderer FXSprite;
 
-    private class HitFXStateHolder : SpawnableStateHolder
+    private class HitFXStateHolder : ActorStateHolder
     {
         public int Layer;
     }
@@ -57,7 +57,7 @@ public class EHHitFX : EHSpawnableActor
     public override void OnSpawned()
     {
         base.OnSpawned();
-        transform.rotation = Quaternion.identity;
+        r_ZRotation = 0;
     }
 
     public void StartHitFX(EHitFXType HitFXType, bool ShouldFlip = false)
@@ -70,7 +70,7 @@ public class EHHitFX : EHSpawnableActor
         }
         FAnimProperties FXClip = FXClips[FXIndex];
         ActorStateMachine.PlayState(FXClip.ClipHash);
-        r_Scale = new Vector2(ShouldFlip ? -1 : 1, 1);
+        r_Scale = new FVector2(ShouldFlip ? -1 : 1, 1);
         switch (HitFXType)
         {
             case EHitFXType.JumpEffect:

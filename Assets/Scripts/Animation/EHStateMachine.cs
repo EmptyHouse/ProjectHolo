@@ -152,11 +152,12 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         InitializeStateMachine();
         
         stateMachineStateHolder = new EHStateMachineStateHolder();
+        AssociatedActor.OnActorEnabled += OnActorEnabled;
     }
 
-    private void OnEnable()
-    {
-        ResetToDefault();
+    private void OnActorEnabled(bool IsEnabled)
+    { 
+        if (IsEnabled) ResetToDefault();
     }
 
 #if UNITY_EDITOR
@@ -632,6 +633,13 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
         foreach (FPropertySerializeData SerializedProperty in stateMachineStateHolder.SerializedProperties)
         {
             PropertyValues[SerializedProperty.PropertyId] = SerializedProperty.Value;
+        }
+
+        if (GetIsActorActive())
+        {
+            CurrentClip.GetClipData(out int AnimationHash, out float AnimationTime);
+            Anim.Play(AnimationHash, 0, AnimationTime);
+            Anim.Update(0);
         }
     }
 }

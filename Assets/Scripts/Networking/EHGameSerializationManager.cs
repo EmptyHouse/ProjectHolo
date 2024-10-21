@@ -84,6 +84,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
                             SerializedObjectList[i].Serializable.LoadStateHolder(null);
                         }
                     }
+
+                    ClearStatesAtFrame(Frame);
                     return;
                 }
             }

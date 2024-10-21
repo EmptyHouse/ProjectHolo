@@ -15,6 +15,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         // The current input frame for our game. This will start incrementing until the match starts
         public int CurrentFrame;
         public int CurrentMatchRound;
+        
         // The current game state
         public EMatchState MatchState;
         public UnityAction OnResetRound;

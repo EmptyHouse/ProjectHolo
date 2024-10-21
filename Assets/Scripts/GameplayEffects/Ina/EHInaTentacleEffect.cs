@@ -19,6 +19,7 @@ public class EHInaTentacleEffect : EHEffect
         public int CurrentTimeRemaining;
         public float CachedDirection;
         public float CurrentOffset;
+        public EHActor CachedInaActor;
     }
 
     private InaTentacleStateHolder inaTentacleStateHolder;
@@ -46,7 +47,12 @@ public class EHInaTentacleEffect : EHEffect
         get => inaTentacleStateHolder.CurrentOffset;
         set => inaTentacleStateHolder.CurrentOffset = value;
     }
-    private EHActor CachedInaCharacter;
+
+    private EHActor r_CachedInaCharacter
+    {
+        get => inaTentacleStateHolder.CachedInaActor;
+        set => inaTentacleStateHolder.CachedInaActor = value;
+    }
 
     protected override EffectStateHolder CreateNewEffectSaveState()
     {
@@ -62,14 +68,15 @@ public class EHInaTentacleEffect : EHEffect
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
     {
         base.InitializeEffect(EffectManagerComponent);
-        CachedInaCharacter = EffectManagerComponent.GetAssociatedActor();
+        r_CachedInaCharacter = EffectManagerComponent.GetAssociatedActor();
     }
 
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();
-        r_CachedDirection = Mathf.Sign(CachedInaCharacter.r_Scale.X);
-        r_CurrentOffset = CachedInaCharacter.r_Position.X + (r_CachedDirection * DefaultSpawnOffset);
+        r_CurrentTentacleCount = 0;
+        r_CachedDirection = Mathf.Sign(r_CachedInaCharacter.r_Scale.X);
+        r_CurrentOffset = r_CachedInaCharacter.r_Position.X + (r_CachedDirection * DefaultSpawnOffset);
         if (DefaultFrameDelay <= 0)
         {
             SpawnTentacleProjectile();
@@ -95,7 +102,7 @@ public class EHInaTentacleEffect : EHEffect
     {
         r_CurrentTentacleCount++;
         if (r_CurrentTentacleCount >= DefaultTentacleCount) r_ReadyToRemove = true;
-        CachedInaCharacter.SpawnActor(InaTentaclePrefab, new FVector2(r_CurrentOffset, 0));
+        r_CachedInaCharacter.SpawnActor(InaTentaclePrefab, new FVector2(r_CurrentOffset, 0));
         r_CurrentOffset += (OffsetBetweenTentacles * r_CachedDirection);
         r_CurrentTimeRemaining = DelayBetweenTentacles;
     }

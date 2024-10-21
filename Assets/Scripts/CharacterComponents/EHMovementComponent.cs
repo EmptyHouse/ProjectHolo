@@ -180,7 +180,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 
         public void LoadStateHolder(EHStateHolder ReloadedState)
         {
-            MovementStateHolder = (EHMovementStateHolder)ReloadedState;
+            MovementStateHolder = ReloadedState as EHMovementStateHolder;
         }
         #endregion override methods
 

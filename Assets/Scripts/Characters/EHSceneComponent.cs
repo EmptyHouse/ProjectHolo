@@ -53,7 +53,7 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
     public bool r_IsActive
     {
         get => sceneComponentState.IsActive;
-        private set
+        set
         {
             sceneComponentState.IsActive = value;
             gameObject.SetActive(value);
@@ -80,24 +80,8 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
     {
         return new SceneComponentState();
     }
-
-    public void SetActorIsActive(bool IsActive)
-    {
-        if (r_IsActive == IsActive) return;
-        r_IsActive = IsActive;
-        if (r_IsActive)
-        {
-            OnActorEnabled();
-            return;
-        }
-        OnActorDisabled();
-    }
     #region event functions
     // NOTE: Use these functions in the case that we need a roll-back safe way to call OnEnable and OnDisable
-    protected virtual void OnActorEnabled() { }
-
-    protected virtual void OnActorDisabled() { }
-
     public virtual EHStateHolder SaveStateHolder()
     {
         return sceneComponentState;
@@ -105,11 +89,11 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
 
     public virtual void LoadStateHolder(EHStateHolder ReloadState)
     {
-        SceneComponentState reloadedState = (SceneComponentState)ReloadState;
-        r_Position = reloadedState.Position;
-        r_Scale = reloadedState.Scale;
-        r_ZRotation = reloadedState.ZRotation;
-        r_IsActive = reloadedState.IsActive;
+        sceneComponentState = ReloadState as SceneComponentState;
+        transform.position = sceneComponentState.Position;
+        transform.localScale = new Vector3(sceneComponentState.Scale.X, sceneComponentState.Scale.Y, 1);
+        transform.rotation = Quaternion.Euler(0, 0, sceneComponentState.ZRotation);
+        gameObject.SetActive(sceneComponentState.IsActive);
     }
     
     public EHGameInstance GetGameInstance() => EHGameInstance.Instance;
@@ -131,10 +115,5 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
     public FVector2 GetLocation() => r_Position;
     public FVector2 GetScale() => r_Scale;
     public float GetRotation() => r_ZRotation;
-
-    public void SetLocation(FVector2 Location)
-    {
-        r_Position = Location;
-    }
     #endregion
 }

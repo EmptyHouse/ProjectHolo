@@ -47,8 +47,8 @@ public class EHPlayableCharacter : EHActor, ITickable
     [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
     [SerializeField]
     private string CharacterId;
-    [SerializeField] 
-    private ECharacterType CharacterType;
+    [SerializeField] private ECharacterType CharacterType;
+    
     public EHBaseController CharacterController { get; private set; }
     public EHBoxCollider2D BoxCollider2D { get; private set; }
     public EHCharacterAttackComponent AttackComponent { get; private set; }

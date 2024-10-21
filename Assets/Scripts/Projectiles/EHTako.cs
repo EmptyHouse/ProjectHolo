@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class EHTako : EHBaseProjectile, ITickable
 {
-    private class TakoStateHolder : SpawnableStateHolder
+    private class TakoStateHolder : ActorStateHolder
     {
         public bool ReadyToAttack;
         public EHNinomaeIna OwningIna;

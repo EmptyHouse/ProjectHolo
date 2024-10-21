@@ -1,5 +1,4 @@
-﻿using EmptyHouseGames.ProjectHolo;
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "ParryEffect", menuName = "GameplayEffects/ParryEffect", order = 1)]
 public class EHParryEffect : EHEffect
@@ -7,7 +6,7 @@ public class EHParryEffect : EHEffect
     [SerializeField] private AnimationClip ParryEndClip;
     [SerializeField] private EHCameraShakeEffect CameraShakeEffect;
     [SerializeField] private int FramesToFreezeOpponent;
-    
+    // NOTE: maybe find a way to exclude effects that don't need to be serialized since this is only active in the frame that it is used
     public override void OnBeginEffect()
     {
         base.OnBeginEffect();

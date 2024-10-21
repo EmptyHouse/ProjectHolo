@@ -84,22 +84,12 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             r_PreviousRect = r_BoxRect;
             CachedPhysics = GetComponent<EHPhysics2D>();
             InitializeColliderForTrainingMode();
+            EHGameInstance.Instance.PhysicsManager.AddColliderComponent(this);
         }
 
-        private void OnEnable()
+        private void OnActorEnabled()
         {
-            if (EHGameInstance.Instance)
-            {
-                EHGameInstance.Instance.PhysicsManager.AddColliderComponent(this);
-            }
-        }
-
-        private void OnDisable()
-        {
-            if (EHGameInstance.Instance)
-            {
-                EHGameInstance.Instance.PhysicsManager.RemoveColliderComponent(this);
-            }
+            
         }
 
         private void OnDrawGizmos()

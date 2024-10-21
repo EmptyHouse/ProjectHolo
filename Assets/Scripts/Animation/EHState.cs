@@ -272,6 +272,10 @@ public class EHState : ScriptableObject
             ClipDataList[CurrentIndex].OnClipEnd();
         }
         CurrentIndex = ClipIndex;
+        if (CurrentIndex >= ClipDataList.Length)
+        {
+            Debug.Log($"CurrentIndex: {CurrentIndex.ToString()}");
+        }
         if (CurrentIndex >= 0)
         {
             ClipDataList[CurrentIndex].OnClipBegin();
@@ -294,7 +298,7 @@ public class EHState : ScriptableObject
         ClipDataList[CurrentIndex].GetClipData(out AnimationHash, out AnimationTime);
     }
 
-    protected virtual void CheckMoveToNextClip()
+    private void CheckMoveToNextClip()
     {
         if (ClipDataList[CurrentIndex].IsEndOfClip())
         {
@@ -315,12 +319,12 @@ public class EHState : ScriptableObject
         OnStateExitDel?.Invoke();
     }
 
-    public int GetCurrentIndex()
+    private int GetCurrentIndex()
     {
         return CurrentIndex;
     }
 
-    public virtual bool IsEndOfState()
+    private bool IsEndOfState()
     {
         return (CurrentIndex >= ClipDataList.Length - 1) && ClipDataList[CurrentIndex].IsEndOfClip();
     }
@@ -361,6 +365,7 @@ public class EHState : ScriptableObject
         CurrentClipFrame = ClipDataList[CurrentIndex].CurrentTime;
         CurrentClipIndex = ClipDataList[CurrentIndex].CurrentClipIndex;
     }
+    
 
     public void LoadStateReloadData(int CurrentStateClipIndex, int CurrentClipFrame, int CurrentClipIndex)
     {

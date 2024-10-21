@@ -48,8 +48,12 @@ public class EHPhysics2D : EHActorComponent, ISerializable
 
     public bool r_UseGravity
     {
-        get => physicsStateHolder.UseGravity;
-        set => physicsStateHolder.UseGravity = value;
+        get => UseGravity;
+        set
+        {
+            physicsStateHolder.UseGravity = value;
+            UseGravity = value;
+        }
     }
 
     public float r_GravityScale
@@ -70,19 +74,17 @@ public class EHPhysics2D : EHActorComponent, ISerializable
         r_GravityScale = GravityScale;
         r_UseTerminalVelocity = UseTerminalVelocity;
         r_TerminalVelocity = TerminalVelocity;
+        EHGameInstance.Instance.PhysicsManager.AddPhysicsComponent(this);
+        AssociatedActor.OnActorEnabled += OnActorEnable;
     }
 
-    private void OnEnable()
+    private void OnActorEnable(bool IsEnabled)
     {
-        if (EHGameInstance.Instance)
+        if (IsEnabled)
         {
             EHGameInstance.Instance.PhysicsManager.AddPhysicsComponent(this);
         }
-    }
-
-    private void OnDisable()
-    {
-        if (EHGameInstance.Instance)
+        else
         {
             EHGameInstance.Instance.PhysicsManager.RemovePhysicsComponent(this);
         }
@@ -115,6 +117,7 @@ public class EHPhysics2D : EHActorComponent, ISerializable
     }
     public EHStateHolder SaveStateHolder()
     {
+        physicsStateHolder.UseGravity = UseGravity;
         return physicsStateHolder;
     }
     
@@ -122,6 +125,7 @@ public class EHPhysics2D : EHActorComponent, ISerializable
     {
         if (ReloadState == null) return;
         physicsStateHolder = (EHPhysicsState)ReloadState;
+        UseGravity = physicsStateHolder.UseGravity;
     }
     #endregion override methods
 }

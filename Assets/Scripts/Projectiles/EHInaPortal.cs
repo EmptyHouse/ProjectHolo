@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EHInaPortal : EHBaseProjectile, ITickable
 {
-    private class InaPortalStateHolder : SpawnableStateHolder
+    private class InaPortalStateHolder : ActorStateHolder
     {
         public float SpriteRotation;
         public bool IsArmed;

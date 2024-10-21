@@ -76,6 +76,11 @@ public abstract class EHActorComponent : MonoBehaviour
         return AssociatedActor.r_ActorTimeScale;
     }
 
+    public bool GetIsActorActive()
+    {
+        return AssociatedActor.r_IsActive;
+    }
+
     public T GetGameMode<T>() where T : EHBaseGameMode
     {
         return EHGameInstance.Instance.GameMode as T;

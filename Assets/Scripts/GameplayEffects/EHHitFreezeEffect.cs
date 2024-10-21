@@ -52,6 +52,7 @@ public class EHHitFreezeEffect : EHEffect
     public override void OnEndEffect()
     {
         base.OnEndEffect();
+        r_ShakeCharacter = false;
         EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
         if (AssociatedActor is EHPlayableCharacter)
         {

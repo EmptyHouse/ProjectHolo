@@ -91,7 +91,7 @@ public class EHBaseProjectile : EHSpawnableActor
 
     protected virtual void OnRoundReset()
     {
-        if (!r_IsSpawned) return;
+        if (!r_IsActive) return;
         
         OnBeginDespawnProjectile();
     }

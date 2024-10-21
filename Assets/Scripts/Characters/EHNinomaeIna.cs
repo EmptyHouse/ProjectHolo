@@ -56,6 +56,7 @@ public class EHNinomaeIna : EHPlayableCharacter
         EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
         ActorPhysics.r_Velocity = FVector2.Zero;
     }
+    
 
     public void AddTako(EHTako Tako)
     {

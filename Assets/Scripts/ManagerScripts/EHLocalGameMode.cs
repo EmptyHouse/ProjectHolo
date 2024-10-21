@@ -87,6 +87,7 @@ public class EHLocalGameMode : EHBaseGameMode, ISerializable
     {
         EHDebugUI.Instance.PrintMessage($"Tickable Actor List: {TickableActorList.Count}");
         EHDebugUI.Instance.PrintMessage($"Serialized Object List: {Debug_GameSerializationManager.DebugSerializedObjectCount()}");
+        EHDebugUI.Instance.PrintMessage($"Frame: {GameState.r_CurrentFrame}");
         base.FixedUpdate();
         switch (GameState.r_MatchState)
         {
@@ -414,7 +415,7 @@ public class EHLocalGameMode : EHBaseGameMode, ISerializable
     {
         DeleteActorsFromFrame(LastSavedFrame);
         DeleteTickableComponentsFromFrame(LastSavedFrame);
-        Debug_GameSerializationManager.ReloadLastSavedGameState();
+        Debug_GameSerializationManager.ReloadSavedGameStateAtFrame(LastSavedFrame);
         SaveGameState();
     }
     #endregion debug methods

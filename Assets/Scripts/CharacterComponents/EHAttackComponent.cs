@@ -40,6 +40,7 @@ public class EHAttackComponent : EHActorComponent, ISerializable
         CachedHitboxComponent = AssociatedActor.HitboxComponent;
         CachedHitboxComponent.OnHitboxEntered += OnHitboxEntered;
         CharacterAnimator = GetComponent<EHStateMachine>();
+        attackStateHolder = new AttackStateHolder();
     }
     #endregion monobehaiour methods
 

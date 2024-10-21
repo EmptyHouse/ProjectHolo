@@ -50,7 +50,6 @@ public class EHSpawnPoolManager : MonoBehaviour, ISerializable
             return null;
         }
         EHSpawnableActor NewObject = GetNextAvailablePooledObject(Prefab, Owner);
-        NewObject.r_IsSpawned = true;
         NewObject.transform.SetParent(null);
         NewObject.r_Position = Position;
         NewObject.OnSpawned();
@@ -64,7 +63,6 @@ public class EHSpawnPoolManager : MonoBehaviour, ISerializable
             Debug.LogWarning("Our spawnable object was null");
             return;
         }
-        InstanceObj.r_IsSpawned = false;
         InstanceObj.transform.SetParent(transform);
         if (r_SpawnPoolDictionary.TryGetValue(InstanceObj.name, out EHQueue<EHSpawnableActor> SpawnQueue))
         {
@@ -98,7 +96,6 @@ public class EHSpawnPoolManager : MonoBehaviour, ISerializable
         if (NewObject != null)
         {
             NewObject.transform.position = Vector3.zero;
-            NewObject.r_IsSpawned = false;
             NewObject.transform.parent = this.transform;
         }
         else
@@ -121,7 +118,7 @@ public class EHSpawnPoolManager : MonoBehaviour, ISerializable
         {
             NewEffect.name = EffectPrefab.name;
             EHLocalGameMode GameMode = EHGameInstance.Instance.GameMode as EHLocalGameMode;
-            GameMode.AddSerializable(EffectPrefab);
+            GameMode.AddSerializable(NewEffect);
         }
         else
         {
@@ -192,5 +189,7 @@ public class EHSpawnPoolManager : MonoBehaviour, ISerializable
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
         spawnPoolStateHolder = ReloadState as SpawnPoolStateHolder;
+        r_SpawnPoolDictionary = spawnPoolStateHolder.SpawnPoolDictionary;
+        r_SpawnPoolEffectDictionary = spawnPoolStateHolder.SpawnPoolEffectDictionary;
     }
 }

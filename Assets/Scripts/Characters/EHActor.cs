@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class EHActor : EHSceneComponent
 {
+    public UnityAction<bool> OnActorEnabled;
+    
     protected class ActorStateHolder : SceneComponentState
     {
         public float ActorTimeScale = 1;
@@ -88,7 +91,6 @@ public class EHActor : EHSceneComponent
     {
         base.LoadStateHolder(ReloadedState);
         actorStateHolder = ReloadedState as ActorStateHolder;
-        transform.position = actorStateHolder.Position;
     }
 
     public EHActor GetOwner() => r_Owner;
@@ -113,12 +115,6 @@ public class EHActor : EHSceneComponent
             }
         }
         return AllTickableComponents;
-    }
-    
-    // Creates a new actor and sets this actor as the owner
-    public T CreateActor<T>(T Actor, FVector2 Position) where T : EHActor
-    {
-        return EHGameInstance.InstantiateActor<T>(Actor, Position, this);
     }
     
     // Spawns a new actor and sets this actor as the owner
