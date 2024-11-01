@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using Object = UnityEngine.Object;
+using EmptyHouseGames.ProjectHolo.Collections;
 
 
 namespace EmptyHouseGames.ProjectHolo.Network
@@ -11,13 +11,15 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public ISerializable Serializable;
         public int FrameAdded;
     }
+
+    
     /// <summary>
     /// This script will keep track of all objects that need to be serialized for rollback. This class is in our Networking Namespace because it is primarily used in the case of online multiplayer.
     /// </summary>
     public class EHGameSerializationManager : EHBaseGameManager
     {
         private List<FSerializableData> SerializedObjectList = new List<FSerializableData>();
-        private List<FStateHolderFrame> StateHolderFrameList = new List<FStateHolderFrame>();
+        private EHLinkedList<FStateHolderFrame> StateHolderLinkedList = new EHLinkedList<FStateHolderFrame>();
 
         /// <summary>
         /// Initializes our Game Serialization Manager. Note that it will do a search for all monobehaviour objects in the scene. So you will need to manually add
@@ -49,30 +51,28 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 Frame = EHGameInstance.Instance.GameState.r_CurrentFrame,
                 StateHolderList = SerializedStateList,
             };
-            while (StateHolderFrameList.Count > 20)
-            {
-                StateHolderFrameList.RemoveAt(0);
-            };
-            StateHolderFrameList.Add(StateHolderFrame);
+            
+            StateHolderLinkedList.AddNodeFirst(StateHolderFrame);
         }
 
         public void ReloadLastSavedGameState()
         {
-            if (StateHolderFrameList.Count == 0)
+            if (StateHolderLinkedList.IsEmpty())
             {
                 return;
             }
-            ReloadSavedGameStateAtFrame(StateHolderFrameList[^1].Frame);
+            ReloadSavedGameStateAtFrame(StateHolderLinkedList.Head.Value.Frame);
         }
 
         public void ReloadSavedGameStateAtFrame(int Frame)
         {
-            EHDebugUI.Instance.PrintMessage($"Reload Frame: { Frame } StateHolder Size: {StateHolderFrameList.Count}", 5);
             DeleteSerializableAtFrame(Frame);
-            foreach (FStateHolderFrame SavedFrame in StateHolderFrameList)
+            EHLinkedListNode<FStateHolderFrame> CurrentStateNode = StateHolderLinkedList.Head;
+            while (CurrentStateNode != null)
             {
-                if (SavedFrame.Frame == Frame)
+                if (CurrentStateNode.Value.Frame == Frame)
                 {
+                    FStateHolderFrame SavedFrame = CurrentStateNode.Value;
                     for (int i = 0; i < SerializedObjectList.Count; ++i)
                     {
                         if (i < SavedFrame.StateHolderList.Length)
@@ -85,17 +85,23 @@ namespace EmptyHouseGames.ProjectHolo.Network
                         }
                     }
 
-                    ClearStatesAtFrame(Frame);
+                    StateHolderLinkedList.RemoveNode(CurrentStateNode);
                     return;
                 }
+                CurrentStateNode = CurrentStateNode.Next;
             }
         }
         
         public void ClearStatesAtFrame(int Frame)
         {
-            while (StateHolderFrameList.Count > 0 && Frame >= StateHolderFrameList[0].Frame)
+            EHLinkedListNode<FStateHolderFrame> Node = StateHolderLinkedList.Head;
+            while (Node != null)
             {
-                StateHolderFrameList.RemoveAt(0);
+                if (Node.Value.Frame == Frame)
+                {
+                    StateHolderLinkedList.RemoveNode(Node);
+                    return;
+                }
             }
         }
 

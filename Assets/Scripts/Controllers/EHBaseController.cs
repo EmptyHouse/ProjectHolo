@@ -120,27 +120,10 @@ public class EHBaseController : MonoBehaviour, ITickable
         InputHistory[EHMath.Mod(GameFrame + InputButtonDelay, InputHistory.Length)] = ButtonInput;
     }
     #region getter methods
-    // Returns true if the button was pressed this frame. False all other frames even if currently held
-    public bool GetButtonDown(EButtonInput ButtonInput)
-    {
-        return (CurrentInput & ButtonInput) == ButtonInput && ((PreviousInput ^ CurrentInput) & ButtonInput) == ButtonInput;
-    }
-
     // Returns true if the button is currently being held
     public bool GetButtonHeld(EButtonInput ButtonInput)
     {
         return (CurrentInput & ButtonInput) != 0;
-    }
-
-    // Returns true if the button was released this frame
-    public bool GetButtonUp(EButtonInput ButtonInput)
-    {
-        return (PreviousInput & ButtonInput) == ButtonInput && ((PreviousInput ^ CurrentInput) & ButtonInput) == ButtonInput;
-    }
-
-    public bool WasButtonEvent()
-    {
-        return (CurrentInput ^ PreviousInput) != EButtonInput.None;
     }
 
     public int GetHorizontalAxis()
@@ -195,6 +178,21 @@ public class EHBaseController : MonoBehaviour, ITickable
             DebugString += $"Frame {i} Input {(int)InputHistory[i]}\n";
         }
         Debug.Log(DebugString);
+    }
+    
+    public bool VerifyControllerInput(int StartFrame, byte[] Inputs, out int ConflictFrame)
+    {
+        ConflictFrame = -1;
+        for (int i = 0; i < Inputs.Length; ++i)
+        {
+            if ((EButtonInput)Inputs[i] != GetTrueButtonInputAtFrame(StartFrame + i))
+            {
+                ConflictFrame = StartFrame + i;
+                return false;
+            }
+        }
+
+        return true;
     }
 }
 [System.Serializable]

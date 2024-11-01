@@ -1,3 +1,4 @@
+using EmptyHouseGames.ProjectHolo.Network;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -32,7 +33,7 @@ public struct FNetworkCharacterData : INetworkSerializable
 
 public class EHNetworkedPlayer : NetworkBehaviour
 {
-    public const int MaxAckDelay = 30;
+    private const int MaxAckDelay = 100;
     private bool IsPlayerDataSet;
     public NetworkVariable<FNetworkCharacterData> PlayerData = new NetworkVariable<FNetworkCharacterData>(writePerm: NetworkVariableWritePermission.Owner);
     public int LastSyncedFrame { get; private set; } = -1;
@@ -65,7 +66,7 @@ public class EHNetworkedPlayer : NetworkBehaviour
         }
     }
 
-    public void ResetInputData()
+    private void ResetInputData()
     {
         if (IsOwner)
         {
@@ -104,13 +105,25 @@ public class EHNetworkedPlayer : NetworkBehaviour
             EHNetworkedGameMode_DelayBased GameMode = (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
             LastSyncedFrame = InputData.LastInputFrame;
             
-            EHBaseController NetworkedController = EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerData.Value.PlayerId - 1);
+            EHNetworkedController NetworkedController = (EHNetworkedController)EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerData.Value.PlayerId - 1);
             byte[] Inputs = InputData.Inputs;
             int StartFrame = InputData.LastInputFrame - GameMode.RoundFrameOffset - Inputs.Length + 1;
+            bool RequiresRollBack =
+                !NetworkedController.VerifyControllerInput(StartFrame, InputData.Inputs, out int ConflictFrame);
+           
             for (int i = 0; i < Inputs.Length; ++i)
             {
                 int FrameOverride = StartFrame + i;
-                if (FrameOverride >= 0) NetworkedController.AssignTrueButtonInputAtFrame(FrameOverride, (EHBaseController.EButtonInput)Inputs[i]);
+                if (FrameOverride >= 0) NetworkedController.AssignSyncedInputFromNetwork(FrameOverride, (EHBaseController.EButtonInput)Inputs[i]);
+            }
+            
+            if (RequiresRollBack)
+            {
+                GameMode.RollbackToFrame(ConflictFrame);
+            }
+            else
+            {
+                GameMode.ClearSerializationFrames(LastSyncedFrame);
             }
         }
         
@@ -158,7 +171,7 @@ public class EHNetworkedPlayer : NetworkBehaviour
             EHControllerCollection ControllerCollection = EHGameInstance.Instance.ControllerCollection;
             PlayerMatchConfigs[PlayerIndex].CharacterController = IsLocalPlayer
                 ? ControllerCollection.PlayerController
-                : ControllerCollection.DefaultController;
+                : ControllerCollection.NetworkedController;
             // PlayerMatchConfigs[PlayerIndex].CharacterController = ControllerCollection.DefaultController;
             EHGameInstance.Instance.GameConfig.PlayerConfigs = PlayerMatchConfigs;
             if (!IsLocalPlayer)

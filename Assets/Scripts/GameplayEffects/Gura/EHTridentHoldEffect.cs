@@ -47,7 +47,7 @@ public class EHTridentHoldEffect : EHEffect
         if (Physics != null)
         {
             Physics.r_Velocity = new FVector2(0, 0);
-            r_OriginalGravityValue = Physics.GravityScale;
+            r_OriginalGravityValue = Physics.r_GravityScale;
             Physics.r_GravityScale = r_OriginalGravityValue * AdjustedGravityScale;
         }
     }

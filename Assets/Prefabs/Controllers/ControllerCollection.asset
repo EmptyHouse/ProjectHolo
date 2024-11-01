@@ -17,6 +17,7 @@ MonoBehaviour:
   TrainingController: {fileID: 7954415127048511292, guid: f66e04b6768f0084ebfe110abdfa7d5b, type: 3}
   UIController: {fileID: 7461884497845862678, guid: 3f18686503b103f40a0d8a8f0638c463, type: 3}
   DefaultController: {fileID: 3683371233084558621, guid: 1e1ed7838c5c5694a9df4da075b1c290, type: 3}
+  NetworkedController: {fileID: 5898327191360821207, guid: 57aefac0c5c00a14db6c8d1865c5fb42, type: 3}
   AIControllers:
   - CharacterId: gura
     Controller: {fileID: 7308241804873839845, guid: 4541bc51568c5bf45a78d54c7148b7b0, type: 3}

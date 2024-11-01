@@ -63,7 +63,7 @@ public class EHBaseProjectile : EHSpawnableActor
 
     // If the state holder is null remember to set it to its default state instead
     #endregion override methods
-    public virtual void OnProjectileHitTarget()
+    private void OnProjectileHitTarget()
     {
         if (TriggerOnHitConfirm)
         {

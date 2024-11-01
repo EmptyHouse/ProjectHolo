@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
-using Vector2 = System.Numerics.Vector2;
 
 [CreateAssetMenu(fileName = "SpecialEffect", menuName = "GameplayEffects/SpecialEffect", order = 1)]
 public class EHSpecialEffect : EHEffect

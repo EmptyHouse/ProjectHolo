@@ -1,3 +1,4 @@
+using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.Training;
 using UnityEngine;
 
@@ -16,6 +17,7 @@ public class EHControllerCollection : ScriptableObject
     public EHTrainingController TrainingController;
     public EHUIController UIController;
     public EHBaseController DefaultController;
+    public EHNetworkedController NetworkedController;
     [SerializeField]
     private FAIController[] AIControllers;
     [SerializeField]

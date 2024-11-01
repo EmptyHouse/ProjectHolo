@@ -85,10 +85,15 @@ public class EHLocalGameMode : EHBaseGameMode, ISerializable
 
     protected override void FixedUpdate()
     {
-        EHDebugUI.Instance.PrintMessage($"Tickable Actor List: {TickableActorList.Count}");
-        EHDebugUI.Instance.PrintMessage($"Serialized Object List: {Debug_GameSerializationManager.DebugSerializedObjectCount()}");
-        EHDebugUI.Instance.PrintMessage($"Frame: {GameState.r_CurrentFrame}");
         base.FixedUpdate();
+        // EHDebugUI.Instance.PrintMessage($"Tickable Actor List: {TickableActorList.Count}");
+        // EHDebugUI.Instance.PrintMessage($"Serialized Object List: {Debug_GameSerializationManager.DebugSerializedObjectCount()}");
+        // EHDebugUI.Instance.PrintMessage($"Frame: {GameState.r_CurrentFrame}");
+        TickGameFrame();
+    }
+
+    protected void TickGameFrame()
+    {
         switch (GameState.r_MatchState)
         {
             case EHGameState.EMatchState.PreGame:
@@ -388,36 +393,36 @@ public class EHLocalGameMode : EHBaseGameMode, ISerializable
 
     #region debug methods
 
-    private void Update()
-    {
-        if (Keyboard.current.qKey.wasPressedThisFrame)
-        {
-            SaveGameState();
-        }
-
-        if (Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            ReloadGameState();
-        }
-    }
+    // private void Update()
+    // {
+    //     if (Keyboard.current.qKey.wasPressedThisFrame)
+    //     {
+    //         SaveGameState();
+    //     }
+    //
+    //     if (Keyboard.current.eKey.wasPressedThisFrame)
+    //     {
+    //         ReloadGameState();
+    //     }
+    // }
 
     // REMOVE THIS LATER. SHOULD ONLY BE IN NETWORKED GAME MODE
-    private EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager Debug_GameSerializationManager = new EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager();
-    private int LastSavedFrame;
-    private void SaveGameState()
-    {
-        LastSavedFrame = GameState.r_CurrentFrame;
-        Debug_GameSerializationManager.SaveGameState();
-        EHDebugUI.Instance.PrintMessage("Game Saved", 3);
-    }
-
-    private void ReloadGameState()
-    {
-        DeleteActorsFromFrame(LastSavedFrame);
-        DeleteTickableComponentsFromFrame(LastSavedFrame);
-        Debug_GameSerializationManager.ReloadSavedGameStateAtFrame(LastSavedFrame);
-        SaveGameState();
-    }
+    // private EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager Debug_GameSerializationManager = new EmptyHouseGames.ProjectHolo.Network.EHGameSerializationManager();
+    // private int LastSavedFrame;
+    // private void SaveGameState()
+    // {
+    //     LastSavedFrame = GameState.r_CurrentFrame;
+    //     Debug_GameSerializationManager.SaveGameState();
+    //     EHDebugUI.Instance.PrintMessage("Game Saved", 3);
+    // }
+    //
+    // private void ReloadGameState()
+    // {
+    //     DeleteActorsFromFrame(LastSavedFrame);
+    //     DeleteTickableComponentsFromFrame(LastSavedFrame);
+    //     Debug_GameSerializationManager.ReloadSavedGameStateAtFrame(LastSavedFrame);
+    //     SaveGameState();
+    // }
     #endregion debug methods
 
     private void OnMatchStateChanged(EHGameState.EMatchState MatchState, EHGameState.EMatchState OldState)
@@ -502,9 +507,8 @@ public class EHLocalGameMode : EHBaseGameMode, ISerializable
         GameState.SetMatchState(EHGameState.EMatchState.EndRound);
     }
 
-    public void AddSerializable(ISerializable Serializable)
+    public virtual void AddSerializable(ISerializable Serializable)
     {
-        Debug_GameSerializationManager.AddSerializable(GameState.r_CurrentFrame, Serializable);
     }
 
     public EHStateHolder SaveStateHolder()

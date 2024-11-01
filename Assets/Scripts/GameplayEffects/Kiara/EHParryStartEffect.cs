@@ -66,7 +66,7 @@ public class EHParryStartEffect : EHEffect
     public override void OnEndEffect()
     {
         base.OnEndEffect();
-        r_CachedActorPhysics.GravityScale = CachedGravityScale;
+        r_CachedActorPhysics.r_GravityScale = CachedGravityScale;
         r_CachedStateMachine.OnStateChangedDel -= OnStateChangedEvent;
     }
 

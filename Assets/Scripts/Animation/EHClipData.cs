@@ -72,7 +72,6 @@ public class EHClipData
                 UpdateCurrentIndex(StateMachine.GetInteger(PropertyOffsetId));
                 break;
         }
-
     }
 
     public void OnClipEnd()

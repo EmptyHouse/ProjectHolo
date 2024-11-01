@@ -10,6 +10,7 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
         public int CurrentHits;
         public int FramesRemaining;
         public FVector2 CachedVelocity;
+        public bool IsHitboxActive;
     }
     
     private readonly int Anim_DestroyFireBall = Animator.StringToHash("Destroy");
@@ -35,11 +36,18 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
         get => kiaraFireBallStateHolder.CachedVelocity;
         set => kiaraFireBallStateHolder.CachedVelocity = value;
     }
+
+    private bool r_IsHitboxActive
+    {
+        get => kiaraFireBallStateHolder.IsHitboxActive;
+        set => kiaraFireBallStateHolder.IsHitboxActive = value;
+    }
     
     protected override void Awake()
     {
         base.Awake();
         CachedAttackComponent.r_OnAttackEvent += OnFireballWasHit;
+        DamageComponent.r_OnHealthUpdatedEvent += OnHealthUpdatedEvent;
         kiaraFireBallStateHolder = actorStateHolder as KiaraFireBallStateHolder;
     }
 
@@ -70,22 +78,15 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
     public override void OnSpawned()
     {
         base.OnSpawned();
-        DamageComponent.r_OnHealthUpdatedEvent += OnHealthUpdatedEvent;
         SetHitboxesActive(true);
         r_FramesRemaining = 0;
         r_CurrentHits = 0;
         AudioActorComponent.PlayAudioClipById("burn");
     }
 
-    private void OnHealthUpdatedEvent(FHitData Arg0)
+    private void OnHealthUpdatedEvent(FHitData HitData)
     {
         OnFireballWasHit();
-    }
-
-    public override void OnDespawned()
-    {
-        base.OnDespawned();
-        DamageComponent.r_OnHealthUpdatedEvent -= OnHealthUpdatedEvent;
     }
 
     public void OnDespawnFireball()
@@ -121,25 +122,20 @@ public class EHKiaraFireBall : EHBaseProjectile, ITickable
         SetHitboxesActive(false);
     }
 
-    private void OnHitboxEntered(EHHitbox OurHitbox, EHHitbox OtherHitbox)
-    {
-        if (OtherHitbox.HitboxType == EHHitbox.EHitboxType.Hitbox)
-        {
-            OnFireballWasHit();
-        }
-    }
-
     private void SetHitboxesActive(bool Active)
     {
         foreach (EHHitbox Hitbox in Hitboxes)
         {
             Hitbox.gameObject.SetActive(Active);
         }
+
+        r_IsHitboxActive = Active;
     }
 
     public override void LoadStateHolder(EHStateHolder ReloadedState)
     {
         base.LoadStateHolder(ReloadedState);
         kiaraFireBallStateHolder = ReloadedState as KiaraFireBallStateHolder;
+        SetHitboxesActive(kiaraFireBallStateHolder.IsHitboxActive);
     }
 }

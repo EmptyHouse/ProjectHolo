@@ -309,6 +309,7 @@ namespace EmptyHouseGames.Training
 
         public void BeginPlayback()
         {
+            if (RecordingData.RecordingLength == 0) return;
             if (RecordingState != ERecordingState.None) return;
             SetRecordingState(ERecordingState.Playback);
             RecordingStartFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;

@@ -421,4 +421,55 @@ namespace EmptyHouseGames.ProjectHolo.Collections
             Arr[Index2] = Placeholder;
         }
     }
+
+    public class EHLinkedListNode<T>
+    {
+        public EHLinkedListNode<T> Prev;
+        public EHLinkedListNode<T> Next;
+        public T Value;
+
+        public EHLinkedListNode(T Value)
+        {
+            this.Value = Value;
+        }
+    }
+
+    public class EHLinkedList<T>
+    {
+        public EHLinkedListNode<T> Head;
+
+        public void AddNodeFirst(T NewValue)
+        {
+            EHLinkedListNode<T> NewNode = new EHLinkedListNode<T>(NewValue);
+            if (Head != null) Head.Prev = NewNode;
+            NewNode.Next = Head;
+        }
+
+        public void RemoveNode(EHLinkedListNode<T> Node)
+        {
+            if (Node == null) return;
+            if (Head == Node)
+            {
+                Head = null;
+                return;
+            }
+
+            Node.Prev.Next = null;
+        }
+
+        public int Count()
+        {
+            int Count = 0;
+            EHLinkedListNode<T> CurrentNode = Head;
+            while (CurrentNode != null)
+            {
+                Count++;
+                CurrentNode = CurrentNode.Next;
+            }
+
+            return Count;
+        }
+
+        public bool IsEmpty() => Head == null;
+    }
 }

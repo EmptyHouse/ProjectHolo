@@ -558,7 +558,6 @@ MonoBehaviour:
     HitAudioOverride: {fileID: 0}
     CameraShakeOverride: {fileID: 0}
   GrabPivot: {fileID: 5025859105281747899}
-  AnimIsGrabbing: 0
   PushBlockKnockback: {fileID: 11400000, guid: fea3153d966ec344386304763e7932e2, type: 2}
 --- !u!114 &3072433342339673862
 MonoBehaviour:
@@ -776,6 +775,22 @@ MonoBehaviour:
   - Name: Kiara_SAtkChargeHEX
     Clip: {fileID: 7400000, guid: d2577f09ae76c384d8d792aca11acd36, type: 2}
     AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHKiara, Assembly-CSharp
+            m_MethodName: OnBeginHorizontalChargeAttack
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 2
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
     - EventFrame: 10
       AnimationEvent:
         m_PersistentCalls:
@@ -833,6 +848,22 @@ MonoBehaviour:
   - Name: Kiara_SAtkChargeVEX
     Clip: {fileID: 7400000, guid: 5a2610e823eb232449256cdbe7ccc37a, type: 2}
     AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHPlayableCharacter, Assembly-CSharp
+            m_MethodName: OnBeginEXMove
+            m_Mode: 3
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 1
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
     - EventFrame: 7
       AnimationEvent:
         m_PersistentCalls:
@@ -1187,6 +1218,25 @@ MonoBehaviour:
             m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent,
               Assembly-CSharp
             m_MethodName: OnCharacterEndTech
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SSpecial
+    Clip: {fileID: 7400000, guid: 4484d1dbbb7ac96498b4d880838fab7c, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EHKiara, Assembly-CSharp
+            m_MethodName: OnBeginParryStart
             m_Mode: 1
             m_Arguments:
               m_ObjectArgument: {fileID: 0}
