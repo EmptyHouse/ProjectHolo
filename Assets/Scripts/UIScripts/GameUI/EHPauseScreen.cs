@@ -7,13 +7,12 @@ using UnityEngine.UI;
 
 public class EHPauseScreen : EHBaseScene
 {
-    [SerializeField]
-    private Image Highlight;
-    [SerializeField] 
-    private SceneField MainMenuScene;
+    [SerializeField] private Image Highlight;
+    [SerializeField] private SceneField MainMenuScene;
 
-    [SerializeField] 
-    private TMP_Text PlayerText;
+    [SerializeField] private TMP_Text PlayerText;
+    [SerializeField] private RectTransform PauseCursor;
+
 
     private int CachedPlayerNum;
 
@@ -66,6 +65,16 @@ public class EHPauseScreen : EHBaseScene
         AssociatedHUD.UIPlayerController.UninitializePlayerInput();
         AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
         Overlay.SetUnderlayImageVisible(false);
+    }
+
+    protected override void SelectUIElement(int SelectableIndex, bool ForceSelect = false)
+    {
+        base.SelectUIElement(SelectableIndex, ForceSelect);
+        EHSelectableUI CurrentUI = GetCurrentlySelectedUI();
+        if (CurrentUI)
+        {
+            PauseCursor.position = CurrentUI.transform.position;
+        }
     }
 
     public void OnResumePressed()

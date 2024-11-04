@@ -471,7 +471,7 @@ public class EHLocalGameMode : EHBaseGameMode, ISerializable
         if (GameState.r_MatchState != EHGameState.EMatchState.InMatch) return;
         for (int i = 0; i < GameState.PlayerControllers.Count; ++i)
         {
-            if (GameState.PlayerControllers[i].PossessedCharacter.CharacterDamageComponent.Health < 0)
+            if (GameState.PlayerControllers[i].PossessedCharacter.CharacterDamageComponent.r_Health < 0)
             {
                 OnRoundEnded();
             }

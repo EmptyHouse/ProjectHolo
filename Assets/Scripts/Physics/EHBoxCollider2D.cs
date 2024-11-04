@@ -35,6 +35,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
 
             public EWallCollision WallCollisionState;
             [FormerlySerializedAs("r_WallCollisionFrame")] public int WallCollisionFrame;
+            public bool IsColliderEnabled;
         }
 
         private EHBoxColliderState BoxColliderStateHolder = new EHBoxColliderState();
@@ -66,6 +67,12 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             get => BoxColliderStateHolder.WallCollisionFrame;
             set => BoxColliderStateHolder.WallCollisionFrame = value;
         }
+        
+        private bool r_IsColliderEnabled
+        {
+            get => BoxColliderStateHolder.IsColliderEnabled;
+            set => BoxColliderStateHolder.IsColliderEnabled = value;
+        }
         // NOTE: This needs to be saved and loaded to our StateHolder
         public FVector2 ColliderSize = FVector2.One;
         public FVector2 ColliderPosition = FVector2.Zero;
@@ -76,6 +83,8 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         public EHPhysics2D CachedPhysics { get; private set; }
         public bool IgnoreWallCollision;
 
+        
+
         #region monobehaviour methods
         protected override void Awake()
         {
@@ -84,12 +93,16 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             r_PreviousRect = r_BoxRect;
             CachedPhysics = GetComponent<EHPhysics2D>();
             InitializeColliderForTrainingMode();
-            EHGameInstance.Instance.PhysicsManager.AddColliderComponent(this);
+            SetColliderActive(true);
         }
 
-        private void OnActorEnabled()
+        public void SetColliderActive(bool IsEnabled)
         {
-            
+            if (IsEnabled == r_IsColliderEnabled) return;
+            r_IsColliderEnabled = IsEnabled;
+            if (IsEnabled) EHGameInstance.Instance.PhysicsManager.AddColliderComponent(this);
+            else EHGameInstance.Instance.PhysicsManager.RemoveColliderComponent(this);
+
         }
 
         private void OnDrawGizmos()

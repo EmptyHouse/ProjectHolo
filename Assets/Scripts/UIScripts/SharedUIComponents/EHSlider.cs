@@ -1,28 +1,40 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class EHSlider : MonoBehaviour
+class SliderStateHolder : EHStateHolder
+{
+    public int Value;
+}
+
+public class EHSlider : MonoBehaviour, ISerializable
 {
     public UnityEvent<int> OnValueChanged;
     
-    [SerializeField]
-    private int MinValue = 0;
-    [SerializeField]
-    private int MaxValue = 1000;
-    [SerializeField]
-    private Image FillImage;
-    [SerializeField]
-    private int Value;
+    [SerializeField] private int MinValue = 0;
+    [SerializeField] private int MaxValue = 1000;
+    [SerializeField] private Image FillImage;
+    [FormerlySerializedAs("Value")] [SerializeField] private int value;
+    private SliderStateHolder sliderStateHolder = new SliderStateHolder();
+    
+    private int r_Value
+    {
+        get => sliderStateHolder.Value;
+        set => sliderStateHolder.Value = value;
+    }
 
     #region monobehaviour methods
 
+    private void Awake()
+    {
+        r_Value = value;
+    }
+
     private void Start()
     {
-        SetValue(Value);
+        SetValue(r_Value);
     }
 
     private void OnValidate()
@@ -30,7 +42,7 @@ public class EHSlider : MonoBehaviour
         if (FillImage == null) return;
         if (!Application.isPlaying)
         {
-            SetValue(Value);
+            SetValue(value);
         }
     }
     #endregion monobehaviour methods
@@ -38,24 +50,24 @@ public class EHSlider : MonoBehaviour
     public void SetMaxValue(int MaxValue)
     {
         this.MaxValue = MaxValue;
-        SetValue(Value);
+        SetValue(r_Value);
     }
 
     public void SetMinValue(int MinValue)
     {
         this.MinValue = MinValue;
-        SetValue(Value);
+        SetValue(r_Value);
     }
 
     public void SetValue(int Value)
     {
-        this.Value = Mathf.Clamp(Value, MinValue, MaxValue);
-        float ImageFillValue = (float)this.Value / (MaxValue - MinValue);
+        r_Value = Mathf.Clamp(Value, MinValue, MaxValue);
+        float ImageFillValue = (float)r_Value / (MaxValue - MinValue);
         FillImage.fillAmount = ImageFillValue;
         OnValueChanged?.Invoke(Value);
     }
 
-    public int GetValue() => Value;
+    public int GetValue() => r_Value;
 
     public void SetFillImage(Sprite FillImageSprite)
     {
@@ -65,5 +77,16 @@ public class EHSlider : MonoBehaviour
     public void SetSliderColor(Color Col)
     {
         FillImage.color = Col;
+    }
+
+    public EHStateHolder SaveStateHolder()
+    {
+        return sliderStateHolder;
+    }
+
+    public void LoadStateHolder(EHStateHolder ReloadState)
+    {
+        sliderStateHolder = ReloadState as SliderStateHolder;
+        SetValue(sliderStateHolder.Value);
     }
 }

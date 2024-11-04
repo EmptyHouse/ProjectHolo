@@ -1,40 +1,34 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
 {
-    public class EHHealthBarState : EHStateHolder
+    public class HealthStateHolder : EHStateHolder
     {
-        public int CachedHealth;
-        public int CurrentDisplayedHealth;
+        public bool IsMovingTowardCurrentHealth;
     }
 
     [Tooltip("The display for our character actual remaining health")]
-    public EHSlider TopSliderBar;
+    [SerializeField] private EHSlider TopSliderBar;
     [Tooltip("The display for our character's potential remaining health")]
-    public EHSlider BottomSlider;
+    [SerializeField] private EHSlider BottomSlider;
+    
     [Header("Burst Values")]
-    [SerializeField, Tooltip("Display to show when our burst mechanic is available")]
-    private EHSlider BurstSlider;
-    [SerializeField]
-    private Sprite MaxBurstSprite;
-    [SerializeField]
-    private Sprite ChargingBurstSprite;
+    [Tooltip("Display to show when our burst mechanic is available")]
+    [SerializeField] private EHSlider BurstSlider;
+    [SerializeField] private Sprite MaxBurstSprite;
+    [SerializeField] private Sprite ChargingBurstSprite;
+    [SerializeField] private float HealthDecrementRate = 1000f;
 
     // Member variables
-    private EHHealthBarState HealthStateHolder = new EHHealthBarState();
+    private HealthStateHolder healthStateHolder = new HealthStateHolder();
     private EHDamageableComponent CachedCharacterDamageComponent;
 
-    private int r_CachedHealth 
+    private bool Training_ResetHealth; // Primarily used for training
+
+    private bool r_MovingTowardCurrentHealth
     {
-        get => HealthStateHolder.CachedHealth;
-        set => HealthStateHolder.CachedHealth = value;
-    }
-    private int CurrentDisplayedHealth 
-    {
-        get => HealthStateHolder.CurrentDisplayedHealth;
-        set => HealthStateHolder.CurrentDisplayedHealth = value;
+        get => healthStateHolder.IsMovingTowardCurrentHealth;
+        set => healthStateHolder.IsMovingTowardCurrentHealth = value;
     }
 
 
@@ -54,17 +48,31 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
         CachedCharacterDamageComponent = CharacterDamageableComponent;
         CharacterDamageableComponent.r_OnHealthUpdatedEvent += OnCharacterHealthUpdated;
         TopSliderBar.SetMaxValue(CharacterDamageableComponent.GetMaxHealth());
-        TopSliderBar.SetValue(CharacterDamageableComponent.Health);
+        TopSliderBar.SetValue(CharacterDamageableComponent.r_Health);
+        BottomSlider.SetMaxValue(CharacterDamageableComponent.GetMaxHealth());
+        BottomSlider.SetValue(CharacterDamageableComponent.r_Health);
 
         EHPlayerState AssociatedPlayerState = Character.CharacterController.PlayerState;
+        Character.CharacterDamageComponent.OnTrainingHealthReset += OnTrainingHealthReset;
         BurstSlider.SetMaxValue((int)EHPlayerState.MaxBurst);
         OnBurstMeterUpdated((int)AssociatedPlayerState.r_TotalBurst);
         AssociatedPlayerState.OnBurstUpdated += OnBurstMeterUpdated;
+
+        EHBaseController OpponentController =
+            EHGameInstance.Instance.GameState.GetOpponentController(AssociatedPlayerState.OwningController);
+        
+        OpponentController.PlayerState.OnComboCountReset += OnComboResetValue;
     }
 
     public void OnCharacterHealthUpdated(FHitData HitData)
     {
-        TopSliderBar.SetValue(CachedCharacterDamageComponent.Health);
+        TopSliderBar.SetValue(CachedCharacterDamageComponent.r_Health);
+        if (Training_ResetHealth)
+        {
+            BottomSlider.SetValue(CachedCharacterDamageComponent.GetMaxHealth());
+            Training_ResetHealth = false;
+            r_MovingTowardCurrentHealth = false;
+        }
     }
 
     private void OnBurstMeterUpdated(float BurstValue)
@@ -73,22 +81,41 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
         BurstSlider.SetFillImage(BurstValue < EHPlayerState.MaxBurst ? ChargingBurstSprite : MaxBurstSprite);
     }
 
-    #region override methods
     public void Tick()
     {
+        if (r_MovingTowardCurrentHealth)
+        {
+            int BottomSliderValue = BottomSlider.GetValue();
+            int TopSliderValue = TopSliderBar.GetValue();
+            int UpdatedValue =
+                (int) Mathf.MoveTowards(BottomSliderValue, TopSliderValue, HealthDecrementRate);
+            BottomSlider.SetValue(UpdatedValue);
+            if (UpdatedValue <= TopSliderValue) r_MovingTowardCurrentHealth = false;
+        }
+    }
 
+    private void OnComboResetValue()
+    {
+        r_MovingTowardCurrentHealth = true;
+    }
+
+    private void OnTrainingHealthReset()
+    {
+        Training_ResetHealth = true;
     }
 
     MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
+    #region serialization functions
 
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
-        HealthStateHolder = (EHHealthBarState)ReloadedState;
+        healthStateHolder = ReloadedState as HealthStateHolder;
     }
 
     public EHStateHolder SaveStateHolder()
     {
-        return HealthStateHolder;
+        return healthStateHolder;
     }
-    #endregion override methods
+    #endregion
+
 }

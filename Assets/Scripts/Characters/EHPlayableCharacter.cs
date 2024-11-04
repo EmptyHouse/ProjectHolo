@@ -198,7 +198,7 @@ public class EHPlayableCharacter : EHActor, ITickable
         BoxCollider2D?.UpdateColliderSize();
     }
 
-    public int GetHealth() => CharacterDamageComponent.Health;
+    public int GetHealth() => CharacterDamageComponent.r_Health;
     public int GetMaxHealth() => r_CharacterStats[(int) ECharacterStats.MaxHealth].Value;
     public void SetMaxHealth(int Value) => SetCharacterStatInt((byte) ECharacterStats.MaxHealth, Value);
     public int GetStamina() => r_CharacterStats[(int) ECharacterStats.Stamina].Value;

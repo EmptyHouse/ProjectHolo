@@ -78,7 +78,7 @@ namespace EmptyHouseGames.Training
             {
                 foreach (EHBaseController Controller in PlayerControllers)
                 {
-                    Controller.PossessedCharacter.CharacterDamageComponent.ResetHealth();
+                    Controller.PossessedCharacter.CharacterDamageComponent.ResetHealthTraining();
                     Controller.PlayerState.SetBurstToMax();
                     Controller.PlayerState.SetMeterToMax();
                 }

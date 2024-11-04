@@ -1,20 +1,25 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class EHStageSelectButton : EHButton
 {
+    private static readonly int Anim_Selected = Animator.StringToHash("Selected");
+    
     [SerializeField]
     private string stageId;
 
     public string StageId => stageId;
+    private Animator Anim;
+
+    private void Awake()
+    {
+        Anim = GetComponent<Animator>();
+    }
 
     protected override void Start()
     {
         base.Start();
         UpdateButtonFromStageId();
+        Anim.SetBool(Anim_Selected, IsSelected);
     }
 
     public void UpdateButtonFromStageId()
@@ -32,11 +37,13 @@ public class EHStageSelectButton : EHButton
     {
         base.OnSelected();
         UI_ButtonImage.color = Color.white;
+        Anim?.SetBool(Anim_Selected, true);
     }
 
     public override void OnDeselected()
     {
         base.OnDeselected();
         UI_ButtonImage.color = new Color(.5f, .5f, .5f, 1);
+        Anim?.SetBool(Anim_Selected, false);
     }
 }

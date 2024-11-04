@@ -90,7 +90,7 @@ public class EHTako : EHBaseProjectile, ITickable
 
     private void OnTakoDead(EHAttackComponent Instigator)
     {
-        BoxCollider.enabled = false;
+        BoxCollider.SetColliderActive(false);
         FVector2 AdjustedLaunchSpeed = DeadLaunchVector;
         AdjustedLaunchSpeed.X *= Mathf.Sign(r_Position.X - Instigator.GetActorPosition().X);
         ActorPhysics.r_Velocity = AdjustedLaunchSpeed;
@@ -118,7 +118,7 @@ public class EHTako : EHBaseProjectile, ITickable
         OwningIna.RemoveTako(this);
         CachedOpponent = null;
         OwningIna = null;
-        if (BoxCollider) BoxCollider.enabled = true;
+        if (BoxCollider) BoxCollider.SetColliderActive(true);
         ActorStateMachine.ResetTrigger(Anim_IsDead);
         ActorStateMachine.ResetTrigger(Anim_Attack);
     }

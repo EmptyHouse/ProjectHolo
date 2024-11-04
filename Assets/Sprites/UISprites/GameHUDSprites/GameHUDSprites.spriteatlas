@@ -58,6 +58,7 @@ SpriteAtlas:
     - 3c778854269f99a448e79328f0c9c7c5: 278194856
     - 3c778854269f99a448e79328f0c9c7c5: 1152571431
     - 3c778854269f99a448e79328f0c9c7c5: -1022886072
+    - 54a32e261cbef8346bddc3144ca0ce1c: 2012843106
     - 54a32e261cbef8346bddc3144ca0ce1c: -667055758
     - f5fd13a72dfdf2f44aad7a8a0f769d1e: 1337202882
     - f5fd13a72dfdf2f44aad7a8a0f769d1e: 990993713
@@ -91,6 +92,7 @@ SpriteAtlas:
   - {fileID: 278194856, guid: 3c778854269f99a448e79328f0c9c7c5, type: 3}
   - {fileID: 1152571431, guid: 3c778854269f99a448e79328f0c9c7c5, type: 3}
   - {fileID: -1022886072, guid: 3c778854269f99a448e79328f0c9c7c5, type: 3}
+  - {fileID: 2012843106, guid: 54a32e261cbef8346bddc3144ca0ce1c, type: 3}
   - {fileID: -667055758, guid: 54a32e261cbef8346bddc3144ca0ce1c, type: 3}
   - {fileID: 1337202882, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
   - {fileID: 990993713, guid: f5fd13a72dfdf2f44aad7a8a0f769d1e, type: 3}
@@ -123,6 +125,7 @@ SpriteAtlas:
   - TransitionScreens_2
   - TransitionScreens_3
   - TransitionScreens_4
+  - PauseMenu_1
   - PauseMenu_0
   - P1_HealthBar
   - RoundIcon_Off

@@ -41,6 +41,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     public UnityAction<int> OnRoundWonEvent;
     public UnityAction<float> OnBurstUpdated;
     public UnityAction<FComboData> OnComboCountUpdated;
+    public UnityAction OnComboCountReset;
     public UnityAction OnComboBreakStarted;
     public UnityAction<EEventNoticeType> OnEventNotice;
     #endregion events
@@ -156,6 +157,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         for (int i = 0; i < ComboMoveTracker.Length; ++i) ComboMoveTracker[i] = 0;
         ComboBreakInitiated = false;
         ComboBreakCount = 0;
+        OnComboCountReset?.Invoke();
     }
 
     public void IncrementComboCount(int AttackDamage, EHActor Instigator)

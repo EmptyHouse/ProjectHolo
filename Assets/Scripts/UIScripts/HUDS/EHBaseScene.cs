@@ -1,12 +1,10 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 using EmptyHouseGames.ProjectHolo;
 
 public class EHBaseScene : MonoBehaviour
 {
+    [SerializeField] private AnimationClip OnShowAnimation;
     [SerializeField]
     [Tooltip("Mark this true if this is a scene that will act as a popup instead of an entirely different window")]
     private bool isPopupScene = false;
@@ -19,6 +17,7 @@ public class EHBaseScene : MonoBehaviour
     protected int CurrentSelectableIndex = -1;
     public bool IsPopupScene { get { return isPopupScene; } }
     private FVector2Int PreviousInput = FVector2Int.Zero;
+    protected Animator Anim;
 
     #region monobehaviour methods
     protected virtual void Awake()
@@ -28,6 +27,8 @@ public class EHBaseScene : MonoBehaviour
         {
             AssociatedHUD = EHGameInstance.Instance.GameHUD;
         }
+
+        Anim = GetComponent<Animator>();
     }
 
     protected virtual void Start()
@@ -52,6 +53,7 @@ public class EHBaseScene : MonoBehaviour
             CurrentSelectableIndex = 0;
         }
         SelectUIElement(CurrentSelectableIndex, true);
+        if (OnShowAnimation) Anim.Play(OnShowAnimation.name);
     }
 
     public virtual void OnHideScene()

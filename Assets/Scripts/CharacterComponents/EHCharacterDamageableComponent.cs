@@ -12,7 +12,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     
     public UnityAction<FHitData> OnCharacterHitEarly; // Should be used primarily for AI controllers. Don't worry about serializing this value
     public UnityAction<FHitData> r_OnCharacterWasHit;
-    
+    public UnityAction OnTrainingHealthReset;
     public enum EHitStunType
     {
         None,
@@ -40,7 +40,7 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
             EHCharacterStats Stats =
                 EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CachedCharacter.GetCharacterId()).CharacterStats;
             MaxHealth = Stats.MaxHealth;
-            Health = MaxHealth;
+            r_Health = MaxHealth;
         }
 
         characterDamageStateHolder = damageStateHolder as CharacterDamageableStateHolder;
@@ -116,12 +116,12 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
         else
         {
             // Apply chip damage
-            if (Health < MaxHealth)
+            if (r_Health < MaxHealth)
             {
                 int NewDamage = (int)(HitData.Damage * 0.05f);
-                if (Health - NewDamage <= 0)
+                if (r_Health - NewDamage <= 0)
                 {
-                    NewDamage = Health - 1;
+                    NewDamage = r_Health - 1;
                 }
 
                 HitData.Damage = NewDamage;
@@ -210,9 +210,10 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
     }
     #endregion override functions
 
-    public void ResetHealth()
+    public void ResetHealthTraining()
     {
-        Health = MaxHealth;
+        r_Health = MaxHealth;
+        OnTrainingHealthReset?.Invoke();
     }
 
     protected override DamageableStateHolder InitializeDamageableState()

@@ -24,11 +24,12 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     [SerializeField] protected int MaxHealth = 100;
     public int GetMaxHealth() => MaxHealth;
     
-    public int Health 
+    public int r_Health 
     { 
         get => damageStateHolder.CurrentHealth; 
         protected set => damageStateHolder.CurrentHealth = value; 
     }
+
     
     protected EHStateMachine CharacterAnimator;
     protected EHPhysics2D CachedPhysics { get; private set; }
@@ -38,7 +39,7 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     {
         base.Awake();
         damageStateHolder = InitializeDamageableState();
-        Health = MaxHealth;
+        r_Health = MaxHealth;
         CharacterAnimator = GetComponent<EHStateMachine>();
         CachedPhysics = GetComponent<EHPhysics2D>();
     }
@@ -64,9 +65,9 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
     public virtual bool TakeDamage(EHAttackComponent AttackSource, ref FHitData HitData, out bool WasHitIgnored)
     {
         WasHitIgnored = false;
-        SetHealth(Health - HitData.Damage);
+        SetHealth(r_Health - HitData.Damage);
         r_OnHealthUpdatedEvent?.Invoke(HitData);
-        if (Health <= 0)
+        if (r_Health <= 0)
         {
             SetHealth(0);
             r_OnDeadEvent?.Invoke(AttackSource);
@@ -76,8 +77,8 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
 
     protected void SetHealth(int Health)
     {
-        this.Health = Health;
-        CharacterAnimator?.SetBool(Anim_IsDead, this.Health <= 0);
+        r_Health = Health;
+        CharacterAnimator?.SetBool(Anim_IsDead, this.r_Health <= 0);
     }
 
     protected virtual DamageableStateHolder InitializeDamageableState()
@@ -87,7 +88,7 @@ public class EHDamageableComponent : EHActorComponent, ISerializable
 
     public void ResetDamageComponent()
     {
-        Health = MaxHealth;
+        r_Health = MaxHealth;
         r_OnHealthUpdatedEvent?.Invoke(new FHitData());
     }
 }
