@@ -800,7 +800,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3491955005072077812, guid: 758956a81f95cc14b85902694b62442b, type: 3}
       propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnQuitPressed
+      value: OnResumePressed
       objectReference: {fileID: 0}
     - target: {fileID: 3491955005072077812, guid: 758956a81f95cc14b85902694b62442b, type: 3}
       propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -1230,7 +1230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3491955005072077812, guid: 758956a81f95cc14b85902694b62442b, type: 3}
       propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnQuitPressed
+      value: OnSettingsPressed
       objectReference: {fileID: 0}
     - target: {fileID: 3491955005072077812, guid: 758956a81f95cc14b85902694b62442b, type: 3}
       propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -1443,7 +1443,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3491955005072077812, guid: 758956a81f95cc14b85902694b62442b, type: 3}
       propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnQuitPressed
+      value: OnCommandUIButtonPressed
       objectReference: {fileID: 0}
     - target: {fileID: 3491955005072077812, guid: 758956a81f95cc14b85902694b62442b, type: 3}
       propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName

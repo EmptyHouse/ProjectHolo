@@ -212,8 +212,8 @@ public class EHCharacterDamageableComponent : EHDamageableComponent
 
     public void ResetHealthTraining()
     {
-        r_Health = MaxHealth;
         OnTrainingHealthReset?.Invoke();
+        r_Health = MaxHealth;
     }
 
     protected override DamageableStateHolder InitializeDamageableState()

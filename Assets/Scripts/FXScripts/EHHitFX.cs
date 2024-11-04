@@ -1,9 +1,6 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
 
 public enum EHitFXType
 {
@@ -58,6 +55,13 @@ public class EHHitFX : EHSpawnableActor
     {
         base.OnSpawned();
         r_ZRotation = 0;
+    }
+
+    public override void OnDespawned()
+    {
+        base.OnDespawned();
+        FXSprite.transform.localScale = Vector3.one;
+        FXSprite.color = Color.white;
     }
 
     public void StartHitFX(EHitFXType HitFXType, bool ShouldFlip = false)

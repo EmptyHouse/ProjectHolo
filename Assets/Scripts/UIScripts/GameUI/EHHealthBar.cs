@@ -5,6 +5,7 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
     public class HealthStateHolder : EHStateHolder
     {
         public bool IsMovingTowardCurrentHealth;
+        public int LastHealthUpdate;
     }
 
     [Tooltip("The display for our character actual remaining health")]
@@ -29,6 +30,12 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
     {
         get => healthStateHolder.IsMovingTowardCurrentHealth;
         set => healthStateHolder.IsMovingTowardCurrentHealth = value;
+    }
+
+    private int r_LastHealthUpdate
+    {
+        get => healthStateHolder.LastHealthUpdate;
+        set => healthStateHolder.LastHealthUpdate = value;
     }
 
 
@@ -61,7 +68,7 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
         EHBaseController OpponentController =
             EHGameInstance.Instance.GameState.GetOpponentController(AssociatedPlayerState.OwningController);
         
-        OpponentController.PlayerState.OnComboCountReset += OnComboResetValue;
+        OpponentController.PlayerState.OnComboCountReset += OnComboResetValue;// Listen to the opponent to know 
     }
 
     public void OnCharacterHealthUpdated(FHitData HitData)
@@ -86,7 +93,7 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
         if (r_MovingTowardCurrentHealth)
         {
             int BottomSliderValue = BottomSlider.GetValue();
-            int TopSliderValue = TopSliderBar.GetValue();
+            int TopSliderValue = r_LastHealthUpdate;
             int UpdatedValue =
                 (int) Mathf.MoveTowards(BottomSliderValue, TopSliderValue, HealthDecrementRate);
             BottomSlider.SetValue(UpdatedValue);
@@ -97,6 +104,7 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
     private void OnComboResetValue()
     {
         r_MovingTowardCurrentHealth = true;
+        if (!Training_ResetHealth) r_LastHealthUpdate = CachedCharacterDamageComponent.r_Health;
     }
 
     private void OnTrainingHealthReset()
@@ -104,9 +112,9 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
         Training_ResetHealth = true;
     }
 
-    MonoBehaviour ITickable.BaseBehaviour { get { return this; } }
+    MonoBehaviour ITickable.BaseBehaviour => this;
+    
     #region serialization functions
-
     public void LoadStateHolder(EHStateHolder ReloadedState)
     {
         healthStateHolder = ReloadedState as HealthStateHolder;

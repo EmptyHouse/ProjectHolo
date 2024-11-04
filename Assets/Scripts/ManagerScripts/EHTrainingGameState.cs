@@ -53,7 +53,7 @@ namespace EmptyHouseGames.Training
             SetMatchState(EMatchState.InMatch);
             foreach (EHBaseController Controller in PlayerControllers)
             {
-                Controller.PlayerState.OnComboCountUpdated += OnComboCountUpdated;
+                Controller.PlayerState.OnComboCountReset += OnComboCountReset;
                 Controller.PlayerState.SetMeterToMax();
             }
 
@@ -72,16 +72,13 @@ namespace EmptyHouseGames.Training
             }
         }
 
-        private void OnComboCountUpdated(FComboData comboData)
+        private void OnComboCountReset()
         {
-            if (comboData.ComboCount == 0)
+            foreach (EHBaseController Controller in PlayerControllers)
             {
-                foreach (EHBaseController Controller in PlayerControllers)
-                {
-                    Controller.PossessedCharacter.CharacterDamageComponent.ResetHealthTraining();
-                    Controller.PlayerState.SetBurstToMax();
-                    Controller.PlayerState.SetMeterToMax();
-                }
+                Controller.PossessedCharacter.CharacterDamageComponent.ResetHealthTraining();
+                Controller.PlayerState.SetBurstToMax();
+                Controller.PlayerState.SetMeterToMax();
             }
         }
 

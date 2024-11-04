@@ -12,10 +12,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -36
       objectReference: {fileID: 0}
-    - target: {fileID: 800327778316162861, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnQuitPressed
-      objectReference: {fileID: 0}
     - target: {fileID: 905921098606863560, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_fontSize
       value: 8
@@ -23,10 +19,6 @@ PrefabInstance:
     - target: {fileID: 905921098606863560, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_fontSizeBase
       value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 3738339083450700364, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnResumePressed
       objectReference: {fileID: 0}
     - target: {fileID: 3738339083450700365, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -148,10 +140,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -22
       objectReference: {fileID: 0}
-    - target: {fileID: 5326296596555646011, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnCommandUIButtonPressed
-      objectReference: {fileID: 0}
     - target: {fileID: 6617754803222108356, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_Name
       value: PauseMenuTraining
@@ -163,10 +151,6 @@ PrefabInstance:
     - target: {fileID: 8546015074050241215, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_fontSizeBase
       value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 8712325505189916370, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
-      propertyPath: OnButtonPressedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnSettingsPressed
       objectReference: {fileID: 0}
     - target: {fileID: 8712325505189916371, guid: 4b42b42f505acd44ba1bf094ecbd514a, type: 3}
       propertyPath: m_AnchoredPosition.y
