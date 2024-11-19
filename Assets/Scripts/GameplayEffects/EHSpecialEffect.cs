@@ -19,6 +19,7 @@ public class EHSpecialEffect : EHEffect
         public EHStateMachine CachedStateMachine;
         public int CachedStateId;
         public FAfterEffectTrailingData[] AfterEffectTrailingData;
+        public int CurrentSpriteIndex;
         public bool IsActive;
     }
     
@@ -54,6 +55,12 @@ public class EHSpecialEffect : EHEffect
         get => specialEffectStateHolder.IsActive;
         set => specialEffectStateHolder.IsActive = value;
     }
+
+    private int r_CurrentSpriteIndex
+    {
+        get => specialEffectStateHolder.CurrentSpriteIndex;
+        set => specialEffectStateHolder.CurrentSpriteIndex = value;
+    }
     private FAfterEffectTrailingData[] r_AfterEffectTrailingData;
 
 
@@ -81,7 +88,7 @@ public class EHSpecialEffect : EHEffect
                 AfterEffectSprites[i].material.SetColor("_Color", new Color(0, 1, 1, 1f - (1 + i) * .25f));
 
             }
-            r_AfterEffectTrailingData = new FAfterEffectTrailingData[(AfterEffectSprites.Count + 1) * DelayBetweenSprites];
+            r_AfterEffectTrailingData = new FAfterEffectTrailingData[AfterEffectSprites.Count];
         }
         OutlineSprite = Instantiate(SpriteRef);
         OutlineSprite.material = OutlineMat; 
@@ -116,23 +123,39 @@ public class EHSpecialEffect : EHEffect
         base.TickEffect();
         int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
         
+        // FAfterEffectTrailingData TrailingData = new FAfterEffectTrailingData()
+        // {
+        //     LocalScale = r_EffectManagerComponent.GetActorLocalScale(),
+        //     Position = r_EffectManagerComponent.GetActorPosition(),
+        //     Sprite = AssociatedSpriteRenderer.sprite,
+        // };
+        // for (int i = 0; i < AfterEffectSprites.Count; ++i)
+        // {
+        //     int Offset = EHMath.Mod(CurrentFrame - DelayBetweenSprites * (i + 1), r_AfterEffectTrailingData.Length);
+        //
+        //     AfterEffectSprites[i].sprite = r_AfterEffectTrailingData[Offset].Sprite;
+        //     AfterEffectSprites[i].transform.position = r_AfterEffectTrailingData[Offset].Position;
+        //     AfterEffectSprites[i].transform.localScale = r_AfterEffectTrailingData[Offset].LocalScale;
+        // }
+        if (r_FramesPassed++ % DelayBetweenSprites == 0) UpdateNextTrailingEffectSprite();
+
+        OutlineSprite.sprite = AssociatedSpriteRenderer.sprite;
+    }
+
+    private void UpdateNextTrailingEffectSprite()
+    {
         FAfterEffectTrailingData TrailingData = new FAfterEffectTrailingData()
         {
             LocalScale = r_EffectManagerComponent.GetActorLocalScale(),
             Position = r_EffectManagerComponent.GetActorPosition(),
             Sprite = AssociatedSpriteRenderer.sprite,
         };
-        for (int i = 0; i < AfterEffectSprites.Count; ++i)
-        {
-            int Offset = EHMath.Mod(CurrentFrame - DelayBetweenSprites * (i + 1), r_AfterEffectTrailingData.Length);
-
-            AfterEffectSprites[i].sprite = r_AfterEffectTrailingData[Offset].Sprite;
-            AfterEffectSprites[i].transform.position = r_AfterEffectTrailingData[Offset].Position;
-            AfterEffectSprites[i].transform.localScale = r_AfterEffectTrailingData[Offset].LocalScale;
-        }
-        r_AfterEffectTrailingData[CurrentFrame % r_AfterEffectTrailingData.Length] = TrailingData;
-
-        OutlineSprite.sprite = AssociatedSpriteRenderer.sprite;
+        SpriteRenderer Sprite = AfterEffectSprites[r_CurrentSpriteIndex];
+        Sprite.sprite = TrailingData.Sprite;
+        Sprite.transform.position = TrailingData.Position;
+        Sprite.transform.localScale = TrailingData.LocalScale;
+        r_AfterEffectTrailingData[r_CurrentSpriteIndex++] = TrailingData;
+        r_CurrentSpriteIndex = r_CurrentSpriteIndex % AfterEffectSprites.Count;
     }
 
     public override void OnBeginEffect()
@@ -140,11 +163,19 @@ public class EHSpecialEffect : EHEffect
         base.OnBeginEffect();
         r_IsActive = true;
         CachedStateId = CachedAnimator.GetCurrentAnimationId();
+        FAfterEffectTrailingData TrailingData = new FAfterEffectTrailingData()
+        {
+            LocalScale = r_EffectManagerComponent.GetActorLocalScale(),
+            Position = r_EffectManagerComponent.GetActorPosition(),
+            Sprite = AssociatedSpriteRenderer.sprite,
+        };
+        
         foreach (SpriteRenderer Sprite in AfterEffectSprites)
         {
             Sprite.gameObject.SetActive(true);
-            Sprite.sprite = AssociatedSpriteRenderer.sprite;
-            Sprite.transform.position = AssociatedSpriteRenderer.transform.position;
+            Sprite.sprite = TrailingData.Sprite;
+            Sprite.transform.position = TrailingData.Position;
+            Sprite.transform.localScale = TrailingData.LocalScale;
         }
 
         OutlineSprite.gameObject.SetActive(true);
@@ -153,7 +184,8 @@ public class EHSpecialEffect : EHEffect
         OutlineSprite.transform.SetParent(r_EffectManagerComponent.GetAssociatedActor().transform);
         OutlineSprite.transform.localPosition = FVector2.Zero;
         OutlineSprite.transform.localScale = Vector3.one;
-
+        OutlineSprite.sprite = TrailingData.Sprite;
+        r_CurrentSpriteIndex = 0;
     }
 
     public override void OnEndEffect()
@@ -201,12 +233,17 @@ public class EHSpecialEffect : EHEffect
         specialEffectStateHolder = ReloadState as SpecialEffectStateHolder;
         r_AfterEffectTrailingData = specialEffectStateHolder.AfterEffectTrailingData;
         
-        foreach (SpriteRenderer Sprite in AfterEffectSprites)
+        for (int i = 0; i < AfterEffectSprites.Count; ++i)
         {
+            SpriteRenderer Sprite = AfterEffectSprites[i];
             Sprite.gameObject.SetActive(r_IsActive);
             if (r_IsActive)
             {
+                FAfterEffectTrailingData TrailData = r_AfterEffectTrailingData[i];
                 Sprite.flipX = AssociatedSpriteRenderer.flipX;
+                Sprite.sprite = TrailData.Sprite;
+                Sprite.transform.position = TrailData.Position;
+                Sprite.transform.localScale = TrailData.LocalScale;
             }
         }
         OutlineSprite.gameObject.SetActive(r_IsActive);

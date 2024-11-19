@@ -42,6 +42,7 @@ public class EHKnockbackEffect : EHEffect
     {
         base.Awake();
         knockbackStateHolder = EffectSaveState as KnockbackEffectStateHolder;
+        r_KnockbackVelocity = KnockbackVelocity;
     }
 
     public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
@@ -84,6 +85,7 @@ public class EHKnockbackEffect : EHEffect
     {
         base.OnEndEffect();
         TargetCharacterForKnockback.MovementComponent.AnimIgnoreMovementUpdate = false;
+        r_KnockbackVelocity = KnockbackVelocity;// doing this here to reassign the default velocity value
     }
     
     public override void TickEffect()

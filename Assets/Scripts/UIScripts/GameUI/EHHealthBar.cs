@@ -74,6 +74,7 @@ public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
     public void OnCharacterHealthUpdated(FHitData HitData)
     {
         TopSliderBar.SetValue(CachedCharacterDamageComponent.r_Health);
+        if (BottomSlider.GetValue() < TopSliderBar.GetValue()) BottomSlider.SetValue(TopSliderBar.GetValue());
         if (Training_ResetHealth)
         {
             BottomSlider.SetValue(CachedCharacterDamageComponent.GetMaxHealth());

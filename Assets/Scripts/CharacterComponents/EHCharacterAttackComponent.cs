@@ -90,7 +90,7 @@ public class EHCharacterAttackComponent : EHAttackComponent
         float PushBlockDirection = Mathf.Sign(GetActorLocalScale().X);
         EHLocalGameMode GameMode = GetGameMode<EHLocalGameMode>();
         EHKnockbackEffect KnockbackEffect =
-            EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GameMode.DefaultKnockbackEffect);
+            EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(PushBlockKnockback);
         KnockbackEffect.r_KnockbackVelocity =
             new Vector2(KnockbackEffect.r_KnockbackVelocity.X * PushBlockDirection,
                 KnockbackEffect.r_KnockbackVelocity.Y);
