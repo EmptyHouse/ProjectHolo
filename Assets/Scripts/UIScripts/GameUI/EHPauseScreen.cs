@@ -13,6 +13,9 @@ public class EHPauseScreen : EHBaseScene
     [SerializeField] private TMP_Text PlayerText;
     [SerializeField] private RectTransform PauseCursor;
 
+    [Header("Training Values")] 
+    [SerializeField] private EHUIInputKey[] TrainingInputKeys;
+
 
     private int CachedPlayerNum;
 
@@ -43,6 +46,10 @@ public class EHPauseScreen : EHBaseScene
         InputDevice Device = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerNum - 1);
         AssociatedHUD.UIPlayerController.InitializePlayerInput(new InputDevice[] {Device});
         PlayerText.text = $"P{PlayerNum}";
+        foreach (EHUIInputKey InputKey in TrainingInputKeys)
+        {
+            InputKey.SetControllerTypeByPlayerIndex(PlayerNum);
+        }
     }
 
     public override void OnBackButtonPressed(bool IsDown, int Index)

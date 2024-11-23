@@ -168,7 +168,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4262809443593435771}
@@ -185,13 +185,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 7
-      Y: 5
   hitboxType: 0
 --- !u!1 &5826704160044063730
 GameObject:
@@ -352,6 +345,7 @@ MonoBehaviour:
     BlockedKnockback: {x: 8, y: 0}
     InAirKnockback: {x: 10, y: 30}
     HitStunFrames: 40
+    TechStunFrames: 0
     ShieldStunFrames: 30
     HitFreezeFrames: 18
     AttackType: 0
@@ -402,6 +396,7 @@ MonoBehaviour:
   StateMachineJson: {fileID: 4900000, guid: d1a9461dc35661f40a80ce83f361cefd, type: 3}
   AllValidStates:
   - {fileID: 11400000, guid: 66452aa6e1afa7542bafc43449e83aec, type: 2}
+  ClipEvents: []
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0

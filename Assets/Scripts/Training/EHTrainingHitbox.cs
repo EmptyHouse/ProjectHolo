@@ -35,6 +35,7 @@ public class EHTrainingHitbox : MonoBehaviour
     private void LateUpdate()
     {
         transform.localPosition = AssociatedHitbox.transform.localPosition;
+        transform.rotation = Quaternion.identity;
         Vector3 HitboxScale = AssociatedHitbox.transform.localScale;
         HitboxSprite.size = new Vector2(HitboxScale.x, HitboxScale.y);
     }

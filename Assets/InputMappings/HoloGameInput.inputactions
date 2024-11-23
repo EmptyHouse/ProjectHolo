@@ -404,7 +404,7 @@
                 {
                     "name": "",
                     "id": "e810e75b-b726-471f-af27-a54ccb839b33",
-                    "path": "<Keyboard>/ctrl",
+                    "path": "<Keyboard>/comma",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -426,7 +426,7 @@
                 {
                     "name": "",
                     "id": "7057ac45-6a8c-4fd9-8246-f2ed897f8b5f",
-                    "path": "<Keyboard>/alt",
+                    "path": "<Keyboard>/period",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

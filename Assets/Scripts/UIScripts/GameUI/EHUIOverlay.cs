@@ -40,7 +40,7 @@ public class EHUIOverlay : MonoBehaviour
 
     public void SetUnderlayImageVisible(bool Visible)
     {
-        UnderlayImage.gameObject.SetActive(Visible);
+        UnderlayImage?.gameObject.SetActive(Visible);
     }
 
     public void InitializeGameConfig(EHMatchConfig Config)

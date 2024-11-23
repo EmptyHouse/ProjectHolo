@@ -97,7 +97,7 @@ public class EHUIInputKey : MonoBehaviour
                 KeybindImage.sprite = DefaultSprite;
                 string keyName = splitText[^1];
                 Text.text = keyName.ToUpper();
-
+                
             }
             return;
         }

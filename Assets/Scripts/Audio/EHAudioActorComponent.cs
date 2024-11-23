@@ -95,18 +95,18 @@ public class EHAudioActorComponent : EHActorComponent
 
     private void BindIfNetworkedType(bool IsBinding)
     {
-        if (EHGameInstance.Instance.IsGameModeTypeSelected(EGameModeType.Networked))
-        {
-            EHNetworkedGameMode_DelayBased NetworkedGameMode = EHGameInstance.Instance.GameMode as EHNetworkedGameMode_DelayBased;
-            if (IsBinding)
-            {
-                NetworkedGameMode.OnRollbackStateChanged += OnRollbackStateChanged;
-            }
-            else
-            {
-                NetworkedGameMode.OnRollbackStateChanged -= OnRollbackStateChanged;
-            }
-        }
+        // if (EHGameInstance.Instance.IsGameModeTypeSelected(EGameModeType.Networked))
+        // {
+        //     EHNetworkedGameMode_DelayBased NetworkedGameMode = EHGameInstance.Instance.GameMode as EHNetworkedGameMode_DelayBased;
+        //     if (IsBinding)
+        //     {
+        //         NetworkedGameMode.OnRollbackStateChanged += OnRollbackStateChanged;
+        //     }
+        //     else
+        //     {
+        //         NetworkedGameMode.OnRollbackStateChanged -= OnRollbackStateChanged;
+        //     }
+        // }
     }
 
     private void OnRollbackStateChanged(bool IsRollingBack)
