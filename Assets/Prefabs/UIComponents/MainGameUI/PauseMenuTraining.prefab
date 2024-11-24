@@ -373,8 +373,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DefaultText:
-    TextId: Reset Training
-    TextHashCode: 565648501
+    TextId: Playback Dummy
+    TextHashCode: -896794817
 --- !u!1 &6104910571866669374
 GameObject:
   m_ObjectHideFlags: 0
@@ -525,8 +525,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DefaultText:
-    TextId: Reset Training
-    TextHashCode: 565648501
+    TextId: Record Dummy
+    TextHashCode: 74053477
 --- !u!1 &7486012120741051829
 GameObject:
   m_ObjectHideFlags: 0

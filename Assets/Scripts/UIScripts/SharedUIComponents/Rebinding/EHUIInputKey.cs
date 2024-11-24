@@ -96,6 +96,8 @@ public class EHUIInputKey : MonoBehaviour
             {
                 KeybindImage.sprite = DefaultSprite;
                 string keyName = splitText[^1];
+                if (keyName == "comma") keyName = ",";
+                if (keyName == "period") keyName = ".";
                 Text.text = keyName.ToUpper();
                 
             }

@@ -85,6 +85,7 @@ namespace EmptyHouseGames.Training
                 if (FrameIndex >= RecordingData.RecordingLength)
                 {
                     EndPlayback();
+                    return;
                 }
                 AssignTrueButtonInputAtFrame(CurrentFrame, RecordingData.ControllerInputs[FrameIndex]);
                 return;

@@ -196,7 +196,6 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
 
     public override void OnDespawned()
     {
-        base.OnDespawned();
         if (r_WasInitialized && r_OwningGuraCharacter)
         {
             r_WasInitialized = false;
@@ -204,6 +203,7 @@ public class EHGuraTrident : EHBaseProjectile, ITickable
             r_OwningGuraCharacter.CharacterDamageComponent.r_OnCharacterWasHit -= OnCharacterHitEvent;
         }
         r_CachedOpponent = null;
+        base.OnDespawned();
     }
 
     private void OnSpecialInputReleasedButton(EHBaseController.EButtonInput ButtonInput, bool WasPressed)
