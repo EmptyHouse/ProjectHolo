@@ -5,10 +5,9 @@ using UnityEngine;
 
 public class EHTrainingHitbox : MonoBehaviour
 {
-    [SerializeField]
-    private Color HitboxColor;
-    [SerializeField]
-    private Color HurtboxColor;
+    [SerializeField] private Color HitboxColor;
+    [SerializeField] private Color HurtboxColor;
+    [SerializeField] private Color GrabboxColor;
     [SerializeField] private Color HitstunColor;
 
     private SpriteRenderer HitboxSprite;
@@ -44,7 +43,19 @@ public class EHTrainingHitbox : MonoBehaviour
     {
         AssociatedHitbox = Hitbox;
         Hitbox.OnHitboxEnabled += OnHitboxEnabled;
-        HitboxSprite.color = Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox ? HitboxColor : HurtboxColor;
+        switch (Hitbox.HitboxType)
+        {
+            case EHHitbox.EHitboxType.Hitbox: HitboxSprite.color = HitboxColor;
+                break;
+            case EHHitbox.EHitboxType.Hurtbox: HitboxSprite.color = HurtboxColor;
+                break;
+            case EHHitbox.EHitboxType.Grabbox: HitboxSprite.color = GrabboxColor;
+                break;
+            default:
+                HitboxSprite.color = Color.magenta;
+                Debug.LogWarning("Invalid Hitbox Type... no color setup");
+                break;
+        }
         HitboxSprite.sortingOrder = Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox ? 10 : 9;
         EHActor OwningActor = (EHActor) AssociatedHitbox.CachedHitboxComponent.GetActorOwner();
         if (OwningActor is EHPlayableCharacter Character)

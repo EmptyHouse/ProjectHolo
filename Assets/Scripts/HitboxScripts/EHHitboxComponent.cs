@@ -65,7 +65,7 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
         }
     }
 
-    public bool IsAttackingHitboxComponent(EHHitboxComponent EnemyHitboxComponent, out EHHitbox OurHitbox, out EHHitbox OtherHurtbox)
+    private bool IsAttackingHitboxComponent(EHHitboxComponent EnemyHitboxComponent, out EHHitbox OurHitbox, out EHHitbox OtherHurtbox)
     {
         OurHitbox = null;
         OtherHurtbox = null;
@@ -87,17 +87,21 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
                 }
             }
         }
-        return false;
-    }
 
-    // Get all hitboxes of type that are conneccted to this hitbox component
-    public HashSet<EHHitbox> GetHitboxesOfType(EHHitbox.EHitboxType HitboxType)
-    {
-        if (HitboxDictionary.ContainsKey(HitboxType))
+        foreach (EHHitbox Grabbox in HitboxDictionary[EHHitbox.EHitboxType.Grabbox])
         {
-            return HitboxDictionary[HitboxType];
+            if (Grabbox.IsGrabboxOverlappingCollider(EnemyHitboxComponent))
+            {
+                OurHitbox = Grabbox;
+                foreach (EHHitbox Hurtbox in EnemyHurtboxes)
+                {
+                    // Return the first hurtbox for testing...
+                    OtherHurtbox = Hurtbox;
+                    return true;
+                }
+            }
         }
-        return null;
+        return false;
     }
 
     public void AddHitbox(EHHitbox Hitbox)
@@ -121,11 +125,17 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
         else
         {
             // In the case of disabling all of our hitboxes we will reset our Attacked Hitbox Component List
-            if (Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox && HitboxDictionary[Hitbox.HitboxType].Count == 0)
+            if ((Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox || Hitbox.HitboxType == EHHitbox.EHitboxType.Grabbox) 
+                && HitboxDictionary[Hitbox.HitboxType].Count == 0)
             {
                 AttackedHitboxComponents.Clear();
             }
         }
+    }
+
+    public int GetActiveHitboxCountByType(EHHitbox.EHitboxType HitboxType)
+    {
+        return HitboxDictionary[HitboxType].Count;
     }
     
     #region serializable methods

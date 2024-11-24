@@ -196,8 +196,7 @@ public class EHState : ScriptableObject
     public UnityAction OnStateExitDel;
 
     public EStateType StateType { get; protected set; } = EStateType.DefaultState;
-    [HideInInspector]
-    public int StateId;
+    [HideInInspector] public int StateId;
     protected EHStateMachine StateMachine { get; private set; }
     
 

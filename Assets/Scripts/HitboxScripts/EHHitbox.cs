@@ -8,8 +8,9 @@ public class EHHitbox : MonoBehaviour
     #region enums
     public enum EHitboxType
     {
-        Hitbox,
-        Hurtbox,
+        Hitbox,     // Checks for both hitboxes and hurtboxes
+        Hurtbox,    // Checks for Hitboxes only...
+        Grabbox,    // This will specifically check for the opponent's collider... 
         Size,
     }
     #endregion enums
@@ -77,6 +78,17 @@ public class EHHitbox : MonoBehaviour
         return OtherHitbox.HitboxRect.IsOverlappingRect(HitboxRect);
     }
 
+    public bool IsGrabboxOverlappingCollider(EHHitboxComponent OtherHitboxComponent)
+    {
+        // We will only interact with other player characters
+        EHPlayableCharacter OtherCharacter = OtherHitboxComponent.GetAssociatedActor() as EHPlayableCharacter;
+        if (!OtherCharacter) return false;
+        bool isOverlappingRect = OtherCharacter.BoxCollider2D.r_BoxRect.IsOverlappingRect(HitboxRect);
+        if (!isOverlappingRect) return false;
+        // if there are no active hurtboxes we will count this as invincible
+        return OtherHitboxComponent.GetActiveHitboxCountByType(EHitboxType.Hurtbox) > 0;
+    }
+
     public FVector2 GetOverlappingPoint(EHHitbox OtherHitbox)
     {
         return FRect2D.GetOverlappingRect(HitboxRect, OtherHitbox.HitboxRect).GetCenterPoint();
@@ -85,6 +97,7 @@ public class EHHitbox : MonoBehaviour
     #region debugging
     private readonly Color HITBOX_COLOR = new Color(1, 0, 0);
     private readonly Color HURTBOX_COLOR = new Color(0, 0, 1);
+    private readonly Color GRABBOX_COLOR = new Color(1, 0, 1);
 
     private void DebugDrawHitbox()
     {
@@ -93,6 +106,7 @@ public class EHHitbox : MonoBehaviour
             UpdateHitbox();
         }
         Color DebugDrawColor = Color.white;
+        
         switch (HitboxType)
         {
             case EHitboxType.Hitbox:
@@ -100,6 +114,9 @@ public class EHHitbox : MonoBehaviour
                 break;
             case EHitboxType.Hurtbox:
                 DebugDrawColor = HURTBOX_COLOR;
+                break;
+            case EHitboxType.Grabbox:
+                DebugDrawColor = GRABBOX_COLOR;
                 break;
         }
         EHDebug.DebugDrawBox2D(HitboxRect, DebugDrawColor, true);

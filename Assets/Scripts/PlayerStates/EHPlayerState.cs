@@ -68,10 +68,10 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         private set => PlayerStateStateHolder.TotalBurst = value;
     }
 
-    public FComboData ComboData
+    private FComboData r_ComboData
     {
         get => PlayerStateStateHolder.ComboData;
-        private set => PlayerStateStateHolder.ComboData = value;
+        set => PlayerStateStateHolder.ComboData = value;
     }
     
     private EHPlayerStateStateHolder PlayerStateStateHolder = new EHPlayerStateStateHolder();
@@ -144,10 +144,9 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
         return (int)(Meter / MeterIncrements);
     }
     
-    public int IncrementPlayerWonRound()
+    public void IncrementPlayerWonRound()
     {
         OnRoundWonEvent?.Invoke(++r_RoundsWon);
-        return r_RoundsWon;
     }
 
     public void ResetComboCount()
@@ -162,7 +161,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
 
     public void IncrementComboCount(int AttackDamage, EHActor Instigator)
     {
-        SetComboCount(ComboData.ComboCount + 1, ComboData.ComboDamage + AttackDamage);
+        SetComboCount(r_ComboData.ComboCount + 1, r_ComboData.ComboDamage + AttackDamage);
         if (Instigator == OwningController.PossessedCharacter)
         {
             int AttackId = OwningController.PossessedCharacter.ActorStateMachine.GetCurrentAnimationId();
@@ -170,7 +169,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
             {
                 if (VerifyRepeatAttack(AttackId))
                 {
-                    ComboBreakCount = ComboData.ComboCount;
+                    ComboBreakCount = r_ComboData.ComboCount;
                     ComboBreakInitiated = true;
                     OnComboBreakStarted?.Invoke();
                 }
@@ -198,7 +197,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     public int GetComboBreakPenalty()
     {
         if (!ComboBreakInitiated) return 0;
-        return (ComboData.ComboCount - ComboBreakCount + 1);
+        return (r_ComboData.ComboCount - ComboBreakCount + 1);
     }
 
     public void IncrementBurst(float BurstAmount)
@@ -208,12 +207,12 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
 
     private void SetComboCount(int NewComboCount, int NewComboDamage)
     {
-        ComboData = new FComboData()
+        r_ComboData = new FComboData()
         {
             ComboCount = NewComboCount,
             ComboDamage = NewComboDamage
         };
-        OnComboCountUpdated?.Invoke(ComboData);
+        OnComboCountUpdated?.Invoke(r_ComboData);
     }
 
     public bool IsBurstAvailable()
@@ -273,7 +272,7 @@ public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
 
     public float GetComboHitScale()
     {
-        return ComboScaleManager.GetComboDecay(ComboData.ComboCount);
+        return ComboScaleManager.GetComboDecay(r_ComboData.ComboCount);
     }
     #endregion
 }

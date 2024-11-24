@@ -398,7 +398,6 @@ MonoBehaviour:
     HitAudioOverride: {fileID: 0}
     CameraShakeOverride: {fileID: 0}
   GrabPivot: {fileID: 3782483815964823965}
-  AnimIsGrabbing: 0
   PushBlockKnockback: {fileID: 11400000, guid: fea3153d966ec344386304763e7932e2, type: 2}
 --- !u!114 &1785139652439722748
 MonoBehaviour:
@@ -1239,6 +1238,7 @@ Transform:
   - {fileID: 9148933615071637242}
   - {fileID: 3005710422600858232}
   - {fileID: 6823109063831146509}
+  - {fileID: 1358446635462355749}
   m_Father: {fileID: 8407431452285750171}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5987170714978394318
@@ -1365,6 +1365,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   hitboxType: 1
+--- !u!1 &8039932996675468299
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1358446635462355749}
+  - component: {fileID: 5779081968732806236}
+  m_Layer: 6
+  m_Name: GrabBox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1358446635462355749
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8039932996675468299}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4524707572059448087}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5779081968732806236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8039932996675468299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hitboxType: 2
 --- !u!1 &8098673896017520545
 GameObject:
   m_ObjectHideFlags: 0

@@ -18,7 +18,7 @@ public class EHPhysics2D : EHActorComponent, ISerializable
         public float TerminalVelocity;
     }
     private EHPhysicsState physicsStateHolder = new EHPhysicsState();
-
+    
     public FVector2 r_Velocity 
     { 
         get => physicsStateHolder.Velocity; 
@@ -28,23 +28,29 @@ public class EHPhysics2D : EHActorComponent, ISerializable
     [Tooltip("Toggles whether or not we want to limit the fall speed of our character. If set to false, our character will continuously increase velocity until they touch the ground")]
     [SerializeField] private bool UseTerminalVelocity = false;
 
-    public bool r_UseTerminalVelocity
-    {
-        get => physicsStateHolder.UseTerminalVelocity;
-        set => physicsStateHolder.UseTerminalVelocity = value;
-    }
+    
+    
     [Tooltip("The maximum fall velocity our character can reach before we cap out")]
     [SerializeField] private float TerminalVelocity = 10;
 
-    public float r_TerminalVelocity
-    {
-        get => physicsStateHolder.TerminalVelocity;
-        set => physicsStateHolder.TerminalVelocity = value;
-    }
+    
+    
     [Tooltip("The Scale at which we will apply gravity to our character")]
     public float GravityScale = 1;
     [Tooltip("If this is false we will not update velocity based on gravity")]
     [SerializeField] private bool UseGravity = true;
+    
+    private bool r_UseTerminalVelocity
+    {
+        get => physicsStateHolder.UseTerminalVelocity;
+        set => physicsStateHolder.UseTerminalVelocity = value;
+    }
+    
+    private float r_TerminalVelocity
+    {
+        get => physicsStateHolder.TerminalVelocity;
+        set => physicsStateHolder.TerminalVelocity = value;
+    }
 
     public bool r_UseGravity
     {
@@ -61,9 +67,6 @@ public class EHPhysics2D : EHActorComponent, ISerializable
         get => physicsStateHolder.GravityScale;
         set => physicsStateHolder.GravityScale = value;
     }
-
-
-
 
     #region monobehaviour methods
 
@@ -115,6 +118,7 @@ public class EHPhysics2D : EHActorComponent, ISerializable
         UpdateVelocityFromGravity();
         UpdatePositionFromVelocity();
     }
+    
     public EHStateHolder SaveStateHolder()
     {
         physicsStateHolder.UseGravity = UseGravity;

@@ -140,8 +140,6 @@ public class EHStateMachine : EHActorComponent, ITickable, ISerializable
     private Dictionary<int, AnimPropertyValue> PropertyValues = new Dictionary<int, AnimPropertyValue>();
     private List<FBufferedInput> BufferedInputs = new List<FBufferedInput>();
 
-    
-
     #region monobehaviour methods
     protected override void Awake()
     {
