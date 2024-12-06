@@ -56,10 +56,10 @@ namespace EmptyHouseGames.Training
             }
         }
 
-        protected override void FixedUpdate()
+        protected override void Update()
         {
             ++TrainingFramesPassed;
-            base.FixedUpdate();
+            base.Update();
         }
 
         protected override void LoadFromMatchConfig(EHMatchConfig gameConfig, FWorldSettings WorldSettings)

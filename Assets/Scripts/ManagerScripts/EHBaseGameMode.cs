@@ -18,7 +18,7 @@ namespace EmptyHouseGames.ProjectHolo.Core
         {
         }
 
-        protected virtual void FixedUpdate()
+        protected virtual void Update()
         {
         }
 

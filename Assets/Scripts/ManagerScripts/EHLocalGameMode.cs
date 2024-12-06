@@ -83,9 +83,9 @@ public class EHLocalGameMode : EHBaseGameMode, ISerializable
         DefaultHitFreezEffect.name = "HitFreezeEffect";
     }
 
-    protected override void FixedUpdate()
+    protected override void Update()
     {
-        base.FixedUpdate();
+        base.Update();
         // EHDebugUI.Instance.PrintMessage($"Tickable Actor List: {TickableActorList.Count}");
         // EHDebugUI.Instance.PrintMessage($"Serialized Object List: {Debug_GameSerializationManager.DebugSerializedObjectCount()}");
         // EHDebugUI.Instance.PrintMessage($"Frame: {GameState.r_CurrentFrame}");

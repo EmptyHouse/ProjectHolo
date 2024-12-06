@@ -48,7 +48,7 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
         // }
     }
 
-    protected override void FixedUpdate()
+    protected override void Update()
     {
         DebugDisplay();
         if (CurrentSyncState != ESyncState.Ready)
@@ -104,7 +104,7 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
         {
             NetworkedSerializationManager.SaveGameState();
         }
-        base.FixedUpdate();
+        base.Update();
     }
 
     protected override void UpdateControllerInputs()
