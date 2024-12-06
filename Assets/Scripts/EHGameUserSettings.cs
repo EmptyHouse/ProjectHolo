@@ -94,6 +94,12 @@ public class EHSettingsSave
 }
 
 [Serializable]
+public class EHTrialSaveFile
+{
+    public List<string> CompletedCombos;
+}
+
+[Serializable]
 public class EHTrainingSettingsSave
 {
     public bool Training_ShowHitboxes { get; set; } = false;

@@ -61,6 +61,7 @@ public class EHCharacterCommandData
     public string CommandName;
     public Sprite CommandIcons;
     public Sprite CommandImage;
+    public EHState State;
 }
 
 [System.Serializable]

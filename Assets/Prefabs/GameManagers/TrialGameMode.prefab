@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3358402058102921377
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3358402058102921383}
+  - component: {fileID: -5849576031975638670}
+  m_Layer: 0
+  m_Name: TrialGameMode
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3358402058102921383
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3358402058102921377}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-5849576031975638670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3358402058102921377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ebbdc058c41ce1439b597518f495ccf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DebugGameConfig:
+    GameModeType: 0
+    WorldId: 
+    WinRounds: 2
+    PlayerConfigs:
+    - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
+      PlayerId: 1
+      CharacterId: labrys
+      ColorPalette: 0
+    - CharacterController: {fileID: 3211637494283353854, guid: 5c4a75a1515469f42a0ca66dc460ca35, type: 3}
+      PlayerId: 2
+      CharacterId: labrys
+      ColorPalette: 0
+    MatchRandomSeed: 0
+  PregameFrameCount: 300
+  IntroFrameCount: 90
+  RoundStartFrameCount: 60
+  EndRoundFrameCount: 60
+  EndRoundTransitionFrameCount: 60
+  EndMatchFrameCount: 120
+  EndMatchWinPoseFrameCount: 150
+  EndMatchTransitionFrameCount: 180
+  CharacterSelectReturnToScene:
+    m_SceneAsset: {fileID: 102900000, guid: d52e4f4c4b1889c46a91c1c5510b7816, type: 3}
+    m_SceneName: CharacterSelectScreen
+  TrainingController: {fileID: 7954415127048511292, guid: f66e04b6768f0084ebfe110abdfa7d5b, type: 3}
+  TrainingPlayerController: {fileID: 8936839697443052031, guid: d371a3b7bbee0a04ab0526a445066a08, type: 3}
+  DontOverrideTrainingController: 0
+  TrainingHitbox: {fileID: 2155398939900495574, guid: 8d001b060fc78d048a1b4a4325e6d64b, type: 3}
+  TrainingCollider: {fileID: 6000671111436227328, guid: caf693019171d1f419343cd7d2cc3bd3, type: 3}
+  TrainingHitstunMeter: {fileID: 3107203642160660387, guid: 3b83ec58ed91d11418c086b3a6484e4b, type: 3}

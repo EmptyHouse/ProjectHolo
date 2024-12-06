@@ -1,11 +1,7 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo.Network;
-using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
+using UnityEngine.Events;
 
 public enum ESyncState
 {
@@ -16,15 +12,16 @@ public enum ESyncState
 
 public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
 {
+    public UnityAction<bool> OnRollbackStateChanged;
     private const int MaxTimeToWait = 600;
     private const int DelayBetweenSends = 5;
     private int Time = 0;
     private byte PlayerId = byte.MaxValue;
     private EHNetworkedPlayer LocalPlayer;
     private EHNetworkedPlayer NonLocalPlayer;
-    private EHPlayerController CachedPlayerController;
     private ESyncState CurrentSyncState;
     public int RoundFrameOffset { get; private set; } = 0;
+    private EHGameSerializationManager NetworkedSerializationManager = new EHGameSerializationManager();
 
     protected override void Start()
     {
@@ -53,6 +50,7 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
 
     protected override void FixedUpdate()
     {
+        DebugDisplay();
         if (CurrentSyncState != ESyncState.Ready)
         {
             Time++;
@@ -64,22 +62,22 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
             return;
         }
         int Frame = GameState.r_CurrentFrame + RoundFrameOffset;
-        // DebugDisplay();
         bool IsInMatchState = GameState.r_MatchState == EHGameState.EMatchState.InMatch;
         if (IsInMatchState)
         {
+            UpdateControllerInputs_Internal();
+            AttemptSendPlayerInput((ushort)Frame);
+
             if (LocalPlayer.LastSyncedFrame < Frame)
             {
-                UpdateControllerInputs_Internal();
                 // EHBaseController Controller = GameState.GetPlayerControllerByIndex(PlayerId - 1);
                 // EHBaseController.EButtonInput RandomInput =
                 //     (EHBaseController.EButtonInput) UnityEngine.Random.Range(0, 256);
                 // Controller.AssignTrueButtonInputAtFrame(Frame, RandomInput);
-                AttemptSendPlayerInput((ushort)Frame);
             }
             
             if (NonLocalPlayer.LastSyncedFrame < Frame-EHBaseController.InputButtonDelay || 
-                LocalPlayer.LastSyncedFrame - LocalPlayer.LastAckedFrame >= EHNetworkedPlayer.MaxAckDelay)
+                LocalPlayer.LastSyncedFrame - LocalPlayer.LastAckedFrame >= 10) // TODO - replace this with something else entirely...
             {
                 ++Time;
                 if (Time > MaxTimeToWait)
@@ -87,7 +85,7 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
                     // Kill
                     StartCoroutine(PlayerDisconnectedCoroutine());
                 }
-
+            
                 if (Time % DelayBetweenSends == 0)
                 {
                     AttemptSendPlayerInput((ushort)Frame);
@@ -102,6 +100,10 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
             return;
         }
         Time = 0;
+        if (IsInMatchState)
+        {
+            NetworkedSerializationManager.SaveGameState();
+        }
         base.FixedUpdate();
     }
 
@@ -229,6 +231,34 @@ public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
         {
             NonLocalPlayer.SendPingRequestToOpponent();
         }
+    }
+    
+    // Game Serialization
+    public void ClearSerializationFrames(int Frame)
+    {
+        NetworkedSerializationManager.ClearStatesAtFrame(Frame);
+    }
+
+    public void RollbackToFrame(int Frame)
+    {
+        int RealCurrentFrame = GameState.r_CurrentFrame;
+        if (RealCurrentFrame <= Frame + EHBaseController.InputButtonDelay)
+        {
+            ClearSerializationFrames(Frame);
+            return;
+        }
+        // EHDebugUI.Instance.PrintMessage($"Conflict Frame: {Frame.ToString()} Real Frame: {RealCurrentFrame.ToString()}", 2f);
+        NetworkedSerializationManager.ReloadSavedGameStateAtFrame(Frame);
+        while (GameState.r_CurrentFrame < RealCurrentFrame)
+        {
+            TickGameFrame();
+        }
+    }
+
+    public override void AddSerializable(ISerializable Serializable)
+    {
+        base.AddSerializable(Serializable);
+        NetworkedSerializationManager.AddSerializable(GameState.r_CurrentFrame, Serializable);
     }
 
     // private void InitializeSyncRequestIfHost()
