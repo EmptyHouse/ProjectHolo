@@ -5,31 +5,35 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
-public class EHLobbyHUD : EHBaseHUD
+namespace EmptyHouseGames.ProjectHolo.UI.HUD
 {
-    [SerializeField]
-    private TMP_Text VersionText;
+    public class EHLobbyHUD : EHBaseHUD
+    {
+        [SerializeField]
+        private TMP_Text VersionText;
 
-    protected override void Awake()
-    {
-        base.Awake();
-        VersionText.text = string.Format("Ver. {0}", Application.version);
-        InputSystem.onDeviceChange += OnPlayerInputDeviceAdded;
-    }
-
-    protected override void OnDestroy()
-    {
-        base.OnDestroy();
-        InputSystem.onDeviceChange -= OnPlayerInputDeviceAdded;
-    }
-    
-    private void OnPlayerInputDeviceAdded(InputDevice NewDevice, InputDeviceChange DeviceChange)
-    {
-        if (DeviceChange != InputDeviceChange.Added)
+        protected override void Awake()
         {
-            return;
+            base.Awake();
+            VersionText.text = string.Format("Ver. {0}", Application.version);
+            InputSystem.onDeviceChange += OnPlayerInputDeviceAdded;
         }
-        UIPlayerController.UninitializePlayerInput();
-        UIPlayerController.InitializePlayerInput(InputSystem.devices.ToArray());
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            InputSystem.onDeviceChange -= OnPlayerInputDeviceAdded;
+        }
+    
+        private void OnPlayerInputDeviceAdded(InputDevice NewDevice, InputDeviceChange DeviceChange)
+        {
+            if (DeviceChange != InputDeviceChange.Added)
+            {
+                return;
+            }
+            UIPlayerController.UninitializePlayerInput();
+            UIPlayerController.InitializePlayerInput(InputSystem.devices.ToArray());
+        }
     }
+
 }

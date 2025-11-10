@@ -1,10 +1,12 @@
-using System;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Managers;
+
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.InputSystem;
 
-namespace EmptyHouseGames.Training
+namespace EmptyHouseGames.ProjectHolo.Controllers
 {
     public enum ERecordingState
     {

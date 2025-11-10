@@ -1,61 +1,62 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class EHUIControllerBind : EHButton
+namespace EmptyHouseGames.ProjectHolo.UI.Shared
 {
-    [SerializeField] 
-    private InputActionReference ActionToBind;
-    [SerializeField]
-    private int SelectedBinding;
-    [Header("Binding Info")] 
-    [SerializeField]
-    private InputBinding Binding;
-    [SerializeField]
-    private EHUIInputKey UIInputKeyIcon;
-    private InputAction AssociatedAction = null;
-
-    public void SetUpInputAction(HoloGameInput Input)
+    public class EHUIControllerBind : EHButton
     {
-        AssociatedAction = Input.FindAction(ActionToBind.action.name, true);
-        UpdateBindingUI();
-    }
-
-    protected override void OnValidate()
-    {
-        base.OnValidate();
-        if (ActionToBind == null) return;
-        GetBindingInfo(ActionToBind);
-    }
-
-    private void GetBindingInfo(InputAction Action)
-    {
-        if (Action == null)
+        [SerializeField] 
+        private InputActionReference ActionToBind;
+        [SerializeField]
+        private int SelectedBinding;
+        [Header("Binding Info")] 
+        [SerializeField]
+        private InputBinding Binding;
+        [SerializeField]
+        private EHUIInputKey UIInputKeyIcon;
+        private InputAction AssociatedAction = null;
+    
+        public void SetUpInputAction(HoloGameInput Input)
         {
-            Debug.LogWarning("GetBindingInfo - Invalid Action Set");
-            return;
+            AssociatedAction = Input.FindAction(ActionToBind.action.name, true);
+            UpdateBindingUI();
         }
-
-        if (Action.bindings.Count <= SelectedBinding)
+    
+        protected override void OnValidate()
         {
-            Debug.LogWarning($"GetBindingInfo - Selected Binding Index out of range: TOTAL = { Action.bindings.Count } - INDEX = { SelectedBinding } " );
-            return;
+            base.OnValidate();
+            if (ActionToBind == null) return;
+            GetBindingInfo(ActionToBind);
         }
-
-        Binding = Action.bindings[SelectedBinding];
+    
+        private void GetBindingInfo(InputAction Action)
+        {
+            if (Action == null)
+            {
+                Debug.LogWarning("GetBindingInfo - Invalid Action Set");
+                return;
+            }
+    
+            if (Action.bindings.Count <= SelectedBinding)
+            {
+                Debug.LogWarning($"GetBindingInfo - Selected Binding Index out of range: TOTAL = { Action.bindings.Count } - INDEX = { SelectedBinding } " );
+                return;
+            }
+    
+            Binding = Action.bindings[SelectedBinding];
+        }
+    
+        public void UpdateBindingUI()
+        {
+            GetBindingInfo(AssociatedAction);
+            UIInputKeyIcon?.SetAction(AssociatedAction);
+        }
+    
+        public InputAction GetInputAction()
+        {
+            return AssociatedAction ?? ActionToBind.action;
+        }
+    
+        public int GetBindingIndex() => SelectedBinding;
     }
-
-    public void UpdateBindingUI()
-    {
-        GetBindingInfo(AssociatedAction);
-        UIInputKeyIcon?.SetAction(AssociatedAction);
-    }
-
-    public InputAction GetInputAction()
-    {
-        return AssociatedAction ?? ActionToBind.action;
-    }
-
-    public int GetBindingIndex() => SelectedBinding;
 }

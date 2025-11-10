@@ -1,6 +1,8 @@
-﻿using UnityEngine;
+﻿using EmptyHouseGames.ProjectHolo.Animation;
+using EmptyHouseGames.ProjectHolo.Controllers;
+using UnityEngine;
 
-namespace EmptyHouseGames.ComboTrials
+namespace EmptyHouseGames.ProjectHolo.ComboTrials
 {
     public enum EComboMoveType
     {

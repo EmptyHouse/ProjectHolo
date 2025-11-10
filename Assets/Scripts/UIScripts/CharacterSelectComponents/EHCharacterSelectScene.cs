@@ -1,13 +1,15 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.UI.HUD;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-namespace EmptyHouseGames.ProjectHolo.UI
+namespace EmptyHouseGames.ProjectHolo.UI.CharacterSelect
 {
     public class EHCharacterSelectScene : EHBaseScene
     {
@@ -78,7 +80,7 @@ namespace EmptyHouseGames.ProjectHolo.UI
         protected override void Start()
         {
             base.Start();
-            GetComponentInParent<Canvas>().worldCamera = Camera.main;
+            GetComponentInParent<Canvas>().worldCamera = UnityEngine.Camera.main;
             CharacterInfoCanvas.transform.SetParent(null);
             CharacterInfoCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
             CanvasScaler Scaler = CharacterInfoCanvas.GetComponent<CanvasScaler>();

@@ -1,7 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using System;
 
-public class Yukari : EHPlayableCharacter
+namespace EmptyHouseGames.ProjectHolo.Characters
 {
+    [Obsolete()]
+    public class Yukari : EHPlayableCharacter
+    {
+    }
+
 }

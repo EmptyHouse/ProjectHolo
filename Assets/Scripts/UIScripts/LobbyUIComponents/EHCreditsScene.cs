@@ -1,19 +1,20 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using EmptyHouseGames.ProjectHolo.UI.HUD;
 
-public class EHCreditsScene : EHBaseScene
+namespace EmptyHouseGames.ProjectHolo.UI.Lobby
 {
-    public override void OnBackButtonPressed(bool IsDown, int Index)
+    public class EHCreditsScene : EHBaseScene
     {
-        base.OnBackButtonPressed(IsDown, Index);
-        PopMe();
-    }
+        public override void OnBackButtonPressed(bool IsDown, int Index)
+        {
+            base.OnBackButtonPressed(IsDown, Index);
+            PopMe();
+        }
 
-    public override void OnCreditsButtonPressed(bool isDown, int Index)
-    {
-        base.OnCreditsButtonPressed(isDown, Index);
-        PopMe();
+        public override void OnCreditsButtonPressed(bool isDown, int Index)
+        {
+            base.OnCreditsButtonPressed(isDown, Index);
+            PopMe();
+        }
     }
 }
+

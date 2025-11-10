@@ -3,7 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class EHCharacterSelectHUD : EHBaseHUD
+namespace EmptyHouseGames.ProjectHolo.UI.HUD
 {
+    public class EHCharacterSelectHUD : EHBaseHUD
+    {
     
+    }
 }
+

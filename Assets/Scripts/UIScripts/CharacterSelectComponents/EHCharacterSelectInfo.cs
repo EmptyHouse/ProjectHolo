@@ -1,14 +1,11 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using JetBrains.Annotations;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.UI.Shared;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
-using UnityEngine.UI;
 
 
-namespace EmptyHouseGames.ProjectHolo.UI
+namespace EmptyHouseGames.ProjectHolo.UI.CharacterSelect
 {
     public class EHCharacterSelectInfo : MonoBehaviour
     {

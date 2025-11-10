@@ -1,23 +1,27 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.UI.Lobby;
+using EmptyHouseGames.ProjectHolo.UI.Shared.Settings;
 
-public class EHTrainingSettingsMenu : EHSettingsMenu
+namespace EmptyHouseGames.ProjectHolo.UI.Training
 {
-    public override void OnBackButtonPressed(bool IsDown, int Index)
+    public class EHTrainingSettingsMenu : EHSettingsMenu
     {
-        base.OnBackButtonPressed(IsDown, Index);
-        foreach (EHSelectableUI SelectableUI in SelectableUIList)
+        public override void OnBackButtonPressed(bool IsDown, int Index)
         {
-            ((EHSelectableSettingsUI)SelectableUI).SaveValue();
+            base.OnBackButtonPressed(IsDown, Index);
+            foreach (EHSelectableUI SelectableUI in SelectableUIList)
+            {
+                ((EHSelectableSettingsUI)SelectableUI).SaveValue();
+            }
+
+            EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
+            Settings.OnTrainingOptionsChanged?.Invoke();
         }
 
-        EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
-        Settings.OnTrainingOptionsChanged?.Invoke();
+        public override void SaveOnAcceptButtonPressed()
+        {
+            // Don't Save on Accept
+        }
     }
 
-    public override void SaveOnAcceptButtonPressed()
-    {
-        // Don't Save on Accept
-    }
 }

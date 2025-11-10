@@ -2,83 +2,86 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHHitboxManager : EHBaseGameManager, ISerializable
+namespace EmptyHouseGames.ProjectHolo.Hitbox
 {
-    private class HitboxManagerStateHolder : EHStateHolder
+    public class EHHitboxManager : EHBaseGameManager, ISerializable
     {
-        public List<EHHitboxComponent> HitboxComponentList;
-    }
-
-    private HitboxManagerStateHolder hitboxManagerStateHolder;
-    private List<EHHitboxComponent> HitboxComponentList = new List<EHHitboxComponent>();
-
-    #region override methods
-    public override void Initialize() 
-    {
-        base.Initialize();
-        hitboxManagerStateHolder = new HitboxManagerStateHolder();
-    }
-
-    public override void TickManager()
-    {
-        base.TickManager();
-        foreach (EHHitboxComponent HitboxComponent in HitboxComponentList)
+        private class HitboxManagerStateHolder : EHStateHolder
         {
-            HitboxComponent.UpdateHitboxComponent();
+            public List<EHHitboxComponent> HitboxComponentList;
         }
-        for (int i = 0; i < HitboxComponentList.Count - 1; ++i)
+
+        private HitboxManagerStateHolder hitboxManagerStateHolder;
+        private List<EHHitboxComponent> HitboxComponentList = new List<EHHitboxComponent>();
+
+        #region override methods
+        public override void Initialize() 
         {
-            for (int j = i + 1; j < HitboxComponentList.Count; ++j)
+            base.Initialize();
+            hitboxManagerStateHolder = new HitboxManagerStateHolder();
+        }
+
+        public override void TickManager()
+        {
+            base.TickManager();
+            foreach (EHHitboxComponent HitboxComponent in HitboxComponentList)
             {
-                HitboxComponentList[i].CheckHitboxComponentCollision(HitboxComponentList[j]);
-                HitboxComponentList[j].CheckHitboxComponentCollision(HitboxComponentList[i]);
+                HitboxComponent.UpdateHitboxComponent();
+            }
+            for (int i = 0; i < HitboxComponentList.Count - 1; ++i)
+            {
+                for (int j = i + 1; j < HitboxComponentList.Count; ++j)
+                {
+                    HitboxComponentList[i].CheckHitboxComponentCollision(HitboxComponentList[j]);
+                    HitboxComponentList[j].CheckHitboxComponentCollision(HitboxComponentList[i]);
+                }
             }
         }
-    }
-    #endregion override methods
-    public void AddHitboxComponent(EHHitboxComponent HitboxComponent)
-    {
-        if (HitboxComponent == null)
+        #endregion override methods
+        public void AddHitboxComponent(EHHitboxComponent HitboxComponent)
         {
-            Debug.LogWarning("Trying to add a Hitbox Component that was null or destroyed");
-            return;
+            if (HitboxComponent == null)
+            {
+                Debug.LogWarning("Trying to add a Hitbox Component that was null or destroyed");
+                return;
+            }
+            if (HitboxComponentList.Contains(HitboxComponent))
+            {
+                Debug.LogWarning("Hitbox component has already been added to the hitbox manager. Perhaps we are reinitializing somewhere?");
+                return;
+            }
+            HitboxComponentList.Add(HitboxComponent);
         }
-        if (HitboxComponentList.Contains(HitboxComponent))
+
+        public void RemoveHitboxComponent(EHHitboxComponent HitboxComponent)
         {
-            Debug.LogWarning("Hitbox component has already been added to the hitbox manager. Perhaps we are reinitializing somewhere?");
-            return;
+            if (HitboxComponent == null)
+            {
+                Debug.LogWarning("Hitbox Component was null");
+                return;
+            }
+            if (!HitboxComponentList.Contains(HitboxComponent))
+            {
+                Debug.LogWarning("Hitbox component was not found in this list. Perhaps you already removed it");
+            }
+            HitboxComponentList.Remove(HitboxComponent);
         }
-        HitboxComponentList.Add(HitboxComponent);
-    }
 
-    public void RemoveHitboxComponent(EHHitboxComponent HitboxComponent)
-    {
-        if (HitboxComponent == null)
+        private struct FHitboxInteraction
         {
-            Debug.LogWarning("Hitbox Component was null");
-            return;
+            public EHHitbox[] Hitboxes;
         }
-        if (!HitboxComponentList.Contains(HitboxComponent))
+
+        public EHStateHolder SaveStateHolder()
         {
-            Debug.LogWarning("Hitbox component was not found in this list. Perhaps you already removed it");
+            hitboxManagerStateHolder.HitboxComponentList = new List<EHHitboxComponent>(HitboxComponentList);
+            return hitboxManagerStateHolder;
         }
-        HitboxComponentList.Remove(HitboxComponent);
-    }
 
-    private struct FHitboxInteraction
-    {
-        public EHHitbox[] Hitboxes;
-    }
-
-    public EHStateHolder SaveStateHolder()
-    {
-        hitboxManagerStateHolder.HitboxComponentList = new List<EHHitboxComponent>(HitboxComponentList);
-        return hitboxManagerStateHolder;
-    }
-
-    public void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        hitboxManagerStateHolder = ReloadState as HitboxManagerStateHolder;
-        HitboxComponentList = hitboxManagerStateHolder.HitboxComponentList;
+        public void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            hitboxManagerStateHolder = ReloadState as HitboxManagerStateHolder;
+            HitboxComponentList = hitboxManagerStateHolder.HitboxComponentList;
+        }
     }
 }

@@ -1,178 +1,183 @@
+using EmptyHouseGames.ProjectHolo.Controllers;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
 
-public class EHChargeCharacterInputComponent : EHCharacterInputComponent, ISerializable
+namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    private class ChargeInputStateHolder : CharacterInputStateHolder
+    public class EHChargeCharacterInputComponent : EHCharacterInputComponent, ISerializable
     {
-        public int HorizontalChargeLastHoldFrame = 0;
-        public int HorizontalChargeLastReleaseFrame = 0;
-        public int VerticalChargeLastHoldFrame = 0;
-        public int VerticalChargeLastReleaseFrame = 0;
-    }
-    
-    private static readonly int Anim_ChargeHorizontal = Animator.StringToHash("ChargeH");
-    private static readonly int Anim_ChargeVertical = Animator.StringToHash("ChargeV");
-    private static readonly int Anim_HCF = Animator.StringToHash("HCF");
-    private const byte HalfCircleEvent = 8;
-
-    private readonly EDirectionalInput[] Input_HalfCF =
-    {
-        EDirectionalInput.Back, EDirectionalInput.DownBack, EDirectionalInput.Down, EDirectionalInput.DownForward,
-        EDirectionalInput.Forward
-    };
-    private readonly EDirectionalInput[] Input_HalfCFAlt =
-    {
-        EDirectionalInput.Back, EDirectionalInput.DownBack, EDirectionalInput.Down, EDirectionalInput.Forward
-    };
-    private readonly EDirectionalInput[] Input_HalfCFAlt2 =
-    {
-        EDirectionalInput.Back, EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward
-    };
-
-    [SerializeField] private int RequiredChargeFrames = 60;
-    [SerializeField] private int ChargeInputBuffer = 8;
-
-    private ChargeInputStateHolder chargeStateHolder;
-    #region replicated values
-
-    private int r_HorizontalChargeLastHoldFrame
-    {
-        get => chargeStateHolder.HorizontalChargeLastHoldFrame;
-        set => chargeStateHolder.HorizontalChargeLastHoldFrame = value;
-    }
-
-    private int r_HorizontalChargeLastReleaseFrame
-    {
-        get => chargeStateHolder.HorizontalChargeLastReleaseFrame;
-        set => chargeStateHolder.HorizontalChargeLastReleaseFrame = value;
-    }
-
-    private int r_VerticalChargeLastHoldFrame
-    {
-        get => chargeStateHolder.VerticalChargeLastHoldFrame;
-        set => chargeStateHolder.VerticalChargeLastHoldFrame = value;
-    }
-
-    private int r_VerticalChargeLastReleaseFrame
-    {
-        get => chargeStateHolder.VerticalChargeLastReleaseFrame;
-        set => chargeStateHolder.VerticalChargeLastReleaseFrame = value;
-    }
-    #endregion
-    
-    #region monobehaviour methods
-
-    protected override void Awake()
-    {
-        base.Awake();
-        chargeStateHolder = characterInputStateHolder as ChargeInputStateHolder;
-    }
-
-    protected override CharacterInputStateHolder InitializeInputStateHolder()
-    {
-        return new ChargeInputStateHolder();
-    }
-
-    #endregion
-
-    public override void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
-    {
-        base.OnPressedInputEvent(DeltaButtonInput);
-        if ((DeltaButtonInput & EHBaseController.EButtonInput.DirectionButtons) ==
-            EHBaseController.EButtonInput.None) return;
-        int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
-        EDirectionalInput Direction = ButtonInputToDirectionalInput(DeltaButtonInput);
-        int DirectionId = (int) Direction;
-        if (DirectionId <= 2)
+        private class ChargeInputStateHolder : CharacterInputStateHolder
         {
-            r_VerticalChargeLastHoldFrame = r_VerticalChargeLastReleaseFrame < r_VerticalChargeLastHoldFrame ? r_VerticalChargeLastHoldFrame : CurrentFrame;
+            public int HorizontalChargeLastHoldFrame = 0;
+            public int HorizontalChargeLastReleaseFrame = 0;
+            public int VerticalChargeLastHoldFrame = 0;
+            public int VerticalChargeLastReleaseFrame = 0;
         }
-        else if (DirectionId >= 6)
+    
+        private static readonly int Anim_ChargeHorizontal = Animator.StringToHash("ChargeH");
+        private static readonly int Anim_ChargeVertical = Animator.StringToHash("ChargeV");
+        private static readonly int Anim_HCF = Animator.StringToHash("HCF");
+        private const byte HalfCircleEvent = 8;
+
+        private readonly EDirectionalInput[] Input_HalfCF =
         {
-            if (ValidateChargeInput(r_VerticalChargeLastHoldFrame, r_VerticalChargeLastReleaseFrame, CurrentFrame))
+            EDirectionalInput.Back, EDirectionalInput.DownBack, EDirectionalInput.Down, EDirectionalInput.DownForward,
+            EDirectionalInput.Forward
+        };
+        private readonly EDirectionalInput[] Input_HalfCFAlt =
+        {
+            EDirectionalInput.Back, EDirectionalInput.DownBack, EDirectionalInput.Down, EDirectionalInput.Forward
+        };
+        private readonly EDirectionalInput[] Input_HalfCFAlt2 =
+        {
+            EDirectionalInput.Back, EDirectionalInput.Down, EDirectionalInput.DownForward, EDirectionalInput.Forward
+        };
+
+        [SerializeField] private int RequiredChargeFrames = 60;
+        [SerializeField] private int ChargeInputBuffer = 8;
+
+        private ChargeInputStateHolder chargeStateHolder;
+        #region replicated values
+
+        private int r_HorizontalChargeLastHoldFrame
+        {
+            get => chargeStateHolder.HorizontalChargeLastHoldFrame;
+            set => chargeStateHolder.HorizontalChargeLastHoldFrame = value;
+        }
+
+        private int r_HorizontalChargeLastReleaseFrame
+        {
+            get => chargeStateHolder.HorizontalChargeLastReleaseFrame;
+            set => chargeStateHolder.HorizontalChargeLastReleaseFrame = value;
+        }
+
+        private int r_VerticalChargeLastHoldFrame
+        {
+            get => chargeStateHolder.VerticalChargeLastHoldFrame;
+            set => chargeStateHolder.VerticalChargeLastHoldFrame = value;
+        }
+
+        private int r_VerticalChargeLastReleaseFrame
+        {
+            get => chargeStateHolder.VerticalChargeLastReleaseFrame;
+            set => chargeStateHolder.VerticalChargeLastReleaseFrame = value;
+        }
+        #endregion
+    
+        #region monobehaviour methods
+
+        protected override void Awake()
+        {
+            base.Awake();
+            chargeStateHolder = characterInputStateHolder as ChargeInputStateHolder;
+        }
+
+        protected override CharacterInputStateHolder InitializeInputStateHolder()
+        {
+            return new ChargeInputStateHolder();
+        }
+
+        #endregion
+
+        public override void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
+        {
+            base.OnPressedInputEvent(DeltaButtonInput);
+            if ((DeltaButtonInput & EHBaseController.EButtonInput.DirectionButtons) ==
+                EHBaseController.EButtonInput.None) return;
+            int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
+            EDirectionalInput Direction = ButtonInputToDirectionalInput(DeltaButtonInput);
+            int DirectionId = (int) Direction;
+            if (DirectionId <= 2)
             {
-                CachedAnimator.SetTrigger(Anim_ChargeVertical, BufferedInputFrames);
+                r_VerticalChargeLastHoldFrame = r_VerticalChargeLastReleaseFrame < r_VerticalChargeLastHoldFrame ? r_VerticalChargeLastHoldFrame : CurrentFrame;
+            }
+            else if (DirectionId >= 6)
+            {
+                if (ValidateChargeInput(r_VerticalChargeLastHoldFrame, r_VerticalChargeLastReleaseFrame, CurrentFrame))
+                {
+                    CachedAnimator.SetTrigger(Anim_ChargeVertical, BufferedInputFrames);
+                }
+            }
+
+            if (DirectionId % 3 == 0)
+            {
+                r_HorizontalChargeLastHoldFrame = r_HorizontalChargeLastReleaseFrame < r_HorizontalChargeLastHoldFrame
+                    ? r_HorizontalChargeLastHoldFrame : CurrentFrame;
+
+            }
+            else if (DirectionId % 3 == 2)
+            {
+                if (ValidateChargeInput(r_HorizontalChargeLastHoldFrame, r_HorizontalChargeLastReleaseFrame, CurrentFrame))
+                {
+                    CachedAnimator.SetTrigger(Anim_ChargeHorizontal, BufferedInputFrames);
+                }
             }
         }
 
-        if (DirectionId % 3 == 0)
+        public override void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
         {
-            r_HorizontalChargeLastHoldFrame = r_HorizontalChargeLastReleaseFrame < r_HorizontalChargeLastHoldFrame
-                ? r_HorizontalChargeLastHoldFrame : CurrentFrame;
-
-        }
-        else if (DirectionId % 3 == 2)
-        {
-            if (ValidateChargeInput(r_HorizontalChargeLastHoldFrame, r_HorizontalChargeLastReleaseFrame, CurrentFrame))
+            base.OnReleaseInputEvent(DeltaButtonInput);
+            if ((DeltaButtonInput & EHBaseController.EButtonInput.DirectionButtons) ==
+                EHBaseController.EButtonInput.None) return;
+            int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
+            EDirectionalInput Direction = ButtonInputToDirectionalInput(DeltaButtonInput);
+            int DirectionId = (int) Direction;
+            if (DirectionId <= 2)
             {
-                CachedAnimator.SetTrigger(Anim_ChargeHorizontal, BufferedInputFrames);
+                r_VerticalChargeLastReleaseFrame = r_VerticalChargeLastHoldFrame < r_VerticalChargeLastReleaseFrame
+                    ? r_VerticalChargeLastReleaseFrame
+                    : CurrentFrame;
+            }
+
+            if (DirectionId % 3 == 0)
+            {
+                r_HorizontalChargeLastReleaseFrame = r_HorizontalChargeLastHoldFrame < r_HorizontalChargeLastReleaseFrame
+                    ? r_HorizontalChargeLastReleaseFrame : CurrentFrame;
             }
         }
-    }
 
-    public override void OnReleaseInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
-    {
-        base.OnReleaseInputEvent(DeltaButtonInput);
-        if ((DeltaButtonInput & EHBaseController.EButtonInput.DirectionButtons) ==
-            EHBaseController.EButtonInput.None) return;
-        int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
-        EDirectionalInput Direction = ButtonInputToDirectionalInput(DeltaButtonInput);
-        int DirectionId = (int) Direction;
-        if (DirectionId <= 2)
+        protected override void GenerateDirectionalInputTree()
         {
-            r_VerticalChargeLastReleaseFrame = r_VerticalChargeLastHoldFrame < r_VerticalChargeLastReleaseFrame
-                ? r_VerticalChargeLastReleaseFrame
-                : CurrentFrame;
+            base.GenerateDirectionalInputTree();
+            DirectionalInputTree.AddDirectionalCommand(HalfCircleEvent, Input_HalfCF);
+            DirectionalInputTree.AddDirectionalCommand(HalfCircleEvent, Input_HalfCFAlt);
+            DirectionalInputTree.AddDirectionalCommand(HalfCircleEvent, Input_HalfCFAlt2);
         }
 
-        if (DirectionId % 3 == 0)
+        protected override bool PerformDirectionalInputEvent(byte DirectionalInputEvent)
         {
-            r_HorizontalChargeLastReleaseFrame = r_HorizontalChargeLastHoldFrame < r_HorizontalChargeLastReleaseFrame
-                ? r_HorizontalChargeLastReleaseFrame : CurrentFrame;
+            if (base.PerformDirectionalInputEvent(DirectionalInputEvent))
+                return true;
+            if (DirectionalInputEvent == HalfCircleEvent)
+            {
+                CachedAnimator.SetTrigger(Anim_HCF, BufferedInputFrames);
+                return true;
+            }
+            return false;
         }
-    }
 
-    protected override void GenerateDirectionalInputTree()
-    {
-        base.GenerateDirectionalInputTree();
-        DirectionalInputTree.AddDirectionalCommand(HalfCircleEvent, Input_HalfCF);
-        DirectionalInputTree.AddDirectionalCommand(HalfCircleEvent, Input_HalfCFAlt);
-        DirectionalInputTree.AddDirectionalCommand(HalfCircleEvent, Input_HalfCFAlt2);
-    }
-
-    protected override bool PerformDirectionalInputEvent(byte DirectionalInputEvent)
-    {
-        if (base.PerformDirectionalInputEvent(DirectionalInputEvent))
-            return true;
-        if (DirectionalInputEvent == HalfCircleEvent)
+        private bool ValidateChargeInput(int LastHeldFrame, int LastReleasedFrame, int CurrentFrame)
         {
-            CachedAnimator.SetTrigger(Anim_HCF, BufferedInputFrames);
+            if (LastReleasedFrame - LastHeldFrame < RequiredChargeFrames) return false;
+            if (CurrentFrame - LastReleasedFrame > ChargeInputBuffer) return false;
             return true;
         }
-        return false;
-    }
-
-    private bool ValidateChargeInput(int LastHeldFrame, int LastReleasedFrame, int CurrentFrame)
-    {
-        if (LastReleasedFrame - LastHeldFrame < RequiredChargeFrames) return false;
-        if (CurrentFrame - LastReleasedFrame > ChargeInputBuffer) return false;
-        return true;
-    }
     
-    public override void ResetCharacterInput()
-    {
-        r_HorizontalChargeLastHoldFrame = 0;
-        r_HorizontalChargeLastReleaseFrame = 0;
-        r_VerticalChargeLastHoldFrame = 0;
-        r_VerticalChargeLastReleaseFrame = 0;
-    }
+        public override void ResetCharacterInput()
+        {
+            r_HorizontalChargeLastHoldFrame = 0;
+            r_HorizontalChargeLastReleaseFrame = 0;
+            r_VerticalChargeLastHoldFrame = 0;
+            r_VerticalChargeLastReleaseFrame = 0;
+        }
     
-    #region serialize functions
+        #region serialize functions
 
-    public override void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        base.LoadStateHolder(ReloadState);
-        chargeStateHolder = ReloadState as ChargeInputStateHolder;
+        public override void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            base.LoadStateHolder(ReloadState);
+            chargeStateHolder = ReloadState as ChargeInputStateHolder;
+        }
+        #endregion
     }
-    #endregion
 }

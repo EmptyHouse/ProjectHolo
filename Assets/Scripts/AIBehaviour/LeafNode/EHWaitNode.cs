@@ -1,4 +1,6 @@
-﻿namespace ProjectHolo.AIBehaviour.LeafNode
+﻿using EmptyHouseGames.ProjectHolo.Managers;
+
+namespace ProjectHolo.AIBehaviour.LeafNode
 {
     public class EHWaitNode : EHLeafNode
     {

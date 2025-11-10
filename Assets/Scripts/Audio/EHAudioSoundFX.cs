@@ -1,82 +1,83 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-[CreateAssetMenu(fileName = "AudioFX", menuName = "ScriptableObjects/AudioFX", order = 1)]
-public class EHAudioSoundFX : ScriptableObject
+namespace EmptyHouseGames.ProjectHolo.Audio
 {
-    public string AudioId => audioId;
-    [SerializeField]
-    private string audioId;
-    [SerializeField]
-    private List<EHAudioClipFrequency> AudioClipList;
-    [SerializeField, Range(0f, 1f)]
-    private float MinVolume = 1f;
-    [SerializeField, Range(0f, 1f)]
-    private float MaxVolume = 1f;
-    [SerializeField, Range(0f, 3f)] 
-    private float MinPitch = 1f;
-    [SerializeField, Range(0f, 3f)] 
-    private float MaxPitch = 1f;
-    [SerializeField]
-    private bool IsLooping;
-
-    private void OnValidate()
+    [CreateAssetMenu(fileName = "AudioFX", menuName = "ScriptableObjects/AudioFX", order = 1)]
+    public class EHAudioSoundFX : ScriptableObject
     {
-        if (MinVolume > MaxVolume) MinVolume = MaxVolume;
-        if (MaxVolume < MinVolume) MaxVolume = MinVolume;
-        if (MinPitch > MaxPitch) MinPitch = MaxPitch;
-        if (MaxPitch < MinPitch) MaxPitch = MinPitch;
-    }
+        public string AudioId => audioId;
+        [SerializeField]
+        private string audioId;
+        [SerializeField]
+        private List<EHAudioClipFrequency> AudioClipList;
+        [SerializeField, Range(0f, 1f)]
+        private float MinVolume = 1f;
+        [SerializeField, Range(0f, 1f)]
+        private float MaxVolume = 1f;
+        [SerializeField, Range(0f, 3f)] 
+        private float MinPitch = 1f;
+        [SerializeField, Range(0f, 3f)] 
+        private float MaxPitch = 1f;
+        [SerializeField]
+        private bool IsLooping;
 
-    public FAudioData GetAudioData()
-    {
-        return new FAudioData
+        private void OnValidate()
         {
-            Clip = GetRandomAudioClip(),
-            Volume = Random.Range(MinVolume, MaxVolume),
-            Pitch = Random.Range(MinPitch, MaxPitch),
-            IsLooping = IsLooping
-        };
-    }
-
-    private AudioClip GetRandomAudioClip()
-    {
-        if (AudioClipList.Count == 0) return null;
-        if (AudioClipList.Count == 1) return AudioClipList[0].Clip;
-        
-        int Total = 0;
-        foreach (EHAudioClipFrequency ClipFrequency in AudioClipList)
-        {
-            Total += ClipFrequency.Frequency;
+            if (MinVolume > MaxVolume) MinVolume = MaxVolume;
+            if (MaxVolume < MinVolume) MaxVolume = MinVolume;
+            if (MinPitch > MaxPitch) MinPitch = MaxPitch;
+            if (MaxPitch < MinPitch) MaxPitch = MinPitch;
         }
-        int RandomValue = Random.Range(0, Total);
-        foreach (EHAudioClipFrequency ClipFrequency in AudioClipList)
+
+        public FAudioData GetAudioData()
         {
-            RandomValue -= ClipFrequency.Frequency;
-            if (RandomValue <= 0)
+            return new FAudioData
             {
-                return ClipFrequency.Clip;
-            }
+                Clip = GetRandomAudioClip(),
+                Volume = Random.Range(MinVolume, MaxVolume),
+                Pitch = Random.Range(MinPitch, MaxPitch),
+                IsLooping = IsLooping
+            };
         }
 
-        return null;
+        private AudioClip GetRandomAudioClip()
+        {
+            if (AudioClipList.Count == 0) return null;
+            if (AudioClipList.Count == 1) return AudioClipList[0].Clip;
+            
+            int Total = 0;
+            foreach (EHAudioClipFrequency ClipFrequency in AudioClipList)
+            {
+                Total += ClipFrequency.Frequency;
+            }
+            int RandomValue = Random.Range(0, Total);
+            foreach (EHAudioClipFrequency ClipFrequency in AudioClipList)
+            {
+                RandomValue -= ClipFrequency.Frequency;
+                if (RandomValue <= 0)
+                {
+                    return ClipFrequency.Clip;
+                }
+            }
+
+            return null;
+        }
+
+        [System.Serializable]
+        private class EHAudioClipFrequency
+        {
+            public AudioClip Clip;
+            public ushort Frequency = 100;
+        }
     }
 
-    [System.Serializable]
-    private class EHAudioClipFrequency
+    public struct FAudioData
     {
         public AudioClip Clip;
-        public ushort Frequency = 100;
+        public float Volume;
+        public float Pitch;
+        public bool IsLooping;
     }
-}
-
-public struct FAudioData
-{
-    public AudioClip Clip;
-    public float Volume;
-    public float Pitch;
-    public bool IsLooping;
 }

@@ -1,8 +1,10 @@
-using System;
+using EmptyHouseGames.ProjectHolo.Controllers;
+using EmptyHouseGames.ProjectHolo.Training;
+using EmptyHouseGames.ProjectHolo.World;
 using UnityEngine;
 
 
-namespace EmptyHouseGames.Training
+namespace EmptyHouseGames.ProjectHolo.Managers
 {
     public enum ETrainingTimeScale
     {

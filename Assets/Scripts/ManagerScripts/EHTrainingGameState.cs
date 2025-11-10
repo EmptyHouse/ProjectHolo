@@ -1,10 +1,9 @@
 using System;
-using System.Linq;
-using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.InputSystem;
 
-namespace EmptyHouseGames.Training
+using EmptyHouseGames.ProjectHolo.Controllers;
+
+namespace EmptyHouseGames.ProjectHolo.Managers
 {
     public enum EOpponentBlock
     {

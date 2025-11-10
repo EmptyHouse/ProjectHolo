@@ -1,37 +1,44 @@
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.PlayerState;
+
 using TMPro;
 using UnityEngine;
 
-public class EHGameEventNotice : MonoBehaviour
+namespace EmptyHouseGames.ProjectHolo.UI.Game
 {
-    private readonly int Anim_EventNoticeShow = Animator.StringToHash("EventNoticeShow");
+    public class EHGameEventNotice : MonoBehaviour
+    {
+        private readonly int Anim_EventNoticeShow = Animator.StringToHash("EventNoticeShow");
     
-    private Animator Anim = new();
-    [SerializeField] private TMP_Text EventNoticeText;
+        private Animator Anim = new();
+        [SerializeField] private TMP_Text EventNoticeText;
 
-    private void Awake()
-    {
-        Anim = GetComponent<Animator>();
-    }
-
-    public void InitializeBindCharacter(EHPlayableCharacter Character)
-    {
-        Character.CharacterController.PlayerState.OnEventNotice += OnEventNoticeType;
-    }
-
-    public void OnEventNoticeType(EEventNoticeType EventNoticeType)
-    {
-        string TextToDisplay = "";
-        switch (EventNoticeType)
+        private void Awake()
         {
-            case EEventNoticeType.Counter:
-                TextToDisplay = "Counter";
-                break;
-            case EEventNoticeType.ThrowBreak:
-                TextToDisplay = "Break!";
-                break;
+            Anim = GetComponent<Animator>();
         }
 
-        EventNoticeText.text = TextToDisplay;
-        Anim.Play(Anim_EventNoticeShow);
+        public void InitializeBindCharacter(EHPlayableCharacter Character)
+        {
+            Character.CharacterController.PlayerState.OnEventNotice += OnEventNoticeType;
+        }
+
+        public void OnEventNoticeType(EEventNoticeType EventNoticeType)
+        {
+            string TextToDisplay = "";
+            switch (EventNoticeType)
+            {
+                case EEventNoticeType.Counter:
+                    TextToDisplay = "Counter";
+                    break;
+                case EEventNoticeType.ThrowBreak:
+                    TextToDisplay = "Break!";
+                    break;
+            }
+
+            EventNoticeText.text = TextToDisplay;
+            Anim.Play(Anim_EventNoticeShow);
+        }
     }
 }
+

@@ -1,59 +1,67 @@
 using System.Collections;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class EHUIControlRebindPopup : MonoBehaviour
+namespace EmptyHouseGames.ProjectHolo.UI.Shared
 {
-    private EHUIControllerBindingScreen AssociatedBindingScreen;
-    [SerializeField]
-    private EHLocalizedTextComponent RebindInputText;
-    private InputDevice CachedDevice;
-    private InputAction ActionToBind;
-    private InputControl LastControlPressed;
-    private InputActionRebindingExtensions.RebindingOperation rebind;
-
-    private void Awake()
+    public class EHUIControlRebindPopup : MonoBehaviour
     {
-        AssociatedBindingScreen = GetComponentInParent<EHUIControllerBindingScreen>();
-    }
+        private EHUIControllerBindingScreen AssociatedBindingScreen;
+        [SerializeField]
+        private EHLocalizedTextComponent RebindInputText;
+        private InputDevice CachedDevice;
+        private InputAction ActionToBind;
+        private InputControl LastControlPressed;
+        private InputActionRebindingExtensions.RebindingOperation rebind;
 
-    private void OnDestroy()
-    {
-        if (rebind != null)
-            rebind.Dispose();
-    }
-
-    public void OpenUIRebindPopup(int PlayerIndex, EHUIControllerBind Asset, int BindingIndex)
-    {
-        ActionToBind = Asset.GetInputAction();
-        CachedDevice = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerIndex);
-        RebindInputText.SetText(Asset.GetButtonText());
-        int SelectedBinding = Asset.GetBindingIndex();
-        StartCoroutine(BlockForOneFrame(SelectedBinding > 0 ? SelectedBinding : BindingIndex));
-    }
-
-    private void CloseUIRebindPopup()
-    {
-        AssociatedBindingScreen.CloseRebindPopup();
-    }
-
-    private void DoRebind(InputAction Action, int BindingIndex)
-    {
-        if (Action == null || BindingIndex < 0) return;
-        if (rebind != null) rebind.Dispose();
-        rebind = Action.PerformInteractiveRebinding(BindingIndex);
-        rebind.OnComplete(operation =>
+        private void Awake()
         {
-            if (operation.selectedControl.device == CachedDevice)
+            AssociatedBindingScreen = GetComponentInParent<EHUIControllerBindingScreen>();
+        }
+
+        private void OnDestroy()
+        {
+            if (rebind != null)
+                rebind.Dispose();
+        }
+
+        public void OpenUIRebindPopup(int PlayerIndex, EHUIControllerBind Asset, int BindingIndex)
+        {
+            ActionToBind = Asset.GetInputAction();
+            CachedDevice = EHGameInstance.Instance.GetPlayerInputDeviceByIndex(PlayerIndex);
+            RebindInputText.SetText(Asset.GetButtonText());
+            int SelectedBinding = Asset.GetBindingIndex();
+            StartCoroutine(BlockForOneFrame(SelectedBinding > 0 ? SelectedBinding : BindingIndex));
+        }
+
+        private void CloseUIRebindPopup()
+        {
+            AssociatedBindingScreen.CloseRebindPopup();
+        }
+
+        private void DoRebind(InputAction Action, int BindingIndex)
+        {
+            if (Action == null || BindingIndex < 0) return;
+            if (rebind != null) rebind.Dispose();
+            rebind = Action.PerformInteractiveRebinding(BindingIndex);
+            rebind.OnComplete(operation =>
             {
-                InputControl NewControl = operation.selectedControl;
-                if (NewControl != LastControlPressed)
+                if (operation.selectedControl.device == CachedDevice)
                 {
-                    LastControlPressed = NewControl;
-                    if (CachedDevice is Keyboard || Action.bindings[0].effectivePath.Contains("<Gamepad>"))
+                    InputControl NewControl = operation.selectedControl;
+                    if (NewControl != LastControlPressed)
                     {
-                        operation.Dispose();
-                        CloseUIRebindPopup();
+                        LastControlPressed = NewControl;
+                        if (CachedDevice is Keyboard || Action.bindings[0].effectivePath.Contains("<Gamepad>"))
+                        {
+                            operation.Dispose();
+                            CloseUIRebindPopup();
+                        }
+                        else
+                        {
+                            DoRebind(Action, BindingIndex);
+                        }
                     }
                     else
                     {
@@ -64,37 +72,33 @@ public class EHUIControlRebindPopup : MonoBehaviour
                 {
                     DoRebind(Action, BindingIndex);
                 }
-            }
-            else
-            {
-                DoRebind(Action, BindingIndex);
-            }
-            if (!Application.isPlaying)
-            {
-                operation.Dispose();
-            }
-        });
+                if (!Application.isPlaying)
+                {
+                    operation.Dispose();
+                }
+            });
 
-        rebind.OnCancel(Operation =>
+            rebind.OnCancel(Operation =>
+            {
+                Operation.Dispose();
+                CloseUIRebindPopup();
+            });
+
+            rebind = rebind.WithCancelingThrough("<Gamepad>/start")
+                .WithCancelingThrough("<Keyboard>/escape")
+                .WithControlsExcluding("<Keyboard>/enter")
+                .WithControlsExcluding("<Gamepad>/leftStick")
+                .WithControlsExcluding("<Gamepad>/rightStick")
+                .WithControlsExcluding("<Gamepad>/dpad")
+                .WithControlsExcluding("<Gamepad>/select");
+            rebind.Start();
+        }
+
+        private IEnumerator BlockForOneFrame(int BindingIndex)
         {
-            Operation.Dispose();
-            CloseUIRebindPopup();
-        });
-
-        rebind = rebind.WithCancelingThrough("<Gamepad>/start")
-            .WithCancelingThrough("<Keyboard>/escape")
-            .WithControlsExcluding("<Keyboard>/enter")
-            .WithControlsExcluding("<Gamepad>/leftStick")
-            .WithControlsExcluding("<Gamepad>/rightStick")
-            .WithControlsExcluding("<Gamepad>/dpad")
-            .WithControlsExcluding("<Gamepad>/select");
-        rebind.Start();
-    }
-
-    private IEnumerator BlockForOneFrame(int BindingIndex)
-    {
-        yield return null;
-        yield return null;
-        DoRebind(ActionToBind, BindingIndex);
+            yield return null;
+            yield return null;
+            DoRebind(ActionToBind, BindingIndex);
+        }
     }
 }

@@ -1,7 +1,8 @@
 using System;
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
-using EmptyHouseGames.Training;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Training;
 using UnityEngine.Serialization;
 
 namespace EmptyHouseGames.ProjectHolo.Physics

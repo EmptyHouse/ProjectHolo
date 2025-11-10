@@ -1,4 +1,7 @@
 using System;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.UI.Shared;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

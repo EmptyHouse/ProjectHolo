@@ -1,286 +1,294 @@
-using UnityEngine;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Controllers;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Managers;
 using EmptyHouseGames.ProjectHolo.Physics;
-using EmptyHouseGames.Training;
-using Unity.VisualScripting;
+using EmptyHouseGames.ProjectHolo.PlayerState;
+using EmptyHouseGames.ProjectHolo.Training;
+using EmptyHouseGames.ProjectHolo.World;
+
+using UnityEngine;
 using UnityEngine.Events;
 
-public struct FCharacterStatData
+namespace EmptyHouseGames.ProjectHolo.Characters
 {
-    public int Value;
-}
-
-public enum ECharacterType : byte
-{
-    Gura = 0,
-    Ina = 1,
-    Kiara = 2,
-}
-
-public class EHPlayableCharacter : EHActor, ITickable
-{
-    protected class PlayableCharacterStateHolder : ActorStateHolder
+    public struct FCharacterStatData
     {
-        public FCharacterStatData[] CharacterStats;
-        public bool IsAttacking;
-    }
-    
-    private static readonly int Anim_CharacterWin = Animator.StringToHash("Win");
-    private static readonly int Anim_MeterCount = Animator.StringToHash("EXBars");
-
-    public UnityAction OnCharacterResetEvent; // Only used for training. Does not need to be serialized
-    
-    public enum ECharacterStats : byte
-    {
-        Health,
-        MaxHealth,
-        Stamina,
-        Size,
+        public int Value;
     }
 
-    
-
-    private PlayableCharacterStateHolder playableCharacterStateHolder;
-    [SerializeField] 
-    private EHEffect EXEffect;
-    [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
-    [SerializeField]
-    private string CharacterId;
-    [SerializeField] private ECharacterType CharacterType;
-    
-    public EHBaseController CharacterController { get; private set; }
-    public EHBoxCollider2D BoxCollider2D { get; private set; }
-    public EHCharacterAttackComponent AttackComponent { get; private set; }
-    public EHCharacterDamageableComponent CharacterDamageComponent { get; private set; }
-    public EHPlayableCharacter CachedOpponent { get; private set; }
-    public EHMovementComponent MovementComponent { get; private set; }
-    public EHCharacterPalette CharacterPalette { get; private set; }
-    public EHCharacterInputComponent CharacterInputComponent { get; private set; }
-    public EHProjectileLaunchComponent ProjectileLaunchComponent { get; private set; }
-    public FCharacterStatData[] r_CharacterStats
+    public enum ECharacterType : byte
     {
-        get => playableCharacterStateHolder.CharacterStats;
-        set => playableCharacterStateHolder.CharacterStats = value;
-    }
-    public bool IsAttacking 
-    { 
-        get => playableCharacterStateHolder.IsAttacking;
-        set => playableCharacterStateHolder.IsAttacking = value;
+        Gura = 0,
+        Ina = 1,
+        Kiara = 2,
     }
 
-    #region override methods
-    protected override void Awake()
+    public class EHPlayableCharacter : EHActor, ITickable
     {
-        base.Awake();
-        BoxCollider2D = GetComponent<EHBoxCollider2D>();
-        AttackComponent = GetComponent<EHCharacterAttackComponent>();
-        if (DamageComponent)
+        protected class PlayableCharacterStateHolder : ActorStateHolder
         {
-            CharacterDamageComponent = (EHCharacterDamageableComponent)DamageComponent;
+            public FCharacterStatData[] CharacterStats;
+            public bool IsAttacking;
         }
-        EHCharacterData characterDataEntry = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
-        MovementComponent = GetComponent<EHMovementComponent>();
-        CharacterPalette = GetComponent<EHCharacterPalette>();
-        CharacterInputComponent = GetComponent<EHCharacterInputComponent>();
-        playableCharacterStateHolder = (PlayableCharacterStateHolder)actorStateHolder;
-        ProjectileLaunchComponent = GetComponent<EHProjectileLaunchComponent>();
-        if (characterDataEntry != null)
-        {
-            AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);
-        }
-        CharacterDamageComponent.r_OnDeadEvent += OnCharacterDeadEvent;
-        InitializeTrainingHitstunMeter();
-    }
-    
-    protected virtual void Start()
-    {
-        EHBaseController OpponentController = EHGameInstance.Instance.GameState.GetOpponentController(CharacterController);
-        if (OpponentController == null)
-        {
-            Debug.LogError("Opponent Controller was not valid");
-            return;
-        }
-        CachedOpponent = OpponentController.PossessedCharacter;
         
-        // Setup the character's shadow
-        EHCharacterShadow CharacterShadow = GetComponentInChildren<EHCharacterShadow>();
-        if (CharacterShadow)
+        private static readonly int Anim_CharacterWin = Animator.StringToHash("Win");
+        private static readonly int Anim_MeterCount = Animator.StringToHash("EXBars");
+
+        public UnityAction OnCharacterResetEvent; // Only used for training. Does not need to be serialized
+        
+        public enum ECharacterStats : byte
         {
-            CharacterShadow.AssociatedCharacter = this;
-            CharacterShadow.transform.SetParent(null);
+            Health,
+            MaxHealth,
+            Stamina,
+            Size,
         }
-        else
+
+        
+
+        private PlayableCharacterStateHolder playableCharacterStateHolder;
+        [SerializeField] 
+        private EHEffect EXEffect;
+        [Tooltip("The character id associated with our character. Can be used to gather information from various tables")]
+        [SerializeField]
+        private string CharacterId;
+        [SerializeField] private ECharacterType CharacterType;
+        
+        public EHBaseController CharacterController { get; private set; }
+        public EHBoxCollider2D BoxCollider2D { get; private set; }
+        public EHCharacterAttackComponent AttackComponent { get; private set; }
+        public EHCharacterDamageableComponent CharacterDamageComponent { get; private set; }
+        public EHPlayableCharacter CachedOpponent { get; private set; }
+        public EHMovementComponent MovementComponent { get; private set; }
+        public EHCharacterPalette CharacterPalette { get; private set; }
+        public EHCharacterInputComponent CharacterInputComponent { get; private set; }
+        public EHProjectileLaunchComponent ProjectileLaunchComponent { get; private set; }
+        public FCharacterStatData[] r_CharacterStats
         {
-            Debug.LogWarning("No Character Shadow was set up for " + name);
+            get => playableCharacterStateHolder.CharacterStats;
+            set => playableCharacterStateHolder.CharacterStats = value;
         }
-    }
+        public bool IsAttacking 
+        { 
+            get => playableCharacterStateHolder.IsAttacking;
+            set => playableCharacterStateHolder.IsAttacking = value;
+        }
 
-    public virtual void Tick()
-    {
-        CheckOpponentDirection();
-    }
-
-    protected override SceneComponentState InitializeActorStateHolder()
-    {
-        return new PlayableCharacterStateHolder();
-    }
-
-    #endregion override methods
-    /**
-     * Allows the appropriate controller to possess our character
-     */
-    public void PossessCharacter(EHBaseController CharacterController)
-    {
-        this.CharacterController = CharacterController;
-        CharacterController.PossessedCharacter = this;
-        CharacterController.OnCharacterWasPossessed();
-        CharacterController.PlayerState.OnMeterUpdated += OnMeterUpdated;
-    }
-    
-    /**
-     * Return our character Id
-     */
-    public string GetCharacterId()
-    {
-        return CharacterId;
-    }
-
-    /**
-     * Checks whether or not our character should change directions based on the orientation of our opponent.
-     * NOTE: since this only relates to the two characters on the screen, this seemed like the appropriate place to put this
-     */
-    public void CheckOpponentDirection(bool ForceChangeDirection = false)
-    {
-        // Might need an event to tell the animator to turn around if in a valid state
-        float Offset = CachedOpponent.r_Position.X - r_Position.X;
-        if (MovementComponent.r_IsFacingLeft)
+        #region override methods
+        protected override void Awake()
         {
-            if (Offset > 0)
+            base.Awake();
+            BoxCollider2D = GetComponent<EHBoxCollider2D>();
+            AttackComponent = GetComponent<EHCharacterAttackComponent>();
+            if (DamageComponent)
             {
-                MovementComponent.SetIsFacingLeft(false, ForceChangeDirection);
+                CharacterDamageComponent = (EHCharacterDamageableComponent)DamageComponent;
             }
-        }
-        else
-        {
-            if (Offset < 0)
+            EHCharacterData characterDataEntry = EHGameInstance.Instance.DataTableManager.GetCharacterDataById(CharacterId);
+            MovementComponent = GetComponent<EHMovementComponent>();
+            CharacterPalette = GetComponent<EHCharacterPalette>();
+            CharacterInputComponent = GetComponent<EHCharacterInputComponent>();
+            playableCharacterStateHolder = (PlayableCharacterStateHolder)actorStateHolder;
+            ProjectileLaunchComponent = GetComponent<EHProjectileLaunchComponent>();
+            if (characterDataEntry != null)
             {
-                MovementComponent.SetIsFacingLeft(true, ForceChangeDirection);
+                AttackComponent.SetCharacterAttackTable(characterDataEntry.CharacterAttackTable);
             }
+            CharacterDamageComponent.r_OnDeadEvent += OnCharacterDeadEvent;
+            InitializeTrainingHitstunMeter();
         }
-    }
-
-    public int GetCharacterStatInt(byte CharacterStat)
-    {
-        if (CharacterStat < 0 || CharacterStat >= r_CharacterStats.Length)
+        
+        protected virtual void Start()
         {
-            Debug.LogWarning("Invalid stat was passed in");
-            return 0;
-        }
-
-        return r_CharacterStats[CharacterStat].Value;
-    }
-
-    public void SetCharacterStatInt(byte CharacterStat, int Value)
-    {
-        if (CharacterStat < 0 || CharacterStat >= r_CharacterStats.Length)
-        {
-            Debug.LogWarning("Invalid Stat was passed in");
-            return;
-        }
-
-        r_CharacterStats[CharacterStat].Value = Value;
-    }
-    
-    public void SetLocationIgnoreSweep(FVector2 Location)
-    {
-        r_Position = Location;
-        BoxCollider2D?.UpdateColliderSize();
-    }
-
-    public int GetHealth() => CharacterDamageComponent.r_Health;
-    public int GetMaxHealth() => r_CharacterStats[(int) ECharacterStats.MaxHealth].Value;
-    public void SetMaxHealth(int Value) => SetCharacterStatInt((byte) ECharacterStats.MaxHealth, Value);
-    public int GetStamina() => r_CharacterStats[(int) ECharacterStats.Stamina].Value;
-    public void SetStamina(int Value) => SetCharacterStatInt((byte) ECharacterStats.Stamina, Value);
-    public ECharacterType GetCharacterType() => CharacterType;
-
-    public void ResetPlayerCharacter()
-    {
-        ActorStateMachine.ResetToDefault();
-        SpriteComponent.material.SetColor("_Color", new Color(1, 1, 1, 1));
-        ActorPhysics.r_Velocity = Vector2.zero;
-        CharacterDamageComponent.ResetDamageComponent();
-        EffectManagerComponent.RemoveAllEffects();
-        CharacterController.PlayerState.ResetComboCount(); 
-        // Updating meter every round to be sure
-        CharacterController.PlayerState.IncrementMeter(0, EMeterType.NoAdjustment);
-        CharacterInputComponent.ResetCharacterInput();
-        OnCharacterResetEvent?.Invoke();
-    }
-
-    public void OnCharacterBurst()
-    {
-        MovementComponent.OnAirStopMovement();
-        EffectManagerComponent.RemoveEffectByType(EEffectType.Knockback);
-        CharacterController.PlayerState.ResetBurst();
-    }
-
-    public bool CanCharacterBurst()
-    {
-        return CharacterController.PlayerState.IsBurstAvailable();
-    }
-
-    public void OnHardLanding()
-    {
-        EHLocalGameMode LocalGameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
-        LocalGameMode.MainGameCamera.StartCameraShake();
-    }
-
-    private void OnCharacterDeadEvent(EHAttackComponent Instigator)
-    {
-        SpriteComponent.material.SetColor("_Color", new Color(.4f, .4f, .4f, 1));
-    }
-
-    private void OnMeterUpdated(float CurrentMeter)
-    {
-        ActorStateMachine.SetInteger(Anim_MeterCount, EHPlayerState.MeterToBars(CurrentMeter));
-    }
-
-    public void OnBeginEXMove(int BarsToUse)
-    {
-        EHEffect Effect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(EXEffect);
-        CharacterController.PlayerState.AttemptUseMeter(BarsToUse);
-        EffectManagerComponent.ApplyEffect(Effect);
-    }
-
-    public FVector2 GetActorCenterPoint()
-    {
-        return BoxCollider2D.GetCenterPosition();
-    }
-
-    public virtual void OnCharacterWin()
-    {
-        ActorStateMachine.SetTrigger(Anim_CharacterWin);
-    }
-
-    public void InitializeTrainingHitstunMeter()
-    {
-        if (EHGameInstance.Instance.GameMode is EHTrainingGameMode)
-        {
-            EHTrainingGameMode TrainingGameMode = (EHTrainingGameMode) EHGameInstance.Instance.GameMode;
-            EHTrainingHitstunMeter Meter = TrainingGameMode.GetTrainingHitstunMeter();
-            EHTrainingHitstunMeter NewMeter = Instantiate(Meter);
+            EHBaseController OpponentController = EHGameInstance.Instance.GameState.GetOpponentController(CharacterController);
+            if (OpponentController == null)
+            {
+                Debug.LogError("Opponent Controller was not valid");
+                return;
+            }
+            CachedOpponent = OpponentController.PossessedCharacter;
             
-            NewMeter.transform.SetParent(transform);
-            NewMeter.transform.localPosition = Vector3.zero;
-            NewMeter.InitializeHistunMeter(this);
+            // Setup the character's shadow
+            EHCharacterShadow CharacterShadow = GetComponentInChildren<EHCharacterShadow>();
+            if (CharacterShadow)
+            {
+                CharacterShadow.AssociatedCharacter = this;
+                CharacterShadow.transform.SetParent(null);
+            }
+            else
+            {
+                Debug.LogWarning("No Character Shadow was set up for " + name);
+            }
+        }
+
+        public virtual void Tick()
+        {
+            CheckOpponentDirection();
+        }
+
+        protected override SceneComponentState InitializeActorStateHolder()
+        {
+            return new PlayableCharacterStateHolder();
+        }
+
+        #endregion override methods
+        /**
+         * Allows the appropriate controller to possess our character
+         */
+        public void PossessCharacter(EHBaseController CharacterController)
+        {
+            this.CharacterController = CharacterController;
+            CharacterController.PossessedCharacter = this;
+            CharacterController.OnCharacterWasPossessed();
+            CharacterController.PlayerState.OnMeterUpdated += OnMeterUpdated;
+        }
+        
+        /**
+         * Return our character Id
+         */
+        public string GetCharacterId()
+        {
+            return CharacterId;
+        }
+
+        /**
+         * Checks whether or not our character should change directions based on the orientation of our opponent.
+         * NOTE: since this only relates to the two characters on the screen, this seemed like the appropriate place to put this
+         */
+        public void CheckOpponentDirection(bool ForceChangeDirection = false)
+        {
+            // Might need an event to tell the animator to turn around if in a valid state
+            float Offset = CachedOpponent.r_Position.X - r_Position.X;
+            if (MovementComponent.r_IsFacingLeft)
+            {
+                if (Offset > 0)
+                {
+                    MovementComponent.SetIsFacingLeft(false, ForceChangeDirection);
+                }
+            }
+            else
+            {
+                if (Offset < 0)
+                {
+                    MovementComponent.SetIsFacingLeft(true, ForceChangeDirection);
+                }
+            }
+        }
+
+        public int GetCharacterStatInt(byte CharacterStat)
+        {
+            if (CharacterStat < 0 || CharacterStat >= r_CharacterStats.Length)
+            {
+                Debug.LogWarning("Invalid stat was passed in");
+                return 0;
+            }
+
+            return r_CharacterStats[CharacterStat].Value;
+        }
+
+        public void SetCharacterStatInt(byte CharacterStat, int Value)
+        {
+            if (CharacterStat < 0 || CharacterStat >= r_CharacterStats.Length)
+            {
+                Debug.LogWarning("Invalid Stat was passed in");
+                return;
+            }
+
+            r_CharacterStats[CharacterStat].Value = Value;
+        }
+        
+        public void SetLocationIgnoreSweep(FVector2 Location)
+        {
+            r_Position = Location;
+            BoxCollider2D?.UpdateColliderSize();
+        }
+
+        public int GetHealth() => CharacterDamageComponent.r_Health;
+        public int GetMaxHealth() => r_CharacterStats[(int) ECharacterStats.MaxHealth].Value;
+        public void SetMaxHealth(int Value) => SetCharacterStatInt((byte) ECharacterStats.MaxHealth, Value);
+        public int GetStamina() => r_CharacterStats[(int) ECharacterStats.Stamina].Value;
+        public void SetStamina(int Value) => SetCharacterStatInt((byte) ECharacterStats.Stamina, Value);
+        public ECharacterType GetCharacterType() => CharacterType;
+
+        public void ResetPlayerCharacter()
+        {
+            ActorStateMachine.ResetToDefault();
+            SpriteComponent.material.SetColor("_Color", new Color(1, 1, 1, 1));
+            ActorPhysics.r_Velocity = Vector2.zero;
+            CharacterDamageComponent.ResetDamageComponent();
+            EffectManagerComponent.RemoveAllEffects();
+            CharacterController.PlayerState.ResetComboCount(); 
+            // Updating meter every round to be sure
+            CharacterController.PlayerState.IncrementMeter(0, EMeterType.NoAdjustment);
+            CharacterInputComponent.ResetCharacterInput();
+            OnCharacterResetEvent?.Invoke();
+        }
+
+        public void OnCharacterBurst()
+        {
+            MovementComponent.OnAirStopMovement();
+            EffectManagerComponent.RemoveEffectByType(EEffectType.Knockback);
+            CharacterController.PlayerState.ResetBurst();
+        }
+
+        public bool CanCharacterBurst()
+        {
+            return CharacterController.PlayerState.IsBurstAvailable();
+        }
+
+        public void OnHardLanding()
+        {
+            EHLocalGameMode LocalGameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
+            LocalGameMode.MainGameCamera.StartCameraShake();
+        }
+
+        private void OnCharacterDeadEvent(EHAttackComponent Instigator)
+        {
+            SpriteComponent.material.SetColor("_Color", new Color(.4f, .4f, .4f, 1));
+        }
+
+        private void OnMeterUpdated(float CurrentMeter)
+        {
+            ActorStateMachine.SetInteger(Anim_MeterCount, EHPlayerState.MeterToBars(CurrentMeter));
+        }
+
+        public void OnBeginEXMove(int BarsToUse)
+        {
+            EHEffect Effect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(EXEffect);
+            CharacterController.PlayerState.AttemptUseMeter(BarsToUse);
+            EffectManagerComponent.ApplyEffect(Effect);
+        }
+
+        public FVector2 GetActorCenterPoint()
+        {
+            return BoxCollider2D.GetCenterPosition();
+        }
+
+        public virtual void OnCharacterWin()
+        {
+            ActorStateMachine.SetTrigger(Anim_CharacterWin);
+        }
+
+        public void InitializeTrainingHitstunMeter()
+        {
+            if (EHGameInstance.Instance.GameMode is EHTrainingGameMode)
+            {
+                EHTrainingGameMode TrainingGameMode = (EHTrainingGameMode) EHGameInstance.Instance.GameMode;
+                EHTrainingHitstunMeter Meter = TrainingGameMode.GetTrainingHitstunMeter();
+                EHTrainingHitstunMeter NewMeter = Instantiate(Meter, transform);
+
+                NewMeter.transform.localPosition = Vector3.zero;
+                NewMeter.InitializeHistunMeter(this);
+            }
+        }
+
+        public override void LoadStateHolder(EHStateHolder ReloadedState)
+        {
+            base.LoadStateHolder(ReloadedState);
+            playableCharacterStateHolder = ReloadedState as PlayableCharacterStateHolder;
         }
     }
 
-    public override void LoadStateHolder(EHStateHolder ReloadedState)
-    {
-        base.LoadStateHolder(ReloadedState);
-        playableCharacterStateHolder = ReloadedState as PlayableCharacterStateHolder;
-    }
 }

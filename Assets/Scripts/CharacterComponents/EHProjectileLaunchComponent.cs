@@ -1,40 +1,42 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Projectiles;
 
-public class EHProjectileLaunchComponent : EHActorComponent
+namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    [Tooltip("Transforms that will drive the launch position and angle of our projectiles")]
-    public Transform[] LaunchPointTransforms;
-    [Tooltip("All valid projectiles that the character launch"), SerializeField]
-    private EHBaseProjectile[] ValidProjectilePrefabs = new EHBaseProjectile[1];
-
-    public void OnLaunchProjectile(int ProjectileIndex = 0)
+    public class EHProjectileLaunchComponent : EHActorComponent
     {
-        if (ProjectileIndex < 0 || ProjectileIndex >= ValidProjectilePrefabs.Length)
+        [Tooltip("Transforms that will drive the launch position and angle of our projectiles")]
+        public Transform[] LaunchPointTransforms;
+        [Tooltip("All valid projectiles that the character launch"), SerializeField]
+        private EHBaseProjectile[] ValidProjectilePrefabs = new EHBaseProjectile[1];
+
+        public void OnLaunchProjectile(int ProjectileIndex = 0)
         {
-            Debug.LogWarning("Invalid Projectile Index");
-            return;
-        }
-        foreach (Transform LaunchPoint in LaunchPointTransforms)
-        {
-            if (LaunchPoint.gameObject.activeSelf)
+            if (ProjectileIndex < 0 || ProjectileIndex >= ValidProjectilePrefabs.Length)
             {
-                FVector2 SpawnPosition = new FVector2()
+                Debug.LogWarning("Invalid Projectile Index");
+                return;
+            }
+            foreach (Transform LaunchPoint in LaunchPointTransforms)
+            {
+                if (LaunchPoint.gameObject.activeSelf)
                 {
-                    X = LaunchPoint.position.x,
-                    Y = LaunchPoint.position.y,
-                };
-                FVector2 LaunchDirection = new FVector2()
-                {
-                    X = Mathf.Sign(transform.localScale.x) * LaunchPoint.right.x,
-                    Y = Mathf.Sign(transform.localScale.x) * LaunchPoint.right.y,
-                };
+                    FVector2 SpawnPosition = new FVector2()
+                    {
+                        X = LaunchPoint.position.x,
+                        Y = LaunchPoint.position.y,
+                    };
+                    FVector2 LaunchDirection = new FVector2()
+                    {
+                        X = Mathf.Sign(transform.localScale.x) * LaunchPoint.right.x,
+                        Y = Mathf.Sign(transform.localScale.x) * LaunchPoint.right.y,
+                    };
                 
-                EHBaseProjectile projectile = AssociatedActor.SpawnActor(ValidProjectilePrefabs[ProjectileIndex], SpawnPosition);
-                projectile.OnLaunchProjectile(LaunchDirection);
+                    EHBaseProjectile projectile = AssociatedActor.SpawnActor(ValidProjectilePrefabs[ProjectileIndex], SpawnPosition);
+                    projectile.OnLaunchProjectile(LaunchDirection);
+                }
             }
         }
     }
 }
+

@@ -1,7 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(AudioSource))]
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+
+namespace EmptyHouseGames.ProjectHolo.Audio
+{
+    [RequireComponent(typeof(AudioSource))]
 /// <summary>
 /// Use this audio component for in gameplay soundfx. This will manage sounds for rollback as well
 /// </summary>
@@ -112,3 +116,5 @@ public class EHAudioActorComponent : EHActorComponent
         this.IsRollingBack = IsRollingBack;
     }
 }
+}
+

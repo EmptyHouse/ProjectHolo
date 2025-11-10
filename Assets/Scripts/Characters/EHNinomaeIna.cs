@@ -1,183 +1,189 @@
-using System.Collections;
-using System.Collections.Generic;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.PlayerState;
+using EmptyHouseGames.ProjectHolo.Projectiles;
+
 using UnityEngine;
 
-public class EHNinomaeIna : EHPlayableCharacter
+namespace EmptyHouseGames.ProjectHolo.Characters
 {
-    private class InaStateHolder : PlayableCharacterStateHolder
+    public class EHNinomaeIna : EHPlayableCharacter
     {
-        public EHInaPortal[] Portals;
-        public EHTako[] Takos;
-        public int CurrentTakoIndex;
-        public int CurrentPortalIndex;
-    }
-    
-    [SerializeField] private int MaxPortals = 2;
-    [SerializeField] private int MaxTakos = 2;
-    [SerializeField] private EHInaTentacleEffect LightTentacleEffect;
-    [SerializeField] private EHInaTentacleEffect MedTentacleEffect;
-    [SerializeField] private EHInaTentacleEffect EXTentacleEffect;
-    [SerializeField] private EHEffect SuperAttackEffect;
-    private InaStateHolder inaStateHolder;
-
-    private EHInaPortal[] r_Portals;
-
-    private EHTako[] r_Takos;
-
-    private int r_CurrentTakoIndex
-    {
-        get => inaStateHolder.CurrentTakoIndex;
-        set => inaStateHolder.CurrentTakoIndex = value;
-    }
-
-    private int r_CurrentPortalIndex
-    {
-        get => inaStateHolder.CurrentPortalIndex;
-        set => inaStateHolder.CurrentPortalIndex = value;
-    }
-
-    protected override void Awake()
-    {
-        base.Awake();
-        inaStateHolder = actorStateHolder as InaStateHolder;
+        private class InaStateHolder : PlayableCharacterStateHolder
+        {
+            public EHInaPortal[] Portals;
+            public EHTako[] Takos;
+            public int CurrentTakoIndex;
+            public int CurrentPortalIndex;
+        }
         
-        r_Portals = new EHInaPortal[MaxPortals];
-        r_Takos = new EHTako[MaxTakos];
-    }
+        [SerializeField] private int MaxPortals = 2;
+        [SerializeField] private int MaxTakos = 2;
+        [SerializeField] private EHInaTentacleEffect LightTentacleEffect;
+        [SerializeField] private EHInaTentacleEffect MedTentacleEffect;
+        [SerializeField] private EHInaTentacleEffect EXTentacleEffect;
+        [SerializeField] private EHEffect SuperAttackEffect;
+        private InaStateHolder inaStateHolder;
 
-    protected override SceneComponentState InitializeActorStateHolder()
-    {
-        return new InaStateHolder();
-    }
+        private EHInaPortal[] r_Portals;
 
-    public void OnInaStartSpecialAttack()
-    {
-        EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
-        ActorPhysics.r_Velocity = FVector2.Zero;
-    }
-    
+        private EHTako[] r_Takos;
 
-    public void AddTako(EHTako Tako)
-    {
-        if (r_Takos[r_CurrentTakoIndex] != null)
+        private int r_CurrentTakoIndex
         {
-            RemoveTako(r_Takos[r_CurrentTakoIndex]);
+            get => inaStateHolder.CurrentTakoIndex;
+            set => inaStateHolder.CurrentTakoIndex = value;
         }
 
-        r_Takos[r_CurrentTakoIndex++] = Tako;
-        r_CurrentTakoIndex %= r_Takos.Length;
-    }
-
-    public void RemoveTako(EHTako Tako)
-    {
-        if (!Tako) return;
-        for (int i = 0; i < r_Takos.Length; ++i)
+        private int r_CurrentPortalIndex
         {
-            if (r_Takos[i] == Tako)
+            get => inaStateHolder.CurrentPortalIndex;
+            set => inaStateHolder.CurrentPortalIndex = value;
+        }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            inaStateHolder = actorStateHolder as InaStateHolder;
+            
+            r_Portals = new EHInaPortal[MaxPortals];
+            r_Takos = new EHTako[MaxTakos];
+        }
+
+        protected override SceneComponentState InitializeActorStateHolder()
+        {
+            return new InaStateHolder();
+        }
+
+        public void OnInaStartSpecialAttack()
+        {
+            EffectManagerComponent.RemoveEffectByType(EEffectType.Dash);
+            ActorPhysics.r_Velocity = FVector2.Zero;
+        }
+        
+
+        public void AddTako(EHTako Tako)
+        {
+            if (r_Takos[r_CurrentTakoIndex] != null)
             {
-                r_CurrentTakoIndex = i;
-                r_Takos[i].SetReadyToAttack();
-                r_Takos[i] = null;
-                return;
+                RemoveTako(r_Takos[r_CurrentTakoIndex]);
             }
-        }
-    }
 
-    public void AddPortal(EHInaPortal Portal)
-    {
-        if (r_Portals[r_CurrentPortalIndex] != null)
-        {
-            RemovePortal(r_Portals[r_CurrentPortalIndex]);
+            r_Takos[r_CurrentTakoIndex++] = Tako;
+            r_CurrentTakoIndex %= r_Takos.Length;
         }
 
-        r_Portals[r_CurrentPortalIndex++] = Portal;
-        r_CurrentPortalIndex %= r_Portals.Length;
-    }
-
-    public void RemovePortal(EHInaPortal Portal)
-    {
-        if (!Portal) return;
-        for (int i = 0; i < r_Portals.Length; ++i)
+        public void RemoveTako(EHTako Tako)
         {
-            if (r_Portals[i] == Portal)
+            if (!Tako) return;
+            for (int i = 0; i < r_Takos.Length; ++i)
             {
-                r_CurrentPortalIndex = i;
-                r_Portals[i].BeginDestroyPortal();
-                r_Portals[i] = null;
-                return;
-            }
-        }
-    }
-
-    public void OnExplodeAllPortals()
-    {
-        for (int i = 0; i < r_Portals.Length; ++i)
-        {
-            r_Portals[i]?.BeginExplodePortal();
-            r_Portals[i] = null;
-        }
-        r_CurrentPortalIndex = 0;
-    }
-
-    public void OnBeginInaSuper()
-    {
-        EHPlayerState PlayerState = CharacterController.PlayerState;
-        if (PlayerState)
-        {
-            {
-                if (!PlayerState.AttemptUseMeter(2))
+                if (r_Takos[i] == Tako)
                 {
-                    Debug.LogWarning("Not Enough Meter to consume. How did you make it here");
+                    r_CurrentTakoIndex = i;
+                    r_Takos[i].SetReadyToAttack();
+                    r_Takos[i] = null;
                     return;
                 }
             }
         }
 
-        EHEffect SuperAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(SuperAttackEffect);
-        EffectManagerComponent.ApplyEffect(SuperAttack);
-        ActorPhysics.r_Velocity = FVector2.Zero;
-    }
-
-    public void OnInaTentacleAttackLight()
-    {
-        EHEffect TentacleAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(LightTentacleEffect);
-        EffectManagerComponent.ApplyEffect(TentacleAttack);
-    }
-
-    public void OnInaTentacleAttackMedium()
-    {
-        EHEffect TentacleAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(MedTentacleEffect);
-        EffectManagerComponent.ApplyEffect(TentacleAttack);
-    }
-
-    public void OnInaTentacleAttackEX()
-    {
-        EHEffect TentacleAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(EXTentacleEffect);
-        EffectManagerComponent.ApplyEffect(TentacleAttack);
-    }
-
-    public override EHStateHolder SaveStateHolder()
-    {
-        inaStateHolder.Portals = new EHInaPortal[MaxPortals];
-        inaStateHolder.Takos = new EHTako[MaxTakos];
-        for (int i = 0; i < r_Portals.Length; ++i)
+        public void AddPortal(EHInaPortal Portal)
         {
-            inaStateHolder.Portals[i] = r_Portals[i];
+            if (r_Portals[r_CurrentPortalIndex] != null)
+            {
+                RemovePortal(r_Portals[r_CurrentPortalIndex]);
+            }
+
+            r_Portals[r_CurrentPortalIndex++] = Portal;
+            r_CurrentPortalIndex %= r_Portals.Length;
         }
 
-        for (int i = 0; i < r_Takos.Length; ++i)
+        public void RemovePortal(EHInaPortal Portal)
         {
-            inaStateHolder.Takos[i] = r_Takos[i];
+            if (!Portal) return;
+            for (int i = 0; i < r_Portals.Length; ++i)
+            {
+                if (r_Portals[i] == Portal)
+                {
+                    r_CurrentPortalIndex = i;
+                    r_Portals[i].BeginDestroyPortal();
+                    r_Portals[i] = null;
+                    return;
+                }
+            }
         }
-        return base.SaveStateHolder();
-    }
 
-    public override void LoadStateHolder(EHStateHolder ReloadedState)
-    {
-        base.LoadStateHolder(ReloadedState);
-        r_Portals = inaStateHolder.Portals;
-        r_Takos = inaStateHolder.Takos;
-        inaStateHolder = ReloadedState as InaStateHolder;
+        public void OnExplodeAllPortals()
+        {
+            for (int i = 0; i < r_Portals.Length; ++i)
+            {
+                r_Portals[i]?.BeginExplodePortal();
+                r_Portals[i] = null;
+            }
+            r_CurrentPortalIndex = 0;
+        }
+
+        public void OnBeginInaSuper()
+        {
+            EHPlayerState PlayerState = CharacterController.PlayerState;
+            if (PlayerState)
+            {
+                {
+                    if (!PlayerState.AttemptUseMeter(2))
+                    {
+                        Debug.LogWarning("Not Enough Meter to consume. How did you make it here");
+                        return;
+                    }
+                }
+            }
+
+            EHEffect SuperAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(SuperAttackEffect);
+            EffectManagerComponent.ApplyEffect(SuperAttack);
+            ActorPhysics.r_Velocity = FVector2.Zero;
+        }
+
+        public void OnInaTentacleAttackLight()
+        {
+            EHEffect TentacleAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(LightTentacleEffect);
+            EffectManagerComponent.ApplyEffect(TentacleAttack);
+        }
+
+        public void OnInaTentacleAttackMedium()
+        {
+            EHEffect TentacleAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(MedTentacleEffect);
+            EffectManagerComponent.ApplyEffect(TentacleAttack);
+        }
+
+        public void OnInaTentacleAttackEX()
+        {
+            EHEffect TentacleAttack = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(EXTentacleEffect);
+            EffectManagerComponent.ApplyEffect(TentacleAttack);
+        }
+
+        public override EHStateHolder SaveStateHolder()
+        {
+            inaStateHolder.Portals = new EHInaPortal[MaxPortals];
+            inaStateHolder.Takos = new EHTako[MaxTakos];
+            for (int i = 0; i < r_Portals.Length; ++i)
+            {
+                inaStateHolder.Portals[i] = r_Portals[i];
+            }
+
+            for (int i = 0; i < r_Takos.Length; ++i)
+            {
+                inaStateHolder.Takos[i] = r_Takos[i];
+            }
+            return base.SaveStateHolder();
+        }
+
+        public override void LoadStateHolder(EHStateHolder ReloadedState)
+        {
+            base.LoadStateHolder(ReloadedState);
+            r_Portals = inaStateHolder.Portals;
+            r_Takos = inaStateHolder.Takos;
+            inaStateHolder = ReloadedState as InaStateHolder;
+        }
     }
 }
+

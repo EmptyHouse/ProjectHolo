@@ -1,7 +1,11 @@
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Camera;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "CameraShake", menuName = "GameplayEffects/CameraShake", order = 0)]
+namespace EmptyHouseGames.ProjectHolo.GameplayEffects
+{
+    [CreateAssetMenu(fileName = "CameraShake", menuName = "GameplayEffects/CameraShake", order = 0)]
 public class EHCameraShakeEffect : EHEffect
 {
     [SerializeField] private float ShakeIntensity;
@@ -79,4 +83,6 @@ public class EHCameraShakeEffect : EHEffect
     }
 
     #endregion override methods
+}
+
 }

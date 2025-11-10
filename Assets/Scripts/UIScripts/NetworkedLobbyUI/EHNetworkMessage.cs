@@ -1,30 +1,33 @@
-using System.Collections;
-using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Library;
+using EmptyHouseGames.ProjectHolo.UI.HUD;
 using UnityEngine;
-using TMPro;
 
-public class EHNetworkMessage : EHBaseScene
+namespace EmptyHouseGames.ProjectHolo.UI.Networked
 {
-    [SerializeField] private EHLocalizedTextComponent MessageText;
-    [SerializeField] private bool CanBeBackedOut;
-
-    public void ShowMessage(FText TextToDisplay)
+    public class EHNetworkMessage : EHBaseScene
     {
-        PushMe();
-        MessageText.SetText(TextToDisplay);
-    }
+        [SerializeField] private EHLocalizedTextComponent MessageText;
+        [SerializeField] private bool CanBeBackedOut;
 
-    public void HideMessage()
-    {
-        PopMe();
-    }
+        public void ShowMessage(FText TextToDisplay)
+        {
+            PushMe();
+            MessageText.SetText(TextToDisplay);
+        }
 
-    public override void OnBackButtonPressed(bool IsDown, int Index)
-    {
-        base.OnBackButtonPressed(IsDown, Index);
-        if (CanBeBackedOut)
+        public void HideMessage()
         {
             PopMe();
         }
+
+        public override void OnBackButtonPressed(bool IsDown, int Index)
+        {
+            base.OnBackButtonPressed(IsDown, Index);
+            if (CanBeBackedOut)
+            {
+                PopMe();
+            }
+        }
     }
 }
+

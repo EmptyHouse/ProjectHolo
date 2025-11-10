@@ -1,4 +1,4 @@
-﻿namespace EmptyHouseGames.ComboTrials
+﻿namespace EmptyHouseGames.ProjectHolo.ComboTrials
 {
     public class EHComboTrialTracker
     {

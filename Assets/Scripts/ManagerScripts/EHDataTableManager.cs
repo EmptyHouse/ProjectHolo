@@ -1,74 +1,74 @@
-using System.Collections;
-using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.DataTables;
+
 using UnityEngine;
 
-[System.Serializable]
-public class EHDataTableManager : EHBaseGameManager
+namespace EmptyHouseGames.ProjectHolo.Managers
 {
-    [SerializeField] private EHCharacterTable CharacterDataTable;
-
-    [SerializeField] private EHWorldTable WorldDataTable;
-    
-    [SerializeField] private EHGameModeTable GameModeTable;
-
-    [SerializeField] private EHGameUserSettingsTable UserSettingTable;
-
-    [SerializeField] private EHInputBindingTable InputBindingTable;
-
-    public override void Initialize()
+    [System.Serializable]
+    public class EHDataTableManager : EHBaseGameManager
     {
-        base.Initialize();
-        if (CharacterDataTable != null)
+        [SerializeField] private EHCharacterTable CharacterDataTable;
+        [SerializeField] private EHWorldTable WorldDataTable;
+        [SerializeField] private EHGameModeTable GameModeTable;
+        [SerializeField] private EHGameUserSettingsTable UserSettingTable;
+        [SerializeField] private EHInputBindingTable InputBindingTable;
+
+        public override void Initialize()
         {
-            CharacterDataTable.InitializeTable();
+            base.Initialize();
+            if (CharacterDataTable != null)
+            {
+                CharacterDataTable.InitializeTable();
+            }
+            else
+            {
+                Debug.LogWarning("Character Data Table is Null");
+            }
+
+            if (WorldDataTable != null)
+            {
+                WorldDataTable.InitializeTable();
+            }
+            else
+            {
+                Debug.LogWarning("World Data Table is NULL");
+            }
         }
-        else
+
+        public EHCharacterTable GetCharacterDataTable() => CharacterDataTable;
+
+        public EHCharacterData GetCharacterDataById(string CharacterId) => CharacterDataTable.FindRow(CharacterId);
+
+        public EHCharacterData GetCharacterDataByCharacterType(ECharacterType CharacterType)
         {
-            Debug.LogWarning("Character Data Table is Null");
+            string CharacterId = EHCharacterTable.GetCharacterIdByCharacterType(CharacterType);
+            return GetCharacterDataById(CharacterId);
         }
 
-        if (WorldDataTable != null)
+        public EHWorldTable GetWorldDataTable() => WorldDataTable;
+
+        public EHWorldDataRow GetWorldDataById(string WorldId) => WorldDataTable.FindRow(WorldId);
+
+        public EHGameModeTable GetGameModeDataTable() => GameModeTable;
+
+        public EHGameModeDataRow GetGameModeSceneFromId(EGameModeType GameModeType) => GameModeTable.FindRow(GetRowIdFromGameModeType(GameModeType));
+
+        public EHGameUserSettingsTable GetGameUserSettingsTable() => UserSettingTable;
+
+        public EHGameUserSettingRow GetUserSettingByRow(string UserSettingId) => UserSettingTable.FindRow(UserSettingId);
+
+        public EHInputBindingTable GetInputBindingTable() => InputBindingTable;
+
+        private string GetRowIdFromGameModeType(EGameModeType GameModeType)
         {
-            WorldDataTable.InitializeTable();
-        }
-        else
-        {
-            Debug.LogWarning("World Data Table is NULL");
-        }
-    }
-
-    public EHCharacterTable GetCharacterDataTable() => CharacterDataTable;
-
-    public EHCharacterData GetCharacterDataById(string CharacterId) => CharacterDataTable.FindRow(CharacterId);
-
-    public EHCharacterData GetCharacterDataByCharacterType(ECharacterType CharacterType)
-    {
-        string CharacterId = EHCharacterTable.GetCharacterIdByCharacterType(CharacterType);
-        return GetCharacterDataById(CharacterId);
-    }
-
-    public EHWorldTable GetWorldDataTable() => WorldDataTable;
-
-    public EHWorldDataRow GetWorldDataById(string WorldId) => WorldDataTable.FindRow(WorldId);
-
-    public EHGameModeTable GetGameModeDataTable() => GameModeTable;
-
-    public EHGameModeDataRow GetGameModeSceneFromId(EGameModeType GameModeType) => GameModeTable.FindRow(GetRowIdFromGameModeType(GameModeType));
-
-    public EHGameUserSettingsTable GetGameUserSettingsTable() => UserSettingTable;
-
-    public EHGameUserSettingRow GetUserSettingByRow(string UserSettingId) => UserSettingTable.FindRow(UserSettingId);
-
-    public EHInputBindingTable GetInputBindingTable() => InputBindingTable;
-
-    private string GetRowIdFromGameModeType(EGameModeType GameModeType)
-    {
-        switch (GameModeType)
-        {
-            case EGameModeType.Local: return "local";
-            case EGameModeType.Training: return "training";
-            case EGameModeType.Networked: return "networked";
-            default: return null;
+            switch (GameModeType)
+            {
+                case EGameModeType.Local: return "local";
+                case EGameModeType.Training: return "training";
+                case EGameModeType.Networked: return "networked";
+                default: return null;
+            }
         }
     }
 }

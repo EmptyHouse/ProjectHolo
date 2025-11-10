@@ -1,131 +1,138 @@
 using System.Collections.Generic;
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
-using UnityEngine.Serialization;
 
-public class EHFollowCamera : EHActor
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.Controllers;
+using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Managers;
+
+namespace EmptyHouseGames.ProjectHolo.Camera
 {
-    protected class FollowCameraState : ActorStateHolder
+    public class EHFollowCamera : EHActor
     {
-        public float ZoomValue;
-        public FVector2 LocalCameraOffset;
-        public bool IsEnabled;
-    }
-
-    [SerializeField, Range(0.0f, 1.0f)] private float CameraFollowSpeed = 1f;
-    [SerializeField] private FVector2 CameraOffset; private List<EHPlayableCharacter> CachedCharacterList = new List<EHPlayableCharacter>();
-    [SerializeField] private List<Camera> AssociatedCameras; 
-    [SerializeField] private Transform cameraContainer;
-    [SerializeField] private EHCameraShakeEffect DefaultCameraShakeEffect;
-    private Camera CachedMainCamera;
-    private float DefaultOrthographicSize;
-    
-    private FollowCameraState followCameraState;
-    public float r_ZoomValue
-    {
-        get => followCameraState.ZoomValue;
-        set
+        protected class FollowCameraState : ActorStateHolder
         {
-            followCameraState.ZoomValue = value;
-            foreach (Camera Cam in AssociatedCameras) Cam.orthographicSize = DefaultOrthographicSize * value;
+            public float ZoomValue;
+            public FVector2 LocalCameraOffset;
+            public bool IsEnabled;
         }
-    }
 
-    public bool r_IsEnabled
-    {
-        get => followCameraState.IsEnabled;
-        set
-        {
-            followCameraState.IsEnabled = value;
-            this.enabled = value;
-        }
-    }
-    private float ZOffset;
-
-    #region monobehaviour methods
-    protected override void Awake()
-    {
-        base.Awake();
-        followCameraState = (FollowCameraState)actorStateHolder;
-        followCameraState.ZoomValue = 1;
-        followCameraState.IsEnabled = true;
+        [SerializeField, Range(0.0f, 1.0f)] private float CameraFollowSpeed = 1f;
+        [SerializeField] private FVector2 CameraOffset; private List<EHPlayableCharacter> CachedCharacterList = new List<EHPlayableCharacter>();
+        [SerializeField] private List<UnityEngine.Camera> AssociatedCameras; 
+        [SerializeField] private Transform cameraContainer;
+        [SerializeField] private EHCameraShakeEffect DefaultCameraShakeEffect;
+        private UnityEngine.Camera CachedMainCamera;
+        private float DefaultOrthographicSize;
         
-        CachedMainCamera = AssociatedCameras[0];
-        DefaultOrthographicSize = CachedMainCamera.orthographicSize;
-        ZOffset = transform.position.z;
-    }
-
-    public void Start()
-    {
-        foreach (EHBaseController Character in EHGameInstance.Instance.GameState.PlayerControllers)
+        private FollowCameraState followCameraState;
+        public float r_ZoomValue
         {
-            CachedCharacterList.Add(Character.PossessedCharacter);
+            get => followCameraState.ZoomValue;
+            set
+            {
+                followCameraState.ZoomValue = value;
+                foreach (UnityEngine.Camera Cam in AssociatedCameras) Cam.orthographicSize = DefaultOrthographicSize * value;
+            }
         }
-    }
-    #endregion monobehaviour methods
 
-    #region override methods
-
-    protected override SceneComponentState InitializeActorStateHolder()
-    {
-        return new FollowCameraState();
-    }
-
-    // Since our camera will be ticked after everything else has completed, we will not set it as ITickable.
-    // Instead we will manualy tick the camera in the GameMode.
-    public void TickCamera()
-    {
-        UpdatePosition();
-    }
-
-    private void UpdatePosition()
-    {
-        Bounds bounds = new Bounds();
-        foreach (EHPlayableCharacter Character in CachedCharacterList)
+        public bool r_IsEnabled
         {
-            bounds.Encapsulate(Character.r_Position);
+            get => followCameraState.IsEnabled;
+            set
+            {
+                followCameraState.IsEnabled = value;
+                this.enabled = value;
+            }
         }
-        FVector2 GoalPosition = new FVector2(bounds.center.x, bounds.center.y) + CameraOffset;
-        FVector2 NewPosition = FVector2.Lerp(r_Position, GoalPosition, CameraFollowSpeed);
-        r_Position = new FVector2(NewPosition.X, NewPosition.Y);
-    }
+        private float ZOffset;
 
-    public override EHStateHolder SaveStateHolder()
-    {
-        return followCameraState;
-    }
+        #region monobehaviour methods
+        protected override void Awake()
+        {
+            base.Awake();
+            followCameraState = (FollowCameraState)actorStateHolder;
+            followCameraState.ZoomValue = 1;
+            followCameraState.IsEnabled = true;
+            
+            CachedMainCamera = AssociatedCameras[0];
+            DefaultOrthographicSize = CachedMainCamera.orthographicSize;
+            ZOffset = transform.position.z;
+        }
 
-    public override void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        base.LoadStateHolder(ReloadState);
-        followCameraState = (FollowCameraState)ReloadState;
-        transform.position = new Vector3(followCameraState.Position.X, followCameraState.Position.Y, ZOffset);
-        r_ZoomValue = followCameraState.ZoomValue;
-        cameraContainer.localPosition = followCameraState.LocalCameraOffset;
-        r_IsEnabled = followCameraState.IsEnabled;
-    }
-    #endregion override methods
+        public void Start()
+        {
+            foreach (EHBaseController Character in EHGameInstance.Instance.GameState.PlayerControllers)
+            {
+                CachedCharacterList.Add(Character.PossessedCharacter);
+            }
+        }
+        #endregion monobehaviour methods
 
-    public void SetLocalCameraOffset(FVector2 LocalOffset)
-    {
-        followCameraState.LocalCameraOffset = LocalOffset;
-        cameraContainer.localPosition = followCameraState.LocalCameraOffset;
-    }
+        #region override methods
 
-    public void StartCameraShake()
-    {
-        EHCameraShakeEffect NewDefaultCameraShake = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(DefaultCameraShakeEffect);
-        EffectManagerComponent.ApplyEffect(NewDefaultCameraShake);
-    }
+        protected override SceneComponentState InitializeActorStateHolder()
+        {
+            return new FollowCameraState();
+        }
 
-    public void StartCameraShake(EHCameraShakeEffect CameraShakePrefab)
-    {
-        EHCameraShakeEffect NewCameraShake = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(CameraShakePrefab);
-        EffectManagerComponent.ApplyEffect(NewCameraShake);
-    }
+        // Since our camera will be ticked after everything else has completed, we will not set it as ITickable.
+        // Instead we will manualy tick the camera in the GameMode.
+        public void TickCamera()
+        {
+            UpdatePosition();
+        }
 
-    public void SetCameraBackgroundColor(Color BackgroundColor)
-    {
-        CachedMainCamera.backgroundColor = BackgroundColor;
+        private void UpdatePosition()
+        {
+            Bounds bounds = new Bounds();
+            foreach (EHPlayableCharacter Character in CachedCharacterList)
+            {
+                bounds.Encapsulate(Character.r_Position);
+            }
+            FVector2 GoalPosition = new FVector2(bounds.center.x, bounds.center.y) + CameraOffset;
+            FVector2 NewPosition = FVector2.Lerp(r_Position, GoalPosition, CameraFollowSpeed);
+            r_Position = new FVector2(NewPosition.X, NewPosition.Y);
+        }
+
+        public override EHStateHolder SaveStateHolder()
+        {
+            return followCameraState;
+        }
+
+        public override void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            base.LoadStateHolder(ReloadState);
+            followCameraState = (FollowCameraState)ReloadState;
+            transform.position = new Vector3(followCameraState.Position.X, followCameraState.Position.Y, ZOffset);
+            r_ZoomValue = followCameraState.ZoomValue;
+            cameraContainer.localPosition = followCameraState.LocalCameraOffset;
+            r_IsEnabled = followCameraState.IsEnabled;
+        }
+        #endregion override methods
+
+        public void SetLocalCameraOffset(FVector2 LocalOffset)
+        {
+            followCameraState.LocalCameraOffset = LocalOffset;
+            cameraContainer.localPosition = followCameraState.LocalCameraOffset;
+        }
+
+        public void StartCameraShake()
+        {
+            EHCameraShakeEffect NewDefaultCameraShake = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(DefaultCameraShakeEffect);
+            EffectManagerComponent.ApplyEffect(NewDefaultCameraShake);
+        }
+
+        public void StartCameraShake(EHCameraShakeEffect CameraShakePrefab)
+        {
+            EHCameraShakeEffect NewCameraShake = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(CameraShakePrefab);
+            EffectManagerComponent.ApplyEffect(NewCameraShake);
+        }
+
+        public void SetCameraBackgroundColor(Color BackgroundColor)
+        {
+            CachedMainCamera.backgroundColor = BackgroundColor;
+        }
     }
 }
+

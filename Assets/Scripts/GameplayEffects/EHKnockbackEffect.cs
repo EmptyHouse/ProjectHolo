@@ -1,123 +1,129 @@
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.Controllers;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "KnockbackEffect", menuName = "GameplayEffects/StandardEffects/Knockback", order = 1)]
-public class EHKnockbackEffect : EHEffect
+namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
-    private class KnockbackEffectStateHolder : EffectStateHolder
+    [CreateAssetMenu(fileName = "KnockbackEffect", menuName = "GameplayEffects/StandardEffects/Knockback", order = 1)]
+    public class EHKnockbackEffect : EHEffect
     {
-        public EHActor KnockbackInstigator;
-        public FVector2 KnockbackVelocity;
-        public EHPlayableCharacter TargetCharacter;
-    }
-
-    [SerializeField] private FVector2 KnockbackVelocity;
-    private KnockbackEffectStateHolder knockbackStateHolder;
-
-
-    public EHActor KnockbackInstigator
-    {
-        get => knockbackStateHolder.KnockbackInstigator;
-        set => knockbackStateHolder.KnockbackInstigator = value;
-    }
-
-    public FVector2 r_KnockbackVelocity
-    {
-        get => knockbackStateHolder.KnockbackVelocity;
-        set => knockbackStateHolder.KnockbackVelocity = value;
-    }
-
-    private EHPlayableCharacter TargetCharacterForKnockback
-    {
-        get => knockbackStateHolder.TargetCharacter;
-        set => knockbackStateHolder.TargetCharacter = value;
-    }
-
-    protected override EffectStateHolder CreateNewEffectSaveState()
-    {
-        return new KnockbackEffectStateHolder();
-    }
-
-    protected override void Awake()
-    {
-        base.Awake();
-        knockbackStateHolder = EffectSaveState as KnockbackEffectStateHolder;
-        r_KnockbackVelocity = KnockbackVelocity;
-    }
-
-    public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
-    {
-        base.InitializeEffect(EffectManagerComponent);
-        EffectType = EEffectType.Knockback;
-        DurationType = EEffectDuration.Duration;
-    }
-
-    public override void OnBeginEffect()
-    {
-        base.OnBeginEffect();
-        EHPlayableCharacter Actor = (EHPlayableCharacter)r_EffectManagerComponent.GetAssociatedActor();
-        TargetCharacterForKnockback = Actor;
-        EHBaseController OpponentController = Actor.CharacterController.GetOpponentController();
-        EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
-        float XKnockbackCheck = r_KnockbackVelocity.X * (int)(Actor.BoxCollider2D.r_WallCollisionState);
-        if (XKnockbackCheck > 0.001f)
+        private class KnockbackEffectStateHolder : EffectStateHolder
         {
-            
-            
-            if (KnockbackInstigator == OpponentCharacter &&
-                !OpponentCharacter.MovementComponent.r_IsInAir
-                && OpponentCharacter.ActorPhysics.r_Velocity.Y < .001f)
+            public EHActor KnockbackInstigator;
+            public FVector2 KnockbackVelocity;
+            public EHPlayableCharacter TargetCharacter;
+        }
+
+        [SerializeField] private FVector2 KnockbackVelocity;
+        private KnockbackEffectStateHolder knockbackStateHolder;
+
+
+        public EHActor KnockbackInstigator
+        {
+            get => knockbackStateHolder.KnockbackInstigator;
+            set => knockbackStateHolder.KnockbackInstigator = value;
+        }
+
+        public FVector2 r_KnockbackVelocity
+        {
+            get => knockbackStateHolder.KnockbackVelocity;
+            set => knockbackStateHolder.KnockbackVelocity = value;
+        }
+
+        private EHPlayableCharacter TargetCharacterForKnockback
+        {
+            get => knockbackStateHolder.TargetCharacter;
+            set => knockbackStateHolder.TargetCharacter = value;
+        }
+
+        protected override EffectStateHolder CreateNewEffectSaveState()
+        {
+            return new KnockbackEffectStateHolder();
+        }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            knockbackStateHolder = EffectSaveState as KnockbackEffectStateHolder;
+            r_KnockbackVelocity = KnockbackVelocity;
+        }
+
+        public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
+        {
+            base.InitializeEffect(EffectManagerComponent);
+            EffectType = EEffectType.Knockback;
+            DurationType = EEffectDuration.Duration;
+        }
+
+        public override void OnBeginEffect()
+        {
+            base.OnBeginEffect();
+            EHPlayableCharacter Actor = (EHPlayableCharacter)r_EffectManagerComponent.GetAssociatedActor();
+            TargetCharacterForKnockback = Actor;
+            EHBaseController OpponentController = Actor.CharacterController.GetOpponentController();
+            EHPlayableCharacter OpponentCharacter = OpponentController.PossessedCharacter;
+            float XKnockbackCheck = r_KnockbackVelocity.X * (int)(Actor.BoxCollider2D.r_WallCollisionState);
+            if (XKnockbackCheck > 0.001f)
             {
-                // The only time we won't give knockback to an opponent is if its a grab state
-                int AttackId = OpponentCharacter.ActorStateMachine.GetCurrentAnimationId();
-                if (!OpponentCharacter.ActorStateMachine.GetStateById(AttackId).IsGrabState)
-                {
-                    ApplyKnockbackEffectToOpponent(OpponentCharacter.EffectManagerComponent);
-                }
-            }
             
+            
+                if (KnockbackInstigator == OpponentCharacter &&
+                    !OpponentCharacter.MovementComponent.r_IsInAir
+                    && OpponentCharacter.ActorPhysics.r_Velocity.Y < .001f)
+                {
+                    // The only time we won't give knockback to an opponent is if its a grab state
+                    int AttackId = OpponentCharacter.ActorStateMachine.GetCurrentAnimationId();
+                    if (!OpponentCharacter.ActorStateMachine.GetStateById(AttackId).IsGrabState)
+                    {
+                        ApplyKnockbackEffectToOpponent(OpponentCharacter.EffectManagerComponent);
+                    }
+                }
+            
+            }
+            TargetCharacterForKnockback.ActorPhysics.r_Velocity = r_KnockbackVelocity;
+            TargetCharacterForKnockback.MovementComponent.AnimIgnoreMovementUpdate = true;
         }
-        TargetCharacterForKnockback.ActorPhysics.r_Velocity = r_KnockbackVelocity;
-        TargetCharacterForKnockback.MovementComponent.AnimIgnoreMovementUpdate = true;
-    }
 
-    public override void OnEndEffect()
-    {
-        base.OnEndEffect();
-        TargetCharacterForKnockback.MovementComponent.AnimIgnoreMovementUpdate = false;
-        r_KnockbackVelocity = KnockbackVelocity;// doing this here to reassign the default velocity value
-    }
-    
-    public override void TickEffect()
-    {
-        base.TickEffect();
-        if (TargetCharacterForKnockback.MovementComponent.r_IsInAir || 
-            TargetCharacterForKnockback.ActorPhysics.r_Velocity.Y > 0f)
+        public override void OnEndEffect()
         {
-            r_ReadyToRemove = true;
-            return;
+            base.OnEndEffect();
+            TargetCharacterForKnockback.MovementComponent.AnimIgnoreMovementUpdate = false;
+            r_KnockbackVelocity = KnockbackVelocity;// doing this here to reassign the default velocity value
         }
-        FVector2 UpdatedVelocity = TargetCharacterForKnockback.ActorPhysics.r_Velocity;
-        UpdatedVelocity.X = r_KnockbackVelocity.X;
-        TargetCharacterForKnockback.ActorPhysics.r_Velocity = UpdatedVelocity;
-    }
+    
+        public override void TickEffect()
+        {
+            base.TickEffect();
+            if (TargetCharacterForKnockback.MovementComponent.r_IsInAir || 
+                TargetCharacterForKnockback.ActorPhysics.r_Velocity.Y > 0f)
+            {
+                r_ReadyToRemove = true;
+                return;
+            }
+            FVector2 UpdatedVelocity = TargetCharacterForKnockback.ActorPhysics.r_Velocity;
+            UpdatedVelocity.X = r_KnockbackVelocity.X;
+            TargetCharacterForKnockback.ActorPhysics.r_Velocity = UpdatedVelocity;
+        }
 
-    private void ApplyKnockbackEffectToOpponent(EHEffectManagerComponent OpponentEffectManager)
-    {
-        EHLocalGameMode GameMode = GetLocalGameMode();
-        EHKnockbackEffect OpponentKnockbackEffect =
-            EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GameMode.DefaultKnockbackEffect);
-        OpponentKnockbackEffect.KnockbackInstigator = KnockbackInstigator;
-        float XVelocity = -r_KnockbackVelocity.X;
-        OpponentKnockbackEffect.r_KnockbackVelocity = new FVector2(XVelocity, 0);
-        OpponentKnockbackEffect.DurationFrames = DurationFrames;
-        OpponentEffectManager.ApplyEffect(OpponentKnockbackEffect);
-        r_ReadyToRemove = true;
-    }
+        private void ApplyKnockbackEffectToOpponent(EHEffectManagerComponent OpponentEffectManager)
+        {
+            EHLocalGameMode GameMode = GetLocalGameMode();
+            EHKnockbackEffect OpponentKnockbackEffect =
+                EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GameMode.DefaultKnockbackEffect);
+            OpponentKnockbackEffect.KnockbackInstigator = KnockbackInstigator;
+            float XVelocity = -r_KnockbackVelocity.X;
+            OpponentKnockbackEffect.r_KnockbackVelocity = new FVector2(XVelocity, 0);
+            OpponentKnockbackEffect.DurationFrames = DurationFrames;
+            OpponentEffectManager.ApplyEffect(OpponentKnockbackEffect);
+            r_ReadyToRemove = true;
+        }
 
-    public override void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        base.LoadStateHolder(ReloadState);
-        knockbackStateHolder = ReloadState as KnockbackEffectStateHolder;
+        public override void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            base.LoadStateHolder(ReloadState);
+            knockbackStateHolder = ReloadState as KnockbackEffectStateHolder;
+        }
     }
 }

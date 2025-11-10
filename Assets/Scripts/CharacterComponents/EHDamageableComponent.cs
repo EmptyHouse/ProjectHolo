@@ -1,94 +1,99 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Animation;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.Hitbox;
+using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine;
 using UnityEngine.Events;
 
-[RequireComponent(typeof(EHHitboxComponent))]
-public class EHDamageableComponent : EHActorComponent, ISerializable
+
+namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    private static readonly int Anim_IsDead = Animator.StringToHash("IsDead");
+    [RequireComponent(typeof(EHHitboxComponent))]
+    public class EHDamageableComponent : EHActorComponent, ISerializable
+    {
+        private static readonly int Anim_IsDead = Animator.StringToHash("IsDead");
     
-    [System.Serializable]
-    protected class DamageableStateHolder : EHStateHolder
-    {
-        public int CurrentHealth;
-        public UnityAction<EHAttackComponent> OnDeadEvent;
-        public UnityAction<FHitData> OnHealthUpdatedEvent;
-    }
-
-    public UnityAction<EHAttackComponent> r_OnDeadEvent;
-    public UnityAction<FHitData> r_OnHealthUpdatedEvent;
-
-    protected DamageableStateHolder damageStateHolder;
-    [SerializeField] protected int MaxHealth = 100;
-    public int GetMaxHealth() => MaxHealth;
-    
-    public int r_Health 
-    { 
-        get => damageStateHolder.CurrentHealth; 
-        protected set => damageStateHolder.CurrentHealth = value; 
-    }
-
-    
-    protected EHStateMachine CharacterAnimator;
-    protected EHPhysics2D CachedPhysics { get; private set; }
-
-    #region monobehaviour methods
-    protected override void Awake()
-    {
-        base.Awake();
-        damageStateHolder = InitializeDamageableState();
-        r_Health = MaxHealth;
-        CharacterAnimator = GetComponent<EHStateMachine>();
-        CachedPhysics = GetComponent<EHPhysics2D>();
-    }
-    #endregion monobehaviour methods
-
-    #region override methods
-    public virtual EHStateHolder SaveStateHolder()
-    {
-        damageStateHolder.OnDeadEvent = r_OnDeadEvent;
-        damageStateHolder.OnHealthUpdatedEvent = r_OnHealthUpdatedEvent;
-        return damageStateHolder;
-    }
-
-    public virtual void LoadStateHolder(EHStateHolder ReloadedState)
-    {
-        damageStateHolder = (DamageableStateHolder)ReloadedState;
-        r_OnDeadEvent = damageStateHolder.OnDeadEvent;
-        r_OnHealthUpdatedEvent = damageStateHolder.OnHealthUpdatedEvent;
-    }
-    #endregion override methods
-
-    // Returns whether our damageable component should receive damage. False if not
-    public virtual bool TakeDamage(EHAttackComponent AttackSource, ref FHitData HitData, out bool WasHitIgnored)
-    {
-        WasHitIgnored = false;
-        SetHealth(r_Health - HitData.Damage);
-        r_OnHealthUpdatedEvent?.Invoke(HitData);
-        if (r_Health <= 0)
+        [System.Serializable]
+        protected class DamageableStateHolder : EHStateHolder
         {
-            SetHealth(0);
-            r_OnDeadEvent?.Invoke(AttackSource);
+            public int CurrentHealth;
+            public UnityAction<EHAttackComponent> OnDeadEvent;
+            public UnityAction<FHitData> OnHealthUpdatedEvent;
         }
-        return false;
-    }
 
-    protected void SetHealth(int Health)
-    {
-        r_Health = Health;
-        CharacterAnimator?.SetBool(Anim_IsDead, this.r_Health <= 0);
-    }
+        public UnityAction<EHAttackComponent> r_OnDeadEvent;
+        public UnityAction<FHitData> r_OnHealthUpdatedEvent;
 
-    protected virtual DamageableStateHolder InitializeDamageableState()
-    {
-        return new DamageableStateHolder();
-    }
+        protected DamageableStateHolder damageStateHolder;
+        [SerializeField] protected int MaxHealth = 100;
+        public int GetMaxHealth() => MaxHealth;
+    
+        public int r_Health 
+        { 
+            get => damageStateHolder.CurrentHealth; 
+            protected set => damageStateHolder.CurrentHealth = value; 
+        }
 
-    public void ResetDamageComponent()
-    {
-        r_Health = MaxHealth;
-        r_OnHealthUpdatedEvent?.Invoke(new FHitData());
+    
+        protected EHStateMachine CharacterAnimator;
+        protected EHPhysics2D CachedPhysics { get; private set; }
+
+        #region monobehaviour methods
+        protected override void Awake()
+        {
+            base.Awake();
+            damageStateHolder = InitializeDamageableState();
+            r_Health = MaxHealth;
+            CharacterAnimator = GetComponent<EHStateMachine>();
+            CachedPhysics = GetComponent<EHPhysics2D>();
+        }
+        #endregion monobehaviour methods
+
+        #region override methods
+        public virtual EHStateHolder SaveStateHolder()
+        {
+            damageStateHolder.OnDeadEvent = r_OnDeadEvent;
+            damageStateHolder.OnHealthUpdatedEvent = r_OnHealthUpdatedEvent;
+            return damageStateHolder;
+        }
+
+        public virtual void LoadStateHolder(EHStateHolder ReloadedState)
+        {
+            damageStateHolder = (DamageableStateHolder)ReloadedState;
+            r_OnDeadEvent = damageStateHolder.OnDeadEvent;
+            r_OnHealthUpdatedEvent = damageStateHolder.OnHealthUpdatedEvent;
+        }
+        #endregion override methods
+
+        // Returns whether our damageable component should receive damage. False if not
+        public virtual bool TakeDamage(EHAttackComponent AttackSource, ref FHitData HitData, out bool WasHitIgnored)
+        {
+            WasHitIgnored = false;
+            SetHealth(r_Health - HitData.Damage);
+            r_OnHealthUpdatedEvent?.Invoke(HitData);
+            if (r_Health <= 0)
+            {
+                SetHealth(0);
+                r_OnDeadEvent?.Invoke(AttackSource);
+            }
+            return false;
+        }
+
+        protected void SetHealth(int Health)
+        {
+            r_Health = Health;
+            CharacterAnimator?.SetBool(Anim_IsDead, this.r_Health <= 0);
+        }
+
+        protected virtual DamageableStateHolder InitializeDamageableState()
+        {
+            return new DamageableStateHolder();
+        }
+
+        public void ResetDamageComponent()
+        {
+            r_Health = MaxHealth;
+            r_OnHealthUpdatedEvent?.Invoke(new FHitData());
+        }
     }
 }

@@ -1,9 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Animation;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "KiaraFireUpperCut", menuName = "GameplayEffects/KiaraFireUpperCut", order = 1)]
+namespace EmptyHouseGames.ProjectHolo.GameplayEffects
+{
+    [CreateAssetMenu(fileName = "KiaraFireUpperCut", menuName = "GameplayEffects/KiaraFireUpperCut", order = 1)]
 public class EHKiaraChargeUppercut : EHEffect
 {
     [SerializeField] private FVector2 DefaultLaunchSpeed;
@@ -73,3 +75,5 @@ public class EHKiaraChargeUppercut : EHEffect
         kiaraChargeUppercutStateHolder = ReloadState as KiaraChargeUppercutStateHolder;
     }
 }
+}
+

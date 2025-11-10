@@ -1,44 +1,48 @@
 using System;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
 
-public class EHParticleCameraFollow : MonoBehaviour
+namespace EmptyHouseGames.ProjectHolo.World
 {
-    [Flags]
-    private enum EFollowConstraints
+    public class EHParticleCameraFollow : MonoBehaviour
     {
-        LockVertical = 0x01,
-        LockHorizontal = 0x02,
-    }
+        [Flags]
+        private enum EFollowConstraints
+        {
+            LockVertical = 0x01,
+            LockHorizontal = 0x02,
+        }
     
-    [SerializeField]
-    private EFollowConstraints FollowConstraints;
+        [SerializeField]
+        private EFollowConstraints FollowConstraints;
 
-    private Transform CameraFollowTransform;
+        private Transform CameraFollowTransform;
     
-    private void Start()
-    {
-        if (EHGameInstance.Instance)
+        private void Start()
         {
-            EHLocalGameMode LocalGameMode = (EHLocalGameMode) EHGameInstance.Instance.GameMode;
-            CameraFollowTransform = LocalGameMode.MainGameCamera.transform;
+            if (EHGameInstance.Instance)
+            {
+                EHLocalGameMode LocalGameMode = (EHLocalGameMode) EHGameInstance.Instance.GameMode;
+                CameraFollowTransform = LocalGameMode.MainGameCamera.transform;
+            }
+
+            enabled = CameraFollowTransform != null;
         }
 
-        enabled = CameraFollowTransform != null;
-    }
-
-    private void Update()
-    {
-        Vector3 CameraPosition = CameraFollowTransform.position;
-        if ((FollowConstraints & EFollowConstraints.LockVertical) != 0)
+        private void Update()
         {
-            CameraPosition.y = transform.position.y;
-        }
+            Vector3 CameraPosition = CameraFollowTransform.position;
+            if ((FollowConstraints & EFollowConstraints.LockVertical) != 0)
+            {
+                CameraPosition.y = transform.position.y;
+            }
 
-        if ((FollowConstraints & EFollowConstraints.LockHorizontal) != 0)
-        {
-            CameraPosition.x = transform.position.x;
-        }
+            if ((FollowConstraints & EFollowConstraints.LockHorizontal) != 0)
+            {
+                CameraPosition.x = transform.position.x;
+            }
 
-        transform.position = CameraPosition;
+            transform.position = CameraPosition;
+        }
     }
 }

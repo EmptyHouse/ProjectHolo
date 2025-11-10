@@ -1,39 +1,40 @@
 using EmptyHouseGames.ProjectHolo.Network;
-using EmptyHouseGames.Training;
 using UnityEngine;
 
-
-[CreateAssetMenu(fileName = "ControllerCollection", menuName = "ScriptableObjects/ControllerCollection", order = 1)]
-public class EHControllerCollection : ScriptableObject
+namespace EmptyHouseGames.ProjectHolo.Controllers
 {
-    [System.Serializable]
-    private struct FAIController
+    [CreateAssetMenu(fileName = "ControllerCollection", menuName = "ScriptableObjects/ControllerCollection", order = 1)]
+    public class EHControllerCollection : ScriptableObject
     {
-        public string CharacterId;
-        public EHAIController2_0 Controller;
-    }
-    public EHPlayerController PlayerController;
-    public EHPlayerControllerTraining PlayerControllerTraining;
-    public EHTrainingController TrainingController;
-    public EHUIController UIController;
-    public EHBaseController DefaultController;
-    public EHNetworkedController NetworkedController;
-    [SerializeField]
-    private FAIController[] AIControllers;
-    [SerializeField]
-    private EHAIController2_0 DefaultAIController;
-    public EHAIController OldAIController;
-
-    public EHAIController2_0 GetAIControllerByCharacterID(string CharacterId)
-    {
-        foreach (FAIController AIControlData in AIControllers)
+        [System.Serializable]
+        private struct FAIController
         {
-            if (AIControlData.CharacterId == CharacterId)
-            {
-                return AIControlData.Controller;
-            }
+            public string CharacterId;
+            public EHAIController2_0 Controller;
         }
+        public EHPlayerController PlayerController;
+        public EHPlayerControllerTraining PlayerControllerTraining;
+        public EHTrainingController TrainingController;
+        public EHUIController UIController;
+        public EHBaseController DefaultController;
+        public EHNetworkedController NetworkedController;
+        [SerializeField]
+        private FAIController[] AIControllers;
+        [SerializeField]
+        private EHAIController2_0 DefaultAIController;
+        public EHAIController OldAIController;
 
-        return DefaultAIController;
+        public EHAIController2_0 GetAIControllerByCharacterID(string CharacterId)
+        {
+            foreach (FAIController AIControlData in AIControllers)
+            {
+                if (AIControlData.CharacterId == CharacterId)
+                {
+                    return AIControlData.Controller;
+                }
+            }
+
+            return DefaultAIController;
+        }
     }
 }

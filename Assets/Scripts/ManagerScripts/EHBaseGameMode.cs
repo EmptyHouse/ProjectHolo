@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using EmptyHouseGames.ProjectHolo.Core;
+using EmptyHouseGames.ProjectHolo.Managers;
 
 namespace EmptyHouseGames.ProjectHolo.Core
 {

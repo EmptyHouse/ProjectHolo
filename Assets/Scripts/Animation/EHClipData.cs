@@ -1,122 +1,125 @@
 using System;
 using UnityEngine;
-using UnityEngine.Events;
 
-[System.Serializable]
-public class EHClipData
+namespace EmptyHouseGames.ProjectHolo.Animation
 {
-    private enum EClipAlternatingType
+    [System.Serializable]
+    public class EHClipData
     {
-        None, 
-        EveryTick,
-        OnEnter,
-    }
-    
-    [SerializeField] private AnimationClip[] Clips;
-    [SerializeField] private string PropertyOffset;
-    [SerializeField] private EClipAlternatingType AlternatingClipType;
-    private int[] ClipHashIds;
-    private int[] ClipTime;
-    public int CurrentTime { get; set; }
-    public int CurrentClipIndex { get; set; }
-    private int PropertyOffsetId;
-    [SerializeField] private Transition[] ExitTransitions;
-    private EHTransition[] Transitions;
-    private bool HasExitTime;
-    private EHStateMachine StateMachine;
-    private EHAnimClipEvent ClipEvent;
-
-    public void InitializeClipData(EHStateMachine StateMachine)
-    {
-        ClipEvent = StateMachine.GetClipEventForClipId(Clips[0]);
-        this.StateMachine = StateMachine;
-        ClipHashIds = new int[Clips.Length];
-        ClipTime = new int[Clips.Length];
-        for (int i = 0; i < Clips.Length; ++i)
+        private enum EClipAlternatingType
         {
-            ClipTime[i] = Mathf.RoundToInt(Clips[i].length / EHTime.FixedDeltaTime);
-            ClipHashIds[i] = Animator.StringToHash(Clips[i].name);
-        }
-
-        if (PropertyOffset != string.Empty)
-        {
-            PropertyOffsetId = Animator.StringToHash(PropertyOffset);
+            None, 
+            EveryTick,
+            OnEnter,
         }
         
-        HasExitTime = !Clips[0].isLooping && ExitTransitions.Length <= 0;
-        
-        if (ExitTransitions.Length <= 0)
+        [SerializeField] private AnimationClip[] Clips;
+        [SerializeField] private string PropertyOffset;
+        [SerializeField] private EClipAlternatingType AlternatingClipType;
+        private int[] ClipHashIds;
+        private int[] ClipTime;
+        public int CurrentTime { get; set; }
+        public int CurrentClipIndex { get; set; }
+        private int PropertyOffsetId;
+        [SerializeField] private Transition[] ExitTransitions;
+        private EHTransition[] Transitions;
+        private bool HasExitTime;
+        private EHStateMachine StateMachine;
+        private EHAnimClipEvent ClipEvent;
+
+        public void InitializeClipData(EHStateMachine StateMachine)
         {
-            Transitions = Array.Empty<EHTransition>();
-            return;
+            ClipEvent = StateMachine.GetClipEventForClipId(Clips[0]);
+            this.StateMachine = StateMachine;
+            ClipHashIds = new int[Clips.Length];
+            ClipTime = new int[Clips.Length];
+            for (int i = 0; i < Clips.Length; ++i)
+            {
+                ClipTime[i] = Mathf.RoundToInt(Clips[i].length / EHTime.FixedDeltaTime);
+                ClipHashIds[i] = Animator.StringToHash(Clips[i].name);
+            }
+
+            if (PropertyOffset != string.Empty)
+            {
+                PropertyOffsetId = Animator.StringToHash(PropertyOffset);
+            }
+            
+            HasExitTime = !Clips[0].isLooping && ExitTransitions.Length <= 0;
+            
+            if (ExitTransitions.Length <= 0)
+            {
+                Transitions = Array.Empty<EHTransition>();
+                return;
+            }
+
+            Transitions = new EHTransition[ExitTransitions.Length];
+            for (int i = 0; i < ExitTransitions.Length; ++i)
+            {
+                Transitions[i] = new EHTransition(ExitTransitions[i], StateMachine);
+            }
         }
 
-        Transitions = new EHTransition[ExitTransitions.Length];
-        for (int i = 0; i < ExitTransitions.Length; ++i)
+        public void OnClipBegin()
         {
-            Transitions[i] = new EHTransition(ExitTransitions[i], StateMachine);
-        }
-    }
-
-    public void OnClipBegin()
-    {
-        CurrentTime = 0;
-        if (PropertyOffsetId == 0) return;
-        switch (AlternatingClipType)
-        {
-            case EClipAlternatingType.None: return;
-            case EClipAlternatingType.EveryTick:
-                StateMachine.OnIntValueChangedDel += OnPropertyUpdatedEvent;
-                goto case EClipAlternatingType.OnEnter;
-            case EClipAlternatingType.OnEnter:
-                UpdateCurrentIndex(StateMachine.GetInteger(PropertyOffsetId));
-                break;
-        }
-    }
-
-    public void OnClipEnd()
-    {
-        if (AlternatingClipType == EClipAlternatingType.EveryTick)
-            StateMachine.OnIntValueChangedDel -= OnPropertyUpdatedEvent;
-    }
-
-    public void TickClipTime()
-    {
-        ClipEvent?.PlayEventAtFrame(CurrentTime);
-        CurrentTime++;
-    }
-
-    public bool IsEndOfClip()
-    {
-        if (HasExitTime)
-            return CurrentTime > ClipTime[CurrentClipIndex];
-        foreach (EHTransition Transition in Transitions)
-        {
-            if (Transition.EvaluateExitConditions(StateMachine)) return true;
+            CurrentTime = 0;
+            if (PropertyOffsetId == 0) return;
+            switch (AlternatingClipType)
+            {
+                case EClipAlternatingType.None: return;
+                case EClipAlternatingType.EveryTick:
+                    StateMachine.OnIntValueChangedDel += OnPropertyUpdatedEvent;
+                    goto case EClipAlternatingType.OnEnter;
+                case EClipAlternatingType.OnEnter:
+                    UpdateCurrentIndex(StateMachine.GetInteger(PropertyOffsetId));
+                    break;
+            }
         }
 
-        return false;
-    }
+        public void OnClipEnd()
+        {
+            if (AlternatingClipType == EClipAlternatingType.EveryTick)
+                StateMachine.OnIntValueChangedDel -= OnPropertyUpdatedEvent;
+        }
 
-    public void GetClipData(out int ClipHashId, out float ClipTime)
-    {
-        ClipHashId = ClipHashIds[CurrentClipIndex];
-        ClipTime = (float)CurrentTime / this.ClipTime[CurrentClipIndex];
-    }
+        public void TickClipTime()
+        {
+            ClipEvent?.PlayEventAtFrame(CurrentTime);
+            CurrentTime++;
+        }
 
-    public void OnPropertyUpdatedEvent(int PropertyId, int PropertyIntValue)
-    {
-        if (PropertyId != PropertyOffsetId || AlternatingClipType != EClipAlternatingType.EveryTick) return;
-        UpdateCurrentIndex(PropertyIntValue);
-    }
+        public bool IsEndOfClip()
+        {
+            if (HasExitTime)
+                return CurrentTime > ClipTime[CurrentClipIndex];
+            foreach (EHTransition Transition in Transitions)
+            {
+                if (Transition.EvaluateExitConditions(StateMachine)) return true;
+            }
 
-    private void UpdateCurrentIndex(int PropertyOffsetValue)
-    {
-        CurrentClipIndex = EHMath.Mod(PropertyOffsetValue, Clips.Length);
-    }
+            return false;
+        }
 
-    public int GetClipHashIdAtIndex(int Index)
-    {
-        return ClipHashIds[Index];
+        public void GetClipData(out int ClipHashId, out float ClipTime)
+        {
+            ClipHashId = ClipHashIds[CurrentClipIndex];
+            ClipTime = (float)CurrentTime / this.ClipTime[CurrentClipIndex];
+        }
+
+        public void OnPropertyUpdatedEvent(int PropertyId, int PropertyIntValue)
+        {
+            if (PropertyId != PropertyOffsetId || AlternatingClipType != EClipAlternatingType.EveryTick) return;
+            UpdateCurrentIndex(PropertyIntValue);
+        }
+
+        private void UpdateCurrentIndex(int PropertyOffsetValue)
+        {
+            CurrentClipIndex = EHMath.Mod(PropertyOffsetValue, Clips.Length);
+        }
+
+        public int GetClipHashIdAtIndex(int Index)
+        {
+            return ClipHashIds[Index];
+        }
     }
 }
+

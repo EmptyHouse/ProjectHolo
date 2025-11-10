@@ -1,9 +1,13 @@
 
-public class EHKiaraFirePillar : EHBaseProjectile
+namespace EmptyHouseGames.ProjectHolo.Projectiles
 {
-    public override void OnSpawned()
+    public class EHKiaraFirePillar : EHBaseProjectile
     {
-        base.OnSpawned();
-        AudioActorComponent.PlayAudioClipById("burn");
+        public override void OnSpawned()
+        {
+            base.OnSpawned();
+            AudioActorComponent.PlayAudioClipById("burn");
+        }
     }
+
 }

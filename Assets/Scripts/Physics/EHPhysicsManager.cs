@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.World;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
 {

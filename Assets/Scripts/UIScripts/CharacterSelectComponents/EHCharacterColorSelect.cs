@@ -2,6 +2,10 @@ using System;
 using TMPro;
 using UnityEngine;
 
+namespace EmptyHouseGames.ProjectHolo.UI.CharacterSelects
+{
+    
+}
 public class EHCharacterColorSelect : MonoBehaviour
 {
     private readonly int Anim_Increment = Animator.StringToHash("CharacterColorIncrement");

@@ -1,9 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.Projectiles;
+
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "InaTentacleEffect", menuName = "GameplayEffects/InaTentacleEffects", order = 1)]
+namespace EmptyHouseGames.ProjectHolo.GameplayEffects
+{
+    [CreateAssetMenu(fileName = "InaTentacleEffect", menuName = "GameplayEffects/InaTentacleEffects", order = 1)]
 public class EHInaTentacleEffect : EHEffect
 {
     [SerializeField] private EHBaseProjectile InaTentaclePrefab;
@@ -112,4 +115,6 @@ public class EHInaTentacleEffect : EHEffect
         base.LoadStateHolder(ReloadState);
         inaTentacleStateHolder = ReloadState as InaTentacleStateHolder;
     }
+}
+
 }

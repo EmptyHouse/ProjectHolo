@@ -1,7 +1,9 @@
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.UI.Game;
 using TMPro;
 using UnityEngine;
 
-namespace EmptyHouseGames.ProjectHolo.UI
+namespace EmptyHouseGames.ProjectHolo.UI.HUD
 {
     public class EHGameHUD : EHBaseHUD
     {

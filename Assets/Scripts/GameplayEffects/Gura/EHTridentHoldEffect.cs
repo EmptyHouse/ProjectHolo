@@ -1,69 +1,72 @@
-using System.Collections;
-using System.Collections.Generic;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Physics;
+
 using UnityEngine;
 using UnityEngine.Serialization;
 
-[CreateAssetMenu(fileName = "GuraTridentEffect", menuName = "GameplayEffects/Gura/GuraTridentEffect", order = 1)]
-public class EHTridentHoldEffect : EHEffect
+namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
-    [FormerlySerializedAs("GravityScale")] [SerializeField] private float AdjustedGravityScale = 0.5f;
-
-    private class TridentEffectStateHolder : EffectStateHolder
+    [CreateAssetMenu(fileName = "GuraTridentEffect", menuName = "GameplayEffects/Gura/GuraTridentEffect", order = 1)]
+    public class EHTridentHoldEffect : EHEffect
     {
-        public float OriginalGravityValue;
-    }
+        [FormerlySerializedAs("GravityScale")] [SerializeField] private float AdjustedGravityScale = 0.5f;
 
-    private TridentEffectStateHolder tridentEffectStateHolder;
-
-    private float r_OriginalGravityValue
-    {
-        get => tridentEffectStateHolder.OriginalGravityValue;
-        set => tridentEffectStateHolder.OriginalGravityValue = value;
-    }
-
-    protected override EffectStateHolder CreateNewEffectSaveState()
-    {
-        return new TridentEffectStateHolder();
-    }
-
-    protected override void Awake()
-    {
-        base.Awake();
-        tridentEffectStateHolder = EffectSaveState as TridentEffectStateHolder;
-    }
-
-    public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
-    {
-        base.InitializeEffect(EffectManagerComponent);
-        EffectType = EEffectType.GuraTridentHold;
-        DurationType = EEffectDuration.Duration;
-    }
-
-    public override void OnBeginEffect()
-    {
-        base.OnBeginEffect();
-        EHPhysics2D Physics = r_EffectManagerComponent.GetAssociatedActor().ActorPhysics;
-        if (Physics != null)
+        private class TridentEffectStateHolder : EffectStateHolder
         {
-            Physics.r_Velocity = new FVector2(0, 0);
-            r_OriginalGravityValue = Physics.r_GravityScale;
-            Physics.r_GravityScale = r_OriginalGravityValue * AdjustedGravityScale;
+            public float OriginalGravityValue;
         }
-    }
 
-    public override void OnEndEffect()
-    {
-        EHPhysics2D Physics = r_EffectManagerComponent.GetAssociatedActor().ActorPhysics;
-        if (Physics != null)
+        private TridentEffectStateHolder tridentEffectStateHolder;
+
+        private float r_OriginalGravityValue
         {
-            Physics.r_GravityScale = r_OriginalGravityValue;
+            get => tridentEffectStateHolder.OriginalGravityValue;
+            set => tridentEffectStateHolder.OriginalGravityValue = value;
         }
-    }
 
-    public override void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        base.LoadStateHolder(ReloadState);
-        tridentEffectStateHolder = ReloadState as TridentEffectStateHolder;
+        protected override EffectStateHolder CreateNewEffectSaveState()
+        {
+            return new TridentEffectStateHolder();
+        }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            tridentEffectStateHolder = EffectSaveState as TridentEffectStateHolder;
+        }
+
+        public override void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
+        {
+            base.InitializeEffect(EffectManagerComponent);
+            EffectType = EEffectType.GuraTridentHold;
+            DurationType = EEffectDuration.Duration;
+        }
+
+        public override void OnBeginEffect()
+        {
+            base.OnBeginEffect();
+            EHPhysics2D Physics = r_EffectManagerComponent.GetAssociatedActor().ActorPhysics;
+            if (Physics != null)
+            {
+                Physics.r_Velocity = new FVector2(0, 0);
+                r_OriginalGravityValue = Physics.r_GravityScale;
+                Physics.r_GravityScale = r_OriginalGravityValue * AdjustedGravityScale;
+            }
+        }
+
+        public override void OnEndEffect()
+        {
+            EHPhysics2D Physics = r_EffectManagerComponent.GetAssociatedActor().ActorPhysics;
+            if (Physics != null)
+            {
+                Physics.r_GravityScale = r_OriginalGravityValue;
+            }
+        }
+
+        public override void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            base.LoadStateHolder(ReloadState);
+            tridentEffectStateHolder = ReloadState as TridentEffectStateHolder;
+        }
     }
 }

@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-
-public class EHBoolTransitionCondition : EHTransitionCondition
+namespace EmptyHouseGames.ProjectHolo.Animation
+{
+    public class EHBoolTransitionCondition : EHTransitionCondition
 {
     public EHBoolTransitionCondition(Condition condition) : base(condition)
     {
@@ -392,3 +393,5 @@ public class EHState : ScriptableObject
     }
     #endregion
 }
+}
+

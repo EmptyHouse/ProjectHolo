@@ -1,75 +1,80 @@
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class EHHitFreezeEffect : EHEffect
+namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
-    private class HitFreezeStateHolder : EffectStateHolder
+    public class EHHitFreezeEffect : EHEffect
     {
-        public bool ShakeCharacter;
-    }
-
-    private HitFreezeStateHolder hitFreezeStateHolder;
-
-    public bool r_ShakeCharacter
-    {
-        get => hitFreezeStateHolder.ShakeCharacter;
-        set => hitFreezeStateHolder.ShakeCharacter = value;
-    }
-    
-    private const float OffsetCharacterShake = .05f;
-
-    protected override EffectStateHolder CreateNewEffectSaveState()
-    {
-        return new HitFreezeStateHolder();
-    }
-
-    protected override void Awake()
-    {
-        base.Awake();
-        EffectType = EEffectType.HitFreeze;
-        DurationType = EEffectDuration.Duration;
-        hitFreezeStateHolder = EffectSaveState as HitFreezeStateHolder;
-    }
-
-    public override void OnBeginEffect()
-    {
-        base.OnBeginEffect();
-        EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
-        AssociatedActor.SetActorTimeScale(0);
-    }
-
-    public override void TickEffect()
-    {
-        base.TickEffect();
-        
-        if (r_ShakeCharacter)
+        private class HitFreezeStateHolder : EffectStateHolder
         {
-            EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
-            AssociatedActor.SpriteComponent.transform.localPosition = Vector2.right * (Mathf.Sin(r_FramesPassed * Mathf.PI / 2f + (Mathf.PI / 2f)) * OffsetCharacterShake);
+            public bool ShakeCharacter;
         }
-    }
 
-    public override void OnEndEffect()
-    {
-        base.OnEndEffect();
-        r_ShakeCharacter = false;
-        EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
-        if (AssociatedActor is EHPlayableCharacter)
+        private HitFreezeStateHolder hitFreezeStateHolder;
+
+        public bool r_ShakeCharacter
         {
-            EHPlayableCharacter Char = (EHPlayableCharacter) AssociatedActor;
-            EHPlayableCharacter Opponent = EHGameInstance.Instance.GameState.GetOpponentController(Char.CharacterController).PossessedCharacter;
-            if (Opponent.EffectManagerComponent.ContainsEffectOfType(EEffectType.Super))
+            get => hitFreezeStateHolder.ShakeCharacter;
+            set => hitFreezeStateHolder.ShakeCharacter = value;
+        }
+    
+        private const float OffsetCharacterShake = .05f;
+
+        protected override EffectStateHolder CreateNewEffectSaveState()
+        {
+            return new HitFreezeStateHolder();
+        }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            EffectType = EEffectType.HitFreeze;
+            DurationType = EEffectDuration.Duration;
+            hitFreezeStateHolder = EffectSaveState as HitFreezeStateHolder;
+        }
+
+        public override void OnBeginEffect()
+        {
+            base.OnBeginEffect();
+            EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
+            AssociatedActor.SetActorTimeScale(0);
+        }
+
+        public override void TickEffect()
+        {
+            base.TickEffect();
+        
+            if (r_ShakeCharacter)
             {
-                return;
+                EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
+                AssociatedActor.SpriteComponent.transform.localPosition = Vector2.right * (Mathf.Sin(r_FramesPassed * Mathf.PI / 2f + (Mathf.PI / 2f)) * OffsetCharacterShake);
             }
         }
-        AssociatedActor?.SetActorTimeScale(1);
-        AssociatedActor.SpriteComponent.transform.localPosition = Vector2.zero;
-    }
 
-    public override void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        base.LoadStateHolder(ReloadState);
-        hitFreezeStateHolder = ReloadState as HitFreezeStateHolder;
+        public override void OnEndEffect()
+        {
+            base.OnEndEffect();
+            r_ShakeCharacter = false;
+            EHActor AssociatedActor = r_EffectManagerComponent.GetAssociatedActor();
+            if (AssociatedActor is EHPlayableCharacter)
+            {
+                EHPlayableCharacter Char = (EHPlayableCharacter) AssociatedActor;
+                EHPlayableCharacter Opponent = EHGameInstance.Instance.GameState.GetOpponentController(Char.CharacterController).PossessedCharacter;
+                if (Opponent.EffectManagerComponent.ContainsEffectOfType(EEffectType.Super))
+                {
+                    return;
+                }
+            }
+            AssociatedActor?.SetActorTimeScale(1);
+            AssociatedActor.SpriteComponent.transform.localPosition = Vector2.zero;
+        }
+
+        public override void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            base.LoadStateHolder(ReloadState);
+            hitFreezeStateHolder = ReloadState as HitFreezeStateHolder;
+        }
     }
 }

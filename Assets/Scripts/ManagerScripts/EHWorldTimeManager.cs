@@ -5,92 +5,95 @@ using UnityEngine.Events;
 using System;
 using EmptyHouseGames.ProjectHolo.Collections;
 
-/// <summary>
-/// A Time Manager that will tick with the GameMode every frame. If there is no game mode in the scene the time manager will not be present
-/// </summary>
-public class EHWorldTimeManager : MonoBehaviour, ITickable, ISerializable
+namespace EmptyHouseGames.ProjectHolo.Managers
 {
-    public class WorldTimerState : EHStateHolder
+    /// <summary>
+    /// A Time Manager that will tick with the GameMode every frame. If there is no game mode in the scene the time manager will not be present
+    /// </summary>
+    public class EHWorldTimeManager : MonoBehaviour, ITickable, ISerializable
     {
-        public FWorldTimerNode[] TimedEventNodeList;
-        // Add in a list of world timer events
-    }
-
-    private WorldTimerState worldTimerState = new WorldTimerState();
-    private EHPriorityQueue<FWorldTimerNode> TimedEventNodeList = new EHPriorityQueue<FWorldTimerNode>();
-
-    #region override methods
-    public void Tick()
-    {
-        if (!TimedEventNodeList.IsEmpty())
+        public class WorldTimerState : EHStateHolder
         {
-            if (TimedEventNodeList.Peek().EndFrame > EHGameState.TotalTicksForMatch)
+            public FWorldTimerNode[] TimedEventNodeList;
+            // Add in a list of world timer events
+        }
+
+        private WorldTimerState worldTimerState = new WorldTimerState();
+        private EHPriorityQueue<FWorldTimerNode> TimedEventNodeList = new EHPriorityQueue<FWorldTimerNode>();
+
+        #region override methods
+        public void Tick()
+        {
+            if (!TimedEventNodeList.IsEmpty())
             {
-                return;
+                if (TimedEventNodeList.Peek().EndFrame > EHGameState.TotalTicksForMatch)
+                {
+                    return;
+                }
+                else
+                {
+                    FWorldTimerNode Node = TimedEventNodeList.Pop();
+                    Node.OnTimerEndEvent.Invoke();
+                }
             }
-            else
+        }
+
+        public MonoBehaviour BaseBehaviour { get { return this; } }
+
+        public EHStateHolder SaveStateHolder()
+        {
+            worldTimerState.TimedEventNodeList = TimedEventNodeList.ToArray();
+            return worldTimerState;
+        }
+
+        public void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            worldTimerState = (WorldTimerState)ReloadState;
+            TimedEventNodeList.Clear();
+            for (int i = 0; i < worldTimerState.TimedEventNodeList.Length; ++i)
             {
-                FWorldTimerNode Node = TimedEventNodeList.Pop();
-                Node.OnTimerEndEvent.Invoke();
+                TimedEventNodeList.Push(worldTimerState.TimedEventNodeList[i]);
             }
         }
-    }
+        #endregion override methods
 
-    public MonoBehaviour BaseBehaviour { get { return this; } }
+        #region timer functions
 
-    public EHStateHolder SaveStateHolder()
-    {
-        worldTimerState.TimedEventNodeList = TimedEventNodeList.ToArray();
-        return worldTimerState;
-    }
-
-    public void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        worldTimerState = (WorldTimerState)ReloadState;
-        TimedEventNodeList.Clear();
-        for (int i = 0; i < worldTimerState.TimedEventNodeList.Length; ++i)
+        public void SetTimedEvent(float TimerInSeconds, Action OnTimerEndEvent)
         {
-            TimedEventNodeList.Push(worldTimerState.TimedEventNodeList[i]);
+            FWorldTimerNode Node = new FWorldTimerNode()
+            {
+                EndFrame = EHGameInstance.Instance.GameState.r_CurrentFrame + Mathf.RoundToInt(TimerInSeconds/ EHTime.FixedDeltaTime),
+                OnTimerEndEvent = OnTimerEndEvent,
+            };
+
         }
-    }
-    #endregion override methods
 
-    #region timer functions
-
-    public void SetTimedEvent(float TimerInSeconds, Action OnTimerEndEvent)
-    {
-        FWorldTimerNode Node = new FWorldTimerNode()
+        //
+        public void CancelTimedEvent()
         {
-            EndFrame = EHGameInstance.Instance.GameState.r_CurrentFrame + Mathf.RoundToInt(TimerInSeconds/ EHTime.FixedDeltaTime),
-            OnTimerEndEvent = OnTimerEndEvent,
-        };
 
-    }
-
-    //
-    public void CancelTimedEvent()
-    {
-
-    }
-
-    private void OnTimedEventComplete()
-    {
-
-    }
-    #endregion timer functions
-}
-
-public struct FWorldTimerNode : IComparable
-{
-    public int EndFrame;
-    public Action OnTimerEndEvent;
-
-    public int CompareTo(object obj)
-    {
-        if ((obj == null) || !(obj is FWorldTimerNode))
-        {
-            return -1;
         }
-        return EndFrame - ((FWorldTimerNode)obj).EndFrame;
+
+        private void OnTimedEventComplete()
+        {
+
+        }
+        #endregion timer functions
+    }
+
+    public struct FWorldTimerNode : IComparable
+    {
+        public int EndFrame;
+        public Action OnTimerEndEvent;
+
+        public int CompareTo(object obj)
+        {
+            if ((obj == null) || !(obj is FWorldTimerNode))
+            {
+                return -1;
+            }
+            return EndFrame - ((FWorldTimerNode)obj).EndFrame;
+        }
     }
 }

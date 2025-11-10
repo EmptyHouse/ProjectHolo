@@ -1,6 +1,7 @@
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
 
-namespace EmptyHouseGames.ProjectHolo.Music
+namespace EmptyHouseGames.ProjectHolo.Audio
 {
     public class EHMusicPlayer : MonoBehaviour
     {

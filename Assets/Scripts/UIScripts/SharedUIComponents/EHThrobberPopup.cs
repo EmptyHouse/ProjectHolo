@@ -1,45 +1,51 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EHThrobberPopup : EHBaseScene
+using EmptyHouseGames.ProjectHolo.UI.HUD;
+
+
+namespace EmptyHouseGames.ProjectHolo.UI.Shared
 {
-    [SerializeField]
-    private Text PopupTitle;
-    [SerializeField]
-    private Image ThrobberImage;
-
-
-    [Header("Animation Values")]
-    [SerializeField]
-    private float ThrobberRotationTime = 2f;
-
-    #region monobehaivour methods
-    private void OnEnable()
+    public class EHThrobberPopup : EHBaseScene
     {
-        StartCoroutine(AnimateThrobber());
-    }
-    #endregion monobehaviour methods
+        [SerializeField]
+        private Text PopupTitle;
+        [SerializeField]
+        private Image ThrobberImage;
 
-    public void SetPopupTitleText(string UpdatedText)
-    {
-        PopupTitle.text = UpdatedText;
-    }
 
-    public IEnumerator AnimateThrobber()
-    {
-        float DegreesPerSecond = 360f / ThrobberRotationTime;
-        float TotalRotation = 0;
-        while (gameObject.activeSelf)
+        [Header("Animation Values")]
+        [SerializeField]
+        private float ThrobberRotationTime = 2f;
+
+        #region monobehaivour methods
+        private void OnEnable()
         {
-            yield return null;
-            TotalRotation += Time.deltaTime * DegreesPerSecond;
-            if (TotalRotation > 360f)
+            StartCoroutine(AnimateThrobber());
+        }
+        #endregion monobehaviour methods
+
+        public void SetPopupTitleText(string UpdatedText)
+        {
+            PopupTitle.text = UpdatedText;
+        }
+
+        public IEnumerator AnimateThrobber()
+        {
+            float DegreesPerSecond = 360f / ThrobberRotationTime;
+            float TotalRotation = 0;
+            while (gameObject.activeSelf)
             {
-                TotalRotation -= 360f;
+                yield return null;
+                TotalRotation += Time.deltaTime * DegreesPerSecond;
+                if (TotalRotation > 360f)
+                {
+                    TotalRotation -= 360f;
+                }
+                ThrobberImage.rectTransform.localRotation = Quaternion.Euler(0, 0, -TotalRotation);
             }
-            ThrobberImage.rectTransform.localRotation = Quaternion.Euler(0, 0, -TotalRotation);
         }
     }
 }
+

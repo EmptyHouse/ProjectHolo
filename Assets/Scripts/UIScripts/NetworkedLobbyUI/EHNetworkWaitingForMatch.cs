@@ -1,13 +1,16 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
+using EmptyHouseGames.ProjectHolo.UI.HUD;
 
-public class EHNetworkWaitingForMatch : EHBaseScene
+namespace EmptyHouseGames.ProjectHolo.UI.Networked
 {
-    public override void OnBackButtonPressed(bool IsDown, int Index)
+    public class EHNetworkWaitingForMatch : EHBaseScene
     {
-        base.OnBackButtonPressed(IsDown, Index);
-        EHMatchmakingService.LeaveLobby();
-        PopMe();
+        public override void OnBackButtonPressed(bool IsDown, int Index)
+        {
+            base.OnBackButtonPressed(IsDown, Index);
+            EHMatchmakingService.LeaveLobby();
+            PopMe();
+        }
     }
 }
+

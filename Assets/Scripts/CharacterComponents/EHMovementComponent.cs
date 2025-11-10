@@ -1,7 +1,9 @@
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
-using UnityEngine.Assertions.Must;
-using UnityEngine.Serialization;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Physics;
+using EmptyHouseGames.ProjectHolo.SpecialFX;
 
 namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 {

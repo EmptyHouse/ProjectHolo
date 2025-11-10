@@ -1,4 +1,6 @@
-﻿namespace EmptyHouseGames.ProjectHolo.Network
+﻿using EmptyHouseGames.ProjectHolo.Controllers;
+
+namespace EmptyHouseGames.ProjectHolo.Network
 {
     public class EHNetworkedController : EHBaseController
     {

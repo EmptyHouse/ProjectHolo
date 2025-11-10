@@ -1,9 +1,12 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class EHHitboxComponent : EHActorComponent, ISerializable
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+
+namespace EmptyHouseGames.ProjectHolo.Hitbox
+{
+    public class EHHitboxComponent : EHActorComponent, ISerializable
 {
     private class HitboxComponentStateHolder : EHStateHolder
     {
@@ -155,3 +158,5 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
     }
     #endregion
 }
+}
+

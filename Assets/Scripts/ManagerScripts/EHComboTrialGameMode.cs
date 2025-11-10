@@ -1,8 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
-public class EHComboTrialGameMode : EHLocalGameMode
+namespace EmptyHouseGames.ProjectHolo.Managers
 {
+    public class EHComboTrialGameMode : EHLocalGameMode
+    {
     
+    }
+
 }

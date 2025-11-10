@@ -1,116 +1,121 @@
 using System.Collections.Generic;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Animation;
+using EmptyHouseGames.ProjectHolo.Characters;
 using UnityEngine;
 
-public enum EHitFXType
+namespace EmptyHouseGames.ProjectHolo.SpecialFX
 {
-    HitConfirm,
-    HitBlocked,
-    TechEffect,
-    JumpEffect,
-    PushBlock,
-    SuperEffect,
-    Dash,
-    GuraSplash,
-}
-
-public class EHHitFX : EHSpawnableActor
-{
-    private int GameFXLayer;// Should make these serialized...
-    private int DefaultLayer;
-    [SerializeField] private List<FAnimProperties> FXClips = new List<FAnimProperties>();
-    [SerializeField] private SpriteRenderer FXSprite;
-
-    private class HitFXStateHolder : ActorStateHolder
+    public enum EHitFXType
     {
-        public int Layer;
+        HitConfirm,
+        HitBlocked,
+        TechEffect,
+        JumpEffect,
+        PushBlock,
+        SuperEffect,
+        Dash,
+        GuraSplash,
     }
 
-    private HitFXStateHolder hitFXStateHolder;
-
-    protected override void Awake()
+    public class EHHitFX : EHSpawnableActor
     {
-        base.Awake();
-        GameFXLayer = LayerMask.NameToLayer("GameFX");
-        DefaultLayer = LayerMask.NameToLayer("Default");
-        hitFXStateHolder = actorStateHolder as HitFXStateHolder;
-    }
+        private int GameFXLayer;// Should make these serialized...
+        private int DefaultLayer;
+        [SerializeField] private List<FAnimProperties> FXClips = new List<FAnimProperties>();
+        [SerializeField] private SpriteRenderer FXSprite;
 
-    protected override SceneComponentState InitializeActorStateHolder()
-    {
-        return new HitFXStateHolder();
-    }
-
-    protected void OnValidate()
-    {
-        if (!Application.isEditor) return;
-        foreach (FAnimProperties AnimProperty in FXClips)
+        private class HitFXStateHolder : ActorStateHolder
         {
-            if (AnimProperty.Clip)
-                AnimProperty.ClipHash = Animator.StringToHash(AnimProperty.Clip.name);
+            public int Layer;
         }
-    }
 
-    public override void OnSpawned()
-    {
-        base.OnSpawned();
-        r_ZRotation = 0;
-    }
+        private HitFXStateHolder hitFXStateHolder;
 
-    public override void OnDespawned()
-    {
-        base.OnDespawned();
-        FXSprite.transform.localScale = Vector3.one;
-        FXSprite.color = Color.white;
-    }
-
-    public void StartHitFX(EHitFXType HitFXType, bool ShouldFlip = false)
-    {
-        int FXIndex = (int) HitFXType;
-        if (FXIndex >= FXClips.Count)
+        protected override void Awake()
         {
-            Debug.LogWarning("Invalid parameter...");
-            return;
+            base.Awake();
+            GameFXLayer = LayerMask.NameToLayer("GameFX");
+            DefaultLayer = LayerMask.NameToLayer("Default");
+            hitFXStateHolder = actorStateHolder as HitFXStateHolder;
         }
-        FAnimProperties FXClip = FXClips[FXIndex];
-        ActorStateMachine.PlayState(FXClip.ClipHash);
-        r_Scale = new FVector2(ShouldFlip ? -1 : 1, 1);
-        switch (HitFXType)
+
+        protected override SceneComponentState InitializeActorStateHolder()
         {
-            case EHitFXType.JumpEffect:
-                FXSprite.gameObject.layer = DefaultLayer;
-                break;
-            default:
-                FXSprite.gameObject.layer = GameFXLayer;
-                break;
+            return new HitFXStateHolder();
         }
-    }
+
+        protected void OnValidate()
+        {
+            if (!Application.isEditor) return;
+            foreach (FAnimProperties AnimProperty in FXClips)
+            {
+                if (AnimProperty.Clip)
+                    AnimProperty.ClipHash = Animator.StringToHash(AnimProperty.Clip.name);
+            }
+        }
+
+        public override void OnSpawned()
+        {
+            base.OnSpawned();
+            r_ZRotation = 0;
+        }
+
+        public override void OnDespawned()
+        {
+            base.OnDespawned();
+            FXSprite.transform.localScale = Vector3.one;
+            FXSprite.color = Color.white;
+        }
+
+        public void StartHitFX(EHitFXType HitFXType, bool ShouldFlip = false)
+        {
+            int FXIndex = (int) HitFXType;
+            if (FXIndex >= FXClips.Count)
+            {
+                Debug.LogWarning("Invalid parameter...");
+                return;
+            }
+            FAnimProperties FXClip = FXClips[FXIndex];
+            ActorStateMachine.PlayState(FXClip.ClipHash);
+            r_Scale = new FVector2(ShouldFlip ? -1 : 1, 1);
+            switch (HitFXType)
+            {
+                case EHitFXType.JumpEffect:
+                    FXSprite.gameObject.layer = DefaultLayer;
+                    break;
+                default:
+                    FXSprite.gameObject.layer = GameFXLayer;
+                    break;
+            }
+        }
     
-    // Called by the animator and will tell us to destroy our effect. This will have to be replaced by a spawnpool that will play nicely with rollback
-    public void OnFXAnimationComplete()
-    {
-        DespawnMe();
+        // Called by the animator and will tell us to destroy our effect. This will have to be replaced by a spawnpool that will play nicely with rollback
+        public void OnFXAnimationComplete()
+        {
+            DespawnMe();
+        }
+
+        [System.Serializable]
+        private class FAnimProperties
+        {
+            public EHState Clip;
+            [HideInInspector, SerializeField] 
+            public int ClipHash;
+        }
+
+        public override EHStateHolder SaveStateHolder()
+        {
+            base.SaveStateHolder();
+            hitFXStateHolder.Layer = FXSprite.gameObject.layer;
+            return hitFXStateHolder;
+        }
+
+        public override void LoadStateHolder(EHStateHolder ReloadedState)
+        {
+            base.LoadStateHolder(ReloadedState);
+            hitFXStateHolder = ReloadedState as HitFXStateHolder;
+            FXSprite.gameObject.layer = hitFXStateHolder.Layer;
+        }
     }
 
-    [System.Serializable]
-    private class FAnimProperties
-    {
-        public EHState Clip;
-        [HideInInspector, SerializeField] 
-        public int ClipHash;
-    }
-
-    public override EHStateHolder SaveStateHolder()
-    {
-        base.SaveStateHolder();
-        hitFXStateHolder.Layer = FXSprite.gameObject.layer;
-        return hitFXStateHolder;
-    }
-
-    public override void LoadStateHolder(EHStateHolder ReloadedState)
-    {
-        base.LoadStateHolder(ReloadedState);
-        hitFXStateHolder = ReloadedState as HitFXStateHolder;
-        FXSprite.gameObject.layer = hitFXStateHolder.Layer;
-    }
 }

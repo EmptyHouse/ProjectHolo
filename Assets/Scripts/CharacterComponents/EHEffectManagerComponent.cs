@@ -1,161 +1,166 @@
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class EHEffectManagerComponent : EHActorComponent, ITickable, ISerializable
+namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    private class EffectManagerStateHolder : EHStateHolder
+    public class EHEffectManagerComponent : EHActorComponent, ITickable, ISerializable
     {
-        public UnityAction<EEffectType> OnEffectAdded;
-        public UnityAction<EEffectType> OnEffectRemoved;
-        public List<EHEffect> ActiveEffects;
-    }
-
-    private EffectManagerStateHolder effectManagerStateHolder;
-    
-    public UnityAction<EEffectType> r_OnEffectAdded;
-    public UnityAction<EEffectType> r_OnEffectRemoved;
-    private List<EHEffect> r_ActiveEffects = new List<EHEffect>();
-
-    protected override void Awake()
-    {
-        base.Awake();
-        effectManagerStateHolder = new EffectManagerStateHolder();
-    }
-
-    public void ApplyEffect(EHEffect Effect)
-    {
-        Effect.InitializeEffect(this);
-        if (r_ActiveEffects.Count > 0)
+        private class EffectManagerStateHolder : EHStateHolder
         {
-            for (int i = r_ActiveEffects.Count - 1; i >= 0; --i)
+            public UnityAction<EEffectType> OnEffectAdded;
+            public UnityAction<EEffectType> OnEffectRemoved;
+            public List<EHEffect> ActiveEffects;
+        }
+
+        private EffectManagerStateHolder effectManagerStateHolder;
+    
+        public UnityAction<EEffectType> r_OnEffectAdded;
+        public UnityAction<EEffectType> r_OnEffectRemoved;
+        private List<EHEffect> r_ActiveEffects = new List<EHEffect>();
+
+        protected override void Awake()
+        {
+            base.Awake();
+            effectManagerStateHolder = new EffectManagerStateHolder();
+        }
+
+        public void ApplyEffect(EHEffect Effect)
+        {
+            Effect.InitializeEffect(this);
+            if (r_ActiveEffects.Count > 0)
             {
-                EHEffect OtherEffect = r_ActiveEffects[i];
-                if (Effect.IsEffectSameType(OtherEffect))
+                for (int i = r_ActiveEffects.Count - 1; i >= 0; --i)
                 {
-                    switch (Effect.StackType)
+                    EHEffect OtherEffect = r_ActiveEffects[i];
+                    if (Effect.IsEffectSameType(OtherEffect))
                     {
-                        case EStackType.Multiple:
+                        switch (Effect.StackType)
+                        {
+                            case EStackType.Multiple:
                             
-                            break;
-                        case EStackType.SingleCount:
-                            // If an effect of the same type is found we will replace it with the new effect
-                            RemoveEffect(OtherEffect, true);
-                            break;
-                        case EStackType.Stackable:
-                            // If an effect of the same type is found we will increment the stack count
-                            ((EHStackableEffect)OtherEffect).IncrementStack();
-                            return;
+                                break;
+                            case EStackType.SingleCount:
+                                // If an effect of the same type is found we will replace it with the new effect
+                                RemoveEffect(OtherEffect, true);
+                                break;
+                            case EStackType.Stackable:
+                                // If an effect of the same type is found we will increment the stack count
+                                ((EHStackableEffect)OtherEffect).IncrementStack();
+                                return;
+                        }
                     }
                 }
             }
+            Effect.OnBeginEffect();
+            AddEffect(Effect);
         }
-        Effect.OnBeginEffect();
-        AddEffect(Effect);
-    }
 
-    private void AddEffect(EHEffect Effect)
-    {
-        r_ActiveEffects.Add(Effect);
-        r_OnEffectAdded?.Invoke(Effect.EffectType);
-    }
-
-    public void RemoveAllEffects()
-    {
-        foreach (EHEffect Effect in r_ActiveEffects)
+        private void AddEffect(EHEffect Effect)
         {
-            Effect.OnEndEffect();
-            EHGameInstance.Instance.SpawnPoolManager.DespawnEffect(Effect);
+            r_ActiveEffects.Add(Effect);
+            r_OnEffectAdded?.Invoke(Effect.EffectType);
         }
-        r_ActiveEffects.Clear();
-    }
 
-    public void RemoveEffect(EHEffect Effect, bool IgnoreEndEffect = false)
-    {
-        if (r_ActiveEffects.Contains(Effect))
+        public void RemoveAllEffects()
         {
-            Effect.OnEndEffect();
-            r_ActiveEffects.Remove(Effect);
-            EHGameInstance.Instance.SpawnPoolManager.DespawnEffect(Effect);
-        }
-        if (!IgnoreEndEffect)
-        {
-            r_OnEffectRemoved?.Invoke(Effect.EffectType);
-        }
-    }
-
-    public void RemoveEffectByType(EEffectType EffectType)
-    {
-        EHEffect EffectToRemove = null;
-        foreach (EHEffect Effect in r_ActiveEffects)
-        {
-            if (Effect.EffectType == EffectType)
+            foreach (EHEffect Effect in r_ActiveEffects)
             {
-                EffectToRemove = Effect;
-                break;
+                Effect.OnEndEffect();
+                EHGameInstance.Instance.SpawnPoolManager.DespawnEffect(Effect);
+            }
+            r_ActiveEffects.Clear();
+        }
+
+        public void RemoveEffect(EHEffect Effect, bool IgnoreEndEffect = false)
+        {
+            if (r_ActiveEffects.Contains(Effect))
+            {
+                Effect.OnEndEffect();
+                r_ActiveEffects.Remove(Effect);
+                EHGameInstance.Instance.SpawnPoolManager.DespawnEffect(Effect);
+            }
+            if (!IgnoreEndEffect)
+            {
+                r_OnEffectRemoved?.Invoke(Effect.EffectType);
             }
         }
 
-        if (EffectToRemove != null)
+        public void RemoveEffectByType(EEffectType EffectType)
         {
-            RemoveEffect(EffectToRemove);
-        }
-    }
-
-    public bool ContainsEffectOfType(EEffectType EffectType)
-    {
-        foreach (EHEffect Effect in r_ActiveEffects)
-        {
-            if (Effect.EffectType == EffectType) return true;
-        }
-
-        return false;
-    }
-
-    #region override methods
-    public void Tick()
-    {
-        for (int i = r_ActiveEffects.Count - 1; i >= 0; --i)
-        {
-            EHEffect Effect = r_ActiveEffects[i];
-            if (Effect.r_ReadyToRemove)
+            EHEffect EffectToRemove = null;
+            foreach (EHEffect Effect in r_ActiveEffects)
             {
-                RemoveEffect(Effect);
-                continue;
+                if (Effect.EffectType == EffectType)
+                {
+                    EffectToRemove = Effect;
+                    break;
+                }
             }
-            Effect.TickEffect();
-        }
-    }
 
-    public MonoBehaviour BaseBehaviour => this;
-
-    public EHEffect GetFirstEffectOfType(EEffectType EffectType)
-    {
-        foreach (EHEffect Effect in r_ActiveEffects)
-        {
-            if (Effect.EffectType == EffectType)
+            if (EffectToRemove != null)
             {
-                return Effect;
+                RemoveEffect(EffectToRemove);
             }
         }
 
-        return null;
-    }
-    #endregion override methods
+        public bool ContainsEffectOfType(EEffectType EffectType)
+        {
+            foreach (EHEffect Effect in r_ActiveEffects)
+            {
+                if (Effect.EffectType == EffectType) return true;
+            }
 
-    public EHStateHolder SaveStateHolder()
-    {
-        effectManagerStateHolder.OnEffectAdded = r_OnEffectAdded;
-        effectManagerStateHolder.OnEffectRemoved = r_OnEffectRemoved;
-        effectManagerStateHolder.ActiveEffects = new List<EHEffect>(r_ActiveEffects);
-        return effectManagerStateHolder;
-    }
+            return false;
+        }
 
-    public void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        effectManagerStateHolder = ReloadState as EffectManagerStateHolder;
-        r_OnEffectAdded = effectManagerStateHolder.OnEffectAdded;
-        r_OnEffectRemoved = effectManagerStateHolder.OnEffectRemoved;
-        r_ActiveEffects = effectManagerStateHolder.ActiveEffects;
+        #region override methods
+        public void Tick()
+        {
+            for (int i = r_ActiveEffects.Count - 1; i >= 0; --i)
+            {
+                EHEffect Effect = r_ActiveEffects[i];
+                if (Effect.r_ReadyToRemove)
+                {
+                    RemoveEffect(Effect);
+                    continue;
+                }
+                Effect.TickEffect();
+            }
+        }
+
+        public MonoBehaviour BaseBehaviour => this;
+
+        public EHEffect GetFirstEffectOfType(EEffectType EffectType)
+        {
+            foreach (EHEffect Effect in r_ActiveEffects)
+            {
+                if (Effect.EffectType == EffectType)
+                {
+                    return Effect;
+                }
+            }
+
+            return null;
+        }
+        #endregion override methods
+
+        public EHStateHolder SaveStateHolder()
+        {
+            effectManagerStateHolder.OnEffectAdded = r_OnEffectAdded;
+            effectManagerStateHolder.OnEffectRemoved = r_OnEffectRemoved;
+            effectManagerStateHolder.ActiveEffects = new List<EHEffect>(r_ActiveEffects);
+            return effectManagerStateHolder;
+        }
+
+        public void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            effectManagerStateHolder = ReloadState as EffectManagerStateHolder;
+            r_OnEffectAdded = effectManagerStateHolder.OnEffectAdded;
+            r_OnEffectRemoved = effectManagerStateHolder.OnEffectRemoved;
+            r_ActiveEffects = effectManagerStateHolder.ActiveEffects;
+        }
     }
 }

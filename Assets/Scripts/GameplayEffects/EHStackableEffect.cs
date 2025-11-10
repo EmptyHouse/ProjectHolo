@@ -1,37 +1,42 @@
-using UnityEngine;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+
 using UnityEngine.Events;
 
-public class EHStackableEffect : EHEffect
+namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
-    public UnityAction<int> OnStackCountUpdatedDel;
-    public int StackCount { get; private set; }
-
-    public override void InitializeEffect(EHEffectManagerComponent EffectManager)
+    public class EHStackableEffect : EHEffect
     {
-        base.InitializeEffect(EffectManager);
-        StackType = EStackType.Stackable;
-    }
+        public UnityAction<int> OnStackCountUpdatedDel;
+        public int StackCount { get; private set; }
 
-    public void IncrementStack(int Count = 1)
-    {
-        StackCount += Count;
-        OnStackCountUpdated();
-    }
+        public override void InitializeEffect(EHEffectManagerComponent EffectManager)
+        {
+            base.InitializeEffect(EffectManager);
+            StackType = EStackType.Stackable;
+        }
+
+        public void IncrementStack(int Count = 1)
+        {
+            StackCount += Count;
+            OnStackCountUpdated();
+        }
     
-    public void DecrementStack(int Count = 1)
-    {
-        StackCount -= Count;
-        OnStackCountUpdated();
+        public void DecrementStack(int Count = 1)
+        {
+            StackCount -= Count;
+            OnStackCountUpdated();
+        }
+
+        public void ResetStack()
+        {
+            StackCount = 0;
+            OnStackCountUpdated();
+        }
+
+        public virtual void OnStackCountUpdated()
+        {
+            OnStackCountUpdatedDel?.Invoke(StackCount);
+        }
     }
 
-    public void ResetStack()
-    {
-        StackCount = 0;
-        OnStackCountUpdated();
-    }
-
-    public virtual void OnStackCountUpdated()
-    {
-        OnStackCountUpdatedDel?.Invoke(StackCount);
-    }
 }

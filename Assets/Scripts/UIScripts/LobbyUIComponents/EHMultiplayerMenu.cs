@@ -1,8 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using EmptyHouseGames.ProjectHolo.UI.HUD;
 
-public class EHMultiplayerMenu : EHBaseScene
+namespace EmptyHouseGames.ProjectHolo.UI.Lobby
 {
+    public class EHMultiplayerMenu : EHBaseScene
+    {
     
+    }
 }
+

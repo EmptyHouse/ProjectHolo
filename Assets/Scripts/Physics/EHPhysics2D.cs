@@ -1,9 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
 
-public class EHPhysics2D : EHActorComponent, ISerializable
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Managers;
+
+namespace EmptyHouseGames.ProjectHolo.Physics
+{
+    public class EHPhysics2D : EHActorComponent, ISerializable
 {
     #region const values
     public const float GravityConst = 9.8f;
@@ -132,4 +134,6 @@ public class EHPhysics2D : EHActorComponent, ISerializable
         UseGravity = physicsStateHolder.UseGravity;
     }
     #endregion override methods
+}
+
 }

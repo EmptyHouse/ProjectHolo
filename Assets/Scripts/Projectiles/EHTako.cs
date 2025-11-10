@@ -1,8 +1,15 @@
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Physics;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.Controllers;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.Managers;
+
 using UnityEngine;
 
-public class EHTako : EHBaseProjectile, ITickable
+namespace EmptyHouseGames.ProjectHolo.Projectiles
+{
+    public class EHTako : EHBaseProjectile, ITickable
 {
     private class TakoStateHolder : ActorStateHolder
     {
@@ -147,3 +154,5 @@ public class EHTako : EHBaseProjectile, ITickable
         takoStateHolder = ReloadedState as TakoStateHolder;
     }
 }
+}
+

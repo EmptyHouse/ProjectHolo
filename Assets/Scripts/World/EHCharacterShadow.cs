@@ -1,18 +1,18 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
+using EmptyHouseGames.ProjectHolo.Characters;
 using UnityEngine;
 
-public class EHCharacterShadow : MonoBehaviour
+namespace EmptyHouseGames.ProjectHolo.World
 {
-    private const float MaxHeight = 8;
-    public EHPlayableCharacter AssociatedCharacter { get; set; }
-    
-    public void LateUpdate()
+    public class EHCharacterShadow : MonoBehaviour
     {
-        transform.position = new Vector2(AssociatedCharacter.r_Position.X, 0);
-        transform.localScale =
-            Vector3.one * Mathf.Clamp(1 - (AssociatedCharacter.r_Position.Y) / MaxHeight, 0, 1);
+        private const float MaxHeight = 8;
+        public EHPlayableCharacter AssociatedCharacter { get; set; }
+    
+        public void LateUpdate()
+        {
+            transform.position = new Vector2(AssociatedCharacter.r_Position.X, 0);
+            transform.localScale =
+                Vector3.one * Mathf.Clamp(1 - (AssociatedCharacter.r_Position.Y) / MaxHeight, 0, 1);
+        }
     }
 }

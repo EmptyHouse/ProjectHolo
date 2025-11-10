@@ -2,10 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EHStateNull : EHState
+namespace EmptyHouseGames.ProjectHolo.Animation
 {
-    public override int EvaluateExitState()
+    public class EHStateNull : EHState
     {
-        return 0;
+        public override int EvaluateExitState()
+        {
+            return 0;
+        }
     }
 }
+

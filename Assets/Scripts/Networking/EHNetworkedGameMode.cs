@@ -1,5 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Controllers;
+using EmptyHouseGames.ProjectHolo.Managers;
 using Unity.Netcode;
 using UnityEngine;
 

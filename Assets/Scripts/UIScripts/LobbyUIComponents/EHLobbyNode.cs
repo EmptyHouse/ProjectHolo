@@ -1,28 +1,29 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using EmptyHouseGames.ProjectHolo.UI.Shared;
 
-public class EHLobbyNode : EHButton
+namespace EmptyHouseGames.ProjectHolo.UI.Lobby
 {
-    public FLobbyInfo CachedLobbyInfo;
-
-    #region monobehaviour methods
-    private void Awake()
+    public class EHLobbyNode : EHButton
     {
+        public FLobbyInfo CachedLobbyInfo;
+
+        #region monobehaviour methods
+        private void Awake()
+        {
         
-    }
-    #endregion monobehaviour methods
+        }
+        #endregion monobehaviour methods
 
-    #region input functions
-    public void OnSelectNode()
+        #region input functions
+        public void OnSelectNode()
+        {
+
+        }
+        #endregion input functions
+    }
+
+    public struct FLobbyInfo
     {
-
+        public string LobbyHost;
+        public string LobbyAddress;
     }
-    #endregion input functions
-}
-
-public struct FLobbyInfo
-{
-    public string LobbyHost;
-    public string LobbyAddress;
 }

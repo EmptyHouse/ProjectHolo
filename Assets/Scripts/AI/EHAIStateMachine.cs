@@ -1,6 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.Controllers;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Managers;
 using Random = UnityEngine.Random;
 
 namespace EmptyHouseGames.ProjectHolo.AI

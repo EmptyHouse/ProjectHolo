@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Core;
+using EmptyHouseGames.ProjectHolo.Managers;
 
 
 /// <summary>
 /// Base class of an object that exists in the scene. This default object does not have any kind of display. Good objects such as cameras, that exist in the world, but do not
 /// have a visual component to them.
 /// For Objects that exist in the world with a visual component, you may want to use BaseActor instead
+///
+/// NOTE: this likely should be moved to another section of the code base. perhaps the core folder...
 /// </summary>
 public class EHSceneComponent : MonoBehaviour, ISerializable
 {

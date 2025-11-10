@@ -1,129 +1,135 @@
 using System;
 using UnityEngine;
 
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Managers;
 
-public enum EEffectType
+
+namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
-    Default,
-    HitFreeze,
-    HitStun,
-    Knockback,
-    Combo,
-    Super,
-    Dash,
-    CameraShake,
+    public enum EEffectType
+    {
+        Default,
+        HitFreeze,
+        HitStun,
+        Knockback,
+        Combo,
+        Super,
+        Dash,
+        CameraShake,
     
-    // Gura Specific
-    GuraTridentHold,
-}
+        // Gura Specific
+        GuraTridentHold,
+    }
 
-public enum EStackType
-{
-    SingleCount,
-    Multiple,
-    Stackable,
-}
+    public enum EStackType
+    {
+        SingleCount,
+        Multiple,
+        Stackable,
+    }
 
 // TO-DO implement this to function for Instant effects
-public enum EEffectDuration
-{
-    Instant,  // Calls BeginEffect, OnEndEffect and is removed from the manager in the same frame  
-    Duration, // Will be removed after duration (in frames) is reached
-    Infinite, // Must be manually removed
-}
-
-public class EffectStateHolder : EHStateHolder
-{
-    public bool ReadyToRemove;
-    public int FramesPassed;
-    public EHEffectManagerComponent EffectManagerComponent;
-}
-
-[Serializable]
-public class EHEffect : ScriptableObject, ISerializable
-{
-    public EffectStateHolder EffectSaveState;
-
-    protected EHEffectManagerComponent r_EffectManagerComponent
+    public enum EEffectDuration
     {
-        get => EffectSaveState.EffectManagerComponent;
-        set => EffectSaveState.EffectManagerComponent = value;
-    }
-    
-    public EEffectType EffectType { get; protected set; } = EEffectType.Default;
-    public EStackType StackType { get; protected set; } = EStackType.SingleCount;
-    public EEffectDuration DurationType { get; protected set; } = EEffectDuration.Infinite;
-    [SerializeField] protected int DurationFrames;
-
-    // Serialize
-    public bool r_ReadyToRemove
-    {
-        get => EffectSaveState.ReadyToRemove;
-        set => EffectSaveState.ReadyToRemove = value;
-    }
-    protected int r_FramesPassed
-    {
-        get => EffectSaveState.FramesPassed;
-        set => EffectSaveState.FramesPassed = value;
+        Instant,  // Calls BeginEffect, OnEndEffect and is removed from the manager in the same frame  
+        Duration, // Will be removed after duration (in frames) is reached
+        Infinite, // Must be manually removed
     }
 
-    protected virtual EffectStateHolder CreateNewEffectSaveState() => new EffectStateHolder();
-
-    protected virtual void Awake()
+    public class EffectStateHolder : EHStateHolder
     {
-        EffectSaveState = CreateNewEffectSaveState();
+        public bool ReadyToRemove;
+        public int FramesPassed;
+        public EHEffectManagerComponent EffectManagerComponent;
     }
 
-
-    public virtual void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
+    [Serializable]
+    public class EHEffect : ScriptableObject, ISerializable
     {
-        r_EffectManagerComponent = EffectManagerComponent;
-        r_ReadyToRemove = false;
-    }
+        public EffectStateHolder EffectSaveState;
 
-    public virtual void OnBeginEffect()
-    {
-        r_FramesPassed = 0;
-    }
-
-    public virtual void OnEndEffect() { }
-
-    public virtual void TickEffect()
-    {
-        switch (DurationType)
+        protected EHEffectManagerComponent r_EffectManagerComponent
         {
-            case EEffectDuration.Duration:
-                ++r_FramesPassed;
-                if (r_FramesPassed >= DurationFrames) 
-                    r_ReadyToRemove = true;
-                break;
+            get => EffectSaveState.EffectManagerComponent;
+            set => EffectSaveState.EffectManagerComponent = value;
         }
-    }
-
-    public bool IsEffectSameType(EHEffect Effect)
-    {
-        if (Effect.EffectType == EEffectType.Default) return false;
-        return EffectType == Effect.EffectType;
-    }
-
-    public void SetDurationFrames(int DurationFrames)
-    {
-        this.DurationFrames = DurationFrames;
-    }
     
-    #region override functions
-    public virtual EHStateHolder SaveStateHolder()
-    {
-        return EffectSaveState;
-    }
+        public EEffectType EffectType { get; protected set; } = EEffectType.Default;
+        public EStackType StackType { get; protected set; } = EStackType.SingleCount;
+        public EEffectDuration DurationType { get; protected set; } = EEffectDuration.Infinite;
+        [SerializeField] protected int DurationFrames;
 
-    public virtual void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        EffectSaveState = ReloadState as EffectStateHolder;
-    }
-    #endregion
-    protected EHLocalGameMode GetLocalGameMode()
-    {
-        return EHGameInstance.Instance.GameMode as EHLocalGameMode;
+        // Serialize
+        public bool r_ReadyToRemove
+        {
+            get => EffectSaveState.ReadyToRemove;
+            set => EffectSaveState.ReadyToRemove = value;
+        }
+        protected int r_FramesPassed
+        {
+            get => EffectSaveState.FramesPassed;
+            set => EffectSaveState.FramesPassed = value;
+        }
+
+        protected virtual EffectStateHolder CreateNewEffectSaveState() => new EffectStateHolder();
+
+        protected virtual void Awake()
+        {
+            EffectSaveState = CreateNewEffectSaveState();
+        }
+
+
+        public virtual void InitializeEffect(EHEffectManagerComponent EffectManagerComponent)
+        {
+            r_EffectManagerComponent = EffectManagerComponent;
+            r_ReadyToRemove = false;
+        }
+
+        public virtual void OnBeginEffect()
+        {
+            r_FramesPassed = 0;
+        }
+
+        public virtual void OnEndEffect() { }
+
+        public virtual void TickEffect()
+        {
+            switch (DurationType)
+            {
+                case EEffectDuration.Duration:
+                    ++r_FramesPassed;
+                    if (r_FramesPassed >= DurationFrames) 
+                        r_ReadyToRemove = true;
+                    break;
+            }
+        }
+
+        public bool IsEffectSameType(EHEffect Effect)
+        {
+            if (Effect.EffectType == EEffectType.Default) return false;
+            return EffectType == Effect.EffectType;
+        }
+
+        public void SetDurationFrames(int DurationFrames)
+        {
+            this.DurationFrames = DurationFrames;
+        }
+    
+        #region override functions
+        public virtual EHStateHolder SaveStateHolder()
+        {
+            return EffectSaveState;
+        }
+
+        public virtual void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            EffectSaveState = ReloadState as EffectStateHolder;
+        }
+        #endregion
+        protected EHLocalGameMode GetLocalGameMode()
+        {
+            return EHGameInstance.Instance.GameMode as EHLocalGameMode;
+        }
     }
 }
