@@ -9,7 +9,8 @@ namespace EmptyHouseGames.ProjectHolo.Managers
     struct FEffectData
     {
         public EHEffect Effect;
-        public int FrameCreated;
+        // The simulation tick (EHGameState.r_SimulationTick) this effect instance was created on
+        public int TickCreated;
     }
 
     /// <summary>
@@ -33,7 +34,9 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         private Dictionary<string, EHQueue<EHEffect>> r_SpawnPoolEffectDictionary =
             new Dictionary<string, EHQueue<EHEffect>>();
     
-        private List<FEffectData> SpawnedEffects;
+        // Every effect instance this pool has created, in creation order. Used to destroy effects that were created
+        // after the frame we roll back to.
+        private readonly List<FEffectData> CreatedEffects = new List<FEffectData>();
 
         public void InitializeSpawnPool()
         {
@@ -42,6 +45,42 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 SpawnPoolDictionary = new Dictionary<string, EHQueue<EHSpawnableActor>>(),
                 SpawnPoolEffectDictionary = new Dictionary<string, EHQueue<EHEffect>>()
             };
+        }
+
+        /// <summary>
+        /// Creates instances of a spawnable actor ahead of time and puts them in the pool. Do this at match start for
+        /// anything that can be spawned during a match: creating objects mid-match is slow and, during a rollback,
+        /// they have to be destroyed and created again.
+        /// </summary>
+        public void PrewarmObject(EHSpawnableActor Prefab, int Count)
+        {
+            if (Prefab == null) return;
+            r_SpawnPoolDictionary.TryGetValue(Prefab.name, out EHQueue<EHSpawnableActor> ExistingQueue);
+            int AlreadyPooled = ExistingQueue?.Size ?? 0;
+            for (int i = AlreadyPooled; i < Count; ++i)
+            {
+                EHSpawnableActor NewObject = CreateObject(Prefab, null);
+                if (NewObject == null) return;
+                // Make sure the object is marked active so that DespawnObject fully disables it
+                NewObject.r_IsActive = true;
+                DespawnObject(NewObject);
+            }
+        }
+
+        /// <summary>
+        /// Creates instances of an effect ahead of time and puts them in the pool. See PrewarmObject
+        /// </summary>
+        public void PrewarmEffect(EHEffect EffectPrefab, int Count)
+        {
+            if (EffectPrefab == null) return;
+            r_SpawnPoolEffectDictionary.TryGetValue(EffectPrefab.name, out EHQueue<EHEffect> ExistingQueue);
+            int AlreadyPooled = ExistingQueue?.Size ?? 0;
+            for (int i = AlreadyPooled; i < Count; ++i)
+            {
+                EHEffect NewEffect = CreateEffect(EffectPrefab);
+                if (NewEffect == null) return;
+                DespawnEffect(NewEffect);
+            }
         }
 
         public T SpawnObject<T>(EHSpawnableActor Prefab, FVector2 Position, EHActor Owner = null) where T : EHSpawnableActor
@@ -121,6 +160,11 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 NewEffect.name = EffectPrefab.name;
                 EHLocalGameMode GameMode = EHGameInstance.Instance.GameMode as EHLocalGameMode;
                 GameMode.AddSerializable(NewEffect);
+                CreatedEffects.Add(new FEffectData()
+                {
+                    Effect = NewEffect,
+                    TickCreated = EHGameInstance.Instance.GameState.r_SimulationTick,
+                });
             }
             else
             {
@@ -191,8 +235,40 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         public void LoadStateHolder(EHStateHolder ReloadState)
         {
             spawnPoolStateHolder = ReloadState as SpawnPoolStateHolder;
-            r_SpawnPoolDictionary = spawnPoolStateHolder.SpawnPoolDictionary;
-            r_SpawnPoolEffectDictionary = spawnPoolStateHolder.SpawnPoolEffectDictionary;
+            // Copy the queues so that spawning/despawning never changes the saved state we loaded from
+            r_SpawnPoolDictionary = new Dictionary<string, EHQueue<EHSpawnableActor>>();
+            foreach (var SpawnPoolKeyValue in spawnPoolStateHolder.SpawnPoolDictionary)
+            {
+                r_SpawnPoolDictionary.Add(SpawnPoolKeyValue.Key, SpawnPoolKeyValue.Value.Copy());
+            }
+
+            r_SpawnPoolEffectDictionary = new Dictionary<string, EHQueue<EHEffect>>();
+            foreach (var SpawnPoolKeyValue in spawnPoolStateHolder.SpawnPoolEffectDictionary)
+            {
+                r_SpawnPoolEffectDictionary.Add(SpawnPoolKeyValue.Key, SpawnPoolKeyValue.Value.Copy());
+            }
+        }
+
+        /// <summary>
+        /// Rollback helper. Destroys effect instances that were created after the given simulation tick. They did not
+        /// exist in the state we are rolling back to, so nothing references them anymore.
+        /// Pooled actors are destroyed by the game mode (EHLocalGameMode.RemoveObjectsCreatedAfterTick).
+        /// </summary>
+        public void DestroyEffectsCreatedAfterTick(int Tick)
+        {
+            for (int i = CreatedEffects.Count - 1; i >= 0; --i)
+            {
+                if (CreatedEffects[i].TickCreated <= Tick)
+                {
+                    return;
+                }
+
+                if (CreatedEffects[i].Effect != null)
+                {
+                    Destroy(CreatedEffects[i].Effect);
+                }
+                CreatedEffects.RemoveAt(i);
+            }
         }
     }
 }

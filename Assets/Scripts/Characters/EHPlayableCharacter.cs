@@ -31,6 +31,13 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         {
             public FCharacterStatData[] CharacterStats;
             public bool IsAttacking;
+
+            protected override void CopyCollections()
+            {
+                base.CopyCollections();
+                // Stats are changed in place (SetCharacterStatInt), so a save must not share the live array
+                if (CharacterStats != null) CharacterStats = (FCharacterStatData[])CharacterStats.Clone();
+            }
         }
         
         private static readonly int Anim_CharacterWin = Animator.StringToHash("Win");
@@ -55,7 +62,15 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         [SerializeField]
         private string CharacterId;
         [SerializeField] private ECharacterType CharacterType;
-        
+
+        [Header("Rollback")]
+        [Tooltip("Projectiles/FX this character can spawn during a match. They are created at match start so nothing has to be instantiated mid-match")]
+        [SerializeField] private EHSpawnableActor[] PrewarmSpawnables = new EHSpawnableActor[0];
+        [Tooltip("Effects this character can apply during a match. They are created at match start so nothing has to be instantiated mid-match")]
+        [SerializeField] private EHEffect[] PrewarmEffects = new EHEffect[0];
+        [Tooltip("How many instances of each prewarmed object/effect to create")]
+        [SerializeField] private int PrewarmCount = 2;
+
         public EHBaseController CharacterController { get; private set; }
         public EHBoxCollider2D BoxCollider2D { get; private set; }
         public EHCharacterAttackComponent AttackComponent { get; private set; }
@@ -211,6 +226,22 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         public int GetStamina() => r_CharacterStats[(int) ECharacterStats.Stamina].Value;
         public void SetStamina(int Value) => SetCharacterStatInt((byte) ECharacterStats.Stamina, Value);
         public ECharacterType GetCharacterType() => CharacterType;
+
+        /// <summary>
+        /// Fills the spawn pool with everything this character can spawn. Called once at match start
+        /// </summary>
+        public void PrewarmSpawnPool(EHSpawnPoolManager SpawnPoolManager)
+        {
+            SpawnPoolManager.PrewarmEffect(EXEffect, PrewarmCount);
+            foreach (EHSpawnableActor Spawnable in PrewarmSpawnables)
+            {
+                SpawnPoolManager.PrewarmObject(Spawnable, PrewarmCount);
+            }
+            foreach (EHEffect Effect in PrewarmEffects)
+            {
+                SpawnPoolManager.PrewarmEffect(Effect, PrewarmCount);
+            }
+        }
 
         public void ResetPlayerCharacter()
         {

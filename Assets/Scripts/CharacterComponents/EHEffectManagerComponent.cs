@@ -160,7 +160,8 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             effectManagerStateHolder = ReloadState as EffectManagerStateHolder;
             r_OnEffectAdded = effectManagerStateHolder.OnEffectAdded;
             r_OnEffectRemoved = effectManagerStateHolder.OnEffectRemoved;
-            r_ActiveEffects = effectManagerStateHolder.ActiveEffects;
+            // Copy so that adding/removing effects never changes the saved state we loaded from
+            r_ActiveEffects = new List<EHEffect>(effectManagerStateHolder.ActiveEffects);
         }
     }
 }

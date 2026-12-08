@@ -15,6 +15,9 @@ public class EHGameState : MonoBehaviour, ISerializable
     {
         // The current input frame for our game. This will start incrementing until the match starts
         public int CurrentFrame;
+        // Counts every call to TickGameFrame and never resets during a match (unlike CurrentFrame, which resets
+        // every round and only advances during InMatch). Used by rollback to tell which objects were created after a save.
+        public int SimulationTick;
         public int CurrentMatchRound;
         
         // The current game state
@@ -52,6 +55,12 @@ public class EHGameState : MonoBehaviour, ISerializable
         private set => gameStateHolder.CurrentFrame = value; 
     }
     
+    public int r_SimulationTick
+    {
+        get => gameStateHolder.SimulationTick;
+        private set => gameStateHolder.SimulationTick = value;
+    }
+
     public int TotalRoundsToWin { get; private set; } = 2;
 
     public int r_CurrentMatchRound
@@ -67,6 +76,14 @@ public class EHGameState : MonoBehaviour, ISerializable
 
     public virtual void InitializeGameState()
     {
+    }
+
+    /// <summary>
+    /// Called once at the start of every game mode tick, in every match state.
+    /// </summary>
+    public void AdvanceSimulationTick()
+    {
+        ++r_SimulationTick;
     }
 
     #region override methods

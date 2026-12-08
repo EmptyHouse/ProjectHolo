@@ -283,8 +283,9 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         public void LoadStateHolder(EHStateHolder ReloadState)
         {
             physicsManagerStateHolder = ReloadState as PhysicsManagerStateHolder;
-            PhysicsList = physicsManagerStateHolder.PhysicsList;
-            BoxColliderList = physicsManagerStateHolder.BoxColliderList;
+            // Copy so the live collections never change the saved state we loaded from
+            PhysicsList = new HashSet<EHPhysics2D>(physicsManagerStateHolder.PhysicsList);
+            BoxColliderList = new List<EHBoxCollider2D>(physicsManagerStateHolder.BoxColliderList);
         }
     }
 }

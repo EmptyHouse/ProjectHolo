@@ -23,7 +23,28 @@ namespace EmptyHouseGames.ProjectHolo.Debugging
         [SerializeField] 
         private bool displayPositions = false;
     
+        [Header("Rollback Test")]
+        [SerializeField, Tooltip("While in a local or training match, repeatedly rolls back and replays frames and " +
+                                 "checks the game state comes out the same. Mismatches are logged as errors naming the " +
+                                 "objects and fields that differ. Sounds will play more than once while this is on.")]
+        private bool rollbackTestEnabled = false;
+
+        [SerializeField, Tooltip("How many frames to roll back each test. Online play rolls back roughly 1-8 frames")]
+        [Range(1, 30)]
+        private int rollbackTestFrames = 7;
+
+        [SerializeField, Tooltip("Run the test every N frames. 1 = every frame (slowest, catches the most)")]
+        [Min(1)]
+        private int rollbackTestInterval = 1;
+
+        [SerializeField, Tooltip("Pause the editor on the first mismatch so you can inspect the scene")]
+        private bool rollbackTestBreakOnFailure = false;
+
         public static bool SkipMatchIntro => instance && instance.skipMatchIntro;
+        public static bool RollbackTestEnabled => instance && instance.rollbackTestEnabled;
+        public static int RollbackTestFrames => instance ? instance.rollbackTestFrames : 7;
+        public static int RollbackTestInterval => instance ? instance.rollbackTestInterval : 1;
+        public static bool RollbackTestBreakOnFailure => instance && instance.rollbackTestBreakOnFailure;
     
         private void Awake()
         {

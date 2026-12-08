@@ -10,6 +10,7 @@ using EmptyHouseGames.ProjectHolo.Controllers;
 using EmptyHouseGames.ProjectHolo.DataTables;
 using EmptyHouseGames.ProjectHolo.Debugging;
 using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.PlayerState;
 using EmptyHouseGames.ProjectHolo.UI.Game;
 using EmptyHouseGames.ProjectHolo.UI.HUD;
@@ -60,7 +61,8 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
         private struct FTickableWrapper
         {
-            public int FrameAdded;
+            // The simulation tick (EHGameState.r_SimulationTick) this tickable was added on
+            public int TickAdded;
             public ITickable Tickable;
         }
         public EHFollowCamera MainGameCamera { get; private set; }
@@ -98,11 +100,185 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             // EHDebugUI.Instance.PrintMessage($"Tickable Actor List: {TickableActorList.Count}");
             // EHDebugUI.Instance.PrintMessage($"Serialized Object List: {Debug_GameSerializationManager.DebugSerializedObjectCount()}");
             // EHDebugUI.Instance.PrintMessage($"Frame: {GameState.r_CurrentFrame}");
+            if (IsRollbackTestEnabled())
+            {
+                RunRollbackTestFrame();
+            }
             TickGameFrame();
         }
 
+        /// <summary>
+        /// True while we are re-simulating frames after a rollback. Anything that should only happen once per real
+        /// frame (reading hardware input, sounds, HUD effects) should check this.
+        /// </summary>
+        public bool IsResimulating { get; protected set; }
+
+        /// <summary>
+        /// Every serializable in the match is registered here. Saving only happens in online matches and when the
+        /// rollback test is enabled, so in a normal local match this only costs the list of registrations.
+        /// </summary>
+        protected readonly EHGameSerializationManager GameSerializationManager = new EHGameSerializationManager();
+
+        /// <summary>
+        /// Restores the save taken before the given round frame was simulated, then re-simulates up to where we were.
+        /// Replayed InMatch frames are saved again so later rollbacks use the corrected timeline.
+        /// </summary>
+        /// <returns>False if there was no save for that frame. Nothing is changed in that case</returns>
+        protected bool RollbackAndReplay(int Frame)
+        {
+            int RealCurrentTick = GameState.r_SimulationTick;
+            if (!GameSerializationManager.LoadGameStateAtFrame(Frame, out int SavedTick))
+            {
+                return false;
+            }
+            RemoveObjectsCreatedAfterTick(SavedTick);
+
+            // Replay exactly as many ticks as we rewound. Counting ticks instead of round frames means this always
+            // ends, even if a replayed frame ends the round (round frames stop advancing outside of InMatch).
+            IsResimulating = true;
+            try
+            {
+                int TicksToReplay = RealCurrentTick - SavedTick;
+                for (int i = 0; i < TicksToReplay; ++i)
+                {
+                    if (GameState.r_MatchState == EHGameState.EMatchState.InMatch)
+                    {
+                        GameSerializationManager.SaveGameState();
+                    }
+                    TickGameFrame();
+                }
+            }
+            finally
+            {
+                IsResimulating = false;
+            }
+            return true;
+        }
+
+        #region rollback test
+        // Editor-only test that checks the game can roll back and replay without changing the outcome.
+        // Turn it on with the "Rollback Test" options on the EHCheatComponent in the scene. While it runs:
+        // every N frames we record a checksum of the whole game state, roll back K frames, replay them with the
+        // same inputs, and check the checksum matches. A mismatch means some state is not saved/restored correctly,
+        // or the simulation does something that is not deterministic. The log names the objects and fields that differ.
+        private int RollbackTestFrameCounter;
+        private int RollbackTestsPassed;
+        private int RollbackTestsFailed;
+        private int RollbackTestsSkipped;
+
+        /// <summary>
+        /// Online game modes save and roll back on their own and must not run the local test
+        /// </summary>
+        protected virtual bool AllowsRollbackTest => true;
+
+        /// <summary>
+        /// Return false while the mode is in a configuration the test can not handle (e.g. training slow motion)
+        /// </summary>
+        protected virtual bool CanRunRollbackTestThisFrame() => true;
+
+        private bool IsRollbackTestEnabled() => AllowsRollbackTest && EHCheatComponent.RollbackTestEnabled;
+
+        private void RunRollbackTestFrame()
+        {
+            if (GameState.r_MatchState != EHGameState.EMatchState.InMatch)
+            {
+                return;
+            }
+
+            int Frame = GameState.r_CurrentFrame;
+            int RollbackFrames = Mathf.Clamp(EHCheatComponent.RollbackTestFrames, 1, EHGameSerializationManager.MaxRollbackFrames - 1);
+            int Interval = Mathf.Max(1, EHCheatComponent.RollbackTestInterval);
+            int TargetFrame = Frame - RollbackFrames;
+
+            if (++RollbackTestFrameCounter % Interval == 0 && TargetFrame >= 0)
+            {
+                if (!CanRunRollbackTestThisFrame() || !GameSerializationManager.HasSavedStateAtFrame(TargetFrame))
+                {
+                    ++RollbackTestsSkipped;
+                }
+                else
+                {
+                    RunRollbackTest(Frame, TargetFrame);
+                }
+            }
+
+            // Save the state before this frame is simulated, the same way the online mode does
+            GameSerializationManager.SaveGameState();
+            EHDebugUI.Instance?.PrintMessage($"Rollback test ({RollbackFrames}f): {RollbackTestsPassed} passed, " +
+                                             $"{RollbackTestsFailed} failed, {RollbackTestsSkipped} skipped");
+        }
+
+        private void RunRollbackTest(int Frame, int TargetFrame)
+        {
+            EHStateHolder[] StateBefore = GameSerializationManager.CaptureCurrentState();
+            int TickBefore = GameState.r_SimulationTick;
+
+            if (!RollbackAndReplay(TargetFrame))
+            {
+                ++RollbackTestsSkipped;
+                return;
+            }
+
+            EHStateHolder[] StateAfter = GameSerializationManager.CaptureCurrentState();
+            string Mismatches = FindStateMismatches(StateBefore, StateAfter);
+            if (GameState.r_SimulationTick != TickBefore)
+            {
+                Mismatches = $"Simulation tick is {GameState.r_SimulationTick} after the replay, expected {TickBefore}\n" + Mismatches;
+            }
+
+            if (string.IsNullOrEmpty(Mismatches))
+            {
+                ++RollbackTestsPassed;
+                return;
+            }
+
+            ++RollbackTestsFailed;
+            Debug.LogError($"[Rollback Test] State changed after rolling back from frame {Frame} to frame {TargetFrame} " +
+                           $"and replaying. Either this state is not saved/restored, or it is changed by something " +
+                           $"outside the game tick.\n{Mismatches}");
+            if (EHCheatComponent.RollbackTestBreakOnFailure)
+            {
+                Debug.Break();
+            }
+        }
+
+        private const int MaxMismatchesToReport = 10;
+
+        private string FindStateMismatches(EHStateHolder[] Before, EHStateHolder[] After)
+        {
+            System.Text.StringBuilder Report = new System.Text.StringBuilder();
+            if (Before.Length != After.Length)
+            {
+                Report.AppendLine($"Number of serializables changed: {Before.Length} before, {After.Length} after");
+            }
+
+            int Reported = 0;
+            int Count = Mathf.Min(Before.Length, After.Length);
+            for (int i = 0; i < Count && Reported < MaxMismatchesToReport; ++i)
+            {
+                if (EHStateChecksum.Compute(Before[i]) == EHStateChecksum.Compute(After[i])) continue;
+
+                ++Reported;
+                Report.Append(" - ").Append(GameSerializationManager.DescribeSerializable(i)).Append(": ");
+                Dictionary<string, ulong> FieldsBefore = EHStateChecksum.ComputePerField(Before[i]);
+                Dictionary<string, ulong> FieldsAfter = EHStateChecksum.ComputePerField(After[i]);
+                List<string> ChangedFields = new List<string>();
+                foreach (KeyValuePair<string, ulong> Field in FieldsBefore)
+                {
+                    if (!FieldsAfter.TryGetValue(Field.Key, out ulong AfterHash) || AfterHash != Field.Value)
+                    {
+                        ChangedFields.Add(Field.Key);
+                    }
+                }
+                Report.AppendLine(ChangedFields.Count > 0 ? string.Join(", ", ChangedFields) : "(state type changed)");
+            }
+            return Report.ToString();
+        }
+        #endregion rollback test
+
         protected void TickGameFrame()
         {
+            GameState.AdvanceSimulationTick();
             switch (GameState.r_MatchState)
             {
                 case EHGameState.EMatchState.PreGame:
@@ -163,7 +339,9 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                     }
                     break;
                 case EHGameState.EMatchState.InMatch:
-                    UpdateControllerInputs();
+                    // Inputs for replayed frames are already in the input history. Reading the hardware again would
+                    // overwrite them with whatever is being held right now.
+                    if (!IsResimulating) UpdateControllerInputs();
                     UpdateGameFrame();
                     if (GameState.TicksRemaining <= 0)
                     {
@@ -234,7 +412,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             {
                 TickableActorList.Add(new FTickableWrapper()
                 {
-                    FrameAdded = GameState.r_CurrentFrame,
+                    TickAdded = GameState.r_SimulationTick,
                     Tickable =  Tickable
                 });
             }
@@ -295,11 +473,31 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             MainGameCamera = InstantiateObject(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
             AddSerializable(EHGameInstance.Instance.SpawnPoolManager);
             EHGameInstance.Instance.SpawnPoolManager.InitializeSpawnPool();
+            PrewarmSpawnPool();
             AddSerializable(this);
             AddSerializable(GameState);
             AddSerializable(EHGameInstance.Instance.HitboxManager);
             AddSerializable(EHGameInstance.Instance.PhysicsManager);
             StartIntro();
+        }
+
+        // How many of each shared hit effect to create up front. Both players can be in hitstun/knockback/hitfreeze at once
+        private const int DefaultEffectPrewarmCount = 4;
+
+        /// <summary>
+        /// Creates pooled objects/effects up front so nothing is instantiated mid-match. Objects created mid-match
+        /// work with rollback (they are destroyed and recreated), but it is slower and allocates during gameplay.
+        /// </summary>
+        private void PrewarmSpawnPool()
+        {
+            EHSpawnPoolManager SpawnPool = EHGameInstance.Instance.SpawnPoolManager;
+            SpawnPool.PrewarmEffect(DefaultKnockbackEffect, DefaultEffectPrewarmCount);
+            SpawnPool.PrewarmEffect(DefaultHitstunEffect, DefaultEffectPrewarmCount);
+            SpawnPool.PrewarmEffect(DefaultHitFreezEffect, DefaultEffectPrewarmCount);
+            foreach (EHBaseController Controller in GameState.PlayerControllers)
+            {
+                Controller.PossessedCharacter?.PrewarmSpawnPool(SpawnPool);
+            }
         }
 
         private const string PauseMenuSceneName = "PauseMenu";
@@ -326,35 +524,45 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             ResetGameForRound();
         }
 
-        private void DeleteTickableComponentsFromFrame(int FrameToReturn)
+        /// <summary>
+        /// Rollback helper. Destroys every actor, effect and tickable that was created after the given simulation tick,
+        /// so the scene only contains objects that existed when that tick's state was saved.
+        /// Call this together with EHGameSerializationManager.LoadGameStateAtFrame, which unregisters their serializables.
+        /// </summary>
+        protected void RemoveObjectsCreatedAfterTick(int Tick)
         {
-            for (int i = TickableActorList.Count - 1; i >= 0; --i)
-            {
-                if (TickableActorList[i].FrameAdded >= FrameToReturn)
-                {
-                    TickableActorList.RemoveAt(i);
-                }
-                else
-                {
-                    return;
-                }
-            }
-        }
-
-        private void DeleteActorsFromFrame(int FrameToReturn)
-        {
+            HashSet<GameObject> DestroyedObjects = new HashSet<GameObject>();
+            // Actors are added in creation order, so we can stop at the first actor that is old enough
             for (int i = ActiveActors.Count - 1; i >= 0; --i)
             {
-                if (ActiveActors[i].FrameCreated >= FrameToReturn)
+                EHActor Actor = ActiveActors[i];
+                if (Actor != null && Actor.TickCreated <= Tick)
                 {
-                    Destroy(ActiveActors[i].gameObject);
-                    ActiveActors.RemoveAt(i);
+                    break;
                 }
-                else
-                {
-                    return;
-                }
+
+                ActiveActors.RemoveAt(i);
+                if (Actor == null) continue;
+                DestroyedObjects.Add(Actor.gameObject);
+                // Destroy is delayed until the end of the frame. Deactivate now so the object stops affecting the
+                // frames we are about to re-simulate.
+                Actor.gameObject.SetActive(false);
+                Destroy(Actor.gameObject);
             }
+
+            for (int i = TickableActorList.Count - 1; i >= 0; --i)
+            {
+                if (TickableActorList[i].TickAdded <= Tick)
+                {
+                    break;
+                }
+                TickableActorList.RemoveAt(i);
+            }
+
+            PendingTickableActorList.RemoveAll(Tickable =>
+                Tickable.BaseBehaviour == null || DestroyedObjects.Contains(Tickable.BaseBehaviour.gameObject));
+
+            EHGameInstance.Instance.SpawnPoolManager.DestroyEffectsCreatedAfterTick(Tick);
         }
 
         #region override methods
@@ -437,6 +645,12 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         private void OnMatchStateChanged(EHGameState.EMatchState MatchState, EHGameState.EMatchState OldState)
         {
             FramesPassed = 0;
+            if (MatchState == EHGameState.EMatchState.InMatch && OldState != EHGameState.EMatchState.InMatch &&
+                OldState != EHGameState.EMatchState.GamePaused)
+            {
+                // Round frames restart from 0 each round, so saves from the previous round would match the wrong frames
+                GameSerializationManager.ClearAllSavedStates();
+            }
             switch (MatchState)
             {
                 case EHGameState.EMatchState.EndWinPose:
@@ -518,6 +732,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
         public virtual void AddSerializable(ISerializable Serializable)
         {
+            GameSerializationManager.AddSerializable(GameState.r_SimulationTick, Serializable);
         }
 
         public EHStateHolder SaveStateHolder()

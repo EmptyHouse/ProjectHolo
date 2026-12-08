@@ -81,7 +81,8 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
         public void LoadStateHolder(EHStateHolder ReloadState)
         {
             hitboxManagerStateHolder = ReloadState as HitboxManagerStateHolder;
-            HitboxComponentList = hitboxManagerStateHolder.HitboxComponentList;
+            // Copy so the live list never changes the saved state we loaded from
+            HitboxComponentList = new List<EHHitboxComponent>(hitboxManagerStateHolder.HitboxComponentList);
         }
     }
 }

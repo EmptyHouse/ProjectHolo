@@ -24,14 +24,18 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         #endregion monobehaviour methods
 
+        // NOTE: Older networking path. EHNetworkedGameMode_DelayBased.RollbackToFrame is the maintained rollback code.
         public void ReloadStateAtFrame(int FrameToReload)
         {
-            SerializationManager.ReloadSavedGameStateAtFrame(FrameToReload);
+            if (SerializationManager.LoadGameStateAtFrame(FrameToReload, out int SavedTick))
+            {
+                RemoveObjectsCreatedAfterTick(SavedTick);
+            }
         }
 
         public void ClearStatesAtFrame(int FrameToClear)
         {
-            SerializationManager.ClearStatesAtFrame(FrameToClear);
+            // Saved states are stored in a fixed size ring buffer and no longer need to be cleared one frame at a time
         }
 
         public override void InitializeGameMode(FWorldSettings WorldSettings)
@@ -51,7 +55,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             T NewActor = base.InstantiateObject(Actor, Position);
             foreach(ISerializable SerializableComponent in NewActor.GetComponentsInChildren<ISerializable>())
             {
-                SerializationManager.AddSerializable(GameState.r_CurrentFrame, SerializableComponent);
+                SerializationManager.AddSerializable(GameState.r_SimulationTick, SerializableComponent);
             }
             return NewActor;
         }

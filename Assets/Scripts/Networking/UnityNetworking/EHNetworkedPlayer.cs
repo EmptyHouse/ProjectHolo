@@ -123,13 +123,10 @@ namespace EmptyHouseGames.ProjectHolo.Network
                     if (FrameOverride >= 0) NetworkedController.AssignSyncedInputFromNetwork(FrameOverride, (EHBaseController.EButtonInput)Inputs[i]);
                 }
             
+                // Saved states live in a fixed size ring buffer, so confirmed frames no longer need to be cleared here
                 if (RequiresRollBack)
                 {
                     GameMode.RollbackToFrame(ConflictFrame);
-                }
-                else
-                {
-                    GameMode.ClearSerializationFrames(LastSyncedFrame);
                 }
             }
         

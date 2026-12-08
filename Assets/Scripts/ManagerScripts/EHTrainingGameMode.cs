@@ -105,6 +105,10 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             }
         }
 
+        // In slow motion, UpdateGameFrame skips frames based on TrainingFramesPassed, which is not part of the saved
+        // state, so a replay would skip different frames than the original. Only test at normal speed.
+        protected override bool CanRunRollbackTestThisFrame() => FrameTimeScale == 1;
+
         public EHTrainingHitbox GetTrainingHitboxSprite() => TrainingHitbox;
         public EHTrainingCollider2D GetTrainingColliderSprite() => TrainingCollider;
         public EHTrainingHitstunMeter GetTrainingHitstunMeter() => TrainingHitstunMeter;

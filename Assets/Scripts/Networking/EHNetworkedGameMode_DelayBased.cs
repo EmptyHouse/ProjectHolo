@@ -26,7 +26,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private EHNetworkedPlayer NonLocalPlayer;
         private ESyncState CurrentSyncState;
         public int RoundFrameOffset { get; private set; } = 0;
-        private EHGameSerializationManager NetworkedSerializationManager = new EHGameSerializationManager();
 
         protected override void Start()
         {
@@ -107,7 +106,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             Time = 0;
             if (IsInMatchState)
             {
-                NetworkedSerializationManager.SaveGameState();
+                GameSerializationManager.SaveGameState();
             }
             base.Update();
         }
@@ -239,32 +238,34 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
     
         // Game Serialization
-        public void ClearSerializationFrames(int Frame)
-        {
-            NetworkedSerializationManager.ClearStatesAtFrame(Frame);
-        }
 
-        public void RollbackToFrame(int Frame)
+        /// <summary>
+        /// Called when the remote player's real input differs from what we predicted.
+        /// </summary>
+        /// <param name="ConflictInputFrame">The round frame the mispredicted input was pressed on. This is the
+        /// "true" input frame used by EHBaseController.Get/AssignTrueButtonInputAtFrame, so the input is first read
+        /// by the simulation InputButtonDelay frames later.</param>
+        public void RollbackToFrame(int ConflictInputFrame)
         {
-            int RealCurrentFrame = GameState.r_CurrentFrame;
-            if (RealCurrentFrame <= Frame + EHBaseController.InputButtonDelay)
+            // The first simulated frame that read the wrong input. Saves are labeled with the frame they were taken
+            // before, so loading this save replays exactly the frames that used the bad prediction.
+            int FirstWrongFrame = ConflictInputFrame + EHBaseController.InputButtonDelay;
+            if (GameState.r_CurrentFrame <= FirstWrongFrame)
             {
-                ClearSerializationFrames(Frame);
+                // We have not simulated that frame yet, so the corrected input will simply be used when we get there
                 return;
             }
-            // EHDebugUI.Instance.PrintMessage($"Conflict Frame: {Frame.ToString()} Real Frame: {RealCurrentFrame.ToString()}", 2f);
-            NetworkedSerializationManager.ReloadSavedGameStateAtFrame(Frame);
-            while (GameState.r_CurrentFrame < RealCurrentFrame)
+
+            if (!RollbackAndReplay(FirstWrongFrame))
             {
-                TickGameFrame();
+                Debug.LogError($"Rollback failed: no saved state for frame {FirstWrongFrame} (current frame " +
+                               $"{GameState.r_CurrentFrame}). It is older than {EHGameSerializationManager.MaxRollbackFrames} " +
+                               "frames or was never saved. The players are now out of sync.");
             }
         }
 
-        public override void AddSerializable(ISerializable Serializable)
-        {
-            base.AddSerializable(Serializable);
-            NetworkedSerializationManager.AddSerializable(GameState.r_CurrentFrame, Serializable);
-        }
+        // This mode saves and rolls back on its own, so the local rollback test must not run here
+        protected override bool AllowsRollbackTest => false;
 
         // private void InitializeSyncRequestIfHost()
         // {

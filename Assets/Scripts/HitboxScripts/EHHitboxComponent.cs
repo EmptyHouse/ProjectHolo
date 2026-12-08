@@ -153,7 +153,8 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
     public void LoadStateHolder(EHStateHolder ReloadState)
     {
         hitboxComponentStateHolder = ReloadState as HitboxComponentStateHolder;
-        AttackedHitboxComponents = hitboxComponentStateHolder.AttackedHitboxComponents;
+        // Copy so the live list never changes the saved state we loaded from
+        AttackedHitboxComponents = new List<EHHitboxComponent>(hitboxComponentStateHolder.AttackedHitboxComponents);
         OnHitboxEntered = hitboxComponentStateHolder.OnHitboxEntered;
     }
     #endregion

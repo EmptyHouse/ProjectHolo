@@ -44,7 +44,9 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         public EHAudioActorComponent AudioActorComponent { get; private set; }
         public EHDamageableComponent DamageComponent { get; private set; }
         public EHHitboxComponent HitboxComponent { get; private set; }
-        public int FrameCreated { get; private set; }
+        // The simulation tick (EHGameState.r_SimulationTick) this actor was created on. Used by rollback to destroy
+        // actors that did not exist yet at the frame we are rolling back to.
+        public int TickCreated { get; private set; }
 
 
 
@@ -68,7 +70,7 @@ namespace EmptyHouseGames.ProjectHolo.Characters
             r_Scale = transform.localScale;
             r_ZRotation = transform.eulerAngles.z;
 
-            FrameCreated = EHGameInstance.Instance.GameState.r_CurrentFrame;
+            TickCreated = EHGameInstance.Instance.GameState.r_SimulationTick;
         }
 
         #endregion monobehaviour methods
