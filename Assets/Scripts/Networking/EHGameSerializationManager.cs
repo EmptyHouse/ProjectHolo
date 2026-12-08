@@ -15,6 +15,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
     }
 
     
+    
     /// <summary>
     /// This script will keep track of all objects that need to be serialized for rollback. This class is in our Networking Namespace because it is primarily used in the case of online multiplayer.
     /// </summary>
