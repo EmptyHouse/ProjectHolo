@@ -9,7 +9,7 @@ class SliderStateHolder : EHStateHolder
     public int Value;
 }
 
-public class EHSlider : MonoBehaviour, ISerializable
+public class EHSlider : MonoBehaviour, ISerializable, IRollbackTestIgnored
 {
     public UnityEvent<int> OnValueChanged;
     

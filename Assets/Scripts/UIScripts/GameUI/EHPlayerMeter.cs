@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace EmptyHouseGames.ProjectHolo.UI.Game
 {
-    public class EHPlayerMeter : MonoBehaviour, ISerializable
+    public class EHPlayerMeter : MonoBehaviour, ISerializable, IRollbackTestIgnored
     {
         private class PlayerMeterStateHolder : EHStateHolder
         {

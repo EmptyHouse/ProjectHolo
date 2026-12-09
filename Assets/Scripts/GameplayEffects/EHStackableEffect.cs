@@ -7,7 +7,12 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
     public class EHStackableEffect : EHEffect
     {
         public UnityAction<int> OnStackCountUpdatedDel;
-        public int StackCount { get; private set; }
+        // Stored in the saved state so a rollback restores the combo count
+        public int StackCount
+        {
+            get => EffectSaveState.StackCount;
+            private set => EffectSaveState.StackCount = value;
+        }
 
         public override void InitializeEffect(EHEffectManagerComponent EffectManager)
         {

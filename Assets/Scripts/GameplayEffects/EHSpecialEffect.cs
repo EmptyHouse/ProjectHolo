@@ -236,7 +236,8 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         {
             base.LoadStateHolder(ReloadState);
             specialEffectStateHolder = ReloadState as SpecialEffectStateHolder;
-            r_AfterEffectTrailingData = specialEffectStateHolder.AfterEffectTrailingData;
+            // Copy so the live game never writes into the saved state we loaded from
+            r_AfterEffectTrailingData = (FAfterEffectTrailingData[])specialEffectStateHolder.AfterEffectTrailingData?.Clone();
         
             for (int i = 0; i < AfterEffectSprites.Count; ++i)
             {

@@ -115,7 +115,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             OpponentKnockbackEffect.KnockbackInstigator = KnockbackInstigator;
             float XVelocity = -r_KnockbackVelocity.X;
             OpponentKnockbackEffect.r_KnockbackVelocity = new FVector2(XVelocity, 0);
-            OpponentKnockbackEffect.DurationFrames = DurationFrames;
+            OpponentKnockbackEffect.SetDurationFrames(r_DurationFrames);
             OpponentEffectManager.ApplyEffect(OpponentKnockbackEffect);
             r_ReadyToRemove = true;
         }

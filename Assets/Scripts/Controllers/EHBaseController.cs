@@ -38,6 +38,12 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         // The character that our controller will possess
         public EHPlayableCharacter PossessedCharacter { get; set; }
         public EHPlayerState PlayerState { get; set; }
+        /// <summary>
+        /// True for controllers whose inputs are produced by the game itself (training dummy, AI) rather than read from
+        /// a device. Their TickInput is part of the simulation and runs again when frames are replayed after a
+        /// rollback, so it must only depend on state the controller saves.
+        /// </summary>
+        public virtual bool IsSimulationDriven => false;
         // The input history throughout one round
         protected EButtonInput[] InputHistory = new EButtonInput[InputHistorySize];
         protected int CurrentFrame => EHGameInstance.Instance.GameState.r_CurrentFrame;

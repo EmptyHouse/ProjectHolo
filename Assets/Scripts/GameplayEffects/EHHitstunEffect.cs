@@ -117,7 +117,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             AssociatedActor?.ActorStateMachine?.SetBool(Anim_Hitstun, false);
         }
 
-        public int GetHitstunFramesRemaining() => DurationFrames - r_FramesPassed;
+        public int GetHitstunFramesRemaining() => r_DurationFrames - r_FramesPassed;
 
         public override void LoadStateHolder(EHStateHolder ReloadState)
         {

@@ -16,9 +16,80 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
     }
     
     // We may have to include something to swap between different types of controllers for our training mode in the future...
-    public class EHTrainingController : EHBaseController
+    public class EHTrainingController : EHBaseController, ISerializable
     {
-        
+        #region rollback
+        // The dummy's inputs are produced by the simulation (TickInput, reactions to being hit, scripted supers), so
+        // its timers and the inputs it has written around the current frame are game state.
+        // Recording state is NOT saved: recording/playback is started by the player's button presses, which happen
+        // outside the game tick, and a rollback must not undo them.
+        private class TrainingControllerStateHolder : EHStateHolder
+        {
+            public int BlockFirstTimer;
+            public EButtonInput ButtonInput;
+            public int BurstFrame;
+            public ushort LastHitFrame;
+            public int BlockAfterHitTimer;
+            public int SuperTimer;
+            public int InputWindowStartFrame;
+            public EButtonInput[] InputWindow;
+
+            protected override void CopyCollections()
+            {
+                InputWindow = (EButtonInput[])InputWindow?.Clone();
+            }
+        }
+
+        // Inputs the dummy writes go at most this far from the current frame (scripted supers write ~11 frames ahead,
+        // wake-up reactions write a few frames back)
+        private const int InputWindowFramesBefore = 8;
+        private const int InputWindowFramesAfter = 40;
+        private TrainingControllerStateHolder trainingStateHolder = new TrainingControllerStateHolder();
+
+        public override bool IsSimulationDriven => true;
+
+        public EHStateHolder SaveStateHolder()
+        {
+            trainingStateHolder.BlockFirstTimer = BlockFirstTimer;
+            trainingStateHolder.ButtonInput = ButtonInput;
+            trainingStateHolder.BurstFrame = BurstFrame;
+            trainingStateHolder.LastHitFrame = LastHitFrame;
+            trainingStateHolder.BlockAfterHitTimer = BlockAfterHitTimer;
+            trainingStateHolder.SuperTimer = SuperTimer;
+
+            int WindowLength = InputWindowFramesBefore + InputWindowFramesAfter;
+            if (trainingStateHolder.InputWindow == null || trainingStateHolder.InputWindow.Length != WindowLength)
+            {
+                trainingStateHolder.InputWindow = new EButtonInput[WindowLength];
+            }
+            trainingStateHolder.InputWindowStartFrame = CurrentFrame - InputWindowFramesBefore;
+            for (int i = 0; i < WindowLength; ++i)
+            {
+                trainingStateHolder.InputWindow[i] = GetButtonInputAtFrame(trainingStateHolder.InputWindowStartFrame + i);
+            }
+            return trainingStateHolder;
+        }
+
+        public void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            trainingStateHolder = ReloadState as TrainingControllerStateHolder;
+            if (trainingStateHolder == null) return;
+            BlockFirstTimer = trainingStateHolder.BlockFirstTimer;
+            ButtonInput = trainingStateHolder.ButtonInput;
+            BurstFrame = trainingStateHolder.BurstFrame;
+            LastHitFrame = trainingStateHolder.LastHitFrame;
+            BlockAfterHitTimer = trainingStateHolder.BlockAfterHitTimer;
+            SuperTimer = trainingStateHolder.SuperTimer;
+            // While recording, the player's device writes this dummy's inputs (outside the game tick), so they are
+            // device inputs and must not be undone
+            if (trainingStateHolder.InputWindow == null || RecordingState == ERecordingState.Recording) return;
+            for (int i = 0; i < trainingStateHolder.InputWindow.Length; ++i)
+            {
+                AssignButtonInputAtFrame(trainingStateHolder.InputWindowStartFrame + i, trainingStateHolder.InputWindow[i]);
+            }
+        }
+        #endregion rollback
+
         private const int BlockFirstTimeToWait = 20;
         private int BlockFirstTimer = 0;
         private EButtonInput ButtonInput;

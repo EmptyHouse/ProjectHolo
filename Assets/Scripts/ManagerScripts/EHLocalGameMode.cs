@@ -61,14 +61,16 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
         private struct FTickableWrapper
         {
-            // The simulation tick (EHGameState.r_SimulationTick) this tickable was added on
+            // The simulation tick (EHGameState.r_SimulationTick) this tickable was registered on (put in the pending list)
+            public int TickRequested;
+            // The simulation tick it moved from the pending list into the tick list (end of that tick's UpdateGameFrame)
             public int TickAdded;
             public ITickable Tickable;
         }
         public EHFollowCamera MainGameCamera { get; private set; }
         // A list of all our tickable actors in the game
         private List<FTickableWrapper> TickableActorList = new List<FTickableWrapper>();
-        private List<ITickable> PendingTickableActorList = new List<ITickable>();
+        private List<FTickableWrapper> PendingTickableActorList = new List<FTickableWrapper>();
         private List<EHActor> ActiveActors = new List<EHActor>();
     
         // Premade Effects. May want to move this somewhere else later...
@@ -137,9 +139,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         /// Replayed InMatch frames are saved again so later rollbacks use the corrected timeline.
         /// </summary>
         /// <returns>False if there was no save for that frame. Nothing is changed in that case</returns>
-        /// <param name="OnBeforeReplayFrame">Optional debug hook, called with the round frame number at the start of
-        /// each replayed InMatch frame, before it is saved and simulated</param>
-        protected bool RollbackAndReplay(int Frame, System.Action<int> OnBeforeReplayFrame = null)
+        protected bool RollbackAndReplay(int Frame)
         {
             int RealCurrentTick = GameState.r_SimulationTick;
             if (!GameSerializationManager.LoadGameStateAtFrame(Frame, out int SavedTick))
@@ -158,7 +158,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 {
                     if (GameState.r_MatchState == EHGameState.EMatchState.InMatch)
                     {
-                        OnBeforeReplayFrame?.Invoke(GameState.r_CurrentFrame);
                         GameSerializationManager.SaveGameState();
                     }
                     TickGameFrame();
@@ -229,26 +228,17 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             EHStateHolder[] StateBefore = GameSerializationManager.CaptureCurrentState();
             int TickBefore = GameState.r_SimulationTick;
 
-            // Keep the original saves of the frames we are about to replay (replaying saves over them). Comparing
-            // each replayed frame against its original tells us the first frame where the replay went differently.
+            // Keep the original saves of the frames we are about to replay. The replay saves over them, so if the test
+            // fails we can compare the two timelines frame by frame and report where they first split. This only keeps
+            // references, so it costs nothing when the test passes.
             Dictionary<int, EHStateHolder[]> OriginalSaves = new Dictionary<int, EHStateHolder[]>();
             for (int f = TargetFrame + 1; f < Frame; ++f)
             {
                 EHStateHolder[] Save = GameSerializationManager.PeekSavedStateAtFrame(f);
                 if (Save != null) OriginalSaves[f] = Save;
             }
-            int FirstDifferentFrame = -1;
-            string FirstDifference = null;
-            void CheckReplayFrame(int ReplayFrame)
-            {
-                if (FirstDifferentFrame >= 0 || !OriginalSaves.TryGetValue(ReplayFrame, out EHStateHolder[] Original)) return;
-                string Difference = FindStateMismatches(Original, GameSerializationManager.CaptureCurrentState());
-                if (string.IsNullOrEmpty(Difference)) return;
-                FirstDifferentFrame = ReplayFrame;
-                FirstDifference = Difference;
-            }
 
-            if (!RollbackAndReplay(TargetFrame, CheckReplayFrame))
+            if (!RollbackAndReplay(TargetFrame))
             {
                 ++RollbackTestsSkipped;
                 return;
@@ -268,6 +258,17 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             }
 
             ++RollbackTestsFailed;
+            int FirstDifferentFrame = -1;
+            string FirstDifference = null;
+            for (int f = TargetFrame + 1; f < Frame && FirstDifferentFrame < 0; ++f)
+            {
+                EHStateHolder[] ReplayedSave = GameSerializationManager.PeekSavedStateAtFrame(f);
+                if (ReplayedSave == null || !OriginalSaves.TryGetValue(f, out EHStateHolder[] OriginalSave)) continue;
+                string Difference = FindStateMismatches(OriginalSave, ReplayedSave);
+                if (string.IsNullOrEmpty(Difference)) continue;
+                FirstDifferentFrame = f;
+                FirstDifference = Difference;
+            }
             string FirstDifferenceReport = FirstDifferentFrame >= 0
                 ? $"\nThe replay first went differently while simulating frame {FirstDifferentFrame - 1} " +
                   $"(the state at the start of frame {FirstDifferentFrame} differs from the original):\n{FirstDifference}"
@@ -295,6 +296,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             int Count = Mathf.Min(Before.Length, After.Length);
             for (int i = 0; i < Count && Reported < MaxMismatchesToReport; ++i)
             {
+                if (GameSerializationManager.IsIgnoredByRollbackTest(i)) continue;
                 if (EHStateChecksum.Compute(Before[i]) == EHStateChecksum.Compute(After[i])) continue;
 
                 ++Reported;
@@ -378,9 +380,11 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                     }
                     break;
                 case EHGameState.EMatchState.InMatch:
-                    // Inputs for replayed frames are already in the input history. Reading the hardware again would
-                    // overwrite them with whatever is being held right now.
+                    // Device inputs for replayed frames are already in the input history. Reading the hardware again
+                    // would overwrite them with whatever is being held right now. Controllers driven by the game
+                    // itself (training dummy) produce their inputs as part of the simulation, so those run again.
                     if (!IsResimulating) UpdateControllerInputs();
+                    else UpdateSimulationDrivenControllerInputs();
                     UpdateGameFrame();
                     if (GameState.TicksRemaining <= 0)
                     {
@@ -415,6 +419,17 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             UpdateControllerInputs_Internal();
         }
 
+        private void UpdateSimulationDrivenControllerInputs()
+        {
+            foreach (EHBaseController Controller in GameState.PlayerControllers)
+            {
+                if (Controller.IsSimulationDriven)
+                {
+                    Controller.TickInput();
+                }
+            }
+        }
+
         public virtual void UpdateGameFrame()
         {
             foreach (FTickableWrapper Tickable in TickableActorList)
@@ -447,15 +462,13 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             {
                 return;
             }
-            foreach (ITickable Tickable in PendingTickableActorList)
+            foreach (FTickableWrapper PendingTickable in PendingTickableActorList)
             {
-                TickableActorList.Add(new FTickableWrapper()
-                {
-                    TickAdded = GameState.r_SimulationTick,
-                    Tickable =  Tickable
-                });
+                FTickableWrapper Tickable = PendingTickable;
+                Tickable.TickAdded = GameState.r_SimulationTick;
+                TickableActorList.Add(Tickable);
             }
-        
+
             PendingTickableActorList.Clear();
         }
         #endregion monobehaviour methods
@@ -589,17 +602,29 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 Destroy(Actor.gameObject);
             }
 
+            bool IsDestroyed(FTickableWrapper Wrapper) => Wrapper.Tickable.BaseBehaviour == null ||
+                                                          DestroyedObjects.Contains(Wrapper.Tickable.BaseBehaviour.gameObject);
+
+            // Tickables that joined the tick list after the save. If they were registered before the save they were
+            // still waiting in the pending list at that point, so put them back there (in their original order).
+            // Otherwise they belong to objects that didn't exist yet.
+            List<FTickableWrapper> BackToPending = new List<FTickableWrapper>();
             for (int i = TickableActorList.Count - 1; i >= 0; --i)
             {
-                if (TickableActorList[i].TickAdded <= Tick)
+                FTickableWrapper Tickable = TickableActorList[i];
+                if (Tickable.TickAdded <= Tick)
                 {
                     break;
                 }
                 TickableActorList.RemoveAt(i);
+                if (Tickable.TickRequested <= Tick && !IsDestroyed(Tickable))
+                {
+                    BackToPending.Insert(0, Tickable);
+                }
             }
 
-            PendingTickableActorList.RemoveAll(Tickable =>
-                Tickable.BaseBehaviour == null || DestroyedObjects.Contains(Tickable.BaseBehaviour.gameObject));
+            PendingTickableActorList.RemoveAll(Tickable => Tickable.TickRequested > Tick || IsDestroyed(Tickable));
+            PendingTickableActorList.InsertRange(0, BackToPending);
 
             EHGameInstance.Instance.SpawnPoolManager.DestroyEffectsCreatedAfterTick(Tick);
         }
@@ -615,7 +640,11 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             }
             foreach (ITickable TickComponent in NewObject.GetComponentsInChildren<ITickable>())
             {
-                PendingTickableActorList.Add(TickComponent);
+                PendingTickableActorList.Add(new FTickableWrapper()
+                {
+                    TickRequested = GameState.r_SimulationTick,
+                    Tickable = TickComponent,
+                });
             }
 
             foreach (ISerializable Serializable in NewObject.GetComponentsInChildren<ISerializable>())

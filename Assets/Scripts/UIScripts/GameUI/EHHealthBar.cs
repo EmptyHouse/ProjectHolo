@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace EmptyHouseGames.ProjectHolo.UI.Game
 {
-    public class EHHealthBar : MonoBehaviour, ITickable, ISerializable
+    public class EHHealthBar : MonoBehaviour, ITickable, ISerializable, IRollbackTestIgnored
     {
         public class HealthStateHolder : EHStateHolder
         {

@@ -215,8 +215,8 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 
         public override EHStateHolder SaveStateHolder()
         {
-            List<EHActor> ActorsToFreezeCopy = new List<EHActor>(r_ActorsToFreeze);
-            superAttackStateHolder.ActorsToFreeze = ActorsToFreezeCopy;
+            // r_ActorsToFreeze is null until the effect has been started once (e.g. while it sits in the spawn pool)
+            superAttackStateHolder.ActorsToFreeze = r_ActorsToFreeze != null ? new List<EHActor>(r_ActorsToFreeze) : null;
             return base.SaveStateHolder();
         }
 
@@ -224,7 +224,8 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         {
             base.LoadStateHolder(ReloadState);
             superAttackStateHolder = ReloadState as SuperAttackStateHolder;
-            r_ActorsToFreeze = superAttackStateHolder.ActorsToFreeze;
+            // Copy so the live game never changes the saved state we loaded from
+            r_ActorsToFreeze = superAttackStateHolder.ActorsToFreeze != null ? new List<EHActor>(superAttackStateHolder.ActorsToFreeze) : null;
         }
     }
 }

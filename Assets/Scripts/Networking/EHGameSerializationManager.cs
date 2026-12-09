@@ -228,6 +228,15 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
 
         /// <summary>
+        /// Debug helper. True if the rollback test should not report differences in this serializable (UI)
+        /// </summary>
+        public bool IsIgnoredByRollbackTest(int Index)
+        {
+            return Index >= 0 && Index < SerializedObjectList.Count &&
+                   SerializedObjectList[Index].Serializable is IRollbackTestIgnored;
+        }
+
+        /// <summary>
         /// Debug helper. A readable name for the serializable at this index, e.g. "GuraCharacter (EHMovementComponent)"
         /// </summary>
         public string DescribeSerializable(int Index)

@@ -25,6 +25,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private const int MaxDepth = 8;
         private const BindingFlags FieldFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         private static readonly Dictionary<Type, FieldInfo[]> CachedFields = new Dictionary<Type, FieldInfo[]>();
+        private static readonly Dictionary<Type, ulong> CachedTypeHashes = new Dictionary<Type, ulong>();
+        // Unity object name hashes by instance id. Reading .name goes through native code and allocates a string every
+        // time, which made hashing slow. Objects that are renamed after their first hash keep their old hash, which is
+        // fine for a debug tool: our gameplay objects are only renamed right after they are created.
+        private static readonly Dictionary<int, ulong> CachedUnityObjectHashes = new Dictionary<int, ulong>();
 
         /// <summary>
         /// Hash of an entire state holder
@@ -67,7 +72,13 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 case UnityEngine.Object UnityObj:
                     // Destroyed Unity objects compare equal to null
                     if (UnityObj == null) return 0x9E3779B97F4A7C15UL;
-                    return Combine(HashString(ValueType.FullName), HashString(UnityObj.name));
+                    int InstanceId = UnityObj.GetInstanceID();
+                    if (!CachedUnityObjectHashes.TryGetValue(InstanceId, out ulong ObjectHash))
+                    {
+                        ObjectHash = Combine(HashType(ValueType), HashString(UnityObj.name));
+                        CachedUnityObjectHashes[InstanceId] = ObjectHash;
+                    }
+                    return ObjectHash;
             }
 
             if (ValueType.IsPrimitive)
@@ -83,7 +94,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 if (!Visited.Add(Value)) return 0xC2B2AE3D27D4EB4FUL; // already hashed further up this object graph
             }
 
-            ulong Hash = HashString(ValueType.FullName);
+            ulong Hash = HashType(ValueType);
 
             if (Value is IDictionary Dictionary)
             {
@@ -153,6 +164,16 @@ namespace EmptyHouseGames.ProjectHolo.Network
             Fields = FieldList.ToArray();
             CachedFields[ValueType] = Fields;
             return Fields;
+        }
+
+        private static ulong HashType(Type ValueType)
+        {
+            if (!CachedTypeHashes.TryGetValue(ValueType, out ulong TypeHash))
+            {
+                TypeHash = HashString(ValueType.FullName);
+                CachedTypeHashes[ValueType] = TypeHash;
+            }
+            return TypeHash;
         }
 
         private static ulong HashString(string Value)

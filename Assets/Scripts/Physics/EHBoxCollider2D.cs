@@ -37,6 +37,9 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             public EWallCollision WallCollisionState;
             [FormerlySerializedAs("r_WallCollisionFrame")] public int WallCollisionFrame;
             public bool IsColliderEnabled;
+            // AnimLayer at the end of the previous physics tick. The physics manager compares it with AnimLayer to
+            // detect layer changes
+            public int PreviousAnimLayer;
         }
 
         private EHBoxColliderState BoxColliderStateHolder = new EHBoxColliderState();
@@ -52,7 +55,11 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             get => BoxColliderStateHolder.PreviousRect;
             set => BoxColliderStateHolder.PreviousRect = value;
         }
-        public int PreviousAnimLayer { get; set; }
+        public int PreviousAnimLayer
+        {
+            get => BoxColliderStateHolder.PreviousAnimLayer;
+            set => BoxColliderStateHolder.PreviousAnimLayer = value;
+        }
         
         [Tooltip("Defines the layer of our collider. Can be controlled by our animator")]
         public int AnimLayer;

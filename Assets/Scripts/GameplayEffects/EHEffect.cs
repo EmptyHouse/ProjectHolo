@@ -42,6 +42,11 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         public bool ReadyToRemove;
         public int FramesPassed;
         public EHEffectManagerComponent EffectManagerComponent;
+        // Runtime duration. Starts as the asset's DurationFrames and is changed by SetDurationFrames. Effects are
+        // pooled and reused, so this must be saved or a rollback keeps a duration set later in the timeline.
+        public int DurationFrames;
+        // Used by EHStackableEffect (combo count)
+        public int StackCount;
     }
 
     [Serializable]
@@ -58,9 +63,14 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         public EEffectType EffectType { get; protected set; } = EEffectType.Default;
         public EStackType StackType { get; protected set; } = EStackType.SingleCount;
         public EEffectDuration DurationType { get; protected set; } = EEffectDuration.Infinite;
-        [SerializeField] protected int DurationFrames;
+        [SerializeField, Tooltip("Default duration. The runtime value is r_DurationFrames")] protected int DurationFrames;
 
         // Serialize
+        protected int r_DurationFrames
+        {
+            get => EffectSaveState.DurationFrames;
+            set => EffectSaveState.DurationFrames = value;
+        }
         public bool r_ReadyToRemove
         {
             get => EffectSaveState.ReadyToRemove;
@@ -77,6 +87,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         protected virtual void Awake()
         {
             EffectSaveState = CreateNewEffectSaveState();
+            EffectSaveState.DurationFrames = DurationFrames;
         }
 
 
@@ -99,7 +110,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             {
                 case EEffectDuration.Duration:
                     ++r_FramesPassed;
-                    if (r_FramesPassed >= DurationFrames) 
+                    if (r_FramesPassed >= r_DurationFrames)
                         r_ReadyToRemove = true;
                     break;
             }
@@ -113,7 +124,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 
         public void SetDurationFrames(int DurationFrames)
         {
-            this.DurationFrames = DurationFrames;
+            r_DurationFrames = DurationFrames;
         }
     
         #region override functions

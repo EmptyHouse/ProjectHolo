@@ -27,6 +27,8 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             public float AnimHorizontalSpeed;
             public float AnimVerticalSpeed;
             public EMovementState AnimMovementState;
+            // AnimIgnoreMovementUpdate: set by the knockback effect while it controls the character's velocity
+            public bool IgnoreMovementUpdate;
         }
         #endregion classes
 
@@ -184,12 +186,15 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             MovementStateHolder.AnimHorizontalSpeed = AnimHorizontalSpeed;
             MovementStateHolder.AnimVerticalSpeed = AnimVerticalSpeed;
             MovementStateHolder.AnimMovementState = AnimMovementState;
+            MovementStateHolder.IgnoreMovementUpdate = AnimIgnoreMovementUpdate;
             return MovementStateHolder;
         }
 
         public void LoadStateHolder(EHStateHolder ReloadedState)
         {
             MovementStateHolder = ReloadedState as EHMovementStateHolder;
+            // Set by gameplay code (knockback), not by the Animator, so restore it right away
+            AnimIgnoreMovementUpdate = MovementStateHolder.IgnoreMovementUpdate;
         }
 
         // The state machine's LoadStateHolder re-evaluates the Animator, which writes these fields with values for the

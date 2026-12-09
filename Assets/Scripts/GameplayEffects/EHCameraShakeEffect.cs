@@ -62,9 +62,9 @@ public class EHCameraShakeEffect : EHEffect
     public override void TickEffect()
     {
         base.TickEffect();
-        // Not Rollback friendly... will need to make a deterministic random generator later, but this is purely visual so its k for now
-        float X = Random.Range(-1f, 1f);
-        float Y = Random.Range(-1f, 1f);
+        // Random from the effect's frame count, so a replay shakes the camera exactly the same way
+        float X = EHRandom.HashRange(r_FramesPassed * 2, -1f, 1f);
+        float Y = EHRandom.HashRange(r_FramesPassed * 2 + 1, -1f, 1f);
         FVector2 Offset = new FVector2(X, Y) * ShakeIntensity;
         r_RealShakeIntensity -= EHTime.DeltaTime * CameraShakeDecay;
         r_CameraActor.SetLocalCameraOffset(Offset);

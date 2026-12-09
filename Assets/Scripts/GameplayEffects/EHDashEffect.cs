@@ -87,7 +87,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
                 return;
             }
 
-            float LerpValue = DashCurve.Evaluate((float) r_FramesPassed / DurationFrames);
+            float LerpValue = DashCurve.Evaluate((float) r_FramesPassed / r_DurationFrames);
             float XVel = Mathf.Lerp(r_AdjustedMinDashSpeed, r_AdjustedMaxDashSpeed, LerpValue);
             r_CachedPhysics.r_Velocity = new FVector2(XVel, r_CachedPhysics.r_Velocity.Y);
         }

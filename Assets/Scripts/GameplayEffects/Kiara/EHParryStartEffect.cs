@@ -13,8 +13,9 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             public EHPhysics2D CachedActorPhysics;
             public EHStateMachine CachedStateMachine;
             public int CachedStateId;
+            // The actor's gravity scale before this effect changed it, restored when the effect ends
+            public float CachedGravityScale;
         }
-        [SerializeField] private float CachedGravityScale;
         [SerializeField] private float GravityScale;
 
         private ParryStartStateHolder parryStartStateHolder;
@@ -35,6 +36,18 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         {
             get => parryStartStateHolder.CachedStateId;
             set => parryStartStateHolder.CachedStateId = value;
+        }
+
+        private float r_CachedGravityScale
+        {
+            get => parryStartStateHolder.CachedGravityScale;
+            set => parryStartStateHolder.CachedGravityScale = value;
+        }
+
+        public override void LoadStateHolder(EHStateHolder ReloadState)
+        {
+            base.LoadStateHolder(ReloadState);
+            parryStartStateHolder = ReloadState as ParryStartStateHolder;
         }
 
         protected override EffectStateHolder CreateNewEffectSaveState()
@@ -60,7 +73,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             if (r_CachedActorPhysics)
             {
                 r_CachedActorPhysics.r_Velocity = FVector2.Zero;
-                CachedGravityScale = r_CachedActorPhysics.r_GravityScale;
+                r_CachedGravityScale = r_CachedActorPhysics.r_GravityScale;
                 r_CachedActorPhysics.r_GravityScale = GravityScale * r_CachedActorPhysics.r_GravityScale;
             }
         }
@@ -68,7 +81,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         public override void OnEndEffect()
         {
             base.OnEndEffect();
-            r_CachedActorPhysics.r_GravityScale = CachedGravityScale;
+            r_CachedActorPhysics.r_GravityScale = r_CachedGravityScale;
             r_CachedStateMachine.OnStateChangedDel -= OnStateChangedEvent;
         }
 

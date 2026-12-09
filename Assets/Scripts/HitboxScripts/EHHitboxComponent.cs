@@ -21,7 +21,10 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
     // Intersection events
     public UnityAction<EHHitbox, EHHitbox> OnHitboxEntered;
     // 
-    private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
+    // Active hitboxes by type, always sorted by their index in HitboxList. Collision checks use the first overlapping
+    // pair, so the order must only depend on WHICH hitboxes are active, never on the order they were enabled in
+    // (a rollback re-enables them in a different order). A HashSet's order depends on its add/remove history.
+    private Dictionary<EHHitbox.EHitboxType, List<EHHitbox>> HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, List<EHHitbox>>();
     // List of Owned Hitboxes. This number should not fluctuate after first initialized
     private EHHitbox[] HitboxList;
     // Adding a set of hitbox components that we have already hit so that we do not hit the same component multiple times
@@ -35,7 +38,7 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
         HitboxList = GetComponentsInChildren<EHHitbox>(true);
         for (int i = 0; i < (int)EHHitbox.EHitboxType.Size; ++i)
         {
-            HitboxDictionary.Add((EHHitbox.EHitboxType)i, new HashSet<EHHitbox>());
+            HitboxDictionary.Add((EHHitbox.EHitboxType)i, new List<EHHitbox>());
         }
         DamageableComponent = GetComponent<EHDamageableComponent>();
         hitboxComponentStateHolder = new HitboxComponentStateHolder();
@@ -77,7 +80,7 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
         {
             return false;
         }
-        HashSet<EHHitbox> EnemyHurtboxes = EnemyHitboxComponent.HitboxDictionary[EHHitbox.EHitboxType.Hurtbox];
+        List<EHHitbox> EnemyHurtboxes = EnemyHitboxComponent.HitboxDictionary[EHHitbox.EHitboxType.Hurtbox];
         foreach (EHHitbox Hitbox in HitboxDictionary[EHHitbox.EHitboxType.Hitbox])
         {
             foreach (EHHitbox EnemyHurtbox in EnemyHurtboxes)
@@ -113,10 +116,27 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
         {
             Debug.LogWarning("The hitbox being added to our component was invalid.");
         }
-        if (!HitboxDictionary[Hitbox.HitboxType].Add(Hitbox))
+        List<EHHitbox> ActiveHitboxes = HitboxDictionary[Hitbox.HitboxType];
+        if (ActiveHitboxes.Contains(Hitbox))
         {
             Debug.LogWarning("This Hitbox was already added to our set");
+            return;
         }
+        // Keep the list sorted by the hitbox's place in the prefab
+        int HitboxOrder = HitboxList != null ? System.Array.IndexOf(HitboxList, Hitbox) : -1;
+        int InsertIndex = ActiveHitboxes.Count;
+        if (HitboxOrder >= 0)
+        {
+            for (int i = 0; i < ActiveHitboxes.Count; ++i)
+            {
+                if (System.Array.IndexOf(HitboxList, ActiveHitboxes[i]) > HitboxOrder)
+                {
+                    InsertIndex = i;
+                    break;
+                }
+            }
+        }
+        ActiveHitboxes.Insert(InsertIndex, Hitbox);
     }
 
     public void RemoveHitbox(EHHitbox Hitbox)
