@@ -23,6 +23,16 @@ namespace EmptyHouseGames.ProjectHolo.Characters
             OnActorEnabled?.Invoke(r_IsActive);
         }
 
+        /// <summary>
+        /// Disables a freshly created object so it can sit in the spawn pool. Unlike OnDespawned this does not run any
+        /// gameplay cleanup, because the object was never spawned (it has no owner and nothing references it).
+        /// </summary>
+        public void DeactivateForPool()
+        {
+            r_IsActive = false;
+            OnActorEnabled?.Invoke(false);
+        }
+
         public void DespawnMe()
         {
             EHGameInstance.Instance.SpawnPoolManager.DespawnObject(this);

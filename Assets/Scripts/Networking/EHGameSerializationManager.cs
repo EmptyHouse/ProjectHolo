@@ -86,6 +86,15 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public bool HasSavedStateAtFrame(int Frame) => FindSavedStateIndex(Frame) >= 0;
 
         /// <summary>
+        /// Debug helper. The saved state for a frame, to compare against. Do not modify it.
+        /// </summary>
+        public EHStateHolder[] PeekSavedStateAtFrame(int Frame)
+        {
+            int SaveIndex = FindSavedStateIndex(Frame);
+            return SaveIndex >= 0 ? SavedStates[SaveIndex].StateHolders : null;
+        }
+
+        /// <summary>
         /// Restores the game to the state it was in before the given frame was simulated. The saved state is NOT
         /// consumed; it can be loaded again. Serializables that were registered after the save are unregistered and
         /// any saves that came after it are invalidated, since they belong to a timeline that no longer exists.
@@ -125,6 +134,14 @@ namespace EmptyHouseGames.ProjectHolo.Network
                     StateToLoad = (EHStateHolder)SavedState.StateHolders[i].Clone();
                 }
                 SerializedObjectList[i].Serializable.LoadStateHolder(StateToLoad);
+            }
+
+            foreach (FSerializableData SerializableData in SerializedObjectList)
+            {
+                if (SerializableData.Serializable is IPostLoadSerializable PostLoad)
+                {
+                    PostLoad.OnAllStatesLoaded();
+                }
             }
 
             InvalidateSavesAfterTick(SavedTick);

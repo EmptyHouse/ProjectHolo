@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Managers;
 
 namespace EmptyHouseGames.ProjectHolo.Audio
 {
@@ -52,7 +53,8 @@ public class EHAudioActorComponent : EHActorComponent
 
     public void PlayAudioClip(EHAudioSoundFX AudioFX)
     {
-        if (IsRollingBack) return;
+        // Sounds for replayed frames already played the first time around
+        if (IsRollingBack || EHLocalGameMode.IsResimulatingFrame) return;
         
         StopAudio();
         FAudioData AudioData = AudioFX.GetAudioData();
@@ -65,6 +67,7 @@ public class EHAudioActorComponent : EHActorComponent
 
     public void StopAudio()
     {
+        if (EHLocalGameMode.IsResimulatingFrame) return;
         AssociatedAudioSource.Stop();
     }
 

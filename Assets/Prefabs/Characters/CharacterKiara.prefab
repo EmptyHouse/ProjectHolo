@@ -421,6 +421,13 @@ MonoBehaviour:
   EXEffect: {fileID: 11400000, guid: c6cc979ea4629c44aa0946e7ebe90ff4, type: 2}
   CharacterId: kiara
   CharacterType: 2
+  PrewarmSpawnables:
+  - {fileID: 4476427468552583360, guid: c6963c01939b801448515574799acaf7, type: 3}
+  - {fileID: 5328388859039664708, guid: 049323f64a0f49c44bac3cd653a42aa3, type: 3}
+  - {fileID: 1383482976346533502, guid: 12bc7a36d6e9a1f468addff9f0e3cceb, type: 3}
+  - {fileID: 540249155068770584, guid: 5d377310aa6802f489120edf4c336bc3, type: 3}
+  PrewarmEffects: []
+  PrewarmCount: 2
   ParryStartEffectPrefab: {fileID: 11400000, guid: 812c677fe9085f44eb8b3102edadae73, type: 2}
   ParryEffectPrefab: {fileID: 11400000, guid: 96b3ddb03df330444846f9a83ec200c6, type: 2}
   KiaraSuperEffect: {fileID: 11400000, guid: b8fc43f1b73fc8f4f88d089eed168cf6, type: 2}

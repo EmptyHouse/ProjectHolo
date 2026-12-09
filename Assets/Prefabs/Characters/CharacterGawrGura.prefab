@@ -266,6 +266,11 @@ MonoBehaviour:
   EXEffect: {fileID: 11400000, guid: c6cc979ea4629c44aa0946e7ebe90ff4, type: 2}
   CharacterId: gura
   CharacterType: 0
+  PrewarmSpawnables:
+  - {fileID: 4850815579498418228, guid: fb70178b158fd504f83c33659c45701f, type: 3}
+  - {fileID: 1102036259314135183, guid: ab63ea64a7781a14a87c3cd94bb73bff, type: 3}
+  PrewarmEffects: []
+  PrewarmCount: 2
   GuraTridentHoldEffect: {fileID: 11400000, guid: 7e39a4659165ab1468444f537edf1153, type: 2}
   MaxDodgeRollSpeed: 18
   GreatSakamataStrikeEffect: {fileID: 11400000, guid: d607c8c482b9bb14ab05d3cecbc22880, type: 2}

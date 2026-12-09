@@ -182,6 +182,7 @@ namespace EmptyHouseGames.ProjectHolo.Collections
                 {
                     return true;
                 }
+                currentNode = currentNode.next;
             }
             return false;
         }
@@ -219,22 +220,10 @@ namespace EmptyHouseGames.ProjectHolo.Collections
         public EHQueue<T> Copy()
         {
             EHQueue<T> CopiedQueue = new EHQueue<T>();
-            if (Size == 0) return CopiedQueue;
-            CopiedQueue.Front = new Node(Front.data);
-            if (Size == 1)
+            for (Node OldQueueNode = Front; OldQueueNode != null; OldQueueNode = OldQueueNode.next)
             {
-                CopiedQueue.Back = CopiedQueue.Front;
-                return CopiedQueue;
+                CopiedQueue.Enqueue(OldQueueNode.data);
             }
-            Node OldQueueNode = Front;
-            Node NewQueueNode = CopiedQueue.Front;
-            while (OldQueueNode.next != null)
-            {
-                NewQueueNode.next = new Node(OldQueueNode.next.data);
-                OldQueueNode = OldQueueNode.next;
-                NewQueueNode = NewQueueNode.next;
-            }
-
             return CopiedQueue;
         }
 

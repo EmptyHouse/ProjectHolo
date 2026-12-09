@@ -114,6 +114,19 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         public bool IsResimulating { get; protected set; }
 
         /// <summary>
+        /// True while the current game mode is re-simulating frames after a rollback. Use this to skip things that
+        /// should only happen once (sounds, screen shake, HUD popups) without needing a reference to the game mode.
+        /// </summary>
+        public static bool IsResimulatingFrame
+        {
+            get
+            {
+                EHGameInstance GameInstance = EHGameInstance.Instance;
+                return GameInstance && GameInstance.GameMode is EHLocalGameMode LocalGameMode && LocalGameMode.IsResimulating;
+            }
+        }
+
+        /// <summary>
         /// Every serializable in the match is registered here. Saving only happens in online matches and when the
         /// rollback test is enabled, so in a normal local match this only costs the list of registrations.
         /// </summary>
@@ -124,7 +137,9 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         /// Replayed InMatch frames are saved again so later rollbacks use the corrected timeline.
         /// </summary>
         /// <returns>False if there was no save for that frame. Nothing is changed in that case</returns>
-        protected bool RollbackAndReplay(int Frame)
+        /// <param name="OnBeforeReplayFrame">Optional debug hook, called with the round frame number at the start of
+        /// each replayed InMatch frame, before it is saved and simulated</param>
+        protected bool RollbackAndReplay(int Frame, System.Action<int> OnBeforeReplayFrame = null)
         {
             int RealCurrentTick = GameState.r_SimulationTick;
             if (!GameSerializationManager.LoadGameStateAtFrame(Frame, out int SavedTick))
@@ -143,6 +158,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 {
                     if (GameState.r_MatchState == EHGameState.EMatchState.InMatch)
                     {
+                        OnBeforeReplayFrame?.Invoke(GameState.r_CurrentFrame);
                         GameSerializationManager.SaveGameState();
                     }
                     TickGameFrame();
@@ -213,7 +229,26 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             EHStateHolder[] StateBefore = GameSerializationManager.CaptureCurrentState();
             int TickBefore = GameState.r_SimulationTick;
 
-            if (!RollbackAndReplay(TargetFrame))
+            // Keep the original saves of the frames we are about to replay (replaying saves over them). Comparing
+            // each replayed frame against its original tells us the first frame where the replay went differently.
+            Dictionary<int, EHStateHolder[]> OriginalSaves = new Dictionary<int, EHStateHolder[]>();
+            for (int f = TargetFrame + 1; f < Frame; ++f)
+            {
+                EHStateHolder[] Save = GameSerializationManager.PeekSavedStateAtFrame(f);
+                if (Save != null) OriginalSaves[f] = Save;
+            }
+            int FirstDifferentFrame = -1;
+            string FirstDifference = null;
+            void CheckReplayFrame(int ReplayFrame)
+            {
+                if (FirstDifferentFrame >= 0 || !OriginalSaves.TryGetValue(ReplayFrame, out EHStateHolder[] Original)) return;
+                string Difference = FindStateMismatches(Original, GameSerializationManager.CaptureCurrentState());
+                if (string.IsNullOrEmpty(Difference)) return;
+                FirstDifferentFrame = ReplayFrame;
+                FirstDifference = Difference;
+            }
+
+            if (!RollbackAndReplay(TargetFrame, CheckReplayFrame))
             {
                 ++RollbackTestsSkipped;
                 return;
@@ -233,9 +268,13 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             }
 
             ++RollbackTestsFailed;
+            string FirstDifferenceReport = FirstDifferentFrame >= 0
+                ? $"\nThe replay first went differently while simulating frame {FirstDifferentFrame - 1} " +
+                  $"(the state at the start of frame {FirstDifferentFrame} differs from the original):\n{FirstDifference}"
+                : $"\nEvery replayed frame matched its original save, so the difference comes from simulating frame {Frame - 1}.";
             Debug.LogError($"[Rollback Test] State changed after rolling back from frame {Frame} to frame {TargetFrame} " +
                            $"and replaying. Either this state is not saved/restored, or it is changed by something " +
-                           $"outside the game tick.\n{Mismatches}");
+                           $"outside the game tick.\n{Mismatches}{FirstDifferenceReport}");
             if (EHCheatComponent.RollbackTestBreakOnFailure)
             {
                 Debug.Break();

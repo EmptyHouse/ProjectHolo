@@ -8,7 +8,7 @@ using EmptyHouseGames.ProjectHolo.SpecialFX;
 namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     [RequireComponent(typeof(EHPlayableCharacter))]
-    public class EHMovementComponent : EHCharacterComponent, ITickable, ISerializable
+    public class EHMovementComponent : EHCharacterComponent, ITickable, ISerializable, IPostLoadSerializable
     {
         #region classes
         private class EHMovementStateHolder : EHStateHolder
@@ -23,6 +23,10 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             public FVector2Int RawPlayerInput;
             public bool IsInAir;
             public float MaxCustomSpeed;
+            // Written by the Unity Animator from animation curves, not by our code. Saved so a rollback restores them
+            public float AnimHorizontalSpeed;
+            public float AnimVerticalSpeed;
+            public EMovementState AnimMovementState;
         }
         #endregion classes
 
@@ -177,12 +181,24 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         MonoBehaviour ITickable.BaseBehaviour => this;
         public EHStateHolder SaveStateHolder()
         {
+            MovementStateHolder.AnimHorizontalSpeed = AnimHorizontalSpeed;
+            MovementStateHolder.AnimVerticalSpeed = AnimVerticalSpeed;
+            MovementStateHolder.AnimMovementState = AnimMovementState;
             return MovementStateHolder;
         }
 
         public void LoadStateHolder(EHStateHolder ReloadedState)
         {
             MovementStateHolder = ReloadedState as EHMovementStateHolder;
+        }
+
+        // The state machine's LoadStateHolder re-evaluates the Animator, which writes these fields with values for the
+        // wrong moment. Put back the values we had when this state was saved once everything has loaded.
+        public void OnAllStatesLoaded()
+        {
+            AnimHorizontalSpeed = MovementStateHolder.AnimHorizontalSpeed;
+            AnimVerticalSpeed = MovementStateHolder.AnimVerticalSpeed;
+            AnimMovementState = MovementStateHolder.AnimMovementState;
         }
         #endregion override methods
 

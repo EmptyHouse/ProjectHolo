@@ -60,6 +60,8 @@ namespace EmptyHouseGames.ProjectHolo.Animation
     public struct FAnimationEvent
     {
         public int EventFrame;
+        [Tooltip("For looping clips: fire on every loop, like Unity animation events do. Off fires only on the first pass")]
+        public bool RepeatOnLoop;
         public UnityEvent AnimationEvent;
     }
 
@@ -72,12 +74,16 @@ namespace EmptyHouseGames.ProjectHolo.Animation
         public AnimationClip Clip;
         public FAnimationEvent[] AnimationEvents;
 
-        public void PlayEventAtFrame(int Frame)
+        /// <param name="Frame">Frames since the clip started</param>
+        /// <param name="LoopFrame">Frame within the current loop of the clip (same as Frame for clips that don't loop)</param>
+        public void PlayEventAtFrame(int Frame, int LoopFrame)
         {
+            // Events are not assumed to be sorted: a single out of order entry in the inspector would otherwise
+            // stop every event after it from firing
             foreach (FAnimationEvent Event in AnimationEvents)
             {
-                if (Event.EventFrame == Frame) Event.AnimationEvent?.Invoke();
-                if (Event.EventFrame > Frame) return;
+                int CompareFrame = Event.RepeatOnLoop ? LoopFrame : Frame;
+                if (Event.EventFrame == CompareFrame) Event.AnimationEvent?.Invoke();
             }
         }
     }
@@ -88,7 +94,12 @@ public class EHStateMachineStateHolder : EHStateHolder
     public int CurrentStateClipIndex;
     public int CurrentClipFrame;
     public int CurrentClipIndex;
+    // The animation and time we last evaluated the Unity Animator at. Animation curves write gameplay values
+    // (UseGravity, collider size, AnimHorizontalSpeed...) so a load must evaluate exactly this again
+    public int LastPlayedAnimationHash;
+    public float LastPlayedAnimationTime;
     public FPropertySerializeData[] SerializedProperties;
+    public FBufferedInput[] BufferedInputs;
 
     public UnityAction<int, int> OnIntValueChangedDel;
     public UnityAction<int> OnStateChangedDel;
@@ -130,6 +141,14 @@ public class EHStateMachineStateHolder : EHStateHolder
         [SerializeField] private TextAsset StateMachineJson;
         [SerializeField] private List<EHState> AllValidStates;
         [SerializeField] private EHAnimClipEvent[] ClipEvents = Array.Empty<EHAnimClipEvent>();
+#if UNITY_EDITOR
+        // Used by the editor tool that moves Unity animation clip events onto the state machine
+        public EHAnimClipEvent[] Editor_ClipEvents
+        {
+            get => ClipEvents;
+            set => ClipEvents = value;
+        }
+#endif
         
         private Animator Anim;
         private SpriteRenderer ActorSprite;
@@ -222,8 +241,7 @@ public class EHStateMachineStateHolder : EHStateHolder
         {
             EvaluateTransitionState();
             CurrentClip.GetClipData(out int AnimationHash, out float AnimationTime);
-            Anim.Play(AnimationHash, 0, AnimationTime);
-            Anim.Update(0);
+            PlayAnimatorAt(AnimationHash, AnimationTime);
             CurrentClip.TickState();
         }
 
@@ -413,13 +431,24 @@ public class EHStateMachineStateHolder : EHStateHolder
     #endif
         }
 
+        /// <summary>
+        /// Evaluates the Unity Animator at this animation and time, and remembers it so a rollback can evaluate the
+        /// same thing again
+        /// </summary>
+        private void PlayAnimatorAt(int AnimationHash, float AnimationTime)
+        {
+            stateMachineStateHolder.LastPlayedAnimationHash = AnimationHash;
+            stateMachineStateHolder.LastPlayedAnimationTime = AnimationTime;
+            Anim.Play(AnimationHash, 0, AnimationTime);
+            Anim.Update(0);
+        }
+
         // Resets the state machine to the default state
         public void ResetToDefault()
         {
             SetState(DefaultStateId);
             CurrentClip.GetClipData(out int ClipId, out float AnimationTime);
-            Anim.Play(ClipId);
-            Anim.Update(0);
+            PlayAnimatorAt(ClipId, 0);
             foreach (var AnimPropertyKeyVal in PropertyValues)
             {
                 AnimPropertyKeyVal.Value.ResetPropertyValue();
@@ -619,6 +648,17 @@ public class EHStateMachineStateHolder : EHStateHolder
                 };
             }
 
+            // FBufferedInput is a class that we count down in place, so store copies
+            stateMachineStateHolder.BufferedInputs = new FBufferedInput[BufferedInputs.Count];
+            for (int i = 0; i < BufferedInputs.Count; ++i)
+            {
+                stateMachineStateHolder.BufferedInputs[i] = new FBufferedInput()
+                {
+                    PropertyId = BufferedInputs[i].PropertyId,
+                    BufferedFrames = BufferedInputs[i].BufferedFrames,
+                };
+            }
+
             stateMachineStateHolder.OnStateChangedDel = OnStateChangedDel;
             stateMachineStateHolder.OnIntValueChangedDel = OnIntValueChangedDel;
             return stateMachineStateHolder;
@@ -637,11 +677,35 @@ public class EHStateMachineStateHolder : EHStateHolder
                 PropertyValues[SerializedProperty.PropertyId] = SerializedProperty.Value;
             }
 
+            BufferedInputs.Clear();
+            if (stateMachineStateHolder.BufferedInputs != null)
+            {
+                foreach (FBufferedInput SavedInput in stateMachineStateHolder.BufferedInputs)
+                {
+                    BufferedInputs.Add(new FBufferedInput()
+                    {
+                        PropertyId = SavedInput.PropertyId,
+                        BufferedFrames = SavedInput.BufferedFrames,
+                    });
+                }
+            }
+
             if (GetIsActorActive())
             {
-                CurrentClip.GetClipData(out int AnimationHash, out float AnimationTime);
+                // Evaluate the Animator where it was when this state was saved: the last animation and time we played,
+                // not the clip's current time (that has already moved on to the next frame). Animation events are
+                // turned off because they already happened at this point in the timeline.
+                int AnimationHash = stateMachineStateHolder.LastPlayedAnimationHash;
+                float AnimationTime = stateMachineStateHolder.LastPlayedAnimationTime;
+                if (AnimationHash == 0)
+                {
+                    CurrentClip.GetClipData(out AnimationHash, out AnimationTime);
+                }
+                bool FireEvents = Anim.fireEvents;
+                Anim.fireEvents = false;
                 Anim.Play(AnimationHash, 0, AnimationTime);
                 Anim.Update(0);
+                Anim.fireEvents = FireEvents;
             }
         }
     }

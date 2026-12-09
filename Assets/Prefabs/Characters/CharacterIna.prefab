@@ -152,6 +152,12 @@ MonoBehaviour:
   EXEffect: {fileID: 11400000, guid: c6cc979ea4629c44aa0946e7ebe90ff4, type: 2}
   CharacterId: ina
   CharacterType: 1
+  PrewarmSpawnables:
+  - {fileID: 211396135223858345, guid: ef787d02aeb55684581286db87ac4cac, type: 3}
+  - {fileID: -7696752460249054112, guid: 6cbabab6a04612f41a9b23f5e0bcd9ce, type: 3}
+  - {fileID: 5284562709137416325, guid: a9e953339fb023a4ebec7bd40fc8fab3, type: 3}
+  PrewarmEffects: []
+  PrewarmCount: 2
   MaxPortals: 2
   MaxTakos: 2
   LightTentacleEffect: {fileID: 11400000, guid: 2fd6e8e894859a6458c97ed5e375254c, type: 2}

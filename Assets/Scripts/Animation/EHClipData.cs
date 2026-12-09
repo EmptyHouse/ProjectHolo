@@ -25,18 +25,21 @@ namespace EmptyHouseGames.ProjectHolo.Animation
         private EHTransition[] Transitions;
         private bool HasExitTime;
         private EHStateMachine StateMachine;
-        private EHAnimClipEvent ClipEvent;
+        // Events for each clip in Clips. A clip without its own entry uses the first clip's events
+        private EHAnimClipEvent[] ClipEvents;
 
         public void InitializeClipData(EHStateMachine StateMachine)
         {
-            ClipEvent = StateMachine.GetClipEventForClipId(Clips[0]);
+            EHAnimClipEvent FirstClipEvent = StateMachine.GetClipEventForClipId(Clips[0]);
             this.StateMachine = StateMachine;
             ClipHashIds = new int[Clips.Length];
             ClipTime = new int[Clips.Length];
+            ClipEvents = new EHAnimClipEvent[Clips.Length];
             for (int i = 0; i < Clips.Length; ++i)
             {
                 ClipTime[i] = Mathf.RoundToInt(Clips[i].length / EHTime.FixedDeltaTime);
                 ClipHashIds[i] = Animator.StringToHash(Clips[i].name);
+                ClipEvents[i] = StateMachine.GetClipEventForClipId(Clips[i]) ?? FirstClipEvent;
             }
 
             if (PropertyOffset != string.Empty)
@@ -83,7 +86,13 @@ namespace EmptyHouseGames.ProjectHolo.Animation
 
         public void TickClipTime()
         {
-            ClipEvent?.PlayEventAtFrame(CurrentTime);
+            EHAnimClipEvent ClipEvent = ClipEvents[CurrentClipIndex];
+            if (ClipEvent != null)
+            {
+                int ClipLength = ClipTime[CurrentClipIndex];
+                int LoopFrame = ClipLength > 0 ? CurrentTime % ClipLength : CurrentTime;
+                ClipEvent.PlayEventAtFrame(CurrentTime, LoopFrame);
+            }
             CurrentTime++;
         }
 

@@ -61,9 +61,11 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             {
                 EHSpawnableActor NewObject = CreateObject(Prefab, null);
                 if (NewObject == null) return;
-                // Make sure the object is marked active so that DespawnObject fully disables it
-                NewObject.r_IsActive = true;
-                DespawnObject(NewObject);
+                // Don't use DespawnObject here: it runs OnDespawned, whose cleanup expects the object to have been
+                // spawned first (an owner, a target, and so on).
+                NewObject.transform.SetParent(transform);
+                r_SpawnPoolDictionary[Prefab.name].Enqueue(NewObject);
+                NewObject.DeactivateForPool();
             }
         }
 
