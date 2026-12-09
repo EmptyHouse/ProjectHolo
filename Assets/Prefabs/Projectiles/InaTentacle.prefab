@@ -44,13 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &3005142744465655720
 GameObject:
@@ -96,13 +89,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &4043429265356582627
 GameObject:
@@ -325,10 +311,13 @@ MonoBehaviour:
     BlockedKnockback: {x: -9, y: 0}
     InAirKnockback: {x: -9, y: 25}
     HitStunFrames: 15
+    TechStunFrames: 0
     ShieldStunFrames: 15
     HitFreezeFrames: 0
     AttackType: 0
     AttackHeight: 0
+    HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
 --- !u!114 &5350082485637717085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,6 +333,28 @@ MonoBehaviour:
   StateMachineJson: {fileID: 4900000, guid: 286223c613230274ead97552ced7b1b4, type: 3}
   AllValidStates:
   - {fileID: 11400000, guid: 2645e7b8fe4003a4bbd3383522d1a330, type: 2}
+  ClipEvents:
+  - Name: InaTenacle_Attack
+    Clip: {fileID: 7400000, guid: f06806c441860ce448fb2457b3f3377f, type: 2}
+    AnimationEvents:
+    - EventFrame: 45
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: -7696752460249054112}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Projectiles.EHBaseProjectile,
+              Assembly-CSharp
+            m_MethodName: OnBeginDespawnProjectile
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0

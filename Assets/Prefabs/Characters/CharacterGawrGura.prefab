@@ -557,6 +557,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 5c3382ec65410bc4da8f70a1c3b02b8a, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -573,6 +574,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 12
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -591,7 +593,26 @@ MonoBehaviour:
   - Name: Gura_AAtkSpecial_Throw_Center
     Clip: {fileID: 7400000, guid: d0f844f5b15efeb4f904700d77318f07, type: 2}
     AnimationEvents:
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: SpecialThrow
+              m_BoolArgument: 0
+            m_CallState: 2
     - EventFrame: 5
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -611,6 +632,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 7a009b6e66417fb4d8104f68ea51436f, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -627,6 +649,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 16
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -646,6 +669,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 111f5f21d93ed5e4faaf18a3f70f2a94, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -662,6 +686,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 13
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -681,6 +706,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 1feb225dae672484890a51a178324f51, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -697,6 +723,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 13
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -715,7 +742,26 @@ MonoBehaviour:
   - Name: Gura_SAtkHeavy
     Clip: {fileID: 7400000, guid: 45bfcb7463127b5459ebd6d2e3bfadd7, type: 2}
     AnimationEvents:
+    - EventFrame: 13
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: SHeavy
+              m_BoolArgument: 0
+            m_CallState: 2
     - EventFrame: 14
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -736,6 +782,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: bef7f4ca00ec7db4e9bfab263e7237c1, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -752,6 +799,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 12
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -770,7 +818,26 @@ MonoBehaviour:
   - Name: Gura_SAtkSpecial_Throw_Center
     Clip: {fileID: 7400000, guid: 033aa7883d021fb438a71373ffe10fdb, type: 2}
     AnimationEvents:
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: SpecialThrow
+              m_BoolArgument: 0
+            m_CallState: 2
     - EventFrame: 5
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -790,6 +857,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 8f1187ce4b1c6ff4da6091264a8b7017, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -809,6 +877,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: b441f3ae4b47fd244a28b581be554176, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -825,10 +894,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Dash
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Gura_ADashF
     Clip: {fileID: 7400000, guid: 8eecd7716861dde4399932d92c422e2f, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -845,10 +933,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Dash
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Gura_AJump
     Clip: {fileID: 7400000, guid: d5534d782dd0eea4b8498527ee60fe4f, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -869,6 +976,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: b206681a699435b48b361fd8d75d823b, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -888,6 +996,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 91a345e753b7f8544b2b971300ada35a, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -907,6 +1016,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: fa1c35f1c390c694d9f706922b83834d, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -926,6 +1036,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 2128e7edd7dfa6e4fa76cd2a8e35b3cd, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -942,10 +1053,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Dash
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Gura_SDashF_Start
     Clip: {fileID: 7400000, guid: dc2af59ee1f80ce489a2bc2204b0f38a, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -966,6 +1096,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: d7d6fde5d49607c4eba061b0ee9aecf7, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -986,6 +1117,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 920c501bde7d5eb4b9f039cee21c08b1, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1006,6 +1138,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 920c501bde7d5eb4b9f039cee21c08b1, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1026,6 +1159,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 7484110c62f19f94a9231ca21500405e, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1043,6 +1177,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 20
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1057,6 +1192,411 @@ MonoBehaviour:
               m_IntArgument: 0
               m_FloatArgument: 0
               m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SAtkLight
+    Clip: {fileID: 7400000, guid: 495673c2c94a16d42aa62bb2e64ece40, type: 2}
+    AnimationEvents:
+    - EventFrame: 6
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: SLight
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SAtkMedium
+    Clip: {fileID: 7400000, guid: c1bdebfff762fb446b7842c62f91573c, type: 2}
+    AnimationEvents:
+    - EventFrame: 12
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: SMedium
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SAtkSpecial_Throw_Down
+    Clip: {fileID: 7400000, guid: c719de382d6d6c04ea29ce3dd9a83f3e, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: SpecialThrow
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 5
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4637000348130447691}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHProjectileLaunchComponent,
+              Assembly-CSharp
+            m_MethodName: OnLaunchProjectile
+            m_Mode: 3
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_SAtkSpecial_Throw_Up
+    Clip: {fileID: 7400000, guid: ac110bf3e9ae394419ddadcab9866be8, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: SpecialThrow
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 5
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4637000348130447691}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHProjectileLaunchComponent,
+              Assembly-CSharp
+            m_MethodName: OnLaunchProjectile
+            m_Mode: 3
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_GrabSuccess
+    Clip: {fileID: 7400000, guid: 54b59bf7c2785ee4eb82d08f099cebb1, type: 2}
+    AnimationEvents:
+    - EventFrame: 41
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHPlayableCharacter,
+              Assembly-CSharp
+            m_MethodName: OnHardLanding
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_CAtkLight
+    Clip: {fileID: 7400000, guid: ce050f213bd9c1c4f855b9a2cb51208d, type: 2}
+    AnimationEvents:
+    - EventFrame: 4
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: CLight
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_CAtkMedium
+    Clip: {fileID: 7400000, guid: cecd700290d022d43bc4a5e95d76be62, type: 2}
+    AnimationEvents:
+    - EventFrame: 7
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: CMedium
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_CAtkHeavy
+    Clip: {fileID: 7400000, guid: 17cc28dd4fb587f449cd795f04835b78, type: 2}
+    AnimationEvents:
+    - EventFrame: 12
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: CHeavy
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_AAtkHeavy
+    Clip: {fileID: 7400000, guid: 17d10769f0d6c2643808f5d82d821c22, type: 2}
+    AnimationEvents:
+    - EventFrame: 7
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: AHeavy
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_AAtkLight
+    Clip: {fileID: 7400000, guid: d60d8d4610c683b4e888d7f615a5a4a5, type: 2}
+    AnimationEvents:
+    - EventFrame: 6
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: ALight
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_AAtkMedium
+    Clip: {fileID: 7400000, guid: ce23d54d6235c1544b31ef6a8ce0862a, type: 2}
+    AnimationEvents:
+    - EventFrame: 5
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: AMedium
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_AAtkSpecial_Throw_Down
+    Clip: {fileID: 7400000, guid: ed3cbb0b2ad0a494b84cac83e4596b69, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: SpecialThrow
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 5
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4637000348130447691}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHProjectileLaunchComponent,
+              Assembly-CSharp
+            m_MethodName: OnLaunchProjectile
+            m_Mode: 3
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_AAtkSpecial_Throw_Up
+    Clip: {fileID: 7400000, guid: 8bc58449651381f409ec75a2ff234d84, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: SpecialThrow
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 5
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4637000348130447691}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.CharacterComponent.EHProjectileLaunchComponent,
+              Assembly-CSharp
+            m_MethodName: OnLaunchProjectile
+            m_Mode: 3
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_Knockdown
+    Clip: {fileID: 7400000, guid: 277878b0193b81c4aaab2cc72cd18473, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHPlayableCharacter,
+              Assembly-CSharp
+            m_MethodName: OnHardLanding
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Gura_Burst
+    Clip: {fileID: 7400000, guid: ad5a88f8c3e05a14e8029f99859393de, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHPlayableCharacter,
+              Assembly-CSharp
+            m_MethodName: OnCharacterBurst
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 10
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4362557794629517122}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Burst
               m_BoolArgument: 0
             m_CallState: 2
   LoadAllValidAnimations: 0

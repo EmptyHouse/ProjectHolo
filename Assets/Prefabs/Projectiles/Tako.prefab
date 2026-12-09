@@ -128,13 +128,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &5386896489492480838
 GameObject:
@@ -264,12 +257,6 @@ MonoBehaviour:
   DeadLaunchVector:
     X: 1
     Y: 15
-  ReactivateObjects:
-  - {fileID: 1892532809963019447}
-  - {fileID: 6334940154631326339}
-  DeactivateObjects:
-  - {fileID: 5386896489492480838}
-  - {fileID: 3316427445555362146}
   AttackRange: 0.5
   AttackHitData:
     Damage: 700
@@ -277,22 +264,32 @@ MonoBehaviour:
     BlockedKnockback: {x: 5, y: 0}
     InAirKnockback: {x: 5, y: 20}
     HitStunFrames: 30
+    TechStunFrames: 0
     ShieldStunFrames: 12
     HitFreezeFrames: 10
     AttackType: 0
     AttackHeight: 0
     HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
   DefaultHitData:
     Damage: 350
     Knockback: {x: 2, y: 0}
     BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 2, y: 20}
     HitStunFrames: 15
+    TechStunFrames: 0
     ShieldStunFrames: 12
     HitFreezeFrames: 3
     AttackType: 0
     AttackHeight: 0
     HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
+  ReactivateObjects:
+  - {fileID: 1892532809963019447}
+  - {fileID: 6334940154631326339}
+  DeactivateObjects:
+  - {fileID: 5386896489492480838}
+  - {fileID: 3316427445555362146}
 --- !u!114 &7386419113600425494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -353,11 +350,13 @@ MonoBehaviour:
     BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 2, y: 20}
     HitStunFrames: 20
+    TechStunFrames: 0
     ShieldStunFrames: 12
     HitFreezeFrames: 0
     AttackType: 0
     AttackHeight: 0
     HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
 --- !u!114 &5539625010406645724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -412,6 +411,46 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e01bdf82d5a272646888f2cbc2c0956b, type: 2}
   - {fileID: 11400000, guid: 837c16c5fc2de954b86103c153bf1378, type: 2}
   - {fileID: 11400000, guid: e7e2ed8580f23dc4fabd926e055e084d, type: 2}
+  ClipEvents:
+  - Name: Tako_Attack
+    Clip: {fileID: 7400000, guid: 9f17d51eb52a58542aeccc6137132eaf, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 211396135223858345}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Projectiles.EHTako,
+              Assembly-CSharp
+            m_MethodName: OnStartTakoAttack
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 31
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 211396135223858345}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Projectiles.EHTako,
+              Assembly-CSharp
+            m_MethodName: OnDespawnTako
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
@@ -481,13 +520,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 1
 --- !u!1 &7857600869296747353
 GameObject:

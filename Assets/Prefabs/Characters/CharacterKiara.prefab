@@ -726,6 +726,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: f92899d849fc4ed4396cda6252339de9, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -741,10 +742,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 10
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Burst
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Kiara_GrabSuccess
     Clip: {fileID: 7400000, guid: 2fa3d24b5dec3ff4b881796e08e2fe14, type: 2}
     AnimationEvents:
     - EventFrame: 50
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -764,6 +784,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 08045e7426dc3c94d83f5ddb4e7c4676, type: 2}
     AnimationEvents:
     - EventFrame: 13
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -783,6 +804,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: d2577f09ae76c384d8d792aca11acd36, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -799,6 +821,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 10
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -818,6 +841,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 83d012b82c6a65242874dc4d90bc1cb4, type: 2}
     AnimationEvents:
     - EventFrame: 13
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -837,6 +861,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 89853155a3ae6074b8019aeb0832a81f, type: 2}
     AnimationEvents:
     - EventFrame: 7
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -856,6 +881,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 5a2610e823eb232449256cdbe7ccc37a, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -872,6 +898,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 7
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -891,6 +918,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 89e5acd6bef57d3498195fbe8f978474, type: 2}
     AnimationEvents:
     - EventFrame: 7
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -910,6 +938,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: d0958ff7a0c1e6d46bfaa70f1cd883b9, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -926,10 +955,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Dash
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Kiara_ADashF
     Clip: {fileID: 7400000, guid: 8766b1de05605e04587c09b1ce0b1623, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -946,10 +994,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Dash
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Kiara_AJump
     Clip: {fileID: 7400000, guid: 37428db45ae667846bb4ced0d5aaa205, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -970,6 +1037,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 68a572dcfd59e144d8c1a5a07f8aa180, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -989,6 +1057,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 7716eede497a5f54686f33a78e1942b3, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1008,6 +1077,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 956af736d69e6494a9deeceb12c6561c, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1027,6 +1097,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 0011ff5ba219b2049a7a6ad84ca34989, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1046,6 +1117,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: ee7e3c2ac72fff2438b2d638e8b33d6a, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1062,6 +1134,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 62
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1081,6 +1154,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 1c16b68b12b09df4290cc1dfdd728bec, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1097,10 +1171,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3516668926920809225}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Dash
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Kiara_SDashF_Start
     Clip: {fileID: 7400000, guid: 14e4938cd408d9848804df0cd1466d30, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1121,6 +1214,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: cbbabcb24f0cc2f4bb3df8d960092bc1, type: 2}
     AnimationEvents:
     - EventFrame: 1
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1141,6 +1235,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: d3de3d3572d0cbb4a9f478a0e9e7e023, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1161,6 +1256,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 2cf81964834b68c4a83bf6f9dcbe6f68, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1181,6 +1277,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: c7a9169cf43cf834aabdc15c6eea33e7, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1201,6 +1298,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 1a8915f163dca264b8a48379b09fe120, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1218,6 +1316,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 20
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1238,6 +1337,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 4484d1dbbb7ac96498b4d880838fab7c, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -1251,6 +1351,69 @@ MonoBehaviour:
               m_IntArgument: 0
               m_FloatArgument: 0
               m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_SSpecialSuccess
+    Clip: {fileID: 7400000, guid: 59fc7d286a78dfa42bf54ba82291e605, type: 2}
+    AnimationEvents:
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4044441273607439465}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Audio.EHAudioActorComponent,
+              Assembly-CSharp
+            m_MethodName: PlayAudioClipById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Parry
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_CAtkHeavyEarlyHit
+    Clip: {fileID: 7400000, guid: 7d59c29722de71d48a54acf543184262, type: 2}
+    AnimationEvents:
+    - EventFrame: 2
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4044441273607439465}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Audio.EHAudioActorComponent,
+              Assembly-CSharp
+            m_MethodName: PlayAudioClipById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: kiaraswordearly
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: Kiara_CAtkHeavyHoldHit
+    Clip: {fileID: 7400000, guid: ee199c7541bf119409f365fbd0ac6821, type: 2}
+    AnimationEvents:
+    - EventFrame: 2
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 4044441273607439465}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Audio.EHAudioActorComponent,
+              Assembly-CSharp
+            m_MethodName: PlayAudioClipById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: kiaraswordfull
               m_BoolArgument: 0
             m_CallState: 2
   LoadAllValidAnimations: 0

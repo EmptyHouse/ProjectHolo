@@ -170,6 +170,9 @@ public class EHStateMachineStateHolder : EHStateHolder
             Anim = GetComponent<Animator>();
             ActorSprite = GetComponentInChildren<SpriteRenderer>();
             Anim.enabled = false;
+            // Gameplay events live in ClipEvents and fire inside the game tick. Events left on animation clips would be
+            // fired by the Animator instead, which a rollback can't control, so never let the Animator fire them.
+            Anim.fireEvents = false;
             InitializeStateMachine();
             
             stateMachineStateHolder = new EHStateMachineStateHolder();
@@ -693,19 +696,15 @@ public class EHStateMachineStateHolder : EHStateHolder
             if (GetIsActorActive())
             {
                 // Evaluate the Animator where it was when this state was saved: the last animation and time we played,
-                // not the clip's current time (that has already moved on to the next frame). Animation events are
-                // turned off because they already happened at this point in the timeline.
+                // not the clip's current time (that has already moved on to the next frame).
                 int AnimationHash = stateMachineStateHolder.LastPlayedAnimationHash;
                 float AnimationTime = stateMachineStateHolder.LastPlayedAnimationTime;
                 if (AnimationHash == 0)
                 {
                     CurrentClip.GetClipData(out AnimationHash, out AnimationTime);
                 }
-                bool FireEvents = Anim.fireEvents;
-                Anim.fireEvents = false;
                 Anim.Play(AnimationHash, 0, AnimationTime);
                 Anim.Update(0);
-                Anim.fireEvents = FireEvents;
             }
         }
     }

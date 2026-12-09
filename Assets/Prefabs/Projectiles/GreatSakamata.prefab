@@ -396,7 +396,28 @@ MonoBehaviour:
   StateMachineJson: {fileID: 4900000, guid: d1a9461dc35661f40a80ce83f361cefd, type: 3}
   AllValidStates:
   - {fileID: 11400000, guid: 66452aa6e1afa7542bafc43449e83aec, type: 2}
-  ClipEvents: []
+  ClipEvents:
+  - Name: Sakamata_Atk
+    Clip: {fileID: 7400000, guid: 88b45ee82a401184b90ce9d43845b7b8, type: 2}
+    AnimationEvents:
+    - EventFrame: 110
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 1102036259314135183}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Projectiles.EHBaseProjectile,
+              Assembly-CSharp
+            m_MethodName: OnBeginDespawnProjectile
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0

@@ -443,6 +443,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 120117da6238dce4b8c5e4b0e3dbc700, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -459,6 +460,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 26
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -478,6 +480,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 9544cd2813bd1f34db03239f51a4b683, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -493,10 +496,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 24
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: -8672676140507810302}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Audio.EHAudioActorComponent,
+              Assembly-CSharp
+            m_MethodName: PlayAudioClipById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: InaSuper
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Ina_ADashB
     Clip: {fileID: 7400000, guid: 61f73077a40499247a8a53cc4dad1d1b, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -513,10 +535,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: -3000044378801930686}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Dash
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Ina_ADashF
     Clip: {fileID: 7400000, guid: c9dfdb877dfb8e440a24c35fcd237e7d, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -533,10 +574,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: -3000044378801930686}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Dash
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Ina_AJump
     Clip: {fileID: 7400000, guid: b44061d8bb82eb64396be32f2b0c2014, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -557,6 +617,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 50aba0eb9f79dab419eda6efb64733b9, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -572,10 +633,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 10
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: -3000044378801930686}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Burst
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Ina_GrabSuccess
     Clip: {fileID: 7400000, guid: f4d0df5bd05238647968fd4ecbbd7c55, type: 2}
     AnimationEvents:
     - EventFrame: 50
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -595,6 +675,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 13025d259396aa14ba0eaf80c523ac79, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -614,6 +695,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 54f6ff0e5c68be647b28c181181cb6aa, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -633,6 +715,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: b1e9e32ed67064e4ab4c4e9cd4df8efa, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -652,6 +735,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 07340ab3c1fe7b24aa88effeaa022fa0, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -671,6 +755,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 253eccfff8dbfe34d97c6d52e7c4cec2, type: 2}
     AnimationEvents:
     - EventFrame: 15
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -690,6 +775,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 7534b000e2a773140886c2578fa70f0b, type: 2}
     AnimationEvents:
     - EventFrame: 15
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -709,6 +795,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: b3671838a42769a44aa8ca81407887af, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -725,6 +812,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 10
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -744,6 +832,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 003388f414950514bb2b111bacb0344f, type: 2}
     AnimationEvents:
     - EventFrame: 21
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -763,6 +852,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: eacb5020258d3d04590c23bd03d78b7c, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -779,6 +869,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 17
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -798,6 +889,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: c1085fac4d6c38f4a9f34599d4d11f77, type: 2}
     AnimationEvents:
     - EventFrame: 21
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -817,6 +909,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 3be5c053a64260344b29bbf5f9fc1896, type: 2}
     AnimationEvents:
     - EventFrame: 24
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -836,6 +929,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 6d3e25a3f45aec64dad85d65e3e93f3f, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -851,10 +945,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 24
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: -8672676140507810302}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Audio.EHAudioActorComponent,
+              Assembly-CSharp
+            m_MethodName: PlayAudioClipById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: InaSuper
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Ina_SDashB
     Clip: {fileID: 7400000, guid: 395bc24eefe789247a9b21592a387157, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -871,10 +984,29 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - EventFrame: 0
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: -3000044378801930686}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Characters.EHActor,
+              Assembly-CSharp
+            m_MethodName: OnPlayAudioById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: Dash
+              m_BoolArgument: 0
+            m_CallState: 2
   - Name: Ina_SDashF_Start
     Clip: {fileID: 7400000, guid: 74c95f0c6781bc143b35bda9499d6762, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -895,6 +1027,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: b9f0f7776eaca83478066204ba6872d7, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -915,6 +1048,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 2bc9e84326d444949ba72c57cbd4eb8c, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -935,6 +1069,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 5285e1993cb4f8943a99cf52b5e96257, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -955,6 +1090,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 3b00ae672d3cae44d8169c30c1472811, type: 2}
     AnimationEvents:
     - EventFrame: 0
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -972,6 +1108,7 @@ MonoBehaviour:
               m_BoolArgument: 0
             m_CallState: 2
     - EventFrame: 20
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:

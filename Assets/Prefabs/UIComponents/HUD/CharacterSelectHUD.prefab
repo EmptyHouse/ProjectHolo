@@ -1429,6 +1429,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b234206769024f04fb10f441a2c3f1bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnShowAnimation: {fileID: 0}
   isPopupScene: 0
   shouldNotStack: 0
   SelectableUIList:
@@ -1795,6 +1796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03b07e4979d735642bfde1b47ebe195f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnShowAnimation: {fileID: 0}
   isPopupScene: 0
   shouldNotStack: 0
   SelectableUIList:

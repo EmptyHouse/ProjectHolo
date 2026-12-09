@@ -44,13 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &2449039300747738618
 GameObject:
@@ -131,13 +124,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &5402367856027108967
 GameObject:
@@ -204,6 +190,7 @@ MonoBehaviour:
     BlockedKnockback: {x: -5, y: 0}
     InAirKnockback: {x: -5, y: 15}
     HitStunFrames: 20
+    TechStunFrames: 0
     ShieldStunFrames: 15
     HitFreezeFrames: 0
     AttackType: 0
@@ -216,6 +203,7 @@ MonoBehaviour:
     BlockedKnockback: {x: -8, y: 0}
     InAirKnockback: {x: -8, y: 15}
     HitStunFrames: 25
+    TechStunFrames: 0
     ShieldStunFrames: 20
     HitFreezeFrames: 0
     AttackType: 0
@@ -271,6 +259,7 @@ MonoBehaviour:
     BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 0, y: 0}
     HitStunFrames: 0
+    TechStunFrames: 0
     ShieldStunFrames: 0
     HitFreezeFrames: 0
     AttackType: 0
@@ -294,6 +283,67 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b2b6d16afdfc0ff429d228f126880b61, type: 2}
   - {fileID: 11400000, guid: 2d096a0ef456a0e48ae446674e48f710, type: 2}
   - {fileID: 11400000, guid: d41ff6fa5004dc34188a75bb3939ce6b, type: 2}
+  ClipEvents:
+  - Name: InaPortal_Destroyed
+    Clip: {fileID: 7400000, guid: 231f332f597db64449156b9bdcf1bbcf, type: 2}
+    AnimationEvents:
+    - EventFrame: 16
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 5284562709137416325}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Projectiles.EHInaPortal,
+              Assembly-CSharp
+            m_MethodName: OnDespawnPortal
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+  - Name: InaPortal_Explode
+    Clip: {fileID: 7400000, guid: cda37ac8fb8f8b9468f7d984bfbdb6cc, type: 2}
+    AnimationEvents:
+    - EventFrame: 8
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 8905276364175119775}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Audio.EHAudioActorComponent,
+              Assembly-CSharp
+            m_MethodName: PlayAudioClipById
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: PortalDestroy
+              m_BoolArgument: 0
+            m_CallState: 2
+    - EventFrame: 45
+      RepeatOnLoop: 0
+      AnimationEvent:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 5284562709137416325}
+            m_TargetAssemblyTypeName: EmptyHouseGames.ProjectHolo.Projectiles.EHInaPortal,
+              Assembly-CSharp
+            m_MethodName: OnDespawnPortal
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
@@ -557,13 +607,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &6710376536265528939
 GameObject:
@@ -693,11 +736,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
