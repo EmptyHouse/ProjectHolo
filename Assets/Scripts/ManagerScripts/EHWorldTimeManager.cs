@@ -12,6 +12,12 @@ namespace EmptyHouseGames.ProjectHolo.Managers
     /// </summary>
     public class EHWorldTimeManager : MonoBehaviour, ITickable, ISerializable
     {
+        /// <summary>
+        /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
+        /// Saved state refers to this object by this id. -1 while not registered.
+        /// </summary>
+        public int SimId { get; set; } = -1;
+
         public class WorldTimerState : EHStateHolder
         {
             public FWorldTimerNode[] TimedEventNodeList;

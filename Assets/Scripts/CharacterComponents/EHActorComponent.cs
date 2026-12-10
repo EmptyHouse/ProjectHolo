@@ -13,6 +13,12 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
     [RequireComponent(typeof(EHActor))]
     public abstract class EHActorComponent : MonoBehaviour
     {
+        /// <summary>
+        /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
+        /// Saved state refers to this object by this id. -1 while not registered.
+        /// </summary>
+        public int SimId { get; set; } = -1;
+
         // The associated actor. 
         protected EHActor AssociatedActor;
         public float ActorDeltaTime => AssociatedActor.ActorDeltaTime;

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Unity.Profiling;
 
 using EmptyHouseGames.ProjectHolo.Managers;
 
@@ -24,7 +25,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
     ///  - Tick: EHGameState.r_SimulationTick. Never resets during a match. Used to decide which objects were created
     ///          after the save and must be removed when we roll back to it.
     /// </summary>
-    public class EHGameSerializationManager : EHBaseGameManager
+    public class EHGameSerializationManager : EHBaseGameManager, IEHSimIdResolver
     {
         // How many frames into the past we are able to roll back. Anything older than this is assumed to be confirmed.
         public const int MaxRollbackFrames = 32;
@@ -34,11 +35,19 @@ namespace EmptyHouseGames.ProjectHolo.Network
             public bool IsValid;
             public int Frame;
             public int Tick;
-            public EHStateHolder[] StateHolders;
+            // Owned by the slot and reused by every save into it
+            public EHStateSnapshot Snapshot;
         }
+
+        // Shown in the Unity Profiler (CPU Usage, and the GC Alloc column in Hierarchy view). Use these to measure
+        // what saving and loading cost per frame.
+        private static readonly ProfilerMarker SaveMarker = new ProfilerMarker("Rollback.Save");
+        private static readonly ProfilerMarker LoadMarker = new ProfilerMarker("Rollback.Load");
 
         private readonly List<FSerializableData> SerializedObjectList = new List<FSerializableData>();
         private readonly FSavedGameState[] SavedStates = new FSavedGameState[MaxRollbackFrames];
+        private readonly EHStateWriter StateWriter = new EHStateWriter();
+        private readonly EHStateReader StateReader = new EHStateReader();
 
         /// <summary>
         /// Initializes our Game Serialization Manager. Note that it will do a search for all monobehaviour objects in the scene. So you will need to manually add
@@ -56,28 +65,62 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public void SaveGameState()
         {
             EHGameState GameState = EHGameInstance.Instance.GameState;
-            int Tick = GameState.r_SimulationTick;
-            EHStateHolder[] StateHolders = new EHStateHolder[SerializedObjectList.Count];
-            for (int i = 0; i < StateHolders.Length; ++i)
+            SaveGameState(GameState.r_CurrentFrame, GameState.r_SimulationTick);
+        }
+
+        /// <summary>
+        /// Same as SaveGameState(), with the frame and tick passed in. Used by tests that have no EHGameInstance.
+        /// </summary>
+        public void SaveGameState(int Frame, int Tick)
+        {
+            using ProfilerMarker.AutoScope MarkerScope = SaveMarker.Auto();
+            ref FSavedGameState Slot = ref SavedStates[EHMath.Mod(Tick, MaxRollbackFrames)];
+            Slot.Snapshot ??= new EHStateSnapshot();
+            WriteSnapshot(Slot.Snapshot);
+            Slot.IsValid = true;
+            Slot.Frame = Frame;
+            Slot.Tick = Tick;
+        }
+
+        /// <summary>
+        /// Writes the current state of every registered serializable into Snapshot. Serializables that implement
+        /// IRollbackState are written as bytes; every other one is still saved as a cloned EHStateHolder.
+        /// </summary>
+        private void WriteSnapshot(EHStateSnapshot Snapshot)
+        {
+            int Count = SerializedObjectList.Count;
+            Snapshot.Prepare(Count);
+            StateWriter.FieldLog = Snapshot.Fields;
+            StateWriter.Begin(Snapshot.Bytes);
+            for (int i = 0; i < Count; ++i)
             {
-                EHStateHolder StateHolder = SerializedObjectList[i].Serializable.SaveStateHolder();
-                if (StateHolder != null)
+                ISerializable Serializable = SerializedObjectList[i].Serializable;
+                if (Serializable is IRollbackState RollbackState)
                 {
-                    StateHolders[i] = (EHStateHolder)StateHolder.Clone();
+                    Snapshot.Offsets[i] = StateWriter.Position;
+                    StateWriter.BeginObject(EHRollbackSettings.GetTypeId(Serializable.GetType()));
+                    RollbackState.WriteState(StateWriter);
+                    StateWriter.EndObject();
+                    Snapshot.Ends[i] = StateWriter.Position;
+                    Snapshot.Holders[i] = null;
                 }
                 else
                 {
-                    Debug.LogError("State Was NULL...This shouldn't happen: " + i);
+                    Snapshot.Offsets[i] = -1;
+                    Snapshot.Ends[i] = -1;
+                    EHStateHolder StateHolder = Serializable.SaveStateHolder();
+                    if (StateHolder == null)
+                    {
+                        Debug.LogError($"State was null for {DescribeSerializable(i)}. This shouldn't happen.");
+                    }
+                    Snapshot.Holders[i] = (EHStateHolder)StateHolder?.Clone();
                 }
             }
-
-            SavedStates[EHMath.Mod(Tick, MaxRollbackFrames)] = new FSavedGameState()
-            {
-                IsValid = true,
-                Frame = GameState.r_CurrentFrame,
-                Tick = Tick,
-                StateHolders = StateHolders,
-            };
+            // The writer may have replaced the buffer with a bigger one
+            Snapshot.Bytes = StateWriter.Buffer;
+            Snapshot.Length = StateWriter.Position;
+            Snapshot.Checksum = EHStateHash.Compute(Snapshot.Bytes, Snapshot.Length);
+            StateWriter.FieldLog = null;
         }
 
         /// <summary>
@@ -86,12 +129,24 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public bool HasSavedStateAtFrame(int Frame) => FindSavedStateIndex(Frame) >= 0;
 
         /// <summary>
-        /// Debug helper. The saved state for a frame, to compare against. Do not modify it.
+        /// Debug helper. The saved state for a frame, to compare against. Do not modify it, and do not keep it: the
+        /// slot is reused, so the next save into it overwrites it. Use EHStateSnapshot.CloneForDebug to keep a copy.
         /// </summary>
-        public EHStateHolder[] PeekSavedStateAtFrame(int Frame)
+        public EHStateSnapshot PeekSavedStateAtFrame(int Frame)
         {
             int SaveIndex = FindSavedStateIndex(Frame);
-            return SaveIndex >= 0 ? SavedStates[SaveIndex].StateHolders : null;
+            return SaveIndex >= 0 ? SavedStates[SaveIndex].Snapshot : null;
+        }
+
+        /// <summary>
+        /// Checksum of the bytes saved for a frame (only the serializables already moved to IRollbackState).
+        /// Returns false if there is no save for that frame.
+        /// </summary>
+        public bool TryGetSavedChecksum(int Frame, out ulong Checksum)
+        {
+            int SaveIndex = FindSavedStateIndex(Frame);
+            Checksum = SaveIndex >= 0 ? SavedStates[SaveIndex].Snapshot.Checksum : 0;
+            return SaveIndex >= 0;
         }
 
         /// <summary>
@@ -107,6 +162,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         /// <returns>False if no save exists for that frame (it is too old or was never saved)</returns>
         public bool LoadGameStateAtFrame(int Frame, out int SavedTick)
         {
+            using ProfilerMarker.AutoScope MarkerScope = LoadMarker.Auto();
             SavedTick = -1;
             int SaveIndex = FindSavedStateIndex(Frame);
             if (SaveIndex < 0)
@@ -115,25 +171,43 @@ namespace EmptyHouseGames.ProjectHolo.Network
             }
 
             FSavedGameState SavedState = SavedStates[SaveIndex];
+            EHStateSnapshot Snapshot = SavedState.Snapshot;
             SavedTick = SavedState.Tick;
             RemoveSerializablesAddedAfterTick(SavedTick);
 
-            if (SerializedObjectList.Count != SavedState.StateHolders.Length)
+            if (SerializedObjectList.Count != Snapshot.Count)
             {
                 Debug.LogError($"Serializable count {SerializedObjectList.Count} does not match the saved state count " +
-                               $"{SavedState.StateHolders.Length} at frame {Frame}. An object was likely registered outside of a game tick.");
+                               $"{Snapshot.Count} at frame {Frame}. An object was likely registered outside of a game tick.");
             }
 
+            StateReader.Begin(Snapshot.Bytes, Snapshot.Length, this);
             for (int i = 0; i < SerializedObjectList.Count; ++i)
             {
+                ISerializable Serializable = SerializedObjectList[i].Serializable;
+                if (Serializable is IRollbackState RollbackState)
+                {
+                    if (!Snapshot.IsBinary(i))
+                    {
+                        Debug.LogError($"{DescribeSerializable(i)} has no saved bytes at frame {Frame}. Its state was not restored.");
+                        continue;
+                    }
+                    // Seek to the object instead of trusting the read position, so one broken object can't shift the rest
+                    StateReader.Seek(Snapshot.Offsets[i]);
+                    StateReader.BeginObject(EHRollbackSettings.GetTypeId(Serializable.GetType()), Serializable.GetType());
+                    RollbackState.ReadState(StateReader);
+                    StateReader.EndObject();
+                    continue;
+                }
+
                 EHStateHolder StateToLoad = null;
-                if (i < SavedState.StateHolders.Length && SavedState.StateHolders[i] != null)
+                if (i < Snapshot.Count && Snapshot.Holders[i] != null)
                 {
                     // Hand out a copy so that the live game never writes into our saved state. Otherwise loading the
                     // same save a second time would give us whatever the game had changed it to.
-                    StateToLoad = (EHStateHolder)SavedState.StateHolders[i].Clone();
+                    StateToLoad = (EHStateHolder)Snapshot.Holders[i].Clone();
                 }
-                SerializedObjectList[i].Serializable.LoadStateHolder(StateToLoad);
+                Serializable.LoadStateHolder(StateToLoad);
             }
 
             foreach (FSerializableData SerializableData in SerializedObjectList)
@@ -153,9 +227,10 @@ namespace EmptyHouseGames.ProjectHolo.Network
         /// </summary>
         public void ClearAllSavedStates()
         {
+            // Keep each slot's snapshot so its buffers are reused
             for (int i = 0; i < SavedStates.Length; ++i)
             {
-                SavedStates[i] = default;
+                SavedStates[i].IsValid = false;
             }
         }
 
@@ -163,6 +238,16 @@ namespace EmptyHouseGames.ProjectHolo.Network
         {
             if (Serializable != null)
             {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                int OldSimId = Serializable.SimId;
+                if (OldSimId >= 0 && OldSimId < SerializedObjectList.Count &&
+                    ReferenceEquals(SerializedObjectList[OldSimId].Serializable, Serializable))
+                {
+                    Debug.LogWarning($"[Rollback] {DescribeSerializable(OldSimId)} was registered twice. It will be saved " +
+                                     "twice and saved references to it will use the newer id.");
+                }
+#endif
+                Serializable.SimId = SerializedObjectList.Count;
                 SerializedObjectList.Add(new FSerializableData()
                 {
                     TickAdded = Tick,
@@ -180,8 +265,17 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 {
                     return;
                 }
+                SerializedObjectList[i].Serializable.SimId = -1;
                 SerializedObjectList.RemoveAt(i);
             }
+        }
+
+        /// <summary>
+        /// The serializable registered with this SimId (its index in the registration list), or null
+        /// </summary>
+        public ISerializable ResolveSimId(int SimId)
+        {
+            return SimId >= 0 && SimId < SerializedObjectList.Count ? SerializedObjectList[SimId].Serializable : null;
         }
 
         private void InvalidateSavesAfterTick(int Tick)
@@ -190,7 +284,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             {
                 if (SavedStates[i].IsValid && SavedStates[i].Tick > Tick)
                 {
-                    SavedStates[i] = default;
+                    SavedStates[i].IsValid = false;
                 }
             }
         }
@@ -214,17 +308,14 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public int DebugSerializedObjectCount() => SerializedObjectList.Count;
 
         /// <summary>
-        /// Debug helper. Returns a copy of the current state of every registered serializable, without saving it
+        /// Debug helper. Returns a copy of the current state of every registered serializable, without saving it.
+        /// Allocates a new snapshot.
         /// </summary>
-        public EHStateHolder[] CaptureCurrentState()
+        public EHStateSnapshot CaptureCurrentState()
         {
-            EHStateHolder[] StateHolders = new EHStateHolder[SerializedObjectList.Count];
-            for (int i = 0; i < StateHolders.Length; ++i)
-            {
-                EHStateHolder StateHolder = SerializedObjectList[i].Serializable.SaveStateHolder();
-                StateHolders[i] = (EHStateHolder)StateHolder?.Clone();
-            }
-            return StateHolders;
+            EHStateSnapshot Snapshot = new EHStateSnapshot();
+            WriteSnapshot(Snapshot);
+            return Snapshot;
         }
 
         /// <summary>

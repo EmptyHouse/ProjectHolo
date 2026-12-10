@@ -18,6 +18,12 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
     // We may have to include something to swap between different types of controllers for our training mode in the future...
     public class EHTrainingController : EHBaseController, ISerializable
     {
+        /// <summary>
+        /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
+        /// Saved state refers to this object by this id. -1 while not registered.
+        /// </summary>
+        public int SimId { get; set; } = -1;
+
         #region rollback
         // The dummy's inputs are produced by the simulation (TickInput, reactions to being hit, scripted supers), so
         // its timers and the inputs it has written around the current frame are game state.

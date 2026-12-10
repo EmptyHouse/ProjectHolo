@@ -4,6 +4,13 @@ using UnityEngine;
 
 public interface ISerializable
 {
+    /// <summary>
+    /// Rollback id: this object's index in EHGameSerializationManager's registration list, set when it is registered
+    /// (-1 while not registered). Registration happens in the same order every run and on every machine, so saved
+    /// state can refer to other objects by this id. Implement as: public int SimId { get; set; } = -1;
+    /// </summary>
+    public int SimId { get; set; }
+
     public EHStateHolder SaveStateHolder();
     public void LoadStateHolder(EHStateHolder ReloadState);
 }

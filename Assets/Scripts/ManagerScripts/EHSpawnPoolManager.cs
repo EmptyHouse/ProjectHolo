@@ -20,6 +20,12 @@ namespace EmptyHouseGames.ProjectHolo.Managers
     /// </summary>
     public class EHSpawnPoolManager : MonoBehaviour, ISerializable
     {
+        /// <summary>
+        /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
+        /// Saved state refers to this object by this id. -1 while not registered.
+        /// </summary>
+        public int SimId { get; set; } = -1;
+
         private class SpawnPoolStateHolder : EHStateHolder
         {
             public Dictionary<string, EHQueue<EHSpawnableActor>> SpawnPoolDictionary;

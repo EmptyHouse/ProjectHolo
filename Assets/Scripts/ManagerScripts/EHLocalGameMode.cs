@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Profiling;
 using UnityEngine;
 
 
@@ -21,6 +22,12 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 {
     public class EHLocalGameMode : EHBaseGameMode, ISerializable
     {
+        /// <summary>
+        /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
+        /// Saved state refers to this object by this id. -1 while not registered.
+        /// </summary>
+        public int SimId { get; set; } = -1;
+
         private class GameModeStateHolder : EHStateHolder
         {
             public int FramesPassed;
@@ -134,6 +141,10 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         /// </summary>
         protected readonly EHGameSerializationManager GameSerializationManager = new EHGameSerializationManager();
 
+        // Whole rollback: load + destroying newer objects + re-simulating every frame (includes Rollback.Save/Load)
+        private static readonly ProfilerMarker RollbackAndReplayMarker = new ProfilerMarker("Rollback.RollbackAndReplay");
+        private static readonly ProfilerMarker RollbackTestMarker = new ProfilerMarker("Rollback.EditorTest");
+
         /// <summary>
         /// Restores the save taken before the given round frame was simulated, then re-simulates up to where we were.
         /// Replayed InMatch frames are saved again so later rollbacks use the corrected timeline.
@@ -141,6 +152,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         /// <returns>False if there was no save for that frame. Nothing is changed in that case</returns>
         protected bool RollbackAndReplay(int Frame)
         {
+            using ProfilerMarker.AutoScope MarkerScope = RollbackAndReplayMarker.Auto();
             int RealCurrentTick = GameState.r_SimulationTick;
             if (!GameSerializationManager.LoadGameStateAtFrame(Frame, out int SavedTick))
             {
@@ -195,6 +207,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
         private void RunRollbackTestFrame()
         {
+            using ProfilerMarker.AutoScope MarkerScope = RollbackTestMarker.Auto();
             if (GameState.r_MatchState != EHGameState.EMatchState.InMatch)
             {
                 return;
@@ -225,17 +238,17 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
         private void RunRollbackTest(int Frame, int TargetFrame)
         {
-            EHStateHolder[] StateBefore = GameSerializationManager.CaptureCurrentState();
+            EHStateSnapshot StateBefore = GameSerializationManager.CaptureCurrentState();
             int TickBefore = GameState.r_SimulationTick;
 
-            // Keep the original saves of the frames we are about to replay. The replay saves over them, so if the test
-            // fails we can compare the two timelines frame by frame and report where they first split. This only keeps
-            // references, so it costs nothing when the test passes.
-            Dictionary<int, EHStateHolder[]> OriginalSaves = new Dictionary<int, EHStateHolder[]>();
+            // Copy the original saves of the frames we are about to replay. The replay saves over them (save slots are
+            // reused), so if the test fails we can compare the two timelines frame by frame and report where they
+            // first split.
+            Dictionary<int, EHStateSnapshot> OriginalSaves = new Dictionary<int, EHStateSnapshot>();
             for (int f = TargetFrame + 1; f < Frame; ++f)
             {
-                EHStateHolder[] Save = GameSerializationManager.PeekSavedStateAtFrame(f);
-                if (Save != null) OriginalSaves[f] = Save;
+                EHStateSnapshot Save = GameSerializationManager.PeekSavedStateAtFrame(f);
+                if (Save != null) OriginalSaves[f] = Save.CloneForDebug();
             }
 
             if (!RollbackAndReplay(TargetFrame))
@@ -244,7 +257,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 return;
             }
 
-            EHStateHolder[] StateAfter = GameSerializationManager.CaptureCurrentState();
+            EHStateSnapshot StateAfter = GameSerializationManager.CaptureCurrentState();
             string Mismatches = FindStateMismatches(StateBefore, StateAfter);
             if (GameState.r_SimulationTick != TickBefore)
             {
@@ -262,8 +275,8 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             string FirstDifference = null;
             for (int f = TargetFrame + 1; f < Frame && FirstDifferentFrame < 0; ++f)
             {
-                EHStateHolder[] ReplayedSave = GameSerializationManager.PeekSavedStateAtFrame(f);
-                if (ReplayedSave == null || !OriginalSaves.TryGetValue(f, out EHStateHolder[] OriginalSave)) continue;
+                EHStateSnapshot ReplayedSave = GameSerializationManager.PeekSavedStateAtFrame(f);
+                if (ReplayedSave == null || !OriginalSaves.TryGetValue(f, out EHStateSnapshot OriginalSave)) continue;
                 string Difference = FindStateMismatches(OriginalSave, ReplayedSave);
                 if (string.IsNullOrEmpty(Difference)) continue;
                 FirstDifferentFrame = f;
@@ -284,25 +297,44 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
         private const int MaxMismatchesToReport = 10;
 
-        private string FindStateMismatches(EHStateHolder[] Before, EHStateHolder[] After)
+        /// <summary>
+        /// Lists the serializables whose state differs. Serializables saved as bytes (IRollbackState) are compared
+        /// byte for byte and report the fields named in their WriteState. The others are still compared with the
+        /// reflection checksum of their EHStateHolder.
+        /// </summary>
+        private string FindStateMismatches(EHStateSnapshot Before, EHStateSnapshot After)
         {
             System.Text.StringBuilder Report = new System.Text.StringBuilder();
-            if (Before.Length != After.Length)
+            if (Before.Count != After.Count)
             {
-                Report.AppendLine($"Number of serializables changed: {Before.Length} before, {After.Length} after");
+                Report.AppendLine($"Number of serializables changed: {Before.Count} before, {After.Count} after");
             }
 
             int Reported = 0;
-            int Count = Mathf.Min(Before.Length, After.Length);
+            int Count = Mathf.Min(Before.Count, After.Count);
             for (int i = 0; i < Count && Reported < MaxMismatchesToReport; ++i)
             {
                 if (GameSerializationManager.IsIgnoredByRollbackTest(i)) continue;
-                if (EHStateChecksum.Compute(Before[i]) == EHStateChecksum.Compute(After[i])) continue;
+
+                bool BinaryBefore = Before.IsBinary(i);
+                bool BinaryAfter = After.IsBinary(i);
+                if (BinaryBefore || BinaryAfter)
+                {
+                    if (BinaryBefore && BinaryAfter && Before.BinaryObjectEquals(i, After)) continue;
+                    ++Reported;
+                    Report.Append(" - ").Append(GameSerializationManager.DescribeSerializable(i)).Append(": ")
+                        .AppendLine(Before.DescribeBinaryDifference(i, After));
+                    continue;
+                }
+
+                EHStateHolder HolderBefore = Before.Holders[i];
+                EHStateHolder HolderAfter = After.Holders[i];
+                if (EHStateChecksum.Compute(HolderBefore) == EHStateChecksum.Compute(HolderAfter)) continue;
 
                 ++Reported;
                 Report.Append(" - ").Append(GameSerializationManager.DescribeSerializable(i)).Append(": ");
-                Dictionary<string, ulong> FieldsBefore = EHStateChecksum.ComputePerField(Before[i]);
-                Dictionary<string, ulong> FieldsAfter = EHStateChecksum.ComputePerField(After[i]);
+                Dictionary<string, ulong> FieldsBefore = EHStateChecksum.ComputePerField(HolderBefore);
+                Dictionary<string, ulong> FieldsAfter = EHStateChecksum.ComputePerField(HolderAfter);
                 List<string> ChangedFields = new List<string>();
                 foreach (KeyValuePair<string, ulong> Field in FieldsBefore)
                 {
@@ -523,13 +555,21 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             }
             // Assign our camera object so we can tick it last.
             MainGameCamera = InstantiateObject(CameraSpawnPoint.CameraTypeToSpawn, CameraSpawnPoint.transform.position);
-            AddSerializable(EHGameInstance.Instance.SpawnPoolManager);
+            // The spawn pool lives on the GameWorldManager prefab, which EHGameInstance creates through
+            // InstantiateObject, so it is normally registered already. Registering it twice saved it twice.
+            if (EHGameInstance.Instance.SpawnPoolManager.SimId < 0)
+            {
+                AddSerializable(EHGameInstance.Instance.SpawnPoolManager);
+            }
             EHGameInstance.Instance.SpawnPoolManager.InitializeSpawnPool();
             PrewarmSpawnPool();
             AddSerializable(this);
             AddSerializable(GameState);
             AddSerializable(EHGameInstance.Instance.HitboxManager);
             AddSerializable(EHGameInstance.Instance.PhysicsManager);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log($"[Rollback] {GameSerializationManager.DebugSerializedObjectCount()} serializables registered at match start");
+#endif
             StartIntro();
         }
 

@@ -11,6 +11,12 @@ using EmptyHouseGames.ProjectHolo;
 /// </summary>
 public class EHRandom : ISerializable
 {
+    /// <summary>
+    /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
+    /// Saved state refers to this object by this id. -1 while not registered.
+    /// </summary>
+    public int SimId { get; set; } = -1;
+
     private float CurrentSeed;
     private const float ScalerMultiply = 1.57f;
     private const float ScalerAdd = 10150;
