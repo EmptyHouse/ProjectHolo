@@ -2,10 +2,11 @@ using UnityEngine;
 
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
 {
-    public class EHPhysics2D : EHActorComponent, ISerializable
+    public class EHPhysics2D : EHActorComponent, ISerializable, IRollbackState
 {
     #region const values
     public const float GravityConst = 9.8f;
@@ -121,6 +122,29 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         UpdatePositionFromVelocity();
     }
     
+    public bool UsesBinaryState => true;
+
+    public void WriteState(EHStateWriter Writer)
+    {
+        Writer.Write(physicsStateHolder.Velocity, "Velocity");
+        // UseGravity is also written by animation curves, which write the serialized field directly
+        Writer.Write(UseGravity, "UseGravity");
+        Writer.Write(physicsStateHolder.GravityScale, "GravityScale");
+        Writer.Write(physicsStateHolder.UseTerminalVelocity, "UseTerminalVelocity");
+        Writer.Write(physicsStateHolder.TerminalVelocity, "TerminalVelocity");
+    }
+
+    public void ReadState(EHStateReader Reader)
+    {
+        physicsStateHolder.Velocity = Reader.ReadVector2();
+        UseGravity = Reader.ReadBool();
+        physicsStateHolder.UseGravity = UseGravity;
+        physicsStateHolder.GravityScale = Reader.ReadFloat();
+        physicsStateHolder.UseTerminalVelocity = Reader.ReadBool();
+        physicsStateHolder.TerminalVelocity = Reader.ReadFloat();
+    }
+
+    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
     public EHStateHolder SaveStateHolder()
     {
         physicsStateHolder.UseGravity = UseGravity;

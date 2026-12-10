@@ -7,6 +7,7 @@ using EmptyHouseGames.ProjectHolo.Audio;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Hitbox;
 using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.Physics;
 
 namespace EmptyHouseGames.ProjectHolo.Characters
@@ -92,6 +93,22 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         }
 
         #region serialization overrides
+        protected override System.Type BinaryStateType => typeof(ActorStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.Write(actorStateHolder.ActorTimeScale, "ActorTimeScale");
+            Writer.WriteRef(actorStateHolder.Owner, "Owner");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            actorStateHolder.ActorTimeScale = Reader.ReadFloat();
+            actorStateHolder.Owner = Reader.ReadRef<EHActor>();
+        }
+
         public override EHStateHolder SaveStateHolder()
         {
             return actorStateHolder;

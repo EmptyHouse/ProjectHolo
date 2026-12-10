@@ -1,7 +1,7 @@
 using System;
-using System.Buffers.Binary;
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.IL2CPP.CompilerServices;
 
 namespace EmptyHouseGames.ProjectHolo.Network
 {
@@ -21,6 +21,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
     /// so reading allocates nothing. Values are read straight into the live objects: collections are cleared and
     /// refilled, fixed-size arrays are overwritten in place. Never replace a live collection with a new one.
     /// </summary>
+    // IL2CPP: no per-element array bounds checks in this class. Every access is range-checked explicitly first
+    // (Take checks the remaining length; arrays filled in place are checked against their length), so the generated checks would only slow the byte copies down. Mono (the editor) keeps its checks.
+    [Il2CppSetOption(Option.ArrayBoundsChecks, false)]
     public sealed class EHStateReader
     {
         private const int MaxObjectDepth = 8;
@@ -118,14 +121,29 @@ namespace EmptyHouseGames.ProjectHolo.Network
         #endregion objects
 
         #region primitives
-        public int ReadInt() => BinaryPrimitives.ReadInt32LittleEndian(Take(sizeof(int)));
-        public uint ReadUInt() => BinaryPrimitives.ReadUInt32LittleEndian(Take(sizeof(uint)));
-        public short ReadShort() => BinaryPrimitives.ReadInt16LittleEndian(Take(sizeof(short)));
-        public ushort ReadUShort() => BinaryPrimitives.ReadUInt16LittleEndian(Take(sizeof(ushort)));
-        public long ReadLong() => BinaryPrimitives.ReadInt64LittleEndian(Take(sizeof(long)));
-        public ulong ReadULong() => BinaryPrimitives.ReadUInt64LittleEndian(Take(sizeof(ulong)));
-        public byte ReadByte() => Take(1)[0];
-        public bool ReadBool() => Take(1)[0] != 0;
+        // Bytes are read straight from the array with shifts (see EHStateWriter for why not Span/BinaryPrimitives)
+        public int ReadInt() => GetInt32(Buffer, Take(4));
+        public uint ReadUInt() => unchecked((uint)GetInt32(Buffer, Take(4)));
+        public short ReadShort()
+        {
+            int At = Take(2);
+            return (short)(Buffer[At] | (Buffer[At + 1] << 8));
+        }
+        public ushort ReadUShort()
+        {
+            int At = Take(2);
+            return (ushort)(Buffer[At] | (Buffer[At + 1] << 8));
+        }
+        public ulong ReadULong()
+        {
+            int At = Take(8);
+            ulong Low = unchecked((uint)GetInt32(Buffer, At));
+            ulong High = unchecked((uint)GetInt32(Buffer, At + 4));
+            return Low | (High << 32);
+        }
+        public long ReadLong() => unchecked((long)ReadULong());
+        public byte ReadByte() => Buffer[Take(1)];
+        public bool ReadBool() => Buffer[Take(1)] != 0;
         public float ReadFloat() => BitConverter.Int32BitsToSingle(ReadInt());
         #endregion primitives
 
@@ -262,16 +280,24 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
         #endregion references and collections
 
-        private ReadOnlySpan<byte> Take(int ByteCount)
+        /// <summary>
+        /// Checks ByteCount bytes are left, moves past them and returns where they start
+        /// </summary>
+        private int Take(int ByteCount)
         {
             if (Position + ByteCount > Length)
             {
                 throw new InvalidOperationException($"EHStateReader: tried to read past the end of the save " +
                                                     $"({Position + ByteCount} > {Length}). WriteState/ReadState are out of order.");
             }
-            ReadOnlySpan<byte> Span = new ReadOnlySpan<byte>(Buffer, Position, ByteCount);
+            int Start = Position;
             Position += ByteCount;
-            return Span;
+            return Start;
+        }
+
+        private static int GetInt32(byte[] Source, int At)
+        {
+            return Source[At] | (Source[At + 1] << 8) | (Source[At + 2] << 16) | (Source[At + 3] << 24);
         }
     }
 }

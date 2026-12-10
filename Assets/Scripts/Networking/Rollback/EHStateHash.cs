@@ -1,5 +1,5 @@
 using System;
-using System.Buffers.Binary;
+using Unity.IL2CPP.CompilerServices;
 
 namespace EmptyHouseGames.ProjectHolo.Network
 {
@@ -11,6 +11,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
     /// Do not use string.GetHashCode or object.GetHashCode for anything that must match between runs or machines:
     /// they are allowed to change. Use HashString here instead.
     /// </summary>
+    // IL2CPP: no per-element array bounds checks in this class. Every access is range-checked explicitly first
+    // (Compute checks Offset/Length against the array up front), so the generated checks would only slow the byte copies down. Mono (the editor) keeps its checks.
+    [Il2CppSetOption(Option.ArrayBoundsChecks, false)]
     public static class EHStateHash
     {
         private const ulong Prime1 = 11400714785074694791UL;
@@ -25,25 +28,30 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public static ulong Compute(byte[] Data, int Offset, int Length, ulong Seed = 0)
         {
             if (Data == null) return Seed;
-            ReadOnlySpan<byte> Span = new ReadOnlySpan<byte>(Data, Offset, Length);
+            if (Offset < 0 || Length < 0 || Offset + Length > Data.Length)
+            {
+                throw new ArgumentOutOfRangeException(nameof(Length), $"EHStateHash: range {Offset}+{Length} is outside the {Data.Length} byte array");
+            }
             ulong Hash = Seed + Prime5 + (ulong)Length;
 
-            int Index = 0;
-            for (; Index + 8 <= Span.Length; Index += 8)
+            // Read straight from the array (Span/BinaryPrimitives are slow on Unity's Mono)
+            int Index = Offset;
+            int End = Offset + Length;
+            for (; Index + 8 <= End; Index += 8)
             {
-                ulong Word = BinaryPrimitives.ReadUInt64LittleEndian(Span.Slice(Index, 8));
+                ulong Word = GetUInt32(Data, Index) | ((ulong)GetUInt32(Data, Index + 4) << 32);
                 Hash ^= Round(Word);
                 Hash = RotateLeft(Hash, 27) * Prime1 + Prime4;
             }
-            if (Index + 4 <= Span.Length)
+            if (Index + 4 <= End)
             {
-                Hash ^= BinaryPrimitives.ReadUInt32LittleEndian(Span.Slice(Index, 4)) * Prime1;
+                Hash ^= GetUInt32(Data, Index) * Prime1;
                 Hash = RotateLeft(Hash, 23) * Prime2 + Prime3;
                 Index += 4;
             }
-            for (; Index < Span.Length; ++Index)
+            for (; Index < End; ++Index)
             {
-                Hash ^= Span[Index] * Prime5;
+                Hash ^= Data[Index] * Prime5;
                 Hash = RotateLeft(Hash, 11) * Prime1;
             }
             return Avalanche(Hash);
@@ -63,6 +71,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 Hash = (Hash ^ Value[i]) * 16777619;
             }
             return unchecked((int)Hash);
+        }
+
+        private static uint GetUInt32(byte[] Source, int At)
+        {
+            return (uint)(Source[At] | (Source[At + 1] << 8) | (Source[At + 2] << 16) | (Source[At + 3] << 24));
         }
 
         private static ulong Round(ulong Input)

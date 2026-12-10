@@ -50,6 +50,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private readonly EHStateReader StateReader = new EHStateReader();
 
         /// <summary>
+        /// Debug: per-type save/load cost, logged every few hundred saves while IsEnabled. See EHRollbackCostReport.
+        /// </summary>
+        public readonly EHRollbackCostReport CostReport = new EHRollbackCostReport();
+
+        /// <summary>
         /// Initializes our Game Serialization Manager. Note that it will do a search for all monobehaviour objects in the scene. So you will need to manually add
         /// all other non monobehaviour objects here. An Example of this will be the gamestate that needs to be added to our serialization manger.
         /// </summary>
@@ -76,7 +81,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             using ProfilerMarker.AutoScope MarkerScope = SaveMarker.Auto();
             ref FSavedGameState Slot = ref SavedStates[EHMath.Mod(Tick, MaxRollbackFrames)];
             Slot.Snapshot ??= new EHStateSnapshot();
-            WriteSnapshot(Slot.Snapshot);
+            WriteSnapshot(Slot.Snapshot, CostReport.IsEnabled);
             Slot.IsValid = true;
             Slot.Frame = Frame;
             Slot.Tick = Tick;
@@ -86,7 +91,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         /// Writes the current state of every registered serializable into Snapshot. Serializables that implement
         /// IRollbackState are written as bytes; every other one is still saved as a cloned EHStateHolder.
         /// </summary>
-        private void WriteSnapshot(EHStateSnapshot Snapshot)
+        private void WriteSnapshot(EHStateSnapshot Snapshot, bool MeasureCost)
         {
             int Count = SerializedObjectList.Count;
             Snapshot.Prepare(Count);
@@ -95,7 +100,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
             for (int i = 0; i < Count; ++i)
             {
                 ISerializable Serializable = SerializedObjectList[i].Serializable;
-                if (Serializable is IRollbackState RollbackState)
+                if (MeasureCost) CostReport.BeginObject();
+                if (Serializable is IRollbackState RollbackState && RollbackState.UsesBinaryState)
                 {
                     Snapshot.Offsets[i] = StateWriter.Position;
                     StateWriter.BeginObject(EHRollbackSettings.GetTypeId(Serializable.GetType()));
@@ -115,12 +121,14 @@ namespace EmptyHouseGames.ProjectHolo.Network
                     }
                     Snapshot.Holders[i] = (EHStateHolder)StateHolder?.Clone();
                 }
+                if (MeasureCost) CostReport.EndObject(Serializable.GetType(), false, Snapshot.Offsets[i] >= 0);
             }
             // The writer may have replaced the buffer with a bigger one
             Snapshot.Bytes = StateWriter.Buffer;
             Snapshot.Length = StateWriter.Position;
             Snapshot.Checksum = EHStateHash.Compute(Snapshot.Bytes, Snapshot.Length);
             StateWriter.FieldLog = null;
+            if (MeasureCost) CostReport.EndSave();
         }
 
         /// <summary>
@@ -182,33 +190,15 @@ namespace EmptyHouseGames.ProjectHolo.Network
             }
 
             StateReader.Begin(Snapshot.Bytes, Snapshot.Length, this);
+            bool MeasureCost = CostReport.IsEnabled;
             for (int i = 0; i < SerializedObjectList.Count; ++i)
             {
                 ISerializable Serializable = SerializedObjectList[i].Serializable;
-                if (Serializable is IRollbackState RollbackState)
-                {
-                    if (!Snapshot.IsBinary(i))
-                    {
-                        Debug.LogError($"{DescribeSerializable(i)} has no saved bytes at frame {Frame}. Its state was not restored.");
-                        continue;
-                    }
-                    // Seek to the object instead of trusting the read position, so one broken object can't shift the rest
-                    StateReader.Seek(Snapshot.Offsets[i]);
-                    StateReader.BeginObject(EHRollbackSettings.GetTypeId(Serializable.GetType()), Serializable.GetType());
-                    RollbackState.ReadState(StateReader);
-                    StateReader.EndObject();
-                    continue;
-                }
-
-                EHStateHolder StateToLoad = null;
-                if (i < Snapshot.Count && Snapshot.Holders[i] != null)
-                {
-                    // Hand out a copy so that the live game never writes into our saved state. Otherwise loading the
-                    // same save a second time would give us whatever the game had changed it to.
-                    StateToLoad = (EHStateHolder)Snapshot.Holders[i].Clone();
-                }
-                Serializable.LoadStateHolder(StateToLoad);
+                if (MeasureCost) CostReport.BeginObject();
+                LoadSerializable(i, Serializable, Snapshot, Frame);
+                if (MeasureCost) CostReport.EndObject(Serializable.GetType(), true, Snapshot.IsBinary(i));
             }
+            if (MeasureCost) CostReport.EndLoad();
 
             foreach (FSerializableData SerializableData in SerializedObjectList)
             {
@@ -220,6 +210,36 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
             InvalidateSavesAfterTick(SavedTick);
             return true;
+        }
+
+        /// <summary>
+        /// Restores one serializable from the snapshot: from its bytes if it is binary, else from its saved holder
+        /// </summary>
+        private void LoadSerializable(int i, ISerializable Serializable, EHStateSnapshot Snapshot, int Frame)
+        {
+            if (Serializable is IRollbackState RollbackState && RollbackState.UsesBinaryState)
+            {
+                if (!Snapshot.IsBinary(i))
+                {
+                    Debug.LogError($"{DescribeSerializable(i)} has no saved bytes at frame {Frame}. Its state was not restored.");
+                    return;
+                }
+                // Seek to the object instead of trusting the read position, so one broken object can't shift the rest
+                StateReader.Seek(Snapshot.Offsets[i]);
+                StateReader.BeginObject(EHRollbackSettings.GetTypeId(Serializable.GetType()), Serializable.GetType());
+                RollbackState.ReadState(StateReader);
+                StateReader.EndObject();
+                return;
+            }
+
+            EHStateHolder StateToLoad = null;
+            if (i < Snapshot.Count && Snapshot.Holders[i] != null)
+            {
+                // Hand out a copy so that the live game never writes into our saved state. Otherwise loading the
+                // same save a second time would give us whatever the game had changed it to.
+                StateToLoad = (EHStateHolder)Snapshot.Holders[i].Clone();
+            }
+            Serializable.LoadStateHolder(StateToLoad);
         }
 
         /// <summary>
@@ -314,7 +334,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public EHStateSnapshot CaptureCurrentState()
         {
             EHStateSnapshot Snapshot = new EHStateSnapshot();
-            WriteSnapshot(Snapshot);
+            WriteSnapshot(Snapshot, false);
             return Snapshot;
         }
 

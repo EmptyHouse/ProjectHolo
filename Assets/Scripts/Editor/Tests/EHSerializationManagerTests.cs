@@ -20,6 +20,7 @@ public class EHSerializationManagerTests
     private class BinaryThing : ISerializable, IRollbackState
     {
         public int SimId { get; set; } = -1;
+        public bool UsesBinaryState { get; set; } = true;
         public int Health;
         public FVector2 Velocity;
         public BinaryThing Target;
@@ -42,7 +43,7 @@ public class EHSerializationManagerTests
         }
 
         // Not used once IRollbackState is implemented
-        public EHStateHolder SaveStateHolder() => null;
+        public EHStateHolder SaveStateHolder() => new EHStateHolder();
         public void LoadStateHolder(EHStateHolder ReloadState) { }
     }
 
@@ -70,6 +71,7 @@ public class EHSerializationManagerTests
     private class BrokenThing : ISerializable, IRollbackState
     {
         public int SimId { get; set; } = -1;
+        public bool UsesBinaryState => true;
         public void WriteState(EHStateWriter Writer) => Writer.Write(1);
         public void ReadState(EHStateReader Reader) { Reader.ReadInt(); Reader.ReadInt(); }
         public EHStateHolder SaveStateHolder() => null;
@@ -156,6 +158,16 @@ public class EHSerializationManagerTests
         Assert.IsTrue(Snapshot.IsBinary(2));
         Assert.IsNull(Snapshot.Holders[0]);
         Assert.IsNotNull(Snapshot.Holders[1]);
+    }
+
+    [Test]
+    public void UsesBinaryStateFalse_SavesThroughTheHolder()
+    {
+        A.UsesBinaryState = false;
+        Manager.SaveGameState(1, 1);
+        EHStateSnapshot Snapshot = Manager.PeekSavedStateAtFrame(1);
+        Assert.IsFalse(Snapshot.IsBinary(0));
+        Assert.IsTrue(Snapshot.IsBinary(2));
     }
 
     [Test]

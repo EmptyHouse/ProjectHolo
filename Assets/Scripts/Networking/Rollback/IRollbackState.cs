@@ -15,6 +15,14 @@ namespace EmptyHouseGames.ProjectHolo.Network
     /// </summary>
     public interface IRollbackState
     {
+        /// <summary>
+        /// Migration only (remove once every serializable is binary). False makes the manager save this object
+        /// through SaveStateHolder/LoadStateHolder instead. Leaf components return true. A base class returns true only
+        /// when the object's most-derived state has a WriteState/ReadState, so a subclass that adds state and is
+        /// not migrated yet keeps using its holder (see EHSceneComponent.UsesBinaryState).
+        /// </summary>
+        bool UsesBinaryState { get; }
+
         void WriteState(EHStateWriter Writer);
         void ReadState(EHStateReader Reader);
     }

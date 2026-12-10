@@ -1,8 +1,8 @@
 using System;
-using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
+using Unity.IL2CPP.CompilerServices;
 using Debug = UnityEngine.Debug;
 
 namespace EmptyHouseGames.ProjectHolo.Network
@@ -19,7 +19,12 @@ namespace EmptyHouseGames.ProjectHolo.Network
     ///  - The optional Name argument is only used in the editor, to report which field differs in the rollback test.
     ///    Pass a string literal (nameof(Field) or "Field") so it costs nothing.
     /// All values are written little endian. Floats are written by their exact bits.
+    /// Bytes are written straight into the array with shifts: Span/BinaryPrimitives are several times slower on
+    /// Unity's Mono (the editor), and no faster under IL2CPP.
     /// </summary>
+    // IL2CPP: no per-element array bounds checks in this class. Every access is range-checked explicitly first
+    // (Reserve grows the buffer before any write; the object stack is limited by MaxObjectDepth), so the generated checks would only slow the byte copies down. Mono (the editor) keeps its checks.
+    [Il2CppSetOption(Option.ArrayBoundsChecks, false)]
     public sealed class EHStateWriter
     {
         /// <summary>
@@ -32,6 +37,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
 
         private const int DefaultCapacity = 4 * 1024;
+
+        /// <summary>
+        /// Bytes BeginObject writes before an object's own values (type id + length), or 0 when guards are off
+        /// </summary>
+        public static int ObjectHeaderSize => EHRollbackSettings.GuardsEnabled ? 2 * sizeof(int) : 0;
         private const int MaxObjectDepth = 8;
 
         public byte[] Buffer { get; private set; }
@@ -81,7 +91,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             if (!EHRollbackSettings.GuardsEnabled || ObjectDepth == 0) return;
             int LengthPosition = ObjectStarts[--ObjectDepth];
             int Length = Position - LengthPosition - sizeof(int);
-            BinaryPrimitives.WriteInt32LittleEndian(new Span<byte>(Buffer, LengthPosition, sizeof(int)), Length);
+            PutInt32(Buffer, LengthPosition, Length);
         }
         #endregion objects
 
@@ -89,55 +99,68 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public void Write(int Value, string Name = null)
         {
             MarkField(Name);
-            BinaryPrimitives.WriteInt32LittleEndian(Reserve(sizeof(int)), Value);
+            int At = Reserve(4);
+            PutInt32(Buffer, At, Value);
         }
 
         public void Write(uint Value, string Name = null)
         {
             MarkField(Name);
-            BinaryPrimitives.WriteUInt32LittleEndian(Reserve(sizeof(uint)), Value);
+            int At = Reserve(4);
+            PutInt32(Buffer, At, unchecked((int)Value));
         }
 
         public void Write(short Value, string Name = null)
         {
             MarkField(Name);
-            BinaryPrimitives.WriteInt16LittleEndian(Reserve(sizeof(short)), Value);
+            int At = Reserve(2);
+            Buffer[At] = (byte)Value;
+            Buffer[At + 1] = (byte)(Value >> 8);
         }
 
         public void Write(ushort Value, string Name = null)
         {
             MarkField(Name);
-            BinaryPrimitives.WriteUInt16LittleEndian(Reserve(sizeof(ushort)), Value);
+            int At = Reserve(2);
+            Buffer[At] = (byte)Value;
+            Buffer[At + 1] = (byte)(Value >> 8);
         }
 
         public void Write(long Value, string Name = null)
         {
             MarkField(Name);
-            BinaryPrimitives.WriteInt64LittleEndian(Reserve(sizeof(long)), Value);
+            int At = Reserve(8);
+            PutInt32(Buffer, At, unchecked((int)Value));
+            PutInt32(Buffer, At + 4, unchecked((int)(Value >> 32)));
         }
 
         public void Write(ulong Value, string Name = null)
         {
             MarkField(Name);
-            BinaryPrimitives.WriteUInt64LittleEndian(Reserve(sizeof(ulong)), Value);
+            int At = Reserve(8);
+            PutInt32(Buffer, At, unchecked((int)Value));
+            PutInt32(Buffer, At + 4, unchecked((int)(Value >> 32)));
         }
 
         public void Write(byte Value, string Name = null)
         {
             MarkField(Name);
-            Reserve(1)[0] = Value;
+            int At = Reserve(1);
+            Buffer[At] = Value;
         }
 
         public void Write(bool Value, string Name = null)
         {
             MarkField(Name);
-            Reserve(1)[0] = Value ? (byte)1 : (byte)0;
+            int At = Reserve(1);
+            Buffer[At] = Value ? (byte)1 : (byte)0;
         }
 
         public void Write(float Value, string Name = null)
         {
             MarkField(Name);
-            BinaryPrimitives.WriteInt32LittleEndian(Reserve(sizeof(float)), BitConverter.SingleToInt32Bits(Value));
+            int At = Reserve(4);
+            PutInt32(Buffer, At, BitConverter.SingleToInt32Bits(Value));
         }
         #endregion primitives
 
@@ -254,7 +277,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
         #endregion references and collections
 
-        private Span<byte> Reserve(int ByteCount)
+        /// <summary>
+        /// Makes room for ByteCount bytes and returns where they start. It can replace Buffer with a bigger array, so
+        /// always call it BEFORE reading Buffer (int At = Reserve(4); Buffer[At] = ...), never inside the same expression.
+        /// </summary>
+        private int Reserve(int ByteCount)
         {
             int Required = Position + ByteCount;
             if (Required > Buffer.Length)
@@ -263,9 +290,17 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 System.Buffer.BlockCopy(Buffer, 0, Bigger, 0, Position);
                 Buffer = Bigger;
             }
-            Span<byte> Span = new Span<byte>(Buffer, Position, ByteCount);
+            int Start = Position;
             Position = Required;
-            return Span;
+            return Start;
+        }
+
+        private static void PutInt32(byte[] Target, int At, int Value)
+        {
+            Target[At] = (byte)Value;
+            Target[At + 1] = (byte)(Value >> 8);
+            Target[At + 2] = (byte)(Value >> 16);
+            Target[At + 3] = (byte)(Value >> 24);
         }
 
         [Conditional("UNITY_EDITOR")]

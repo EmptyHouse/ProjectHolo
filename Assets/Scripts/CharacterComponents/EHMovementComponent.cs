@@ -2,13 +2,14 @@ using UnityEngine;
 using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.GameplayEffects;
 using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.Physics;
 using EmptyHouseGames.ProjectHolo.SpecialFX;
 
 namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     [RequireComponent(typeof(EHPlayableCharacter))]
-    public class EHMovementComponent : EHCharacterComponent, ITickable, ISerializable, IPostLoadSerializable
+    public class EHMovementComponent : EHCharacterComponent, ITickable, ISerializable, IPostLoadSerializable, IRollbackState
     {
         #region classes
         private class EHMovementStateHolder : EHStateHolder
@@ -181,6 +182,44 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         }
 
         MonoBehaviour ITickable.BaseBehaviour => this;
+        public bool UsesBinaryState => true;
+
+        public void WriteState(EHStateWriter Writer)
+        {
+            Writer.Write(MovementStateHolder.IsFacingLeft, "IsFacingLeft");
+            Writer.Write(MovementStateHolder.CurrentDoubleJumpCount, "CurrentDoubleJumpCount");
+            Writer.Write(MovementStateHolder.AirDashCount, "AirDashCount");
+            Writer.Write(MovementStateHolder.PlayerInput, "PlayerInput");
+            Writer.Write(MovementStateHolder.RawPlayerInput, "RawPlayerInput");
+            Writer.Write(MovementStateHolder.IsInAir, "IsInAir");
+            Writer.Write(MovementStateHolder.MaxCustomSpeed, "MaxCustomSpeed");
+            // Written by the Animator from animation curves, so saved from the live fields
+            Writer.Write(AnimHorizontalSpeed, "AnimHorizontalSpeed");
+            Writer.Write(AnimVerticalSpeed, "AnimVerticalSpeed");
+            Writer.Write((int)AnimMovementState, "AnimMovementState");
+            Writer.Write(AnimIgnoreMovementUpdate, "AnimIgnoreMovementUpdate");
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            MovementStateHolder.IsFacingLeft = Reader.ReadBool();
+            MovementStateHolder.CurrentDoubleJumpCount = Reader.ReadByte();
+            MovementStateHolder.AirDashCount = Reader.ReadByte();
+            MovementStateHolder.PlayerInput = Reader.ReadVector2Int();
+            MovementStateHolder.RawPlayerInput = Reader.ReadVector2Int();
+            MovementStateHolder.IsInAir = Reader.ReadBool();
+            MovementStateHolder.MaxCustomSpeed = Reader.ReadFloat();
+            // The Animator-driven values are kept in the holder and applied in OnAllStatesLoaded, after the state
+            // machine has re-evaluated the Animator (which overwrites them)
+            MovementStateHolder.AnimHorizontalSpeed = Reader.ReadFloat();
+            MovementStateHolder.AnimVerticalSpeed = Reader.ReadFloat();
+            MovementStateHolder.AnimMovementState = (EMovementState)Reader.ReadInt();
+            MovementStateHolder.IgnoreMovementUpdate = Reader.ReadBool();
+            // Set by gameplay code (knockback), not by the Animator, so restore it right away
+            AnimIgnoreMovementUpdate = MovementStateHolder.IgnoreMovementUpdate;
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public EHStateHolder SaveStateHolder()
         {
             MovementStateHolder.AnimHorizontalSpeed = AnimHorizontalSpeed;

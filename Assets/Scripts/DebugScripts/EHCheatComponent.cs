@@ -40,11 +40,21 @@ namespace EmptyHouseGames.ProjectHolo.Debugging
         [SerializeField, Tooltip("Pause the editor on the first mismatch so you can inspect the scene")]
         private bool rollbackTestBreakOnFailure = false;
 
+        [SerializeField, Tooltip("While the rollback test runs, measure how long each serializable type takes to save " +
+                                 "and load (and what it allocates) and log the most expensive types to the console")]
+        private bool rollbackCostReport = false;
+
+        [SerializeField, Tooltip("Log the cost report every N saves. The rollback test saves about 8 times per frame")]
+        [Min(10)]
+        private int rollbackCostReportSaves = 2000;
+
         public static bool SkipMatchIntro => instance && instance.skipMatchIntro;
         public static bool RollbackTestEnabled => instance && instance.rollbackTestEnabled;
         public static int RollbackTestFrames => instance ? instance.rollbackTestFrames : 7;
         public static int RollbackTestInterval => instance ? instance.rollbackTestInterval : 1;
         public static bool RollbackTestBreakOnFailure => instance && instance.rollbackTestBreakOnFailure;
+        public static bool RollbackCostReport => instance && instance.rollbackCostReport;
+        public static int RollbackCostReportSaves => instance ? instance.rollbackCostReportSaves : 2000;
     
         private void Awake()
         {

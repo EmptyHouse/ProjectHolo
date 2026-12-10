@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.Training;
 using UnityEngine.Serialization;
 
@@ -18,7 +19,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
     /// Box collider object that is specifically to be used for our Character in game. If we want a more generic collider we will
     /// have to create a parent object and move base logic there in the future
     /// </summary>
-    public class EHBoxCollider2D : EHActorComponent, ISerializable
+    public class EHBoxCollider2D : EHActorComponent, ISerializable, IRollbackState
     {
         public enum EColliderType
         {
@@ -213,6 +214,29 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             }
         }
         
+        public bool UsesBinaryState => true;
+
+        public void WriteState(EHStateWriter Writer)
+        {
+            Writer.Write(BoxColliderStateHolder.BoxRect, "BoxRect");
+            Writer.Write(BoxColliderStateHolder.PreviousRect, "PreviousRect");
+            Writer.Write((int)BoxColliderStateHolder.WallCollisionState, "WallCollisionState");
+            Writer.Write(BoxColliderStateHolder.WallCollisionFrame, "WallCollisionFrame");
+            Writer.Write(BoxColliderStateHolder.IsColliderEnabled, "IsColliderEnabled");
+            Writer.Write(BoxColliderStateHolder.PreviousAnimLayer, "PreviousAnimLayer");
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            BoxColliderStateHolder.BoxRect = Reader.ReadRect();
+            BoxColliderStateHolder.PreviousRect = Reader.ReadRect();
+            BoxColliderStateHolder.WallCollisionState = (EWallCollision)Reader.ReadInt();
+            BoxColliderStateHolder.WallCollisionFrame = Reader.ReadInt();
+            BoxColliderStateHolder.IsColliderEnabled = Reader.ReadBool();
+            BoxColliderStateHolder.PreviousAnimLayer = Reader.ReadInt();
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public EHStateHolder SaveStateHolder()
         {
             return BoxColliderStateHolder;

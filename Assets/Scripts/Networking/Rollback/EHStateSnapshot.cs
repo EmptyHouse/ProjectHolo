@@ -77,8 +77,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public bool BinaryObjectEquals(int Index, EHStateSnapshot Other)
         {
             if (!IsBinary(Index) || !Other.IsBinary(Index)) return false;
-            return new ReadOnlySpan<byte>(Bytes, Offsets[Index], ObjectLength(Index)).SequenceEqual(
-                new ReadOnlySpan<byte>(Other.Bytes, Other.Offsets[Index], Other.ObjectLength(Index)));
+            int Length = ObjectLength(Index);
+            return Length == Other.ObjectLength(Index) && BytesEqual(Bytes, Offsets[Index], Other.Bytes, Other.Offsets[Index], Length);
         }
 
         /// <summary>
@@ -122,9 +122,10 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 return Changed.Count > 0 ? string.Join(", ", Changed) : "(no difference)";
             }
 
-            // Different size or layout (a collection changed length). Report the first field that differs.
+            // Different size or layout (a collection changed length). Report the first field that differs. Skip the
+            // object header: its length always differs when the size does.
             int Common = Math.Min(End - Start, OtherEnd - OtherStart);
-            int FirstDifference = 0;
+            int FirstDifference = Math.Min(EHStateWriter.ObjectHeaderSize, Common);
             while (FirstDifference < Common && Bytes[Start + FirstDifference] == Other.Bytes[OtherStart + FirstDifference])
             {
                 ++FirstDifference;
@@ -171,8 +172,16 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         private bool RangeEquals(int Start, int End, EHStateSnapshot Other, int OtherStart)
         {
-            return new ReadOnlySpan<byte>(Bytes, Start, End - Start).SequenceEqual(
-                new ReadOnlySpan<byte>(Other.Bytes, OtherStart, End - Start));
+            return BytesEqual(Bytes, Start, Other.Bytes, OtherStart, End - Start);
+        }
+
+        private static bool BytesEqual(byte[] A, int AStart, byte[] B, int BStart, int Count)
+        {
+            for (int i = 0; i < Count; ++i)
+            {
+                if (A[AStart + i] != B[BStart + i]) return false;
+            }
+            return true;
         }
     }
 }

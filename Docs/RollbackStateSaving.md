@@ -1,6 +1,6 @@
 # Rollback state saving: recommendation
 
-Status: Phases 0–2 are implemented. Phase 0 added profiler markers. Phase 1 added `EHStateWriter`/`EHStateReader`/`EHStateHash`/`IRollbackState` in `Assets/Scripts/Networking/Rollback/` and `ISerializable.SimId`. Phase 2 made `EHGameSerializationManager` save every slot into a reused `EHStateSnapshot`: bytes for `IRollbackState` objects, cloned holders for the rest. The rollback test compares both kinds. EditMode tests are in `Assets/Scripts/Editor/Tests/`. No component implements `IRollbackState` yet; that starts in Phase 3.
+Status: Phases 0–2 are implemented. Phase 0 added profiler markers. Phase 1 added `EHStateWriter`/`EHStateReader`/`EHStateHash`/`IRollbackState` in `Assets/Scripts/Networking/Rollback/` and `ISerializable.SimId`. Phase 2 made `EHGameSerializationManager` save every slot into a reused `EHStateSnapshot`: bytes for `IRollbackState` objects, cloned holders for the rest. The rollback test compares both kinds. EditMode tests are in `Assets/Scripts/Editor/Tests/`. Phase 3 batches (a) and (b) are done: `EHPhysics2D`, `EHBoxCollider2D`, the `EHSceneComponent`/`EHActor` base fields (used by actors whose holder is `ActorStateHolder`), `EHMovementComponentBase` and `EHMovementComponent` save as bytes. `EHChargeCharacterInputComponent` waits for Phase 6, because its base class saves the `OnButtonInputPressed` delegate that Gura's trident subscribes to mid-match.
 Scope: how `EHGameSerializationManager` saves and restores game state every simulation tick (60/s), and what to replace the current "clone a state holder object per serializable" approach with.
 
 **Short answer:** move to a **preallocated binary snapshot**. Each serializable writes its own fields into one `byte[]` per ring-buffer slot through a small hand-written `Write`/`Read` pair (one reused writer object over the buffer, no allocations). Object references become stable integer ids. Collections become a count plus items. Delegates are no longer saved: dynamic subscriptions are rebuilt from saved flags after a load. A checksum of the snapshot is a hash over the bytes, which is nearly free and is what the online game will compare to detect desyncs. Migrate one component at a time behind an adapter (section 5), so the existing editor rollback test keeps working throughout.
@@ -278,9 +278,15 @@ Every step ends with: compile, play a Gura/Kiara/Ina session with the editor rol
 6. While migrating, a component may keep its holder as its live storage. `WriteState` writes the holder's fields, and `ReadState` writes into the *same* holder instance. Later the holder fields can become ordinary private fields or a private struct.
 7. Migrate in small batches, running the test after each:
    - (a) `EHPhysics2D`, `EHBoxCollider2D`, `EHSceneComponent`/`EHActor` base fields (`Position`, `Scale`, `ZRotation`, `IsActive`, `ActorTimeScale`)
-   - (b) `EHMovementComponent`, `EHMovementComponentBase`, `EHChargeCharacterInputComponent`
+   - (b) `EHMovementComponent`, `EHMovementComponentBase` (`EHChargeCharacterInputComponent` moved to Phase 6: its base class saves a delegate that is subscribed mid-match)
    - (c) `EHGameState` (numbers only), `EHLocalGameMode`, `EHPlayerState`, `EHTrainingController`, `EHGawrGura`
    - (d) `EHDamageableComponent` health
+
+   **Class hierarchies (as built in batch (a)):** `IRollbackState.UsesBinaryState` lets an object stay on the holder path while it can't be fully saved as bytes yet.
+   - `EHSceneComponent` returns true only when the object's live state holder type equals `BinaryStateType`. Each class with its own holder type migrates by overriding `BinaryStateType`, `WriteStateFields` and `ReadStateFields` together, each calling `base` first.
+   - So `EHActor` going binary moves every actor that uses a plain `ActorStateHolder` (spawnable actors, base projectiles, the fire pillar). `EHPlayableCharacter`, Gura, Ina, the camera, `EHHitFX` and the projectiles with their own holder keep using `SaveStateHolder`/`LoadStateHolder` until they are migrated.
+   - `ReadStateFields` only sets fields. Side effects (transform, `SetActive`) are in `ApplyLoadedState`, which runs once after every class in the hierarchy has read its fields, and is shared with the legacy `LoadStateHolder`.
+   - Leaf components (`EHPhysics2D`, `EHBoxCollider2D`) just return true.
 
    Delegate fields in these holders stay as they are until Phase 6. A component whose holder still has delegates keeps them as plain fields that are no longer saved. That is safe only for the *fixed* ones in the table, so leave a component with a dynamic event on the legacy path until Phase 6.
 
@@ -321,7 +327,14 @@ Every step ends with: compile, play a Gura/Kiara/Ina session with the editor rol
 
 ---
 
-## 6. Notes and caveats
+## 6. Deferred optimizations (after the migration)
+
+Measured with the cost report (EHCheatComponent "Rollback Cost Report"), in the editor, 2026-12-09:
+- **`EHStateMachine` load is ~45% of every load** (~194 of 417 µs, ~9 state machines). It is not copying: `LoadStateHolder` re-evaluates the Unity Animator at the saved clip and time, because animation curves still write gameplay fields. Options: skip inactive objects, skip when clip and time are unchanged, and long term move the curve-driven fields into the state machine.
+- **Other load costs are Unity side effects** (`SetActive`, transform, UI) in `EHHitFX`, `EHFollowCamera`, `EHNinomaeIna`, `EHSpecialEffect` and `EHSlider`. These could be skipped when the value didn't change.
+- **The byte path costs more than `MemberwiseClone` in the editor** (Mono call overhead, the debug guard, the field-name log). Accepted, since builds are IL2CPP with array bounds checks off in the writer, reader and hash.
+
+## 7. Notes and caveats
 - The allocation figures above are estimates from reading the code (holder sizes and collection copies, with the measured N = 91). To get the real numbers, read the **GC Alloc** column of the `Rollback.Save` / `Rollback.Load` profiler markers (added in Phase 0) in the Unity Profiler, and in a development IL2CPP build.
 - Float determinism across machines (`FVector2` is `float`) is a separate topic from saving. The byte checksum is what will *reveal* any cross-machine divergence.
 - Keep the field order in `WriteState`/`ReadState` identical. In editor builds, write a per-serializable type id + byte length and assert on read, so a mismatch reports the component by name instead of corrupting the state of every object after it.

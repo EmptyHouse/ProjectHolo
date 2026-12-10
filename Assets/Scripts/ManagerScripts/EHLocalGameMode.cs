@@ -208,6 +208,8 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         private void RunRollbackTestFrame()
         {
             using ProfilerMarker.AutoScope MarkerScope = RollbackTestMarker.Auto();
+            GameSerializationManager.CostReport.IsEnabled = EHCheatComponent.RollbackCostReport;
+            GameSerializationManager.CostReport.SavesPerReport = EHCheatComponent.RollbackCostReportSaves;
             if (GameState.r_MatchState != EHGameState.EMatchState.InMatch)
             {
                 return;

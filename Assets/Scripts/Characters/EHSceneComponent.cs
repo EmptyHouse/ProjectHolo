@@ -4,6 +4,7 @@ using UnityEngine;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Core;
 using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Network;
 
 
 /// <summary>
@@ -13,7 +14,7 @@ using EmptyHouseGames.ProjectHolo.Managers;
 ///
 /// NOTE: this likely should be moved to another section of the code base. perhaps the core folder...
 /// </summary>
-public class EHSceneComponent : MonoBehaviour, ISerializable
+public class EHSceneComponent : MonoBehaviour, ISerializable, IRollbackState
 {
     /// <summary>
     /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
@@ -89,8 +90,66 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
     {
         return new SceneComponentState();
     }
+    #region rollback state
+    /// <summary>
+    /// True when WriteState/ReadState cover every field of this object's state holder. Each class in the hierarchy
+    /// that has its own state holder type moves to binary by overriding BinaryStateType, WriteStateFields and
+    /// ReadStateFields together. Until it does, its holder type doesn't match and the object keeps using
+    /// SaveStateHolder/LoadStateHolder, so no state is lost while the hierarchy is migrated one class at a time.
+    /// </summary>
+    public bool UsesBinaryState => sceneComponentState != null && sceneComponentState.GetType() == BinaryStateType;
+
+    /// <summary>
+    /// The state holder type whose fields WriteStateFields/ReadStateFields write and read
+    /// </summary>
+    protected virtual System.Type BinaryStateType => typeof(SceneComponentState);
+
+    public void WriteState(EHStateWriter Writer) => WriteStateFields(Writer);
+
+    public void ReadState(EHStateReader Reader)
+    {
+        ReadStateFields(Reader);
+        ApplyLoadedState();
+    }
+
+    /// <summary>
+    /// Write this class's saved fields. Overrides call base first, then write their own fields.
+    /// </summary>
+    protected virtual void WriteStateFields(EHStateWriter Writer)
+    {
+        Writer.Write(sceneComponentState.Position, "Position");
+        Writer.Write(sceneComponentState.Scale, "Scale");
+        Writer.Write(sceneComponentState.ZRotation, "ZRotation");
+        Writer.Write(sceneComponentState.IsActive, "IsActive");
+    }
+
+    /// <summary>
+    /// Read the fields written by WriteStateFields, in the same order. Only set fields here: anything that
+    /// has side effects (transform, SetActive, events) goes in ApplyLoadedState, which runs once every class has
+    /// read its fields.
+    /// </summary>
+    protected virtual void ReadStateFields(EHStateReader Reader)
+    {
+        sceneComponentState.Position = Reader.ReadVector2();
+        sceneComponentState.Scale = Reader.ReadVector2();
+        sceneComponentState.ZRotation = Reader.ReadFloat();
+        sceneComponentState.IsActive = Reader.ReadBool();
+    }
+
+    /// <summary>
+    /// Pushes the loaded state to Unity (transform, active). Called after ReadStateFields, and by LoadStateHolder.
+    /// </summary>
+    protected virtual void ApplyLoadedState()
+    {
+        transform.position = sceneComponentState.Position;
+        transform.localScale = new Vector3(sceneComponentState.Scale.X, sceneComponentState.Scale.Y, 1);
+        transform.rotation = Quaternion.Euler(0, 0, sceneComponentState.ZRotation);
+        gameObject.SetActive(sceneComponentState.IsActive);
+    }
+    #endregion rollback state
+
     #region event functions
-    // NOTE: Use these functions in the case that we need a roll-back safe way to call OnEnable and OnDisable
+    // Legacy holder path, used by subclasses that are not migrated yet (see UsesBinaryState)
     public virtual EHStateHolder SaveStateHolder()
     {
         return sceneComponentState;
@@ -99,10 +158,7 @@ public class EHSceneComponent : MonoBehaviour, ISerializable
     public virtual void LoadStateHolder(EHStateHolder ReloadState)
     {
         sceneComponentState = ReloadState as SceneComponentState;
-        transform.position = sceneComponentState.Position;
-        transform.localScale = new Vector3(sceneComponentState.Scale.X, sceneComponentState.Scale.Y, 1);
-        transform.rotation = Quaternion.Euler(0, 0, sceneComponentState.ZRotation);
-        gameObject.SetActive(sceneComponentState.IsActive);
+        ApplyLoadedState();
     }
     
     public EHGameInstance GetGameInstance() => EHGameInstance.Instance;
