@@ -9,6 +9,7 @@ using EmptyHouseGames.ProjectHolo.Training;
 using EmptyHouseGames.ProjectHolo.World;
 
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 
 namespace EmptyHouseGames.ProjectHolo.Characters
@@ -314,6 +315,41 @@ namespace EmptyHouseGames.ProjectHolo.Characters
                 NewMeter.InitializeHistunMeter(this);
             }
         }
+
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(PlayableCharacterStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            FCharacterStatData[] Stats = playableCharacterStateHolder.CharacterStats;
+            int Count = Stats?.Length ?? 0;
+            Writer.WriteCount(Count, "CharacterStats");
+            for (int i = 0; i < Count; ++i)
+            {
+                Writer.Write(Stats[i].Value, "CharacterStats");
+            }
+            Writer.Write(playableCharacterStateHolder.IsAttacking, "IsAttacking");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            int Count = Reader.ReadCount();
+            FCharacterStatData[] Stats = playableCharacterStateHolder.CharacterStats;
+            // The stats array keeps its size for the match, so this only allocates if it was never created
+            if ((Stats?.Length ?? 0) != Count)
+            {
+                Stats = Count > 0 ? new FCharacterStatData[Count] : null;
+                playableCharacterStateHolder.CharacterStats = Stats;
+            }
+            for (int i = 0; i < Count; ++i)
+            {
+                Stats[i].Value = Reader.ReadInt();
+            }
+            playableCharacterStateHolder.IsAttacking = Reader.ReadBool();
+        }
+        #endregion rollback state
 
         public override void LoadStateHolder(EHStateHolder ReloadedState)
         {

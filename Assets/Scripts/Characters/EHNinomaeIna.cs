@@ -4,6 +4,7 @@ using EmptyHouseGames.ProjectHolo.PlayerState;
 using EmptyHouseGames.ProjectHolo.Projectiles;
 
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.Characters
 {
@@ -161,6 +162,31 @@ namespace EmptyHouseGames.ProjectHolo.Characters
             EffectManagerComponent.ApplyEffect(TentacleAttack);
         }
 
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(InaStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            // Portals and takos are saved by SimId and restored into the same arrays, so nothing is allocated and
+            // the saved state is never shared with the live arrays
+            Writer.WriteRefArray(r_Portals, "Portals");
+            Writer.WriteRefArray(r_Takos, "Takos");
+            Writer.Write(inaStateHolder.CurrentTakoIndex, "CurrentTakoIndex");
+            Writer.Write(inaStateHolder.CurrentPortalIndex, "CurrentPortalIndex");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            Reader.ReadRefArrayInPlace(r_Portals);
+            Reader.ReadRefArrayInPlace(r_Takos);
+            inaStateHolder.CurrentTakoIndex = Reader.ReadInt();
+            inaStateHolder.CurrentPortalIndex = Reader.ReadInt();
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public override EHStateHolder SaveStateHolder()
         {
             inaStateHolder.Portals = new EHInaPortal[MaxPortals];

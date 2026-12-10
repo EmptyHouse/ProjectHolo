@@ -3,6 +3,7 @@ using EmptyHouseGames.ProjectHolo.Managers;
 using EmptyHouseGames.ProjectHolo.PlayerState;
 using EmptyHouseGames.ProjectHolo.Projectiles;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Rendering;
 
 namespace EmptyHouseGames.ProjectHolo.Characters
@@ -88,6 +89,20 @@ namespace EmptyHouseGames.ProjectHolo.Characters
 
             EHSuperAttackEffect AttackEffect = EHGameInstance.Instance.SpawnPoolManager.SpawnEffect(GreatSakamataStrikeEffect);
             EffectManagerComponent.ApplyEffect(AttackEffect);
+        }
+
+        protected override System.Type BinaryStateType => typeof(GuraStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.Write(guraStateHolder.TridentChargeFrames, "TridentChargeFrames");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            guraStateHolder.TridentChargeFrames = Reader.ReadInt();
         }
 
         public override void LoadStateHolder(EHStateHolder ReloadedState)

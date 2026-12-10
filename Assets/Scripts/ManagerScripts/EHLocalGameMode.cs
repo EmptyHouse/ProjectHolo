@@ -20,7 +20,7 @@ using UnityEngine.Serialization;
 
 namespace EmptyHouseGames.ProjectHolo.Managers
 {
-    public class EHLocalGameMode : EHBaseGameMode, ISerializable
+    public class EHLocalGameMode : EHBaseGameMode, ISerializable, IRollbackState
     {
         /// <summary>
         /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
@@ -845,6 +845,19 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             GameSerializationManager.AddSerializable(GameState.r_SimulationTick, Serializable);
         }
 
+        public bool UsesBinaryState => true;
+
+        public void WriteState(EHStateWriter Writer)
+        {
+            Writer.Write(gameModeStateHolder.FramesPassed, "FramesPassed");
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            gameModeStateHolder.FramesPassed = Reader.ReadInt();
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public EHStateHolder SaveStateHolder()
         {
             return gameModeStateHolder;
