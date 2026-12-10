@@ -180,9 +180,11 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         public override void LoadStateHolder(EHStateHolder ReloadedState)
         {
             base.LoadStateHolder(ReloadedState);
-            r_Portals = inaStateHolder.Portals;
-            r_Takos = inaStateHolder.Takos;
+            // Point at the loaded state BEFORE reading from it, and copy the arrays so adding/removing portals and
+            // takos never writes into the saved state we loaded from
             inaStateHolder = ReloadedState as InaStateHolder;
+            r_Portals = (EHInaPortal[])inaStateHolder.Portals.Clone();
+            r_Takos = (EHTako[])inaStateHolder.Takos.Clone();
         }
     }
 }
