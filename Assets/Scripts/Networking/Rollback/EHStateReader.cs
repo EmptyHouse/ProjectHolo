@@ -33,6 +33,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public int Position { get; private set; }
         private IEHSimIdResolver Resolver;
 
+        /// <summary>
+        /// Where ReadEvent finds delegates: the Events list of the snapshot being read
+        /// </summary>
+        public List<Delegate> Events;
+
         private readonly int[] ObjectStarts = new int[MaxObjectDepth];
         private readonly int[] ObjectEnds = new int[MaxObjectDepth];
         // A string or a Type. Types are only turned into a name when an error is reported (Type.Name can allocate)
@@ -196,6 +201,15 @@ namespace EmptyHouseGames.ProjectHolo.Network
                     : $"EHStateReader: SimId {SimId} is a {Serializable.GetType().Name}, expected {typeof(T).Name}");
             }
             return Result;
+        }
+
+        /// <summary>
+        /// Reads a delegate saved by EHStateWriter.WriteEvent
+        /// </summary>
+        public T ReadEvent<T>() where T : Delegate
+        {
+            int Index = ReadInt();
+            return Events != null && Index >= 0 && Index < Events.Count ? Events[Index] as T : null;
         }
 
         public int ReadCount()

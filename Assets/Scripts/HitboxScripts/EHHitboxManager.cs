@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.Hitbox
 {
-    public class EHHitboxManager : EHBaseGameManager, ISerializable
+    public class EHHitboxManager : EHBaseGameManager, ISerializable, IRollbackState
     {
         private class HitboxManagerStateHolder : EHStateHolder
         {
@@ -72,6 +73,19 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
             public EHHitbox[] Hitboxes;
         }
 
+        public bool UsesBinaryState => true;
+
+        public void WriteState(EHStateWriter Writer)
+        {
+            Writer.WriteRefList(HitboxComponentList, "HitboxComponentList");
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            Reader.ReadRefListInto(HitboxComponentList);
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public EHStateHolder SaveStateHolder()
         {
             hitboxManagerStateHolder.HitboxComponentList = new List<EHHitboxComponent>(HitboxComponentList);

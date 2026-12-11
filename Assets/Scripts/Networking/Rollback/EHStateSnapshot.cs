@@ -21,6 +21,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public int[] Ends = new int[0];
         public EHStateHolder[] Holders = new EHStateHolder[0];
         /// <summary>
+        /// Delegates saved with EHStateWriter.WriteEvent. Delegates can't be turned into bytes, so the bytes hold an
+        /// index into this list. Delegates never change once created, so keeping the reference is a full copy.
+        /// </summary>
+        public readonly List<Delegate> Events = new List<Delegate>();
+        /// <summary>
         /// Hash of Bytes. Covers only the serializables saved as bytes, not the EHStateHolder ones.
         /// </summary>
         public ulong Checksum;
@@ -45,6 +50,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             Count = NewCount;
             Length = 0;
             Checksum = 0;
+            Events.Clear();
             if (Offsets.Length < NewCount)
             {
                 int Capacity = Math.Max(NewCount, Offsets.Length * 2);

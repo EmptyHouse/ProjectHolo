@@ -2,21 +2,23 @@ using System.Collections;
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.World;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
 {
-    public class EHPhysicsManager : EHBaseGameManager, ISerializable
+    public class EHPhysicsManager : EHBaseGameManager, ISerializable, IRollbackState
     {
         private class PhysicsManagerStateHolder : EHStateHolder
         {
-            public HashSet<EHPhysics2D> PhysicsList;
+            public List<EHPhysics2D> PhysicsList;
             public List<EHBoxCollider2D> BoxColliderList;
         }
 
         private PhysicsManagerStateHolder physicsManagerStateHolder;
-        // List of all physics components in our scene. 
-        private HashSet<EHPhysics2D> PhysicsList = new HashSet<EHPhysics2D>();
+        // List of all physics components in our scene. A List, not a HashSet: a HashSet's order depends on everything that
+        // was ever added and removed, so it can come back in a different order after a rollback
+        private List<EHPhysics2D> PhysicsList = new List<EHPhysics2D>();
         
         // NOTE: Make this a specific Physics collider list instead of just every type of collider. Static colliders do not need to updated every frame like physics colilders
         private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
@@ -208,9 +210,12 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                 return;
             }
 
-            if (PhysicsList.Add(PhysicsComponent)) return;
-            Debug.LogWarning("PhysicsComponent was already added to our list: " + PhysicsComponent.name);
-            return;
+            if (PhysicsList.Contains(PhysicsComponent))
+            {
+                Debug.LogWarning("PhysicsComponent was already added to our list: " + PhysicsComponent.name);
+                return;
+            }
+            PhysicsList.Add(PhysicsComponent);
         }
 
         public void RemovePhysicsComponent(EHPhysics2D PhysicsComponent)
@@ -273,9 +278,24 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             MinX = Mathf.Max(Mid - HalfMaxDistance, MinX);
         }
 
+        public bool UsesBinaryState => true;
+
+        public void WriteState(EHStateWriter Writer)
+        {
+            Writer.WriteRefList(PhysicsList, "PhysicsList");
+            Writer.WriteRefList(BoxColliderList, "BoxColliderList");
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            Reader.ReadRefListInto(PhysicsList);
+            Reader.ReadRefListInto(BoxColliderList);
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public EHStateHolder SaveStateHolder()
         {
-            physicsManagerStateHolder.PhysicsList = new HashSet<EHPhysics2D>(PhysicsList);
+            physicsManagerStateHolder.PhysicsList = new List<EHPhysics2D>(PhysicsList);
             physicsManagerStateHolder.BoxColliderList = new List<EHBoxCollider2D>(BoxColliderList);
             return physicsManagerStateHolder;
         }
@@ -284,7 +304,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         {
             physicsManagerStateHolder = ReloadState as PhysicsManagerStateHolder;
             // Copy so the live collections never change the saved state we loaded from
-            PhysicsList = new HashSet<EHPhysics2D>(physicsManagerStateHolder.PhysicsList);
+            PhysicsList = new List<EHPhysics2D>(physicsManagerStateHolder.PhysicsList);
             BoxColliderList = new List<EHBoxCollider2D>(physicsManagerStateHolder.BoxColliderList);
         }
     }

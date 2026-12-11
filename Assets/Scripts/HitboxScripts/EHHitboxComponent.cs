@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
 namespace EmptyHouseGames.ProjectHolo.Hitbox
 {
-    public class EHHitboxComponent : EHActorComponent, ISerializable
+    public class EHHitboxComponent : EHActorComponent, ISerializable, IRollbackState
 {
     private class HitboxComponentStateHolder : EHStateHolder
     {
@@ -163,6 +164,20 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
     
     #region serializable methods
 
+    public bool UsesBinaryState => true;
+
+    public void WriteState(EHStateWriter Writer)
+    {
+        // OnHitboxEntered is not saved: EHAttackComponent subscribes once, when it is created, and never unsubscribes
+        Writer.WriteRefList(AttackedHitboxComponents, "AttackedHitboxComponents");
+    }
+
+    public void ReadState(EHStateReader Reader)
+    {
+        Reader.ReadRefListInto(AttackedHitboxComponents);
+    }
+
+    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
     public EHStateHolder SaveStateHolder()
     {
         hitboxComponentStateHolder.AttackedHitboxComponents = new List<EHHitboxComponent>(AttackedHitboxComponents);

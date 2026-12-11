@@ -2,11 +2,12 @@ using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo.GameplayEffects;
 using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 
 namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    public class EHEffectManagerComponent : EHActorComponent, ITickable, ISerializable
+    public class EHEffectManagerComponent : EHActorComponent, ITickable, ISerializable, IRollbackState
     {
         private class EffectManagerStateHolder : EHStateHolder
         {
@@ -147,6 +148,24 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         }
         #endregion override methods
 
+        public bool UsesBinaryState => true;
+
+        public void WriteState(EHStateWriter Writer)
+        {
+            Writer.WriteRefList(r_ActiveEffects, "ActiveEffects");
+            // The dash and combo effects subscribe to these during a match
+            Writer.WriteEvent(r_OnEffectAdded, "OnEffectAdded");
+            Writer.WriteEvent(r_OnEffectRemoved, "OnEffectRemoved");
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            Reader.ReadRefListInto(r_ActiveEffects);
+            r_OnEffectAdded = Reader.ReadEvent<UnityAction<EEffectType>>();
+            r_OnEffectRemoved = Reader.ReadEvent<UnityAction<EEffectType>>();
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public EHStateHolder SaveStateHolder()
         {
             effectManagerStateHolder.OnEffectAdded = r_OnEffectAdded;

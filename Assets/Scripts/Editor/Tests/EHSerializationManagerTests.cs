@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
@@ -25,6 +26,7 @@ public class EHSerializationManagerTests
         public FVector2 Velocity;
         public BinaryThing Target;
         public readonly List<BinaryThing> Touched = new List<BinaryThing>(4);
+        public Action OnHit;
 
         public void WriteState(EHStateWriter Writer)
         {
@@ -32,6 +34,7 @@ public class EHSerializationManagerTests
             Writer.Write(Velocity, nameof(Velocity));
             Writer.WriteRef(Target, nameof(Target));
             Writer.WriteRefList(Touched, nameof(Touched));
+            Writer.WriteEvent(OnHit, nameof(OnHit));
         }
 
         public void ReadState(EHStateReader Reader)
@@ -40,6 +43,7 @@ public class EHSerializationManagerTests
             Velocity = Reader.ReadVector2();
             Target = Reader.ReadRef<BinaryThing>();
             Reader.ReadRefListInto(Touched);
+            OnHit = Reader.ReadEvent<Action>();
         }
 
         // Not used once IRollbackState is implemented
@@ -131,6 +135,33 @@ public class EHSerializationManagerTests
         CollectionAssert.AreEqual(new[] { B }, A.Touched);
         Assert.AreEqual(50, B.Health);
         Assert.AreEqual(7, Legacy.Value);
+    }
+
+    [Test]
+    public void Events_SubscriptionsAreRestored()
+    {
+        int HitsA = 0, HitsB = 0;
+        Action AddToA = () => ++HitsA;
+        Action AddToB = () => ++HitsB;
+        A.OnHit += AddToA;
+        Manager.SaveGameState(1, 1);
+
+        // One subscriber leaves and others join after the save
+        A.OnHit -= AddToA;
+        A.OnHit += AddToB;
+        B.OnHit += AddToB;
+        Manager.SaveGameState(2, 2);
+
+        Manager.LoadGameStateAtFrame(2, out _);
+        A.OnHit.Invoke();
+        Assert.AreEqual(0, HitsA);
+        Assert.AreEqual(1, HitsB);
+
+        Manager.LoadGameStateAtFrame(1, out _);
+        A.OnHit.Invoke();
+        Assert.AreEqual(1, HitsA);
+        Assert.AreEqual(1, HitsB);
+        Assert.IsNull(B.OnHit, "an event with no subscribers comes back with none");
     }
 
     [Test]

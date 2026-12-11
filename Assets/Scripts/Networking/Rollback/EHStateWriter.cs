@@ -15,7 +15,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
     ///  - ReadState must read the exact same values in the exact same order.
     ///  - Enums: cast to int (or byte) when writing and back when reading. This avoids boxing.
     ///  - References to other simulation objects: WriteRef / WriteRefList / WriteRefArray. They are written as SimIds.
-    ///  - Never write delegates, Unity assets or anything that is only a cache set at Initialize/Awake.
+    ///  - Delegates that are subscribed or unsubscribed during a match: WriteEvent. Don't save the other delegates.
+    ///  - Never write Unity assets or anything that is only a cache set at Initialize/Awake.
     ///  - The optional Name argument is only used in the editor, to report which field differs in the rollback test.
     ///    Pass a string literal (nameof(Field) or "Field") so it costs nothing.
     /// All values are written little endian. Floats are written by their exact bits.
@@ -51,6 +52,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         /// Editor only. When not null, every write that passes a Name records where it starts. Cleared by Begin.
         /// </summary>
         public List<FFieldMark> FieldLog;
+
+        /// <summary>
+        /// Where WriteEvent stores delegates: the Events list of the snapshot being written
+        /// </summary>
+        public List<Delegate> Events;
 
         private readonly int[] ObjectStarts = new int[MaxObjectDepth];
         private int ObjectDepth;
@@ -216,6 +222,24 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 }
             }
             Write(SimId);
+        }
+
+        /// <summary>
+        /// Saves a delegate (UnityAction etc.) whose subscribers change during a match. Read it with
+        /// EHStateReader.ReadEvent. Only its index is written, so this can't be sent to another machine, and the
+        /// rollback test does not notice when the subscribers differ.
+        /// </summary>
+        public void WriteEvent(Delegate Value, string Name = null)
+        {
+            MarkField(Name);
+            if (Events == null)
+            {
+                Write(-1);
+                return;
+            }
+            // Null is stored too, so the index only depends on how many events were written before this one
+            Write(Events.Count);
+            Events.Add(Value);
         }
 
         /// <summary>

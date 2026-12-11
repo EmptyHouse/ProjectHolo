@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
@@ -44,7 +45,7 @@ namespace EmptyHouseGames.ProjectHolo.Animation
         }
     }
 
-    public class FBufferedInput
+    public struct FBufferedInput
     {
         public int PropertyId;
         public int BufferedFrames;
@@ -106,7 +107,7 @@ public class EHStateMachineStateHolder : EHStateHolder
 }
 
 
-    public class EHStateMachine : EHActorComponent, ITickable, ISerializable
+    public class EHStateMachine : EHActorComponent, ITickable, ISerializable, IRollbackState
     {
         #region replicated values
         private int r_CurrentStateId
@@ -161,6 +162,9 @@ public class EHStateMachineStateHolder : EHStateHolder
         private Dictionary<int, EHState> InstanceStateMap = new Dictionary<int, EHState>();
         private Dictionary<int, State> JsonStateMap = new Dictionary<int, State>();
         private Dictionary<int, AnimPropertyValue> PropertyValues = new Dictionary<int, AnimPropertyValue>();
+        // The keys of PropertyValues, in a fixed order. The set of properties never changes after InitializeStateMachine, so
+        // a save only needs the values, in this order
+        private int[] PropertyIds = Array.Empty<int>();
         private List<FBufferedInput> BufferedInputs = new List<FBufferedInput>();
 
         #region monobehaviour methods
@@ -174,6 +178,8 @@ public class EHStateMachineStateHolder : EHStateHolder
             // fired by the Animator instead, which a rollback can't control, so never let the Animator fire them.
             Anim.fireEvents = false;
             InitializeStateMachine();
+            PropertyIds = new int[PropertyValues.Count];
+            PropertyValues.Keys.CopyTo(PropertyIds, 0);
             
             stateMachineStateHolder = new EHStateMachineStateHolder();
             AssociatedActor.OnActorEnabled += OnActorEnabled;
@@ -253,8 +259,10 @@ public class EHStateMachineStateHolder : EHStateHolder
             if (BufferedInputs.Count == 0) return;
             for (int i = BufferedInputs.Count - 1; i >= 0; --i)
             {
-                BufferedInputs[i].BufferedFrames--;
-                if (BufferedInputs[i].BufferedFrames <= 0)
+                FBufferedInput BufferedInput = BufferedInputs[i];
+                BufferedInput.BufferedFrames--;
+                BufferedInputs[i] = BufferedInput;
+                if (BufferedInput.BufferedFrames <= 0)
                 {
                     CancelBufferedInput(i);
                 }
@@ -588,7 +596,9 @@ public class EHStateMachineStateHolder : EHStateHolder
                 {
                     if (BufferedInputs[i].PropertyId == PropertyId)
                     {
-                        BufferedInputs[i].BufferedFrames = BufferedFrames;
+                        FBufferedInput BufferedInput = BufferedInputs[i];
+                        BufferedInput.BufferedFrames = BufferedFrames;
+                        BufferedInputs[i] = BufferedInput;
                         return;
                     }
                 }
@@ -635,6 +645,76 @@ public class EHStateMachineStateHolder : EHStateHolder
         }
         #endregion anim properties
 
+        public bool UsesBinaryState => true;
+
+        public void WriteState(EHStateWriter Writer)
+        {
+            CurrentClip.GetStateReloadData(out int StateClipIndex, out int ClipFrame, out int ClipIndex);
+            Writer.Write(CurrentClip.StateId, "CurrentStateId");
+            Writer.Write(StateClipIndex, "CurrentStateClipIndex");
+            Writer.Write(ClipFrame, "CurrentClipFrame");
+            Writer.Write(ClipIndex, "CurrentClipIndex");
+            Writer.Write(stateMachineStateHolder.LastPlayedAnimationHash, "LastPlayedAnimationHash");
+            Writer.Write(stateMachineStateHolder.LastPlayedAnimationTime, "LastPlayedAnimationTime");
+
+            Writer.WriteCount(PropertyIds.Length, "PropertyValues");
+            for (int i = 0; i < PropertyIds.Length; ++i)
+            {
+                AnimPropertyValue Value = PropertyValues[PropertyIds[i]];
+                Writer.Write(Value.IntValue);
+                Writer.Write(Value.FloatValue);
+            }
+
+            Writer.WriteCount(BufferedInputs.Count, "BufferedInputs");
+            for (int i = 0; i < BufferedInputs.Count; ++i)
+            {
+                Writer.Write(BufferedInputs[i].PropertyId);
+                Writer.Write(BufferedInputs[i].BufferedFrames);
+            }
+
+            // Effects and alternating clips subscribe to these during a match
+            Writer.WriteEvent(OnStateChangedDel, "OnStateChangedDel");
+            Writer.WriteEvent(OnIntValueChangedDel, "OnIntValueChangedDel");
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            r_CurrentStateId = Reader.ReadInt();
+            r_CurrentStateClipIndex = Reader.ReadInt();
+            r_CurrentClipFrame = Reader.ReadInt();
+            r_CurrentClipIndex = Reader.ReadInt();
+            stateMachineStateHolder.LastPlayedAnimationHash = Reader.ReadInt();
+            stateMachineStateHolder.LastPlayedAnimationTime = Reader.ReadFloat();
+            CurrentClip.ResetStateForReload();
+            CurrentClip = GetStateById(r_CurrentStateId);
+            CurrentClip.LoadStateReloadData(r_CurrentStateClipIndex, r_CurrentClipFrame, r_CurrentClipIndex);
+
+            int PropertyCount = Reader.ReadCount();
+            for (int i = 0; i < PropertyCount; ++i)
+            {
+                AnimPropertyValue Value = PropertyValues[PropertyIds[i]];
+                Value.IntValue = Reader.ReadInt();
+                Value.FloatValue = Reader.ReadFloat();
+                PropertyValues[PropertyIds[i]] = Value;
+            }
+
+            BufferedInputs.Clear();
+            int BufferedInputCount = Reader.ReadCount();
+            for (int i = 0; i < BufferedInputCount; ++i)
+            {
+                BufferedInputs.Add(new FBufferedInput()
+                {
+                    PropertyId = Reader.ReadInt(),
+                    BufferedFrames = Reader.ReadInt(),
+                });
+            }
+
+            OnStateChangedDel = Reader.ReadEvent<UnityAction<int>>();
+            OnIntValueChangedDel = Reader.ReadEvent<UnityAction<int, int>>();
+            EvaluateAnimatorAfterLoad();
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public EHStateHolder SaveStateHolder()
         {
             CurrentClip.GetStateReloadData(out stateMachineStateHolder.CurrentStateClipIndex, 
@@ -651,7 +731,6 @@ public class EHStateMachineStateHolder : EHStateHolder
                 };
             }
 
-            // FBufferedInput is a class that we count down in place, so store copies
             stateMachineStateHolder.BufferedInputs = new FBufferedInput[BufferedInputs.Count];
             for (int i = 0; i < BufferedInputs.Count; ++i)
             {
@@ -693,6 +772,11 @@ public class EHStateMachineStateHolder : EHStateHolder
                 }
             }
 
+            EvaluateAnimatorAfterLoad();
+        }
+
+        private void EvaluateAnimatorAfterLoad()
+        {
             if (GetIsActorActive())
             {
                 // Evaluate the Animator where it was when this state was saved: the last animation and time we played,
