@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 using System;
 using EmptyHouseGames.ProjectHolo.Collections;
@@ -10,7 +11,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
     /// <summary>
     /// A Time Manager that will tick with the GameMode every frame. If there is no game mode in the scene the time manager will not be present
     /// </summary>
-    public class EHWorldTimeManager : MonoBehaviour, ITickable, ISerializable
+    public class EHWorldTimeManager : MonoBehaviour, ITickable, ISerializable, IRollbackState
     {
         /// <summary>
         /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
@@ -46,6 +47,23 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
         public MonoBehaviour BaseBehaviour { get { return this; } }
 
+        public bool UsesBinaryState => true;
+
+        public void WriteState(EHStateWriter Writer)
+        {
+            // SetTimedEvent is unfinished and never adds a timer, so there is nothing to save yet
+            if (!TimedEventNodeList.IsEmpty())
+            {
+                Debug.LogError("EHWorldTimeManager: timers are not saved for rollback yet. Add them to WriteState/ReadState.");
+            }
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            TimedEventNodeList.Clear();
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public EHStateHolder SaveStateHolder()
         {
             worldTimerState.TimedEventNodeList = TimedEventNodeList.ToArray();

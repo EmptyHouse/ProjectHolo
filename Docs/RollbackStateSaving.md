@@ -8,6 +8,7 @@ Status: Phases 0–2 are implemented. Phase 0 added profiler markers. Phase 1 ad
 Phase 5 is in: `EHPhysicsManager` (its HashSet is now a List), `EHHitboxManager`, `EHHitboxComponent`, `EHEffectManagerComponent` and `EHStateMachine` save as bytes.
 - **Delegates:** the effect manager and state machine have delegates that are subscribed mid-match, so they save them with `EHStateWriter.WriteEvent`/`EHStateReader.ReadEvent`. The delegate goes in the snapshot's `Events` list and only its index goes in the bytes. Delegates are immutable, so this rolls back exactly like the holders did, with no allocation. It only works on the same machine: before a snapshot can be sent over the network (resync, spectators), these must become `EHSimEvent`s. This means Phase 6 no longer blocks the migration: the remaining components can move over with `WriteEvent`.
 - `EHHitboxComponent.OnHitboxEntered` is no longer saved. It is only subscribed once, in `EHAttackComponent.Awake`.
+- **Update:** the snapshot list is now `LocalReferences` and also holds Unity assets (`WriteAsset`/`ReadAsset`), so `FHitData.WriteState`/`ReadState` save the whole hit data.
 - The obsolete `EHAnimator` stays on the holder path. Only the `YukariArrow` test prefab uses it. `EHChargeCharacterInputComponent` waits for Phase 6, because its base class saves the `OnButtonInputPressed` delegate that Gura's trident subscribes to mid-match.
 Scope: how `EHGameSerializationManager` saves and restores game state every simulation tick (60/s), and what to replace the current "clone a state holder object per serializable" approach with.
 
@@ -311,6 +312,11 @@ Every step ends with: compile, play a Gura/Kiara/Ina session with the editor rol
 12. `EHStateMachine`: properties as sorted pairs or an indexed array, `FBufferedInput` → struct, clip indices/frames, `LastPlayedAnimationHash/Time`. `EHAnimator`: decide whether `BufferedButtonInputs`/`AnimatorPropertyStateList` are still gameplay state now that the Animator is visual-only for events. Save them as lists if yes, drop them if no.
 
 ### Phase 6: delegates
+*Status:* the migration part is in. `EHDashEffect`, `EHKiaraChargeUppercut`, `EHParryStartEffect`, `EHGuraTrident`, `EHInaPortal`, `EHAttackComponent`, `EHDamageableComponent`, `EHCharacterDamageableComponent`, `EHCharacterInputComponent`, `EHChargeCharacterInputComponent`, `EHGameState` and `EHWorldTimeManager` save as bytes, using `WriteEvent` for their delegates.
+- `EHAttackComponent` now also saves its hit data once `SetDefaultHitData` has changed it (Ina's portals and takos, Gura's trident). The holder never saved it, so a rollback kept the newer hit data.
+- `EHWorldTimeManager` saves nothing, because `SetTimedEvent` is unfinished and never adds a timer. It logs an error if that changes.
+- Still on the holder path: `EHFollowCamera`, `EHSpawnPoolManager` and the HUD (`EHHealthBar`, `EHPlayerMeter`, `EHSlider`), all Phase 7.
+
 *Update from Phase 5:* `WriteEvent` already rolls delegates back locally. `EHSimEvent` below is only needed to send snapshots between machines, so step 13's conversions can wait until then. The components listed in steps 13 and 14 can be migrated first.
 
 13. Add `EHSimEvent<T>` and the listener interfaces. Convert the dynamic events one at a time, each a commit with a test run:

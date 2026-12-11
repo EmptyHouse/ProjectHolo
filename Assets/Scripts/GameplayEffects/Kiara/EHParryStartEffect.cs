@@ -2,6 +2,7 @@ using EmptyHouseGames.ProjectHolo.Animation;
 using EmptyHouseGames.ProjectHolo.Physics;
 
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
@@ -44,6 +45,29 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             set => parryStartStateHolder.CachedGravityScale = value;
         }
 
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(ParryStartStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.WriteRef(parryStartStateHolder.CachedActorPhysics, "CachedActorPhysics");
+            Writer.WriteRef(parryStartStateHolder.CachedStateMachine, "CachedStateMachine");
+            Writer.Write(parryStartStateHolder.CachedStateId, "CachedStateId");
+            Writer.Write(parryStartStateHolder.CachedGravityScale, "CachedGravityScale");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            parryStartStateHolder.CachedActorPhysics = Reader.ReadRef<EHPhysics2D>();
+            parryStartStateHolder.CachedStateMachine = Reader.ReadRef<EHStateMachine>();
+            parryStartStateHolder.CachedStateId = Reader.ReadInt();
+            parryStartStateHolder.CachedGravityScale = Reader.ReadFloat();
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public override void LoadStateHolder(EHStateHolder ReloadState)
         {
             base.LoadStateHolder(ReloadState);

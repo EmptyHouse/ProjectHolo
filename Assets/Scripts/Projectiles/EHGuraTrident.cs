@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.Controllers;
@@ -285,16 +286,57 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
             return r_TridentRight.X;
         }
 
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(GuraTridentStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.Write(guraTridentStateHolder.TimeRemainingBeforeLaunch, "TimeRemainingBeforeLaunch");
+            Writer.Write(guraTridentStateHolder.IsLaunched, "IsLaunched");
+            Writer.Write(guraTridentStateHolder.ActiveFrames, "ActiveFrames");
+            Writer.Write(guraTridentStateHolder.WasInitialized, "WasInitialized");
+            Writer.WriteRef(guraTridentStateHolder.OwningGuraCharacter, "OwningGuraCharacter");
+            Writer.Write(guraTridentStateHolder.TridentTrailActive, "TridentTrailActive");
+            Writer.Write(guraTridentStateHolder.OutlineActive, "OutlineActive");
+            Writer.WriteRef(guraTridentStateHolder.CachedOpponent, "CachedOpponent");
+            Writer.Write(guraTridentStateHolder.TridentRight, "TridentRight");
+            Writer.Write(guraTridentStateHolder.TridentColor, "TridentColor");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            guraTridentStateHolder.TimeRemainingBeforeLaunch = Reader.ReadInt();
+            guraTridentStateHolder.IsLaunched = Reader.ReadBool();
+            guraTridentStateHolder.ActiveFrames = Reader.ReadInt();
+            guraTridentStateHolder.WasInitialized = Reader.ReadBool();
+            guraTridentStateHolder.OwningGuraCharacter = Reader.ReadRef<EHGawrGura>();
+            guraTridentStateHolder.TridentTrailActive = Reader.ReadBool();
+            guraTridentStateHolder.OutlineActive = Reader.ReadBool();
+            guraTridentStateHolder.CachedOpponent = Reader.ReadRef<EHPlayableCharacter>();
+            guraTridentStateHolder.TridentRight = Reader.ReadVector2();
+            guraTridentStateHolder.TridentColor = Reader.ReadColor();
+        }
+
+        protected override void ApplyLoadedState()
+        {
+            base.ApplyLoadedState();
+            // Read from sceneComponentState: on the legacy path this runs before guraTridentStateHolder is reassigned
+            if (!(sceneComponentState is GuraTridentStateHolder Loaded)) return;
+            TridentTrail.gameObject.SetActive(Loaded.TridentTrailActive);
+            HitboxContainer.SetActive(Loaded.TridentTrailActive);
+            OutlineSpriteRenderer.gameObject.SetActive(Loaded.OutlineActive);
+            transform.right = Loaded.TridentRight;
+            SpriteComponent.color = Loaded.TridentColor;
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public override void LoadStateHolder(EHStateHolder ReloadedState)
         {
             base.LoadStateHolder(ReloadedState);
             guraTridentStateHolder = ReloadedState as GuraTridentStateHolder;
-            bool tridentTrailIsActive = guraTridentStateHolder.TridentTrailActive;
-            TridentTrail.gameObject.SetActive(tridentTrailIsActive);
-            HitboxContainer.SetActive(tridentTrailIsActive);
-            OutlineSpriteRenderer.gameObject.SetActive(r_OutlineActive);
-            transform.right = r_TridentRight;
-            SpriteComponent.color = r_TridentColor;
         }
         #endregion override functions
     }

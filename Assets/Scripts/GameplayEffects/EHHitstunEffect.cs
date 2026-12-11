@@ -129,7 +129,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             Writer.Write((int)hitStunStateHolder.HitStunType, "HitStunType");
             Writer.WriteRef(hitStunStateHolder.Instigator, "Instigator");
             Writer.WriteRef(hitStunStateHolder.AssociatedActor, "AssociatedActor");
-            WriteHitData(Writer, hitStunStateHolder.HitData);
+            hitStunStateHolder.HitData.WriteState(Writer);
             Writer.Write(hitStunStateHolder.WasBlocked, "WasBlocked");
         }
 
@@ -139,43 +139,10 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             hitStunStateHolder.HitStunType = (EHCharacterDamageableComponent.EHitStunType)Reader.ReadInt();
             hitStunStateHolder.Instigator = Reader.ReadRef<EHActor>();
             hitStunStateHolder.AssociatedActor = Reader.ReadRef<EHActor>();
-            ReadHitData(Reader, ref hitStunStateHolder.HitData);
+            hitStunStateHolder.HitData.ReadState(Reader);
             hitStunStateHolder.WasBlocked = Reader.ReadBool();
         }
         #endregion rollback state
-
-        // The numbers in the hit data. HitAudioOverride and CameraShakeOverride are assets from the attack table: they
-        // are not saved and keep whatever the last hit set (nothing reads them from the hitstun effect after it starts)
-        private static void WriteHitData(EHStateWriter Writer, in FHitData HitData)
-        {
-            Writer.Write(HitData.Damage, "HitData.Damage");
-            Writer.Write(HitData.Knockback.x, "HitData.Knockback");
-            Writer.Write(HitData.Knockback.y, "HitData.Knockback");
-            Writer.Write(HitData.BlockedKnockback.x, "HitData.BlockedKnockback");
-            Writer.Write(HitData.BlockedKnockback.y, "HitData.BlockedKnockback");
-            Writer.Write(HitData.InAirKnockback.x, "HitData.InAirKnockback");
-            Writer.Write(HitData.InAirKnockback.y, "HitData.InAirKnockback");
-            Writer.Write(HitData.HitStunFrames, "HitData.HitStunFrames");
-            Writer.Write(HitData.TechStunFrames, "HitData.TechStunFrames");
-            Writer.Write(HitData.ShieldStunFrames, "HitData.ShieldStunFrames");
-            Writer.Write(HitData.HitFreezeFrames, "HitData.HitFreezeFrames");
-            Writer.Write((int)HitData.AttackType, "HitData.AttackType");
-            Writer.Write((int)HitData.AttackHeight, "HitData.AttackHeight");
-        }
-
-        private static void ReadHitData(EHStateReader Reader, ref FHitData HitData)
-        {
-            HitData.Damage = Reader.ReadInt();
-            HitData.Knockback = new Vector2(Reader.ReadFloat(), Reader.ReadFloat());
-            HitData.BlockedKnockback = new Vector2(Reader.ReadFloat(), Reader.ReadFloat());
-            HitData.InAirKnockback = new Vector2(Reader.ReadFloat(), Reader.ReadFloat());
-            HitData.HitStunFrames = Reader.ReadInt();
-            HitData.TechStunFrames = Reader.ReadInt();
-            HitData.ShieldStunFrames = Reader.ReadInt();
-            HitData.HitFreezeFrames = Reader.ReadInt();
-            HitData.AttackType = (EAttackType)Reader.ReadInt();
-            HitData.AttackHeight = (EAttackHeight)Reader.ReadInt();
-        }
 
         // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public override void LoadStateHolder(EHStateHolder ReloadState)

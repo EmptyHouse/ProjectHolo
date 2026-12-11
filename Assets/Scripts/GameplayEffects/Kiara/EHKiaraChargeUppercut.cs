@@ -2,6 +2,7 @@ using EmptyHouseGames.ProjectHolo.Animation;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
@@ -69,6 +70,25 @@ public class EHKiaraChargeUppercut : EHEffect
         r_ReadyToRemove = true;
     }
 
+    #region rollback state
+    protected override System.Type BinaryStateType => typeof(KiaraChargeUppercutStateHolder);
+
+    protected override void WriteStateFields(EHStateWriter Writer)
+    {
+        base.WriteStateFields(Writer);
+        Writer.WriteRef(kiaraChargeUppercutStateHolder.CachedActorStateMachine, "CachedActorStateMachine");
+        Writer.WriteRef(kiaraChargeUppercutStateHolder.CachedActorPhysics, "CachedActorPhysics");
+    }
+
+    protected override void ReadStateFields(EHStateReader Reader)
+    {
+        base.ReadStateFields(Reader);
+        kiaraChargeUppercutStateHolder.CachedActorStateMachine = Reader.ReadRef<EHStateMachine>();
+        kiaraChargeUppercutStateHolder.CachedActorPhysics = Reader.ReadRef<EHPhysics2D>();
+    }
+    #endregion rollback state
+
+    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
     public override void LoadStateHolder(EHStateHolder ReloadState)
     {
         base.LoadStateHolder(ReloadState);

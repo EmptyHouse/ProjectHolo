@@ -16,7 +16,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
     ///  - Enums: cast to int (or byte) when writing and back when reading. This avoids boxing.
     ///  - References to other simulation objects: WriteRef / WriteRefList / WriteRefArray. They are written as SimIds.
     ///  - Delegates that are subscribed or unsubscribed during a match: WriteEvent. Don't save the other delegates.
-    ///  - Never write Unity assets or anything that is only a cache set at Initialize/Awake.
+    ///  - Unity assets that change during a match: WriteAsset.
+    ///  - Never write anything that is only a cache set at Initialize/Awake.
     ///  - The optional Name argument is only used in the editor, to report which field differs in the rollback test.
     ///    Pass a string literal (nameof(Field) or "Field") so it costs nothing.
     /// All values are written little endian. Floats are written by their exact bits.
@@ -54,9 +55,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public List<FFieldMark> FieldLog;
 
         /// <summary>
-        /// Where WriteEvent stores delegates: the Events list of the snapshot being written
+        /// Where WriteEvent and WriteAsset store references: the LocalReferences of the snapshot being written
         /// </summary>
-        public List<Delegate> Events;
+        public List<object> LocalReferences;
 
         private readonly int[] ObjectStarts = new int[MaxObjectDepth];
         private int ObjectDepth;
@@ -231,15 +232,29 @@ namespace EmptyHouseGames.ProjectHolo.Network
         /// </summary>
         public void WriteEvent(Delegate Value, string Name = null)
         {
+            WriteLocalReference(Value, Name);
+        }
+
+        /// <summary>
+        /// Saves a reference to a Unity asset (ScriptableObject, AudioClip...). Read it with EHStateReader.ReadAsset.
+        /// Has the same limits as WriteEvent.
+        /// </summary>
+        public void WriteAsset(UnityEngine.Object Value, string Name = null)
+        {
+            WriteLocalReference(Value, Name);
+        }
+
+        private void WriteLocalReference(object Value, string Name)
+        {
             MarkField(Name);
-            if (Events == null)
+            if (LocalReferences == null)
             {
                 Write(-1);
                 return;
             }
-            // Null is stored too, so the index only depends on how many events were written before this one
-            Write(Events.Count);
-            Events.Add(Value);
+            // Null is stored too, so the index only depends on how many references were written before this one
+            Write(LocalReferences.Count);
+            LocalReferences.Add(Value);
         }
 
         /// <summary>

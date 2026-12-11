@@ -3,6 +3,7 @@ using EmptyHouseGames.ProjectHolo.DataTables;
 using EmptyHouseGames.ProjectHolo.GameplayEffects;
 using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.Projectiles
 {
@@ -129,6 +130,27 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
             return -r_OwningIna.r_Position.X + r_Position.X;
         }
 
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(InaPortalStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.Write(inaPortalStateHolder.SpriteRotation, "SpriteRotation");
+            Writer.Write(inaPortalStateHolder.IsArmed, "IsArmed");
+            Writer.WriteRef(inaPortalStateHolder.OwningIna, "OwningIna");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            inaPortalStateHolder.SpriteRotation = Reader.ReadFloat();
+            inaPortalStateHolder.IsArmed = Reader.ReadBool();
+            inaPortalStateHolder.OwningIna = Reader.ReadRef<EHNinomaeIna>();
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public override void LoadStateHolder(EHStateHolder ReloadedState)
         {
             base.LoadStateHolder(ReloadedState);

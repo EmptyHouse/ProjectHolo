@@ -96,7 +96,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             int Count = SerializedObjectList.Count;
             Snapshot.Prepare(Count);
             StateWriter.FieldLog = Snapshot.Fields;
-            StateWriter.Events = Snapshot.Events;
+            StateWriter.LocalReferences = Snapshot.LocalReferences;
             StateWriter.Begin(Snapshot.Bytes);
             for (int i = 0; i < Count; ++i)
             {
@@ -129,7 +129,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             Snapshot.Length = StateWriter.Position;
             Snapshot.Checksum = EHStateHash.Compute(Snapshot.Bytes, Snapshot.Length);
             StateWriter.FieldLog = null;
-            StateWriter.Events = null;
+            StateWriter.LocalReferences = null;
             if (MeasureCost) CostReport.EndSave();
         }
 
@@ -192,7 +192,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             }
 
             StateReader.Begin(Snapshot.Bytes, Snapshot.Length, this);
-            StateReader.Events = Snapshot.Events;
+            StateReader.LocalReferences = Snapshot.LocalReferences;
             bool MeasureCost = CostReport.IsEnabled;
             for (int i = 0; i < SerializedObjectList.Count; ++i)
             {

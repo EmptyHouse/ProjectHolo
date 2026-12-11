@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo;
 using EmptyHouseGames.ProjectHolo.Audio;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
@@ -126,5 +127,46 @@ namespace EmptyHouseGames.ProjectHolo.DataTables
         public EHAudioSoundFX HitAudioOverride;
         [Tooltip("This will activate a Camera Shake on a successful hit")]
         public EHCameraShakeEffect CameraShakeOverride;
+
+        /// <summary>
+        /// Writes this hit data into a rollback save. Keep it in step with ReadState and with the fields above
+        /// </summary>
+        public void WriteState(EHStateWriter Writer)
+        {
+            Writer.Write(Damage, "HitData.Damage");
+            Writer.Write(Knockback.x, "HitData.Knockback");
+            Writer.Write(Knockback.y, "HitData.Knockback");
+            Writer.Write(BlockedKnockback.x, "HitData.BlockedKnockback");
+            Writer.Write(BlockedKnockback.y, "HitData.BlockedKnockback");
+            Writer.Write(InAirKnockback.x, "HitData.InAirKnockback");
+            Writer.Write(InAirKnockback.y, "HitData.InAirKnockback");
+            Writer.Write(HitStunFrames, "HitData.HitStunFrames");
+            Writer.Write(TechStunFrames, "HitData.TechStunFrames");
+            Writer.Write(ShieldStunFrames, "HitData.ShieldStunFrames");
+            Writer.Write(HitFreezeFrames, "HitData.HitFreezeFrames");
+            Writer.Write((int)AttackType, "HitData.AttackType");
+            Writer.Write((int)AttackHeight, "HitData.AttackHeight");
+            Writer.WriteAsset(HitAudioOverride, "HitData.HitAudioOverride");
+            Writer.WriteAsset(CameraShakeOverride, "HitData.CameraShakeOverride");
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            Damage = Reader.ReadInt();
+            Knockback.x = Reader.ReadFloat();
+            Knockback.y = Reader.ReadFloat();
+            BlockedKnockback.x = Reader.ReadFloat();
+            BlockedKnockback.y = Reader.ReadFloat();
+            InAirKnockback.x = Reader.ReadFloat();
+            InAirKnockback.y = Reader.ReadFloat();
+            HitStunFrames = Reader.ReadInt();
+            TechStunFrames = Reader.ReadInt();
+            ShieldStunFrames = Reader.ReadInt();
+            HitFreezeFrames = Reader.ReadInt();
+            AttackType = (EAttackType)Reader.ReadInt();
+            AttackHeight = (EAttackHeight)Reader.ReadInt();
+            HitAudioOverride = Reader.ReadAsset<EHAudioSoundFX>();
+            CameraShakeOverride = Reader.ReadAsset<EHCameraShakeEffect>();
+        }
     }
 }

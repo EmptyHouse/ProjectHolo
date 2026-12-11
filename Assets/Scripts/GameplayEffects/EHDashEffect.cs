@@ -3,6 +3,7 @@ using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
@@ -103,6 +104,29 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             if (EffectType == EEffectType.HitStun) r_ReadyToRemove = true;
         }
 
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(DashEffectStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.Write(dashEffectStateHolder.AdjustedMaxDashSpeed, "AdjustedMaxDashSpeed");
+            Writer.Write(dashEffectStateHolder.AdjustedMinDashSpeed, "AdjustedMinDashSpeed");
+            Writer.WriteRef(dashEffectStateHolder.CachedPhysics, "CachedPhysics");
+            Writer.WriteRef(dashEffectStateHolder.CachedMovement, "CachedMovement");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            dashEffectStateHolder.AdjustedMaxDashSpeed = Reader.ReadFloat();
+            dashEffectStateHolder.AdjustedMinDashSpeed = Reader.ReadFloat();
+            dashEffectStateHolder.CachedPhysics = Reader.ReadRef<EHPhysics2D>();
+            dashEffectStateHolder.CachedMovement = Reader.ReadRef<EHMovementComponent>();
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public override void LoadStateHolder(EHStateHolder ReloadState)
         {
             base.LoadStateHolder(ReloadState);

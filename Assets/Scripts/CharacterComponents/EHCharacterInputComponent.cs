@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 
 using EmptyHouseGames.ProjectHolo.Animation;
@@ -11,7 +12,7 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     [RequireComponent(typeof(EHPlayableCharacter))]
     [RequireComponent(typeof(EHStateMachine))]
-    public class EHCharacterInputComponent : EHCharacterComponent, ISerializable
+    public class EHCharacterInputComponent : EHCharacterComponent, ISerializable, IRollbackState
     {
         protected class CharacterInputStateHolder : EHStateHolder
         {
@@ -374,6 +375,20 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             return CachedController.GetButtonInputAtFrame(GameState.r_CurrentFrame);
         }
     
+        public bool UsesBinaryState => true;
+
+        public virtual void WriteState(EHStateWriter Writer)
+        {
+            // Gura's trident subscribes to this during a match
+            Writer.WriteEvent(OnButtonInputPressed, "OnButtonInputPressed");
+        }
+
+        public virtual void ReadState(EHStateReader Reader)
+        {
+            OnButtonInputPressed = Reader.ReadEvent<UnityAction<EHBaseController.EButtonInput, bool>>();
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public EHStateHolder SaveStateHolder()
         {
             characterInputStateHolder.OnButtonInputPressed = OnButtonInputPressed;

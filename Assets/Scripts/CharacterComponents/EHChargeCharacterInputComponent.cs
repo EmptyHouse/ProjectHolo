@@ -1,6 +1,7 @@
 using EmptyHouseGames.ProjectHolo.Controllers;
 using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
@@ -173,6 +174,25 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
     
         #region serialize functions
 
+        public override void WriteState(EHStateWriter Writer)
+        {
+            base.WriteState(Writer);
+            Writer.Write(chargeStateHolder.HorizontalChargeLastHoldFrame, "HorizontalChargeLastHoldFrame");
+            Writer.Write(chargeStateHolder.HorizontalChargeLastReleaseFrame, "HorizontalChargeLastReleaseFrame");
+            Writer.Write(chargeStateHolder.VerticalChargeLastHoldFrame, "VerticalChargeLastHoldFrame");
+            Writer.Write(chargeStateHolder.VerticalChargeLastReleaseFrame, "VerticalChargeLastReleaseFrame");
+        }
+
+        public override void ReadState(EHStateReader Reader)
+        {
+            base.ReadState(Reader);
+            chargeStateHolder.HorizontalChargeLastHoldFrame = Reader.ReadInt();
+            chargeStateHolder.HorizontalChargeLastReleaseFrame = Reader.ReadInt();
+            chargeStateHolder.VerticalChargeLastHoldFrame = Reader.ReadInt();
+            chargeStateHolder.VerticalChargeLastReleaseFrame = Reader.ReadInt();
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public override void LoadStateHolder(EHStateHolder ReloadState)
         {
             base.LoadStateHolder(ReloadState);

@@ -34,9 +34,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private IEHSimIdResolver Resolver;
 
         /// <summary>
-        /// Where ReadEvent finds delegates: the Events list of the snapshot being read
+        /// Where ReadEvent and ReadAsset find references: the LocalReferences of the snapshot being read
         /// </summary>
-        public List<Delegate> Events;
+        public List<object> LocalReferences;
 
         private readonly int[] ObjectStarts = new int[MaxObjectDepth];
         private readonly int[] ObjectEnds = new int[MaxObjectDepth];
@@ -206,10 +206,17 @@ namespace EmptyHouseGames.ProjectHolo.Network
         /// <summary>
         /// Reads a delegate saved by EHStateWriter.WriteEvent
         /// </summary>
-        public T ReadEvent<T>() where T : Delegate
+        public T ReadEvent<T>() where T : Delegate => ReadLocalReference<T>();
+
+        /// <summary>
+        /// Reads an asset reference saved by EHStateWriter.WriteAsset
+        /// </summary>
+        public T ReadAsset<T>() where T : UnityEngine.Object => ReadLocalReference<T>();
+
+        private T ReadLocalReference<T>() where T : class
         {
             int Index = ReadInt();
-            return Events != null && Index >= 0 && Index < Events.Count ? Events[Index] as T : null;
+            return LocalReferences != null && Index >= 0 && Index < LocalReferences.Count ? LocalReferences[Index] as T : null;
         }
 
         public int ReadCount()

@@ -7,6 +7,9 @@ using UnityEngine.TestTools;
 using UnityEngine.TestTools.Constraints;
 using Is = UnityEngine.TestTools.Constraints.Is;
 using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.GameplayEffects;
 using EmptyHouseGames.ProjectHolo.Network;
 
 /// <summary>
@@ -162,6 +165,39 @@ public class EHSerializationManagerTests
         Assert.AreEqual(1, HitsA);
         Assert.AreEqual(1, HitsB);
         Assert.IsNull(B.OnHit, "an event with no subscribers comes back with none");
+    }
+
+    [Test]
+    public void HitData_RoundTripsIncludingAssets()
+    {
+        EHCameraShakeEffect Shake = ScriptableObject.CreateInstance<EHCameraShakeEffect>();
+        try
+        {
+            FHitData Saved = new FHitData()
+            {
+                Damage = 1, Knockback = new Vector2(2, 3), BlockedKnockback = new Vector2(4, 5),
+                InAirKnockback = new Vector2(6, 7), HitStunFrames = 8, TechStunFrames = 9, ShieldStunFrames = 10,
+                HitFreezeFrames = 11, AttackType = EAttackType.Launcher, AttackHeight = EAttackHeight.Low,
+                CameraShakeOverride = Shake,
+            };
+            List<object> References = new List<object>();
+            EHStateWriter Writer = new EHStateWriter() { LocalReferences = References };
+            Writer.Begin(null);
+            Saved.WriteState(Writer);
+
+            EHStateReader Reader = new EHStateReader() { LocalReferences = References };
+            Reader.Begin(Writer.Buffer, Writer.Position, null);
+            FHitData Loaded = new FHitData();
+            Loaded.ReadState(Reader);
+
+            // Compares every field, so a field added to FHitData but not to WriteState only passes while it is unset here
+            Assert.AreEqual(Saved, Loaded);
+            Assert.IsTrue(Reader.IsAtEnd);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(Shake);
+        }
     }
 
     [Test]

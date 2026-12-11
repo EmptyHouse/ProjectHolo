@@ -3,13 +3,14 @@ using EmptyHouseGames.ProjectHolo.DataTables;
 using EmptyHouseGames.ProjectHolo.Hitbox;
 using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 
 
 namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     [RequireComponent(typeof(EHHitboxComponent))]
-    public class EHDamageableComponent : EHActorComponent, ISerializable
+    public class EHDamageableComponent : EHActorComponent, ISerializable, IRollbackState
     {
         private static readonly int Anim_IsDead = Animator.StringToHash("IsDead");
     
@@ -50,6 +51,23 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         #endregion monobehaviour methods
 
         #region override methods
+        public bool UsesBinaryState => true;
+
+        public virtual void WriteState(EHStateWriter Writer)
+        {
+            Writer.Write(damageStateHolder.CurrentHealth, "CurrentHealth");
+            Writer.WriteEvent(r_OnDeadEvent, "OnDeadEvent");
+            Writer.WriteEvent(r_OnHealthUpdatedEvent, "OnHealthUpdatedEvent");
+        }
+
+        public virtual void ReadState(EHStateReader Reader)
+        {
+            damageStateHolder.CurrentHealth = Reader.ReadInt();
+            r_OnDeadEvent = Reader.ReadEvent<UnityAction<EHAttackComponent>>();
+            r_OnHealthUpdatedEvent = Reader.ReadEvent<UnityAction<FHitData>>();
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public virtual EHStateHolder SaveStateHolder()
         {
             damageStateHolder.OnDeadEvent = r_OnDeadEvent;

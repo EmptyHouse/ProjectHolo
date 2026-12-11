@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo.Controllers;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 
 /// <summary>
 /// Important information to store about the game's current state will be stored here
 /// </summary>
-public class EHGameState : MonoBehaviour, ISerializable
+public class EHGameState : MonoBehaviour, ISerializable, IRollbackState
 {
     /// <summary>
     /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
@@ -101,6 +102,28 @@ public class EHGameState : MonoBehaviour, ISerializable
         }
     }
 
+    public bool UsesBinaryState => true;
+
+    public void WriteState(EHStateWriter Writer)
+    {
+        Writer.Write(gameStateHolder.CurrentFrame, "CurrentFrame");
+        Writer.Write(gameStateHolder.SimulationTick, "SimulationTick");
+        Writer.Write(gameStateHolder.CurrentMatchRound, "CurrentMatchRound");
+        Writer.Write((int)gameStateHolder.MatchState, "MatchState");
+        // Projectiles subscribe when they are created, which can be during a match
+        Writer.WriteEvent(OnResetRound, "OnResetRound");
+    }
+
+    public void ReadState(EHStateReader Reader)
+    {
+        gameStateHolder.CurrentFrame = Reader.ReadInt();
+        gameStateHolder.SimulationTick = Reader.ReadInt();
+        gameStateHolder.CurrentMatchRound = Reader.ReadInt();
+        gameStateHolder.MatchState = (EMatchState)Reader.ReadInt();
+        OnResetRound = Reader.ReadEvent<UnityAction>();
+    }
+
+    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
     public EHStateHolder SaveStateHolder()
     {
         gameStateHolder.OnResetRound = OnResetRound;

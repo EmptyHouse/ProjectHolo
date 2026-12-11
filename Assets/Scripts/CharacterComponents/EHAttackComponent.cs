@@ -1,4 +1,5 @@
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.Animation;
@@ -21,7 +22,7 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
     }
 
     [RequireComponent(typeof(EHHitboxComponent))]
-    public class EHAttackComponent : EHActorComponent, ISerializable
+    public class EHAttackComponent : EHActorComponent, ISerializable, IRollbackState
     {
         protected class AttackStateHolder : EHStateHolder
         {
@@ -34,6 +35,9 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         #region member variables
         [SerializeField, Tooltip("Our default hit data if there is no animation attached to our attack")]
         protected FHitData DefaultHitData;
+        // Projectiles change their hit data during a match (SetDefaultHitData). InitialHitData is the prefab's own value
+        private FHitData InitialHitData;
+        private bool HasHitDataOverride;
         public EHCharacterAttackTable CachedAttackTable { get; protected set; }
         protected EHStateMachine CharacterAnimator;
         protected EHHitboxComponent CachedHitboxComponent;
@@ -45,6 +49,7 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         protected override void Awake()
         {
             base.Awake();
+            InitialHitData = DefaultHitData;
             CachedHitboxComponent = AssociatedActor.HitboxComponent;
             CachedHitboxComponent.OnHitboxEntered += OnHitboxEntered;
             CharacterAnimator = GetComponent<EHStateMachine>();
@@ -118,8 +123,28 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         public void SetDefaultHitData(FHitData HitData)
         {
             DefaultHitData = HitData;
+            HasHitDataOverride = true;
         }
 
+        public bool UsesBinaryState => true;
+
+        public void WriteState(EHStateWriter Writer)
+        {
+            Writer.WriteEvent(r_OnAttackEvent, "OnAttackEvent");
+            // Characters never override their hit data, so most attack components only save the flag
+            Writer.Write(HasHitDataOverride, "HasHitDataOverride");
+            if (HasHitDataOverride) DefaultHitData.WriteState(Writer);
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            r_OnAttackEvent = Reader.ReadEvent<UnityAction>();
+            HasHitDataOverride = Reader.ReadBool();
+            if (HasHitDataOverride) DefaultHitData.ReadState(Reader);
+            else DefaultHitData = InitialHitData;
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public EHStateHolder SaveStateHolder()
         {
             attackStateHolder.OnAttackEvent = r_OnAttackEvent;

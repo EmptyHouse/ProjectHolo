@@ -2,6 +2,7 @@ using EmptyHouseGames.ProjectHolo.Animation;
 using EmptyHouseGames.ProjectHolo.Audio;
 
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.DataTables;
@@ -229,6 +230,20 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             return new CharacterDamageableStateHolder();
         }
 
+        public override void WriteState(EHStateWriter Writer)
+        {
+            base.WriteState(Writer);
+            // Gura's trident and Ina's portals subscribe to this during a match
+            Writer.WriteEvent(r_OnCharacterWasHit, "OnCharacterWasHit");
+        }
+
+        public override void ReadState(EHStateReader Reader)
+        {
+            base.ReadState(Reader);
+            r_OnCharacterWasHit = Reader.ReadEvent<UnityAction<FHitData>>();
+        }
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public override EHStateHolder SaveStateHolder()
         {
             base.SaveStateHolder();
