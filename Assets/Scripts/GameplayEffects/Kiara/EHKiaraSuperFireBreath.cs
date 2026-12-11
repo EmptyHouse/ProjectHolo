@@ -112,7 +112,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(KiaraSuperFireBreathStateHolder);
+        protected override System.Type SavedStateType => typeof(KiaraSuperFireBreathStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -134,12 +134,5 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             kiaraSuperStateHolder.CachedKiara = Reader.ReadRef<EHKiara>();
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-public override void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            base.LoadStateHolder(ReloadState);
-            kiaraSuperStateHolder = ReloadState as KiaraSuperFireBreathStateHolder;
-        }
     }
 }

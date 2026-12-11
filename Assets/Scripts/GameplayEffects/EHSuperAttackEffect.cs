@@ -21,7 +21,6 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             public FVector2 CachedCameraPosition;
             public ESuperAttackStates CurrentState;
             public int TimeThatPassed;
-            public List<EHActor> ActorsToFreeze;
             public EHPlayableCharacter CachedActorTarget;
             public EHFollowCamera CachedCamera;
         }
@@ -215,7 +214,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(SuperAttackStateHolder);
+        protected override System.Type SavedStateType => typeof(SuperAttackStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -243,21 +242,5 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             superAttackStateHolder.CachedCamera = Reader.ReadRef<EHFollowCamera>();
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-public override EHStateHolder SaveStateHolder()
-        {
-            // r_ActorsToFreeze is null until the effect has been started once (e.g. while it sits in the spawn pool)
-            superAttackStateHolder.ActorsToFreeze = r_ActorsToFreeze != null ? new List<EHActor>(r_ActorsToFreeze) : null;
-            return base.SaveStateHolder();
-        }
-
-        public override void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            base.LoadStateHolder(ReloadState);
-            superAttackStateHolder = ReloadState as SuperAttackStateHolder;
-            // Copy so the live game never changes the saved state we loaded from
-            r_ActorsToFreeze = superAttackStateHolder.ActorsToFreeze != null ? new List<EHActor>(superAttackStateHolder.ActorsToFreeze) : null;
-        }
     }
 }

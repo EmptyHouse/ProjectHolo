@@ -7,15 +7,8 @@ using EmptyHouseGames.ProjectHolo.World;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
 {
-    public class EHPhysicsManager : EHBaseGameManager, ISerializable, IRollbackState
+    public class EHPhysicsManager : EHBaseGameManager, ISerializable
     {
-        private class PhysicsManagerStateHolder : EHStateHolder
-        {
-            public List<EHPhysics2D> PhysicsList;
-            public List<EHBoxCollider2D> BoxColliderList;
-        }
-
-        private PhysicsManagerStateHolder physicsManagerStateHolder;
         // List of all physics components in our scene. A List, not a HashSet: a HashSet's order depends on everything that
         // was ever added and removed, so it can come back in a different order after a rollback
         private List<EHPhysics2D> PhysicsList = new List<EHPhysics2D>();
@@ -31,7 +24,6 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             if (EHGameInstance.Instance.GameMode == null || !(EHGameInstance.Instance.GameMode is EHLocalGameMode))
                 return;
             CachedGameWorld = ((EHLocalGameMode) EHGameInstance.Instance.GameMode).GameWorldSettings;
-            physicsManagerStateHolder = new PhysicsManagerStateHolder();
         }
 
         // 
@@ -278,8 +270,6 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             MinX = Mathf.Max(Mid - HalfMaxDistance, MinX);
         }
 
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             Writer.WriteRefList(PhysicsList, "PhysicsList");
@@ -290,22 +280,6 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         {
             Reader.ReadRefListInto(PhysicsList);
             Reader.ReadRefListInto(BoxColliderList);
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            physicsManagerStateHolder.PhysicsList = new List<EHPhysics2D>(PhysicsList);
-            physicsManagerStateHolder.BoxColliderList = new List<EHBoxCollider2D>(BoxColliderList);
-            return physicsManagerStateHolder;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            physicsManagerStateHolder = ReloadState as PhysicsManagerStateHolder;
-            // Copy so the live collections never change the saved state we loaded from
-            PhysicsList = new List<EHPhysics2D>(physicsManagerStateHolder.PhysicsList);
-            BoxColliderList = new List<EHBoxCollider2D>(physicsManagerStateHolder.BoxColliderList);
         }
     }
 }

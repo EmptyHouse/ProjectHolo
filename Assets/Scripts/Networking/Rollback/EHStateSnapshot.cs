@@ -7,10 +7,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
     /// The saved state of every registered serializable at one moment. Each ring-buffer slot of the
     /// EHGameSerializationManager owns one and reuses it for every save, so saving allocates nothing once warm.
     ///
-    /// While the migration to binary state is in progress (Docs/RollbackStateSaving.md) a snapshot holds both kinds:
-    ///  - Serializables that implement IRollbackState are written into Bytes. Offsets[i]/Ends[i] give their range.
-    ///  - Every other serializable keeps a cloned EHStateHolder in Holders[i] (and Offsets[i] is -1).
-    /// Index i is the serializable's index in the registration list (its SimId).
+    /// Object i is saved in Bytes, from Offsets[i] to Ends[i]. Index i is the serializable's index in the registration
+    /// list (its SimId).
     /// </summary>
     public sealed class EHStateSnapshot
     {
@@ -19,14 +17,13 @@ namespace EmptyHouseGames.ProjectHolo.Network
         public int Count;
         public int[] Offsets = new int[0];
         public int[] Ends = new int[0];
-        public EHStateHolder[] Holders = new EHStateHolder[0];
         /// <summary>
         /// Delegates and Unity assets saved with EHStateWriter.WriteEvent/WriteAsset. They can't be turned into bytes, so
         /// the bytes hold an index into this list. They never change during a match, so the reference is a full copy.
         /// </summary>
         public readonly List<object> LocalReferences = new List<object>();
         /// <summary>
-        /// Hash of Bytes. Covers only the serializables saved as bytes, not the EHStateHolder ones.
+        /// Hash of Bytes: everything that is saved
         /// </summary>
         public ulong Checksum;
         /// <summary>
@@ -46,7 +43,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
         /// </summary>
         public void Prepare(int NewCount)
         {
-            int PreviousCount = Count;
             Count = NewCount;
             Length = 0;
             Checksum = 0;
@@ -56,44 +52,38 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 int Capacity = Math.Max(NewCount, Offsets.Length * 2);
                 Offsets = new int[Capacity];
                 Ends = new int[Capacity];
-                Holders = new EHStateHolder[Capacity];
-            }
-            // Drop references from a previous, longer save so they can be collected
-            for (int i = NewCount; i < PreviousCount && i < Holders.Length; ++i)
-            {
-                Holders[i] = null;
             }
         }
 
-        public bool IsBinary(int Index) => Index >= 0 && Index < Count && Offsets[Index] >= 0;
+        private bool IsSaved(int Index) => Index >= 0 && Index < Count;
 
-        public int ObjectLength(int Index) => IsBinary(Index) ? Ends[Index] - Offsets[Index] : 0;
+        public int ObjectLength(int Index) => IsSaved(Index) ? Ends[Index] - Offsets[Index] : 0;
 
         /// <summary>
-        /// Hash of one serializable's bytes. 0 for a serializable saved as an EHStateHolder.
+        /// Hash of one serializable's bytes.
         /// </summary>
         public ulong ObjectChecksum(int Index)
         {
-            return IsBinary(Index) ? EHStateHash.Compute(Bytes, Offsets[Index], ObjectLength(Index)) : 0;
+            return IsSaved(Index) ? EHStateHash.Compute(Bytes, Offsets[Index], ObjectLength(Index)) : 0;
         }
 
         /// <summary>
-        /// True if this serializable was saved as bytes in both snapshots and the bytes are identical
+        /// True if this serializable is in both snapshots and its bytes are identical
         /// </summary>
-        public bool BinaryObjectEquals(int Index, EHStateSnapshot Other)
+        public bool ObjectEquals(int Index, EHStateSnapshot Other)
         {
-            if (!IsBinary(Index) || !Other.IsBinary(Index)) return false;
+            if (!IsSaved(Index) || !Other.IsSaved(Index)) return false;
             int Length = ObjectLength(Index);
             return Length == Other.ObjectLength(Index) && BytesEqual(Bytes, Offsets[Index], Other.Bytes, Other.Offsets[Index], Length);
         }
 
         /// <summary>
-        /// Debug helper. Names the fields of one binary serializable whose bytes differ between the two snapshots,
+        /// Debug helper. Names the fields of one serializable whose bytes differ between the two snapshots,
         /// using the field names passed to EHStateWriter (editor only). Allocates; only call it to report a failure.
         /// </summary>
-        public string DescribeBinaryDifference(int Index, EHStateSnapshot Other)
+        public string DescribeDifference(int Index, EHStateSnapshot Other)
         {
-            if (!IsBinary(Index) || !Other.IsBinary(Index)) return "(saved as bytes in only one of the two states)";
+            if (!IsSaved(Index) || !Other.IsSaved(Index)) return "(saved in only one of the two states)";
 
             List<string> Changed = new List<string>();
             int Start = Offsets[Index], End = Ends[Index];
@@ -156,8 +146,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 Count = Count,
                 Offsets = (int[])Offsets.Clone(),
                 Ends = (int[])Ends.Clone(),
-                // Saved holders are never changed (loading hands out clones), so copying the array is enough
-                Holders = (EHStateHolder[])Holders.Clone(),
                 Checksum = Checksum,
             };
             Buffer.BlockCopy(Bytes, 0, Copy.Bytes, 0, Length);

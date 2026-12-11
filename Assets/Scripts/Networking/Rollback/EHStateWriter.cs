@@ -11,7 +11,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
     /// Writes rollback state into a byte buffer. One writer is reused for every save, so writing allocates nothing
     /// (the buffer only grows, by doubling, the first few times a save is bigger than any save before it).
     ///
-    /// Rules for code that writes state (IRollbackState.WriteState):
+    /// Rules for code that writes state (ISerializable.WriteState):
     ///  - ReadState must read the exact same values in the exact same order.
     ///  - Enums: cast to int (or byte) when writing and back when reading. This avoids boxing.
     ///  - References to other simulation objects: WriteRef / WriteRefList / WriteRefArray. They are written as SimIds.

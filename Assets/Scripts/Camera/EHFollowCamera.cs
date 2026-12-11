@@ -1,3 +1,4 @@
+using EmptyHouseGames.ProjectHolo.Network;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -94,16 +95,28 @@ namespace EmptyHouseGames.ProjectHolo.Camera
             FVector2 NewPosition = FVector2.Lerp(r_Position, GoalPosition, CameraFollowSpeed);
             r_Position = new FVector2(NewPosition.X, NewPosition.Y);
         }
+        protected override System.Type SavedStateType => typeof(FollowCameraState);
 
-        public override EHStateHolder SaveStateHolder()
+        protected override void WriteStateFields(EHStateWriter Writer)
         {
-            return followCameraState;
+            base.WriteStateFields(Writer);
+            Writer.Write(followCameraState.ZoomValue, "ZoomValue");
+            Writer.Write(followCameraState.LocalCameraOffset, "LocalCameraOffset");
+            Writer.Write(followCameraState.IsEnabled, "IsEnabled");
         }
 
-        public override void LoadStateHolder(EHStateHolder ReloadState)
+        protected override void ReadStateFields(EHStateReader Reader)
         {
-            base.LoadStateHolder(ReloadState);
-            followCameraState = (FollowCameraState)ReloadState;
+            base.ReadStateFields(Reader);
+            followCameraState.ZoomValue = Reader.ReadFloat();
+            followCameraState.LocalCameraOffset = Reader.ReadVector2();
+            followCameraState.IsEnabled = Reader.ReadBool();
+        }
+
+        protected override void ApplyLoadedState()
+        {
+            base.ApplyLoadedState();
+            // The base class moves us to z = 0
             transform.position = new Vector3(followCameraState.Position.X, followCameraState.Position.Y, ZOffset);
             r_ZoomValue = followCameraState.ZoomValue;
             cameraContainer.localPosition = followCameraState.LocalCameraOffset;

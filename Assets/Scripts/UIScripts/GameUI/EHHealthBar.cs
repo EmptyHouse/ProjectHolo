@@ -1,3 +1,4 @@
+using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.Controllers;
@@ -16,7 +17,7 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
         /// </summary>
         public int SimId { get; set; } = -1;
 
-        public class HealthStateHolder : EHStateHolder
+        public class HealthStateHolder
         {
             public bool IsMovingTowardCurrentHealth;
             public int LastHealthUpdate;
@@ -130,14 +131,18 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
         MonoBehaviour ITickable.BaseBehaviour => this;
     
         #region serialization functions
-        public void LoadStateHolder(EHStateHolder ReloadedState)
+        public void WriteState(EHStateWriter Writer)
         {
-            healthStateHolder = ReloadedState as HealthStateHolder;
+            Writer.Write(healthStateHolder.IsMovingTowardCurrentHealth, "IsMovingTowardCurrentHealth");
+            Writer.Write(healthStateHolder.LastHealthUpdate, "LastHealthUpdate");
+            Writer.Write(Training_ResetHealth, "Training_ResetHealth");
         }
 
-        public EHStateHolder SaveStateHolder()
+        public void ReadState(EHStateReader Reader)
         {
-            return healthStateHolder;
+            healthStateHolder.IsMovingTowardCurrentHealth = Reader.ReadBool();
+            healthStateHolder.LastHealthUpdate = Reader.ReadInt();
+            Training_ResetHealth = Reader.ReadBool();
         }
         #endregion
 

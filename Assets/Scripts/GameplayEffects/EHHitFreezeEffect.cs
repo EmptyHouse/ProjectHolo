@@ -73,7 +73,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(HitFreezeStateHolder);
+        protected override System.Type SavedStateType => typeof(HitFreezeStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -87,12 +87,5 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             hitFreezeStateHolder.ShakeCharacter = Reader.ReadBool();
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public override void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            base.LoadStateHolder(ReloadState);
-            hitFreezeStateHolder = ReloadState as HitFreezeStateHolder;
-        }
     }
 }

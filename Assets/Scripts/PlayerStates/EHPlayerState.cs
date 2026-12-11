@@ -30,7 +30,7 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
         NoAdjustment, // Mainly used for debug purposes... 
     }
 
-    public class EHPlayerState : MonoBehaviour, ITickable, ISerializable, IRollbackState
+    public class EHPlayerState : MonoBehaviour, ITickable, ISerializable
     {
         /// <summary>
         /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
@@ -38,7 +38,7 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
         /// </summary>
         public int SimId { get; set; } = -1;
 
-        private class EHPlayerStateStateHolder : EHStateHolder
+        private class EHPlayerStateStateHolder
         {
             public int RoundsWon;
             public float TotalMeter;
@@ -267,8 +267,6 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
 
         public MonoBehaviour BaseBehaviour => this;
 
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             Writer.Write(PlayerStateStateHolder.RoundsWon, "RoundsWon");
@@ -276,7 +274,7 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
             Writer.Write(PlayerStateStateHolder.TotalBurst, "TotalBurst");
             Writer.Write(PlayerStateStateHolder.ComboData.ComboCount, "ComboCount");
             Writer.Write(PlayerStateStateHolder.ComboData.ComboDamage, "ComboDamage");
-            // Combo repeat tracking feeds GetComboBreakPenalty (damage scaling). The holder path never saved it
+            // Combo repeat tracking feeds GetComboBreakPenalty (damage scaling).
             Writer.Write(ComboMoveTracker, "ComboMoveTracker");
             Writer.Write(ComboTrackerIndex, "ComboTrackerIndex");
             Writer.Write(ComboBreakCount, "ComboBreakCount");
@@ -294,17 +292,6 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
             ComboTrackerIndex = Reader.ReadInt();
             ComboBreakCount = Reader.ReadInt();
             ComboBreakInitiated = Reader.ReadBool();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            PlayerStateStateHolder = (EHPlayerStateStateHolder) ReloadState;
-        }
-
-        public EHStateHolder SaveStateHolder()
-        {
-            return PlayerStateStateHolder;
         }
         #endregion override functions
     

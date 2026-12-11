@@ -17,15 +17,15 @@ public class EHRollbackStateTests
     private class FakeSerializable : ISerializable
     {
         public int SimId { get; set; } = -1;
-        public EHStateHolder SaveStateHolder() => null;
-        public void LoadStateHolder(EHStateHolder ReloadState) { }
+        public void WriteState(EHStateWriter Writer) { }
+        public void ReadState(EHStateReader Reader) { }
     }
 
     private class OtherFakeSerializable : ISerializable
     {
         public int SimId { get; set; } = -1;
-        public EHStateHolder SaveStateHolder() => null;
-        public void LoadStateHolder(EHStateHolder ReloadState) { }
+        public void WriteState(EHStateWriter Writer) { }
+        public void ReadState(EHStateReader Reader) { }
     }
 
     private class FakeResolver : IEHSimIdResolver

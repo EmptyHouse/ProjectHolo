@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using EmptyHouseGames.ProjectHolo.Characters;
-using EmptyHouseGames.ProjectHolo.Collections;
 using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.Managers
 {
@@ -26,31 +26,54 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         /// </summary>
         public int SimId { get; set; } = -1;
 
-        private class SpawnPoolStateHolder : EHStateHolder
+        /// <summary>
+        /// The instances of one prefab that are waiting to be spawned, oldest first. Saved for rollback as a list of
+        /// SimIds, so a replay hands out the same instances in the same order.
+        /// </summary>
+        private class FreeList<T> where T : class, ISerializable
         {
-            public Dictionary<string, EHQueue<EHSpawnableActor>> SpawnPoolDictionary;
-            public Dictionary<string, EHQueue<EHEffect>> SpawnPoolEffectDictionary;
+            public readonly string PrefabName;
+            public readonly List<T> Items = new List<T>();
+
+            public FreeList(string PrefabName)
+            {
+                this.PrefabName = PrefabName;
+            }
+
+            public T TakeOldest()
+            {
+                T Item = Items[0];
+                Items.RemoveAt(0);
+                return Item;
+            }
         }
 
-        private SpawnPoolStateHolder spawnPoolStateHolder;
+        // Every pool we have, in the order they were created. The order is the same on every run, so a save needs no names
+        private readonly List<FreeList<EHSpawnableActor>> ObjectPools = new List<FreeList<EHSpawnableActor>>();
+        private readonly List<FreeList<EHEffect>> EffectPools = new List<FreeList<EHEffect>>();
 
-        private Dictionary<string, EHQueue<EHSpawnableActor>> r_SpawnPoolDictionary =
-            new Dictionary<string, EHQueue<EHSpawnableActor>>();
-
-        private Dictionary<string, EHQueue<EHEffect>> r_SpawnPoolEffectDictionary =
-            new Dictionary<string, EHQueue<EHEffect>>();
-    
         // Every effect instance this pool has created, in creation order. Used to destroy effects that were created
         // after the frame we roll back to.
         private readonly List<FEffectData> CreatedEffects = new List<FEffectData>();
 
-        public void InitializeSpawnPool()
+        private static FreeList<T> FindPool<T>(List<FreeList<T>> Pools, string PrefabName) where T : class, ISerializable
         {
-            spawnPoolStateHolder = new SpawnPoolStateHolder
+            foreach (FreeList<T> Pool in Pools)
             {
-                SpawnPoolDictionary = new Dictionary<string, EHQueue<EHSpawnableActor>>(),
-                SpawnPoolEffectDictionary = new Dictionary<string, EHQueue<EHEffect>>()
-            };
+                if (Pool.PrefabName == PrefabName) return Pool;
+            }
+            return null;
+        }
+
+        private static FreeList<T> FindOrAddPool<T>(List<FreeList<T>> Pools, string PrefabName) where T : class, ISerializable
+        {
+            FreeList<T> Pool = FindPool(Pools, PrefabName);
+            if (Pool == null)
+            {
+                Pool = new FreeList<T>(PrefabName);
+                Pools.Add(Pool);
+            }
+            return Pool;
         }
 
         /// <summary>
@@ -61,8 +84,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         public void PrewarmObject(EHSpawnableActor Prefab, int Count)
         {
             if (Prefab == null) return;
-            r_SpawnPoolDictionary.TryGetValue(Prefab.name, out EHQueue<EHSpawnableActor> ExistingQueue);
-            int AlreadyPooled = ExistingQueue?.Size ?? 0;
+            int AlreadyPooled = FindPool(ObjectPools, Prefab.name)?.Items.Count ?? 0;
             for (int i = AlreadyPooled; i < Count; ++i)
             {
                 EHSpawnableActor NewObject = CreateObject(Prefab, null);
@@ -70,7 +92,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 // Don't use DespawnObject here: it runs OnDespawned, whose cleanup expects the object to have been
                 // spawned first (an owner, a target, and so on).
                 NewObject.transform.SetParent(transform);
-                r_SpawnPoolDictionary[Prefab.name].Enqueue(NewObject);
+                FindOrAddPool(ObjectPools, Prefab.name).Items.Add(NewObject);
                 NewObject.DeactivateForPool();
             }
         }
@@ -81,8 +103,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         public void PrewarmEffect(EHEffect EffectPrefab, int Count)
         {
             if (EffectPrefab == null) return;
-            r_SpawnPoolEffectDictionary.TryGetValue(EffectPrefab.name, out EHQueue<EHEffect> ExistingQueue);
-            int AlreadyPooled = ExistingQueue?.Size ?? 0;
+            int AlreadyPooled = FindPool(EffectPools, EffectPrefab.name)?.Items.Count ?? 0;
             for (int i = AlreadyPooled; i < Count; ++i)
             {
                 EHEffect NewEffect = CreateEffect(EffectPrefab);
@@ -113,23 +134,18 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 return;
             }
             InstanceObj.transform.SetParent(transform);
-            if (r_SpawnPoolDictionary.TryGetValue(InstanceObj.name, out EHQueue<EHSpawnableActor> SpawnQueue))
-            {
-                SpawnQueue.Enqueue(InstanceObj);
-            }
+            FindPool(ObjectPools, InstanceObj.name)?.Items.Add(InstanceObj);
             InstanceObj.OnDespawned();
         }
 
         private EHSpawnableActor GetNextAvailablePooledObject(EHSpawnableActor Prefab, EHActor Owner)
         {
-            if (r_SpawnPoolDictionary.TryGetValue(Prefab.name, out EHQueue<EHSpawnableActor> SpawnQueue))
+            FreeList<EHSpawnableActor> Pool = FindPool(ObjectPools, Prefab.name);
+            if (Pool != null && Pool.Items.Count > 0)
             {
-                if (SpawnQueue.Size > 0)
-                {
-                    EHSpawnableActor SpawnedActor = SpawnQueue.Dequeue();
-                    SpawnedActor.SetOwner(Owner);
-                    return SpawnedActor;
-                }
+                EHSpawnableActor SpawnedActor = Pool.TakeOldest();
+                SpawnedActor.SetOwner(Owner);
+                return SpawnedActor;
             }
             return CreateObject(Prefab, Owner);
         }
@@ -137,10 +153,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         // Creates a new Object with default values
         private EHSpawnableActor CreateObject(EHSpawnableActor Prefab, EHActor Owner)
         {
-            if (!r_SpawnPoolDictionary.ContainsKey(Prefab.name))
-            {
-                r_SpawnPoolDictionary.Add(Prefab.name, new EHQueue<EHSpawnableActor>());
-            }
+            FindOrAddPool(ObjectPools, Prefab.name);
             EHSpawnableActor NewObject = EHGameInstance.InstantiateActor<EHSpawnableActor>(Prefab, FVector2.Zero, Owner);
             if (NewObject != null)
             {
@@ -157,10 +170,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
     
         private EHEffect CreateEffect(EHEffect EffectPrefab)
         {
-            if (!r_SpawnPoolEffectDictionary.ContainsKey(EffectPrefab.name))
-            {
-                r_SpawnPoolEffectDictionary.Add(EffectPrefab.name, new EHQueue<EHEffect>());
-            }
+            FindOrAddPool(EffectPools, EffectPrefab.name);
 
             EHEffect NewEffect = Instantiate(EffectPrefab);
             if (NewEffect)
@@ -184,12 +194,10 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
         private EHEffect GetNextAvailablePoolEffect(EHEffect EffectPrefab)
         {
-            if (r_SpawnPoolEffectDictionary.TryGetValue(EffectPrefab.name, out EHQueue<EHEffect> EffectQueue))
+            FreeList<EHEffect> Pool = FindPool(EffectPools, EffectPrefab.name);
+            if (Pool != null && Pool.Items.Count > 0)
             {
-                if (EffectQueue.Size > 0)
-                {
-                    return EffectQueue.Dequeue();
-                }
+                return Pool.TakeOldest();
             }
 
             return CreateEffect(EffectPrefab);
@@ -215,45 +223,44 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 return;
             }
 
-            if (r_SpawnPoolEffectDictionary.TryGetValue(EffectInstance.name, out EHQueue<EHEffect> EffectQueue))
-            {
-                EffectQueue.Enqueue(EffectInstance);
-            }
+            FindPool(EffectPools, EffectInstance.name)?.Items.Add(EffectInstance);
         }
     
-        public EHStateHolder SaveStateHolder()
+        public void WriteState(EHStateWriter Writer)
         {
-            Dictionary<string, EHQueue<EHSpawnableActor>> SpawnPoolDictionaryCopy = new Dictionary<string, EHQueue<EHSpawnableActor>>();
-            Dictionary<string, EHQueue<EHEffect>> SpawnPoolEffectCopy = new Dictionary<string, EHQueue<EHEffect>>();
-            foreach (var SpawnPoolKeyValue in r_SpawnPoolDictionary)
-            {
-                SpawnPoolDictionaryCopy.Add(SpawnPoolKeyValue.Key, SpawnPoolKeyValue.Value.Copy());
-            }
-
-            foreach (var SpawnPoolKeyValue in r_SpawnPoolEffectDictionary)
-            {
-                SpawnPoolEffectCopy.Add(SpawnPoolKeyValue.Key, SpawnPoolKeyValue.Value.Copy());
-            }
-
-            spawnPoolStateHolder.SpawnPoolDictionary = SpawnPoolDictionaryCopy;
-            spawnPoolStateHolder.SpawnPoolEffectDictionary = SpawnPoolEffectCopy;
-            return spawnPoolStateHolder;
+            WritePools(Writer, ObjectPools, "ObjectPools");
+            WritePools(Writer, EffectPools, "EffectPools");
         }
 
-        public void LoadStateHolder(EHStateHolder ReloadState)
+        public void ReadState(EHStateReader Reader)
         {
-            spawnPoolStateHolder = ReloadState as SpawnPoolStateHolder;
-            // Copy the queues so that spawning/despawning never changes the saved state we loaded from
-            r_SpawnPoolDictionary = new Dictionary<string, EHQueue<EHSpawnableActor>>();
-            foreach (var SpawnPoolKeyValue in spawnPoolStateHolder.SpawnPoolDictionary)
-            {
-                r_SpawnPoolDictionary.Add(SpawnPoolKeyValue.Key, SpawnPoolKeyValue.Value.Copy());
-            }
+            ReadPools(Reader, ObjectPools);
+            ReadPools(Reader, EffectPools);
+        }
 
-            r_SpawnPoolEffectDictionary = new Dictionary<string, EHQueue<EHEffect>>();
-            foreach (var SpawnPoolKeyValue in spawnPoolStateHolder.SpawnPoolEffectDictionary)
+        private static void WritePools<T>(EHStateWriter Writer, List<FreeList<T>> Pools, string Name) where T : class, ISerializable
+        {
+            Writer.WriteCount(Pools.Count, Name);
+            foreach (FreeList<T> Pool in Pools)
             {
-                r_SpawnPoolEffectDictionary.Add(SpawnPoolKeyValue.Key, SpawnPoolKeyValue.Value.Copy());
+                // Named after the prefab, so a failed rollback test says which pool differs
+                Writer.WriteRefList(Pool.Items, Pool.PrefabName);
+            }
+        }
+
+        private static void ReadPools<T>(EHStateReader Reader, List<FreeList<T>> Pools) where T : class, ISerializable
+        {
+            int SavedCount = Reader.ReadCount();
+            // Pools created after the save. Drop them so a replay that creates them again gets the same order
+            if (Pools.Count > SavedCount) Pools.RemoveRange(SavedCount, Pools.Count - SavedCount);
+            if (Pools.Count < SavedCount)
+            {
+                // Pools are only ever removed here, when rolling back to before they existed, so this can't happen
+                throw new System.InvalidOperationException($"EHSpawnPoolManager: {SavedCount} pools were saved but only {Pools.Count} exist");
+            }
+            foreach (FreeList<T> Pool in Pools)
+            {
+                Reader.ReadRefListInto(Pool.Items);
             }
         }
 

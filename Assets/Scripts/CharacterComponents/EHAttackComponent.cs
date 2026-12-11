@@ -22,12 +22,8 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
     }
 
     [RequireComponent(typeof(EHHitboxComponent))]
-    public class EHAttackComponent : EHActorComponent, ISerializable, IRollbackState
+    public class EHAttackComponent : EHActorComponent, ISerializable
     {
-        protected class AttackStateHolder : EHStateHolder
-        {
-            public UnityAction OnAttackEvent;
-        }
         [SerializeField] protected EHHitFX DefaultHitFX;
         // Callback whenever our character has initiated an attack
         public UnityAction r_OnAttackEvent;
@@ -43,7 +39,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         protected EHHitboxComponent CachedHitboxComponent;
         #endregion member variables
 
-        protected AttackStateHolder attackStateHolder;
     
         #region monobehaviour methods
         protected override void Awake()
@@ -53,7 +48,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             CachedHitboxComponent = AssociatedActor.HitboxComponent;
             CachedHitboxComponent.OnHitboxEntered += OnHitboxEntered;
             CharacterAnimator = GetComponent<EHStateMachine>();
-            attackStateHolder = new AttackStateHolder();
         }
         #endregion monobehaiour methods
 
@@ -126,8 +120,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             HasHitDataOverride = true;
         }
 
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             Writer.WriteEvent(r_OnAttackEvent, "OnAttackEvent");
@@ -142,19 +134,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             HasHitDataOverride = Reader.ReadBool();
             if (HasHitDataOverride) DefaultHitData.ReadState(Reader);
             else DefaultHitData = InitialHitData;
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            attackStateHolder.OnAttackEvent = r_OnAttackEvent;
-            return attackStateHolder;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            attackStateHolder = ReloadState as AttackStateHolder;
-            r_OnAttackEvent = attackStateHolder.OnAttackEvent;
         }
     }    
 }

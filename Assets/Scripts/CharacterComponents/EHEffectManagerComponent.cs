@@ -7,26 +7,12 @@ using UnityEngine.Events;
 
 namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    public class EHEffectManagerComponent : EHActorComponent, ITickable, ISerializable, IRollbackState
+    public class EHEffectManagerComponent : EHActorComponent, ITickable, ISerializable
     {
-        private class EffectManagerStateHolder : EHStateHolder
-        {
-            public UnityAction<EEffectType> OnEffectAdded;
-            public UnityAction<EEffectType> OnEffectRemoved;
-            public List<EHEffect> ActiveEffects;
-        }
-
-        private EffectManagerStateHolder effectManagerStateHolder;
     
         public UnityAction<EEffectType> r_OnEffectAdded;
         public UnityAction<EEffectType> r_OnEffectRemoved;
         private List<EHEffect> r_ActiveEffects = new List<EHEffect>();
-
-        protected override void Awake()
-        {
-            base.Awake();
-            effectManagerStateHolder = new EffectManagerStateHolder();
-        }
 
         public void ApplyEffect(EHEffect Effect)
         {
@@ -148,8 +134,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         }
         #endregion override methods
 
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             Writer.WriteRefList(r_ActiveEffects, "ActiveEffects");
@@ -163,24 +147,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             Reader.ReadRefListInto(r_ActiveEffects);
             r_OnEffectAdded = Reader.ReadEvent<UnityAction<EEffectType>>();
             r_OnEffectRemoved = Reader.ReadEvent<UnityAction<EEffectType>>();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            effectManagerStateHolder.OnEffectAdded = r_OnEffectAdded;
-            effectManagerStateHolder.OnEffectRemoved = r_OnEffectRemoved;
-            effectManagerStateHolder.ActiveEffects = new List<EHEffect>(r_ActiveEffects);
-            return effectManagerStateHolder;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            effectManagerStateHolder = ReloadState as EffectManagerStateHolder;
-            r_OnEffectAdded = effectManagerStateHolder.OnEffectAdded;
-            r_OnEffectRemoved = effectManagerStateHolder.OnEffectRemoved;
-            // Copy so that adding/removing effects never changes the saved state we loaded from
-            r_ActiveEffects = new List<EHEffect>(effectManagerStateHolder.ActiveEffects);
         }
     }
 }

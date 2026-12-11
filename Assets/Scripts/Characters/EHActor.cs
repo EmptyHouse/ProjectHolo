@@ -93,7 +93,7 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         }
 
         #region serialization overrides
-        protected override System.Type BinaryStateType => typeof(ActorStateHolder);
+        protected override System.Type SavedStateType => typeof(ActorStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -107,17 +107,6 @@ namespace EmptyHouseGames.ProjectHolo.Characters
             base.ReadStateFields(Reader);
             actorStateHolder.ActorTimeScale = Reader.ReadFloat();
             actorStateHolder.Owner = Reader.ReadRef<EHActor>();
-        }
-
-        public override EHStateHolder SaveStateHolder()
-        {
-            return actorStateHolder;
-        }
-
-        public override void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            base.LoadStateHolder(ReloadedState);
-            actorStateHolder = ReloadedState as ActorStateHolder;
         }
 
         public EHActor GetOwner() => r_Owner;

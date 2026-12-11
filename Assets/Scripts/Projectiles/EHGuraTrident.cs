@@ -287,7 +287,7 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(GuraTridentStateHolder);
+        protected override System.Type SavedStateType => typeof(GuraTridentStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -322,7 +322,6 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
         protected override void ApplyLoadedState()
         {
             base.ApplyLoadedState();
-            // Read from sceneComponentState: on the legacy path this runs before guraTridentStateHolder is reassigned
             if (!(sceneComponentState is GuraTridentStateHolder Loaded)) return;
             TridentTrail.gameObject.SetActive(Loaded.TridentTrailActive);
             HitboxContainer.SetActive(Loaded.TridentTrailActive);
@@ -331,13 +330,6 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
             SpriteComponent.color = Loaded.TridentColor;
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public override void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            base.LoadStateHolder(ReloadedState);
-            guraTridentStateHolder = ReloadedState as GuraTridentStateHolder;
-        }
         #endregion override functions
     }
 }

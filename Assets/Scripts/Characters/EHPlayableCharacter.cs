@@ -32,13 +32,6 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         {
             public FCharacterStatData[] CharacterStats;
             public bool IsAttacking;
-
-            protected override void CopyCollections()
-            {
-                base.CopyCollections();
-                // Stats are changed in place (SetCharacterStatInt), so a save must not share the live array
-                if (CharacterStats != null) CharacterStats = (FCharacterStatData[])CharacterStats.Clone();
-            }
         }
         
         private static readonly int Anim_CharacterWin = Animator.StringToHash("Win");
@@ -317,7 +310,7 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(PlayableCharacterStateHolder);
+        protected override System.Type SavedStateType => typeof(PlayableCharacterStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -350,12 +343,6 @@ namespace EmptyHouseGames.ProjectHolo.Characters
             playableCharacterStateHolder.IsAttacking = Reader.ReadBool();
         }
         #endregion rollback state
-
-        public override void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            base.LoadStateHolder(ReloadedState);
-            playableCharacterStateHolder = ReloadedState as PlayableCharacterStateHolder;
-        }
     }
 
 }

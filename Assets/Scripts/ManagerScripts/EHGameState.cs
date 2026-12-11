@@ -7,7 +7,7 @@ using UnityEngine.Events;
 /// <summary>
 /// Important information to store about the game's current state will be stored here
 /// </summary>
-public class EHGameState : MonoBehaviour, ISerializable, IRollbackState
+public class EHGameState : MonoBehaviour, ISerializable
 {
     /// <summary>
     /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
@@ -18,7 +18,7 @@ public class EHGameState : MonoBehaviour, ISerializable, IRollbackState
     public UnityAction<EMatchState, EMatchState> OnCurrentGameStateChanged; // always assigned at start of match. not needed for serialization
     public UnityAction OnResetRound;
     
-    private class EHGameStateStateHolder : EHStateHolder
+    private class EHGameStateStateHolder
     {
         // The current input frame for our game. This will start incrementing until the match starts
         public int CurrentFrame;
@@ -29,7 +29,6 @@ public class EHGameState : MonoBehaviour, ISerializable, IRollbackState
         
         // The current game state
         public EMatchState MatchState;
-        public UnityAction OnResetRound;
     }
     
     public enum EMatchState 
@@ -102,8 +101,6 @@ public class EHGameState : MonoBehaviour, ISerializable, IRollbackState
         }
     }
 
-    public bool UsesBinaryState => true;
-
     public void WriteState(EHStateWriter Writer)
     {
         Writer.Write(gameStateHolder.CurrentFrame, "CurrentFrame");
@@ -121,19 +118,6 @@ public class EHGameState : MonoBehaviour, ISerializable, IRollbackState
         gameStateHolder.CurrentMatchRound = Reader.ReadInt();
         gameStateHolder.MatchState = (EMatchState)Reader.ReadInt();
         OnResetRound = Reader.ReadEvent<UnityAction>();
-    }
-
-    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-    public EHStateHolder SaveStateHolder()
-    {
-        gameStateHolder.OnResetRound = OnResetRound;
-        return gameStateHolder;
-    }
-
-    public void LoadStateHolder(EHStateHolder ReloadedState)
-    {
-        gameStateHolder = (EHGameStateStateHolder)ReloadedState;
-        OnResetRound = gameStateHolder.OnResetRound;
     }
     #endregion override methods
 

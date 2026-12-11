@@ -439,8 +439,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1079614438, guid: 3698635276042724c9734d4f01dad24a, type: 3}
-      propertyPath: rollbackTestEnabled
+      propertyPath: rollbackCostReport
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1079614438, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: rollbackTestEnabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921836, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: m_RootOrder
@@ -548,11 +552,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[0].CharacterId
-      value: gura
+      value: kiara
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[1].CharacterId
-      value: ina
+      value: kiara
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.PlayerConfigs.Array.data[0].ColorPalette

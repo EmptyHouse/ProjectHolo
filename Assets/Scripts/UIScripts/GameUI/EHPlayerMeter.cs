@@ -1,3 +1,4 @@
+using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.PlayerState;
 using TMPro;
@@ -14,7 +15,7 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
         /// </summary>
         public int SimId { get; set; } = -1;
 
-        private class PlayerMeterStateHolder : EHStateHolder
+        private class PlayerMeterStateHolder
         {
             public float TotalMeter;
         }
@@ -67,15 +68,14 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
             MeterFrontImage.fillAmount = RemainingMeter / (EHPlayerState.MaxMeterBars * EHPlayerState.MeterIncrements);
         }
 
-        public EHStateHolder SaveStateHolder()
+        public void WriteState(EHStateWriter Writer)
         {
-            return playerMeterStateHolder;
+            Writer.Write(playerMeterStateHolder.TotalMeter, "TotalMeter");
         }
 
-        public void LoadStateHolder(EHStateHolder ReloadState)
+        public void ReadState(EHStateReader Reader)
         {
-            playerMeterStateHolder = ReloadState as PlayerMeterStateHolder;
-            SetMeterProgress(playerMeterStateHolder.TotalMeter);
+            SetMeterProgress(Reader.ReadFloat());
         }
     }
 }

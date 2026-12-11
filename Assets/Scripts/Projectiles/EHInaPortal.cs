@@ -131,7 +131,7 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(InaPortalStateHolder);
+        protected override System.Type SavedStateType => typeof(InaPortalStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -149,12 +149,5 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
             inaPortalStateHolder.OwningIna = Reader.ReadRef<EHNinomaeIna>();
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public override void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            base.LoadStateHolder(ReloadedState);
-            inaPortalStateHolder = ReloadedState as InaPortalStateHolder;
-        }
     }
 }

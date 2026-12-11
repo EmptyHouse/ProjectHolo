@@ -1,10 +1,11 @@
+using EmptyHouseGames.ProjectHolo.Network;
 using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-class SliderStateHolder : EHStateHolder
+class SliderStateHolder
 {
     public int Value;
 }
@@ -85,14 +86,13 @@ public class EHSlider : MonoBehaviour, ISerializable, IRollbackTestIgnored
         FillImage.color = Col;
     }
 
-    public EHStateHolder SaveStateHolder()
+    public void WriteState(EHStateWriter Writer)
     {
-        return sliderStateHolder;
+        Writer.Write(sliderStateHolder.Value, "Value");
     }
 
-    public void LoadStateHolder(EHStateHolder ReloadState)
+    public void ReadState(EHStateReader Reader)
     {
-        sliderStateHolder = ReloadState as SliderStateHolder;
-        SetValue(sliderStateHolder.Value);
+        SetValue(Reader.ReadInt());
     }
 }

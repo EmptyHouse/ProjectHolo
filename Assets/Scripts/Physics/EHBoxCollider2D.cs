@@ -19,7 +19,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
     /// Box collider object that is specifically to be used for our Character in game. If we want a more generic collider we will
     /// have to create a parent object and move base logic there in the future
     /// </summary>
-    public class EHBoxCollider2D : EHActorComponent, ISerializable, IRollbackState
+    public class EHBoxCollider2D : EHActorComponent, ISerializable
     {
         public enum EColliderType
         {
@@ -28,7 +28,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         }
 
         [System.Serializable]
-        protected class EHBoxColliderState : EHStateHolder
+        protected class EHBoxColliderState
         {
             [HideInInspector]
             public FRect2D BoxRect;
@@ -214,8 +214,6 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             }
         }
         
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             Writer.Write(BoxColliderStateHolder.BoxRect, "BoxRect");
@@ -234,17 +232,6 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             BoxColliderStateHolder.WallCollisionFrame = Reader.ReadInt();
             BoxColliderStateHolder.IsColliderEnabled = Reader.ReadBool();
             BoxColliderStateHolder.PreviousAnimLayer = Reader.ReadInt();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            return BoxColliderStateHolder;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            BoxColliderStateHolder = (EHBoxColliderState)ReloadState;
         }
         #endregion override methods
 

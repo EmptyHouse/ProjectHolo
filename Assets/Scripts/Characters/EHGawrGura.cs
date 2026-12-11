@@ -91,7 +91,7 @@ namespace EmptyHouseGames.ProjectHolo.Characters
             EffectManagerComponent.ApplyEffect(AttackEffect);
         }
 
-        protected override System.Type BinaryStateType => typeof(GuraStateHolder);
+        protected override System.Type SavedStateType => typeof(GuraStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -103,12 +103,6 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         {
             base.ReadStateFields(Reader);
             guraStateHolder.TridentChargeFrames = Reader.ReadInt();
-        }
-
-        public override void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            base.LoadStateHolder(ReloadedState);
-            guraStateHolder = ReloadedState as GuraStateHolder;
         }
     }
 }

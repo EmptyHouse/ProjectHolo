@@ -5,9 +5,9 @@ using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    public class EHChargeCharacterInputComponent : EHCharacterInputComponent, ISerializable
+    public class EHChargeCharacterInputComponent : EHCharacterInputComponent
     {
-        private class ChargeInputStateHolder : CharacterInputStateHolder
+        private class ChargeInputStateHolder
         {
             public int HorizontalChargeLastHoldFrame = 0;
             public int HorizontalChargeLastReleaseFrame = 0;
@@ -37,7 +37,7 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         [SerializeField] private int RequiredChargeFrames = 60;
         [SerializeField] private int ChargeInputBuffer = 8;
 
-        private ChargeInputStateHolder chargeStateHolder;
+        private readonly ChargeInputStateHolder chargeStateHolder = new ChargeInputStateHolder();
         #region replicated values
 
         private int r_HorizontalChargeLastHoldFrame
@@ -65,21 +65,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         }
         #endregion
     
-        #region monobehaviour methods
-
-        protected override void Awake()
-        {
-            base.Awake();
-            chargeStateHolder = characterInputStateHolder as ChargeInputStateHolder;
-        }
-
-        protected override CharacterInputStateHolder InitializeInputStateHolder()
-        {
-            return new ChargeInputStateHolder();
-        }
-
-        #endregion
-
         public override void OnPressedInputEvent(EHBaseController.EButtonInput DeltaButtonInput)
         {
             base.OnPressedInputEvent(DeltaButtonInput);
@@ -190,13 +175,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             chargeStateHolder.HorizontalChargeLastReleaseFrame = Reader.ReadInt();
             chargeStateHolder.VerticalChargeLastHoldFrame = Reader.ReadInt();
             chargeStateHolder.VerticalChargeLastReleaseFrame = Reader.ReadInt();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public override void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            base.LoadStateHolder(ReloadState);
-            chargeStateHolder = ReloadState as ChargeInputStateHolder;
         }
         #endregion
     }

@@ -8,8 +8,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
 {
     /// <summary>
     /// Editor debugging aid: measures how long each serializable type takes to save and load, and how much it
-    /// allocates, then logs the most expensive types. Use it to decide which components to migrate to binary state
-    /// first. Turn it on with "Rollback Cost Report" on the EHCheatComponent (needs the rollback test running, since
+    /// allocates, then logs the most expensive types.
+    /// Turn it on with "Rollback Cost Report" on the EHCheatComponent (needs the rollback test running, since
     /// local matches only save while it is on).
     /// </summary>
     public sealed class EHRollbackCostReport
@@ -22,7 +22,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
             public long LoadBytes;
             public int SavedObjects;
             public int LoadedObjects;
-            public bool IsBinary;
         }
 
         private readonly Dictionary<Type, FCost> Costs = new Dictionary<Type, FCost>();
@@ -44,7 +43,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             SaveStartTicks = Stopwatch.GetTimestamp();
         }
 
-        public void EndObject(Type ObjectType, bool IsLoad, bool IsBinary)
+        public void EndObject(Type ObjectType, bool IsLoad)
         {
             long Ticks = Stopwatch.GetTimestamp() - SaveStartTicks;
             long Bytes = AllocatedBytes() - SaveStartBytes;
@@ -61,7 +60,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 Cost.SaveBytes += Bytes;
                 ++Cost.SavedObjects;
             }
-            Cost.IsBinary = IsBinary;
             Costs[ObjectType] = Cost;
         }
 
@@ -96,11 +94,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
                               $"Total per save: {TotalSaveTicks * UsPerTick / Saves:F1} us, {TotalSaveBytes / (double)Saves:F0} B allocated. " +
                               $"Total per load: {TotalLoadTicks * UsPerTick / LoadCount:F1} us" +
                               (AllocationCountingWorks && TotalSaveBytes > 0 ? "" : " (allocation counting returned nothing: probably not supported by this runtime, so ignore the B columns)"));
-            Report.AppendLine("Type | path | objects | save us | save B | load us | load B   (per save / per load, all objects of the type)");
+            Report.AppendLine("Type | objects | save us | save B | load us | load B   (per save / per load, all objects of the type)");
             foreach (KeyValuePair<Type, FCost> Entry in Sorted)
             {
                 FCost Cost = Entry.Value;
-                Report.AppendLine($"{Entry.Key.Name} | {(Cost.IsBinary ? "bytes" : "holder")} | " +
+                Report.AppendLine($"{Entry.Key.Name} | " +
                                   $"{Cost.SavedObjects / (double)Saves:F1} | " +
                                   $"{Cost.SaveTicks * UsPerTick / Saves:F1} | {Cost.SaveBytes / (double)Saves:F0} | " +
                                   $"{Cost.LoadTicks * UsPerTick / LoadCount:F1} | {Cost.LoadBytes / (double)LoadCount:F0}");

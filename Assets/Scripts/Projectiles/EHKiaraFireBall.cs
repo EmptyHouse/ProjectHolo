@@ -136,7 +136,7 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(KiaraFireBallStateHolder);
+        protected override System.Type SavedStateType => typeof(KiaraFireBallStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -159,21 +159,8 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
         protected override void ApplyLoadedState()
         {
             base.ApplyLoadedState();
-            // Read from sceneComponentState: on the legacy path this runs before kiaraFireBallStateHolder is reassigned
             if (sceneComponentState is KiaraFireBallStateHolder Loaded) SetHitboxesActive(Loaded.IsHitboxActive);
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-public override void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            base.LoadStateHolder(ReloadedState);
-            kiaraFireBallStateHolder = ReloadedState as KiaraFireBallStateHolder;
-            if (kiaraFireBallStateHolder == null)
-            {
-                Debug.LogError("LoadStateHolder() - Invalid KiaraFireballStateHolder");
-                return;
-            }
-        }
     }
 }

@@ -3,9 +3,9 @@ using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    public class EHMovementComponentBase : EHActorComponent, ITickable, ISerializable, IRollbackState
+    public class EHMovementComponentBase : EHActorComponent, ITickable, ISerializable
     {
-        class MovementStateHolder : EHStateHolder
+        class MovementStateHolder
         {
             public bool IsInAir;
         }
@@ -39,8 +39,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 
         public MonoBehaviour BaseBehaviour => this;
 
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             Writer.Write(movementStateHolder.IsInAir, "IsInAir");
@@ -49,17 +47,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         public void ReadState(EHStateReader Reader)
         {
             movementStateHolder.IsInAir = Reader.ReadBool();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            return movementStateHolder;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            movementStateHolder = ReloadState as MovementStateHolder;
         }
     }
 }

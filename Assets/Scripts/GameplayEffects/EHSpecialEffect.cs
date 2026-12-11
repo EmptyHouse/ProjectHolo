@@ -25,7 +25,6 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             public SpriteRenderer AssociatedSpriteRenderer;
             public EHStateMachine CachedStateMachine;
             public int CachedStateId;
-            public FAfterEffectTrailingData[] AfterEffectTrailingData;
             public int CurrentSpriteIndex;
             public bool IsActive;
         }
@@ -227,7 +226,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(SpecialEffectStateHolder);
+        protected override System.Type SavedStateType => typeof(SpecialEffectStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -301,47 +300,5 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             }
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-public override EHStateHolder SaveStateHolder()
-        {
-            FAfterEffectTrailingData[] TrailingData = new FAfterEffectTrailingData[r_AfterEffectTrailingData.Length];
-            if (r_IsActive)  Array.Copy(r_AfterEffectTrailingData, TrailingData, r_AfterEffectTrailingData.Length);
-            specialEffectStateHolder.AfterEffectTrailingData = TrailingData;
-            return base.SaveStateHolder();
-        }
-
-        public override void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            base.LoadStateHolder(ReloadState);
-            specialEffectStateHolder = ReloadState as SpecialEffectStateHolder;
-            // Copy so the live game never writes into the saved state we loaded from
-            r_AfterEffectTrailingData = (FAfterEffectTrailingData[])specialEffectStateHolder.AfterEffectTrailingData?.Clone();
-        
-            for (int i = 0; i < AfterEffectSprites.Count; ++i)
-            {
-                SpriteRenderer Sprite = AfterEffectSprites[i];
-                Sprite.gameObject.SetActive(r_IsActive);
-                if (r_IsActive)
-                {
-                    FAfterEffectTrailingData TrailData = r_AfterEffectTrailingData[i];
-                    Sprite.flipX = AssociatedSpriteRenderer.flipX;
-                    Sprite.sprite = TrailData.Sprite;
-                    Sprite.transform.position = TrailData.Position;
-                    Sprite.transform.localScale = TrailData.LocalScale;
-                }
-            }
-            OutlineSprite.gameObject.SetActive(r_IsActive);
-            if (r_IsActive)
-            {
-                OutlineSprite.transform.SetParent(r_EffectManagerComponent.GetAssociatedActor().transform);
-                OutlineSprite.transform.localPosition = Vector3.zero;
-                OutlineSprite.flipX = AssociatedSpriteRenderer.flipX;
-            }
-            else
-            {
-                OutlineSprite.transform.SetParent(null);
-            }
-        }
     }
 }

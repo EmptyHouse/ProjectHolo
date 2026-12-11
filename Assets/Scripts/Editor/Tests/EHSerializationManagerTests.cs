@@ -13,22 +13,20 @@ using EmptyHouseGames.ProjectHolo.GameplayEffects;
 using EmptyHouseGames.ProjectHolo.Network;
 
 /// <summary>
-/// EditMode tests for EHGameSerializationManager saving through both paths at once (Phase 2 of
-/// Docs/RollbackStateSaving.md): IRollbackState objects as bytes, all others as cloned EHStateHolders.
+/// EditMode tests for EHGameSerializationManager: saving, loading and comparing state (Docs/RollbackStateSaving.md).
 /// </summary>
 public class EHSerializationManagerTests
 {
     /// <summary>
-    /// A migrated serializable: saved as bytes, with a reference and a list of references to other serializables
+    /// A serializable with a reference and a list of references to other serializables
     /// </summary>
-    private class BinaryThing : ISerializable, IRollbackState
+    private class Thing : ISerializable
     {
         public int SimId { get; set; } = -1;
-        public bool UsesBinaryState { get; set; } = true;
         public int Health;
         public FVector2 Velocity;
-        public BinaryThing Target;
-        public readonly List<BinaryThing> Touched = new List<BinaryThing>(4);
+        public Thing Target;
+        public readonly List<Thing> Touched = new List<Thing>(4);
         public Action OnHit;
 
         public void WriteState(EHStateWriter Writer)
@@ -44,60 +42,47 @@ public class EHSerializationManagerTests
         {
             Health = Reader.ReadInt();
             Velocity = Reader.ReadVector2();
-            Target = Reader.ReadRef<BinaryThing>();
+            Target = Reader.ReadRef<Thing>();
             Reader.ReadRefListInto(Touched);
             OnHit = Reader.ReadEvent<Action>();
         }
-
-        // Not used once IRollbackState is implemented
-        public EHStateHolder SaveStateHolder() => new EHStateHolder();
-        public void LoadStateHolder(EHStateHolder ReloadState) { }
     }
 
     /// <summary>
-    /// A serializable that has not been migrated yet: saved as a cloned EHStateHolder
+    /// A second kind of serializable, registered between the others
     /// </summary>
-    private class LegacyThing : ISerializable
+    private class OtherThing : ISerializable
     {
-        private class LegacyState : EHStateHolder
-        {
-            public int Value;
-        }
-
         public int SimId { get; set; } = -1;
-        private LegacyState State = new LegacyState();
-        public int Value { get => State.Value; set => State.Value = value; }
+        public int Value;
 
-        public EHStateHolder SaveStateHolder() => State;
-        public void LoadStateHolder(EHStateHolder ReloadState) => State = (LegacyState)ReloadState;
+        public void WriteState(EHStateWriter Writer) => Writer.Write(Value, nameof(Value));
+        public void ReadState(EHStateReader Reader) => Value = Reader.ReadInt();
     }
 
     /// <summary>
     /// Writes one value fewer than it reads, to check the error is reported by name
     /// </summary>
-    private class BrokenThing : ISerializable, IRollbackState
+    private class BrokenThing : ISerializable
     {
         public int SimId { get; set; } = -1;
-        public bool UsesBinaryState => true;
         public void WriteState(EHStateWriter Writer) => Writer.Write(1);
         public void ReadState(EHStateReader Reader) { Reader.ReadInt(); Reader.ReadInt(); }
-        public EHStateHolder SaveStateHolder() => null;
-        public void LoadStateHolder(EHStateHolder ReloadState) { }
     }
 
     private EHGameSerializationManager Manager;
-    private BinaryThing A, B;
-    private LegacyThing Legacy;
+    private Thing A, B;
+    private OtherThing Other;
 
     [SetUp]
     public void SetUp()
     {
         Manager = new EHGameSerializationManager();
-        A = new BinaryThing() { Health = 100 };
-        Legacy = new LegacyThing() { Value = 7 };
-        B = new BinaryThing() { Health = 50 };
+        A = new Thing() { Health = 100 };
+        Other = new OtherThing() { Value = 7 };
+        B = new Thing() { Health = 50 };
         Manager.AddSerializable(0, A);
-        Manager.AddSerializable(0, Legacy);
+        Manager.AddSerializable(0, Other);
         Manager.AddSerializable(0, B);
     }
 
@@ -105,7 +90,7 @@ public class EHSerializationManagerTests
     public void Register_GivesSimIdsInOrder()
     {
         Assert.AreEqual(0, A.SimId);
-        Assert.AreEqual(1, Legacy.SimId);
+        Assert.AreEqual(1, Other.SimId);
         Assert.AreEqual(2, B.SimId);
         Assert.AreSame(B, Manager.ResolveSimId(2));
         Assert.IsNull(Manager.ResolveSimId(3));
@@ -113,7 +98,7 @@ public class EHSerializationManagerTests
     }
 
     [Test]
-    public void SaveAndLoad_RestoresBothKinds()
+    public void SaveAndLoad_RestoresEveryObject()
     {
         A.Target = B;
         A.Touched.Add(B);
@@ -126,8 +111,8 @@ public class EHSerializationManagerTests
         A.Target = null;
         A.Touched.Add(A);
         B.Health = 2;
-        Legacy.Value = 99;
-        List<BinaryThing> LiveList = A.Touched;
+        Other.Value = 99;
+        List<Thing> LiveList = A.Touched;
 
         Assert.IsTrue(Manager.LoadGameStateAtFrame(10, out int SavedTick));
         Assert.AreEqual(10, SavedTick);
@@ -137,7 +122,7 @@ public class EHSerializationManagerTests
         Assert.AreSame(LiveList, A.Touched, "lists are refilled, not replaced");
         CollectionAssert.AreEqual(new[] { B }, A.Touched);
         Assert.AreEqual(50, B.Health);
-        Assert.AreEqual(7, Legacy.Value);
+        Assert.AreEqual(7, Other.Value);
     }
 
     [Test]
@@ -207,38 +192,15 @@ public class EHSerializationManagerTests
         for (int i = 0; i < 3; ++i)
         {
             A.Health = -i;
-            Legacy.Value = -i;
+            Other.Value = -i;
             Assert.IsTrue(Manager.LoadGameStateAtFrame(3, out _));
             Assert.AreEqual(100, A.Health);
-            Assert.AreEqual(7, Legacy.Value);
+            Assert.AreEqual(7, Other.Value);
         }
     }
 
     [Test]
-    public void Snapshot_MarksWhichObjectsAreBinary()
-    {
-        Manager.SaveGameState(1, 1);
-        EHStateSnapshot Snapshot = Manager.PeekSavedStateAtFrame(1);
-        Assert.AreEqual(3, Snapshot.Count);
-        Assert.IsTrue(Snapshot.IsBinary(0));
-        Assert.IsFalse(Snapshot.IsBinary(1));
-        Assert.IsTrue(Snapshot.IsBinary(2));
-        Assert.IsNull(Snapshot.Holders[0]);
-        Assert.IsNotNull(Snapshot.Holders[1]);
-    }
-
-    [Test]
-    public void UsesBinaryStateFalse_SavesThroughTheHolder()
-    {
-        A.UsesBinaryState = false;
-        Manager.SaveGameState(1, 1);
-        EHStateSnapshot Snapshot = Manager.PeekSavedStateAtFrame(1);
-        Assert.IsFalse(Snapshot.IsBinary(0));
-        Assert.IsTrue(Snapshot.IsBinary(2));
-    }
-
-    [Test]
-    public void Checksum_FollowsBinaryState()
+    public void Checksum_FollowsState()
     {
         Manager.SaveGameState(1, 1);
         Manager.TryGetSavedChecksum(1, out ulong First);
@@ -260,9 +222,9 @@ public class EHSerializationManagerTests
         A.Velocity = new FVector2(0, 9);
         EHStateSnapshot After = Manager.CaptureCurrentState();
 
-        Assert.IsTrue(Before.BinaryObjectEquals(2, After));
-        Assert.IsFalse(Before.BinaryObjectEquals(0, After));
-        Assert.AreEqual("Velocity", Before.DescribeBinaryDifference(0, After));
+        Assert.IsTrue(Before.ObjectEquals(2, After));
+        Assert.IsFalse(Before.ObjectEquals(0, After));
+        Assert.AreEqual("Velocity", Before.DescribeDifference(0, After));
         Assert.AreNotEqual(Before.ObjectChecksum(0), After.ObjectChecksum(0));
         Assert.AreEqual(Before.ObjectChecksum(2), After.ObjectChecksum(2));
     }
@@ -273,7 +235,7 @@ public class EHSerializationManagerTests
         EHStateSnapshot Before = Manager.CaptureCurrentState();
         A.Touched.Add(B);
         EHStateSnapshot After = Manager.CaptureCurrentState();
-        StringAssert.StartsWith("Touched", Before.DescribeBinaryDifference(0, After));
+        StringAssert.StartsWith("Touched", Before.DescribeDifference(0, After));
     }
 
     [Test]
@@ -285,8 +247,8 @@ public class EHSerializationManagerTests
         Manager.SaveGameState(5 + EHGameSerializationManager.MaxRollbackFrames, 5 + EHGameSerializationManager.MaxRollbackFrames);
         EHStateSnapshot SameSlot = Manager.PeekSavedStateAtFrame(5 + EHGameSerializationManager.MaxRollbackFrames);
 
-        Assert.IsFalse(Copy.BinaryObjectEquals(0, SameSlot));
-        Assert.IsTrue(Copy.BinaryObjectEquals(2, SameSlot));
+        Assert.IsFalse(Copy.ObjectEquals(0, SameSlot));
+        Assert.IsTrue(Copy.ObjectEquals(2, SameSlot));
     }
 
     [Test]
@@ -303,7 +265,7 @@ public class EHSerializationManagerTests
     public void ObjectsAddedAfterTheSave_AreUnregistered()
     {
         Manager.SaveGameState(1, 1);
-        BinaryThing Late = new BinaryThing();
+        Thing Late = new Thing();
         Manager.AddSerializable(2, Late);
         Assert.AreEqual(3, Late.SimId);
 
@@ -318,7 +280,7 @@ public class EHSerializationManagerTests
         if (!EHRollbackSettings.GuardsEnabled) Assert.Ignore("Guards are only on in the editor/development builds");
         Manager = new EHGameSerializationManager();
         BrokenThing Broken = new BrokenThing();
-        A = new BinaryThing() { Health = 100 };
+        A = new Thing() { Health = 100 };
         Manager.AddSerializable(0, Broken);
         Manager.AddSerializable(0, A);
         Manager.SaveGameState(1, 1);
@@ -332,11 +294,11 @@ public class EHSerializationManagerTests
     }
 
     [Test]
-    public void Save_DoesNotAllocateForBinaryObjectsOnceWarm()
+    public void Save_DoesNotAllocateOnceWarm()
     {
         Manager = new EHGameSerializationManager();
-        A = new BinaryThing() { Health = 100 };
-        B = new BinaryThing() { Target = A };
+        A = new Thing() { Health = 100 };
+        B = new Thing() { Target = A };
         B.Touched.Add(A);
         Manager.AddSerializable(0, A);
         Manager.AddSerializable(0, B);

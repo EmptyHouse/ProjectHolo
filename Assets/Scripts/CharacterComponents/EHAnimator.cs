@@ -17,9 +17,10 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
     /// Essentially acts as a wrapper to the unity standard controller, but allows for determinism, by saving the
     /// normalized time of the animation every frame. Also adds functionality to buffer triggers. If you set a trigger you can
     /// also pass in the number of frames to buffer
+    /// NOTE: not saved for rollback. Only the YukariArrow test prefab still uses it.
     /// </summary>
     [Obsolete("Please Use EHStateMachine instead")]
-    public class EHAnimator : EHActorComponent, ITickable, ISerializable
+    public class EHAnimator : EHActorComponent, ITickable
     {
         private static readonly int Anim_MotionTime = Animator.StringToHash("MotionTime");
         #region const values
@@ -29,15 +30,13 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         #endregion const values
     
         [System.Serializable]
-        private class EHCharacterAnimatorState : EHStateHolder
+        private class EHCharacterAnimatorState
         {
             public float MotionTime;
             public float MotionTimeStep;
             public int AnimationClipID;
             public EDrawLayer DrawLayer;
 
-            public List<FAnimatorPropertyState> AnimatorPropertyStateList;
-            public LinkedList<EHBufferedInput> BufferedButtonInputs;
         }
     
         [System.Serializable]
@@ -112,89 +111,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         MonoBehaviour ITickable.BaseBehaviour => this;
     
         // Might require a refactor later, but should be fine for now while there's not a lot going on in the game
-        public EHStateHolder SaveStateHolder()
-        {
-            AnimatorStateInfo stateInfo = CharacterAnimator.GetCurrentAnimatorStateInfo(0);
-            List<FAnimatorPropertyState> AnimPropertyStateList = new List<FAnimatorPropertyState>();
-        
-            animatorState.AnimationClipID = stateInfo.fullPathHash;
-            animatorState.MotionTime = MotionTime;
-            foreach (AnimatorControllerParameter parameter in CharacterAnimator.parameters)
-            {
-                switch (parameter.type)
-                {
-                    case AnimatorControllerParameterType.Bool:
-                        AnimPropertyStateList.Add(new FAnimatorPropertyState()
-                        {
-                            PropertyType = parameter.type,
-                            AnimPropertyHash = parameter.nameHash,
-                            BoolValue = CharacterAnimator.GetBool(parameter.nameHash),
-
-                        });
-                        break;
-                    case AnimatorControllerParameterType.Trigger:
-                        AnimPropertyStateList.Add(new FAnimatorPropertyState()
-                        {
-                            PropertyType = parameter.type,
-                            AnimPropertyHash = parameter.nameHash,
-                            BoolValue = CharacterAnimator.GetBool(parameter.nameHash),
-
-                        });
-                        break;
-                    case AnimatorControllerParameterType.Int:
-                        AnimPropertyStateList.Add(new FAnimatorPropertyState()
-                        {
-                            PropertyType = parameter.type,
-                            AnimPropertyHash = parameter.nameHash,
-                            IntValue = CharacterAnimator.GetInteger(parameter.nameHash),
-
-                        });
-                        break;
-                    case AnimatorControllerParameterType.Float:
-                        AnimPropertyStateList.Add(new FAnimatorPropertyState()
-                        {
-                            PropertyType = parameter.type,
-                            AnimPropertyHash = parameter.nameHash,
-                            FloatValue = CharacterAnimator.GetFloat(parameter.nameHash),
-
-                        });
-                        break;
-                }
-            }
-            animatorState.AnimatorPropertyStateList = AnimPropertyStateList;
-            animatorState.BufferedButtonInputs = new LinkedList<EHBufferedInput>(BufferedButtonInputs);
-            return animatorState;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            if (ReloadedState == null)
-            {
-                return;
-            }
-            animatorState = (EHCharacterAnimatorState) ReloadedState;
-            DrawLayer = animatorState.DrawLayer;// We need to directly set it so that it applies to our gameObject
-            CharacterAnimator.Play(animatorState.AnimationClipID, 0, 0);
-            CharacterAnimator.SetFloat(Anim_MotionTime, animatorState.MotionTime);
-            CharacterAnimator.Update(0);
-            foreach (FAnimatorPropertyState AnimPropertyState in animatorState.AnimatorPropertyStateList)
-            {
-                switch (AnimPropertyState.PropertyType)
-                {
-                    case AnimatorControllerParameterType.Bool:
-                    case AnimatorControllerParameterType.Trigger:
-                        CharacterAnimator.SetBool(AnimPropertyState.AnimPropertyHash, AnimPropertyState.BoolValue);
-                        break;
-                    case AnimatorControllerParameterType.Int:
-                        CharacterAnimator.SetInteger(AnimPropertyState.AnimPropertyHash, AnimPropertyState.IntValue);
-                        break;
-                    case AnimatorControllerParameterType.Float:
-                        CharacterAnimator.SetFloat(AnimPropertyState.AnimPropertyHash, AnimPropertyState.FloatValue);
-                        break;
-                }
-            }
-            BufferedButtonInputs = animatorState.BufferedButtonInputs;
-        }
         #endregion override methods
 
         #region getter/setter methods

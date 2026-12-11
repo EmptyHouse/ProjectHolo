@@ -150,7 +150,7 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
     }
 
     #region rollback state
-    protected override System.Type BinaryStateType => typeof(TakoStateHolder);
+    protected override System.Type SavedStateType => typeof(TakoStateHolder);
 
     protected override void WriteStateFields(EHStateWriter Writer)
     {
@@ -168,13 +168,6 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
         takoStateHolder.CachedOpponent = Reader.ReadRef<EHPlayableCharacter>();
     }
     #endregion rollback state
-
-    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-public override void LoadStateHolder(EHStateHolder ReloadedState)
-    {
-        base.LoadStateHolder(ReloadedState);
-        takoStateHolder = ReloadedState as TakoStateHolder;
-    }
 }
 }
 

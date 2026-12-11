@@ -121,7 +121,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         public int GetHitstunFramesRemaining() => r_DurationFrames - r_FramesPassed;
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(HitStunStateHolder);
+        protected override System.Type SavedStateType => typeof(HitStunStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -143,12 +143,5 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             hitStunStateHolder.WasBlocked = Reader.ReadBool();
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public override void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            base.LoadStateHolder(ReloadState);
-            hitStunStateHolder = ReloadState as HitStunStateHolder;
-        }
     }
 }

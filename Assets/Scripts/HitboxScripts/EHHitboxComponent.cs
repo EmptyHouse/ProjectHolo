@@ -7,15 +7,8 @@ using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
 namespace EmptyHouseGames.ProjectHolo.Hitbox
 {
-    public class EHHitboxComponent : EHActorComponent, ISerializable, IRollbackState
+    public class EHHitboxComponent : EHActorComponent, ISerializable
 {
-    private class HitboxComponentStateHolder : EHStateHolder
-    {
-        public UnityAction<EHHitbox, EHHitbox> OnHitboxEntered;
-        public List<EHHitboxComponent> AttackedHitboxComponents;
-    }
-
-    private HitboxComponentStateHolder hitboxComponentStateHolder;
     
     [SerializeField, Tooltip("Mark this true, if you do not want hitboxes to interact with friendly owners")]
     private bool IgnoreFriendlyOwner;
@@ -42,7 +35,6 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
             HitboxDictionary.Add((EHHitbox.EHitboxType)i, new List<EHHitbox>());
         }
         DamageableComponent = GetComponent<EHDamageableComponent>();
-        hitboxComponentStateHolder = new HitboxComponentStateHolder();
     }
 
     #endregion monobehaviour methods
@@ -164,8 +156,6 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
     
     #region serializable methods
 
-    public bool UsesBinaryState => true;
-
     public void WriteState(EHStateWriter Writer)
     {
         // OnHitboxEntered is not saved: EHAttackComponent subscribes once, when it is created, and never unsubscribes
@@ -175,22 +165,6 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
     public void ReadState(EHStateReader Reader)
     {
         Reader.ReadRefListInto(AttackedHitboxComponents);
-    }
-
-    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-    public EHStateHolder SaveStateHolder()
-    {
-        hitboxComponentStateHolder.AttackedHitboxComponents = new List<EHHitboxComponent>(AttackedHitboxComponents);
-        hitboxComponentStateHolder.OnHitboxEntered = OnHitboxEntered;
-        return hitboxComponentStateHolder;
-    }
-
-    public void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        hitboxComponentStateHolder = ReloadState as HitboxComponentStateHolder;
-        // Copy so the live list never changes the saved state we loaded from
-        AttackedHitboxComponents = new List<EHHitboxComponent>(hitboxComponentStateHolder.AttackedHitboxComponents);
-        OnHitboxEntered = hitboxComponentStateHolder.OnHitboxEntered;
     }
     #endregion
 }

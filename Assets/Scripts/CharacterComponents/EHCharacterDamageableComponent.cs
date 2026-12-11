@@ -14,11 +14,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     public class EHCharacterDamageableComponent : EHDamageableComponent
     {
-        protected class CharacterDamageableStateHolder : DamageableStateHolder
-        {
-            public UnityAction<FHitData> OnCharacterWasHit;
-        }
-    
         public UnityAction<FHitData> OnCharacterHitEarly; // Should be used primarily for AI controllers. Don't worry about serializing this value
         public UnityAction<FHitData> r_OnCharacterWasHit;
         public UnityAction OnTrainingHealthReset;
@@ -37,7 +32,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
     
         protected EHPlayableCharacter CachedCharacter;
         private EHCharacterInputComponent InputComponent;
-        protected CharacterDamageableStateHolder characterDamageStateHolder;
 
         protected override void Awake()
         {
@@ -51,8 +45,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
                 MaxHealth = Stats.MaxHealth;
                 r_Health = MaxHealth;
             }
-
-            characterDamageStateHolder = damageStateHolder as CharacterDamageableStateHolder;
         }
 
         public MonoBehaviour BaseBehaviour => this;
@@ -225,11 +217,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             r_Health = MaxHealth;
         }
 
-        protected override DamageableStateHolder InitializeDamageableState()
-        {
-            return new CharacterDamageableStateHolder();
-        }
-
         public override void WriteState(EHStateWriter Writer)
         {
             base.WriteState(Writer);
@@ -241,21 +228,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         {
             base.ReadState(Reader);
             r_OnCharacterWasHit = Reader.ReadEvent<UnityAction<FHitData>>();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public override EHStateHolder SaveStateHolder()
-        {
-            base.SaveStateHolder();
-            characterDamageStateHolder.OnCharacterWasHit = r_OnCharacterWasHit;
-            return characterDamageStateHolder;
-        }
-
-        public override void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            base.LoadStateHolder(ReloadedState);
-            characterDamageStateHolder = damageStateHolder as CharacterDamageableStateHolder;
-            r_OnCharacterWasHit = characterDamageStateHolder.OnCharacterWasHit;
         }
     }
 }

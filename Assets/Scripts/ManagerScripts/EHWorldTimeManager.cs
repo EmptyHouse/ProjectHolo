@@ -11,7 +11,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
     /// <summary>
     /// A Time Manager that will tick with the GameMode every frame. If there is no game mode in the scene the time manager will not be present
     /// </summary>
-    public class EHWorldTimeManager : MonoBehaviour, ITickable, ISerializable, IRollbackState
+    public class EHWorldTimeManager : MonoBehaviour, ITickable, ISerializable
     {
         /// <summary>
         /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
@@ -19,13 +19,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         /// </summary>
         public int SimId { get; set; } = -1;
 
-        public class WorldTimerState : EHStateHolder
-        {
-            public FWorldTimerNode[] TimedEventNodeList;
-            // Add in a list of world timer events
-        }
-
-        private WorldTimerState worldTimerState = new WorldTimerState();
         private EHPriorityQueue<FWorldTimerNode> TimedEventNodeList = new EHPriorityQueue<FWorldTimerNode>();
 
         #region override methods
@@ -47,8 +40,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
         public MonoBehaviour BaseBehaviour { get { return this; } }
 
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             // SetTimedEvent is unfinished and never adds a timer, so there is nothing to save yet
@@ -61,23 +52,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         public void ReadState(EHStateReader Reader)
         {
             TimedEventNodeList.Clear();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            worldTimerState.TimedEventNodeList = TimedEventNodeList.ToArray();
-            return worldTimerState;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            worldTimerState = (WorldTimerState)ReloadState;
-            TimedEventNodeList.Clear();
-            for (int i = 0; i < worldTimerState.TimedEventNodeList.Length; ++i)
-            {
-                TimedEventNodeList.Push(worldTimerState.TimedEventNodeList[i]);
-            }
         }
         #endregion override methods
 

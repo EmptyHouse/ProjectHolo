@@ -331,15 +331,24 @@ Every step ends with: compile, play a Gura/Kiara/Ina session with the editor rol
 14. Remove the fixed delegates from every holder (`EHGameState.OnResetRound`, damageable events, hitbox/attack/input events). Fixed listeners stay plain `UnityAction` fields that are never saved.
 
 ### Phase 7: spawn pool, UI, cleanup
+*Status:* done (steps 15 to 17). Everything saves as bytes and the holder path is gone.
+- **Spawn pool:** each prefab's free list is saved as a list of SimIds, oldest first. This replaces step 15's idea of rebuilding from active flags: effects have no active flag, and the saved list keeps the exact hand-out order.
+- **Camera and HUD:** saved like any other component. The HUD is still `IRollbackTestIgnored`, so the rollback test doesn't report it, but its bytes are part of `Checksum`. Exclude the HUD before comparing checksums between machines (Phase 8).
+- **Interface:** `ISerializable` now has `WriteState`/`ReadState`. Removed: `IRollbackState`, `UsesBinaryState`, `EHStateHolder`, `SaveStateHolder`/`LoadStateHolder` and `EHStateChecksum`. `BinaryStateType` is now `SavedStateType`: in the editor and development builds, a class with its own state holder that doesn't override it logs an error when it is created.
+- The `...StateHolder` classes that remain are plain groups of live fields. They are never cloned.
+- `EHAnimator` (obsolete, only on the YukariArrow test prefab) is no longer saved.
+
 15. Spawn pool: indexed pools, an array-backed queue, free lists rebuilt from `IsActive` in `OnAllStatesLoaded`, and nothing written to the snapshot.
 16. UI/camera (`EHHealthBar`, `EHPlayerMeter`, `EHSlider`, `EHFollowCamera`): preferably make them read simulation state each frame and stop saving them. Otherwise migrate them like any other component.
 17. When no legacy serializables remain, delete the legacy path: `EHStateHolder.Clone`/`CopyCollections`, `SaveStateHolder`/`LoadStateHolder` on `ISerializable`, the holder array in the slot, and the reflection checksum from the hot path (keep it as an optional editor drill-down, or delete it).
 18. Optional: a Roslyn source generator that emits `WriteState`/`ReadState` from fields marked `[RollbackState]`, removing the hand-kept field order.
 
 ### Phase 8: online use
+*Also needed:* delegates and assets are saved as references on this machine (`WriteEvent`/`WriteAsset`), so snapshots can't be sent to another machine yet (see `EHSimEvent` in Phase 6).
+
 19. Peers exchange `(Frame, Checksum)` for confirmed frames to detect desyncs. The snapshot bytes can later be sent for a resync or a spectator join.
 
-**Done when:** `Rollback.Save`/`Rollback.Load` show 0 B GC Alloc in the Profiler, no class derives from `EHStateHolder`, and long rollback-test sessions with all three characters pass on the byte checksum alone.
+**Done when:** `Rollback.Save`/`Rollback.Load` show 0 B GC Alloc in the Profiler, no `EHStateHolder` is left (done), and long rollback-test sessions with all three characters pass on the byte checksum alone.
 
 ---
 

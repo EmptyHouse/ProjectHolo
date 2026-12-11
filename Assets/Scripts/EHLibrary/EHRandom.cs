@@ -9,14 +9,8 @@ using EmptyHouseGames.ProjectHolo;
 /// Random number generator that is also able to be rolled back. By resetting the seed to a previous value, we can reset the
 /// order of randomly generated numbers
 /// </summary>
-public class EHRandom : ISerializable
+public class EHRandom
 {
-    /// <summary>
-    /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
-    /// Saved state refers to this object by this id. -1 while not registered.
-    /// </summary>
-    public int SimId { get; set; } = -1;
-
     private float CurrentSeed;
     private const float ScalerMultiply = 1.57f;
     private const float ScalerAdd = 10150;
@@ -63,16 +57,4 @@ public class EHRandom : ISerializable
     {
         return 0;
     }
-    
-    #region override methods
-    public EHStateHolder SaveStateHolder()
-    {
-        throw new NotImplementedException();
-    }
-
-    public void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        throw new NotImplementedException();
-    }
-    #endregion override methods
 }

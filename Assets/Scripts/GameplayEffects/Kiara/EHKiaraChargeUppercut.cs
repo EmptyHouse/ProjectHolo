@@ -71,7 +71,7 @@ public class EHKiaraChargeUppercut : EHEffect
     }
 
     #region rollback state
-    protected override System.Type BinaryStateType => typeof(KiaraChargeUppercutStateHolder);
+    protected override System.Type SavedStateType => typeof(KiaraChargeUppercutStateHolder);
 
     protected override void WriteStateFields(EHStateWriter Writer)
     {
@@ -87,13 +87,6 @@ public class EHKiaraChargeUppercut : EHEffect
         kiaraChargeUppercutStateHolder.CachedActorPhysics = Reader.ReadRef<EHPhysics2D>();
     }
     #endregion rollback state
-
-    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-    public override void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        base.LoadStateHolder(ReloadState);
-        kiaraChargeUppercutStateHolder = ReloadState as KiaraChargeUppercutStateHolder;
-    }
 }
 }
 

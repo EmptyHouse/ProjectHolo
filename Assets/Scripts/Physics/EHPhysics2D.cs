@@ -6,13 +6,13 @@ using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
 {
-    public class EHPhysics2D : EHActorComponent, ISerializable, IRollbackState
+    public class EHPhysics2D : EHActorComponent, ISerializable
 {
     #region const values
     public const float GravityConst = 9.8f;
     #endregion
 
-    private class EHPhysicsState : EHStateHolder
+    private class EHPhysicsState
     {
         public FVector2 Velocity;
         public bool UseGravity;
@@ -122,8 +122,6 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         UpdatePositionFromVelocity();
     }
     
-    public bool UsesBinaryState => true;
-
     public void WriteState(EHStateWriter Writer)
     {
         Writer.Write(physicsStateHolder.Velocity, "Velocity");
@@ -142,20 +140,6 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         physicsStateHolder.GravityScale = Reader.ReadFloat();
         physicsStateHolder.UseTerminalVelocity = Reader.ReadBool();
         physicsStateHolder.TerminalVelocity = Reader.ReadFloat();
-    }
-
-    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-    public EHStateHolder SaveStateHolder()
-    {
-        physicsStateHolder.UseGravity = UseGravity;
-        return physicsStateHolder;
-    }
-    
-    public void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        if (ReloadState == null) return;
-        physicsStateHolder = (EHPhysicsState)ReloadState;
-        UseGravity = physicsStateHolder.UseGravity;
     }
     #endregion override methods
 }

@@ -112,7 +112,7 @@ public class EHInaTentacleEffect : EHEffect
     }
 
     #region rollback state
-    protected override System.Type BinaryStateType => typeof(InaTentacleStateHolder);
+    protected override System.Type SavedStateType => typeof(InaTentacleStateHolder);
 
     protected override void WriteStateFields(EHStateWriter Writer)
     {
@@ -134,13 +134,6 @@ public class EHInaTentacleEffect : EHEffect
         inaTentacleStateHolder.CachedInaActor = Reader.ReadRef<EHActor>();
     }
     #endregion rollback state
-
-    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-public override void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        base.LoadStateHolder(ReloadState);
-        inaTentacleStateHolder = ReloadState as InaTentacleStateHolder;
-    }
 }
 
 }

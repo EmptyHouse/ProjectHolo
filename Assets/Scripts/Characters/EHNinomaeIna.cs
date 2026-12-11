@@ -12,8 +12,6 @@ namespace EmptyHouseGames.ProjectHolo.Characters
     {
         private class InaStateHolder : PlayableCharacterStateHolder
         {
-            public EHInaPortal[] Portals;
-            public EHTako[] Takos;
             public int CurrentTakoIndex;
             public int CurrentPortalIndex;
         }
@@ -163,7 +161,7 @@ namespace EmptyHouseGames.ProjectHolo.Characters
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(InaStateHolder);
+        protected override System.Type SavedStateType => typeof(InaStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -185,33 +183,6 @@ namespace EmptyHouseGames.ProjectHolo.Characters
             inaStateHolder.CurrentPortalIndex = Reader.ReadInt();
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public override EHStateHolder SaveStateHolder()
-        {
-            inaStateHolder.Portals = new EHInaPortal[MaxPortals];
-            inaStateHolder.Takos = new EHTako[MaxTakos];
-            for (int i = 0; i < r_Portals.Length; ++i)
-            {
-                inaStateHolder.Portals[i] = r_Portals[i];
-            }
-
-            for (int i = 0; i < r_Takos.Length; ++i)
-            {
-                inaStateHolder.Takos[i] = r_Takos[i];
-            }
-            return base.SaveStateHolder();
-        }
-
-        public override void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            base.LoadStateHolder(ReloadedState);
-            // Point at the loaded state BEFORE reading from it, and copy the arrays so adding/removing portals and
-            // takos never writes into the saved state we loaded from
-            inaStateHolder = ReloadedState as InaStateHolder;
-            r_Portals = (EHInaPortal[])inaStateHolder.Portals.Clone();
-            r_Takos = (EHTako[])inaStateHolder.Takos.Clone();
-        }
     }
 }
 

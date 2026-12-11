@@ -65,7 +65,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(TridentEffectStateHolder);
+        protected override System.Type SavedStateType => typeof(TridentEffectStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -79,12 +79,5 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             tridentEffectStateHolder.OriginalGravityValue = Reader.ReadFloat();
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-public override void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            base.LoadStateHolder(ReloadState);
-            tridentEffectStateHolder = ReloadState as TridentEffectStateHolder;
-        }
     }
 }

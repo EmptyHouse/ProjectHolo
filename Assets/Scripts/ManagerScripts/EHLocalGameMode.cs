@@ -20,7 +20,7 @@ using UnityEngine.Serialization;
 
 namespace EmptyHouseGames.ProjectHolo.Managers
 {
-    public class EHLocalGameMode : EHBaseGameMode, ISerializable, IRollbackState
+    public class EHLocalGameMode : EHBaseGameMode, ISerializable
     {
         /// <summary>
         /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
@@ -28,7 +28,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         /// </summary>
         public int SimId { get; set; } = -1;
 
-        private class GameModeStateHolder : EHStateHolder
+        private class GameModeStateHolder
         {
             public int FramesPassed;
         }
@@ -300,9 +300,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         private const int MaxMismatchesToReport = 10;
 
         /// <summary>
-        /// Lists the serializables whose state differs. Serializables saved as bytes (IRollbackState) are compared
-        /// byte for byte and report the fields named in their WriteState. The others are still compared with the
-        /// reflection checksum of their EHStateHolder.
+        /// Lists the serializables whose saved bytes differ, and the fields named in their WriteState that changed.
         /// </summary>
         private string FindStateMismatches(EHStateSnapshot Before, EHStateSnapshot After)
         {
@@ -318,34 +316,10 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             {
                 if (GameSerializationManager.IsIgnoredByRollbackTest(i)) continue;
 
-                bool BinaryBefore = Before.IsBinary(i);
-                bool BinaryAfter = After.IsBinary(i);
-                if (BinaryBefore || BinaryAfter)
-                {
-                    if (BinaryBefore && BinaryAfter && Before.BinaryObjectEquals(i, After)) continue;
-                    ++Reported;
-                    Report.Append(" - ").Append(GameSerializationManager.DescribeSerializable(i)).Append(": ")
-                        .AppendLine(Before.DescribeBinaryDifference(i, After));
-                    continue;
-                }
-
-                EHStateHolder HolderBefore = Before.Holders[i];
-                EHStateHolder HolderAfter = After.Holders[i];
-                if (EHStateChecksum.Compute(HolderBefore) == EHStateChecksum.Compute(HolderAfter)) continue;
-
+                if (Before.ObjectEquals(i, After)) continue;
                 ++Reported;
-                Report.Append(" - ").Append(GameSerializationManager.DescribeSerializable(i)).Append(": ");
-                Dictionary<string, ulong> FieldsBefore = EHStateChecksum.ComputePerField(HolderBefore);
-                Dictionary<string, ulong> FieldsAfter = EHStateChecksum.ComputePerField(HolderAfter);
-                List<string> ChangedFields = new List<string>();
-                foreach (KeyValuePair<string, ulong> Field in FieldsBefore)
-                {
-                    if (!FieldsAfter.TryGetValue(Field.Key, out ulong AfterHash) || AfterHash != Field.Value)
-                    {
-                        ChangedFields.Add(Field.Key);
-                    }
-                }
-                Report.AppendLine(ChangedFields.Count > 0 ? string.Join(", ", ChangedFields) : "(state type changed)");
+                Report.Append(" - ").Append(GameSerializationManager.DescribeSerializable(i)).Append(": ")
+                    .AppendLine(Before.DescribeDifference(i, After));
             }
             return Report.ToString();
         }
@@ -563,7 +537,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             {
                 AddSerializable(EHGameInstance.Instance.SpawnPoolManager);
             }
-            EHGameInstance.Instance.SpawnPoolManager.InitializeSpawnPool();
             PrewarmSpawnPool();
             AddSerializable(this);
             AddSerializable(GameState);
@@ -845,8 +818,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             GameSerializationManager.AddSerializable(GameState.r_SimulationTick, Serializable);
         }
 
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             Writer.Write(gameModeStateHolder.FramesPassed, "FramesPassed");
@@ -855,17 +826,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         public void ReadState(EHStateReader Reader)
         {
             gameModeStateHolder.FramesPassed = Reader.ReadInt();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            return gameModeStateHolder;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            gameModeStateHolder = ReloadState as GameModeStateHolder;
         }
     }
 

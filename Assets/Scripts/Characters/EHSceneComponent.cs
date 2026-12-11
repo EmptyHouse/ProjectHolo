@@ -14,7 +14,7 @@ using EmptyHouseGames.ProjectHolo.Network;
 ///
 /// NOTE: this likely should be moved to another section of the code base. perhaps the core folder...
 /// </summary>
-public class EHSceneComponent : MonoBehaviour, ISerializable, IRollbackState
+public class EHSceneComponent : MonoBehaviour, ISerializable
 {
     /// <summary>
     /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
@@ -22,7 +22,7 @@ public class EHSceneComponent : MonoBehaviour, ISerializable, IRollbackState
     /// </summary>
     public int SimId { get; set; } = -1;
 
-    protected class SceneComponentState : EHStateHolder
+    protected class SceneComponentState
     {
         public FVector2 Position;
         public FVector2 Scale;
@@ -76,6 +76,13 @@ public class EHSceneComponent : MonoBehaviour, ISerializable, IRollbackState
     protected virtual void Awake()
     {
         sceneComponentState = InitializeActorStateHolder();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (sceneComponentState.GetType() != SavedStateType)
+        {
+            Debug.LogError($"[Rollback] {GetType().Name} keeps its state in a {sceneComponentState.GetType().Name}, but nothing saves that " +
+                           "class's fields. Override SavedStateType, WriteStateFields and ReadStateFields.");
+        }
+#endif
 
         // Apply default values from our world transform
         sceneComponentState.Position = transform.position;
@@ -92,17 +99,10 @@ public class EHSceneComponent : MonoBehaviour, ISerializable, IRollbackState
     }
     #region rollback state
     /// <summary>
-    /// True when WriteState/ReadState cover every field of this object's state holder. Each class in the hierarchy
-    /// that has its own state holder type moves to binary by overriding BinaryStateType, WriteStateFields and
-    /// ReadStateFields together. Until it does, its holder type doesn't match and the object keeps using
-    /// SaveStateHolder/LoadStateHolder, so no state is lost while the hierarchy is migrated one class at a time.
+    /// The state holder type whose fields WriteStateFields/ReadStateFields write and read. A class with its own state
+    /// holder overrides this, WriteStateFields and ReadStateFields together.
     /// </summary>
-    public bool UsesBinaryState => sceneComponentState != null && sceneComponentState.GetType() == BinaryStateType;
-
-    /// <summary>
-    /// The state holder type whose fields WriteStateFields/ReadStateFields write and read
-    /// </summary>
-    protected virtual System.Type BinaryStateType => typeof(SceneComponentState);
+    protected virtual System.Type SavedStateType => typeof(SceneComponentState);
 
     public void WriteState(EHStateWriter Writer) => WriteStateFields(Writer);
 
@@ -137,7 +137,7 @@ public class EHSceneComponent : MonoBehaviour, ISerializable, IRollbackState
     }
 
     /// <summary>
-    /// Pushes the loaded state to Unity (transform, active). Called after ReadStateFields, and by LoadStateHolder.
+    /// Pushes the loaded state to Unity (transform, active). Called after ReadStateFields.
     /// </summary>
     protected virtual void ApplyLoadedState()
     {
@@ -149,18 +149,6 @@ public class EHSceneComponent : MonoBehaviour, ISerializable, IRollbackState
     #endregion rollback state
 
     #region event functions
-    // Legacy holder path, used by subclasses that are not migrated yet (see UsesBinaryState)
-    public virtual EHStateHolder SaveStateHolder()
-    {
-        return sceneComponentState;
-    }
-
-    public virtual void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        sceneComponentState = ReloadState as SceneComponentState;
-        ApplyLoadedState();
-    }
-    
     public EHGameInstance GetGameInstance() => EHGameInstance.Instance;
 
     public T GetGameMode<T>() where T : EHBaseGameMode

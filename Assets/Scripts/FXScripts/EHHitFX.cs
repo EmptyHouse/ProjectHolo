@@ -105,7 +105,7 @@ namespace EmptyHouseGames.ProjectHolo.SpecialFX
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(HitFXStateHolder);
+        protected override System.Type SavedStateType => typeof(HitFXStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -126,21 +126,6 @@ namespace EmptyHouseGames.ProjectHolo.SpecialFX
             if (sceneComponentState is HitFXStateHolder Loaded) FXSprite.gameObject.layer = Loaded.Layer;
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-public override EHStateHolder SaveStateHolder()
-        {
-            base.SaveStateHolder();
-            hitFXStateHolder.Layer = FXSprite.gameObject.layer;
-            return hitFXStateHolder;
-        }
-
-        public override void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            base.LoadStateHolder(ReloadedState);
-            hitFXStateHolder = ReloadedState as HitFXStateHolder;
-            FXSprite.gameObject.layer = hitFXStateHolder.Layer;
-        }
     }
 
 }

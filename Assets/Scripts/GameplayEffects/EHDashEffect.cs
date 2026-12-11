@@ -105,7 +105,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(DashEffectStateHolder);
+        protected override System.Type SavedStateType => typeof(DashEffectStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -125,13 +125,6 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             dashEffectStateHolder.CachedMovement = Reader.ReadRef<EHMovementComponent>();
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public override void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            base.LoadStateHolder(ReloadState);
-            dashEffectStateHolder = ReloadState as DashEffectStateHolder;
-        }
 
         #endregion
     }

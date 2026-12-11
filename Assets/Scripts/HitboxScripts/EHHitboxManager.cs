@@ -5,23 +5,11 @@ using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.Hitbox
 {
-    public class EHHitboxManager : EHBaseGameManager, ISerializable, IRollbackState
+    public class EHHitboxManager : EHBaseGameManager, ISerializable
     {
-        private class HitboxManagerStateHolder : EHStateHolder
-        {
-            public List<EHHitboxComponent> HitboxComponentList;
-        }
-
-        private HitboxManagerStateHolder hitboxManagerStateHolder;
         private List<EHHitboxComponent> HitboxComponentList = new List<EHHitboxComponent>();
 
         #region override methods
-        public override void Initialize() 
-        {
-            base.Initialize();
-            hitboxManagerStateHolder = new HitboxManagerStateHolder();
-        }
-
         public override void TickManager()
         {
             base.TickManager();
@@ -73,8 +61,6 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
             public EHHitbox[] Hitboxes;
         }
 
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             Writer.WriteRefList(HitboxComponentList, "HitboxComponentList");
@@ -83,20 +69,6 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
         public void ReadState(EHStateReader Reader)
         {
             Reader.ReadRefListInto(HitboxComponentList);
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            hitboxManagerStateHolder.HitboxComponentList = new List<EHHitboxComponent>(HitboxComponentList);
-            return hitboxManagerStateHolder;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            hitboxManagerStateHolder = ReloadState as HitboxManagerStateHolder;
-            // Copy so the live list never changes the saved state we loaded from
-            HitboxComponentList = new List<EHHitboxComponent>(hitboxManagerStateHolder.HitboxComponentList);
         }
     }
 }

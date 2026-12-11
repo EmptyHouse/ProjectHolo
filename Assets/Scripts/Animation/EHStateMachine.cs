@@ -51,12 +51,6 @@ namespace EmptyHouseGames.ProjectHolo.Animation
         public int BufferedFrames;
     }
 
-    public struct FPropertySerializeData
-    {
-        public int PropertyId;
-        public AnimPropertyValue Value;
-    }
-
     [Serializable]
     public struct FAnimationEvent
     {
@@ -89,7 +83,7 @@ namespace EmptyHouseGames.ProjectHolo.Animation
         }
     }
 
-public class EHStateMachineStateHolder : EHStateHolder
+public class EHStateMachineStateHolder
 {
     public int CurrentStateId;
     public int CurrentStateClipIndex;
@@ -99,15 +93,10 @@ public class EHStateMachineStateHolder : EHStateHolder
     // (UseGravity, collider size, AnimHorizontalSpeed...) so a load must evaluate exactly this again
     public int LastPlayedAnimationHash;
     public float LastPlayedAnimationTime;
-    public FPropertySerializeData[] SerializedProperties;
-    public FBufferedInput[] BufferedInputs;
-
-    public UnityAction<int, int> OnIntValueChangedDel;
-    public UnityAction<int> OnStateChangedDel;
 }
 
 
-    public class EHStateMachine : EHActorComponent, ITickable, ISerializable, IRollbackState
+    public class EHStateMachine : EHActorComponent, ITickable, ISerializable
     {
         #region replicated values
         private int r_CurrentStateId
@@ -645,8 +634,6 @@ public class EHStateMachineStateHolder : EHStateHolder
         }
         #endregion anim properties
 
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             CurrentClip.GetStateReloadData(out int StateClipIndex, out int ClipFrame, out int ClipIndex);
@@ -711,67 +698,6 @@ public class EHStateMachineStateHolder : EHStateHolder
 
             OnStateChangedDel = Reader.ReadEvent<UnityAction<int>>();
             OnIntValueChangedDel = Reader.ReadEvent<UnityAction<int, int>>();
-            EvaluateAnimatorAfterLoad();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            CurrentClip.GetStateReloadData(out stateMachineStateHolder.CurrentStateClipIndex, 
-                out stateMachineStateHolder.CurrentClipFrame, out stateMachineStateHolder.CurrentClipIndex );
-            stateMachineStateHolder.SerializedProperties = new FPropertySerializeData[PropertyValues.Count];
-            r_CurrentStateId = CurrentClip.StateId;
-            int PropertyIndex = 0;
-            foreach (var PropertyValue in PropertyValues)
-            {
-                stateMachineStateHolder.SerializedProperties[PropertyIndex++] = new FPropertySerializeData()
-                {
-                    PropertyId = PropertyValue.Key,
-                    Value = PropertyValue.Value,
-                };
-            }
-
-            stateMachineStateHolder.BufferedInputs = new FBufferedInput[BufferedInputs.Count];
-            for (int i = 0; i < BufferedInputs.Count; ++i)
-            {
-                stateMachineStateHolder.BufferedInputs[i] = new FBufferedInput()
-                {
-                    PropertyId = BufferedInputs[i].PropertyId,
-                    BufferedFrames = BufferedInputs[i].BufferedFrames,
-                };
-            }
-
-            stateMachineStateHolder.OnStateChangedDel = OnStateChangedDel;
-            stateMachineStateHolder.OnIntValueChangedDel = OnIntValueChangedDel;
-            return stateMachineStateHolder;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            stateMachineStateHolder = (EHStateMachineStateHolder) ReloadState;
-            CurrentClip.ResetStateForReload();
-            CurrentClip = GetStateById(r_CurrentStateId);
-            CurrentClip.LoadStateReloadData(r_CurrentStateClipIndex, r_CurrentClipFrame, r_CurrentClipIndex);
-            OnStateChangedDel = stateMachineStateHolder.OnStateChangedDel;
-            OnIntValueChangedDel = stateMachineStateHolder.OnIntValueChangedDel;
-            foreach (FPropertySerializeData SerializedProperty in stateMachineStateHolder.SerializedProperties)
-            {
-                PropertyValues[SerializedProperty.PropertyId] = SerializedProperty.Value;
-            }
-
-            BufferedInputs.Clear();
-            if (stateMachineStateHolder.BufferedInputs != null)
-            {
-                foreach (FBufferedInput SavedInput in stateMachineStateHolder.BufferedInputs)
-                {
-                    BufferedInputs.Add(new FBufferedInput()
-                    {
-                        PropertyId = SavedInput.PropertyId,
-                        BufferedFrames = SavedInput.BufferedFrames,
-                    });
-                }
-            }
-
             EvaluateAnimatorAfterLoad();
         }
 

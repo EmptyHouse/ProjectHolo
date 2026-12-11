@@ -78,7 +78,7 @@ public class EHCameraShakeEffect : EHEffect
     }
 
     #region rollback state
-    protected override System.Type BinaryStateType => typeof(CameraShakeStateHolder);
+    protected override System.Type SavedStateType => typeof(CameraShakeStateHolder);
 
     protected override void WriteStateFields(EHStateWriter Writer)
     {
@@ -94,13 +94,6 @@ public class EHCameraShakeEffect : EHEffect
         cameraShakeStateHolder.CameraActor = Reader.ReadRef<EHFollowCamera>();
     }
     #endregion rollback state
-
-    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-    public override void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        base.LoadStateHolder(ReloadState);
-        cameraShakeStateHolder = ReloadState as CameraShakeStateHolder;
-    }
 
     #endregion override methods
 }

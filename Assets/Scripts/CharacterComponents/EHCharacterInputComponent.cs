@@ -12,13 +12,8 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     [RequireComponent(typeof(EHPlayableCharacter))]
     [RequireComponent(typeof(EHStateMachine))]
-    public class EHCharacterInputComponent : EHCharacterComponent, ISerializable, IRollbackState
+    public class EHCharacterInputComponent : EHCharacterComponent, ISerializable
     {
-        protected class CharacterInputStateHolder : EHStateHolder
-        {
-            public UnityAction<EHBaseController.EButtonInput, bool> OnButtonInputPressed;
-        }
-    
         private const EHBaseController.EButtonInput ValidateDirectionalInput = EHBaseController.EButtonInput.Up | EHBaseController.EButtonInput.Down | EHBaseController.EButtonInput.Left | EHBaseController.EButtonInput.Right;
         public const int BufferedInputFrames = 12;
         private const int GrabBufferInputFrames = 3;
@@ -112,19 +107,12 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         protected EHStateMachine CachedAnimator;
         protected InputTree DirectionalInputTree;
 
-        protected CharacterInputStateHolder characterInputStateHolder;
 
         #region monobehaviour methods
         protected override void Awake()
         {
             base.Awake();
             GenerateDirectionalInputTree();
-            characterInputStateHolder = InitializeInputStateHolder();
-        }
-
-        protected virtual CharacterInputStateHolder InitializeInputStateHolder()
-        {
-            return new CharacterInputStateHolder();
         }
 
         public void Start()
@@ -375,8 +363,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             return CachedController.GetButtonInputAtFrame(GameState.r_CurrentFrame);
         }
     
-        public bool UsesBinaryState => true;
-
         public virtual void WriteState(EHStateWriter Writer)
         {
             // Gura's trident subscribes to this during a match
@@ -386,19 +372,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         public virtual void ReadState(EHStateReader Reader)
         {
             OnButtonInputPressed = Reader.ReadEvent<UnityAction<EHBaseController.EButtonInput, bool>>();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            characterInputStateHolder.OnButtonInputPressed = OnButtonInputPressed;
-            return characterInputStateHolder;
-        }
-
-        public virtual void LoadStateHolder(EHStateHolder ReloadState)
-        { 
-            characterInputStateHolder = ReloadState as CharacterInputStateHolder;
-            OnButtonInputPressed = characterInputStateHolder.OnButtonInputPressed;
         }
     
         // NOTE: Refactor Input

@@ -9,10 +9,10 @@ using EmptyHouseGames.ProjectHolo.SpecialFX;
 namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     [RequireComponent(typeof(EHPlayableCharacter))]
-    public class EHMovementComponent : EHCharacterComponent, ITickable, ISerializable, IPostLoadSerializable, IRollbackState
+    public class EHMovementComponent : EHCharacterComponent, ITickable, ISerializable, IPostLoadSerializable
     {
         #region classes
-        private class EHMovementStateHolder : EHStateHolder
+        private class EHMovementStateHolder
         {
             // Whether or not our character facing left
             public bool IsFacingLeft;
@@ -182,8 +182,6 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         }
 
         MonoBehaviour ITickable.BaseBehaviour => this;
-        public bool UsesBinaryState => true;
-
         public void WriteState(EHStateWriter Writer)
         {
             Writer.Write(MovementStateHolder.IsFacingLeft, "IsFacingLeft");
@@ -219,24 +217,7 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             AnimIgnoreMovementUpdate = MovementStateHolder.IgnoreMovementUpdate;
         }
 
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public EHStateHolder SaveStateHolder()
-        {
-            MovementStateHolder.AnimHorizontalSpeed = AnimHorizontalSpeed;
-            MovementStateHolder.AnimVerticalSpeed = AnimVerticalSpeed;
-            MovementStateHolder.AnimMovementState = AnimMovementState;
-            MovementStateHolder.IgnoreMovementUpdate = AnimIgnoreMovementUpdate;
-            return MovementStateHolder;
-        }
-
-        public void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            MovementStateHolder = ReloadedState as EHMovementStateHolder;
-            // Set by gameplay code (knockback), not by the Animator, so restore it right away
-            AnimIgnoreMovementUpdate = MovementStateHolder.IgnoreMovementUpdate;
-        }
-
-        // The state machine's LoadStateHolder re-evaluates the Animator, which writes these fields with values for the
+        // The state machine's ReadState re-evaluates the Animator, which writes these fields with values for the
         // wrong moment. Put back the values we had when this state was saved once everything has loaded.
         public void OnAllStatesLoaded()
         {

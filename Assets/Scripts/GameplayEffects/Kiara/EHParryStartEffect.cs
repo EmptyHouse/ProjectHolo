@@ -46,7 +46,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
         }
 
         #region rollback state
-        protected override System.Type BinaryStateType => typeof(ParryStartStateHolder);
+        protected override System.Type SavedStateType => typeof(ParryStartStateHolder);
 
         protected override void WriteStateFields(EHStateWriter Writer)
         {
@@ -66,13 +66,6 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             parryStartStateHolder.CachedGravityScale = Reader.ReadFloat();
         }
         #endregion rollback state
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public override void LoadStateHolder(EHStateHolder ReloadState)
-        {
-            base.LoadStateHolder(ReloadState);
-            parryStartStateHolder = ReloadState as ParryStartStateHolder;
-        }
 
         protected override EffectStateHolder CreateNewEffectSaveState()
         {

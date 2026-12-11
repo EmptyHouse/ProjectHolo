@@ -10,22 +10,19 @@ using UnityEngine.Events;
 namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     [RequireComponent(typeof(EHHitboxComponent))]
-    public class EHDamageableComponent : EHActorComponent, ISerializable, IRollbackState
+    public class EHDamageableComponent : EHActorComponent, ISerializable
     {
         private static readonly int Anim_IsDead = Animator.StringToHash("IsDead");
     
-        [System.Serializable]
-        protected class DamageableStateHolder : EHStateHolder
+        private class DamageableStateHolder
         {
             public int CurrentHealth;
-            public UnityAction<EHAttackComponent> OnDeadEvent;
-            public UnityAction<FHitData> OnHealthUpdatedEvent;
         }
 
         public UnityAction<EHAttackComponent> r_OnDeadEvent;
         public UnityAction<FHitData> r_OnHealthUpdatedEvent;
 
-        protected DamageableStateHolder damageStateHolder;
+        private readonly DamageableStateHolder damageStateHolder = new DamageableStateHolder();
         [SerializeField] protected int MaxHealth = 100;
         public int GetMaxHealth() => MaxHealth;
     
@@ -43,7 +40,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         protected override void Awake()
         {
             base.Awake();
-            damageStateHolder = InitializeDamageableState();
             r_Health = MaxHealth;
             CharacterAnimator = GetComponent<EHStateMachine>();
             CachedPhysics = GetComponent<EHPhysics2D>();
@@ -51,8 +47,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         #endregion monobehaviour methods
 
         #region override methods
-        public bool UsesBinaryState => true;
-
         public virtual void WriteState(EHStateWriter Writer)
         {
             Writer.Write(damageStateHolder.CurrentHealth, "CurrentHealth");
@@ -65,21 +59,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
             damageStateHolder.CurrentHealth = Reader.ReadInt();
             r_OnDeadEvent = Reader.ReadEvent<UnityAction<EHAttackComponent>>();
             r_OnHealthUpdatedEvent = Reader.ReadEvent<UnityAction<FHitData>>();
-        }
-
-        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
-        public virtual EHStateHolder SaveStateHolder()
-        {
-            damageStateHolder.OnDeadEvent = r_OnDeadEvent;
-            damageStateHolder.OnHealthUpdatedEvent = r_OnHealthUpdatedEvent;
-            return damageStateHolder;
-        }
-
-        public virtual void LoadStateHolder(EHStateHolder ReloadedState)
-        {
-            damageStateHolder = (DamageableStateHolder)ReloadedState;
-            r_OnDeadEvent = damageStateHolder.OnDeadEvent;
-            r_OnHealthUpdatedEvent = damageStateHolder.OnHealthUpdatedEvent;
         }
         #endregion override methods
 
@@ -101,11 +80,6 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         {
             r_Health = Health;
             CharacterAnimator?.SetBool(Anim_IsDead, this.r_Health <= 0);
-        }
-
-        protected virtual DamageableStateHolder InitializeDamageableState()
-        {
-            return new DamageableStateHolder();
         }
 
         public void ResetDamageComponent()
