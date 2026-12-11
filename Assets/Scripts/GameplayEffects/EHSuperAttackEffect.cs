@@ -8,6 +8,7 @@ using EmptyHouseGames.ProjectHolo.SpecialFX;
 using EmptyHouseGames.ProjectHolo.UI;
 using EmptyHouseGames.ProjectHolo.UI.HUD;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
@@ -213,7 +214,38 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             return new SuperAttackStateHolder();
         }
 
-        public override EHStateHolder SaveStateHolder()
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(SuperAttackStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.Write(superAttackStateHolder.CachedZoomSize, "CachedZoomSize");
+            Writer.Write(superAttackStateHolder.CachedCameraPosition, "CachedCameraPosition");
+            Writer.Write((int)superAttackStateHolder.CurrentState, "CurrentState");
+            Writer.Write(superAttackStateHolder.TimeThatPassed, "TimeThatPassed");
+            Writer.WriteRefList(r_ActorsToFreeze, "ActorsToFreeze");
+            Writer.WriteRef(superAttackStateHolder.CachedActorTarget, "CachedActorTarget");
+            Writer.WriteRef(superAttackStateHolder.CachedCamera, "CachedCamera");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            superAttackStateHolder.CachedZoomSize = Reader.ReadFloat();
+            superAttackStateHolder.CachedCameraPosition = Reader.ReadVector2();
+            superAttackStateHolder.CurrentState = (ESuperAttackStates)Reader.ReadInt();
+            superAttackStateHolder.TimeThatPassed = Reader.ReadInt();
+            // The list belongs to this effect (OnBeginEffect gets a new one from the game mode), so it is refilled in place
+            if (r_ActorsToFreeze == null) r_ActorsToFreeze = new List<EHActor>();
+            Reader.ReadRefListInto(r_ActorsToFreeze);
+            superAttackStateHolder.CachedActorTarget = Reader.ReadRef<EHPlayableCharacter>();
+            superAttackStateHolder.CachedCamera = Reader.ReadRef<EHFollowCamera>();
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
+public override EHStateHolder SaveStateHolder()
         {
             // r_ActorsToFreeze is null until the effect has been started once (e.g. while it sits in the spawn pool)
             superAttackStateHolder.ActorsToFreeze = r_ActorsToFreeze != null ? new List<EHActor>(r_ActorsToFreeze) : null;

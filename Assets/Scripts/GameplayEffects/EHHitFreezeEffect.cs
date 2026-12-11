@@ -1,6 +1,7 @@
 using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Serialization;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
@@ -71,6 +72,23 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             AssociatedActor.SpriteComponent.transform.localPosition = Vector2.zero;
         }
 
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(HitFreezeStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.Write(hitFreezeStateHolder.ShakeCharacter, "ShakeCharacter");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            hitFreezeStateHolder.ShakeCharacter = Reader.ReadBool();
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public override void LoadStateHolder(EHStateHolder ReloadState)
         {
             base.LoadStateHolder(ReloadState);

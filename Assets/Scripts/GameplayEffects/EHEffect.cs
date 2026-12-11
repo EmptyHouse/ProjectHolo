@@ -3,6 +3,7 @@ using UnityEngine;
 
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Network;
 
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
@@ -50,7 +51,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
     }
 
     [Serializable]
-    public class EHEffect : ScriptableObject, ISerializable
+    public class EHEffect : ScriptableObject, ISerializable, IRollbackState
     {
         /// <summary>
         /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
@@ -133,7 +134,60 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             r_DurationFrames = DurationFrames;
         }
     
+        #region rollback state
+        /// <summary>
+        /// True when this effect's state holder is exactly BinaryStateType, so every class in its hierarchy has
+        /// WriteStateFields/ReadStateFields. Effects with their own holder type stay on the holder path until migrated.
+        /// </summary>
+        public bool UsesBinaryState => EffectSaveState != null && EffectSaveState.GetType() == BinaryStateType;
+
+        /// <summary>
+        /// The state holder type whose fields WriteStateFields/ReadStateFields write and read
+        /// </summary>
+        protected virtual Type BinaryStateType => typeof(EffectStateHolder);
+
+        public void WriteState(EHStateWriter Writer) => WriteStateFields(Writer);
+
+        public void ReadState(EHStateReader Reader)
+        {
+            ReadStateFields(Reader);
+            ApplyLoadedState();
+        }
+
+        /// <summary>
+        /// Write this class's saved fields. Overrides call base first, then write their own fields.
+        /// </summary>
+        protected virtual void WriteStateFields(EHStateWriter Writer)
+        {
+            Writer.Write(EffectSaveState.ReadyToRemove, "ReadyToRemove");
+            Writer.Write(EffectSaveState.FramesPassed, "FramesPassed");
+            // A pooled effect can be applied to either character, so the manager it belongs to is state
+            Writer.WriteRef(EffectSaveState.EffectManagerComponent, "EffectManagerComponent");
+            Writer.Write(EffectSaveState.DurationFrames, "DurationFrames");
+            Writer.Write(EffectSaveState.StackCount, "StackCount");
+        }
+
+        /// <summary>
+        /// Read the fields written by WriteStateFields, in the same order. Overrides call base first.
+        /// </summary>
+        protected virtual void ReadStateFields(EHStateReader Reader)
+        {
+            EffectSaveState.ReadyToRemove = Reader.ReadBool();
+            EffectSaveState.FramesPassed = Reader.ReadInt();
+            EffectSaveState.EffectManagerComponent = Reader.ReadRef<EHEffectManagerComponent>();
+            EffectSaveState.DurationFrames = Reader.ReadInt();
+            EffectSaveState.StackCount = Reader.ReadInt();
+        }
+
+        /// <summary>
+        /// Pushes the loaded state to Unity (sprites, transforms). Runs once every class in the hierarchy has read its
+        /// fields. Only used by the binary path.
+        /// </summary>
+        protected virtual void ApplyLoadedState() { }
+        #endregion rollback state
+
         #region override functions
+        // Legacy holder path, used by subclasses that are not migrated yet (see UsesBinaryState)
         public virtual EHStateHolder SaveStateHolder()
         {
             return EffectSaveState;

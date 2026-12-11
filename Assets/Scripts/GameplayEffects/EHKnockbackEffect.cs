@@ -3,6 +3,7 @@ using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.Controllers;
 using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
@@ -120,6 +121,27 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             r_ReadyToRemove = true;
         }
 
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(KnockbackEffectStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.WriteRef(knockbackStateHolder.KnockbackInstigator, "KnockbackInstigator");
+            Writer.Write(knockbackStateHolder.KnockbackVelocity, "KnockbackVelocity");
+            Writer.WriteRef(knockbackStateHolder.TargetCharacter, "TargetCharacter");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            knockbackStateHolder.KnockbackInstigator = Reader.ReadRef<EHActor>();
+            knockbackStateHolder.KnockbackVelocity = Reader.ReadVector2();
+            knockbackStateHolder.TargetCharacter = Reader.ReadRef<EHPlayableCharacter>();
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
         public override void LoadStateHolder(EHStateHolder ReloadState)
         {
             base.LoadStateHolder(ReloadState);

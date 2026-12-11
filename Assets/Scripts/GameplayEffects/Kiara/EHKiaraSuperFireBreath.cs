@@ -3,6 +3,7 @@ using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.Managers;
 using EmptyHouseGames.ProjectHolo.Projectiles;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
@@ -110,7 +111,32 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             }
         }
 
-        public override void LoadStateHolder(EHStateHolder ReloadState)
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(KiaraSuperFireBreathStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.Write(kiaraSuperStateHolder.TotalFramesSinceLastSpawn, "TotalFramesSinceLastSpawn");
+            Writer.Write(kiaraSuperStateHolder.CurrentPillarCount, "CurrentPillarCount");
+            Writer.Write(kiaraSuperStateHolder.PositionOfLastSpawn, "PositionOfLastSpawn");
+            Writer.Write(kiaraSuperStateHolder.DirectionOfAttack, "DirectionOfAttack");
+            Writer.WriteRef(kiaraSuperStateHolder.CachedKiara, "CachedKiara");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            kiaraSuperStateHolder.TotalFramesSinceLastSpawn = Reader.ReadInt();
+            kiaraSuperStateHolder.CurrentPillarCount = Reader.ReadInt();
+            kiaraSuperStateHolder.PositionOfLastSpawn = Reader.ReadFloat();
+            kiaraSuperStateHolder.DirectionOfAttack = Reader.ReadFloat();
+            kiaraSuperStateHolder.CachedKiara = Reader.ReadRef<EHKiara>();
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
+public override void LoadStateHolder(EHStateHolder ReloadState)
         {
             base.LoadStateHolder(ReloadState);
             kiaraSuperStateHolder = ReloadState as KiaraSuperFireBreathStateHolder;

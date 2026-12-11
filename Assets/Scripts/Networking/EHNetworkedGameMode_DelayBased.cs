@@ -116,6 +116,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
             // Intentionally left empty so we can update controller inputs manually for networking games
         }
 
+        public override void PauseGame(int PlayerNum)
+        {
+            // Don't allow pausing during networked games. It would stop only the local player and desync the match
+        }
+
         protected override void InitializeInputDelay()
         {
             EHBaseController.InputButtonDelay = EHBaseController.OnlineInputButtonDelay;

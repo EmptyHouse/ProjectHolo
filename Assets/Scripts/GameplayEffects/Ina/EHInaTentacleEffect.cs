@@ -3,6 +3,7 @@ using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.Projectiles;
 
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
@@ -110,7 +111,32 @@ public class EHInaTentacleEffect : EHEffect
         r_CurrentTimeRemaining = DelayBetweenTentacles;
     }
 
-    public override void LoadStateHolder(EHStateHolder ReloadState)
+    #region rollback state
+    protected override System.Type BinaryStateType => typeof(InaTentacleStateHolder);
+
+    protected override void WriteStateFields(EHStateWriter Writer)
+    {
+        base.WriteStateFields(Writer);
+        Writer.Write(inaTentacleStateHolder.CurrentTentacleCount, "CurrentTentacleCount");
+        Writer.Write(inaTentacleStateHolder.CurrentTimeRemaining, "CurrentTimeRemaining");
+        Writer.Write(inaTentacleStateHolder.CachedDirection, "CachedDirection");
+        Writer.Write(inaTentacleStateHolder.CurrentOffset, "CurrentOffset");
+        Writer.WriteRef(inaTentacleStateHolder.CachedInaActor, "CachedInaActor");
+    }
+
+    protected override void ReadStateFields(EHStateReader Reader)
+    {
+        base.ReadStateFields(Reader);
+        inaTentacleStateHolder.CurrentTentacleCount = Reader.ReadInt();
+        inaTentacleStateHolder.CurrentTimeRemaining = Reader.ReadInt();
+        inaTentacleStateHolder.CachedDirection = Reader.ReadFloat();
+        inaTentacleStateHolder.CurrentOffset = Reader.ReadFloat();
+        inaTentacleStateHolder.CachedInaActor = Reader.ReadRef<EHActor>();
+    }
+    #endregion rollback state
+
+    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
+public override void LoadStateHolder(EHStateHolder ReloadState)
     {
         base.LoadStateHolder(ReloadState);
         inaTentacleStateHolder = ReloadState as InaTentacleStateHolder;

@@ -2,6 +2,7 @@ using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Physics;
 
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Serialization;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
@@ -63,7 +64,24 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             }
         }
 
-        public override void LoadStateHolder(EHStateHolder ReloadState)
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(TridentEffectStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.Write(tridentEffectStateHolder.OriginalGravityValue, "OriginalGravityValue");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            tridentEffectStateHolder.OriginalGravityValue = Reader.ReadFloat();
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
+public override void LoadStateHolder(EHStateHolder ReloadState)
         {
             base.LoadStateHolder(ReloadState);
             tridentEffectStateHolder = ReloadState as TridentEffectStateHolder;

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using EmptyHouseGames.ProjectHolo.Animation;
 using EmptyHouseGames.ProjectHolo.Characters;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.SpecialFX
 {
@@ -103,7 +104,31 @@ namespace EmptyHouseGames.ProjectHolo.SpecialFX
             public int ClipHash;
         }
 
-        public override EHStateHolder SaveStateHolder()
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(HitFXStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            // The layer lives on the sprite's GameObject, so it is saved from there
+            Writer.Write(FXSprite.gameObject.layer, "Layer");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            hitFXStateHolder.Layer = Reader.ReadInt();
+        }
+
+        protected override void ApplyLoadedState()
+        {
+            base.ApplyLoadedState();
+            if (sceneComponentState is HitFXStateHolder Loaded) FXSprite.gameObject.layer = Loaded.Layer;
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
+public override EHStateHolder SaveStateHolder()
         {
             base.SaveStateHolder();
             hitFXStateHolder.Layer = FXSprite.gameObject.layer;

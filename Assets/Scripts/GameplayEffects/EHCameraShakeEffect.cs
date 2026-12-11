@@ -2,6 +2,7 @@ using EmptyHouseGames.ProjectHolo.Camera;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
 {
@@ -76,6 +77,25 @@ public class EHCameraShakeEffect : EHEffect
         r_CameraActor.SetLocalCameraOffset(FVector2.Zero);
     }
 
+    #region rollback state
+    protected override System.Type BinaryStateType => typeof(CameraShakeStateHolder);
+
+    protected override void WriteStateFields(EHStateWriter Writer)
+    {
+        base.WriteStateFields(Writer);
+        Writer.Write(cameraShakeStateHolder.RealShakeIntensity, "RealShakeIntensity");
+        Writer.WriteRef(cameraShakeStateHolder.CameraActor, "CameraActor");
+    }
+
+    protected override void ReadStateFields(EHStateReader Reader)
+    {
+        base.ReadStateFields(Reader);
+        cameraShakeStateHolder.RealShakeIntensity = Reader.ReadFloat();
+        cameraShakeStateHolder.CameraActor = Reader.ReadRef<EHFollowCamera>();
+    }
+    #endregion rollback state
+
+    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
     public override void LoadStateHolder(EHStateHolder ReloadState)
     {
         base.LoadStateHolder(ReloadState);

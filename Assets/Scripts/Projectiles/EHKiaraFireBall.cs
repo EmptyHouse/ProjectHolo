@@ -2,6 +2,7 @@ using EmptyHouseGames.ProjectHolo.DataTables;
 using EmptyHouseGames.ProjectHolo.Hitbox;
 using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.Projectiles
 {
@@ -134,7 +135,37 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
             r_IsHitboxActive = Active;
         }
 
-        public override void LoadStateHolder(EHStateHolder ReloadedState)
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(KiaraFireBallStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            Writer.Write(kiaraFireBallStateHolder.CurrentHits, "CurrentHits");
+            Writer.Write(kiaraFireBallStateHolder.FramesRemaining, "FramesRemaining");
+            Writer.Write(kiaraFireBallStateHolder.CachedVelocity, "CachedVelocity");
+            Writer.Write(kiaraFireBallStateHolder.IsHitboxActive, "IsHitboxActive");
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            kiaraFireBallStateHolder.CurrentHits = Reader.ReadInt();
+            kiaraFireBallStateHolder.FramesRemaining = Reader.ReadInt();
+            kiaraFireBallStateHolder.CachedVelocity = Reader.ReadVector2();
+            kiaraFireBallStateHolder.IsHitboxActive = Reader.ReadBool();
+        }
+
+        protected override void ApplyLoadedState()
+        {
+            base.ApplyLoadedState();
+            // Read from sceneComponentState: on the legacy path this runs before kiaraFireBallStateHolder is reassigned
+            if (sceneComponentState is KiaraFireBallStateHolder Loaded) SetHitboxesActive(Loaded.IsHitboxActive);
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
+public override void LoadStateHolder(EHStateHolder ReloadedState)
         {
             base.LoadStateHolder(ReloadedState);
             kiaraFireBallStateHolder = ReloadedState as KiaraFireBallStateHolder;
@@ -143,7 +174,6 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
                 Debug.LogError("LoadStateHolder() - Invalid KiaraFireballStateHolder");
                 return;
             }
-            SetHitboxesActive(kiaraFireBallStateHolder.IsHitboxActive);
         }
     }
 }

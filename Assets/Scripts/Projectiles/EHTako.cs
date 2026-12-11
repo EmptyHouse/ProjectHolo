@@ -6,6 +6,7 @@ using EmptyHouseGames.ProjectHolo.DataTables;
 using EmptyHouseGames.ProjectHolo.Managers;
 
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.Projectiles
 {
@@ -148,7 +149,28 @@ namespace EmptyHouseGames.ProjectHolo.Projectiles
         CachedAttackComponent.SetDefaultHitData(AttackHitData);
     }
 
-    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    #region rollback state
+    protected override System.Type BinaryStateType => typeof(TakoStateHolder);
+
+    protected override void WriteStateFields(EHStateWriter Writer)
+    {
+        base.WriteStateFields(Writer);
+        Writer.Write(takoStateHolder.ReadyToAttack, "ReadyToAttack");
+        Writer.WriteRef(takoStateHolder.OwningIna, "OwningIna");
+        Writer.WriteRef(takoStateHolder.CachedOpponent, "CachedOpponent");
+    }
+
+    protected override void ReadStateFields(EHStateReader Reader)
+    {
+        base.ReadStateFields(Reader);
+        takoStateHolder.ReadyToAttack = Reader.ReadBool();
+        takoStateHolder.OwningIna = Reader.ReadRef<EHNinomaeIna>();
+        takoStateHolder.CachedOpponent = Reader.ReadRef<EHPlayableCharacter>();
+    }
+    #endregion rollback state
+
+    // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
+public override void LoadStateHolder(EHStateHolder ReloadedState)
     {
         base.LoadStateHolder(ReloadedState);
         takoStateHolder = ReloadedState as TakoStateHolder;

@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
 using EmptyHouseGames.ProjectHolo.Animation;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.Managers;
 
 namespace EmptyHouseGames.ProjectHolo.GameplayEffects
@@ -224,7 +226,84 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             return new SpecialEffectStateHolder();
         }
 
-        public override EHStateHolder SaveStateHolder()
+        #region rollback state
+        protected override System.Type BinaryStateType => typeof(SpecialEffectStateHolder);
+
+        protected override void WriteStateFields(EHStateWriter Writer)
+        {
+            base.WriteStateFields(Writer);
+            // AssociatedSpriteRenderer and CachedStateMachine are caches of the owning actor, rebuilt in ApplyLoadedState
+            Writer.Write(specialEffectStateHolder.CachedStateId, "CachedStateId");
+            Writer.Write(specialEffectStateHolder.CurrentSpriteIndex, "CurrentSpriteIndex");
+            Writer.Write(specialEffectStateHolder.IsActive, "IsActive");
+            // The trail is visual only. Its positions are saved so the trail comes back where it was; the sprites are
+            // assets and are taken from the actor when the state is applied
+            int TrailCount = r_AfterEffectTrailingData?.Length ?? 0;
+            Writer.WriteCount(TrailCount, "AfterEffectTrailingData");
+            for (int i = 0; i < TrailCount; ++i)
+            {
+                Writer.Write(r_AfterEffectTrailingData[i].LocalScale, "AfterEffectTrailingData");
+                Writer.Write(r_AfterEffectTrailingData[i].Position, "AfterEffectTrailingData");
+            }
+        }
+
+        protected override void ReadStateFields(EHStateReader Reader)
+        {
+            base.ReadStateFields(Reader);
+            specialEffectStateHolder.CachedStateId = Reader.ReadInt();
+            specialEffectStateHolder.CurrentSpriteIndex = Reader.ReadInt();
+            specialEffectStateHolder.IsActive = Reader.ReadBool();
+            int TrailCount = Reader.ReadCount();
+            int LiveCount = r_AfterEffectTrailingData?.Length ?? 0;
+            for (int i = 0; i < TrailCount; ++i)
+            {
+                FVector2 LocalScale = Reader.ReadVector2();
+                FVector2 Position = Reader.ReadVector2();
+                if (i >= LiveCount) continue;
+                r_AfterEffectTrailingData[i].LocalScale = LocalScale;
+                r_AfterEffectTrailingData[i].Position = Position;
+            }
+        }
+
+        protected override void ApplyLoadedState()
+        {
+            base.ApplyLoadedState();
+            EHActor Actor = r_EffectManagerComponent != null ? r_EffectManagerComponent.GetAssociatedActor() : null;
+            if (Actor)
+            {
+                AssociatedSpriteRenderer = Actor.SpriteComponent;
+                CachedAnimator = Actor.ActorStateMachine;
+            }
+            if (ShowFadedAfterEffect)
+            {
+                for (int i = 0; i < AfterEffectSprites.Count; ++i)
+                {
+                    SpriteRenderer Sprite = AfterEffectSprites[i];
+                    Sprite.gameObject.SetActive(r_IsActive);
+                    if (!r_IsActive || !AssociatedSpriteRenderer) continue;
+                    r_AfterEffectTrailingData[i].Sprite = AssociatedSpriteRenderer.sprite;
+                    Sprite.flipX = AssociatedSpriteRenderer.flipX;
+                    Sprite.sprite = r_AfterEffectTrailingData[i].Sprite;
+                    Sprite.transform.position = r_AfterEffectTrailingData[i].Position;
+                    Sprite.transform.localScale = r_AfterEffectTrailingData[i].LocalScale;
+                }
+            }
+            OutlineSprite.gameObject.SetActive(r_IsActive);
+            if (r_IsActive && Actor)
+            {
+                OutlineSprite.transform.SetParent(Actor.transform);
+                OutlineSprite.transform.localPosition = Vector3.zero;
+                OutlineSprite.flipX = AssociatedSpriteRenderer.flipX;
+            }
+            else
+            {
+                OutlineSprite.transform.SetParent(null);
+            }
+        }
+        #endregion rollback state
+
+        // Legacy holder path. Not used while UsesBinaryState is true; removed when the migration is finished
+public override EHStateHolder SaveStateHolder()
         {
             FAfterEffectTrailingData[] TrailingData = new FAfterEffectTrailingData[r_AfterEffectTrailingData.Length];
             if (r_IsActive)  Array.Copy(r_AfterEffectTrailingData, TrailingData, r_AfterEffectTrailingData.Length);
