@@ -93,6 +93,8 @@ public class EHStateMachineStateHolder
     // (UseGravity, collider size, AnimHorizontalSpeed...) so a load must evaluate exactly this again
     public int LastPlayedAnimationHash;
     public float LastPlayedAnimationTime;
+    // The same position as LastPlayedAnimationTime in frames since the clip started, for baked animation
+    public int LastPlayedFrame;
 }
 
 
@@ -131,6 +133,18 @@ public class EHStateMachineStateHolder
         [SerializeField] private TextAsset StateMachineJson;
         [SerializeField] private List<EHState> AllValidStates;
         [SerializeField] private EHAnimClipEvent[] ClipEvents = Array.Empty<EHAnimClipEvent>();
+        [Tooltip("Apply animation from this baked set instead of evaluating the Unity Animator. Baked from the Animator's " +
+                 "controller by ProjectHolo > Animation > Bake All Animation Sets")]
+        [SerializeField] private bool UseBakedAnimations;
+        [SerializeField] private EHBakedAnimationSet BakedAnimations;
+#if UNITY_EDITOR
+        public bool Editor_UseBakedAnimations => UseBakedAnimations;
+        public EHBakedAnimationSet Editor_BakedAnimations
+        {
+            get => BakedAnimations;
+            set => BakedAnimations = value;
+        }
+#endif
 #if UNITY_EDITOR
         // Used by the editor tool that moves Unity animation clip events onto the state machine
         public EHAnimClipEvent[] Editor_ClipEvents
@@ -141,6 +155,8 @@ public class EHStateMachineStateHolder
 #endif
         
         private Animator Anim;
+        // Set when UseBakedAnimations is on: animation is applied from the baked set and the Animator is never evaluated
+        private EHBakedAnimationPlayer BakedPlayer;
         private SpriteRenderer ActorSprite;
         private EHState CurrentClip;
         private EHState AnyState;
@@ -166,6 +182,19 @@ public class EHStateMachineStateHolder
             // Gameplay events live in ClipEvents and fire inside the game tick. Events left on animation clips would be
             // fired by the Animator instead, which a rollback can't control, so never let the Animator fire them.
             Anim.fireEvents = false;
+            if (UseBakedAnimations)
+            {
+                if (BakedAnimations) BakedPlayer = new EHBakedAnimationPlayer(BakedAnimations, transform);
+                else Debug.LogWarning($"{name}: UseBakedAnimations is on but no baked set is assigned, so the Animator is used. " +
+                                      "Run ProjectHolo > Animation > Bake All Animation Sets", this);
+            }
+#if UNITY_EDITOR
+            if (BakedPlayer != null)
+            {
+                ValidateAnimatorValues = new Vector4[BakedPlayer.ChannelCount];
+                ValidateBakedValues = new Vector4[BakedPlayer.ChannelCount];
+            }
+#endif
             InitializeStateMachine();
             PropertyIds = new int[PropertyValues.Count];
             PropertyValues.Keys.CopyTo(PropertyIds, 0);
@@ -239,7 +268,8 @@ public class EHStateMachineStateHolder
         {
             EvaluateTransitionState();
             CurrentClip.GetClipData(out int AnimationHash, out float AnimationTime);
-            PlayAnimatorAt(AnimationHash, AnimationTime);
+            CurrentClip.GetClipFrame(out _, out int AnimationFrame);
+            PlayAnimationAt(AnimationHash, AnimationTime, AnimationFrame);
             CurrentClip.TickState();
         }
 
@@ -432,15 +462,48 @@ public class EHStateMachineStateHolder
         }
 
         /// <summary>
-        /// Evaluates the Unity Animator at this animation and time, and remembers it so a rollback can evaluate the
-        /// same thing again
+        /// Applies this animation at this time (normalized for the Animator, in frames for baked animation), and remembers
+        /// it so a rollback can apply the same thing again
         /// </summary>
-        private void PlayAnimatorAt(int AnimationHash, float AnimationTime)
+        private void PlayAnimationAt(int AnimationHash, float AnimationTime, int AnimationFrame)
         {
             stateMachineStateHolder.LastPlayedAnimationHash = AnimationHash;
             stateMachineStateHolder.LastPlayedAnimationTime = AnimationTime;
-            Anim.Play(AnimationHash, 0, AnimationTime);
-            Anim.Update(0);
+            stateMachineStateHolder.LastPlayedFrame = AnimationFrame;
+            EvaluateAnimation(AnimationHash, AnimationTime, AnimationFrame);
+        }
+
+        private void EvaluateAnimation(int AnimationHash, float AnimationTime, int AnimationFrame)
+        {
+            if (BakedPlayer == null)
+            {
+                Anim.Play(AnimationHash, 0, AnimationTime);
+                Anim.Update(0);
+                return;
+            }
+#if UNITY_EDITOR
+            if (DebugValidateBakedAnimations)
+            {
+                // Only the Animator drives the character while validating, and the baked frame is computed without being
+                // written. Writing both would switch objects off and on within one tick when they disagree, and those
+                // OnDisable/OnEnable side effects (EHHitboxComponent clears the opponents it already hit) break rollback.
+                // Looping clips are evaluated at the wrapped time the bake uses (see Editor_TryGetValidationTime)
+                if (!BakedPlayer.Editor_TryGetValidationTime(AnimationHash, AnimationFrame, out float ValidationTime))
+                {
+                    ValidationTime = AnimationTime;
+                }
+                Anim.Play(AnimationHash, 0, ValidationTime);
+                Anim.Update(0);
+                if (ValidateMismatchCount >= MaxValidateMismatchLogs) return;
+                BakedPlayer.Editor_ReadCurrentValues(ValidateAnimatorValues);
+                BakedPlayer.Editor_EvaluateFrame(AnimationHash, AnimationFrame, ValidateBakedValues);
+                string Context = $"on {name}, state {CurrentClip?.name}, clip hash {AnimationHash}, frame {AnimationFrame}";
+                ValidateMismatchCount += BakedPlayer.Editor_CompareValues(ValidateAnimatorValues, ValidateBakedValues,
+                    Context, MaxValidateMismatchLogs - ValidateMismatchCount);
+                return;
+            }
+#endif
+            BakedPlayer.ApplyFrame(AnimationHash, AnimationFrame);
         }
 
         // Resets the state machine to the default state
@@ -448,7 +511,7 @@ public class EHStateMachineStateHolder
         {
             SetState(DefaultStateId);
             CurrentClip.GetClipData(out int ClipId, out float AnimationTime);
-            PlayAnimatorAt(ClipId, 0);
+            PlayAnimationAt(ClipId, 0, 0);
             foreach (var AnimPropertyKeyVal in PropertyValues)
             {
                 AnimPropertyKeyVal.Value.ResetPropertyValue();
@@ -492,9 +555,14 @@ public class EHStateMachineStateHolder
             }
         }
 
-        public void GetCurrentAnimationStateInfo(out AnimatorStateInfo StateInfo)
+        /// <summary>
+        /// The animation state last applied and its normalized time: what the Animator would report as shortNameHash and
+        /// normalizedTime. Read from the state machine, not the Animator, which baked animation never evaluates
+        /// </summary>
+        public void GetCurrentAnimationState(out int ShortNameHash, out float NormalizedTime)
         {
-            StateInfo = Anim.GetCurrentAnimatorStateInfo(0);
+            ShortNameHash = stateMachineStateHolder.LastPlayedAnimationHash;
+            NormalizedTime = stateMachineStateHolder.LastPlayedAnimationTime;
         }
 
         public EHState GetStateById(int StateId)
@@ -516,6 +584,17 @@ public class EHStateMachineStateHolder
 
         [SerializeField] 
         private bool DebugShowTransitionEvents; // Prints when a transition even occurs
+
+#if UNITY_EDITOR
+        [Tooltip("With baked animation on, drive the character with the Animator instead and log every frame where the baked " +
+                 "data would differ. Has no effect on the game beyond using the Animator")]
+        [SerializeField]
+        private bool DebugValidateBakedAnimations;
+        private const int MaxValidateMismatchLogs = 100;
+        private int ValidateMismatchCount;
+        private Vector4[] ValidateAnimatorValues;
+        private Vector4[] ValidateBakedValues;
+#endif
 
         private void ShowDebugAnimation()
         {
@@ -643,6 +722,7 @@ public class EHStateMachineStateHolder
             Writer.Write(ClipIndex, "CurrentClipIndex");
             Writer.Write(stateMachineStateHolder.LastPlayedAnimationHash, "LastPlayedAnimationHash");
             Writer.Write(stateMachineStateHolder.LastPlayedAnimationTime, "LastPlayedAnimationTime");
+            Writer.Write(stateMachineStateHolder.LastPlayedFrame, "LastPlayedFrame");
 
             Writer.WriteCount(PropertyIds.Length, "PropertyValues");
             for (int i = 0; i < PropertyIds.Length; ++i)
@@ -672,6 +752,7 @@ public class EHStateMachineStateHolder
             r_CurrentClipIndex = Reader.ReadInt();
             stateMachineStateHolder.LastPlayedAnimationHash = Reader.ReadInt();
             stateMachineStateHolder.LastPlayedAnimationTime = Reader.ReadFloat();
+            stateMachineStateHolder.LastPlayedFrame = Reader.ReadInt();
             CurrentClip.ResetStateForReload();
             CurrentClip = GetStateById(r_CurrentStateId);
             CurrentClip.LoadStateReloadData(r_CurrentStateClipIndex, r_CurrentClipFrame, r_CurrentClipIndex);
@@ -705,16 +786,18 @@ public class EHStateMachineStateHolder
         {
             if (GetIsActorActive())
             {
-                // Evaluate the Animator where it was when this state was saved: the last animation and time we played,
-                // not the clip's current time (that has already moved on to the next frame).
+                // Apply the animation where it was when this state was saved: the last animation and time we played,
+                // not the clip's current time (that has already moved on to the next frame). With baked animation this
+                // is one table lookup per animated property instead of an Animator evaluation.
                 int AnimationHash = stateMachineStateHolder.LastPlayedAnimationHash;
                 float AnimationTime = stateMachineStateHolder.LastPlayedAnimationTime;
+                int AnimationFrame = stateMachineStateHolder.LastPlayedFrame;
                 if (AnimationHash == 0)
                 {
                     CurrentClip.GetClipData(out AnimationHash, out AnimationTime);
+                    CurrentClip.GetClipFrame(out _, out AnimationFrame);
                 }
-                Anim.Play(AnimationHash, 0, AnimationTime);
-                Anim.Update(0);
+                EvaluateAnimation(AnimationHash, AnimationTime, AnimationFrame);
             }
         }
     }

@@ -19,7 +19,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
     /// Box collider object that is specifically to be used for our Character in game. If we want a more generic collider we will
     /// have to create a parent object and move base logic there in the future
     /// </summary>
-    public class EHBoxCollider2D : EHActorComponent, ISerializable
+    public class EHBoxCollider2D : EHActorComponent, ISerializable, IEHAnimatedFields
     {
         public enum EColliderType
         {
@@ -85,6 +85,34 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         // NOTE: This needs to be saved and loaded to our StateHolder
         public FVector2 ColliderSize = FVector2.One;
         public FVector2 ColliderPosition = FVector2.Zero;
+
+        #region animated fields
+        private static readonly int ColliderSizeXHash = Animator.StringToHash("ColliderSize.X");
+        private static readonly int ColliderSizeYHash = Animator.StringToHash("ColliderSize.Y");
+        private static readonly int AnimLayerHash = Animator.StringToHash(nameof(AnimLayer));
+
+        public bool SetAnimatedField(int FieldHash, float Value)
+        {
+            if (FieldHash == ColliderSizeXHash) ColliderSize.X = Value;
+            else if (FieldHash == ColliderSizeYHash) ColliderSize.Y = Value;
+            else if (FieldHash == AnimLayerHash) AnimLayer = Mathf.RoundToInt(Value);
+            else return false;
+            return true;
+        }
+
+        public bool TryGetAnimatedField(int FieldHash, out float Value)
+        {
+            if (FieldHash == ColliderSizeXHash) Value = ColliderSize.X;
+            else if (FieldHash == ColliderSizeYHash) Value = ColliderSize.Y;
+            else if (FieldHash == AnimLayerHash) Value = AnimLayer;
+            else
+            {
+                Value = 0f;
+                return false;
+            }
+            return true;
+        }
+        #endregion animated fields
         [Tooltip("If this is marked as a character collider, the origin will be found at the base of the collider")]
         public bool IsCharacterCollider;
         public EColliderType ColliderType;

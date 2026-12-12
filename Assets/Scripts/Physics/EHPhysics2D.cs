@@ -6,7 +6,7 @@ using EmptyHouseGames.ProjectHolo.Network;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
 {
-    public class EHPhysics2D : EHActorComponent, ISerializable
+    public class EHPhysics2D : EHActorComponent, ISerializable, IEHAnimatedFields
 {
     #region const values
     public const float GravityConst = 9.8f;
@@ -42,6 +42,24 @@ namespace EmptyHouseGames.ProjectHolo.Physics
     public float GravityScale = 1;
     [Tooltip("If this is false we will not update velocity based on gravity")]
     [SerializeField] private bool UseGravity = true;
+
+    #region animated fields
+    private static readonly int UseGravityHash = Animator.StringToHash(nameof(UseGravity));
+
+    // Like the Animator, this writes the serialized field directly and not r_UseGravity
+    public bool SetAnimatedField(int FieldHash, float Value)
+    {
+        if (FieldHash != UseGravityHash) return false;
+        UseGravity = Value > 0.5f;
+        return true;
+    }
+
+    public bool TryGetAnimatedField(int FieldHash, out float Value)
+    {
+        Value = UseGravity ? 1f : 0f;
+        return FieldHash == UseGravityHash;
+    }
+    #endregion animated fields
     
     private bool r_UseTerminalVelocity
     {

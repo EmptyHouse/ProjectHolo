@@ -363,3 +363,81 @@ Measured with the cost report (EHCheatComponent "Rollback Cost Report"), in the 
 - The allocation figures above are estimates from reading the code (holder sizes and collection copies, with the measured N = 91). To get the real numbers, read the **GC Alloc** column of the `Rollback.Save` / `Rollback.Load` profiler markers (added in Phase 0) in the Unity Profiler, and in a development IL2CPP build.
 - Float determinism across machines (`FVector2` is `float`) is a separate topic from saving. The byte checksum is what will *reveal* any cross-machine divergence.
 - Keep the field order in `WriteState`/`ReadState` identical. In editor builds, write a per-serializable type id + byte length and assert on read, so a mismatch reports the component by name instead of corrupting the state of every object after it.
+
+---
+
+## 8. Baked animation data instead of the Unity Animator (design)
+
+### 8.1 Why
+`EHStateMachine` already runs its own states, transitions and clip timing. It uses the Unity Animator only to *sample* clips: `Anim.Play(hash, 0, normalizedTime); Anim.Update(0)` once per tick, and once more in `ReadState` after every rollback load. That load-time sampling is ~45% of every rollback load (section 6), and it is only there because clip curves write values that matter: hitbox/hurtbox active flags and bounds, the sprite, and gameplay fields. If those values come from a table indexed by (clip, frame), a load costs one table lookup per animated property, and the Animator isn't used at all during a match.
+
+### 8.2 What the clips animate (all 258 clips, all characters)
+| Target | Properties | Notes |
+|---|---|---|
+| GameObject | `m_IsActive` | hitboxes, hurtboxes, grab box, alt sprites |
+| Transform | `m_LocalPosition`, `m_LocalScale`, `localEulerAngles` | box bounds (`EHBoxCollider2D.UpdateColliderSize` reads `localScale`), `LaunchPivot` |
+| SpriteRenderer | `m_Sprite` (object reference curve), `m_SortingOrder`, `m_Color`, `m_FlipX`, `m_Size` | |
+| `EHMovementComponent` | `AnimHorizontalSpeed`, `AnimMovementState`, `AnimCanChangeDirections` | |
+| `EHCharacterDamageableComponent` | `AnimCanBlock`, `AnimOverheadInvulnerable` | |
+| `EHKiaraDamageComponent` | `AnimIsParryActive` | |
+| `EHBoxCollider2D` | `ColliderSize.Y`, `AnimLayer` | not saved in its `WriteState`: today only the Animator re-evaluation restores them after a load |
+| `EHPhysics2D` | `UseGravity` | |
+
+All clips are 60 samples/s. Only 2 clips have animation events, and those already moved to `EHStateMachine.ClipEvents`.
+
+**Write Defaults is on** for every state in every controller. So on each evaluation the Animator writes *every* property that *any* clip of that controller animates. A property the current clip doesn't animate goes back to its default (its value when the Animator bound, which is the prefab value). The baked data has to copy this, or a hitbox switched on by one move would stay on in the next one.
+
+### 8.3 Authoring stays the same
+Clips are still made and edited in Unity's Animation window, and the controller still lists the states. The only new step is the bake, and it runs on its own.
+
+### 8.4 The bake (editor only)
+Input: an `AnimatorController`, the same one the character's Animator uses. Output: an `EHBakedAnimationSet` ScriptableObject saved next to it (`<Controller>_Baked.asset`).
+
+1. **Channels.** Take the union of bindings over `controller.animationClips`, the same set the Animator binds. Group them into channels, one per target object and property: `(path, Transform, LocalPosition)` holds x, y and z together, `(path, SpriteRenderer, Sprite)`, `(path, EHMovementComponent, AnimHorizontalSpeed)`, and so on. A value is a `Vector4`, so position, scale, euler angles, color and size each fit in one channel.
+2. **States.** For every state in layer 0 (sub-state machines included), the key is `Animator.StringToHash(state.name)`, the same hash `EHClipData` passes to `Anim.Play`, and the clip is `state.motion`.
+3. **Frames.** The runtime asks for frame `f = CurrentTime` of a clip that is `ClipFrames = round(length * 60)` frames long. The bake samples each clip once per frame, `f = 0..ClipFrames`, at `t = f / ClipFrames * length`, the time the Animator would sample. Float curves use `AnimationCurve.Evaluate`. Object reference curves (sprites) use the last key at or before `t`. Bools are `value > 0.5`. Int and enum fields (`AnimMovementState`, `AnimLayer`) are discrete curves that store the int's bits reinterpreted as a float (2 is stored as `3e-45`), so the bake decodes them with `BitConverter.SingleToInt32Bits`, as the Animator does. `t` is computed in float exactly as the Animator gets it, with no snapping to keys. Float rounding often puts `t` a hair before a key authored on frame N (frame 5 of a 51-frame clip samples 0.083333328 s, and the key is at 0.083333336 s), so the Animator shows that key from frame N+1. The baked data has to do the same, because the frame data was tuned against it.
+4. **Defaults.** For a channel the clip doesn't animate, or a component the clip leaves out (for example x and y animated but not z), the bake stores NaN, which means "default". At runtime the default is the target's value captured in `Awake`, before anything is applied. That is the same moment and value the Animator captures as its default.
+5. **Step keys.** Per clip and channel, store only the frames where the value changes: `(frame, value)` pairs in one flat array per set, plus a `(channel, firstKey, keyCount)` range per clip channel. A typical move then needs a few dozen keys, not 60 frames × every channel.
+6. **Sprites** are stored once in a `Sprite[]` table, and the key value is the index.
+
+When to bake: an `AssetPostprocessor` rebakes every set whose controller uses a clip or controller that was just imported or changed, and a menu item **ProjectHolo ▸ Animation ▸ Bake All Animation Sets** rebakes everything. The bake is deterministic (same input gives the same asset), so a rebake with no changes doesn't produce a diff.
+
+### 8.5 Runtime
+- `EHStateMachine` gets a `BakedAnimations` reference (`EHBakedAnimationSet`) and a `UseBakedAnimations` toggle. When the toggle is off or no set is assigned, the Animator path runs exactly as today. That keeps the prototype per character, and per projectile, since projectiles have their own state machines.
+- `Awake` resolves every channel once, into an applier: the `Transform`, `GameObject`, `SpriteRenderer` or component at `path`, plus the property. Gameplay fields are set through a small interface, `IEHAnimatedFields.SetAnimatedField(int fieldHash, float value)`, implemented by the five components above. That means no reflection and no boxing at runtime. The bake reports any field it can't map as an error. Defaults are captured here too.
+- `PlayAnimatorAt(hash, normalizedTime)` becomes `ApplyAnimationFrame(hash, frame)`. For each channel the clip uses, it finds the value at `frame` (a binary search over that clip channel's keys, or a running cursor), substitutes defaults for NaN, and writes it. Channels the clip doesn't use get their default. Like Write Defaults, every bound channel is written on every apply.
+  - Frame mapping copies the Animator: looping clips use `frame % ClipFrames`, non-looping clips clamp to `ClipFrames`.
+- **After a rollback load**, `ReadState` applies only the saved `(LastPlayedAnimationHash, LastPlayedFrame)`: one lookup and one write per channel. The Animator isn't touched. The save keeps its layout and gains one int (`LastPlayedFrame`), written on both paths.
+- Ordering doesn't change: `EHMovementComponent.OnAllStatesLoaded` still applies its saved `Anim*` values after every `ReadState`.
+
+### 8.6 Checking it matches the Animator
+An editor-only debug flag on `EHStateMachine`, **Validate Baked Against Animator** (`DebugValidateBakedAnimations`), drives the character with the Animator and only computes the baked frame, without writing it, then compares the two. The first mismatches are logged with the clip, frame, path and property. Writing both would switch hitboxes off and on within one tick whenever they disagree. `EHHitboxComponent` clears the opponents it already hit when its last hitbox turns off, which caused double hits and rollback test failures. Looping clips are evaluated at the wrapped time the bake uses. The Animator wraps unwrapped time with float rounding that moves keys by a frame on some loops, while every baked loop is the same as the first.
+
+### 8.7 Expected result
+- Load cost of `EHStateMachine`: from Animator sampling (~20 µs per state machine in the editor) to roughly 1–3 µs (about 20–60 small writes).
+- Tick cost drops by the same amount, since `Anim.Update(0)` also runs every tick.
+- Memory: a few tens of KB per character.
+
+### 8.8 Prototype scope and rollout
+1. Gura only: bake `GuraAnimatorController2` and turn the toggle on for `CharacterGawrGura`. Her projectiles and the other characters stay on the Animator.
+2. Check that she plays the same in training mode, with the validate flag on. Run the local rollback test (`EHCheatComponent` "Rollback Test") and compare the "Rollback Cost Report" before and after.
+3. Then turn it on for Ina, Kiara and the projectiles. Once every state machine is baked, the Animator component can be removed from match prefabs, and `ColliderSize`/`AnimLayer` no longer need the load-time re-evaluation.
+
+### 8.9 Not covered
+- Blend trees, layers above 0, state speed and cycle offset: none of them are used by the match controllers (bake reports an error if it finds one).
+- Root motion: not used.
+- Menu and UI Animators: not part of the rollback simulation and left as they are.
+
+### 8.10 Prototype status (branch `baked-animation`)
+Built, compiles, not yet run in Unity.
+- Runtime: `EHBakedAnimationSet` (the data), `EHBakedAnimationPlayer` (resolves channels, captures defaults, applies a frame), `IEHAnimatedFields` on `EHMovementComponent`, `EHCharacterDamageableComponent` (+ `EHKiaraDamageComponent`), `EHBoxCollider2D` and `EHPhysics2D`. `EHStateMachine` has `UseBakedAnimations`, `BakedAnimations` and the editor-only `DebugValidateBakedAnimations`, and saves `LastPlayedFrame`.
+- Editor: `EHAnimationBaker` (**ProjectHolo ▸ Animation ▸ Bake All Animation Sets**, or right-click a controller ▸ **ProjectHolo ▸ Bake Animation Set**) and `EHAnimationBakePostprocessor` (rebakes when a clip or controller is imported).
+- Besides the curves, one piece of gameplay read the Animator itself: `EHAttackComponent` looked up hit data (hitstun, knockback) from `Animator.GetCurrentAnimatorStateInfo`. It now uses `EHStateMachine.GetCurrentAnimationState`, the hash and normalized time last applied, on both paths. The validate flag can't catch a read like this, because it only compares written values.
+- `CharacterGawrGura.prefab` has `UseBakedAnimations` on. Its set isn't baked yet: until **Bake All Animation Sets** runs, Gura logs a warning and uses the Animator.
+
+To test:
+1. Run **Bake All Animation Sets**. It creates `GuraAnimatorController2_Baked.asset` and assigns it in `CharacterGawrGura.prefab`. The log lists states, channels and keys, plus an error for any binding it can't bake.
+2. Training mode with Gura, with **Debug Validate Baked Animations** ticked on her `EHStateMachine`: play through her moves and watch for "Baked animation mismatch" warnings (capped at 100).
+3. `EHCheatComponent` "Rollback Test", then "Rollback Cost Report" with the validate flag off, compared with a run with `UseBakedAnimations` off.
+
+**Rollback test failure (2026-12-12), cause found:** it failed with baked animation and the validate flag both on, during Gura's crouching medium. The old validator evaluated the Animator and then wrote the baked frame over it. Where they disagreed about a hitbox on a frame boundary, the hitbox switched off and on in one tick and cleared `AttackedHitboxComponents`, so the attack could hit again. The validator now has no side effects (8.6). Confirmed: the Rollback Test passes with baked on and validate off.

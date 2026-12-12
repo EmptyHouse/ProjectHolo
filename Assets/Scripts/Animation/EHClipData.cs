@@ -114,6 +114,15 @@ namespace EmptyHouseGames.ProjectHolo.Animation
             ClipTime = (float)CurrentTime / this.ClipTime[CurrentClipIndex];
         }
 
+        /// <summary>
+        /// The current clip and frames since it started, for baked animation (see EHBakedAnimationSet.GetSampleFrame)
+        /// </summary>
+        public void GetClipFrame(out int ClipHashId, out int ClipFrame)
+        {
+            ClipHashId = ClipHashIds[CurrentClipIndex];
+            ClipFrame = CurrentTime;
+        }
+
         public void OnPropertyUpdatedEvent(int PropertyId, int PropertyIntValue)
         {
             if (PropertyId != PropertyOffsetId || AlternatingClipType != EClipAlternatingType.EveryTick) return;

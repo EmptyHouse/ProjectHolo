@@ -59,9 +59,8 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
                 return;
             }
 
-            AnimatorStateInfo StateInfo;
-            CharacterAnimator.GetCurrentAnimationStateInfo(out StateInfo);
-            CachedAttackTable.GetHitDataFromAnimationId(StateInfo.shortNameHash, StateInfo.normalizedTime, out outHitData);
+            CharacterAnimator.GetCurrentAnimationState(out int ShortNameHash, out float NormalizedTime);
+            CachedAttackTable.GetHitDataFromAnimationId(ShortNameHash, NormalizedTime, out outHitData);
         }
 
         public void SetCharacterAttackTable(EHCharacterAttackTable AttackTable)

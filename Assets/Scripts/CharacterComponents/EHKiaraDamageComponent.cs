@@ -11,7 +11,22 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
     {
         private readonly int Anim_ParryTrigger = Animator.StringToHash("Parry");
         [HideInInspector] public bool AnimIsParryActive;
+        private static readonly int AnimIsParryActiveHash = Animator.StringToHash(nameof(AnimIsParryActive));
         private EHKiara CachedKiaraActor;
+
+        public override bool SetAnimatedField(int FieldHash, float Value)
+        {
+            if (FieldHash != AnimIsParryActiveHash) return base.SetAnimatedField(FieldHash, Value);
+            AnimIsParryActive = Value > 0.5f;
+            return true;
+        }
+
+        public override bool TryGetAnimatedField(int FieldHash, out float Value)
+        {
+            if (FieldHash != AnimIsParryActiveHash) return base.TryGetAnimatedField(FieldHash, out Value);
+            Value = AnimIsParryActive ? 1f : 0f;
+            return true;
+        }
 
         protected override void Awake()
         {

@@ -1599,10 +1599,13 @@ MonoBehaviour:
               m_StringArgument: Burst
               m_BoolArgument: 0
             m_CallState: 2
+  UseBakedAnimations: 1
+  BakedAnimations: {fileID: 11400000, guid: d49a9f79c273824489db7daae2f9eb09, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 1
   DebugShowState: 0
   DebugShowTransitionEvents: 0
+  DebugValidateBakedAnimations: 0
 --- !u!95 &4328858013073965577
 Animator:
   serializedVersion: 5

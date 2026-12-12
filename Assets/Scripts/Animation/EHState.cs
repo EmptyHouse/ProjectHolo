@@ -298,6 +298,11 @@ public class EHState : ScriptableObject
         ClipDataList[CurrentIndex].GetClipData(out AnimationHash, out AnimationTime);
     }
 
+    public void GetClipFrame(out int AnimationHash, out int ClipFrame)
+    {
+        ClipDataList[CurrentIndex].GetClipFrame(out AnimationHash, out ClipFrame);
+    }
+
     private void CheckMoveToNextClip()
     {
         if (ClipDataList[CurrentIndex].IsEndOfClip())

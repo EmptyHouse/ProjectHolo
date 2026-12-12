@@ -12,7 +12,7 @@ using EmptyHouseGames.ProjectHolo.PlayerState;
 
 namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    public class EHCharacterDamageableComponent : EHDamageableComponent
+    public class EHCharacterDamageableComponent : EHDamageableComponent, IEHAnimatedFields
     {
         public UnityAction<FHitData> OnCharacterHitEarly; // Should be used primarily for AI controllers. Don't worry about serializing this value
         public UnityAction<FHitData> r_OnCharacterWasHit;
@@ -29,6 +29,31 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         // Mark this value true if we can block
         [HideInInspector] public bool AnimCanBlock = false;
         [HideInInspector] public bool AnimOverheadInvulnerable = false;
+
+        #region animated fields
+        private static readonly int AnimCanBlockHash = Animator.StringToHash(nameof(AnimCanBlock));
+        private static readonly int AnimOverheadInvulnerableHash = Animator.StringToHash(nameof(AnimOverheadInvulnerable));
+
+        public virtual bool SetAnimatedField(int FieldHash, float Value)
+        {
+            if (FieldHash == AnimCanBlockHash) AnimCanBlock = Value > 0.5f;
+            else if (FieldHash == AnimOverheadInvulnerableHash) AnimOverheadInvulnerable = Value > 0.5f;
+            else return false;
+            return true;
+        }
+
+        public virtual bool TryGetAnimatedField(int FieldHash, out float Value)
+        {
+            if (FieldHash == AnimCanBlockHash) Value = AnimCanBlock ? 1f : 0f;
+            else if (FieldHash == AnimOverheadInvulnerableHash) Value = AnimOverheadInvulnerable ? 1f : 0f;
+            else
+            {
+                Value = 0f;
+                return false;
+            }
+            return true;
+        }
+        #endregion animated fields
     
         protected EHPlayableCharacter CachedCharacter;
         private EHCharacterInputComponent InputComponent;

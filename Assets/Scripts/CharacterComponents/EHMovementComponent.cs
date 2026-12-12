@@ -9,7 +9,7 @@ using EmptyHouseGames.ProjectHolo.SpecialFX;
 namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     [RequireComponent(typeof(EHPlayableCharacter))]
-    public class EHMovementComponent : EHCharacterComponent, ITickable, ISerializable, IPostLoadSerializable
+    public class EHMovementComponent : EHCharacterComponent, ITickable, ISerializable, IPostLoadSerializable, IEHAnimatedFields
     {
         #region classes
         private class EHMovementStateHolder
@@ -64,6 +64,34 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         [HideInInspector] public EMovementState AnimMovementState;
         // Indicates whether we are in a state that allows us to change directions
         [HideInInspector] public bool AnimCanChangeDirections;
+
+        #region animated fields
+        private static readonly int AnimHorizontalSpeedHash = Animator.StringToHash(nameof(AnimHorizontalSpeed));
+        private static readonly int AnimMovementStateHash = Animator.StringToHash(nameof(AnimMovementState));
+        private static readonly int AnimCanChangeDirectionsHash = Animator.StringToHash(nameof(AnimCanChangeDirections));
+
+        public bool SetAnimatedField(int FieldHash, float Value)
+        {
+            if (FieldHash == AnimHorizontalSpeedHash) AnimHorizontalSpeed = Value;
+            else if (FieldHash == AnimMovementStateHash) AnimMovementState = (EMovementState)Mathf.RoundToInt(Value);
+            else if (FieldHash == AnimCanChangeDirectionsHash) AnimCanChangeDirections = Value > 0.5f;
+            else return false;
+            return true;
+        }
+
+        public bool TryGetAnimatedField(int FieldHash, out float Value)
+        {
+            if (FieldHash == AnimHorizontalSpeedHash) Value = AnimHorizontalSpeed;
+            else if (FieldHash == AnimMovementStateHash) Value = (int)AnimMovementState;
+            else if (FieldHash == AnimCanChangeDirectionsHash) Value = AnimCanChangeDirections ? 1f : 0f;
+            else
+            {
+                Value = 0f;
+                return false;
+            }
+            return true;
+        }
+        #endregion animated fields
         [HideInInspector] public bool AnimIgnoreMovementUpdate;
 
         [SerializeField]
