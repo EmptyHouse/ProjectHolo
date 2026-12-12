@@ -407,11 +407,27 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
             {
                 if (!typeof(IEHAnimatedFields).IsAssignableFrom(Binding.type)) return false;
                 Result.Key.Kind = EBakedChannelKind.ScriptField;
-                Result.Key.ComponentType = Binding.type.FullName;
+                // Key the channel by the class that declares the field, so clips that bind it through a base class and
+                // clips that bind it through a subclass (Kiara's damage component) share one channel
+                Result.Key.ComponentType = GetFieldDeclaringType(Binding.type, Property).FullName;
                 Result.Key.FieldName = Property;
                 return true;
             }
             return false;
+        }
+
+        private static Type GetFieldDeclaringType(Type ComponentType, string Property)
+        {
+            // "ColliderSize.Y" is the Y of the ColliderSize field
+            int Dot = Property.IndexOf('.');
+            string FieldName = Dot >= 0 ? Property.Substring(0, Dot) : Property;
+            for (Type Type = ComponentType; Type != null && Type != typeof(MonoBehaviour); Type = Type.BaseType)
+            {
+                const System.Reflection.BindingFlags Flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
+                                                             System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.DeclaredOnly;
+                if (Type.GetField(FieldName, Flags) != null) return Type;
+            }
+            return ComponentType;
         }
 
         /// <summary>

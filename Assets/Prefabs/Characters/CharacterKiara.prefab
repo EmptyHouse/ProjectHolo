@@ -1416,10 +1416,13 @@ MonoBehaviour:
               m_StringArgument: kiaraswordfull
               m_BoolArgument: 0
             m_CallState: 2
+  UseBakedAnimations: 1
+  BakedAnimations: {fileID: 11400000, guid: 01cceea69af22f84ca5d331aeb365dd4, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
+  DebugValidateBakedAnimations: 0
 --- !u!95 &1219235700907862417
 Animator:
   serializedVersion: 5

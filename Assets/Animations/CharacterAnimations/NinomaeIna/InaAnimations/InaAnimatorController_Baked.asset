@@ -1,0 +1,5165 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35a51a3d8cc248f881eb93c7a4f2911c, type: 3}
+  m_Name: InaAnimatorController_Baked
+  m_EditorClassIdentifier: 
+  SourceController: {fileID: 9100000, guid: e7e65996b115ebe46a57ff2de3be30d7, type: 2}
+  Channels:
+  - Path: 
+    Kind: 9
+    ComponentType: EmptyHouseGames.ProjectHolo.CharacterComponent.EHCharacterDamageableComponent
+    FieldName: AnimCanBlock
+    ComponentMask: 1
+  - Path: 
+    Kind: 9
+    ComponentType: EmptyHouseGames.ProjectHolo.CharacterComponent.EHCharacterDamageableComponent
+    FieldName: AnimOverheadInvulnerable
+    ComponentMask: 1
+  - Path: 
+    Kind: 9
+    ComponentType: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent
+    FieldName: AnimCanChangeDirections
+    ComponentMask: 1
+  - Path: 
+    Kind: 9
+    ComponentType: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent
+    FieldName: AnimHorizontalSpeed
+    ComponentMask: 1
+  - Path: 
+    Kind: 9
+    ComponentType: EmptyHouseGames.ProjectHolo.CharacterComponent.EHMovementComponent
+    FieldName: AnimMovementState
+    ComponentMask: 1
+  - Path: 
+    Kind: 9
+    ComponentType: EmptyHouseGames.ProjectHolo.Physics.EHBoxCollider2D
+    FieldName: AnimLayer
+    ComponentMask: 1
+  - Path: 
+    Kind: 9
+    ComponentType: EmptyHouseGames.ProjectHolo.Physics.EHBoxCollider2D
+    FieldName: ColliderSize.Y
+    ComponentMask: 1
+  - Path: 
+    Kind: 9
+    ComponentType: EmptyHouseGames.ProjectHolo.Physics.EHPhysics2D
+    FieldName: UseGravity
+    ComponentMask: 1
+  - Path: AltSprite
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: AltSprite
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: AltSprite
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: AltSprite
+    Kind: 4
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: AltSprite
+    Kind: 5
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: AltSprite
+    Kind: 8
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 3
+  - Path: CharacterContainer/Hitboxes/Grabbox
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: CharacterContainer/Hitboxes/Grabbox
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hitboxes/Grabbox
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hitboxes/Hitbox1
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: CharacterContainer/Hitboxes/Hitbox1
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hitboxes/Hitbox1
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hitboxes/Hitbox2
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: CharacterContainer/Hitboxes/Hitbox2
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hitboxes/Hitbox2
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hitboxes/Hitbox3
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: CharacterContainer/Hitboxes/Hitbox3
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hitboxes/Hitbox3
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hurtboxes/Hurtbox1
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: CharacterContainer/Hurtboxes/Hurtbox1
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hurtboxes/Hurtbox1
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hurtboxes/Hurtbox2
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: CharacterContainer/Hurtboxes/Hurtbox2
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hurtboxes/Hurtbox2
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hurtboxes/Hurtbox3
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: CharacterContainer/Hurtboxes/Hurtbox3
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: CharacterContainer/Hurtboxes/Hurtbox3
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: LaserBeamSprite
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: LaserBeamSprite
+    Kind: 4
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: LaserBeamSprite
+    Kind: 8
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: LaunchPoint
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: LaunchPoint
+    Kind: 3
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: LaunchPoint1
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: LaunchPoint1
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: Sprite
+    Kind: 4
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: Sprite
+    Kind: 6
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 15
+  Clips:
+  - StateName: Ina_SIdle
+    StateHash: -1549689308
+    FrameCount: 57
+    IsLooping: 1
+    FirstClipChannel: 0
+    ClipChannelCount: 3
+  - StateName: Ina_SWalkB_Start
+    StateHash: 715051088
+    FrameCount: 3
+    IsLooping: 0
+    FirstClipChannel: 3
+    ClipChannelCount: 4
+  - StateName: Ina_SWalkB
+    StateHash: 16612897
+    FrameCount: 11
+    IsLooping: 1
+    FirstClipChannel: 7
+    ClipChannelCount: 5
+  - StateName: Ina_SWalkB_End
+    StateHash: -1842774438
+    FrameCount: 3
+    IsLooping: 0
+    FirstClipChannel: 12
+    ClipChannelCount: 2
+  - StateName: Ina_SWalkF_Start
+    StateHash: -556665789
+    FrameCount: 6
+    IsLooping: 0
+    FirstClipChannel: 14
+    ClipChannelCount: 3
+  - StateName: Ina_SWalkF
+    StateHash: 126925368
+    FrameCount: 15
+    IsLooping: 1
+    FirstClipChannel: 17
+    ClipChannelCount: 4
+  - StateName: Ina_SWalkF_End
+    StateHash: 1739184282
+    FrameCount: 6
+    IsLooping: 0
+    FirstClipChannel: 21
+    ClipChannelCount: 2
+  - StateName: Ina_SStandToCrouch
+    StateHash: 1467680701
+    FrameCount: 5
+    IsLooping: 0
+    FirstClipChannel: 23
+    ClipChannelCount: 2
+  - StateName: Ina_SJumpStart
+    StateHash: 369502281
+    FrameCount: 3
+    IsLooping: 0
+    FirstClipChannel: 25
+    ClipChannelCount: 1
+  - StateName: Ina_SDashB
+    StateHash: 468329725
+    FrameCount: 22
+    IsLooping: 0
+    FirstClipChannel: 26
+    ClipChannelCount: 3
+  - StateName: Ina_SDashF
+    StateHash: 478666980
+    FrameCount: 7
+    IsLooping: 1
+    FirstClipChannel: 29
+    ClipChannelCount: 3
+  - StateName: Ina_Win
+    StateHash: 1056662643
+    FrameCount: 36
+    IsLooping: 0
+    FirstClipChannel: 32
+    ClipChannelCount: 5
+  - StateName: Ina_Win_End
+    StateHash: 1973888504
+    FrameCount: 36
+    IsLooping: 1
+    FirstClipChannel: 37
+    ClipChannelCount: 5
+  - StateName: Ina_SDashF_Start
+    StateHash: 338943178
+    FrameCount: 7
+    IsLooping: 0
+    FirstClipChannel: 42
+    ClipChannelCount: 3
+  - StateName: Ina_SDashF_End
+    StateHash: -437897049
+    FrameCount: 7
+    IsLooping: 0
+    FirstClipChannel: 45
+    ClipChannelCount: 1
+  - StateName: Ina_GrabbedByGura_Start
+    StateHash: -1532561142
+    FrameCount: 5
+    IsLooping: 0
+    FirstClipChannel: 46
+    ClipChannelCount: 2
+  - StateName: Ina_GrabbedByGura_End
+    StateHash: -2024261750
+    FrameCount: 42
+    IsLooping: 0
+    FirstClipChannel: 48
+    ClipChannelCount: 2
+  - StateName: Ina_GrabbedByIna_End
+    StateHash: -697241145
+    FrameCount: 45
+    IsLooping: 0
+    FirstClipChannel: 50
+    ClipChannelCount: 2
+  - StateName: Ina_GrabStart
+    StateHash: -1985254817
+    FrameCount: 5
+    IsLooping: 0
+    FirstClipChannel: 52
+    ClipChannelCount: 4
+  - StateName: Ina_GrabSuccess
+    StateHash: 1482563906
+    FrameCount: 61
+    IsLooping: 0
+    FirstClipChannel: 56
+    ClipChannelCount: 10
+  - StateName: Ina_GrabWhiff
+    StateHash: -1243557091
+    FrameCount: 26
+    IsLooping: 0
+    FirstClipChannel: 66
+    ClipChannelCount: 1
+  - StateName: Ina_GrabbedByKiara_End
+    StateHash: 1679927620
+    FrameCount: 60
+    IsLooping: 0
+    FirstClipChannel: 67
+    ClipChannelCount: 2
+  - StateName: Ina_SAtkHeavy
+    StateHash: -2073763635
+    FrameCount: 40
+    IsLooping: 0
+    FirstClipChannel: 69
+    ClipChannelCount: 17
+  - StateName: Ina_SAtkMedium
+    StateHash: -661855675
+    FrameCount: 39
+    IsLooping: 0
+    FirstClipChannel: 86
+    ClipChannelCount: 19
+  - StateName: Ina_SAtkLight
+    StateHash: -1789933979
+    FrameCount: 25
+    IsLooping: 0
+    FirstClipChannel: 105
+    ClipChannelCount: 12
+  - StateName: Ina_SAtkLight_FollowUp
+    StateHash: 184381844
+    FrameCount: 37
+    IsLooping: 0
+    FirstClipChannel: 117
+    ClipChannelCount: 15
+  - StateName: Ina_SAtkSpecial
+    StateHash: 533091188
+    FrameCount: 37
+    IsLooping: 0
+    FirstClipChannel: 132
+    ClipChannelCount: 3
+  - StateName: Ina_QCF
+    StateHash: 1621654547
+    FrameCount: 51
+    IsLooping: 0
+    FirstClipChannel: 135
+    ClipChannelCount: 2
+  - StateName: Ina_QCF_EX
+    StateHash: 905499248
+    FrameCount: 41
+    IsLooping: 0
+    FirstClipChannel: 137
+    ClipChannelCount: 2
+  - StateName: Ina_QCF_M
+    StateHash: 1288401508
+    FrameCount: 51
+    IsLooping: 0
+    FirstClipChannel: 139
+    ClipChannelCount: 2
+  - StateName: Ina_QCB
+    StateHash: 1741010954
+    FrameCount: 41
+    IsLooping: 0
+    FirstClipChannel: 141
+    ClipChannelCount: 2
+  - StateName: Ina_QCB_EX
+    StateHash: -1164294873
+    FrameCount: 35
+    IsLooping: 0
+    FirstClipChannel: 143
+    ClipChannelCount: 4
+  - StateName: Ina_QCB_M
+    StateHash: 1271061176
+    FrameCount: 41
+    IsLooping: 0
+    FirstClipChannel: 147
+    ClipChannelCount: 2
+  - StateName: Ina_SAtkSuper
+    StateHash: 680804508
+    FrameCount: 98
+    IsLooping: 0
+    FirstClipChannel: 149
+    ClipChannelCount: 17
+  - StateName: Ina_AJump
+    StateHash: -1038685755
+    FrameCount: 3
+    IsLooping: 0
+    FirstClipChannel: 166
+    ClipChannelCount: 1
+  - StateName: Ina_AFalling
+    StateHash: 78371228
+    FrameCount: 11
+    IsLooping: 1
+    FirstClipChannel: 167
+    ClipChannelCount: 2
+  - StateName: Ina_ARiseToFall
+    StateHash: -428137411
+    FrameCount: 11
+    IsLooping: 0
+    FirstClipChannel: 169
+    ClipChannelCount: 2
+  - StateName: Ina_ARising
+    StateHash: -275883574
+    FrameCount: 4
+    IsLooping: 1
+    FirstClipChannel: 171
+    ClipChannelCount: 2
+  - StateName: Ina_ADashB
+    StateHash: 1442088813
+    FrameCount: 3
+    IsLooping: 0
+    FirstClipChannel: 173
+    ClipChannelCount: 8
+  - StateName: Ina_ADashF
+    StateHash: 1385775988
+    FrameCount: 3
+    IsLooping: 0
+    FirstClipChannel: 181
+    ClipChannelCount: 10
+  - StateName: Ina_ADashB_End
+    StateHash: 859688882
+    FrameCount: 27
+    IsLooping: 0
+    FirstClipChannel: 191
+    ClipChannelCount: 8
+  - StateName: Ina_ADashF_End
+    StateHash: -960665230
+    FrameCount: 24
+    IsLooping: 0
+    FirstClipChannel: 199
+    ClipChannelCount: 10
+  - StateName: Ina_AAtkHeavy
+    StateHash: 106072634
+    FrameCount: 42
+    IsLooping: 0
+    FirstClipChannel: 209
+    ClipChannelCount: 14
+  - StateName: Ina_AAtkLight
+    StateHash: 393850002
+    FrameCount: 23
+    IsLooping: 0
+    FirstClipChannel: 223
+    ClipChannelCount: 18
+  - StateName: Ina_AAtkMedium
+    StateHash: -69749872
+    FrameCount: 46
+    IsLooping: 0
+    FirstClipChannel: 241
+    ClipChannelCount: 12
+  - StateName: Ina_AAtkSpecial
+    StateHash: -379834754
+    FrameCount: 40
+    IsLooping: 0
+    FirstClipChannel: 253
+    ClipChannelCount: 4
+  - StateName: Ina_AAtkSuper
+    StateHash: -1432212885
+    FrameCount: 98
+    IsLooping: 0
+    FirstClipChannel: 257
+    ClipChannelCount: 18
+  - StateName: Ina_CCrouch
+    StateHash: -1924534623
+    FrameCount: 5
+    IsLooping: 1
+    FirstClipChannel: 275
+    ClipChannelCount: 6
+  - StateName: Ina_CCrouchToStand
+    StateHash: 1464637708
+    FrameCount: 5
+    IsLooping: 0
+    FirstClipChannel: 281
+    ClipChannelCount: 2
+  - StateName: Ina_CAtkHeavy
+    StateHash: 681878204
+    FrameCount: 46
+    IsLooping: 0
+    FirstClipChannel: 283
+    ClipChannelCount: 24
+  - StateName: Ina_CAtkLight
+    StateHash: 965706772
+    FrameCount: 21
+    IsLooping: 0
+    FirstClipChannel: 307
+    ClipChannelCount: 13
+  - StateName: Ina_CAtkMedium
+    StateHash: -14523475
+    FrameCount: 30
+    IsLooping: 0
+    FirstClipChannel: 320
+    ClipChannelCount: 13
+  - StateName: Ina_Burst
+    StateHash: -73558367
+    FrameCount: 51
+    IsLooping: 0
+    FirstClipChannel: 333
+    ClipChannelCount: 15
+  - StateName: Ina_HitA_Fall
+    StateHash: -1679673696
+    FrameCount: 9
+    IsLooping: 1
+    FirstClipChannel: 348
+    ClipChannelCount: 1
+  - StateName: Ina_HitA_Rise
+    StateHash: -32763414
+    FrameCount: 3
+    IsLooping: 0
+    FirstClipChannel: 349
+    ClipChannelCount: 1
+  - StateName: Ina_HitA_Rise2Fall
+    StateHash: 1845586182
+    FrameCount: 8
+    IsLooping: 0
+    FirstClipChannel: 350
+    ClipChannelCount: 1
+  - StateName: Ina_HitSEnd
+    StateHash: -2068317884
+    FrameCount: 3
+    IsLooping: 1
+    FirstClipChannel: 351
+    ClipChannelCount: 1
+  - StateName: Ina_HitSStart
+    StateHash: -1929121902
+    FrameCount: 2
+    IsLooping: 0
+    FirstClipChannel: 352
+    ClipChannelCount: 1
+  - StateName: Ina_Knockdown
+    StateHash: -1809084102
+    FrameCount: 26
+    IsLooping: 0
+    FirstClipChannel: 353
+    ClipChannelCount: 8
+  - StateName: Ina_Knockdown_Dead
+    StateHash: -546679048
+    FrameCount: 1
+    IsLooping: 1
+    FirstClipChannel: 361
+    ClipChannelCount: 6
+  - StateName: Ina_Knockdown_Getup
+    StateHash: 1059763858
+    FrameCount: 9
+    IsLooping: 0
+    FirstClipChannel: 367
+    ClipChannelCount: 6
+  - StateName: Ina_Knockdown_Start
+    StateHash: 271484015
+    FrameCount: 6
+    IsLooping: 0
+    FirstClipChannel: 373
+    ClipChannelCount: 4
+  - StateName: Ina_GrabTech
+    StateHash: 944547277
+    FrameCount: 17
+    IsLooping: 0
+    FirstClipChannel: 377
+    ClipChannelCount: 6
+  - StateName: Ina_BlockA
+    StateHash: 1812743996
+    FrameCount: 2
+    IsLooping: 1
+    FirstClipChannel: 383
+    ClipChannelCount: 2
+  - StateName: Ina_BlockC
+    StateHash: -2113788400
+    FrameCount: 2
+    IsLooping: 1
+    FirstClipChannel: 385
+    ClipChannelCount: 5
+  - StateName: Ina_BlockS
+    StateHash: -1615513996
+    FrameCount: 2
+    IsLooping: 1
+    FirstClipChannel: 390
+    ClipChannelCount: 2
+  - StateName: Ina_GrabBreak
+    StateHash: 447639306
+    FrameCount: 17
+    IsLooping: 0
+    FirstClipChannel: 392
+    ClipChannelCount: 1
+  - StateName: Ina_PushblockA
+    StateHash: -1129423003
+    FrameCount: 16
+    IsLooping: 0
+    FirstClipChannel: 393
+    ClipChannelCount: 1
+  - StateName: Ina_PushblockC
+    StateHash: 1386233417
+    FrameCount: 16
+    IsLooping: 0
+    FirstClipChannel: 394
+    ClipChannelCount: 2
+  - StateName: Ina_PushblockS
+    StateHash: 1326919213
+    FrameCount: 16
+    IsLooping: 0
+    FirstClipChannel: 396
+    ClipChannelCount: 1
+  - StateName: Ina_Tech
+    StateHash: -161942078
+    FrameCount: 26
+    IsLooping: 0
+    FirstClipChannel: 397
+    ClipChannelCount: 4
+  ClipChannels:
+  - Channel: 0
+    FirstKey: 0
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 1
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 2
+    KeyCount: 8
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 10
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 11
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 4
+    FirstKey: 12
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 13
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 14
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 15
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 16
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 4
+    FirstKey: 17
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 18
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 20
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 21
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 22
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 23
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 24
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 25
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 26
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 27
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 28
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 30
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 31
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 32
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 33
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 35
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 36
+    KeyCount: 5
+    ComponentMask: 1
+  - Channel: 4
+    FirstKey: 41
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 42
+    KeyCount: 8
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 50
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 4
+    FirstKey: 51
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 52
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 9
+    FirstKey: 54
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 11
+    FirstKey: 55
+    KeyCount: 8
+    ComponentMask: 1
+  - Channel: 12
+    FirstKey: 63
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 26
+    FirstKey: 64
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 65
+    KeyCount: 6
+    ComponentMask: 1
+  - Channel: 9
+    FirstKey: 71
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 11
+    FirstKey: 72
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 12
+    FirstKey: 79
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 26
+    FirstKey: 80
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 81
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 83
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 4
+    FirstKey: 84
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 85
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 87
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 26
+    FirstKey: 88
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 89
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 26
+    FirstKey: 90
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 92
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 26
+    FirstKey: 95
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 97
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 14
+    FirstKey: 99
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 15
+    FirstKey: 101
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 16
+    FirstKey: 103
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 105
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 8
+    FirstKey: 107
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 9
+    FirstKey: 109
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 11
+    FirstKey: 111
+    KeyCount: 5
+    ComponentMask: 1
+  - Channel: 12
+    FirstKey: 116
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 13
+    FirstKey: 117
+    KeyCount: 1
+    ComponentMask: 3
+  - Channel: 17
+    FirstKey: 118
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 121
+    KeyCount: 51
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 172
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 26
+    FirstKey: 174
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 175
+    KeyCount: 11
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 186
+    KeyCount: 6
+    ComponentMask: 1
+  - Channel: 26
+    FirstKey: 192
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 194
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 196
+    KeyCount: 4
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 200
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 207
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 209
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 20
+    FirstKey: 211
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 21
+    FirstKey: 218
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 22
+    FirstKey: 220
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 23
+    FirstKey: 222
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 24
+    FirstKey: 229
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 25
+    FirstKey: 231
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 233
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 236
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 239
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 32
+    FirstKey: 242
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 33
+    FirstKey: 244
+    KeyCount: 9
+    ComponentMask: 7
+  - Channel: 34
+    FirstKey: 253
+    KeyCount: 9
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 262
+    KeyCount: 11
+    ComponentMask: 1
+  - Channel: 1
+    FirstKey: 273
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 276
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 279
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 281
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 20
+    FirstKey: 283
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 21
+    FirstKey: 286
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 22
+    FirstKey: 288
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 23
+    FirstKey: 290
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 24
+    FirstKey: 293
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 25
+    FirstKey: 295
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 297
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 300
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 303
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 305
+    KeyCount: 4
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 309
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 32
+    FirstKey: 312
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 33
+    FirstKey: 315
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 34
+    FirstKey: 317
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 319
+    KeyCount: 8
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 327
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 330
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 333
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 20
+    FirstKey: 336
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 21
+    FirstKey: 339
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 22
+    FirstKey: 341
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 343
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 345
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 347
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 348
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 350
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 352
+    KeyCount: 4
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 356
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 363
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 365
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 20
+    FirstKey: 367
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 21
+    FirstKey: 374
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 22
+    FirstKey: 376
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 23
+    FirstKey: 378
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 24
+    FirstKey: 385
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 25
+    FirstKey: 387
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 389
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 390
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 391
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 393
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 395
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 397
+    KeyCount: 6
+    ComponentMask: 1
+  - Channel: 38
+    FirstKey: 403
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 39
+    FirstKey: 406
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 408
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 38
+    FirstKey: 415
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 417
+    KeyCount: 9
+    ComponentMask: 1
+  - Channel: 38
+    FirstKey: 426
+    KeyCount: 4
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 430
+    KeyCount: 9
+    ComponentMask: 1
+  - Channel: 38
+    FirstKey: 439
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 441
+    KeyCount: 9
+    ComponentMask: 1
+  - Channel: 38
+    FirstKey: 450
+    KeyCount: 16
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 466
+    KeyCount: 8
+    ComponentMask: 1
+  - Channel: 38
+    FirstKey: 474
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 40
+    FirstKey: 476
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 41
+    FirstKey: 478
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 480
+    KeyCount: 9
+    ComponentMask: 1
+  - Channel: 38
+    FirstKey: 489
+    KeyCount: 16
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 505
+    KeyCount: 8
+    ComponentMask: 1
+  - Channel: 9
+    FirstKey: 513
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 11
+    FirstKey: 515
+    KeyCount: 18
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 533
+    KeyCount: 15
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 548
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 550
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 552
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 553
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 554
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 555
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 556
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 32
+    FirstKey: 557
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 33
+    FirstKey: 558
+    KeyCount: 39
+    ComponentMask: 7
+  - Channel: 34
+    FirstKey: 597
+    KeyCount: 39
+    ComponentMask: 7
+  - Channel: 35
+    FirstKey: 636
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 36
+    FirstKey: 638
+    KeyCount: 18
+    ComponentMask: 1
+  - Channel: 37
+    FirstKey: 656
+    KeyCount: 5
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 661
+    KeyCount: 21
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 682
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 683
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 684
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 686
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 687
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 689
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 690
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 691
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 4
+    FirstKey: 692
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 27
+    FirstKey: 693
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 694
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 695
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 696
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 697
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 698
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 700
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 4
+    FirstKey: 701
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 27
+    FirstKey: 702
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 704
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 706
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 708
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 32
+    FirstKey: 710
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 33
+    FirstKey: 712
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 34
+    FirstKey: 714
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 716
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 718
+    KeyCount: 4
+    ComponentMask: 1
+  - Channel: 4
+    FirstKey: 722
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 27
+    FirstKey: 723
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 724
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 725
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 726
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 727
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 728
+    KeyCount: 9
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 737
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 4
+    FirstKey: 739
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 27
+    FirstKey: 740
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 741
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 742
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 743
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 32
+    FirstKey: 745
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 33
+    FirstKey: 746
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 34
+    FirstKey: 747
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 748
+    KeyCount: 8
+    ComponentMask: 1
+  - Channel: 9
+    FirstKey: 756
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 11
+    FirstKey: 758
+    KeyCount: 10
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 768
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 771
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 774
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 777
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 778
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 779
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 782
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 785
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 32
+    FirstKey: 788
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 33
+    FirstKey: 789
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 34
+    FirstKey: 792
+    KeyCount: 4
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 796
+    KeyCount: 11
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 807
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 810
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 812
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 20
+    FirstKey: 814
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 21
+    FirstKey: 817
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 22
+    FirstKey: 819
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 23
+    FirstKey: 821
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 24
+    FirstKey: 824
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 25
+    FirstKey: 826
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 828
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 829
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 830
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 831
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 833
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 32
+    FirstKey: 835
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 33
+    FirstKey: 837
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 34
+    FirstKey: 840
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 842
+    KeyCount: 6
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 848
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 855
+    KeyCount: 4
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 859
+    KeyCount: 4
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 863
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 865
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 867
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 870
+    KeyCount: 8
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 878
+    KeyCount: 8
+    ComponentMask: 7
+  - Channel: 32
+    FirstKey: 886
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 33
+    FirstKey: 889
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 34
+    FirstKey: 892
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 895
+    KeyCount: 13
+    ComponentMask: 1
+  - Channel: 7
+    FirstKey: 908
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 38
+    FirstKey: 910
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 39
+    FirstKey: 913
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 915
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 7
+    FirstKey: 922
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 9
+    FirstKey: 923
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 11
+    FirstKey: 925
+    KeyCount: 18
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 943
+    KeyCount: 15
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 958
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 960
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 962
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 963
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 964
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 965
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 966
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 32
+    FirstKey: 967
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 33
+    FirstKey: 968
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 34
+    FirstKey: 971
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 35
+    FirstKey: 974
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 36
+    FirstKey: 976
+    KeyCount: 18
+    ComponentMask: 1
+  - Channel: 37
+    FirstKey: 994
+    KeyCount: 5
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 999
+    KeyCount: 21
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 1020
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 1021
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 1022
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 27
+    FirstKey: 1023
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 1024
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 1025
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 1026
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1027
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 1
+    FirstKey: 1029
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 1032
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 9
+    FirstKey: 1033
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 10
+    FirstKey: 1035
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 11
+    FirstKey: 1037
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 13
+    FirstKey: 1044
+    KeyCount: 1
+    ComponentMask: 3
+  - Channel: 17
+    FirstKey: 1045
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 1052
+    KeyCount: 4
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 1056
+    KeyCount: 4
+    ComponentMask: 7
+  - Channel: 20
+    FirstKey: 1060
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 21
+    FirstKey: 1067
+    KeyCount: 4
+    ComponentMask: 7
+  - Channel: 22
+    FirstKey: 1071
+    KeyCount: 4
+    ComponentMask: 7
+  - Channel: 23
+    FirstKey: 1075
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 24
+    FirstKey: 1078
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 25
+    FirstKey: 1080
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 1082
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 1083
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 1084
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 1086
+    KeyCount: 7
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 1093
+    KeyCount: 7
+    ComponentMask: 7
+  - Channel: 32
+    FirstKey: 1100
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 33
+    FirstKey: 1103
+    KeyCount: 5
+    ComponentMask: 7
+  - Channel: 34
+    FirstKey: 1108
+    KeyCount: 5
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 1113
+    KeyCount: 9
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 1122
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 1123
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 1126
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 1129
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 20
+    FirstKey: 1132
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 21
+    FirstKey: 1135
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 22
+    FirstKey: 1137
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 1139
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 1140
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 1141
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 1144
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 1146
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 1148
+    KeyCount: 6
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 1154
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 1155
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 1158
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 1160
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 20
+    FirstKey: 1162
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 21
+    FirstKey: 1165
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 22
+    FirstKey: 1167
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 27
+    FirstKey: 1169
+    KeyCount: 7
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 1176
+    KeyCount: 5
+    ComponentMask: 7
+  - Channel: 29
+    FirstKey: 1181
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 30
+    FirstKey: 1184
+    KeyCount: 6
+    ComponentMask: 7
+  - Channel: 31
+    FirstKey: 1190
+    KeyCount: 4
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 1194
+    KeyCount: 7
+    ComponentMask: 1
+  - Channel: 7
+    FirstKey: 1201
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 8
+    FirstKey: 1202
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 9
+    FirstKey: 1204
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 11
+    FirstKey: 1206
+    KeyCount: 5
+    ComponentMask: 1
+  - Channel: 17
+    FirstKey: 1211
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 18
+    FirstKey: 1214
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 19
+    FirstKey: 1216
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 20
+    FirstKey: 1218
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 21
+    FirstKey: 1221
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 22
+    FirstKey: 1223
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 23
+    FirstKey: 1225
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 24
+    FirstKey: 1228
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 25
+    FirstKey: 1230
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 26
+    FirstKey: 1232
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1234
+    KeyCount: 9
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1243
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1245
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1247
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1250
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1251
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 1252
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 8
+    FirstKey: 1253
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 11
+    FirstKey: 1254
+    KeyCount: 4
+    ComponentMask: 1
+  - Channel: 13
+    FirstKey: 1258
+    KeyCount: 1
+    ComponentMask: 3
+  - Channel: 26
+    FirstKey: 1259
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 27
+    FirstKey: 1260
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 1261
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 1262
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 1264
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 26
+    FirstKey: 1265
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 27
+    FirstKey: 1266
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 1267
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 1268
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 43
+    FirstKey: 1269
+    KeyCount: 1
+    ComponentMask: 15
+  - Channel: 0
+    FirstKey: 1270
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 1271
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 26
+    FirstKey: 1273
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 27
+    FirstKey: 1275
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 1276
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 1277
+    KeyCount: 4
+    ComponentMask: 1
+  - Channel: 26
+    FirstKey: 1281
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 27
+    FirstKey: 1282
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 1283
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 1284
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 8
+    FirstKey: 1285
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 9
+    FirstKey: 1287
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 11
+    FirstKey: 1288
+    KeyCount: 5
+    ComponentMask: 1
+  - Channel: 12
+    FirstKey: 1293
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 13
+    FirstKey: 1294
+    KeyCount: 1
+    ComponentMask: 3
+  - Channel: 42
+    FirstKey: 1295
+    KeyCount: 4
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 1299
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1300
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 1301
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 1302
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 27
+    FirstKey: 1303
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 28
+    FirstKey: 1304
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 42
+    FirstKey: 1305
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 1306
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1307
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1308
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1310
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 1311
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1312
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1313
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 5
+    FirstKey: 1314
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 8
+    FirstKey: 1316
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 26
+    FirstKey: 1317
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 42
+    FirstKey: 1319
+    KeyCount: 4
+    ComponentMask: 1
+  Keys:
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 3, y: 0, z: 0, w: 0}
+  - Frame: 28
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 42
+    Value: {x: 6, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 7, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 8, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 9, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 10, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 8, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 11, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 12, y: 0, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 13, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 11, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.45, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 14, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 15, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 16, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: -0.8, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: -0.6, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: -0.5, y: 0, z: 0, w: 0}
+  - Frame: 22
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 3, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 17, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 18, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 19, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 18, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 19, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 18, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 19, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 20, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 21, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 22, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.5, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 23, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 24, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 25, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 26, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 27, y: 0, z: 0, w: 0}
+  - Frame: 26
+    Value: {x: 28, y: 0, z: 0, w: 0}
+  - Frame: 31
+    Value: {x: 29, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 30, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 31, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 32, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 33, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 34, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 35, y: 0, z: 0, w: 0}
+  - Frame: 31
+    Value: {x: 36, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.5, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 25, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 37, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 26, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 27, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 28, y: 0, z: 0, w: 0}
+  - Frame: 26
+    Value: {x: 29, y: 0, z: 0, w: 0}
+  - Frame: 31
+    Value: {x: 30, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 38, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 39, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 40, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 21, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 41, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 42, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 37
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 42, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 43, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 44, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 40
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 42, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 0.88, y: 2.41, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 4
+    Value: {x: 1.4875, y: 1.15, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 45, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 46, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.35, y: 2.5, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 47, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 48, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 49, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 50, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 51, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2, y: 2, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 50
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 52
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 1
+    Value: {x: 0.0016848318, y: 0.0014125119, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 0.0066482555, y: 0.005573696, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0.014753665, y: 0.012369025, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 0.025864445, y: 0.021683969, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 0.039844, y: 0.033403996, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 0.05655572, y: 0.047414597, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 0.075862974, y: 0.06360122, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 0.097629175, y: 0.08184934, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0.121717714, y: 0.10204445, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 0.147992, y: 0.124072, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0.17631541, y: 0.14781749, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 0.20655131, y: 0.17316636, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 0.2385631, y: 0.20000407, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0.27221423, y: 0.22821616, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 0.307368, y: 0.25768802, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 0.34388784, y: 0.28830516, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 0.38163725, y: 0.31995305, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 0.42047945, y: 0.3525172, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 0.46027792, y: 0.38588303, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 0.500896, y: 0.419936, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 0.54219717, y: 0.45456168, z: 0, w: 0}
+  - Frame: 22
+    Value: {x: 0.58404475, y: 0.48964545, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 0.6263022, y: 0.52507275, z: 0, w: 0}
+  - Frame: 24
+    Value: {x: 0.6688328, y: 0.5607292, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 0.71150005, y: 0.59650004, z: 0, w: 0}
+  - Frame: 26
+    Value: {x: 0.75416726, y: 0.632271, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 0.79669785, y: 0.6679273, z: 0, w: 0}
+  - Frame: 28
+    Value: {x: 0.83895534, y: 0.7033547, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 0.88080287, y: 0.7384384, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 0.92210406, y: 0.7730641, z: 0, w: 0}
+  - Frame: 31
+    Value: {x: 0.9627221, y: 0.80711704, z: 0, w: 0}
+  - Frame: 32
+    Value: {x: 1.0025206, y: 0.84048283, z: 0, w: 0}
+  - Frame: 33
+    Value: {x: 1.0413629, y: 0.87304705, z: 0, w: 0}
+  - Frame: 34
+    Value: {x: 1.0791122, y: 0.9046949, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 1.115632, y: 0.9353121, z: 0, w: 0}
+  - Frame: 36
+    Value: {x: 1.1507858, y: 0.96478397, z: 0, w: 0}
+  - Frame: 37
+    Value: {x: 1.184437, y: 0.9929961, z: 0, w: 0}
+  - Frame: 38
+    Value: {x: 1.2164488, y: 1.0198337, z: 0, w: 0}
+  - Frame: 39
+    Value: {x: 1.2466847, y: 1.0451826, z: 0, w: 0}
+  - Frame: 40
+    Value: {x: 1.2750081, y: 1.0689281, z: 0, w: 0}
+  - Frame: 41
+    Value: {x: 1.3012824, y: 1.0909556, z: 0, w: 0}
+  - Frame: 42
+    Value: {x: 1.3253709, y: 1.1111507, z: 0, w: 0}
+  - Frame: 43
+    Value: {x: 1.3471371, y: 1.1293988, z: 0, w: 0}
+  - Frame: 44
+    Value: {x: 1.3664443, y: 1.1455855, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 1.3831562, y: 1.1595962, z: 0, w: 0}
+  - Frame: 46
+    Value: {x: 1.3971357, y: 1.1713161, z: 0, w: 0}
+  - Frame: 47
+    Value: {x: 1.4082465, y: 1.1806312, z: 0, w: 0}
+  - Frame: 48
+    Value: {x: 1.4163518, y: 1.1874264, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 1.4213152, y: 1.1915876, z: 0, w: 0}
+  - Frame: 50
+    Value: {x: 1.423, y: 1.193, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 50
+    Value: {x: 1.9625, y: 2.7, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 46, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 52, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 53, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 54, y: 0, z: 0, w: 0}
+  - Frame: 24
+    Value: {x: 55, y: 0, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 56, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 57, y: 0, z: 0, w: 0}
+  - Frame: 38
+    Value: {x: 56, y: 0, z: 0, w: 0}
+  - Frame: 41
+    Value: {x: 57, y: 0, z: 0, w: 0}
+  - Frame: 50
+    Value: {x: 58, y: 0, z: 0, w: 0}
+  - Frame: 57
+    Value: {x: 59, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 60, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 61, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 62, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 63, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 64, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 65, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 66, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 67, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 0.5, y: 0, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 0, y: 0.61, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 15
+    Value: {x: 4, y: 1.3, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 0, y: 1.2, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 15
+    Value: {x: 5.15, y: 1.25, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 0, y: 1.91, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 15
+    Value: {x: 5.6, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0.18, y: 2.6, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0.05, y: 2.69, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 3
+    Value: {x: 1.45, y: 1, z: 1, w: 0}
+  - Frame: 11
+    Value: {x: 2.15, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0.1, y: 0.25, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 0.1, y: 0.6, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 0.2, y: 1.5, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0.21, y: 1.27, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 0.09, y: 1.17, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 0.21, y: 1.5, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 0.31, y: 1.7, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 0.19, y: 0.9, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 3
+    Value: {x: 2.6, y: 0.5, z: 1, w: 0}
+  - Frame: 5
+    Value: {x: 2.9, y: 1.2, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 3.95, y: 3, z: 1, w: 0}
+  - Frame: 11
+    Value: {x: 4.55, y: 2.54, z: 1, w: 0}
+  - Frame: 15
+    Value: {x: 4.92, y: 2.4, z: 1, w: 0}
+  - Frame: 27
+    Value: {x: 3.7, y: 3, z: 1, w: 0}
+  - Frame: 30
+    Value: {x: 2.9, y: 3.4, z: 1, w: 0}
+  - Frame: 35
+    Value: {x: 3.75, y: 1.8, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 68, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 69, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 70, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 71, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 72, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 73, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 74, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 73, y: 0, z: 0, w: 0}
+  - Frame: 26
+    Value: {x: 75, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 76, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 77, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 1.92, y: 1.18, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 14
+    Value: {x: 2.7, y: 2.36, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 1.45, y: 3.1, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 14
+    Value: {x: 1.85, y: 1.75, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0.56, y: 3.95, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 14
+    Value: {x: 2.14, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.875, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0.1, y: 1.4, z: 0, w: 0}
+  - Frame: 34
+    Value: {x: 0.25, y: 1.9, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.1, y: 3.75, z: 1, w: 0}
+  - Frame: 14
+    Value: {x: 1.07, y: 2.8, z: 1, w: 0}
+  - Frame: 34
+    Value: {x: 1.6, y: 3.8, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 34
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.1, y: 2.4, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 0.05, y: 2.9, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: -0.4, y: 2.69, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0.55, y: 2.25, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.65, y: 1, z: 1, w: 0}
+  - Frame: 7
+    Value: {x: 1.28, y: 1, z: 1, w: 0}
+  - Frame: 14
+    Value: {x: 1.35, y: 1.35, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 34
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 1, y: 0.7, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 14
+    Value: {x: 1, y: 1.4, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 78, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 79, y: 0, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 80, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 81, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 82, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 83, y: 0, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 84, y: 0, z: 0, w: 0}
+  - Frame: 34
+    Value: {x: 85, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 2.15, y: 2.45, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 2.35, y: 2.2, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 1.6, y: 1.52, z: 1, w: 0}
+  - Frame: 11
+    Value: {x: 1.3, y: 1.25, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1.2, y: 2.8, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 1.4, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.875, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 0.15, y: 1.85, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.1, y: 3.75, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 1.32, y: 3.7, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -0.415, y: 2.35, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 0.7, y: 2.55, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 1.7, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 86, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 87, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 88, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 89, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 2.15, y: 2.65, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 1.7, y: 1.7, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 2.15, y: 2.65, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 2.45, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 2.15, y: 2.65, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 2.45, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0.18, y: 1.875, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.155, y: 3.75, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.64, y: 2.75, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 0.4, y: 3.45, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 0.85, y: 1.1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 90, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 91, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 92, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 93, y: 0, z: 0, w: 0}
+  - Frame: 22
+    Value: {x: 94, y: 0, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 95, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 0.95, y: 2.25, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 1.2, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 70, w: 0}
+  - Frame: 23
+    Value: {x: 0, y: 0, z: 75, w: 0}
+  - Frame: 0
+    Value: {x: 96, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 97, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 98, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 99, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 100, y: 0, z: 0, w: 0}
+  - Frame: 24
+    Value: {x: 101, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 102, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 103, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 104, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 105, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 106, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 107, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 108, y: 0, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 109, y: 0, z: 0, w: 0}
+  - Frame: 46
+    Value: {x: 110, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 111, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 8, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 34
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 103, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 104, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 105, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 106, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 107, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 108, y: 0, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 109, y: 0, z: 0, w: 0}
+  - Frame: 34
+    Value: {x: 110, y: 0, z: 0, w: 0}
+  - Frame: 38
+    Value: {x: 111, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 8, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 103, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 104, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 105, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 106, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 107, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 108, y: 0, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 109, y: 0, z: 0, w: 0}
+  - Frame: 46
+    Value: {x: 110, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 111, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 1
+    Value: {x: 0.0063703707, y: 0.031851854, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 0.024296299, y: 0.12148149, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0.051999997, y: 0.26000002, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 0.08770372, y: 0.43851855, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 0.12962964, y: 0.6481482, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 0.17600001, y: 0.88000005, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 0.22503702, y: 1.1251853, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 0.274963, y: 1.3748147, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0.32400003, y: 1.6200001, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 0.3703704, y: 1.8518518, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0.41229632, y: 2.0614817, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 0.448, y: 2.24, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 0.4757037, y: 2.3785186, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0.49362963, y: 2.4681485, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 0.5, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 112, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 113, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 114, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 115, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 116, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 114, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 115, y: 0, z: 0, w: 0}
+  - Frame: 40
+    Value: {x: 116, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 2, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: -1.8, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 112, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 113, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 114, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 115, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 116, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 114, y: 0, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 115, y: 0, z: 0, w: 0}
+  - Frame: 31
+    Value: {x: 116, y: 0, z: 0, w: 0}
+  - Frame: 34
+    Value: {x: 117, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 1
+    Value: {x: 0.0063703707, y: 0.031851854, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 0.024296299, y: 0.12148149, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0.051999997, y: 0.26000002, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 0.08770372, y: 0.43851855, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 0.12962964, y: 0.6481482, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 0.17600001, y: 0.88000005, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 0.22503702, y: 1.1251853, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 0.274963, y: 1.3748147, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0.32400003, y: 1.6200001, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 0.3703704, y: 1.8518518, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0.41229632, y: 2.0614817, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 0.448, y: 2.24, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 0.4757037, y: 2.3785186, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0.49362963, y: 2.4681485, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 0.5, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 112, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 113, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 114, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 115, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 116, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 114, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 115, y: 0, z: 0, w: 0}
+  - Frame: 40
+    Value: {x: 116, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.5, y: 2.5, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 3, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 118, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 119, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 120, y: 0, z: 0, w: 0}
+  - Frame: 40
+    Value: {x: 121, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 122, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 123, y: 0, z: 0, w: 0}
+  - Frame: 53
+    Value: {x: 124, y: 0, z: 0, w: 0}
+  - Frame: 57
+    Value: {x: 125, y: 0, z: 0, w: 0}
+  - Frame: 61
+    Value: {x: 126, y: 0, z: 0, w: 0}
+  - Frame: 65
+    Value: {x: 122, y: 0, z: 0, w: 0}
+  - Frame: 69
+    Value: {x: 123, y: 0, z: 0, w: 0}
+  - Frame: 73
+    Value: {x: 124, y: 0, z: 0, w: 0}
+  - Frame: 77
+    Value: {x: 125, y: 0, z: 0, w: 0}
+  - Frame: 81
+    Value: {x: 126, y: 0, z: 0, w: 0}
+  - Frame: 85
+    Value: {x: 124, y: 0, z: 0, w: 0}
+  - Frame: 89
+    Value: {x: 125, y: 0, z: 0, w: 0}
+  - Frame: 93
+    Value: {x: 126, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 53
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 57
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 61
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 65
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 69
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 73
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 77
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 81
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 85
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 89
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 93
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 97
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 11, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 45
+    Value: {x: 20, y: 2.2, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0.14, y: 2.54, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.05875, y: 2.53125, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.18, y: 0.69, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.2, y: 1.5875, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.7, y: 2.47, z: 0, w: 0}
+  - Frame: 1
+    Value: {x: 0.6998376, y: 2.47, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 0.6993457, y: 2.47, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0.6985168, y: 2.47, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 0.6973435, y: 2.47, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 0.6958186, y: 2.47, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 0.6939346, y: 2.47, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 0.6916842, y: 2.47, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 0.68906, y: 2.47, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0.6860546, y: 2.47, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 0.6826607, y: 2.47, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0.6788709, y: 2.47, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 0.6746779, y: 2.47, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 0.6700742, y: 2.47, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0.6650526, y: 2.47, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 0.6596056, y: 2.47, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 0.6537259, y: 2.47, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 0.64740616, y: 2.47, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 0.64063895, y: 2.47, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 0.6334169, y: 2.47, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 0.62573266, y: 2.47, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 0.6175789, y: 2.47, z: 0, w: 0}
+  - Frame: 22
+    Value: {x: 0.6089483, y: 2.47, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 0.59983337, y: 2.47, z: 0, w: 0}
+  - Frame: 24
+    Value: {x: 0.59022677, y: 2.47, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 0.5801212, y: 2.47, z: 0, w: 0}
+  - Frame: 26
+    Value: {x: 0.56950927, y: 2.47, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 0.5583836, y: 2.47, z: 0, w: 0}
+  - Frame: 28
+    Value: {x: 0.54673684, y: 2.47, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 0.53456163, y: 2.47, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 0.5218505, y: 2.47, z: 0, w: 0}
+  - Frame: 31
+    Value: {x: 0.5085963, y: 2.47, z: 0, w: 0}
+  - Frame: 32
+    Value: {x: 0.49479148, y: 2.47, z: 0, w: 0}
+  - Frame: 33
+    Value: {x: 0.4804287, y: 2.47, z: 0, w: 0}
+  - Frame: 34
+    Value: {x: 0.46550065, y: 2.47, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 0.45, y: 2.47, z: 0, w: 0}
+  - Frame: 36
+    Value: {x: 0.35224134, y: 2.5270374, z: 0, w: 0}
+  - Frame: 37
+    Value: {x: 0.18723175, y: 2.6329632, z: 0, w: 0}
+  - Frame: 38
+    Value: {x: 0.1, y: 2.69, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0.725, z: 1, w: 0}
+  - Frame: 1
+    Value: {x: 1.0001876, y: 0.725, z: 1, w: 0}
+  - Frame: 2
+    Value: {x: 1.0007644, y: 0.725, z: 1, w: 0}
+  - Frame: 3
+    Value: {x: 1.0017511, y: 0.725, z: 1, w: 0}
+  - Frame: 4
+    Value: {x: 1.0031688, y: 0.725, z: 1, w: 0}
+  - Frame: 5
+    Value: {x: 1.0050385, y: 0.725, z: 1, w: 0}
+  - Frame: 6
+    Value: {x: 1.007381, y: 0.725, z: 1, w: 0}
+  - Frame: 7
+    Value: {x: 1.0102171, y: 0.725, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 1.0135679, y: 0.725, z: 1, w: 0}
+  - Frame: 9
+    Value: {x: 1.0174543, y: 0.725, z: 1, w: 0}
+  - Frame: 10
+    Value: {x: 1.0218971, y: 0.725, z: 1, w: 0}
+  - Frame: 11
+    Value: {x: 1.0269172, y: 0.725, z: 1, w: 0}
+  - Frame: 12
+    Value: {x: 1.0325358, y: 0.725, z: 1, w: 0}
+  - Frame: 13
+    Value: {x: 1.0387734, y: 0.725, z: 1, w: 0}
+  - Frame: 14
+    Value: {x: 1.0456513, y: 0.725, z: 1, w: 0}
+  - Frame: 15
+    Value: {x: 1.0531902, y: 0.725, z: 1, w: 0}
+  - Frame: 16
+    Value: {x: 1.061411, y: 0.725, z: 1, w: 0}
+  - Frame: 17
+    Value: {x: 1.0703348, y: 0.725, z: 1, w: 0}
+  - Frame: 18
+    Value: {x: 1.0799824, y: 0.725, z: 1, w: 0}
+  - Frame: 19
+    Value: {x: 1.0903746, y: 0.725, z: 1, w: 0}
+  - Frame: 20
+    Value: {x: 1.1015326, y: 0.725, z: 1, w: 0}
+  - Frame: 21
+    Value: {x: 1.113477, y: 0.725, z: 1, w: 0}
+  - Frame: 22
+    Value: {x: 1.1262289, y: 0.725, z: 1, w: 0}
+  - Frame: 23
+    Value: {x: 1.1398091, y: 0.725, z: 1, w: 0}
+  - Frame: 24
+    Value: {x: 1.1542387, y: 0.725, z: 1, w: 0}
+  - Frame: 25
+    Value: {x: 1.1695385, y: 0.725, z: 1, w: 0}
+  - Frame: 26
+    Value: {x: 1.1857295, y: 0.725, z: 1, w: 0}
+  - Frame: 27
+    Value: {x: 1.2028325, y: 0.725, z: 1, w: 0}
+  - Frame: 28
+    Value: {x: 1.2208685, y: 0.725, z: 1, w: 0}
+  - Frame: 29
+    Value: {x: 1.2398583, y: 0.725, z: 1, w: 0}
+  - Frame: 30
+    Value: {x: 1.2598228, y: 0.725, z: 1, w: 0}
+  - Frame: 31
+    Value: {x: 1.2807832, y: 0.725, z: 1, w: 0}
+  - Frame: 32
+    Value: {x: 1.3027601, y: 0.725, z: 1, w: 0}
+  - Frame: 33
+    Value: {x: 1.3257747, y: 0.725, z: 1, w: 0}
+  - Frame: 34
+    Value: {x: 1.3498477, y: 0.725, z: 1, w: 0}
+  - Frame: 35
+    Value: {x: 1.375, y: 0.725, z: 1, w: 0}
+  - Frame: 36
+    Value: {x: 1.5423831, y: 0.74144685, z: 1, w: 0}
+  - Frame: 37
+    Value: {x: 1.826313, y: 0.7719908, z: 1, w: 0}
+  - Frame: 38
+    Value: {x: 1.9765625, y: 0.7884375, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 2.5, y: 2.5, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 3, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 127, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 128, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 129, y: 0, z: 0, w: 0}
+  - Frame: 40
+    Value: {x: 130, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 131, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 132, y: 0, z: 0, w: 0}
+  - Frame: 53
+    Value: {x: 133, y: 0, z: 0, w: 0}
+  - Frame: 57
+    Value: {x: 134, y: 0, z: 0, w: 0}
+  - Frame: 61
+    Value: {x: 135, y: 0, z: 0, w: 0}
+  - Frame: 65
+    Value: {x: 131, y: 0, z: 0, w: 0}
+  - Frame: 69
+    Value: {x: 132, y: 0, z: 0, w: 0}
+  - Frame: 73
+    Value: {x: 133, y: 0, z: 0, w: 0}
+  - Frame: 77
+    Value: {x: 134, y: 0, z: 0, w: 0}
+  - Frame: 81
+    Value: {x: 135, y: 0, z: 0, w: 0}
+  - Frame: 85
+    Value: {x: 133, y: 0, z: 0, w: 0}
+  - Frame: 89
+    Value: {x: 134, y: 0, z: 0, w: 0}
+  - Frame: 93
+    Value: {x: 135, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 16, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 6, y: 0, z: 0, w: 0}
+  - Frame: 22
+    Value: {x: 10, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 16, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 136, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 137, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 138, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 139, y: 0, z: 0, w: 0}
+  - Frame: 24
+    Value: {x: 140, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 141, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 142, y: 0, z: 0, w: 0}
+  - Frame: 38
+    Value: {x: 143, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 144, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 145, y: 0, z: 0, w: 0}
+  - Frame: 53
+    Value: {x: 143, y: 0, z: 0, w: 0}
+  - Frame: 57
+    Value: {x: 144, y: 0, z: 0, w: 0}
+  - Frame: 61
+    Value: {x: 145, y: 0, z: 0, w: 0}
+  - Frame: 65
+    Value: {x: 143, y: 0, z: 0, w: 0}
+  - Frame: 69
+    Value: {x: 144, y: 0, z: 0, w: 0}
+  - Frame: 73
+    Value: {x: 145, y: 0, z: 0, w: 0}
+  - Frame: 77
+    Value: {x: 143, y: 0, z: 0, w: 0}
+  - Frame: 81
+    Value: {x: 144, y: 0, z: 0, w: 0}
+  - Frame: 85
+    Value: {x: 145, y: 0, z: 0, w: 0}
+  - Frame: 89
+    Value: {x: 143, y: 0, z: 0, w: 0}
+  - Frame: 93
+    Value: {x: 144, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 16, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 146, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 147, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 148, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 149, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 16, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.08, y: 2.52, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.3475001, y: 2.71875, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.22, y: 0.61, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.075, y: 1.3, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 17, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 18, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.875, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 0.16, y: 2.45, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.1, y: 3.75, z: 1, w: 0}
+  - Frame: 2
+    Value: {x: 0.8882156, y: 2.296875, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: -0.22, y: 2.19, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 0, y: 0.9, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 2
+    Value: {x: 0.8625, y: 1.3125, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 40, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 21, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: -0.8, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: -0.6, y: 0, z: 0, w: 0}
+  - Frame: 24
+    Value: {x: -0.5, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.08, y: 2.52, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.3475001, y: 2.71875, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.22, y: 0.61, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.075, y: 1.3, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 17, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 19, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 18, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 19, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 18, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 19, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 18, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 19, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 20, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 0.6, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.16, y: 2.45, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.8882156, y: 2.296875, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -0.22, y: 2.19, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: -0.15, y: 2.19, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0.9, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.8625, y: 1.3125, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 21, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 22, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 21, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 22, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 21, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 22, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 21, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 41, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 2.25, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 150, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 151, y: 0, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 152, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 153, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 154, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 155, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 156, y: 0, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 157, y: 0, z: 0, w: 0}
+  - Frame: 33
+    Value: {x: 158, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 2.2, y: 3.5, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 2.2, y: 2.6, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 11
+    Value: {x: 2.4, y: 1, z: 1, w: 0}
+  - Frame: 14
+    Value: {x: 2.5, y: 3, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0.05, y: 2.2, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.2, y: 3.35, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 33
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 2.2, y: 3.5, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 2.2, y: 2.586, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 11
+    Value: {x: 2.15, y: 0.825, z: 1, w: 0}
+  - Frame: 14
+    Value: {x: 2.15, y: 2.774575, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.8, y: 2.8, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 0.8, y: 2.4, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 0.65, y: 2.15, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.2, y: 1, z: 1, w: 0}
+  - Frame: 10
+    Value: {x: 1.28, y: 1.5, z: 1, w: 0}
+  - Frame: 13
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 37
+    Value: {x: 0.6, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 159, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 160, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 161, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 162, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 163, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 164, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 165, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 164, y: 0, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 165, y: 0, z: 0, w: 0}
+  - Frame: 33
+    Value: {x: 166, y: 0, z: 0, w: 0}
+  - Frame: 37
+    Value: {x: 167, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: -1.15, y: 1.3, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 1.95, y: 2, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 0.9, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 3.75, y: 1.32, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 2.2, y: 2.15, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 1.5, y: 1.88, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0.1, y: 2.8, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.1, y: 1.75, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.3, y: 1.1, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 0.16, y: 1.2, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.3, y: 1.7, z: 1, w: 0}
+  - Frame: 18
+    Value: {x: 1.1, y: 1.65, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.88, y: 2.54, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 0.8, y: 2.55, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: -0.4, y: 3, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0.6, z: 1, w: 0}
+  - Frame: 5
+    Value: {x: 0.85, y: 0.6, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 168, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 169, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 170, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 171, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 172, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 173, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0.5, y: 4.2, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 2.45, y: 4.2, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 3.2, y: 4.2, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 9
+    Value: {x: 3.15, y: 1.7, z: 1, w: 0}
+  - Frame: 12
+    Value: {x: 6.5, y: 1.7, z: 1, w: 0}
+  - Frame: 17
+    Value: {x: 8.2, y: 1.7, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0.15, y: 2.35, z: 0, w: 0}
+  - Frame: 37
+    Value: {x: 0.15, y: 2.15, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.2, y: 2.65, z: 1, w: 0}
+  - Frame: 37
+    Value: {x: 1.3, y: 3.15, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 37
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: -0.3, y: 4.2, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0.4, y: 4.2, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 2.4, y: 4.2, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 3.2, y: 4.2, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 2.4, y: 4.2, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 0.8, y: 4.2, z: 0, w: 0}
+  - Frame: 33
+    Value: {x: -0.5, y: 4.2, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 6
+    Value: {x: 1.5, y: 1.5, z: 1, w: 0}
+  - Frame: 9
+    Value: {x: 2.8, y: 1.5, z: 1, w: 0}
+  - Frame: 12
+    Value: {x: 6.5, y: 1.5, z: 1, w: 0}
+  - Frame: 17
+    Value: {x: 8, y: 1.5, z: 1, w: 0}
+  - Frame: 25
+    Value: {x: 6.5, y: 1.5, z: 1, w: 0}
+  - Frame: 29
+    Value: {x: 3.6, y: 2, z: 1, w: 0}
+  - Frame: 33
+    Value: {x: 1.2, y: 1.5, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 41
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 0.85, y: 2.65, z: 0, w: 0}
+  - Frame: 37
+    Value: {x: 0.65, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 5
+    Value: {x: 1.2, y: 0.9, z: 1, w: 0}
+  - Frame: 37
+    Value: {x: 0.85, y: 0.9, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 174, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 175, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 176, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 177, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 178, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 179, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 180, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 181, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 182, y: 0, z: 0, w: 0}
+  - Frame: 29
+    Value: {x: 183, y: 0, z: 0, w: 0}
+  - Frame: 33
+    Value: {x: 184, y: 0, z: 0, w: 0}
+  - Frame: 37
+    Value: {x: 185, y: 0, z: 0, w: 0}
+  - Frame: 41
+    Value: {x: 186, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 0.95, y: 2.25, z: 0, w: 0}
+  - Frame: 26
+    Value: {x: 1.2, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 70, w: 0}
+  - Frame: 26
+    Value: {x: 0, y: 0, z: 75, w: 0}
+  - Frame: 0
+    Value: {x: 96, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 97, y: 0, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 98, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 99, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 100, y: 0, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 101, y: 0, z: 0, w: 0}
+  - Frame: 31
+    Value: {x: 102, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.5, y: 2.5, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 3, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 118, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 119, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 120, y: 0, z: 0, w: 0}
+  - Frame: 40
+    Value: {x: 121, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 122, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 123, y: 0, z: 0, w: 0}
+  - Frame: 53
+    Value: {x: 124, y: 0, z: 0, w: 0}
+  - Frame: 57
+    Value: {x: 125, y: 0, z: 0, w: 0}
+  - Frame: 61
+    Value: {x: 126, y: 0, z: 0, w: 0}
+  - Frame: 65
+    Value: {x: 122, y: 0, z: 0, w: 0}
+  - Frame: 69
+    Value: {x: 123, y: 0, z: 0, w: 0}
+  - Frame: 73
+    Value: {x: 124, y: 0, z: 0, w: 0}
+  - Frame: 77
+    Value: {x: 125, y: 0, z: 0, w: 0}
+  - Frame: 81
+    Value: {x: 126, y: 0, z: 0, w: 0}
+  - Frame: 85
+    Value: {x: 124, y: 0, z: 0, w: 0}
+  - Frame: 89
+    Value: {x: 125, y: 0, z: 0, w: 0}
+  - Frame: 93
+    Value: {x: 126, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 53
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 57
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 61
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 65
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 69
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 73
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 77
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 81
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 85
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 89
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 93
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 97
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 11, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 45
+    Value: {x: 20, y: 2.2, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0.14, y: 2.54, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.05875, y: 2.53125, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.18, y: 0.69, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.2, y: 1.5875, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.7, y: 2.47, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 0.45, y: 2.47, z: 0, w: 0}
+  - Frame: 38
+    Value: {x: 0.1, y: 2.69, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0.725, z: 1, w: 0}
+  - Frame: 35
+    Value: {x: 1.375, y: 0.725, z: 1, w: 0}
+  - Frame: 38
+    Value: {x: 1.9765625, y: 0.7884375, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 2.5, y: 2.5, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 3, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 127, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 128, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 129, y: 0, z: 0, w: 0}
+  - Frame: 40
+    Value: {x: 130, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 131, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 132, y: 0, z: 0, w: 0}
+  - Frame: 53
+    Value: {x: 133, y: 0, z: 0, w: 0}
+  - Frame: 57
+    Value: {x: 134, y: 0, z: 0, w: 0}
+  - Frame: 61
+    Value: {x: 135, y: 0, z: 0, w: 0}
+  - Frame: 65
+    Value: {x: 131, y: 0, z: 0, w: 0}
+  - Frame: 69
+    Value: {x: 132, y: 0, z: 0, w: 0}
+  - Frame: 73
+    Value: {x: 133, y: 0, z: 0, w: 0}
+  - Frame: 77
+    Value: {x: 134, y: 0, z: 0, w: 0}
+  - Frame: 81
+    Value: {x: 135, y: 0, z: 0, w: 0}
+  - Frame: 85
+    Value: {x: 133, y: 0, z: 0, w: 0}
+  - Frame: 89
+    Value: {x: 134, y: 0, z: 0, w: 0}
+  - Frame: 93
+    Value: {x: 135, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 16, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 6, y: 0, z: 0, w: 0}
+  - Frame: 22
+    Value: {x: 10, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 16, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 136, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 137, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 138, y: 0, z: 0, w: 0}
+  - Frame: 18
+    Value: {x: 139, y: 0, z: 0, w: 0}
+  - Frame: 24
+    Value: {x: 140, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 141, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 142, y: 0, z: 0, w: 0}
+  - Frame: 38
+    Value: {x: 143, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 144, y: 0, z: 0, w: 0}
+  - Frame: 49
+    Value: {x: 145, y: 0, z: 0, w: 0}
+  - Frame: 53
+    Value: {x: 143, y: 0, z: 0, w: 0}
+  - Frame: 57
+    Value: {x: 144, y: 0, z: 0, w: 0}
+  - Frame: 61
+    Value: {x: 145, y: 0, z: 0, w: 0}
+  - Frame: 65
+    Value: {x: 143, y: 0, z: 0, w: 0}
+  - Frame: 69
+    Value: {x: 144, y: 0, z: 0, w: 0}
+  - Frame: 73
+    Value: {x: 145, y: 0, z: 0, w: 0}
+  - Frame: 77
+    Value: {x: 143, y: 0, z: 0, w: 0}
+  - Frame: 81
+    Value: {x: 144, y: 0, z: 0, w: 0}
+  - Frame: 85
+    Value: {x: 145, y: 0, z: 0, w: 0}
+  - Frame: 89
+    Value: {x: 143, y: 0, z: 0, w: 0}
+  - Frame: 93
+    Value: {x: 144, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.45, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.15, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.28, y: 2.35, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 187, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.6, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 188, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.45, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0.5, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 11
+    Value: {x: -1, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 189, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 190, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 191, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 192, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 193, y: 0, z: 0, w: 0}
+  - Frame: 41
+    Value: {x: 194, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 6, y: 6, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 2, y: 0.7, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 2, y: 1.2, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 2, y: 1.1, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 15
+    Value: {x: 1.675, y: 1.4, z: 1, w: 0}
+  - Frame: 19
+    Value: {x: 2.25, y: 2.4, z: 1, w: 0}
+  - Frame: 23
+    Value: {x: 2.6, y: 2.2, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 21
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 2.06, y: 1.5, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 1.9, y: 2.4, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 1.95, y: 2.7, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 15
+    Value: {x: 1.1, y: 3, z: 1, w: 0}
+  - Frame: 19
+    Value: {x: 1.45, y: 4.8, z: 1, w: 0}
+  - Frame: 23
+    Value: {x: 2.0526514, y: 5.4, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 25
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 0.9, y: 4.75, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 23
+    Value: {x: 1.1, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.15, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.28, y: 2.35, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 1.95, y: 0.6, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 2, y: 0.725, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 1.9, y: 2.3, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 1.95, y: 2.6, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 2.1, y: 2, z: 0, w: 0}
+  - Frame: 41
+    Value: {x: 2.29, y: 1, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 11
+    Value: {x: 1.6, y: 1.25, z: 1, w: 0}
+  - Frame: 15
+    Value: {x: 1.4, y: 1.45, z: 1, w: 0}
+  - Frame: 19
+    Value: {x: 1.52, y: 4.6, z: 1, w: 0}
+  - Frame: 23
+    Value: {x: 1.561875, y: 5.2, z: 1, w: 0}
+  - Frame: 35
+    Value: {x: 2.525, y: 2.3, z: 1, w: 0}
+  - Frame: 41
+    Value: {x: 1.725, y: 2, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 41
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 2, y: 1.325, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 2.03, y: 0.95, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 2.03, y: 1.07, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 2.1, y: 2.21, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 15
+    Value: {x: 0.9, y: 2.65, z: 1, w: 0}
+  - Frame: 19
+    Value: {x: 1.9980001, y: 1.9222383, z: 1, w: 0}
+  - Frame: 23
+    Value: {x: 2.1353626, y: 2.0664062, z: 1, w: 0}
+  - Frame: 35
+    Value: {x: 2.1086707, y: 4.442774, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 195, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 196, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 197, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 198, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 199, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 200, y: 0, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 201, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 202, y: 0, z: 0, w: 0}
+  - Frame: 41
+    Value: {x: 203, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.45, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 2, y: 1.2, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 2.3, y: 0.6, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 6
+    Value: {x: 1.85, y: 1.5, z: 1, w: 0}
+  - Frame: 9
+    Value: {x: 1.89, y: 1.2, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 0.9, y: 0.95, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 6
+    Value: {x: 1.16, y: 1.14, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.15, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.28, y: 2.35, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0.4, y: 0.9, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 3
+    Value: {x: 1.72, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 204, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 205, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 206, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 207, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 208, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 204, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.45, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 0.75, y: 0.76, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 13
+    Value: {x: 3.42, y: 1.52, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 2.6, y: 0.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 13
+    Value: {x: 2.1, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.15, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0.15, y: 1.3, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: -0.1, y: 1.3, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: -0.15, y: 1.3, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 0.015, y: 0.83, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 0.55, y: 0.85, z: 0, w: 0}
+  - Frame: 24
+    Value: {x: 0.3, y: 1.2, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.28, y: 2.35, z: 1, w: 0}
+  - Frame: 3
+    Value: {x: 1.6, y: 2.6, z: 1, w: 0}
+  - Frame: 13
+    Value: {x: 2.75, y: 1.66, z: 1, w: 0}
+  - Frame: 19
+    Value: {x: 3.4, y: 1.7, z: 1, w: 0}
+  - Frame: 24
+    Value: {x: 2.45, y: 2.4, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 24
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0.3, y: 0.5, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 0, y: 0.5, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: -0.1, y: 0.5, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 2.15, y: 0.6, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 1.94, y: 0.6, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 3
+    Value: {x: 2.65, y: 1, z: 1, w: 0}
+  - Frame: 6
+    Value: {x: 2.3, y: 1, z: 1, w: 0}
+  - Frame: 13
+    Value: {x: 2.3, y: 1.2, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 209, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 210, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 211, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 212, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 213, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 214, y: 0, z: 0, w: 0}
+  - Frame: 24
+    Value: {x: 215, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0, y: 2.45, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: -1, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 216, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 217, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 218, y: 0, z: 0, w: 0}
+  - Frame: 19
+    Value: {x: 219, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: -0.15, y: 2.45, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 13
+    Value: {x: 4.25, y: 4.25, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: -0.15, y: 2.45, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 13
+    Value: {x: 5.5, y: 2.5, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: -0.15, y: 2.45, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 13
+    Value: {x: 2.5, y: 5.5, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 220, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 221, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 222, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 223, y: 0, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 221, y: 0, z: 0, w: 0}
+  - Frame: 33
+    Value: {x: 222, y: 0, z: 0, w: 0}
+  - Frame: 38
+    Value: {x: 223, y: 0, z: 0, w: 0}
+  - Frame: 42
+    Value: {x: 221, y: 0, z: 0, w: 0}
+  - Frame: 48
+    Value: {x: 222, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 224, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 225, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 226, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 67, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 227, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 228, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 224, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 229, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 66, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.6, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 230, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 231, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 232, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 233, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 6, y: 6, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.75, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.28, y: 3.5, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 44, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 234, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.5, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.75, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.28, y: 3.5, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 234, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.5, y: 0.5, z: 0.5, w: 1}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.5, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 3.4, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.167, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.28, y: 2.43, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 235, y: 0, z: 0, w: 0}
+  - Frame: 1
+    Value: {x: 236, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 237, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 238, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.75, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.28, y: 3.5, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 43, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.35, y: 2, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 47, y: 0, z: 0, w: 0}
+  - Frame: 1
+    Value: {x: 48, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 49, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 50, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 51, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2, y: 2, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 239, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 240, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 241, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 242, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 243, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.5, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 1.15, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1.28, y: 2.35, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 244, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 42, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 42, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 243, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 2.6, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 244, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 42, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 12, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 23
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 245, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 246, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 247, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 248, y: 0, z: 0, w: 0}
+  Sprites:
+  - {fileID: 2050172368, guid: 2eaabadbb6383c14ebd430974c4f818b, type: 3}
+  - {fileID: -370394536, guid: 2eaabadbb6383c14ebd430974c4f818b, type: 3}
+  - {fileID: 187010016, guid: 2eaabadbb6383c14ebd430974c4f818b, type: 3}
+  - {fileID: 123867246, guid: 2eaabadbb6383c14ebd430974c4f818b, type: 3}
+  - {fileID: 274036410, guid: 2eaabadbb6383c14ebd430974c4f818b, type: 3}
+  - {fileID: -503313414, guid: 2eaabadbb6383c14ebd430974c4f818b, type: 3}
+  - {fileID: 221655135, guid: 2eaabadbb6383c14ebd430974c4f818b, type: 3}
+  - {fileID: -59359807, guid: 2eaabadbb6383c14ebd430974c4f818b, type: 3}
+  - {fileID: 705359294, guid: 2ae302edcbcbace46b213f791f4e33c5, type: 3}
+  - {fileID: 95084547, guid: 2ae302edcbcbace46b213f791f4e33c5, type: 3}
+  - {fileID: 906744114, guid: 2ae302edcbcbace46b213f791f4e33c5, type: 3}
+  - {fileID: -410350256, guid: 5b2e43e05e87f1045b9f25e9b7546a72, type: 3}
+  - {fileID: 636153812, guid: 5b2e43e05e87f1045b9f25e9b7546a72, type: 3}
+  - {fileID: -2127330278, guid: 5b2e43e05e87f1045b9f25e9b7546a72, type: 3}
+  - {fileID: 157875152, guid: 68d44b88c1558e044b2afba5bd65886d, type: 3}
+  - {fileID: -1338900226, guid: 68d44b88c1558e044b2afba5bd65886d, type: 3}
+  - {fileID: 1888269098, guid: e23b28ed1ad5104469228233e1d537b1, type: 3}
+  - {fileID: 1103413010, guid: 287f97ab96a01754c872ad3ec12ed936, type: 3}
+  - {fileID: 571779287, guid: 287f97ab96a01754c872ad3ec12ed936, type: 3}
+  - {fileID: 1492666470, guid: 287f97ab96a01754c872ad3ec12ed936, type: 3}
+  - {fileID: 1757954936, guid: 287f97ab96a01754c872ad3ec12ed936, type: 3}
+  - {fileID: 326005868, guid: 8d1bcfdeca05fe04e819c0e7e61916f6, type: 3}
+  - {fileID: -1741359838, guid: 8d1bcfdeca05fe04e819c0e7e61916f6, type: 3}
+  - {fileID: 1744054836, guid: 9ba7cc37e20f61348b5ebc01d0aae871, type: 3}
+  - {fileID: -28759546, guid: 9ba7cc37e20f61348b5ebc01d0aae871, type: 3}
+  - {fileID: -1835812757, guid: 9ba7cc37e20f61348b5ebc01d0aae871, type: 3}
+  - {fileID: 987786911, guid: 9ba7cc37e20f61348b5ebc01d0aae871, type: 3}
+  - {fileID: -191649765, guid: 9ba7cc37e20f61348b5ebc01d0aae871, type: 3}
+  - {fileID: 421967026, guid: 9ba7cc37e20f61348b5ebc01d0aae871, type: 3}
+  - {fileID: 1817229514, guid: 9ba7cc37e20f61348b5ebc01d0aae871, type: 3}
+  - {fileID: 731421737, guid: 9ba7cc37e20f61348b5ebc01d0aae871, type: 3}
+  - {fileID: 1224492054, guid: 4008defae62c5714d93afe3c26fd6cf4, type: 3}
+  - {fileID: 1518207250, guid: 4008defae62c5714d93afe3c26fd6cf4, type: 3}
+  - {fileID: -1142219958, guid: 4008defae62c5714d93afe3c26fd6cf4, type: 3}
+  - {fileID: 1195543828, guid: 4008defae62c5714d93afe3c26fd6cf4, type: 3}
+  - {fileID: 1836961583, guid: 4008defae62c5714d93afe3c26fd6cf4, type: 3}
+  - {fileID: -1481068095, guid: 4008defae62c5714d93afe3c26fd6cf4, type: 3}
+  - {fileID: -2104289899, guid: 9ba7cc37e20f61348b5ebc01d0aae871, type: 3}
+  - {fileID: -548249466, guid: 4008defae62c5714d93afe3c26fd6cf4, type: 3}
+  - {fileID: -1321928754, guid: 4008defae62c5714d93afe3c26fd6cf4, type: 3}
+  - {fileID: -634864694, guid: 8d1bcfdeca05fe04e819c0e7e61916f6, type: 3}
+  - {fileID: -947302342, guid: 8d1bcfdeca05fe04e819c0e7e61916f6, type: 3}
+  - {fileID: 568235018, guid: edab07dcde7d19c44a07cf9eab945790, type: 3}
+  - {fileID: 1290755926, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
+  - {fileID: -1920426721, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
+  - {fileID: -37317447, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: -2123121273, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: -1744709528, guid: 5f0fa1442efe30a46835057f56163965, type: 3}
+  - {fileID: -832026401, guid: 5f0fa1442efe30a46835057f56163965, type: 3}
+  - {fileID: -2006580519, guid: 5f0fa1442efe30a46835057f56163965, type: 3}
+  - {fileID: -1230633978, guid: 5f0fa1442efe30a46835057f56163965, type: 3}
+  - {fileID: 64970280, guid: 5f0fa1442efe30a46835057f56163965, type: 3}
+  - {fileID: -528468651, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: 931865162, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: 824067770, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: -1848405802, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: 810714054, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: -89139835, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: 1333187873, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: 1296515728, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: 127909009, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: -221033801, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: -263598246, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: -950947001, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: -890328385, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: -866393648, guid: 66c06bd9cadb3d8498f8b4265a021230, type: 3}
+  - {fileID: 620256188, guid: cf69f8a6dcd84d94689a9822ce9bb957, type: 3}
+  - {fileID: -1788987316, guid: a79f884b92ef0a740a95a465369c2cbc, type: 3}
+  - {fileID: -912545000, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+  - {fileID: 147291549, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+  - {fileID: 1353735609, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+  - {fileID: -552905067, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+  - {fileID: -235620796, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+  - {fileID: -373961721, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+  - {fileID: -255179121, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+  - {fileID: -2049018463, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+  - {fileID: 1738602833, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+  - {fileID: -533448149, guid: 32db516cd4ae4084b8a4ed3aa099f6c9, type: 3}
+  - {fileID: 1590310295, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
+  - {fileID: -1191403338, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
+  - {fileID: 677039585, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
+  - {fileID: -940659435, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
+  - {fileID: 234558982, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
+  - {fileID: 554968483, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
+  - {fileID: -1793862238, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
+  - {fileID: -2026356653, guid: e2f2d2f7d5c5f6b4ab82cff059d994cc, type: 3}
+  - {fileID: 1041114452, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+  - {fileID: -1428913076, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+  - {fileID: 332575582, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+  - {fileID: -2030253864, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+  - {fileID: -1800867401, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+  - {fileID: -1998623323, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+  - {fileID: -239747463, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+  - {fileID: 451460340, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+  - {fileID: 1514415523, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+  - {fileID: 1450559465, guid: 084df41cbcb158942a2cb1e15e118e28, type: 3}
+  - {fileID: 1896864183, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
+  - {fileID: -154481762, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
+  - {fileID: 1876297985, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
+  - {fileID: -623617058, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
+  - {fileID: 240098349, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
+  - {fileID: -1826562912, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
+  - {fileID: -1863256058, guid: ded51904c2ba31b45807a8b29c8aed8d, type: 3}
+  - {fileID: -668986755, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+  - {fileID: 1785180367, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+  - {fileID: 813657107, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+  - {fileID: -1466725458, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+  - {fileID: 1347644800, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+  - {fileID: -20519004, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+  - {fileID: 66154170, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+  - {fileID: 1344675981, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+  - {fileID: 1432956850, guid: 3bcfcb46308605f4e9a1d42e8a0b1643, type: 3}
+  - {fileID: 877077810, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+  - {fileID: -135925871, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+  - {fileID: 1589138255, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+  - {fileID: 1849662590, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+  - {fileID: -551810488, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+  - {fileID: 1292456999, guid: 553e09056e00b2b4a88cfa70658f0355, type: 3}
+  - {fileID: 956374168, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: -1991271689, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: 257576609, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: 1656062527, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: -245582887, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: -957789290, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: 4546961, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: -374312241, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: 967827498, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: 1585810102, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: 480822832, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: 1999864979, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: 1140715711, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: -1856950801, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: 952668559, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: -1109421984, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: -773317578, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: -1682176308, guid: d9b9dfe3aa09a3342a4d07963dc21bed, type: 3}
+  - {fileID: 1500030084, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+  - {fileID: -114590596, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+  - {fileID: 172289892, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+  - {fileID: 2127608960, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+  - {fileID: -407320539, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+  - {fileID: -771681027, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+  - {fileID: 174059090, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+  - {fileID: 1119727908, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+  - {fileID: -950350003, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+  - {fileID: -2096068909, guid: 68a47b4ff69e640459d2a529f2101ab9, type: 3}
+  - {fileID: -905143363, guid: e23b28ed1ad5104469228233e1d537b1, type: 3}
+  - {fileID: 181090686, guid: e23b28ed1ad5104469228233e1d537b1, type: 3}
+  - {fileID: -257157215, guid: e23b28ed1ad5104469228233e1d537b1, type: 3}
+  - {fileID: 270944573, guid: e23b28ed1ad5104469228233e1d537b1, type: 3}
+  - {fileID: 702669317, guid: e5e70a728b5a91e4185ae82464c6c2a2, type: 3}
+  - {fileID: 1388998259, guid: e5e70a728b5a91e4185ae82464c6c2a2, type: 3}
+  - {fileID: -1959199246, guid: e5e70a728b5a91e4185ae82464c6c2a2, type: 3}
+  - {fileID: -2058235824, guid: e5e70a728b5a91e4185ae82464c6c2a2, type: 3}
+  - {fileID: 1528569736, guid: e5e70a728b5a91e4185ae82464c6c2a2, type: 3}
+  - {fileID: 870172849, guid: e5e70a728b5a91e4185ae82464c6c2a2, type: 3}
+  - {fileID: -551573606, guid: e5e70a728b5a91e4185ae82464c6c2a2, type: 3}
+  - {fileID: 1486200922, guid: e5e70a728b5a91e4185ae82464c6c2a2, type: 3}
+  - {fileID: -1136719078, guid: e5e70a728b5a91e4185ae82464c6c2a2, type: 3}
+  - {fileID: -1373835002, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+  - {fileID: -1981737605, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+  - {fileID: 1692014524, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+  - {fileID: -956445466, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+  - {fileID: 1338249410, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+  - {fileID: 1631972344, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+  - {fileID: 1159658260, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+  - {fileID: 1188409960, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+  - {fileID: -1717985089, guid: 68fdaf5ca695f8c4e83977114fb56a83, type: 3}
+  - {fileID: -735448341, guid: 5a993911fd3d9884fb54cd9d6a87083c, type: 3}
+  - {fileID: -1151274639, guid: 5a993911fd3d9884fb54cd9d6a87083c, type: 3}
+  - {fileID: 1679166952, guid: 5a993911fd3d9884fb54cd9d6a87083c, type: 3}
+  - {fileID: 1032343612, guid: 5a993911fd3d9884fb54cd9d6a87083c, type: 3}
+  - {fileID: 1126373850, guid: 5a993911fd3d9884fb54cd9d6a87083c, type: 3}
+  - {fileID: -540198947, guid: 5a993911fd3d9884fb54cd9d6a87083c, type: 3}
+  - {fileID: 1758744202, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: 1287565259, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: -1199797450, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: 800592903, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: 605095339, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: -4421458, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: 1805037660, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: 1877537228, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: -2082191716, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: 531500305, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: 1698091836, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: 1262504001, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: 78121905, guid: 125496b9622dcf44ab286c5be6ec5ba8, type: 3}
+  - {fileID: 1842498781, guid: 68d44b88c1558e044b2afba5bd65886d, type: 3}
+  - {fileID: -273305869, guid: 68d44b88c1558e044b2afba5bd65886d, type: 3}
+  - {fileID: -1197311354, guid: 78b29ad0f8b285d498e471782e31546a, type: 3}
+  - {fileID: 1135410113, guid: 78b29ad0f8b285d498e471782e31546a, type: 3}
+  - {fileID: 1785355900, guid: 78b29ad0f8b285d498e471782e31546a, type: 3}
+  - {fileID: 1562004236, guid: 78b29ad0f8b285d498e471782e31546a, type: 3}
+  - {fileID: -907679988, guid: 78b29ad0f8b285d498e471782e31546a, type: 3}
+  - {fileID: -1156777963, guid: 78b29ad0f8b285d498e471782e31546a, type: 3}
+  - {fileID: 288592419, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+  - {fileID: 227866911, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+  - {fileID: 595725752, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+  - {fileID: 1135475048, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+  - {fileID: -652071569, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+  - {fileID: -39100540, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+  - {fileID: -192749552, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+  - {fileID: -2047018418, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+  - {fileID: 1722183939, guid: 2d0c5b1660de0e64591dcd6113fd764c, type: 3}
+  - {fileID: -1962796031, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
+  - {fileID: -1547655916, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
+  - {fileID: -408047370, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
+  - {fileID: 1521985991, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
+  - {fileID: -687671553, guid: 24ac4ed023f7728498a7266958ed3207, type: 3}
+  - {fileID: -820156111, guid: 63249e231fe5fe74093e90cc4a8c5e9c, type: 3}
+  - {fileID: -82654135, guid: 63249e231fe5fe74093e90cc4a8c5e9c, type: 3}
+  - {fileID: 1706507368, guid: 63249e231fe5fe74093e90cc4a8c5e9c, type: 3}
+  - {fileID: -919914942, guid: 63249e231fe5fe74093e90cc4a8c5e9c, type: 3}
+  - {fileID: 1825011717, guid: 63249e231fe5fe74093e90cc4a8c5e9c, type: 3}
+  - {fileID: -1436847077, guid: 63249e231fe5fe74093e90cc4a8c5e9c, type: 3}
+  - {fileID: 1823711638, guid: 63249e231fe5fe74093e90cc4a8c5e9c, type: 3}
+  - {fileID: -756090689, guid: cb6953b2cd05ca749855b30fa1224d0a, type: 3}
+  - {fileID: 667301862, guid: cb6953b2cd05ca749855b30fa1224d0a, type: 3}
+  - {fileID: 566398155, guid: cb6953b2cd05ca749855b30fa1224d0a, type: 3}
+  - {fileID: 88100076, guid: cb6953b2cd05ca749855b30fa1224d0a, type: 3}
+  - {fileID: -1304405262, guid: 6e37a6f6d15c63e48b6f7a59ea83e15a, type: 3}
+  - {fileID: 817022019, guid: 6e37a6f6d15c63e48b6f7a59ea83e15a, type: 3}
+  - {fileID: -538835172, guid: 6e37a6f6d15c63e48b6f7a59ea83e15a, type: 3}
+  - {fileID: -286197938, guid: 6e37a6f6d15c63e48b6f7a59ea83e15a, type: 3}
+  - {fileID: 1115175505, guid: a79f884b92ef0a740a95a465369c2cbc, type: 3}
+  - {fileID: -1064256230, guid: a79f884b92ef0a740a95a465369c2cbc, type: 3}
+  - {fileID: -1892106380, guid: a79f884b92ef0a740a95a465369c2cbc, type: 3}
+  - {fileID: 1052025193, guid: a79f884b92ef0a740a95a465369c2cbc, type: 3}
+  - {fileID: -102683939, guid: a79f884b92ef0a740a95a465369c2cbc, type: 3}
+  - {fileID: 969447835, guid: cf69f8a6dcd84d94689a9822ce9bb957, type: 3}
+  - {fileID: -1219471621, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: -347001688, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: 230647771, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: -724497216, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: -603366157, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
+  - {fileID: 1865922612, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
+  - {fileID: -1204063698, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
+  - {fileID: -53421373, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
+  - {fileID: -1185034618, guid: f25d7ffb71c76cf4bb3abd3456ac4282, type: 3}
+  - {fileID: -1641202882, guid: a43cd41bc4b05b541bbf9a60953c081e, type: 3}
+  - {fileID: -2119657026, guid: a43cd41bc4b05b541bbf9a60953c081e, type: 3}
+  - {fileID: 1871481252, guid: a43cd41bc4b05b541bbf9a60953c081e, type: 3}
+  - {fileID: -296746404, guid: a43cd41bc4b05b541bbf9a60953c081e, type: 3}
+  - {fileID: -882592316, guid: edab07dcde7d19c44a07cf9eab945790, type: 3}
+  - {fileID: -1258109425, guid: edab07dcde7d19c44a07cf9eab945790, type: 3}
+  - {fileID: -1560095543, guid: 44ee5d632e79bde4582a3efa3fc70330, type: 3}
+  - {fileID: -9067104, guid: 44ee5d632e79bde4582a3efa3fc70330, type: 3}
+  - {fileID: -1569349352, guid: 44ee5d632e79bde4582a3efa3fc70330, type: 3}
+  - {fileID: -692314279, guid: 44ee5d632e79bde4582a3efa3fc70330, type: 3}

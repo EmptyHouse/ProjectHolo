@@ -222,7 +222,7 @@ namespace EmptyHouseGames.ProjectHolo.Animation
                     Target.FieldHash = Animator.StringToHash(Channel.FieldName);
                     foreach (IEHAnimatedFields Fields in TargetTransform.GetComponents<IEHAnimatedFields>())
                     {
-                        if (Fields.GetType().FullName == Channel.ComponentType)
+                        if (IsTypeOrSubclass(Fields.GetType(), Channel.ComponentType))
                         {
                             Target.TargetFields = Fields;
                             break;
@@ -245,6 +245,18 @@ namespace EmptyHouseGames.ProjectHolo.Animation
                 Target.DefaultValue = new Vector4(DefaultSpriteIndex, 0, 0, 0);
             }
             return Target;
+        }
+
+        /// <summary>
+        /// ComponentType is the class that declares the field, so a subclass of it (EHKiaraDamageComponent) also matches
+        /// </summary>
+        private static bool IsTypeOrSubclass(System.Type Type, string TypeName)
+        {
+            for (; Type != null; Type = Type.BaseType)
+            {
+                if (Type.FullName == TypeName) return true;
+            }
+            return false;
         }
 
 #if UNITY_EDITOR
