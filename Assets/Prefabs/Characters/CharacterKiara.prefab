@@ -376,7 +376,6 @@ GameObject:
   - component: {fileID: 2699660378246800062}
   - component: {fileID: 4044441273607439465}
   - component: {fileID: 7588632756626239439}
-  - component: {fileID: 1219235700907862417}
   - component: {fileID: 7657428812036279231}
   m_Layer: 6
   m_Name: CharacterKiara
@@ -1416,34 +1415,13 @@ MonoBehaviour:
               m_StringArgument: kiaraswordfull
               m_BoolArgument: 0
             m_CallState: 2
-  UseBakedAnimations: 1
   BakedAnimations: {fileID: 11400000, guid: 01cceea69af22f84ca5d331aeb365dd4, type: 2}
+  AnimationController: {fileID: 9100000, guid: 84bf5891fd0468347ad43bdc4c98dfd4, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
   DebugValidateBakedAnimations: 0
---- !u!95 &1219235700907862417
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5620881546929493166}
-  m_Enabled: 0
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 84bf5891fd0468347ad43bdc4c98dfd4, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!82 &7657428812036279231
 AudioSource:
   m_ObjectHideFlags: 0

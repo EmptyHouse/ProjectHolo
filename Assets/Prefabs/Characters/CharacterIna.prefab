@@ -106,7 +106,6 @@ GameObject:
   - component: {fileID: -2851081811536674601}
   - component: {fileID: -8672676140507810302}
   - component: {fileID: 2996741751136410459}
-  - component: {fileID: 5275201716291962942}
   - component: {fileID: -5726565703396330737}
   m_Layer: 6
   m_Name: CharacterIna
@@ -1125,34 +1124,13 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
-  UseBakedAnimations: 1
   BakedAnimations: {fileID: 11400000, guid: 3cf4fe9524d0fa745b28448e887a7fc8, type: 2}
+  AnimationController: {fileID: 9100000, guid: e7e65996b115ebe46a57ff2de3be30d7, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
   DebugValidateBakedAnimations: 0
---- !u!95 &5275201716291962942
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1081429555237270971}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e7e65996b115ebe46a57ff2de3be30d7, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!82 &-5726565703396330737
 AudioSource:
   m_ObjectHideFlags: 0

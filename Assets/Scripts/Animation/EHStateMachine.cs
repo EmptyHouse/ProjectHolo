@@ -133,12 +133,19 @@ public class EHStateMachineStateHolder
         [SerializeField] private TextAsset StateMachineJson;
         [SerializeField] private List<EHState> AllValidStates;
         [SerializeField] private EHAnimClipEvent[] ClipEvents = Array.Empty<EHAnimClipEvent>();
-        [Tooltip("Apply animation from this baked set instead of evaluating the Unity Animator. Baked from the Animator's " +
-                 "controller by ProjectHolo > Animation > Bake All Animation Sets")]
-        [SerializeField] private bool UseBakedAnimations;
+        [Tooltip("Per-frame animation data this state machine applies. Baked from Animation Controller by " +
+                 "ProjectHolo > Animation > Bake All Animation Sets, which also assigns it here")]
         [SerializeField] private EHBakedAnimationSet BakedAnimations;
 #if UNITY_EDITOR
-        public bool Editor_UseBakedAnimations => UseBakedAnimations;
+        [Tooltip("Editor only: the controller that holds this actor's clips and states. It is never played; the baker reads " +
+                 "it, prefab mode adds a temporary Animator with it so the Animation window can edit the clips, and " +
+                 "Debug Validate Baked Animations plays it to compare against the baked data")]
+        [SerializeField] private RuntimeAnimatorController AnimationController;
+        public RuntimeAnimatorController Editor_AnimationController
+        {
+            get => AnimationController;
+            set => AnimationController = value;
+        }
         public EHBakedAnimationSet Editor_BakedAnimations
         {
             get => BakedAnimations;
@@ -154,8 +161,7 @@ public class EHStateMachineStateHolder
         }
 #endif
         
-        private Animator Anim;
-        // Set when UseBakedAnimations is on: animation is applied from the baked set and the Animator is never evaluated
+        // Applies BakedAnimations. Null only when no set is assigned, and then nothing is animated
         private EHBakedAnimationPlayer BakedPlayer;
         private SpriteRenderer ActorSprite;
         private EHState CurrentClip;
@@ -176,24 +182,13 @@ public class EHStateMachineStateHolder
         protected override void Awake()
         {
             base.Awake();
-            Anim = GetComponent<Animator>();
             ActorSprite = GetComponentInChildren<SpriteRenderer>();
-            Anim.enabled = false;
-            // Gameplay events live in ClipEvents and fire inside the game tick. Events left on animation clips would be
-            // fired by the Animator instead, which a rollback can't control, so never let the Animator fire them.
-            Anim.fireEvents = false;
-            if (UseBakedAnimations)
-            {
-                if (BakedAnimations) BakedPlayer = new EHBakedAnimationPlayer(BakedAnimations, transform);
-                else Debug.LogWarning($"{name}: UseBakedAnimations is on but no baked set is assigned, so the Animator is used. " +
-                                      "Run ProjectHolo > Animation > Bake All Animation Sets", this);
-            }
+            // Captures the default values of every animated property, so it must run before anything animates
+            if (BakedAnimations) BakedPlayer = new EHBakedAnimationPlayer(BakedAnimations, transform);
+            else Debug.LogError($"{name}: no baked animation set is assigned, so it will not animate. " +
+                                "Run ProjectHolo > Animation > Bake All Animation Sets", this);
 #if UNITY_EDITOR
-            if (BakedPlayer != null)
-            {
-                ValidateAnimatorValues = new Vector4[BakedPlayer.ChannelCount];
-                ValidateBakedValues = new Vector4[BakedPlayer.ChannelCount];
-            }
+            if (BakedPlayer != null && DebugValidateBakedAnimations) CreateValidationAnimator();
 #endif
             InitializeStateMachine();
             PropertyIds = new int[PropertyValues.Count];
@@ -475,14 +470,9 @@ public class EHStateMachineStateHolder
 
         private void EvaluateAnimation(int AnimationHash, float AnimationTime, int AnimationFrame)
         {
-            if (BakedPlayer == null)
-            {
-                Anim.Play(AnimationHash, 0, AnimationTime);
-                Anim.Update(0);
-                return;
-            }
+            if (BakedPlayer == null) return;
 #if UNITY_EDITOR
-            if (DebugValidateBakedAnimations)
+            if (ValidationAnimator)
             {
                 // Only the Animator drives the character while validating, and the baked frame is computed without being
                 // written. Writing both would switch objects off and on within one tick when they disagree, and those
@@ -492,8 +482,8 @@ public class EHStateMachineStateHolder
                 {
                     ValidationTime = AnimationTime;
                 }
-                Anim.Play(AnimationHash, 0, ValidationTime);
-                Anim.Update(0);
+                ValidationAnimator.Play(AnimationHash, 0, ValidationTime);
+                ValidationAnimator.Update(0);
                 if (ValidateMismatchCount >= MaxValidateMismatchLogs) return;
                 BakedPlayer.Editor_ReadCurrentValues(ValidateAnimatorValues);
                 BakedPlayer.Editor_EvaluateFrame(AnimationHash, AnimationFrame, ValidateBakedValues);
@@ -586,14 +576,34 @@ public class EHStateMachineStateHolder
         private bool DebugShowTransitionEvents; // Prints when a transition even occurs
 
 #if UNITY_EDITOR
-        [Tooltip("With baked animation on, drive the character with the Animator instead and log every frame where the baked " +
-                 "data would differ. Has no effect on the game beyond using the Animator")]
+        [Tooltip("Drive this actor with a temporary Animator playing Animation Controller instead of the baked data, and log " +
+                 "every frame where the baked data would differ. Set before entering play mode")]
         [SerializeField]
         private bool DebugValidateBakedAnimations;
         private const int MaxValidateMismatchLogs = 100;
         private int ValidateMismatchCount;
         private Vector4[] ValidateAnimatorValues;
         private Vector4[] ValidateBakedValues;
+        private Animator ValidationAnimator;
+
+        // Adds an Animator that plays AnimationController, only for comparing against the baked data. It binds now, after
+        // the baked player has read the default values, so both start from the same defaults
+        private void CreateValidationAnimator()
+        {
+            if (!AnimationController)
+            {
+                Debug.LogWarning($"{name}: Debug Validate Baked Animations needs Animation Controller to be assigned", this);
+                return;
+            }
+            ValidationAnimator = gameObject.AddComponent<Animator>();
+            ValidationAnimator.hideFlags = HideFlags.DontSave;
+            ValidationAnimator.runtimeAnimatorController = AnimationController;
+            // It is only ever evaluated by hand, and gameplay events live in ClipEvents, never on the clips
+            ValidationAnimator.enabled = false;
+            ValidationAnimator.fireEvents = false;
+            ValidateAnimatorValues = new Vector4[BakedPlayer.ChannelCount];
+            ValidateBakedValues = new Vector4[BakedPlayer.ChannelCount];
+        }
 #endif
 
         private void ShowDebugAnimation()

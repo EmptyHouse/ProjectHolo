@@ -136,14 +136,14 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
         private static bool ProcessStateMachine(string PrefabPath, EHStateMachine StateMachine, bool Apply,
             Dictionary<AnimationClip, ClipUsage> Clips, StringBuilder Report, ref int Moved, ref int AlreadyThere, ref int Failed)
         {
-            Animator Anim = StateMachine.GetComponent<Animator>();
-            if (!Anim || !Anim.runtimeAnimatorController) return false;
+            RuntimeAnimatorController Controller = StateMachine.Editor_AnimationController;
+            if (!Controller) return false;
 
             List<EHAnimClipEvent> ClipEvents = new List<EHAnimClipEvent>(StateMachine.Editor_ClipEvents ?? Array.Empty<EHAnimClipEvent>());
             MonoBehaviour[] Receivers = StateMachine.GetComponents<MonoBehaviour>();
             bool Changed = false;
 
-            foreach (AnimationClip Clip in Anim.runtimeAnimatorController.animationClips.Distinct())
+            foreach (AnimationClip Clip in Controller.animationClips.Distinct())
             {
                 AnimationEvent[] Events = AnimationUtility.GetAnimationEvents(Clip);
                 if (Events.Length == 0) continue;

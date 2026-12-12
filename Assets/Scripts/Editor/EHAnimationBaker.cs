@@ -22,7 +22,7 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
         {
             var BakedControllers = new Dictionary<AnimatorController, EHBakedAnimationSet>();
 
-            // Every prefab state machine that uses baked animation gets its controller baked and the set assigned
+            // Every prefab state machine gets its controller baked and the set assigned
             foreach (string Guid in AssetDatabase.FindAssets("t:Prefab"))
             {
                 string PrefabPath = AssetDatabase.GUIDToAssetPath(Guid);
@@ -31,12 +31,11 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
                 bool PrefabChanged = false;
                 foreach (EHStateMachine StateMachine in Prefab.GetComponentsInChildren<EHStateMachine>(true))
                 {
-                    if (!StateMachine.Editor_UseBakedAnimations) continue;
-                    Animator Anim = StateMachine.GetComponent<Animator>();
-                    AnimatorController Controller = Anim ? Anim.runtimeAnimatorController as AnimatorController : null;
+                    AnimatorController Controller = StateMachine.Editor_AnimationController as AnimatorController;
                     if (!Controller)
                     {
-                        Debug.LogError($"Baked animation: {PrefabPath} ({StateMachine.name}) has no Animator with an Animator Controller", Prefab);
+                        Debug.LogError($"Baked animation: {PrefabPath} ({StateMachine.name}) has no Animation Controller assigned on its " +
+                                       "EHStateMachine", Prefab);
                         continue;
                     }
                     if (!BakedControllers.TryGetValue(Controller, out EHBakedAnimationSet Set))
@@ -216,6 +215,12 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
                 if (State.speed != 1f || State.cycleOffset != 0f || State.mirror)
                 {
                     Debug.LogError($"Baked animation: {Controller.name} state {State.name} uses speed, cycle offset or mirror, which are not baked", Controller);
+                }
+                if (State.name != Clip.name)
+                {
+                    // EHClipData asks for the state named after the clip, so this state can never be played
+                    Debug.LogWarning($"Baked animation: {Controller.name} state '{State.name}' plays clip '{Clip.name}'. " +
+                                     $"States are played by their clip's name, so rename the state to '{Clip.name}'", Controller);
                 }
 
                 int FrameCount = Mathf.RoundToInt(Clip.length / EHTime.FixedDeltaTime);

@@ -211,7 +211,6 @@ GameObject:
   - component: {fileID: 5539625010406645724}
   - component: {fileID: 7203872650467725199}
   - component: {fileID: 8342814629261454714}
-  - component: {fileID: 4098104502163457738}
   m_Layer: 12
   m_Name: Tako
   m_TagString: Untagged
@@ -451,34 +450,13 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
-  UseBakedAnimations: 1
   BakedAnimations: {fileID: 11400000, guid: 057ce68df7e34994b835a3b9d906647f, type: 2}
+  AnimationController: {fileID: 9100000, guid: 9a55be196931a0b478ffc28d7440b0b4, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
   DebugValidateBakedAnimations: 0
---- !u!95 &4098104502163457738
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6297918290905541730}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9a55be196931a0b478ffc28d7440b0b4, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6334940154631326339
 GameObject:
   m_ObjectHideFlags: 0

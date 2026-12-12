@@ -95,7 +95,6 @@ GameObject:
   - component: {fileID: 7891259953120758152}
   - component: {fileID: 1383482976346533502}
   - component: {fileID: 3135206065400134335}
-  - component: {fileID: 4222294577226354495}
   - component: {fileID: 2662447514725918987}
   - component: {fileID: 8245685159181761779}
   - component: {fileID: 5310649842904226729}
@@ -185,34 +184,13 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
-  UseBakedAnimations: 1
   BakedAnimations: {fileID: 11400000, guid: 5ea84b5a1c2e98c458008200f23eab61, type: 2}
+  AnimationController: {fileID: 9100000, guid: 368d06edf0d909d4ea1f3dcdfd601f79, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
   DebugValidateBakedAnimations: 0
---- !u!95 &4222294577226354495
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2693940597782403095}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 368d06edf0d909d4ea1f3dcdfd601f79, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &2662447514725918987
 MonoBehaviour:
   m_ObjectHideFlags: 0
