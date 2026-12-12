@@ -28,7 +28,7 @@ namespace EmptyHouseGames.ProjectHolo.Animation
             KnockbackEffect.r_KnockbackVelocity = Mathf.Sign(AssociatedCharacter.GetScale().X) * HitData.Knockback;
             KnockbackEffect.SetDurationFrames(HitData.HitStunFrames);
             EnemyCharacter.EffectManagerComponent.ApplyEffect(KnockbackEffect);
-            AssociatedCharacter.CharacterController.PlayerState.OnEventNotice.Invoke(EEventNoticeType.ThrowBreak);
+            AssociatedCharacter.CharacterController.PlayerState.TriggerEventNotice(EEventNoticeType.ThrowBreak);
         }
 
         private EHKnockbackEffect GetDefaultKnockbackEffect()

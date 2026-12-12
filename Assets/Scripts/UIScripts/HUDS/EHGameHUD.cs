@@ -5,6 +5,11 @@ using UnityEngine;
 
 namespace EmptyHouseGames.ProjectHolo.UI.HUD
 {
+    /// <summary>
+    /// The in-match HUD. Health, meter, burst, rounds, timer, combo counter, notices and the super cinematic bars are
+    /// views of the game state: they are redrawn from it after every real frame and after a rollback, and have no
+    /// rolled-back state of their own. Only the round overlay is event driven (rounds only end on confirmed frames).
+    /// </summary>
     public class EHGameHUD : EHBaseHUD
     {
         private const int FramesPerSecond = 60;
@@ -13,6 +18,8 @@ namespace EmptyHouseGames.ProjectHolo.UI.HUD
         
         [SerializeField] private EHUIOverlay UIOverlay;
         [SerializeField] private EHCinematicUI CinematicUI;
+
+        private int ShownSecondsRemaining = int.MinValue;
 
         public override void InitializeGameHUD(EHMatchConfig gameConfig)
         {
@@ -30,20 +37,44 @@ namespace EmptyHouseGames.ProjectHolo.UI.HUD
             EHGameState.EMatchState CurrentState = EHGameInstance.Instance.GameState.r_MatchState;
             OnMatchStateChanged(CurrentState, CurrentState);
             EHGameInstance.Instance.GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
+            RefreshFromGameState(false);
         }
 
         #region override methods
         public override void TickHUD()
         {
             base.TickHUD();
-            UpdateTimerText();
+            // Replayed frames are skipped: the last real frame (or the rollback itself) redraws from the final state
+            if (!EHLocalGameMode.IsResimulatingFrame)
+            {
+                RefreshFromGameState(true);
+            }
         }
         #endregion override methods
 
-        private void UpdateTimerText()
+        /// <summary>
+        /// Redraws the HUD from the current game state. Call after a rollback; TickHUD calls it every real frame.
+        /// </summary>
+        /// <param name="AdvanceAnimations">True once per real frame, for the effects that move on their own (health drain)</param>
+        public void RefreshFromGameState(bool AdvanceAnimations)
         {
-            int TicksRemaining = EHGameInstance.Instance.GameState.TicksRemaining;
+            EHGameState GameState = EHGameInstance.Instance.GameState;
+            if (!GameState) return;
+            int CurrentTick = GameState.r_SimulationTick;
+            foreach (EHPlayerUI PlayerUI in PlayerUIList)
+            {
+                if (PlayerUI) PlayerUI.RefreshFromGameState(CurrentTick, AdvanceAnimations);
+            }
+            UpdateTimerText(GameState);
+            if (CinematicUI) CinematicUI.RefreshFromGameState(CurrentTick);
+        }
+
+        private void UpdateTimerText(EHGameState GameState)
+        {
+            int TicksRemaining = GameState.TicksRemaining;
             int SecondsRemaining = (TicksRemaining + FramesPerSecond - 1) / FramesPerSecond; //This equation is used to ceil our int value
+            if (SecondsRemaining == ShownSecondsRemaining) return;
+            ShownSecondsRemaining = SecondsRemaining;
             TimerText.text = (SecondsRemaining < ushort.MaxValue / 60) ? SecondsRemaining.ToString("00") : "∞";
         }
 
@@ -55,4 +86,3 @@ namespace EmptyHouseGames.ProjectHolo.UI.HUD
         public EHCinematicUI GetCinematicUI() => CinematicUI;
     }
 }
-

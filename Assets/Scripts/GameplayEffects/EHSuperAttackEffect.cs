@@ -112,7 +112,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             r_CachedZoomSize = r_CachedCamera.r_ZoomValue;
             r_CachedActorTarget = (EHPlayableCharacter)r_EffectManagerComponent.GetAssociatedActor();
             r_ActorsToFreeze = GameMode.GetAllSpawnedActors();
-            CinematicUI.SetState(EHCinematicUI.ECinematicState.Intro);
+            CinematicUI.RequestFrame(EHCinematicUI.ECinematicState.Intro, 0);
             foreach (EHActor Actor in r_ActorsToFreeze)
             {
                 if(Actor != r_CachedActorTarget) Actor.SetActorTimeScale(0);
@@ -150,6 +150,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             float StartZoom = 0;
             float EndZoom = 0;
             int MaxFrames = 0;
+            bool StartedOutroThisTick = false;
             switch (r_CurrentState)
             {
                 case ESuperAttackStates.Intro:
@@ -162,7 +163,7 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
                     if (r_TimeThatHasPassed >= FramesForIntro)
                     {
                         r_CurrentState = ESuperAttackStates.EndIntro;
-                        CinematicUI.SetState(EHCinematicUI.ECinematicState.Outro);
+                        StartedOutroThisTick = true;
                         FVector2 NewFXSpawn = r_CachedActorTarget.r_Position +
                                               new FVector2(Mathf.Sign(r_CachedActorTarget.r_Scale.X) * this.FXSpawnPoint.X, this.FXSpawnPoint.Y);
                         EHHitFX SpawnedFX = r_CachedActorTarget.SpawnActor(SuperFX, NewFXSpawn);
@@ -196,6 +197,15 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             float ZoomValue = Mathf.Lerp(StartZoom, EndZoom, Evaluate);
             r_CachedCamera.r_Position = CameraPosition;
             r_CachedCamera.r_ZoomValue = ZoomValue;
+            // The cinematic bars show the frame matching our saved counters, so they are right after a rollback
+            if (r_CurrentState == ESuperAttackStates.Intro)
+            {
+                CinematicUI.RequestFrame(EHCinematicUI.ECinematicState.Intro, r_TimeThatHasPassed);
+            }
+            else
+            {
+                CinematicUI.RequestFrame(EHCinematicUI.ECinematicState.Outro, StartedOutroThisTick ? 0 : r_TimeThatHasPassed + 1);
+            }
             if (r_TimeThatHasPassed >= MaxFrames)
             {
                 r_TimeThatHasPassed = 0;
@@ -204,7 +214,6 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             {
                 r_TimeThatHasPassed++;
             }
-            CinematicUI.UpdateCinematic();
         }
         #endregion
 

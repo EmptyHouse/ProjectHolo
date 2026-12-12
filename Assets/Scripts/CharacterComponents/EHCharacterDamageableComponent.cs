@@ -140,7 +140,7 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
                 Character.CharacterController.PlayerState.IncrementMeter(HitData.Damage, WasBlocking ? EMeterType.HitBlocked : EMeterType.HitConfirm);
                 if (WasCharacterCountered)
                 {
-                    Character.CharacterController.PlayerState.OnEventNotice?.Invoke(EEventNoticeType.Counter);
+                    Character.CharacterController.PlayerState.TriggerEventNotice(EEventNoticeType.Counter);
                 }
 
                 HitData.HitStunFrames -= Character.CharacterController.PlayerState.GetComboBreakPenalty();

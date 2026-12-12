@@ -1,28 +1,18 @@
-using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.Controllers;
-using EmptyHouseGames.ProjectHolo.DataTables;
 using EmptyHouseGames.ProjectHolo.Managers;
 using EmptyHouseGames.ProjectHolo.PlayerState;
 using UnityEngine;
 
 namespace EmptyHouseGames.ProjectHolo.UI.Game
 {
-    public class EHHealthBar : MonoBehaviour, ITickable, ISerializable, IRollbackTestIgnored
+    /// <summary>
+    /// Health and burst display. It is a view of the game state, refreshed by the HUD after each real frame (and after
+    /// a rollback), so it has no saved state of its own.
+    /// </summary>
+    public class EHHealthBar : MonoBehaviour
     {
-        /// <summary>
-        /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
-        /// Saved state refers to this object by this id. -1 while not registered.
-        /// </summary>
-        public int SimId { get; set; } = -1;
-
-        public class HealthStateHolder
-        {
-            public bool IsMovingTowardCurrentHealth;
-            public int LastHealthUpdate;
-        }
-
         [Tooltip("The display for our character actual remaining health")]
         [SerializeField] private EHSlider TopSliderBar;
         [Tooltip("The display for our character's potential remaining health")]
@@ -35,24 +25,10 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
         [SerializeField] private Sprite ChargingBurstSprite;
         [SerializeField] private float HealthDecrementRate = 1000f;
 
-        // Member variables
-        private HealthStateHolder healthStateHolder = new HealthStateHolder();
         private EHDamageableComponent CachedCharacterDamageComponent;
-
-        private bool Training_ResetHealth; // Primarily used for training
-
-        private bool r_MovingTowardCurrentHealth
-        {
-            get => healthStateHolder.IsMovingTowardCurrentHealth;
-            set => healthStateHolder.IsMovingTowardCurrentHealth = value;
-        }
-
-        private int r_LastHealthUpdate
-        {
-            get => healthStateHolder.LastHealthUpdate;
-            set => healthStateHolder.LastHealthUpdate = value;
-        }
-
+        private EHPlayerState PlayerState;
+        private EHPlayerState OpponentPlayerState;
+        private bool? ShownBurstFull;
 
         public void InitializeHealthBar(EHPlayableCharacter Character)
         {
@@ -68,83 +44,50 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
                 return;
             }
             CachedCharacterDamageComponent = CharacterDamageableComponent;
-            CharacterDamageableComponent.r_OnHealthUpdatedEvent += OnCharacterHealthUpdated;
             TopSliderBar.SetMaxValue(CharacterDamageableComponent.GetMaxHealth());
             TopSliderBar.SetValue(CharacterDamageableComponent.r_Health);
             BottomSlider.SetMaxValue(CharacterDamageableComponent.GetMaxHealth());
             BottomSlider.SetValue(CharacterDamageableComponent.r_Health);
 
-            EHPlayerState AssociatedPlayerState = Character.CharacterController.PlayerState;
-            Character.CharacterDamageComponent.OnTrainingHealthReset += OnTrainingHealthReset;
+            PlayerState = Character.CharacterController.PlayerState;
             BurstSlider.SetMaxValue((int)EHPlayerState.MaxBurst);
-            OnBurstMeterUpdated((int)AssociatedPlayerState.r_TotalBurst);
-            AssociatedPlayerState.OnBurstUpdated += OnBurstMeterUpdated;
-
-            EHBaseController OpponentController =
-                EHGameInstance.Instance.GameState.GetOpponentController(AssociatedPlayerState.OwningController);
-        
-            OpponentController.PlayerState.OnComboCountReset += OnComboResetValue;// Listen to the opponent to know 
+            EHBaseController OpponentController = EHGameInstance.Instance.GameState.GetOpponentController(PlayerState.OwningController);
+            OpponentPlayerState = OpponentController ? OpponentController.PlayerState : null;
+            RefreshFromGameState(false);
         }
 
-        public void OnCharacterHealthUpdated(FHitData HitData)
+        /// <summary>
+        /// Shows the current game state.
+        /// </summary>
+        /// <param name="AdvanceDrain">True once per real frame: moves the damage bar toward the current health</param>
+        public void RefreshFromGameState(bool AdvanceDrain)
         {
-            TopSliderBar.SetValue(CachedCharacterDamageComponent.r_Health);
-            if (BottomSlider.GetValue() < TopSliderBar.GetValue()) BottomSlider.SetValue(TopSliderBar.GetValue());
-            if (Training_ResetHealth)
+            if (!CachedCharacterDamageComponent || !PlayerState) return;
+
+            int Health = CachedCharacterDamageComponent.r_Health;
+            TopSliderBar.SetValueIfChanged(Health);
+
+            // The bottom bar keeps the health from before the opponent's current combo and drains once the combo ends.
+            // It is only a visual effect, so it isn't saved: after a rollback it settles to the corrected health.
+            int Bottom = BottomSlider.GetValue();
+            if (Bottom < Health)
             {
-                BottomSlider.SetValue(CachedCharacterDamageComponent.GetMaxHealth());
-                Training_ResetHealth = false;
-                r_MovingTowardCurrentHealth = false;
+                Bottom = Health; // health went up (training reset), or a rollback undid a hit
+            }
+            else if (AdvanceDrain && Bottom > Health && (!OpponentPlayerState || OpponentPlayerState.r_ComboData.ComboCount <= 0))
+            {
+                Bottom = (int)Mathf.MoveTowards(Bottom, Health, HealthDecrementRate);
+            }
+            BottomSlider.SetValueIfChanged(Bottom);
+
+            float Burst = PlayerState.r_TotalBurst;
+            BurstSlider.SetValueIfChanged((int)Burst);
+            bool BurstFull = Burst >= EHPlayerState.MaxBurst;
+            if (ShownBurstFull != BurstFull)
+            {
+                ShownBurstFull = BurstFull;
+                BurstSlider.SetFillImage(BurstFull ? MaxBurstSprite : ChargingBurstSprite);
             }
         }
-
-        private void OnBurstMeterUpdated(float BurstValue)
-        {
-            BurstSlider.SetValue((int)BurstValue);
-            BurstSlider.SetFillImage(BurstValue < EHPlayerState.MaxBurst ? ChargingBurstSprite : MaxBurstSprite);
-        }
-
-        public void Tick()
-        {
-            if (r_MovingTowardCurrentHealth)
-            {
-                int BottomSliderValue = BottomSlider.GetValue();
-                int TopSliderValue = r_LastHealthUpdate;
-                int UpdatedValue =
-                    (int) Mathf.MoveTowards(BottomSliderValue, TopSliderValue, HealthDecrementRate);
-                BottomSlider.SetValue(UpdatedValue);
-                if (UpdatedValue <= TopSliderValue) r_MovingTowardCurrentHealth = false;
-            }
-        }
-
-        private void OnComboResetValue()
-        {
-            r_MovingTowardCurrentHealth = true;
-            if (!Training_ResetHealth) r_LastHealthUpdate = CachedCharacterDamageComponent.r_Health;
-        }
-
-        private void OnTrainingHealthReset()
-        {
-            Training_ResetHealth = true;
-        }
-
-        MonoBehaviour ITickable.BaseBehaviour => this;
-    
-        #region serialization functions
-        public void WriteState(EHStateWriter Writer)
-        {
-            Writer.Write(healthStateHolder.IsMovingTowardCurrentHealth, "IsMovingTowardCurrentHealth");
-            Writer.Write(healthStateHolder.LastHealthUpdate, "LastHealthUpdate");
-            Writer.Write(Training_ResetHealth, "Training_ResetHealth");
-        }
-
-        public void ReadState(EHStateReader Reader)
-        {
-            healthStateHolder.IsMovingTowardCurrentHealth = Reader.ReadBool();
-            healthStateHolder.LastHealthUpdate = Reader.ReadInt();
-            Training_ResetHealth = Reader.ReadBool();
-        }
-        #endregion
-
     }
 }

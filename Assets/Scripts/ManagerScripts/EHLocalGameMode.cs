@@ -184,6 +184,11 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             {
                 IsResimulating = false;
             }
+            // The HUD skips replayed frames; redraw it from the corrected state now in case no real frame follows
+            if (EHGameInstance.Instance.GameHUD is EHGameHUD GameHUD)
+            {
+                GameHUD.RefreshFromGameState(false);
+            }
             return true;
         }
 
@@ -803,8 +808,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 EHSpawnPoint spawnPoint = SpawnData.CharacterSpawnPoints[i];
                 Character.r_Position = spawnPoint.transform.position;
                 Character.MovementComponent.SetIsFacingLeft(spawnPoint.IsFacingLeft);
-                EHGameHUD GameHUD = (EHGameHUD)EHGameInstance.Instance.GameHUD;
-                GameHUD.GetCinematicUI().SetState(EHCinematicUI.ECinematicState.None);
             }
         }
 

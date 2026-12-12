@@ -78,10 +78,10 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
             private set => PlayerStateStateHolder.TotalBurst = value;
         }
 
-        private FComboData r_ComboData
+        public FComboData r_ComboData
         {
             get => PlayerStateStateHolder.ComboData;
-            set => PlayerStateStateHolder.ComboData = value;
+            private set => PlayerStateStateHolder.ComboData = value;
         }
     
         private EHPlayerStateStateHolder PlayerStateStateHolder = new EHPlayerStateStateHolder();
@@ -93,6 +93,21 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
         private int ComboTrackerIndex = 0;
         private int ComboBreakCount; // the number of hits in the combo before the repeat condition was met
         private bool ComboBreakInitiated;
+
+        // What the HUD pops up for this player. These are part of the simulation so the HUD can be redrawn from any
+        // saved state: after a rollback, a popup for a hit that never happened is simply gone. Ticks are
+        // GameState.r_SimulationTick values, -1 means never.
+        private int ComboPopupTick = -1; // when the combo counter last popped (count went up past 1)
+        private FComboData ComboPopupData; // the count and damage it shows, kept after the combo ends while it fades
+        private bool ComboPopupBroken; // the combo hit the repeat limit (shown in the combo break color)
+        private int EventNoticeTick = -1;
+        private EEventNoticeType LastEventNoticeType;
+
+        public int r_ComboPopupTick => ComboPopupTick;
+        public FComboData r_ComboPopupData => ComboPopupData;
+        public bool r_ComboPopupBroken => ComboPopupBroken;
+        public int r_EventNoticeTick => EventNoticeTick;
+        public EEventNoticeType r_LastEventNoticeType => LastEventNoticeType;
         [FormerlySerializedAs("ComboDecayManager")] [SerializeField] private EHComboManager ComboScaleManager;
     
 
@@ -156,7 +171,9 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
     
         public void IncrementPlayerWonRound()
         {
-            OnRoundWonEvent?.Invoke(++r_RoundsWon);
+            // Increment outside the ?. call: with no subscribers, ?. skips evaluating its arguments too
+            ++r_RoundsWon;
+            OnRoundWonEvent?.Invoke(r_RoundsWon);
         }
 
         public void ResetComboCount()
@@ -181,6 +198,7 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
                     {
                         ComboBreakCount = r_ComboData.ComboCount;
                         ComboBreakInitiated = true;
+                        ComboPopupBroken = true;
                         OnComboBreakStarted?.Invoke();
                     }
                 }
@@ -215,8 +233,25 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
             SetBurstValue(r_TotalBurst + BurstAmount);
         }
 
+        /// <summary>
+        /// Shows a notice (Counter, Break!) over this player's HUD
+        /// </summary>
+        public void TriggerEventNotice(EEventNoticeType NoticeType)
+        {
+            EventNoticeTick = EHGameInstance.Instance.GameState.r_SimulationTick;
+            LastEventNoticeType = NoticeType;
+            OnEventNotice?.Invoke(NoticeType);
+        }
+
         private void SetComboCount(int NewComboCount, int NewComboDamage)
         {
+            if (NewComboCount > 1)
+            {
+                // A new combo starts in the normal color
+                if (r_ComboData.ComboCount <= 1) ComboPopupBroken = false;
+                ComboPopupTick = EHGameInstance.Instance.GameState.r_SimulationTick;
+                ComboPopupData = new FComboData() { ComboCount = NewComboCount, ComboDamage = NewComboDamage };
+            }
             r_ComboData = new FComboData()
             {
                 ComboCount = NewComboCount,
@@ -279,6 +314,12 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
             Writer.Write(ComboTrackerIndex, "ComboTrackerIndex");
             Writer.Write(ComboBreakCount, "ComboBreakCount");
             Writer.Write(ComboBreakInitiated, "ComboBreakInitiated");
+            Writer.Write(ComboPopupTick, "ComboPopupTick");
+            Writer.Write(ComboPopupData.ComboCount, "ComboPopupCount");
+            Writer.Write(ComboPopupData.ComboDamage, "ComboPopupDamage");
+            Writer.Write(ComboPopupBroken, "ComboPopupBroken");
+            Writer.Write(EventNoticeTick, "EventNoticeTick");
+            Writer.Write((int)LastEventNoticeType, "LastEventNoticeType");
         }
 
         public void ReadState(EHStateReader Reader)
@@ -292,6 +333,12 @@ namespace EmptyHouseGames.ProjectHolo.PlayerState
             ComboTrackerIndex = Reader.ReadInt();
             ComboBreakCount = Reader.ReadInt();
             ComboBreakInitiated = Reader.ReadBool();
+            ComboPopupTick = Reader.ReadInt();
+            ComboPopupData.ComboCount = Reader.ReadInt();
+            ComboPopupData.ComboDamage = Reader.ReadInt();
+            ComboPopupBroken = Reader.ReadBool();
+            EventNoticeTick = Reader.ReadInt();
+            LastEventNoticeType = (EEventNoticeType)Reader.ReadInt();
         }
         #endregion override functions
     

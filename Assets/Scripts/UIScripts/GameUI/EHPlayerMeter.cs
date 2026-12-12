@@ -1,4 +1,3 @@
-using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.Characters;
 using EmptyHouseGames.ProjectHolo.PlayerState;
 using TMPro;
@@ -7,18 +6,11 @@ using UnityEngine.UI;
 
 namespace EmptyHouseGames.ProjectHolo.UI.Game
 {
-    public class EHPlayerMeter : MonoBehaviour, ISerializable, IRollbackTestIgnored
+    /// <summary>
+    /// Super meter display. A view of EHPlayerState.r_TotalMeter, refreshed by the HUD, so it has no saved state.
+    /// </summary>
+    public class EHPlayerMeter : MonoBehaviour
     {
-        /// <summary>
-        /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
-        /// Saved state refers to this object by this id. -1 while not registered.
-        /// </summary>
-        public int SimId { get; set; } = -1;
-
-        private class PlayerMeterStateHolder
-        {
-            public float TotalMeter;
-        }
         [SerializeField]
         private Color[] MeterColors;
         [SerializeField] 
@@ -30,27 +22,22 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
         [SerializeField]
         private int TestMeterProgress;
 
-        #region replicated values
-        private PlayerMeterStateHolder playerMeterStateHolder;
-
-        private float r_TotalMeter
-        {
-            get => playerMeterStateHolder.TotalMeter;
-            set => playerMeterStateHolder.TotalMeter = value;
-        }
-        #endregion
-        #region monobehaviour methods
-
-        private void Awake()
-        {
-            playerMeterStateHolder = new PlayerMeterStateHolder();
-        }
-        #endregion monobehaviour methods
+        private EHPlayerState PlayerState;
+        private float ShownMeter = float.NaN;
 
         public void InitializeBindCharacter(EHPlayableCharacter PlayableCharacter)
         {
-            PlayableCharacter.CharacterController.PlayerState.OnMeterUpdated += SetMeterProgress;
-            SetMeterProgress(PlayableCharacter.CharacterController.PlayerState.r_TotalMeter);
+            PlayerState = PlayableCharacter.CharacterController.PlayerState;
+            RefreshFromGameState();
+        }
+
+        public void RefreshFromGameState()
+        {
+            if (!PlayerState) return;
+            float TotalMeter = PlayerState.r_TotalMeter;
+            if (TotalMeter == ShownMeter) return;
+            ShownMeter = TotalMeter;
+            SetMeterProgress(TotalMeter);
         }
 
         private void SetMeterLevel(int MeterLevel)
@@ -62,20 +49,9 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
 
         private void SetMeterProgress(float TotalMeter)
         {
-            r_TotalMeter = TotalMeter;
             SetMeterLevel(EHPlayerState.MeterToBars(TotalMeter));
             float RemainingMeter = TotalMeter;
             MeterFrontImage.fillAmount = RemainingMeter / (EHPlayerState.MaxMeterBars * EHPlayerState.MeterIncrements);
-        }
-
-        public void WriteState(EHStateWriter Writer)
-        {
-            Writer.Write(playerMeterStateHolder.TotalMeter, "TotalMeter");
-        }
-
-        public void ReadState(EHStateReader Reader)
-        {
-            SetMeterProgress(Reader.ReadFloat());
         }
     }
 }

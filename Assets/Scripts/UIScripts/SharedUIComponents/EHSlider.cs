@@ -1,47 +1,32 @@
-using EmptyHouseGames.ProjectHolo.Network;
 using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-class SliderStateHolder
+/// <summary>
+/// A fill bar. In a match it is only a view: the HUD sets it from the game state, so it is not saved for rollback.
+/// </summary>
+public class EHSlider : MonoBehaviour
 {
-    public int Value;
-}
-
-public class EHSlider : MonoBehaviour, ISerializable, IRollbackTestIgnored
-{
-    /// <summary>
-    /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
-    /// Saved state refers to this object by this id. -1 while not registered.
-    /// </summary>
-    public int SimId { get; set; } = -1;
-
     public UnityEvent<int> OnValueChanged;
     
     [SerializeField] private int MinValue = 0;
     [SerializeField] private int MaxValue = 1000;
     [SerializeField] private Image FillImage;
     [FormerlySerializedAs("Value")] [SerializeField] private int value;
-    private SliderStateHolder sliderStateHolder = new SliderStateHolder();
-    
-    private int r_Value
-    {
-        get => sliderStateHolder.Value;
-        set => sliderStateHolder.Value = value;
-    }
+    private int CurrentValue;
 
     #region monobehaviour methods
 
     private void Awake()
     {
-        r_Value = value;
+        CurrentValue = value;
     }
 
     private void Start()
     {
-        SetValue(r_Value);
+        SetValue(CurrentValue);
     }
 
     private void OnValidate()
@@ -57,24 +42,32 @@ public class EHSlider : MonoBehaviour, ISerializable, IRollbackTestIgnored
     public void SetMaxValue(int MaxValue)
     {
         this.MaxValue = MaxValue;
-        SetValue(r_Value);
+        SetValue(CurrentValue);
     }
 
     public void SetMinValue(int MinValue)
     {
         this.MinValue = MinValue;
-        SetValue(r_Value);
+        SetValue(CurrentValue);
     }
 
     public void SetValue(int Value)
     {
-        r_Value = Mathf.Clamp(Value, MinValue, MaxValue);
-        float ImageFillValue = (float)r_Value / (MaxValue - MinValue);
+        CurrentValue = Mathf.Clamp(Value, MinValue, MaxValue);
+        float ImageFillValue = (float)CurrentValue / (MaxValue - MinValue);
         FillImage.fillAmount = ImageFillValue;
         OnValueChanged?.Invoke(Value);
     }
 
-    public int GetValue() => r_Value;
+    /// <summary>
+    /// Sets the value only if it is different, so a view refreshed every frame doesn't fire OnValueChanged every frame
+    /// </summary>
+    public void SetValueIfChanged(int Value)
+    {
+        if (Mathf.Clamp(Value, MinValue, MaxValue) != CurrentValue) SetValue(Value);
+    }
+
+    public int GetValue() => CurrentValue;
 
     public void SetFillImage(Sprite FillImageSprite)
     {
@@ -84,15 +77,5 @@ public class EHSlider : MonoBehaviour, ISerializable, IRollbackTestIgnored
     public void SetSliderColor(Color Col)
     {
         FillImage.color = Col;
-    }
-
-    public void WriteState(EHStateWriter Writer)
-    {
-        Writer.Write(sliderStateHolder.Value, "Value");
-    }
-
-    public void ReadState(EHStateReader Reader)
-    {
-        SetValue(Reader.ReadInt());
     }
 }
