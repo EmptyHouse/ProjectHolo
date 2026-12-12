@@ -18,9 +18,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         [SerializeField] private EHTrainingController TrainingController;
         [SerializeField] private EHPlayerControllerTraining TrainingPlayerController;
         [SerializeField] private bool DontOverrideTrainingController;
-        private ETrainingTimeScale TimeScale;
-        private int FrameTimeScale = 1;
-        private int TrainingFramesPassed = 0;
         [SerializeField] private EHTrainingHitbox TrainingHitbox;
         [SerializeField] private EHTrainingCollider2D TrainingCollider;
         [SerializeField] private EHTrainingHitstunMeter TrainingHitstunMeter;
@@ -50,18 +47,18 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         {
             if (EHGameInstance.Instance)
             {
+                // Destroy is deferred, so on a scene load the next scene's game mode may already have set its own speed
+                if (EHGameInstance.Instance.GameMode == this)
+                {
+                    // EHGameInstance also resets this on the next scene load; this covers the time until then
+                    Time.fixedDeltaTime = EHTime.FixedDeltaTime;
+                }
                 EHGameUserSettings Settings = EHGameInstance.Instance.GetGameUserSettings();
                 if (Settings)
                 {
                     Settings.OnTrainingOptionsChanged -= OnTrainingGameUserSettingsChanged;
                 }
             }
-        }
-
-        protected override void Update()
-        {
-            ++TrainingFramesPassed;
-            base.Update();
         }
 
         protected override void LoadFromMatchConfig(EHMatchConfig gameConfig, FWorldSettings WorldSettings)
@@ -97,36 +94,26 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             return GameWorldSettings.GetSpawnPointDataByRegion(TrainingSpawnRegion, IsSpawnFlipped);
         }
 
-        public override void UpdateGameFrame()
-        {
-            if (TrainingFramesPassed % FrameTimeScale == 0)
-            {
-                base.UpdateGameFrame();
-            }
-        }
-
-        // In slow motion, UpdateGameFrame skips frames based on TrainingFramesPassed, which is not part of the saved
-        // state, so a replay would skip different frames than the original. Only test at normal speed.
-        protected override bool CanRunRollbackTestThisFrame() => FrameTimeScale == 1;
-
         public EHTrainingHitbox GetTrainingHitboxSprite() => TrainingHitbox;
         public EHTrainingCollider2D GetTrainingColliderSprite() => TrainingCollider;
         public EHTrainingHitstunMeter GetTrainingHitstunMeter() => TrainingHitstunMeter;
 
+        /// <summary>
+        /// Slow motion spaces the fixed steps further apart in real time. The game ticks once per fixed step, so it
+        /// runs fewer ticks per second, but every tick is a whole normal tick (input read + full game frame): nothing
+        /// in the simulation changes and no input is dropped. Simulation code uses EHTime.DeltaTime (always 1/60),
+        /// never Time.fixedDeltaTime, so this does not change how far anything moves per tick.
+        /// </summary>
         private void SetTrainingGameModeTimeScale(ETrainingTimeScale TimeScale)
         {
-            if (this.TimeScale == TimeScale) return;
-            
-            this.TimeScale = TimeScale;
-            switch (TimeScale)
+            // Always applied, even when unchanged: EHGameInstance resets fixedDeltaTime on scene load before this runs
+            int FramesPerTick = TimeScale switch
             {
-                case ETrainingTimeScale.Scale_1: FrameTimeScale = 1;
-                    return;
-                case ETrainingTimeScale.Scale_2: FrameTimeScale = 2;
-                    return;
-                case ETrainingTimeScale.Scale_4: FrameTimeScale = 4;
-                    return;
-            }
+                ETrainingTimeScale.Scale_2 => 2,
+                ETrainingTimeScale.Scale_4 => 4,
+                _ => 1,
+            };
+            Time.fixedDeltaTime = EHTime.FixedDeltaTime * FramesPerTick;
         }
 
         public void OnTrainingGameUserSettingsChanged()

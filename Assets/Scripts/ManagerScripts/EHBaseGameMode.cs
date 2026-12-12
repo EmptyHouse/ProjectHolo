@@ -23,6 +23,14 @@ namespace EmptyHouseGames.ProjectHolo.Core
         {
         }
 
+        /// <summary>
+        /// Game modes run the game tick here: one simulation tick per fixed step, Time.fixedDeltaTime apart
+        /// (1/60 s, set by EHGameInstance on every scene load). Rendering runs at its own rate in between.
+        /// </summary>
+        protected virtual void FixedUpdate()
+        {
+        }
+
         public virtual void InitializeGameMode(FWorldSettings WorldSettings)
         {
 

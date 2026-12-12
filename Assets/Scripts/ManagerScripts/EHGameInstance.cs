@@ -113,7 +113,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 Destroy(this.gameObject);
                 return;
             }
-            Application.targetFrameRate = 60;
             instance = this;
             LocalizedManager = GetComponent<EHLocalizedManager>();
             LocalizedManager.LoadLanguage(ELocalizedLanguage.EN);
@@ -196,9 +195,10 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             {
                 Destroy(SpawnPoolManager.gameObject);
             }
-#if UNITY_ANDROID
-        Application.targetFrameRate = 30;
-#endif
+            // The game ticks from FixedUpdate (see EHLocalGameMode), so this sets the tick rate. Rendering is not capped.
+            // Reset on every scene load, so a mode that changed it (training slow motion) never leaks into the next scene.
+            // The game mode is initialized below, after this, so it can still change it for its own scene.
+            Time.fixedDeltaTime = EHTime.FixedDeltaTime;
             // Iniitialialize all components to null, they may be left over from the previous scene
             GameHUD = null;
             GameMode = null;

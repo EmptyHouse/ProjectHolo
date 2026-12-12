@@ -91,9 +91,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         protected override void Awake()
         {
             base.Awake();
-#if UNITY_ANDROID
-        Application.targetFrameRate = 60;
-#endif
             // Need to set up default scriptable objects for the spawn pool. May move this later
             DefaultKnockbackEffect = ScriptableObject.CreateInstance<EHKnockbackEffect>();
             DefaultKnockbackEffect.name = "KnockbackEffect";
@@ -103,9 +100,11 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             DefaultHitFreezEffect.name = "HitFreezeEffect";
         }
 
-        protected override void Update()
+        // The game ticks from FixedUpdate, not Update: one tick per fixed step (1/60 s, or slower in training slow
+        // motion), however fast the game renders. Unity runs as many fixed steps per rendered frame as real time requires.
+        protected override void FixedUpdate()
         {
-            base.Update();
+            base.FixedUpdate();
             // EHDebugUI.Instance.PrintMessage($"Tickable Actor List: {TickableActorList.Count}");
             // EHDebugUI.Instance.PrintMessage($"Serialized Object List: {Debug_GameSerializationManager.DebugSerializedObjectCount()}");
             // EHDebugUI.Instance.PrintMessage($"Frame: {GameState.r_CurrentFrame}");
@@ -244,11 +243,6 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         /// </summary>
         protected virtual bool AllowsRollbackTest => true;
 
-        /// <summary>
-        /// Return false while the mode is in a configuration the test can not handle (e.g. training slow motion)
-        /// </summary>
-        protected virtual bool CanRunRollbackTestThisFrame() => true;
-
         private bool IsRollbackTestEnabled() => AllowsRollbackTest && EHCheatComponent.RollbackTestEnabled;
 
         private void RunRollbackTestFrame()
@@ -268,7 +262,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
             if (++RollbackTestFrameCounter % Interval == 0 && TargetFrame >= 0)
             {
-                if (!CanRunRollbackTestThisFrame() || !GameSerializationManager.HasSavedStateAtFrame(TargetFrame))
+                if (!GameSerializationManager.HasSavedStateAtFrame(TargetFrame))
                 {
                     ++RollbackTestsSkipped;
                 }

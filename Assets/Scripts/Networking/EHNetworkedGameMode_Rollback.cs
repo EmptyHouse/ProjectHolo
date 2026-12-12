@@ -68,7 +68,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
             // }
         }
 
-        protected override void Update()
+        // Everything here is per tick (Time and SendCounter count ticks), so it runs on the fixed step like the local mode
+        protected override void FixedUpdate()
         {
             DebugDisplay();
             if (CurrentSyncState != ESyncState.Ready)
@@ -84,7 +85,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             if (!LocalPlayer || !NonLocalPlayer)
             {
                 // Once the match is decided it doesn't matter who leaves first
-                if (GameState.r_MatchState >= EHGameState.EMatchState.EndMatch) base.Update();
+                if (GameState.r_MatchState >= EHGameState.EMatchState.EndMatch) base.FixedUpdate();
                 else BeginDisconnect();
                 return;
             }
@@ -95,7 +96,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 // gets the last inputs of the round
                 if (++SendCounter % DelayBetweenSends == 0) SendInputs();
                 Time = 0;
-                base.Update();
+                base.FixedUpdate();
                 return;
             }
 
@@ -132,7 +133,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             IsResimulating = InputSync.IsHeldFrame(Frame);
             try
             {
-                base.Update();
+                base.FixedUpdate();
             }
             finally
             {
