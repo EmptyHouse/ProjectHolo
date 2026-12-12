@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35a51a3d8cc248f881eb93c7a4f2911c, type: 3}
+  m_Name: InaTentacleController_Baked
+  m_EditorClassIdentifier: 
+  SourceController: {fileID: 9100000, guid: 69122f0965694064195296567dcf318f, type: 2}
+  Channels:
+  - Path: Hitboxes/Hitbox_01
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: Hitboxes/Hitbox_01
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: Hitboxes/Hitbox_01
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: Hitboxes/Hitbox_02
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: Hitboxes/Hitbox_02
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: Hitboxes/Hitbox_02
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: Sprite
+    Kind: 4
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  Clips:
+  - StateName: InaTenacle_Attack
+    StateHash: 1457806714
+    FrameCount: 46
+    IsLooping: 0
+    FirstClipChannel: 0
+    ClipChannelCount: 7
+  ClipChannels:
+  - Channel: 0
+    FirstKey: 0
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 1
+    FirstKey: 3
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 2
+    FirstKey: 6
+    KeyCount: 3
+    ComponentMask: 7
+  - Channel: 3
+    FirstKey: 9
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 4
+    FirstKey: 12
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 5
+    FirstKey: 14
+    KeyCount: 2
+    ComponentMask: 7
+  - Channel: 6
+    FirstKey: 16
+    KeyCount: 7
+    ComponentMask: 1
+  Keys:
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0, y: 2.1, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: -0.1, y: 2.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 3
+    Value: {x: 0.35, y: 4.2, z: 1, w: 0}
+  - Frame: 6
+    Value: {x: 0.7, y: 1.5, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 0.2, y: 1, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 6
+    Value: {x: 1.2, y: 2, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 3, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 35
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 41
+    Value: {x: 6, y: 0, z: 0, w: 0}
+  Sprites:
+  - {fileID: -680729139, guid: 8763c50d8de9c0c45acc582d8032b2ab, type: 3}
+  - {fileID: 1839424964, guid: 8763c50d8de9c0c45acc582d8032b2ab, type: 3}
+  - {fileID: 1943208805, guid: 8763c50d8de9c0c45acc582d8032b2ab, type: 3}
+  - {fileID: -60770150, guid: 8763c50d8de9c0c45acc582d8032b2ab, type: 3}
+  - {fileID: -208823987, guid: 8763c50d8de9c0c45acc582d8032b2ab, type: 3}
+  - {fileID: -785492037, guid: 8763c50d8de9c0c45acc582d8032b2ab, type: 3}
+  - {fileID: 1325852687, guid: 8763c50d8de9c0c45acc582d8032b2ab, type: 3}

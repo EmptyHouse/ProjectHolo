@@ -344,10 +344,13 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+  UseBakedAnimations: 1
+  BakedAnimations: {fileID: 11400000, guid: 9012e440d4a49a043967ea952a1b5fa2, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
+  DebugValidateBakedAnimations: 0
 --- !u!95 &4720557272026161341
 Animator:
   serializedVersion: 5

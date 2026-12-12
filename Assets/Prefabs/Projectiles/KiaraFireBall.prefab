@@ -118,6 +118,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 3cdc72238c89f1f40bb037763b4d737a, type: 2}
     AnimationEvents:
     - EventFrame: 20
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -133,10 +134,13 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+  UseBakedAnimations: 1
+  BakedAnimations: {fileID: 11400000, guid: 6caf40198d7d6314ba9e0d20af6c145a, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
+  DebugValidateBakedAnimations: 0
 --- !u!95 &3720928898595548434
 Animator:
   serializedVersion: 5

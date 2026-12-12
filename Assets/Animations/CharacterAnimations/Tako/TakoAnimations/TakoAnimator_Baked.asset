@@ -1,0 +1,339 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35a51a3d8cc248f881eb93c7a4f2911c, type: 3}
+  m_Name: TakoAnimator_Baked
+  m_EditorClassIdentifier: 
+  SourceController: {fileID: 9100000, guid: 9a55be196931a0b478ffc28d7440b0b4, type: 2}
+  Channels:
+  - Path: DeadSprite
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: DeadSprite
+    Kind: 3
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: HitboxContainer/Hitbox
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: HitboxContainer/Hitbox
+    Kind: 1
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: HitboxContainer/Hitbox
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: HitboxContainer/Hurtbox
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: Sprite
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: Sprite
+    Kind: 4
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  Clips:
+  - StateName: Tako_Air
+    StateHash: 148652796
+    FrameCount: 6
+    IsLooping: 1
+    FirstClipChannel: 0
+    ClipChannelCount: 4
+  - StateName: Tako_Landing
+    StateHash: 1321375371
+    FrameCount: 13
+    IsLooping: 0
+    FirstClipChannel: 4
+    ClipChannelCount: 1
+  - StateName: Tako_Walk
+    StateHash: 323048204
+    FrameCount: 26
+    IsLooping: 1
+    FirstClipChannel: 5
+    ClipChannelCount: 1
+  - StateName: Tako_Dead
+    StateHash: 1945460861
+    FrameCount: 25
+    IsLooping: 1
+    FirstClipChannel: 6
+    ClipChannelCount: 5
+  - StateName: Tako_Attack
+    StateHash: 1846267290
+    FrameCount: 32
+    IsLooping: 0
+    FirstClipChannel: 11
+    ClipChannelCount: 5
+  ClipChannels:
+  - Channel: 2
+    FirstKey: 0
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 1
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 4
+    FirstKey: 2
+    KeyCount: 1
+    ComponentMask: 7
+  - Channel: 7
+    FirstKey: 3
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 7
+    FirstKey: 4
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 7
+    FirstKey: 7
+    KeyCount: 5
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 12
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 1
+    FirstKey: 13
+    KeyCount: 26
+    ComponentMask: 7
+  - Channel: 2
+    FirstKey: 39
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 5
+    FirstKey: 40
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 6
+    FirstKey: 41
+    KeyCount: 1
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 42
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 45
+    KeyCount: 13
+    ComponentMask: 7
+  - Channel: 4
+    FirstKey: 58
+    KeyCount: 13
+    ComponentMask: 7
+  - Channel: 5
+    FirstKey: 71
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 7
+    FirstKey: 73
+    KeyCount: 10
+    ComponentMask: 1
+  Keys:
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0.5, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.2, y: 0.2, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 3, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 6, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 7, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 8, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 1
+    Value: {x: 0, y: 0, z: 14.999999, w: 0}
+  - Frame: 2
+    Value: {x: 0, y: 0, z: 29.999998, w: 0}
+  - Frame: 3
+    Value: {x: 0, y: 0, z: 44.999996, w: 0}
+  - Frame: 4
+    Value: {x: 0, y: 0, z: 59.999996, w: 0}
+  - Frame: 5
+    Value: {x: 0, y: 0, z: 74.99999, w: 0}
+  - Frame: 6
+    Value: {x: 0, y: 0, z: 89.99999, w: 0}
+  - Frame: 7
+    Value: {x: 0, y: 0, z: 105, w: 0}
+  - Frame: 8
+    Value: {x: 0, y: 0, z: 119.99999, w: 0}
+  - Frame: 9
+    Value: {x: 0, y: 0, z: 135, w: 0}
+  - Frame: 10
+    Value: {x: 0, y: 0, z: 149.99998, w: 0}
+  - Frame: 11
+    Value: {x: 0, y: 0, z: 165, w: 0}
+  - Frame: 12
+    Value: {x: 0, y: 0, z: 179.99998, w: 0}
+  - Frame: 13
+    Value: {x: 0, y: 0, z: 192.85715, w: 0}
+  - Frame: 14
+    Value: {x: 0, y: 0, z: 205.71428, w: 0}
+  - Frame: 15
+    Value: {x: 0, y: 0, z: 218.57143, w: 0}
+  - Frame: 16
+    Value: {x: 0, y: 0, z: 231.42856, w: 0}
+  - Frame: 17
+    Value: {x: 0, y: 0, z: 244.2857, w: 0}
+  - Frame: 18
+    Value: {x: 0, y: 0, z: 257.14285, w: 0}
+  - Frame: 19
+    Value: {x: 0, y: 0, z: 270, w: 0}
+  - Frame: 20
+    Value: {x: 0, y: 0, z: 285, w: 0}
+  - Frame: 21
+    Value: {x: 0, y: 0, z: 300, w: 0}
+  - Frame: 22
+    Value: {x: 0, y: 0, z: 315, w: 0}
+  - Frame: 23
+    Value: {x: 0, y: 0, z: 330, w: 0}
+  - Frame: 24
+    Value: {x: 0, y: 0, z: 345, w: 0}
+  - Frame: 25
+    Value: {x: 0, y: 0, z: 360, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 14
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0.5, z: 0, w: 0}
+  - Frame: 1
+    Value: {x: 0, y: 0.52103126, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 0, y: 0.5805, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 0, y: 0.67296875, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 0, y: 0.793, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 0, y: 0.9351562, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 0, y: 1.0939999, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 0, y: 1.2640936, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 0, y: 1.4399998, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0, y: 1.8617495, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 0, y: 2.2699997, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 0, y: 2.3825, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 0, y: 2.42, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.2, y: 0.2, z: 1, w: 0}
+  - Frame: 1
+    Value: {x: 0.234375, y: 0.26672655, z: 1, w: 0}
+  - Frame: 2
+    Value: {x: 0.325, y: 0.4524374, z: 1, w: 0}
+  - Frame: 3
+    Value: {x: 0.45312494, y: 0.73542947, z: 1, w: 0}
+  - Frame: 4
+    Value: {x: 0.59999996, y: 1.0939997, z: 1, w: 0}
+  - Frame: 5
+    Value: {x: 0.7468749, y: 1.506445, z: 1, w: 0}
+  - Frame: 6
+    Value: {x: 0.8749999, y: 1.9510622, z: 1, w: 0}
+  - Frame: 7
+    Value: {x: 0.96562487, y: 2.4061482, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 1, y: 2.8499997, z: 1, w: 0}
+  - Frame: 9
+    Value: {x: 1, y: 3.725249, z: 1, w: 0}
+  - Frame: 10
+    Value: {x: 1, y: 4.5099998, z: 1, w: 0}
+  - Frame: 11
+    Value: {x: 1.0999999, y: 4.6975, z: 1, w: 0}
+  - Frame: 12
+    Value: {x: 1.2, y: 4.76, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 9, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 10, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 11, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 12, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 13, y: 0, z: 0, w: 0}
+  - Frame: 13
+    Value: {x: 14, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 15, y: 0, z: 0, w: 0}
+  - Frame: 26
+    Value: {x: 16, y: 0, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 17, y: 0, z: 0, w: 0}
+  - Frame: 30
+    Value: {x: 18, y: 0, z: 0, w: 0}
+  Sprites:
+  - {fileID: -1364986161, guid: 908366bebc54aa144ae7026008b674fc, type: 3}
+  - {fileID: -589078261, guid: 908366bebc54aa144ae7026008b674fc, type: 3}
+  - {fileID: -1155480518, guid: 908366bebc54aa144ae7026008b674fc, type: 3}
+  - {fileID: 449290668, guid: 908366bebc54aa144ae7026008b674fc, type: 3}
+  - {fileID: -1830502496, guid: 908366bebc54aa144ae7026008b674fc, type: 3}
+  - {fileID: 1223929259, guid: 908366bebc54aa144ae7026008b674fc, type: 3}
+  - {fileID: -1989842975, guid: 908366bebc54aa144ae7026008b674fc, type: 3}
+  - {fileID: -985293020, guid: 908366bebc54aa144ae7026008b674fc, type: 3}
+  - {fileID: -749139465, guid: 908366bebc54aa144ae7026008b674fc, type: 3}
+  - {fileID: -919259955, guid: a1178a819d0529845840102affefdd42, type: 3}
+  - {fileID: -469888115, guid: a1178a819d0529845840102affefdd42, type: 3}
+  - {fileID: 2067204827, guid: a1178a819d0529845840102affefdd42, type: 3}
+  - {fileID: -435576289, guid: a1178a819d0529845840102affefdd42, type: 3}
+  - {fileID: 1056561534, guid: a1178a819d0529845840102affefdd42, type: 3}
+  - {fileID: -1410981282, guid: a1178a819d0529845840102affefdd42, type: 3}
+  - {fileID: 1818754060, guid: a1178a819d0529845840102affefdd42, type: 3}
+  - {fileID: 588806926, guid: a1178a819d0529845840102affefdd42, type: 3}
+  - {fileID: -422573151, guid: a1178a819d0529845840102affefdd42, type: 3}
+  - {fileID: -1462577835, guid: a1178a819d0529845840102affefdd42, type: 3}

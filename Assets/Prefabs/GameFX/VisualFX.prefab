@@ -177,6 +177,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: fa61e256a67f04d4da8ba3a92132a94a, type: 2}
     AnimationEvents:
     - EventFrame: 14
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -196,6 +197,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 6ba65e4069f0b1443bdab1884104d19a, type: 2}
     AnimationEvents:
     - EventFrame: 12
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -215,6 +217,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 31210d169e0e6304e93d0eb29011cfc7, type: 2}
     AnimationEvents:
     - EventFrame: 24
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -234,6 +237,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 3da714f6b7fa846498433f33383d89b1, type: 2}
     AnimationEvents:
     - EventFrame: 14
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -253,6 +257,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 2d130d09c05b3184c83176d102c0b1d2, type: 2}
     AnimationEvents:
     - EventFrame: 14
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -272,6 +277,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 0d6e646fe9152f945abc0c88e2b9efbf, type: 2}
     AnimationEvents:
     - EventFrame: 15
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -291,6 +297,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: baedcbe5a0a66854fb6603f478d795d4, type: 2}
     AnimationEvents:
     - EventFrame: 12
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -310,6 +317,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: 3f1e14104730fb54f82389fac960f258, type: 2}
     AnimationEvents:
     - EventFrame: 21
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -329,6 +337,7 @@ MonoBehaviour:
     Clip: {fileID: 7400000, guid: e17173e01a2b1ee47bfa34451c7bfd9e, type: 2}
     AnimationEvents:
     - EventFrame: 12
+      RepeatOnLoop: 0
       AnimationEvent:
         m_PersistentCalls:
           m_Calls:
@@ -344,10 +353,13 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+  UseBakedAnimations: 1
+  BakedAnimations: {fileID: 11400000, guid: 7536c363dd3684440bd0d0d1dd687253, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
+  DebugValidateBakedAnimations: 0
 --- !u!95 &1658591909939892066
 Animator:
   serializedVersion: 5

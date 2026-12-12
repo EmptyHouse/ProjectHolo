@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35a51a3d8cc248f881eb93c7a4f2911c, type: 3}
+  m_Name: KiaraFireBallAnimationController_Baked
+  m_EditorClassIdentifier: 
+  SourceController: {fileID: 9100000, guid: 2373c44f3bc29f941b46052ad8cd13c4, type: 2}
+  Channels:
+  - Path: Sprite
+    Kind: 4
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  Clips:
+  - StateName: KiaraFireBall_Destroy
+    StateHash: 2001585145
+    FrameCount: 21
+    IsLooping: 0
+    FirstClipChannel: 0
+    ClipChannelCount: 1
+  - StateName: KiaraFireBall_Idle
+    StateHash: 456443188
+    FrameCount: 26
+    IsLooping: 1
+    FirstClipChannel: 1
+    ClipChannelCount: 1
+  ClipChannels:
+  - Channel: 0
+    FirstKey: 0
+    KeyCount: 4
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 4
+    KeyCount: 5
+    ComponentMask: 1
+  Keys:
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 3, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 6, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 7, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 8, y: 0, z: 0, w: 0}
+  Sprites:
+  - {fileID: 1667654701, guid: f679778ca95d8844eb4b14676098a038, type: 3}
+  - {fileID: -72632130, guid: f679778ca95d8844eb4b14676098a038, type: 3}
+  - {fileID: 963861099, guid: f679778ca95d8844eb4b14676098a038, type: 3}
+  - {fileID: 923210513, guid: f679778ca95d8844eb4b14676098a038, type: 3}
+  - {fileID: -1217011106, guid: f679778ca95d8844eb4b14676098a038, type: 3}
+  - {fileID: -168496514, guid: f679778ca95d8844eb4b14676098a038, type: 3}
+  - {fileID: 1707268119, guid: f679778ca95d8844eb4b14676098a038, type: 3}
+  - {fileID: 1329014989, guid: f679778ca95d8844eb4b14676098a038, type: 3}
+  - {fileID: 1078469074, guid: f679778ca95d8844eb4b14676098a038, type: 3}
