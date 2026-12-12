@@ -100,7 +100,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         {
             // Before our match has loaded (or after it ended) there is nothing to give this to. Inputs are sent again until
             // we confirm them, so nothing is lost
-            (EHGameInstance.Instance.GameMode as EHNetworkedGameMode_DelayBased)?.OnInputPacketReceived(InputData.Packet);
+            (EHGameInstance.Instance.GameMode as EHNetworkedGameMode_Rollback)?.OnInputPacketReceived(InputData.Packet);
         }
 
         public void SendFingerprint(FStateFingerprint Fingerprint)
@@ -111,7 +111,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         [Rpc(SendTo.NotOwner, Delivery = RpcDelivery.Reliable)]
         private void SyncFingerprintRPC(FStateFingerprint Fingerprint)
         {
-            (EHGameInstance.Instance.GameMode as EHNetworkedGameMode_DelayBased)?.OnFingerprintReceived(Fingerprint);
+            (EHGameInstance.Instance.GameMode as EHNetworkedGameMode_Rollback)?.OnFingerprintReceived(Fingerprint);
         }
 
         private void OnCharacterDataUpdate(FNetworkCharacterData OldCharacterData, FNetworkCharacterData NewCharacterData)
@@ -159,11 +159,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         {
 
             bool isReady = EHGameInstance.Instance.GameMode != null &&
-                           EHGameInstance.Instance.GameMode is EHNetworkedGameMode_DelayBased;
+                           EHGameInstance.Instance.GameMode is EHNetworkedGameMode_Rollback;
             if (isReady)
             {
-                EHNetworkedGameMode_DelayBased DelayGameMode = (EHNetworkedGameMode_DelayBased)EHGameInstance.Instance.GameMode;
-                isReady = DelayGameMode.IsBackgroundWorldReady;
+                EHNetworkedGameMode_Rollback RollbackGameMode = (EHNetworkedGameMode_Rollback)EHGameInstance.Instance.GameMode;
+                isReady = RollbackGameMode.IsBackgroundWorldReady;
             }
             SendReceivePingRequestToServerRPC(isReady);
         }
@@ -172,14 +172,14 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private void SendReceivePingRequestToServerRPC(bool IsGameModeReady)
         {
             float Ping = Time.time - TimeOfSendPing;
-            EHNetworkedGameMode_DelayBased NetworkedGameMode = (EHNetworkedGameMode_DelayBased)EHGameInstance.Instance.GameMode;
+            EHNetworkedGameMode_Rollback NetworkedGameMode = (EHNetworkedGameMode_Rollback)EHGameInstance.Instance.GameMode;
             NetworkedGameMode.OnOpponentPingReceived(Ping, IsGameModeReady);
         }
 
         [Rpc(SendTo.Owner, Delivery = RpcDelivery.Reliable)]
         public void StartMatchRPC()
         {
-            EHNetworkedGameMode_DelayBased NetworkedGameMode = (EHNetworkedGameMode_DelayBased)EHGameInstance.Instance.GameMode;
+            EHNetworkedGameMode_Rollback NetworkedGameMode = (EHNetworkedGameMode_Rollback)EHGameInstance.Instance.GameMode;
             NetworkedGameMode.SetNetworkedSyncState(ESyncState.Ready);
         }
     }

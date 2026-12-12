@@ -123,8 +123,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
             if (Clientscompleted.Count >= 2 && loadSceneMode == LoadSceneMode.Additive)
             {
                 SceneManager.OnLoadEventCompleted -= OnGameSceneLoaded;
-                EHNetworkedGameMode_DelayBased NetGameMode =
-                    (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
+                EHNetworkedGameMode_Rollback NetGameMode =
+                    (EHNetworkedGameMode_Rollback) EHGameInstance.Instance.GameMode;
                 NetGameMode.BeginPlayerSync();
             }
         }

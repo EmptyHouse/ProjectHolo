@@ -9,7 +9,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
     {
         public override void TickInput()
         {
-            // Intentionally left empty. EHNetworkedGameMode_DelayBased assigns our inputs, both real and guessed
+            // Intentionally left empty. EHNetworkedGameMode_Rollback assigns our inputs, both real and guessed
         }
     }
 }

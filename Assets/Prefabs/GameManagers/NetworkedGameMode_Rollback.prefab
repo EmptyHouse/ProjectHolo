@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3358402058102921383}
   - component: {fileID: -6142146360016981445}
   m_Layer: 0
-  m_Name: NetworkedGameMode_DelayBased
+  m_Name: NetworkedGameMode_Rollback
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

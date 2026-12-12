@@ -129,7 +129,7 @@ public class EHAudioActorComponent : EHActorComponent
     {
         // if (EHGameInstance.Instance.IsGameModeTypeSelected(EGameModeType.Networked))
         // {
-        //     EHNetworkedGameMode_DelayBased NetworkedGameMode = EHGameInstance.Instance.GameMode as EHNetworkedGameMode_DelayBased;
+        //     EHNetworkedGameMode_Rollback NetworkedGameMode = EHGameInstance.Instance.GameMode as EHNetworkedGameMode_Rollback;
         //     if (IsBinding)
         //     {
         //         NetworkedGameMode.OnRollbackStateChanged += OnRollbackStateChanged;

@@ -5,7 +5,7 @@ using EmptyHouseGames.ProjectHolo.Network;
 
 /// <summary>
 /// Plays whole matches between two fake players over a bad connection, and checks that both end up with the same match.
-/// FakePlayer follows the same steps as EHNetworkedGameMode_DelayBased, with a tiny game in place of the real one.
+/// FakePlayer follows the same steps as EHNetworkedGameMode_Rollback, with a tiny game in place of the real one.
 /// </summary>
 public class EHRollbackInputSyncTests
 {

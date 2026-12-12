@@ -17,11 +17,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
     }
 
     /// <summary>
-    /// The online game mode. It used to be delay based, hence the name (prefabs refer to it), but now it uses rollback:
+    /// The online game mode. It uses rollback:
     /// we keep playing on a guess of the other player's inputs, and when the real ones turn out different we rewind to
     /// the first wrong frame and replay. See EHRollbackInputSync for how inputs are numbered and guessed.
     /// </summary>
-    public class EHNetworkedGameMode_DelayBased : EHLocalGameMode
+    public class EHNetworkedGameMode_Rollback : EHLocalGameMode
     {
         public UnityAction<bool> OnRollbackStateChanged;
         private const int MaxTimeToWait = 600;

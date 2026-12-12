@@ -25,7 +25,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
     ///  - Match input number: counts inputs and never restarts, so a late packet can't be mistaken for another round's.
     /// An input made on round frame F has the number RoundOffset + F, and is used InputDelay frames later.
     ///
-    /// This knows nothing about the game or Unity. EHNetworkedGameMode_DelayBased connects it to them.
+    /// This knows nothing about the game or Unity. EHNetworkedGameMode_Rollback connects it to them.
     /// </summary>
     public class EHRollbackInputSync
     {
