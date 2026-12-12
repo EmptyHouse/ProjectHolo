@@ -172,13 +172,54 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                     {
                         GameSerializationManager.SaveGameState();
                     }
+                    int FrameToReplay = GameState.r_CurrentFrame;
                     TickGameFrame();
+                    if (UndoFrameIfRoundEndWasBlocked(FrameToReplay))
+                    {
+                        break;
+                    }
                 }
             }
             finally
             {
                 IsResimulating = false;
             }
+            return true;
+        }
+
+        // Set when a frame tried to end the round while CanEndRound was false
+        private bool WasRoundEndBlocked;
+
+        /// <summary>
+        /// False while the round may not end yet. Online, a KO that relies on a guessed input might turn out to be wrong,
+        /// and ending a round can't be undone.
+        /// </summary>
+        protected virtual bool CanEndRound() => true;
+
+        /// <summary>
+        /// Called after rewinding a frame that would have ended the round too early
+        /// </summary>
+        protected virtual void OnRoundEndBlocked(int Frame) { }
+
+        /// <summary>
+        /// If the frame that was just simulated tried to end the round but wasn't allowed to, rewinds to before it.
+        /// </summary>
+        /// <returns>True if the frame was undone</returns>
+        protected bool UndoFrameIfRoundEndWasBlocked(int Frame)
+        {
+            if (!WasRoundEndBlocked) return false;
+            WasRoundEndBlocked = false;
+            if (!GameSerializationManager.LoadGameStateAtFrame(Frame, out int SavedTick))
+            {
+                Debug.LogError($"Could not undo the end of the round: no saved state for frame {Frame}");
+                return false;
+            }
+            RemoveObjectsCreatedAfterTick(SavedTick);
+            foreach (EHBaseController Controller in GameState.PlayerControllers)
+            {
+                Controller.PossessedCharacter.ClearDeadColor();
+            }
+            OnRoundEndBlocked(Frame);
             return true;
         }
 
@@ -392,7 +433,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                     // would overwrite them with whatever is being held right now. Controllers driven by the game
                     // itself (training dummy) produce their inputs as part of the simulation, so those run again.
                     if (!IsResimulating) UpdateControllerInputs();
-                    else UpdateSimulationDrivenControllerInputs();
+                    else UpdateReplayedControllerInputs();
                     UpdateGameFrame();
                     if (GameState.TicksRemaining <= 0)
                     {
@@ -427,7 +468,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             UpdateControllerInputs_Internal();
         }
 
-        private void UpdateSimulationDrivenControllerInputs()
+        protected virtual void UpdateReplayedControllerInputs()
         {
             foreach (EHBaseController Controller in GameState.PlayerControllers)
             {
@@ -777,15 +818,22 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             if (GameState.r_MatchState != EHGameState.EMatchState.InMatch) return;
             for (int i = 0; i < GameState.PlayerControllers.Count; ++i)
             {
-                if (GameState.PlayerControllers[i].PossessedCharacter.CharacterDamageComponent.r_Health < 0)
+                if (GameState.PlayerControllers[i].PossessedCharacter.CharacterDamageComponent.r_Health <= 0)
                 {
                     OnRoundEnded();
+                    return;
                 }
             }
         }
 
         private void OnRoundEnded()
         {
+            if (!CanEndRound())
+            {
+                WasRoundEndBlocked = true;
+                return;
+            }
+
             EHPlayerState PlayerState1 = GameState.GetPlayerControllerByIndex(0).PlayerState;
             EHPlayerState PlayerState2 = GameState.GetPlayerControllerByIndex(1).PlayerState;
             EHPlayableCharacter Character1 = GameState.GetPlayerControllerByIndex(0).PossessedCharacter;

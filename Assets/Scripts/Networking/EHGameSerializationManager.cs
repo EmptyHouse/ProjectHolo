@@ -144,6 +144,33 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
 
         /// <summary>
+        /// Fingerprint of the state saved for a frame, to compare with the other player's in an online match.
+        /// UI is left out (IRollbackTestIgnored), and so are what events and asset fields point to, which are only
+        /// meaningful on this machine.
+        /// </summary>
+        /// <param name="Total">Changes if any object differs</param>
+        /// <param name="ObjectHashes">A short hash of each object, by SimId, to tell which ones differ. 0 for UI</param>
+        /// <returns>False if there is no save for that frame</returns>
+        public bool TryGetSavedFingerprint(int Frame, out ulong Total, out ushort[] ObjectHashes)
+        {
+            Total = 0;
+            ObjectHashes = null;
+            int SaveIndex = FindSavedStateIndex(Frame);
+            if (SaveIndex < 0) return false;
+
+            EHStateSnapshot Snapshot = SavedStates[SaveIndex].Snapshot;
+            ObjectHashes = new ushort[Snapshot.Count];
+            for (int i = 0; i < Snapshot.Count; ++i)
+            {
+                if (IsIgnoredByRollbackTest(i)) continue;
+                ulong ObjectHash = Snapshot.ObjectChecksum(i);
+                ObjectHashes[i] = (ushort)ObjectHash;
+                Total = (Total ^ ObjectHash) * 1099511628211UL;
+            }
+            return true;
+        }
+
+        /// <summary>
         /// Restores the game to the state it was in before the given frame was simulated. The saved state is NOT
         /// consumed; it can be loaded again. Serializables that were registered after the save are unregistered and
         /// any saves that came after it are invalidated, since they belong to a timeline that no longer exists.

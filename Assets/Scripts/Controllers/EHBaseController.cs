@@ -31,7 +31,7 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         #endregion const values
 
         #region members
-        public const int OnlineInputButtonDelay = 5;
+        public const int OnlineInputButtonDelay = 3;
         public const int DefaultInputButtonDelay = 3;
         // The number of frames between an input occuring and the event taking place. This will be used as local lag in game, but to help with networking as well
         public static int InputButtonDelay = 3;
@@ -122,7 +122,7 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         // Returns the button input state at the frame entered without a frame delay
         public EButtonInput GetTrueButtonInputAtFrame(int GameFrame)
         {
-            return InputHistory[GameFrame + InputButtonDelay];
+            return InputHistory[EHMath.Mod(GameFrame + InputButtonDelay, InputHistory.Length)];
         }
         
         // 
@@ -148,15 +148,6 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
             return GetButtonHeld(EButtonInput.Down) ? -1 : 0;
         }
         #endregion getter methods
-        // This should only be accessed by the network GameMode/Manager. Otherwise the inputs will be updated every frame as normal
-        public void RewriteInputHistory(ushort EndFrame, byte[] Inputs)
-        {
-            for (int i = 0; i < Inputs.Length; ++i)
-            {
-                InputHistory[EndFrame - i] = (EButtonInput)Inputs[i];
-            }
-        }
-
         public void ResetController()
         {
             InputHistory = new EButtonInput[InputHistorySize];// this should be saved in the future when we change rounds...
@@ -189,21 +180,6 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
                 DebugString += $"Frame {i} Input {(int)InputHistory[i]}\n";
             }
             Debug.Log(DebugString);
-        }
-        
-        public bool VerifyControllerInput(int StartFrame, byte[] Inputs, out int ConflictFrame)
-        {
-            ConflictFrame = -1;
-            for (int i = 0; i < Inputs.Length; ++i)
-            {
-                if ((EButtonInput)Inputs[i] != GetTrueButtonInputAtFrame(StartFrame + i))
-                {
-                    ConflictFrame = StartFrame + i;
-                    return false;
-                }
-            }
-
-            return true;
         }
     }
     [System.Serializable]

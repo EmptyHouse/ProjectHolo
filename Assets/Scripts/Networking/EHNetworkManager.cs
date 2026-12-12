@@ -119,7 +119,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 string BGSceneId = EHMatchmakingService.GetLobby().Data[EHNetworkContants.StageKey].Value;
                 EHWorldDataRow BGWorldData = EHGameInstance.Instance.DataTableManager.GetWorldDataById(BGSceneId);
                 SceneManager.LoadScene(BGWorldData.SceneToLoad, LoadSceneMode.Additive);
-                SceneManager.OnSynchronizeComplete += SceneManagerOnOnSynchronizeComplete;
             }
             if (Clientscompleted.Count >= 2 && loadSceneMode == LoadSceneMode.Additive)
             {
@@ -128,11 +127,6 @@ namespace EmptyHouseGames.ProjectHolo.Network
                     (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
                 NetGameMode.BeginPlayerSync();
             }
-        }
-
-        private void SceneManagerOnOnSynchronizeComplete(ulong Clientid)
-        {
-            throw new NotImplementedException();
         }
 
         public void BeginExitMatchAndReturnToLobby()

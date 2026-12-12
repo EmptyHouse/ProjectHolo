@@ -274,6 +274,14 @@ namespace EmptyHouseGames.ProjectHolo.Characters
             SpriteComponent.material.SetColor("_Color", new Color(.4f, .4f, .4f, 1));
         }
 
+        /// <summary>
+        /// Undoes the color change of OnCharacterDeadEvent
+        /// </summary>
+        public void ClearDeadColor()
+        {
+            SpriteComponent.material.SetColor("_Color", Color.white);
+        }
+
         private void OnMeterUpdated(float CurrentMeter)
         {
             ActorStateMachine.SetInteger(Anim_MeterCount, EHPlayerState.MeterToBars(CurrentMeter));

@@ -9,15 +9,38 @@ using UnityEngine;
 
 namespace EmptyHouseGames.ProjectHolo.Network
 {
-    public struct FPlayerSerializedInputData : INetworkSerializable
+    /// <summary>
+    /// FInputPacket in a form Netcode can send
+    /// </summary>
+    public struct FNetworkInputPacket : INetworkSerializable
     {
-        public ushort LastInputFrame;
-        public byte[] Inputs;
+        public FInputPacket Packet;
 
         public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
         {
-            serializer.SerializeValue(ref LastInputFrame);
-            serializer.SerializeValue(ref Inputs);
+            serializer.SerializeValue(ref Packet.FirstInput);
+            serializer.SerializeValue(ref Packet.NextExpectedInput);
+            serializer.SerializeValue(ref Packet.Advantage);
+            serializer.SerializeValue(ref Packet.Inputs);
+        }
+    }
+
+    /// <summary>
+    /// Fingerprint of a confirmed frame. Both players must have the same one, or the match has desynced
+    /// </summary>
+    public struct FStateFingerprint : INetworkSerializable
+    {
+        public int Round;
+        public int Frame;
+        public ulong Total;
+        public ushort[] ObjectHashes;
+
+        public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+        {
+            serializer.SerializeValue(ref Round);
+            serializer.SerializeValue(ref Frame);
+            serializer.SerializeValue(ref Total);
+            serializer.SerializeValue(ref ObjectHashes);
         }
     }
 
@@ -39,17 +62,12 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
     public class EHNetworkedPlayer : NetworkBehaviour
     {
-        private const int MaxAckDelay = 10;
         private bool IsPlayerDataSet;
         public NetworkVariable<FNetworkCharacterData> PlayerData = new NetworkVariable<FNetworkCharacterData>(writePerm: NetworkVariableWritePermission.Owner);
-        public int LastSyncedFrame { get; private set; } = -1;
-        public int LastAckedFrame { get; private set; }= -1;
-        private byte[] CachedInputs;
 
         public override void OnNetworkSpawn()
         {
             base.OnNetworkSpawn();   
-            ResetInputData();
             PlayerData.Initialize(this);
             PlayerData.OnValueChanged += OnCharacterDataUpdate;
             if (IsLocalPlayer)
@@ -72,85 +90,28 @@ namespace EmptyHouseGames.ProjectHolo.Network
             }
         }
 
-        private void ResetInputData()
+        public void SendInputs(FInputPacket Packet)
         {
-            if (IsOwner)
-            {
-                LastSyncedFrame = -1;
-                LastAckedFrame = -1;
-                CachedInputs = new byte[MaxAckDelay];
-            }
-        }
-
-        public void AttemptSendInputs(ushort Frame, byte Input)
-        {
-            if (IsOwner)
-            {
-                LastSyncedFrame = Frame;
-                int InputLength = LastSyncedFrame - LastAckedFrame;
-                if (InputLength == 0) return;
-                CachedInputs[InputLength - 1] = Input;
-                byte[] InputsToSend = new byte[InputLength];
-                for (int i = 0; i < InputLength; ++i)
-                {
-                    InputsToSend[i] = CachedInputs[i];
-                }
-                SyncPlayerInputsRPC(new FPlayerSerializedInputData()
-                {
-                    LastInputFrame = Frame,
-                    Inputs =  InputsToSend
-                });
-            }
+            SyncPlayerInputsRPC(new FNetworkInputPacket() { Packet = Packet });
         }
 
         [Rpc(SendTo.NotOwner, Delivery = RpcDelivery.Unreliable)]
-        public void SyncPlayerInputsRPC(FPlayerSerializedInputData InputData)
+        private void SyncPlayerInputsRPC(FNetworkInputPacket InputData)
         {
-            if (LastSyncedFrame < InputData.LastInputFrame)
-            {
-                EHNetworkedGameMode_DelayBased GameMode = (EHNetworkedGameMode_DelayBased) EHGameInstance.Instance.GameMode;
-                LastSyncedFrame = InputData.LastInputFrame;
-            
-                EHNetworkedController NetworkedController = (EHNetworkedController)EHGameInstance.Instance.GameState.GetPlayerControllerByIndex(PlayerData.Value.PlayerId - 1);
-                byte[] Inputs = InputData.Inputs;
-                int StartFrame = InputData.LastInputFrame - GameMode.RoundFrameOffset - Inputs.Length + 1;
-                bool RequiresRollBack =
-                    !NetworkedController.VerifyControllerInput(StartFrame, InputData.Inputs, out int ConflictFrame);
-           
-                for (int i = 0; i < Inputs.Length; ++i)
-                {
-                    int FrameOverride = StartFrame + i;
-                    if (FrameOverride >= 0) NetworkedController.AssignSyncedInputFromNetwork(FrameOverride, (EHBaseController.EButtonInput)Inputs[i]);
-                }
-            
-                // Saved states live in a fixed size ring buffer, so confirmed frames no longer need to be cleared here
-                if (RequiresRollBack)
-                {
-                    GameMode.RollbackToFrame(ConflictFrame);
-                }
-            }
-        
-            SyncPlayerInputAckRPC(InputData.LastInputFrame);
+            // Before our match has loaded (or after it ended) there is nothing to give this to. Inputs are sent again until
+            // we confirm them, so nothing is lost
+            (EHGameInstance.Instance.GameMode as EHNetworkedGameMode_DelayBased)?.OnInputPacketReceived(InputData.Packet);
         }
 
-        [Rpc(SendTo.Owner, Delivery = RpcDelivery.Unreliable)]
-        public void SyncPlayerInputAckRPC(ushort LastReceivedFrame)
+        public void SendFingerprint(FStateFingerprint Fingerprint)
         {
-            if (LastAckedFrame >= LastReceivedFrame)
-            {
-                return;
-            }
-            if (LastReceivedFrame > LastSyncedFrame)
-            {
-                Debug.LogError($"LastAcked: {LastReceivedFrame} is Greater than Last Synced{LastSyncedFrame}. This should never happen");
-            }
-            int PreviousAckedFrame = LastAckedFrame;
-            LastAckedFrame = LastReceivedFrame;
-            int NewInputLength = LastSyncedFrame - LastAckedFrame;
-            for (int i = 0; i < NewInputLength; ++i)
-            {
-                CachedInputs[i] = CachedInputs[LastAckedFrame - PreviousAckedFrame + i];
-            }
+            SyncFingerprintRPC(Fingerprint);
+        }
+
+        [Rpc(SendTo.NotOwner, Delivery = RpcDelivery.Reliable)]
+        private void SyncFingerprintRPC(FStateFingerprint Fingerprint)
+        {
+            (EHGameInstance.Instance.GameMode as EHNetworkedGameMode_DelayBased)?.OnFingerprintReceived(Fingerprint);
         }
 
         private void OnCharacterDataUpdate(FNetworkCharacterData OldCharacterData, FNetworkCharacterData NewCharacterData)
