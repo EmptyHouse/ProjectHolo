@@ -34,7 +34,7 @@ namespace ProjectHolo.AIBehaviour
         public override string ToString() => name;
 
         public static bool operator ==(FBlackboardKey lhs, FBlackboardKey rhs) => lhs.hashKey == rhs.hashKey;
-        public static bool operator !=(FBlackboardKey lhs, FBlackboardKey rhs) => lhs.hashKey == rhs.hashKey;
+        public static bool operator !=(FBlackboardKey lhs, FBlackboardKey rhs) => lhs.hashKey != rhs.hashKey;
     }
 
     public readonly struct FBlackboardEntry<T>
@@ -47,7 +47,7 @@ namespace ProjectHolo.AIBehaviour
         {
             this.Key = Key;
             this.Value = Value;
-            ValueType = Value.GetType();
+            ValueType = typeof(T);
         }
 
         public override bool Equals(object obj) => obj is FBlackboardEntry<T> other && other.Key == Key;
@@ -56,7 +56,7 @@ namespace ProjectHolo.AIBehaviour
     
     public class EHBlackboard
     {
-        private Dictionary<FBlackboardKey, object> Variables;
+        private readonly Dictionary<FBlackboardKey, object> Variables = new Dictionary<FBlackboardKey, object>();
 
         public bool TryGetVariable<T>(FBlackboardKey Key, out T Value)
         {
@@ -74,5 +74,12 @@ namespace ProjectHolo.AIBehaviour
         {
             Variables[Key] = new FBlackboardEntry<T>(Key, Value);
         }
+
+        public T GetVariable<T>(FBlackboardKey Key, T DefaultValue = default)
+        {
+            return TryGetVariable(Key, out T Value) ? Value : DefaultValue;
+        }
+
+        public void Clear() => Variables.Clear();
     }
 }

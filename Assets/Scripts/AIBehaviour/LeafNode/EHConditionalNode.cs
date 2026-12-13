@@ -2,14 +2,19 @@
 
 namespace ProjectHolo.AIBehaviour.LeafNode
 {
+    /// <summary>Succeeds when the condition is true, fails otherwise. Never runs over several frames.</summary>
     public class EHConditionalNode : EHLeafNode
     {
-        public Func<bool> ConditionalEvent;
+        private readonly Func<EHAIContext, bool> Condition;
 
-        public override ENodeStatus ProcessNode()
+        public EHConditionalNode(string Name, Func<EHAIContext, bool> Condition) : base(Name)
         {
-            bool Success = ConditionalEvent.Invoke();
-            return Success ? ENodeStatus.Success : ENodeStatus.Failure;
+            this.Condition = Condition;
+        }
+
+        protected override ENodeStatus OnTick(EHAIContext Context)
+        {
+            return Condition(Context) ? ENodeStatus.Success : ENodeStatus.Failure;
         }
     }
 }

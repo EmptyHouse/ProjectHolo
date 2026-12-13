@@ -453,8 +453,7 @@ namespace EmptyHouseGames.ProjectHolo.UI.CharacterSelect
                 }
                 else
                 {
-                    MatchConfig.CharacterController = EHGameInstance.Instance.ControllerCollection.OldAIController;
-                    //MatchConfig.CharacterController = EHGameInstance.Instance.ControllerCollection.GetAIControllerByCharacterID(MatchConfig.CharacterId);
+                    MatchConfig.CharacterController = EHGameInstance.Instance.ControllerCollection.GetAIControllerByCharacterID(MatchConfig.CharacterId);
                 }
                 ++PlayerIndex;
                 PlayerCharacterConfigs.Add(MatchConfig);
