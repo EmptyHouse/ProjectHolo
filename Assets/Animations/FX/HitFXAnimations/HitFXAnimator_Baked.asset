@@ -41,54 +41,72 @@ MonoBehaviour:
     IsLooping: 0
     FirstClipChannel: 0
     ClipChannelCount: 1
+    FirstEvent: 0
+    EventCount: 1
   - StateName: TechFX
     StateHash: -607395761
     FrameCount: 13
     IsLooping: 0
     FirstClipChannel: 1
     ClipChannelCount: 1
+    FirstEvent: 1
+    EventCount: 1
   - StateName: OnHitConfirmFX
     StateHash: -307240376
     FrameCount: 15
     IsLooping: 0
     FirstClipChannel: 2
     ClipChannelCount: 1
+    FirstEvent: 2
+    EventCount: 1
   - StateName: JumpFX
     StateHash: 1880986077
     FrameCount: 25
     IsLooping: 0
     FirstClipChannel: 3
     ClipChannelCount: 1
+    FirstEvent: 3
+    EventCount: 1
   - StateName: PushBlockFX
     StateHash: -801415026
     FrameCount: 13
     IsLooping: 0
     FirstClipChannel: 4
     ClipChannelCount: 2
+    FirstEvent: 4
+    EventCount: 1
   - StateName: SuperFX
     StateHash: -1250764125
     FrameCount: 21
     IsLooping: 0
     FirstClipChannel: 6
     ClipChannelCount: 4
+    FirstEvent: 5
+    EventCount: 1
   - StateName: DashFX
     StateHash: 2105807755
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 10
     ClipChannelCount: 1
+    FirstEvent: 6
+    EventCount: 1
   - StateName: ParryFX
     StateHash: -1484369132
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 11
     ClipChannelCount: 1
+    FirstEvent: 7
+    EventCount: 1
   - StateName: GuraSplashFX
     StateHash: 428324766
     FrameCount: 13
     IsLooping: 0
     FirstClipChannel: 12
     ClipChannelCount: 1
+    FirstEvent: 8
+    EventCount: 1
   ClipChannels:
   - Channel: 2
     FirstKey: 0
@@ -116,30 +134,30 @@ MonoBehaviour:
     ComponentMask: 15
   - Channel: 0
     FirstKey: 40
-    KeyCount: 22
+    KeyCount: 21
     ComponentMask: 7
   - Channel: 1
-    FirstKey: 62
-    KeyCount: 13
+    FirstKey: 61
+    KeyCount: 12
     ComponentMask: 7
   - Channel: 2
-    FirstKey: 75
+    FirstKey: 73
     KeyCount: 2
     ComponentMask: 1
   - Channel: 3
-    FirstKey: 77
-    KeyCount: 7
+    FirstKey: 75
+    KeyCount: 6
     ComponentMask: 8
   - Channel: 2
-    FirstKey: 84
+    FirstKey: 81
     KeyCount: 5
     ComponentMask: 1
   - Channel: 2
-    FirstKey: 89
+    FirstKey: 86
     KeyCount: 4
     ComponentMask: 1
   - Channel: 2
-    FirstKey: 93
+    FirstKey: 90
     KeyCount: 4
     ComponentMask: 1
   Keys:
@@ -228,88 +246,82 @@ MonoBehaviour:
   - Frame: 1
     Value: {x: 0.9776, y: 0.9776, z: 1, w: 0}
   - Frame: 2
-    Value: {x: 0.9168, y: 0.9168, z: 1, w: 0}
+    Value: {x: 0.91679996, y: 0.91679996, z: 1, w: 0}
   - Frame: 3
     Value: {x: 0.8272, y: 0.8272, z: 1, w: 0}
   - Frame: 4
-    Value: {x: 0.7184, y: 0.7184, z: 1, w: 0}
+    Value: {x: 0.71839994, y: 0.71839994, z: 1, w: 0}
   - Frame: 5
-    Value: {x: 0.6, y: 0.6, z: 1, w: 0}
+    Value: {x: 0.59999996, y: 0.59999996, z: 1, w: 0}
   - Frame: 6
-    Value: {x: 0.4816, y: 0.4816, z: 1, w: 0}
+    Value: {x: 0.48159993, y: 0.48159993, z: 1, w: 0}
   - Frame: 7
-    Value: {x: 0.37279993, y: 0.37279993, z: 1, w: 0}
+    Value: {x: 0.3728, y: 0.3728, z: 1, w: 0}
   - Frame: 8
-    Value: {x: 0.28320003, y: 0.28320003, z: 1, w: 0}
+    Value: {x: 0.2831999, y: 0.2831999, z: 1, w: 0}
   - Frame: 9
     Value: {x: 0.22239995, y: 0.22239995, z: 1, w: 0}
   - Frame: 10
-    Value: {x: 0.19999999, y: 0.19999999, z: 1, w: 0}
+    Value: {x: 0.2, y: 0.2, z: 1, w: 0}
   - Frame: 11
-    Value: {x: 0.2, y: 0.64239997, z: 1, w: 0}
+    Value: {x: 0.2, y: 0.6424007, z: 1, w: 0}
   - Frame: 12
-    Value: {x: 0.2, y: 1.8431998, z: 1, w: 0}
+    Value: {x: 0.2, y: 1.8432013, z: 1, w: 0}
   - Frame: 13
-    Value: {x: 0.2, y: 3.6128001, z: 1, w: 0}
+    Value: {x: 0.2, y: 3.6128018, z: 1, w: 0}
   - Frame: 14
-    Value: {x: 0.2, y: 5.7615995, z: 1, w: 0}
+    Value: {x: 0.2, y: 5.7616014, z: 1, w: 0}
   - Frame: 15
-    Value: {x: 0.2, y: 8.099999, z: 1, w: 0}
+    Value: {x: 0.2, y: 8.100004, z: 1, w: 0}
   - Frame: 16
-    Value: {x: 0.2, y: 10.438398, z: 1, w: 0}
+    Value: {x: 0.2, y: 10.438402, z: 1, w: 0}
   - Frame: 17
-    Value: {x: 0.2, y: 12.5872, z: 1, w: 0}
+    Value: {x: 0.2, y: 12.587203, z: 1, w: 0}
   - Frame: 18
-    Value: {x: 0.2, y: 14.3568, z: 1, w: 0}
+    Value: {x: 0.2, y: 14.356802, z: 1, w: 0}
   - Frame: 19
-    Value: {x: 0.2, y: 15.5576, z: 1, w: 0}
+    Value: {x: 0.2, y: 15.557602, z: 1, w: 0}
   - Frame: 20
-    Value: {x: 0.2, y: 16.000004, z: 1, w: 0}
-  - Frame: 21
     Value: {x: 0.2, y: 16, z: 1, w: 0}
   - Frame: 0
     Value: {x: 0, y: 0, z: 0, w: 0}
   - Frame: 1
-    Value: {x: 0, y: 0, z: 0.27999997, w: 0}
+    Value: {x: 0, y: 0, z: 0.28000003, w: 0}
   - Frame: 2
-    Value: {x: 0, y: 0, z: 1.0399998, w: 0}
+    Value: {x: 0, y: 0, z: 1.0400001, w: 0}
   - Frame: 3
-    Value: {x: 0, y: 0, z: 2.16, w: 0}
+    Value: {x: 0, y: 0, z: 2.1600003, w: 0}
   - Frame: 4
-    Value: {x: 0, y: 0, z: 3.5199995, w: 0}
+    Value: {x: 0, y: 0, z: 3.5200005, w: 0}
   - Frame: 5
-    Value: {x: 0, y: 0, z: 4.9999995, w: 0}
+    Value: {x: 0, y: 0, z: 5, w: 0}
   - Frame: 6
-    Value: {x: 0, y: 0, z: 6.4800005, w: 0}
+    Value: {x: 0, y: 0, z: 6.480001, w: 0}
   - Frame: 7
-    Value: {x: 0, y: 0, z: 7.8399997, w: 0}
+    Value: {x: 0, y: 0, z: 7.840001, w: 0}
   - Frame: 8
-    Value: {x: 0, y: 0, z: 8.96, w: 0}
+    Value: {x: 0, y: 0, z: 8.960001, w: 0}
   - Frame: 9
-    Value: {x: 0, y: 0, z: 9.72, w: 0}
+    Value: {x: 0, y: 0, z: 9.720001, w: 0}
   - Frame: 10
-    Value: {x: 0, y: 0, z: 10.000001, w: 0}
-  - Frame: 11
     Value: {x: 0, y: 0, z: 10, w: 0}
   - Frame: 21
     Value: {x: 0, y: 0, z: 0, w: 0}
   - Frame: 0
     Value: {x: 31, y: 0, z: 0, w: 0}
-  - Frame: 11
+  - Frame: 10
     Value: {x: 32, y: 0, z: 0, w: 0}
   - Frame: 0
     Value: {x: 0, y: 0, z: 0, w: 1}
   - Frame: 16
-    Value: {x: 0, y: 0, z: 0, w: 0.8960002}
+    Value: {x: 0, y: 0, z: 0, w: 0.89599985}
   - Frame: 17
-    Value: {x: 0, y: 0, z: 0, w: 0.64800006}
+    Value: {x: 0, y: 0, z: 0, w: 0.6479995}
   - Frame: 18
-    Value: {x: 0, y: 0, z: 0, w: 0.35200036}
+    Value: {x: 0, y: 0, z: 0, w: 0.35199982}
   - Frame: 19
-    Value: {x: 0, y: 0, z: 0, w: 0.10400009}
+    Value: {x: 0, y: 0, z: 0, w: 0.103999734}
   - Frame: 20
-    Value: {x: 0, y: 0, z: 0, w: 0.000000059604645}
-  - Frame: 21
     Value: {x: 0, y: 0, z: 0, w: 0}
   - Frame: 0
     Value: {x: 33, y: 0, z: 0, w: 0}
@@ -384,3 +396,67 @@ MonoBehaviour:
   - {fileID: 1461149090, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
   - {fileID: -1741341139, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
   - {fileID: -437920561, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
+  Events:
+  - Frame: 14
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 12
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 14
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 24
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 12
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 21
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 14
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 15
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 12
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

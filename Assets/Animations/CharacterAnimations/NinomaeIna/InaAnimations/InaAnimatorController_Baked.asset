@@ -241,426 +241,568 @@ MonoBehaviour:
     IsLooping: 1
     FirstClipChannel: 0
     ClipChannelCount: 3
+    FirstEvent: 0
+    EventCount: 0
   - StateName: Ina_SWalkB_Start
     StateHash: 715051088
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 3
     ClipChannelCount: 4
+    FirstEvent: 0
+    EventCount: 1
   - StateName: Ina_SWalkB
     StateHash: 16612897
     FrameCount: 11
     IsLooping: 1
     FirstClipChannel: 7
     ClipChannelCount: 5
+    FirstEvent: 1
+    EventCount: 0
   - StateName: Ina_SWalkB_End
     StateHash: -1842774438
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 12
     ClipChannelCount: 2
+    FirstEvent: 1
+    EventCount: 0
   - StateName: Ina_SWalkF_Start
     StateHash: -556665789
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 14
     ClipChannelCount: 3
+    FirstEvent: 1
+    EventCount: 1
   - StateName: Ina_SWalkF
     StateHash: 126925368
     FrameCount: 15
     IsLooping: 1
     FirstClipChannel: 17
     ClipChannelCount: 4
+    FirstEvent: 2
+    EventCount: 0
   - StateName: Ina_SWalkF_End
     StateHash: 1739184282
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 21
     ClipChannelCount: 2
+    FirstEvent: 2
+    EventCount: 0
   - StateName: Ina_SStandToCrouch
     StateHash: 1467680701
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 23
     ClipChannelCount: 2
+    FirstEvent: 2
+    EventCount: 0
   - StateName: Ina_SJumpStart
     StateHash: 369502281
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 25
     ClipChannelCount: 1
+    FirstEvent: 2
+    EventCount: 1
   - StateName: Ina_SDashB
     StateHash: 468329725
     FrameCount: 22
     IsLooping: 0
     FirstClipChannel: 26
     ClipChannelCount: 3
+    FirstEvent: 3
+    EventCount: 2
   - StateName: Ina_SDashF
     StateHash: 478666980
     FrameCount: 7
     IsLooping: 1
     FirstClipChannel: 29
     ClipChannelCount: 3
+    FirstEvent: 5
+    EventCount: 0
   - StateName: Ina_Win
     StateHash: 1056662643
     FrameCount: 36
     IsLooping: 0
     FirstClipChannel: 32
     ClipChannelCount: 5
+    FirstEvent: 5
+    EventCount: 0
   - StateName: Ina_Win_End
     StateHash: 1973888504
     FrameCount: 36
     IsLooping: 1
     FirstClipChannel: 37
     ClipChannelCount: 5
+    FirstEvent: 5
+    EventCount: 0
   - StateName: Ina_SDashF_Start
     StateHash: 338943178
     FrameCount: 7
     IsLooping: 0
     FirstClipChannel: 42
     ClipChannelCount: 3
+    FirstEvent: 5
+    EventCount: 1
   - StateName: Ina_SDashF_End
     StateHash: -437897049
     FrameCount: 7
     IsLooping: 0
     FirstClipChannel: 45
     ClipChannelCount: 1
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Ina_GrabbedByGura_Start
     StateHash: -1532561142
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 46
     ClipChannelCount: 2
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Ina_GrabbedByGura_End
     StateHash: -2024261750
     FrameCount: 42
     IsLooping: 0
     FirstClipChannel: 48
     ClipChannelCount: 2
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Ina_GrabbedByIna_End
     StateHash: -697241145
     FrameCount: 45
     IsLooping: 0
     FirstClipChannel: 50
     ClipChannelCount: 2
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Ina_GrabStart
     StateHash: -1985254817
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 52
     ClipChannelCount: 4
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Ina_GrabSuccess
     StateHash: 1482563906
     FrameCount: 61
     IsLooping: 0
     FirstClipChannel: 56
     ClipChannelCount: 10
+    FirstEvent: 6
+    EventCount: 1
   - StateName: Ina_GrabWhiff
     StateHash: -1243557091
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 66
     ClipChannelCount: 1
+    FirstEvent: 7
+    EventCount: 0
   - StateName: Ina_GrabbedByKiara_End
     StateHash: 1679927620
     FrameCount: 60
     IsLooping: 0
     FirstClipChannel: 67
     ClipChannelCount: 2
+    FirstEvent: 7
+    EventCount: 0
   - StateName: Ina_SAtkHeavy
     StateHash: -2073763635
     FrameCount: 40
     IsLooping: 0
     FirstClipChannel: 69
     ClipChannelCount: 17
+    FirstEvent: 7
+    EventCount: 0
   - StateName: Ina_SAtkMedium
     StateHash: -661855675
     FrameCount: 39
     IsLooping: 0
     FirstClipChannel: 86
     ClipChannelCount: 19
+    FirstEvent: 7
+    EventCount: 0
   - StateName: Ina_SAtkLight
     StateHash: -1789933979
     FrameCount: 25
     IsLooping: 0
     FirstClipChannel: 105
     ClipChannelCount: 12
+    FirstEvent: 7
+    EventCount: 0
   - StateName: Ina_SAtkLight_FollowUp
     StateHash: 184381844
     FrameCount: 37
     IsLooping: 0
     FirstClipChannel: 117
     ClipChannelCount: 15
+    FirstEvent: 7
+    EventCount: 0
   - StateName: Ina_SAtkSpecial
     StateHash: 533091188
     FrameCount: 37
     IsLooping: 0
     FirstClipChannel: 132
     ClipChannelCount: 3
+    FirstEvent: 7
+    EventCount: 1
   - StateName: Ina_QCF
     StateHash: 1621654547
     FrameCount: 51
     IsLooping: 0
     FirstClipChannel: 135
     ClipChannelCount: 2
+    FirstEvent: 8
+    EventCount: 1
   - StateName: Ina_QCF_EX
     StateHash: 905499248
     FrameCount: 41
     IsLooping: 0
     FirstClipChannel: 137
     ClipChannelCount: 2
+    FirstEvent: 9
+    EventCount: 2
   - StateName: Ina_QCF_M
     StateHash: 1288401508
     FrameCount: 51
     IsLooping: 0
     FirstClipChannel: 139
     ClipChannelCount: 2
+    FirstEvent: 11
+    EventCount: 1
   - StateName: Ina_QCB
     StateHash: 1741010954
     FrameCount: 41
     IsLooping: 0
     FirstClipChannel: 141
     ClipChannelCount: 2
+    FirstEvent: 12
+    EventCount: 1
   - StateName: Ina_QCB_EX
     StateHash: -1164294873
     FrameCount: 35
     IsLooping: 0
     FirstClipChannel: 143
     ClipChannelCount: 4
+    FirstEvent: 13
+    EventCount: 2
   - StateName: Ina_QCB_M
     StateHash: 1271061176
     FrameCount: 41
     IsLooping: 0
     FirstClipChannel: 147
     ClipChannelCount: 2
+    FirstEvent: 15
+    EventCount: 1
   - StateName: Ina_SAtkSuper
     StateHash: 680804508
     FrameCount: 98
     IsLooping: 0
     FirstClipChannel: 149
     ClipChannelCount: 17
+    FirstEvent: 16
+    EventCount: 2
   - StateName: Ina_AJump
     StateHash: -1038685755
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 166
     ClipChannelCount: 1
+    FirstEvent: 18
+    EventCount: 1
   - StateName: Ina_AFalling
     StateHash: 78371228
     FrameCount: 11
     IsLooping: 1
     FirstClipChannel: 167
     ClipChannelCount: 2
+    FirstEvent: 19
+    EventCount: 0
   - StateName: Ina_ARiseToFall
     StateHash: -428137411
     FrameCount: 11
     IsLooping: 0
     FirstClipChannel: 169
     ClipChannelCount: 2
+    FirstEvent: 19
+    EventCount: 0
   - StateName: Ina_ARising
     StateHash: -275883574
     FrameCount: 4
     IsLooping: 1
     FirstClipChannel: 171
     ClipChannelCount: 2
+    FirstEvent: 19
+    EventCount: 0
   - StateName: Ina_ADashB
     StateHash: 1442088813
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 173
     ClipChannelCount: 8
+    FirstEvent: 19
+    EventCount: 2
   - StateName: Ina_ADashF
     StateHash: 1385775988
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 181
     ClipChannelCount: 10
+    FirstEvent: 21
+    EventCount: 2
   - StateName: Ina_ADashB_End
     StateHash: 859688882
     FrameCount: 27
     IsLooping: 0
     FirstClipChannel: 191
     ClipChannelCount: 8
+    FirstEvent: 23
+    EventCount: 0
   - StateName: Ina_ADashF_End
     StateHash: -960665230
     FrameCount: 24
     IsLooping: 0
     FirstClipChannel: 199
     ClipChannelCount: 10
+    FirstEvent: 23
+    EventCount: 0
   - StateName: Ina_AAtkHeavy
     StateHash: 106072634
     FrameCount: 42
     IsLooping: 0
     FirstClipChannel: 209
     ClipChannelCount: 14
+    FirstEvent: 23
+    EventCount: 0
   - StateName: Ina_AAtkLight
     StateHash: 393850002
     FrameCount: 23
     IsLooping: 0
     FirstClipChannel: 223
     ClipChannelCount: 18
+    FirstEvent: 23
+    EventCount: 0
   - StateName: Ina_AAtkMedium
     StateHash: -69749872
     FrameCount: 46
     IsLooping: 0
     FirstClipChannel: 241
     ClipChannelCount: 12
+    FirstEvent: 23
+    EventCount: 0
   - StateName: Ina_AAtkSpecial
     StateHash: -379834754
     FrameCount: 40
     IsLooping: 0
     FirstClipChannel: 253
     ClipChannelCount: 4
+    FirstEvent: 23
+    EventCount: 2
   - StateName: Ina_AAtkSuper
     StateHash: -1432212885
     FrameCount: 98
     IsLooping: 0
     FirstClipChannel: 257
     ClipChannelCount: 18
+    FirstEvent: 25
+    EventCount: 2
   - StateName: Ina_CCrouch
     StateHash: -1924534623
     FrameCount: 5
     IsLooping: 1
     FirstClipChannel: 275
     ClipChannelCount: 6
+    FirstEvent: 27
+    EventCount: 0
   - StateName: Ina_CCrouchToStand
     StateHash: 1464637708
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 281
     ClipChannelCount: 2
+    FirstEvent: 27
+    EventCount: 0
   - StateName: Ina_CAtkHeavy
     StateHash: 681878204
     FrameCount: 46
     IsLooping: 0
     FirstClipChannel: 283
     ClipChannelCount: 24
+    FirstEvent: 27
+    EventCount: 0
   - StateName: Ina_CAtkLight
     StateHash: 965706772
     FrameCount: 21
     IsLooping: 0
     FirstClipChannel: 307
     ClipChannelCount: 13
+    FirstEvent: 27
+    EventCount: 0
   - StateName: Ina_CAtkMedium
     StateHash: -14523475
     FrameCount: 30
     IsLooping: 0
     FirstClipChannel: 320
     ClipChannelCount: 13
+    FirstEvent: 27
+    EventCount: 0
   - StateName: Ina_Burst
     StateHash: -73558367
     FrameCount: 51
     IsLooping: 0
     FirstClipChannel: 333
     ClipChannelCount: 15
+    FirstEvent: 27
+    EventCount: 2
   - StateName: Ina_HitA_Fall
     StateHash: -1679673696
     FrameCount: 9
     IsLooping: 1
     FirstClipChannel: 348
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Ina_HitA_Rise
     StateHash: -32763414
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 349
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Ina_HitA_Rise2Fall
     StateHash: 1845586182
     FrameCount: 8
     IsLooping: 0
     FirstClipChannel: 350
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Ina_HitSEnd
     StateHash: -2068317884
     FrameCount: 3
     IsLooping: 1
     FirstClipChannel: 351
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Ina_HitSStart
     StateHash: -1929121902
     FrameCount: 2
     IsLooping: 0
     FirstClipChannel: 352
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Ina_Knockdown
     StateHash: -1809084102
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 353
     ClipChannelCount: 8
+    FirstEvent: 29
+    EventCount: 1
   - StateName: Ina_Knockdown_Dead
     StateHash: -546679048
     FrameCount: 1
     IsLooping: 1
     FirstClipChannel: 361
     ClipChannelCount: 6
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Ina_Knockdown_Getup
     StateHash: 1059763858
     FrameCount: 9
     IsLooping: 0
     FirstClipChannel: 367
     ClipChannelCount: 6
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Ina_Knockdown_Start
     StateHash: 271484015
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 373
     ClipChannelCount: 4
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Ina_GrabTech
     StateHash: 944547277
     FrameCount: 17
     IsLooping: 0
     FirstClipChannel: 377
     ClipChannelCount: 6
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Ina_BlockA
     StateHash: 1812743996
     FrameCount: 2
     IsLooping: 1
     FirstClipChannel: 383
     ClipChannelCount: 2
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Ina_BlockC
     StateHash: -2113788400
     FrameCount: 2
     IsLooping: 1
     FirstClipChannel: 385
     ClipChannelCount: 5
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Ina_BlockS
     StateHash: -1615513996
     FrameCount: 2
     IsLooping: 1
     FirstClipChannel: 390
     ClipChannelCount: 2
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Ina_GrabBreak
     StateHash: 447639306
     FrameCount: 17
     IsLooping: 0
     FirstClipChannel: 392
     ClipChannelCount: 1
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Ina_PushblockA
     StateHash: -1129423003
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 393
     ClipChannelCount: 1
+    FirstEvent: 30
+    EventCount: 1
   - StateName: Ina_PushblockC
     StateHash: 1386233417
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 394
     ClipChannelCount: 2
+    FirstEvent: 31
+    EventCount: 1
   - StateName: Ina_PushblockS
     StateHash: 1326919213
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 396
     ClipChannelCount: 1
+    FirstEvent: 32
+    EventCount: 1
   - StateName: Ina_Tech
     StateHash: -161942078
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 397
     ClipChannelCount: 4
+    FirstEvent: 33
+    EventCount: 2
   ClipChannels:
   - Channel: 0
     FirstKey: 0
@@ -5163,3 +5305,249 @@ MonoBehaviour:
   - {fileID: -9067104, guid: 44ee5d632e79bde4582a3efa3fc70330, type: 3}
   - {fileID: -1569349352, guid: 44ee5d632e79bde4582a3efa3fc70330, type: 3}
   - {fileID: -692314279, guid: 44ee5d632e79bde4582a3efa3fc70330, type: 3}
+  Events:
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnWalkBack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginWalkForward
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnJump
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStandingBackDash
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Dash
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginDashForward
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 50
+    RepeatOnLoop: 0
+    FunctionName: OnHardLanding
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 24
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 21
+    RepeatOnLoop: 0
+    FunctionName: OnInaTentacleAttackLight
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginEXMove
+    IntParameter: 1
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 17
+    RepeatOnLoop: 0
+    FunctionName: OnInaTentacleAttackEX
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 21
+    RepeatOnLoop: 0
+    FunctionName: OnInaTentacleAttackMedium
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 15
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 2
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginEXMove
+    IntParameter: 1
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 10
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 2
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 15
+    RepeatOnLoop: 0
+    FunctionName: OnExplodeAllPortals
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginInaSuper
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 24
+    RepeatOnLoop: 0
+    FunctionName: PlayAudioClipById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: InaSuper
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnJump
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnAirDashBack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Dash
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnAirDashForward
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Dash
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnInaStartSpecialAttack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 26
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginInaSuper
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 24
+    RepeatOnLoop: 0
+    FunctionName: PlayAudioClipById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: InaSuper
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnCharacterBurst
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 10
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Burst
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnHardLanding
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStartPushBlock
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStartPushBlock
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStartPushBlock
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnCharacterTech
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 20
+    RepeatOnLoop: 0
+    FunctionName: OnCharacterEndTech
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

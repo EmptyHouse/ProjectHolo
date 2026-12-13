@@ -69,6 +69,28 @@ namespace EmptyHouseGames.ProjectHolo.Animation
         public bool IsLooping;
         public int FirstClipChannel;
         public int ClipChannelCount;
+        // This clip's animation events: Events[FirstEvent .. FirstEvent + EventCount), sorted by frame
+        public int FirstEvent;
+        public int EventCount;
+    }
+
+    /// <summary>
+    /// One animation event of a clip, authored as a Unity animation event in the Animation window and baked to a game
+    /// frame. EHStateMachine calls it on every component of the actor that has the method, like Unity would, but inside
+    /// the game tick. Unity never fires these itself: the Animator isn't played
+    /// </summary>
+    [Serializable]
+    public struct FBakedEvent
+    {
+        // Frames since the clip started. For looping clips, the frame within each loop
+        public int Frame;
+        // Looping clips fire the event on every loop, like Unity animation events do
+        public bool RepeatOnLoop;
+        public string FunctionName;
+        public int IntParameter;
+        public float FloatParameter;
+        public string StringParameter;
+        public UnityEngine.Object ObjectParameter;
     }
 
     /// <summary>
@@ -85,6 +107,7 @@ namespace EmptyHouseGames.ProjectHolo.Animation
         public FBakedClipChannel[] ClipChannels = Array.Empty<FBakedClipChannel>();
         public FBakedKey[] Keys = Array.Empty<FBakedKey>();
         public Sprite[] Sprites = Array.Empty<Sprite>();
+        public FBakedEvent[] Events = Array.Empty<FBakedEvent>();
 
         /// <summary>
         /// The sample index for a frame of a clip, the way the Animator maps normalized time: looping clips wrap,

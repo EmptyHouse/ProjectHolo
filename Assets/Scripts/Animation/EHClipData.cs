@@ -25,21 +25,20 @@ namespace EmptyHouseGames.ProjectHolo.Animation
         private EHTransition[] Transitions;
         private bool HasExitTime;
         private EHStateMachine StateMachine;
-        // Events for each clip in Clips. A clip without its own entry uses the first clip's events
-        private EHAnimClipEvent[] ClipEvents;
+        // The baked animation events of each clip in Clips, bound to the state machine's actor
+        private FBoundAnimationEvent[][] ClipEvents;
 
         public void InitializeClipData(EHStateMachine StateMachine)
         {
-            EHAnimClipEvent FirstClipEvent = StateMachine.GetClipEventForClipId(Clips[0]);
             this.StateMachine = StateMachine;
             ClipHashIds = new int[Clips.Length];
             ClipTime = new int[Clips.Length];
-            ClipEvents = new EHAnimClipEvent[Clips.Length];
+            ClipEvents = new FBoundAnimationEvent[Clips.Length][];
             for (int i = 0; i < Clips.Length; ++i)
             {
                 ClipTime[i] = Mathf.RoundToInt(Clips[i].length / EHTime.FixedDeltaTime);
                 ClipHashIds[i] = Animator.StringToHash(Clips[i].name);
-                ClipEvents[i] = StateMachine.GetClipEventForClipId(Clips[i]) ?? FirstClipEvent;
+                ClipEvents[i] = StateMachine.GetAnimationEvents(ClipHashIds[i]);
             }
 
             if (PropertyOffset != string.Empty)
@@ -86,12 +85,12 @@ namespace EmptyHouseGames.ProjectHolo.Animation
 
         public void TickClipTime()
         {
-            EHAnimClipEvent ClipEvent = ClipEvents[CurrentClipIndex];
-            if (ClipEvent != null)
+            FBoundAnimationEvent[] Events = ClipEvents[CurrentClipIndex];
+            if (Events.Length > 0)
             {
                 int ClipLength = ClipTime[CurrentClipIndex];
                 int LoopFrame = ClipLength > 0 ? CurrentTime % ClipLength : CurrentTime;
-                ClipEvent.PlayEventAtFrame(CurrentTime, LoopFrame);
+                EHAnimationEventBinder.Play(Events, CurrentTime, LoopFrame);
             }
             CurrentTime++;
         }

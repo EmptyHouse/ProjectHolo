@@ -106,24 +106,32 @@ MonoBehaviour:
     IsLooping: 1
     FirstClipChannel: 0
     ClipChannelCount: 5
+    FirstEvent: 0
+    EventCount: 0
   - StateName: InaPortal_Destroyed
     StateHash: -234394496
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 5
     ClipChannelCount: 4
+    FirstEvent: 0
+    EventCount: 1
   - StateName: InaPortal_Explode
     StateHash: -1848821340
     FrameCount: 25
     IsLooping: 0
     FirstClipChannel: 9
     ClipChannelCount: 17
+    FirstEvent: 1
+    EventCount: 2
   - StateName: InaPortal_Idle_Start
     StateHash: -661687469
     FrameCount: 4
     IsLooping: 0
     FirstClipChannel: 26
     ClipChannelCount: 4
+    FirstEvent: 3
+    EventCount: 0
   ClipChannels:
   - Channel: 0
     FirstKey: 0
@@ -539,3 +547,25 @@ MonoBehaviour:
   - {fileID: -8043313, guid: 4d86c37b9eaa6904a8888fc15b1b8491, type: 3}
   - {fileID: -120487772, guid: 4d86c37b9eaa6904a8888fc15b1b8491, type: 3}
   - {fileID: 323174388, guid: 4d86c37b9eaa6904a8888fc15b1b8491, type: 3}
+  Events:
+  - Frame: 16
+    RepeatOnLoop: 0
+    FunctionName: OnDespawnPortal
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 8
+    RepeatOnLoop: 0
+    FunctionName: PlayAudioClipById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: PortalDestroy
+    ObjectParameter: {fileID: 0}
+  - Frame: 25
+    RepeatOnLoop: 0
+    FunctionName: OnDespawnPortal
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

@@ -246,474 +246,632 @@ MonoBehaviour:
     IsLooping: 0
     FirstClipChannel: 0
     ClipChannelCount: 3
+    FirstEvent: 0
+    EventCount: 1
   - StateName: Kiara_SWalkF
     StateHash: -472294109
     FrameCount: 56
     IsLooping: 1
     FirstClipChannel: 3
     ClipChannelCount: 4
+    FirstEvent: 1
+    EventCount: 0
   - StateName: Kiara_SWalkF_End
     StateHash: -893379572
     FrameCount: 4
     IsLooping: 0
     FirstClipChannel: 7
     ClipChannelCount: 2
+    FirstEvent: 1
+    EventCount: 0
   - StateName: Kiara_SWalkB
     StateHash: -457926342
     FrameCount: 56
     IsLooping: 1
     FirstClipChannel: 9
     ClipChannelCount: 5
+    FirstEvent: 1
+    EventCount: 0
   - StateName: Kiara_SWalkB_End
     StateHash: 1061206732
     FrameCount: 4
     IsLooping: 0
     FirstClipChannel: 14
     ClipChannelCount: 2
+    FirstEvent: 1
+    EventCount: 0
   - StateName: Kiara_SWalkB_Start
     StateHash: -1853073908
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 16
     ClipChannelCount: 4
+    FirstEvent: 1
+    EventCount: 1
   - StateName: Kiara_SDashF
     StateHash: -120715265
     FrameCount: 33
     IsLooping: 1
     FirstClipChannel: 20
     ClipChannelCount: 3
+    FirstEvent: 2
+    EventCount: 0
   - StateName: Kiara_SDashF_End
     StateHash: 1217395761
     FrameCount: 11
     IsLooping: 0
     FirstClipChannel: 23
     ClipChannelCount: 2
+    FirstEvent: 2
+    EventCount: 0
   - StateName: Kiara_SDashF_Start
     StateHash: -1356768618
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 25
     ClipChannelCount: 3
+    FirstEvent: 2
+    EventCount: 1
   - StateName: Kiara_SDashB
     StateHash: -6044698
     FrameCount: 18
     IsLooping: 0
     FirstClipChannel: 28
     ClipChannelCount: 3
+    FirstEvent: 3
+    EventCount: 2
   - StateName: Kiara_SStandToCrouch
     StateHash: 1169066210
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 31
     ClipChannelCount: 3
+    FirstEvent: 5
+    EventCount: 0
   - StateName: Kiara_SJumpStart
     StateHash: -1150292769
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 34
     ClipChannelCount: 1
+    FirstEvent: 5
+    EventCount: 1
   - StateName: Kiara_SIdle
     StateHash: -460747096
     FrameCount: 56
     IsLooping: 1
     FirstClipChannel: 35
     ClipChannelCount: 3
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Kiara_WinStart
     StateHash: 998399876
     FrameCount: 41
     IsLooping: 0
     FirstClipChannel: 38
     ClipChannelCount: 1
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Kiara_Win1_End
     StateHash: 1808265363
     FrameCount: 50
     IsLooping: 1
     FirstClipChannel: 39
     ClipChannelCount: 1
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Kiara_Win1_Start
     StateHash: 984017822
     FrameCount: 19
     IsLooping: 0
     FirstClipChannel: 40
     ClipChannelCount: 1
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Kiara_Win2_End
     StateHash: 744983107
     FrameCount: 36
     IsLooping: 1
     FirstClipChannel: 41
     ClipChannelCount: 1
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Kiara_Win2_Start
     StateHash: 189722883
     FrameCount: 11
     IsLooping: 0
     FirstClipChannel: 42
     ClipChannelCount: 1
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Kiara_SJumpEnd
     StateHash: 2105258642
     FrameCount: 1
     IsLooping: 0
     FirstClipChannel: 43
     ClipChannelCount: 1
+    FirstEvent: 6
+    EventCount: 1
   - StateName: Kiara_SAtkMedium
     StateHash: 1977951955
     FrameCount: 36
     IsLooping: 0
     FirstClipChannel: 44
     ClipChannelCount: 7
+    FirstEvent: 7
+    EventCount: 0
   - StateName: Kiara_SSpecial
     StateHash: 356016885
     FrameCount: 25
     IsLooping: 0
     FirstClipChannel: 51
     ClipChannelCount: 7
+    FirstEvent: 7
+    EventCount: 1
   - StateName: Kiara_SSpecialSuccess
     StateHash: 626067947
     FrameCount: 14
     IsLooping: 0
     FirstClipChannel: 58
     ClipChannelCount: 7
+    FirstEvent: 8
+    EventCount: 1
   - StateName: Kiara_SAtkLight
     StateHash: -1694296561
     FrameCount: 20
     IsLooping: 0
     FirstClipChannel: 65
     ClipChannelCount: 9
+    FirstEvent: 9
+    EventCount: 0
   - StateName: Kiara_SAtkHeavyEarlyHit
     StateHash: -1608691651
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 74
     ClipChannelCount: 10
+    FirstEvent: 9
+    EventCount: 0
   - StateName: Kiara_SAtkHeavyHold
     StateHash: 455058049
     FrameCount: 20
     IsLooping: 0
     FirstClipChannel: 84
     ClipChannelCount: 1
+    FirstEvent: 9
+    EventCount: 0
   - StateName: Kiara_SAtkHeavyHoldHit
     StateHash: -1823358317
     FrameCount: 21
     IsLooping: 0
     FirstClipChannel: 85
     ClipChannelCount: 10
+    FirstEvent: 9
+    EventCount: 0
   - StateName: Kiara_SAtkHeavyStart
     StateHash: -1683577291
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 95
     ClipChannelCount: 1
+    FirstEvent: 9
+    EventCount: 0
   - StateName: Kiara_SAtkSuper
     StateHash: 651727094
     FrameCount: 143
     IsLooping: 0
     FirstClipChannel: 96
     ClipChannelCount: 13
+    FirstEvent: 9
+    EventCount: 2
   - StateName: Kiara_SAtkChargeH
     StateHash: -1048016356
     FrameCount: 41
     IsLooping: 0
     FirstClipChannel: 109
     ClipChannelCount: 8
+    FirstEvent: 11
+    EventCount: 1
   - StateName: Kiara_SAtkChargeHMed
     StateHash: -496640988
     FrameCount: 41
     IsLooping: 0
     FirstClipChannel: 117
     ClipChannelCount: 8
+    FirstEvent: 12
+    EventCount: 1
   - StateName: Kiara_SAtkChargeVEX
     StateHash: 1422199016
     FrameCount: 49
     IsLooping: 0
     FirstClipChannel: 125
     ClipChannelCount: 14
+    FirstEvent: 13
+    EventCount: 2
   - StateName: Kiara_SAtkChargeVMed
     StateHash: 1386478728
     FrameCount: 49
     IsLooping: 0
     FirstClipChannel: 139
     ClipChannelCount: 10
+    FirstEvent: 15
+    EventCount: 1
   - StateName: Kiara_SAtkChargeV
     StateHash: 998750079
     FrameCount: 49
     IsLooping: 0
     FirstClipChannel: 149
     ClipChannelCount: 10
+    FirstEvent: 16
+    EventCount: 1
   - StateName: Kiara_SAtkChargeHEX
     StateHash: 1115522706
     FrameCount: 30
     IsLooping: 0
     FirstClipChannel: 159
     ClipChannelCount: 2
+    FirstEvent: 17
+    EventCount: 2
   - StateName: Kiara_GrabbedByGura_Start
     StateHash: 1483309173
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 161
     ClipChannelCount: 2
+    FirstEvent: 19
+    EventCount: 0
   - StateName: Kiara_GrabbedByGura_End
     StateHash: -1441071926
     FrameCount: 42
     IsLooping: 0
     FirstClipChannel: 163
     ClipChannelCount: 2
+    FirstEvent: 19
+    EventCount: 0
   - StateName: Kiara_GrabbedByIna_End
     StateHash: -1772864456
     FrameCount: 45
     IsLooping: 0
     FirstClipChannel: 165
     ClipChannelCount: 2
+    FirstEvent: 19
+    EventCount: 0
   - StateName: Kiara_GrabWhiff
     StateHash: -1146354825
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 167
     ClipChannelCount: 1
+    FirstEvent: 19
+    EventCount: 0
   - StateName: Kiara_GrabSuccess
     StateHash: 1100971767
     FrameCount: 56
     IsLooping: 0
     FirstClipChannel: 168
     ClipChannelCount: 11
+    FirstEvent: 19
+    EventCount: 1
   - StateName: Kiara_GrabStart
     StateHash: -2014856651
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 179
     ClipChannelCount: 4
+    FirstEvent: 20
+    EventCount: 0
   - StateName: Kiara_GrabbedByKiara_End
     StateHash: 315664927
     FrameCount: 60
     IsLooping: 0
     FirstClipChannel: 183
     ClipChannelCount: 2
+    FirstEvent: 20
+    EventCount: 0
   - StateName: Kiara_CCrouch
     StateHash: 130576042
     FrameCount: 5
     IsLooping: 1
     FirstClipChannel: 185
     ClipChannelCount: 6
+    FirstEvent: 20
+    EventCount: 0
   - StateName: Kiara_CCrouchToStand
     StateHash: 1167660627
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 191
     ClipChannelCount: 2
+    FirstEvent: 20
+    EventCount: 0
   - StateName: Kiara_CAtkLight
     StateHash: 935548030
     FrameCount: 20
     IsLooping: 0
     FirstClipChannel: 193
     ClipChannelCount: 13
+    FirstEvent: 20
+    EventCount: 0
   - StateName: Kiara_CAtkMedium
     StateHash: 1380689723
     FrameCount: 33
     IsLooping: 0
     FirstClipChannel: 206
     ClipChannelCount: 13
+    FirstEvent: 20
+    EventCount: 0
   - StateName: Kiara_CAtkHeavyEarlyHit
     StateHash: -1219704512
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 219
     ClipChannelCount: 17
+    FirstEvent: 20
+    EventCount: 1
   - StateName: Kiara_CAtkHeavyHold
     StateHash: -1357380517
     FrameCount: 20
     IsLooping: 0
     FirstClipChannel: 236
     ClipChannelCount: 4
+    FirstEvent: 21
+    EventCount: 0
   - StateName: Kiara_CAtkHeavyHoldHit
     StateHash: 1970732045
     FrameCount: 21
     IsLooping: 0
     FirstClipChannel: 240
     ClipChannelCount: 18
+    FirstEvent: 21
+    EventCount: 1
   - StateName: Kiara_CAtkHeavyStart
     StateHash: -48981415
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 258
     ClipChannelCount: 4
+    FirstEvent: 22
+    EventCount: 0
   - StateName: Kiara_ADashB
     StateHash: -1312989066
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 262
     ClipChannelCount: 11
+    FirstEvent: 22
+    EventCount: 2
   - StateName: Kiara_ADashB_End
     StateHash: -1638659292
     FrameCount: 18
     IsLooping: 0
     FirstClipChannel: 273
     ClipChannelCount: 11
+    FirstEvent: 24
+    EventCount: 0
   - StateName: Kiara_AJump
     StateHash: -2059470519
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 284
     ClipChannelCount: 1
+    FirstEvent: 24
+    EventCount: 1
   - StateName: Kiara_ARising
     StateHash: 1695537601
     FrameCount: 4
     IsLooping: 1
     FirstClipChannel: 285
     ClipChannelCount: 2
+    FirstEvent: 25
+    EventCount: 0
   - StateName: Kiara_ARiseToFall
     StateHash: -4555896
     FrameCount: 10
     IsLooping: 0
     FirstClipChannel: 287
     ClipChannelCount: 2
+    FirstEvent: 25
+    EventCount: 0
   - StateName: Kiara_AFalling
     StateHash: -1812758124
     FrameCount: 13
     IsLooping: 1
     FirstClipChannel: 289
     ClipChannelCount: 2
+    FirstEvent: 25
+    EventCount: 0
   - StateName: Kiara_ADashF
     StateHash: -1227840401
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 291
     ClipChannelCount: 9
+    FirstEvent: 25
+    EventCount: 2
   - StateName: Kiara_ADashF_End
     StateHash: 1809100260
     FrameCount: 17
     IsLooping: 0
     FirstClipChannel: 300
     ClipChannelCount: 9
+    FirstEvent: 27
+    EventCount: 0
   - StateName: Kiara_AAtkLight
     StateHash: 422935800
     FrameCount: 31
     IsLooping: 0
     FirstClipChannel: 309
     ClipChannelCount: 9
+    FirstEvent: 27
+    EventCount: 0
   - StateName: Kiara_AAtkMedium
     StateHash: 1455322886
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 318
     ClipChannelCount: 9
+    FirstEvent: 27
+    EventCount: 0
   - StateName: Kiara_AAtkHeavy
     StateHash: 136206928
     FrameCount: 43
     IsLooping: 0
     FirstClipChannel: 327
     ClipChannelCount: 17
+    FirstEvent: 27
+    EventCount: 0
   - StateName: Kiara_Burst
     StateHash: -1128954323
     FrameCount: 51
     IsLooping: 0
     FirstClipChannel: 344
     ClipChannelCount: 16
+    FirstEvent: 27
+    EventCount: 2
   - StateName: Kiara_HitSStart
     StateHash: -2091958280
     FrameCount: 2
     IsLooping: 0
     FirstClipChannel: 360
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Kiara_HitSEnd
     StateHash: 238451023
     FrameCount: 3
     IsLooping: 1
     FirstClipChannel: 361
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Kiara_HitA_Rise
     StateHash: -264191616
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 362
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Kiara_HitA_Rise2Fall
     StateHash: 2094327385
     FrameCount: 8
     IsLooping: 0
     FirstClipChannel: 363
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Kiara_HitA_Fall
     StateHash: -1783699766
     FrameCount: 9
     IsLooping: 1
     FirstClipChannel: 364
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Kiara_Knockdown_Start
     StateHash: -337109627
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 365
     ClipChannelCount: 4
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Kiara_Knockdown
     StateHash: -1704509104
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 369
     ClipChannelCount: 8
+    FirstEvent: 29
+    EventCount: 1
   - StateName: Kiara_Knockdown_Getup
     StateHash: -991154312
     FrameCount: 9
     IsLooping: 0
     FirstClipChannel: 377
     ClipChannelCount: 6
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Kiara_Knockdown_Dead
     StateHash: -843064921
     FrameCount: 1
     IsLooping: 1
     FirstClipChannel: 383
     ClipChannelCount: 6
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Kiara_Tech
     StateHash: 1820788268
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 389
     ClipChannelCount: 4
+    FirstEvent: 30
+    EventCount: 2
   - StateName: Kiara_GrabTech
     StateHash: -1357578811
     FrameCount: 17
     IsLooping: 0
     FirstClipChannel: 393
     ClipChannelCount: 7
+    FirstEvent: 32
+    EventCount: 0
   - StateName: Kiara_BlockA
     StateHash: -2008702937
     FrameCount: 3
     IsLooping: 1
     FirstClipChannel: 400
     ClipChannelCount: 2
+    FirstEvent: 32
+    EventCount: 0
   - StateName: Kiara_BlockC
     StateHash: 1716240651
     FrameCount: 3
     IsLooping: 1
     FirstClipChannel: 402
     ClipChannelCount: 5
+    FirstEvent: 32
+    EventCount: 0
   - StateName: Kiara_BlockS
     StateHash: 2080166255
     FrameCount: 3
     IsLooping: 1
     FirstClipChannel: 407
     ClipChannelCount: 2
+    FirstEvent: 32
+    EventCount: 0
   - StateName: Kiara_GrabBreak
     StateHash: 350404448
     FrameCount: 17
     IsLooping: 0
     FirstClipChannel: 409
     ClipChannelCount: 1
+    FirstEvent: 32
+    EventCount: 0
   - StateName: Kiara_PushblockA
     StateHash: 298294259
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 410
     ClipChannelCount: 1
+    FirstEvent: 32
+    EventCount: 1
   - StateName: Kiara_PushblockC
     StateHash: -3540257
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 411
     ClipChannelCount: 2
+    FirstEvent: 33
+    EventCount: 1
   - StateName: Kiara_PushblockS
     StateHash: -494998853
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 413
     ClipChannelCount: 1
+    FirstEvent: 34
+    EventCount: 1
   ClipChannels:
   - Channel: 0
     FirstKey: 0
@@ -4809,3 +4967,249 @@ MonoBehaviour:
   - {fileID: 1079874427, guid: 3f423ef86431c7f44a61e51b587b25be, type: 3}
   - {fileID: 52413768, guid: 879802990038c6c488da8ac497dfbc34, type: 3}
   - {fileID: 222263936, guid: 879802990038c6c488da8ac497dfbc34, type: 3}
+  Events:
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginWalkForward
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnWalkBack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginDashForward
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStandingBackDash
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Dash
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnJump
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 1
+    RepeatOnLoop: 0
+    FunctionName: OnJump
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginParryStart
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: PlayAudioClipById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Parry
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnKiaraSuperAttack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 62
+    RepeatOnLoop: 0
+    FunctionName: OnKiaraBeginSuperFireBreadth
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 13
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 13
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 1
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginEXMove
+    IntParameter: 1
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 7
+    RepeatOnLoop: 0
+    FunctionName: OnBeginVerticalChargeAttackEX
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 7
+    RepeatOnLoop: 0
+    FunctionName: OnBeginVerticalChargeAttackMed
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 7
+    RepeatOnLoop: 0
+    FunctionName: OnBeginVerticalChargeAttack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginHorizontalChargeAttack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 10
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 2
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 50
+    RepeatOnLoop: 0
+    FunctionName: OnHardLanding
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 2
+    RepeatOnLoop: 0
+    FunctionName: PlayAudioClipById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: kiaraswordearly
+    ObjectParameter: {fileID: 0}
+  - Frame: 2
+    RepeatOnLoop: 0
+    FunctionName: PlayAudioClipById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: kiaraswordfull
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnAirDashBack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Dash
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnJump
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnAirDashForward
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Dash
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnCharacterBurst
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 10
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Burst
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnHardLanding
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnCharacterTech
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 20
+    RepeatOnLoop: 0
+    FunctionName: OnCharacterEndTech
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStartPushBlock
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStartPushBlock
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStartPushBlock
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

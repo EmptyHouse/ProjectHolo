@@ -163,27 +163,7 @@ MonoBehaviour:
   AllValidStates:
   - {fileID: 11400000, guid: acd49c151c4c40c42a321f56b861b805, type: 2}
   - {fileID: 11400000, guid: 269797352a845b249aff51901b61e353, type: 2}
-  ClipEvents:
-  - Name: KiaraFireBallEX_Destroy
-    Clip: {fileID: 7400000, guid: 5b910e3a9c23b6b48b9a440f39ad0dc9, type: 2}
-    AnimationEvents:
-    - EventFrame: 20
-      RepeatOnLoop: 0
-      AnimationEvent:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 1383482976346533502}
-            m_TargetAssemblyTypeName: EHKiaraFireBall, Assembly-CSharp
-            m_MethodName: OnDespawnFireball
-            m_Mode: 1
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+  ClipEvents: []
   BakedAnimations: {fileID: 11400000, guid: 5ea84b5a1c2e98c458008200f23eab61, type: 2}
   AnimationController: {fileID: 9100000, guid: 368d06edf0d909d4ea1f3dcdfd601f79, type: 2}
   LoadAllValidAnimations: 0

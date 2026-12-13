@@ -383,12 +383,21 @@ Measured with the cost report (EHCheatComponent "Rollback Cost Report"), in the 
 | `EHBoxCollider2D` | `ColliderSize.Y`, `AnimLayer` | not saved in its `WriteState`: today only the Animator re-evaluation restores them after a load |
 | `EHPhysics2D` | `UseGravity` | |
 
-All clips are 60 samples/s. Only 2 clips have animation events, and those already moved to `EHStateMachine.ClipEvents`.
+All clips are 60 samples/s. Only 2 clips have animation events, and those already moved to `EHStateMachine.ClipEvents`. (Later reversed, see 8.3a: events now live on the clips and are baked.)
 
 **Write Defaults is on** for every state in every controller. So on each evaluation the Animator writes *every* property that *any* clip of that controller animates. A property the current clip doesn't animate goes back to its default (its value when the Animator bound, which is the prefab value). The baked data has to copy this, or a hitbox switched on by one move would stay on in the next one.
 
 ### 8.3 Authoring stays the same
 Clips are still made and edited in Unity's Animation window, and the controller still lists the states. The only new step is the bake, and it runs on its own.
+
+### 8.3a Animation events live on the clips
+Events are authored as ordinary Unity animation events in the Animation window. The bake copies them into `EHBakedAnimationSet.Events` (frame = round(time × 60); looping clips fire every loop) and `EHStateMachine` fires them inside the game tick, from `EHClipData.TickClipTime`, on every component of the actor that has the method (the same rule Unity uses). Methods are bound to delegates once in `Awake` (`EHAnimationEventBinder`). Unity never fires them: match prefabs have no Animator, and the preview and validation Animators have `fireEvents` off.
+
+Rollback: a method marked `[EHCosmeticEvent]` (sound, effects, camera shake) is skipped while `EHLocalGameMode.IsResimulatingFrame`. Anything that changes game state (spawning, despawning, velocity, triggers) must not have it.
+
+The bake reports an event past the last frame of a non-looping clip (frame FrameCount itself is valid: exit-time states play it), and `Bake All Animation Sets` reports events no component of the actor receives.
+
+The old per-prefab `EHStateMachine.ClipEvents` list no longer plays. `ProjectHolo > Animation > Move State Machine Events To Clips` (with a Preview) moves it onto the clips, clears it and rebakes.
 
 ### 8.4 The bake (editor only)
 Input: an `AnimatorController`, the same one the character's Animator uses. Output: an `EHBakedAnimationSet` ScriptableObject saved next to it (`<Controller>_Baked.asset`).

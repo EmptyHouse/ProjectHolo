@@ -216,498 +216,664 @@ MonoBehaviour:
     IsLooping: 1
     FirstClipChannel: 0
     ClipChannelCount: 6
+    FirstEvent: 0
+    EventCount: 0
   - StateName: Gura_SWalkF_Start
     StateHash: -771950700
     FrameCount: 4
     IsLooping: 0
     FirstClipChannel: 6
     ClipChannelCount: 3
+    FirstEvent: 0
+    EventCount: 1
   - StateName: Gura_SWalkF_End
     StateHash: -1616569243
     FrameCount: 4
     IsLooping: 0
     FirstClipChannel: 9
     ClipChannelCount: 2
+    FirstEvent: 1
+    EventCount: 0
   - StateName: Gura_SWalkF
     StateHash: 1221966877
     FrameCount: 37
     IsLooping: 1
     FirstClipChannel: 11
     ClipChannelCount: 6
+    FirstEvent: 1
+    EventCount: 0
   - StateName: Gura_SWalkB
     StateHash: 1337489412
     FrameCount: 31
     IsLooping: 1
     FirstClipChannel: 17
     ClipChannelCount: 7
+    FirstEvent: 1
+    EventCount: 0
   - StateName: Gura_SWalkB_End
     StateHash: 1780857509
     FrameCount: 4
     IsLooping: 0
     FirstClipChannel: 24
     ClipChannelCount: 2
+    FirstEvent: 1
+    EventCount: 0
   - StateName: Gura_SWalkB_Start
     StateHash: 632542087
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 26
     ClipChannelCount: 4
+    FirstEvent: 1
+    EventCount: 1
   - StateName: Gura_SDashF
     StateHash: 1405281985
     FrameCount: 33
     IsLooping: 1
     FirstClipChannel: 30
     ClipChannelCount: 11
+    FirstEvent: 2
+    EventCount: 0
   - StateName: Gura_SDashF_End
     StateHash: 501939288
     FrameCount: 11
     IsLooping: 0
     FirstClipChannel: 41
     ClipChannelCount: 10
+    FirstEvent: 2
+    EventCount: 0
   - StateName: Gura_SDashF_Start
     StateHash: 455008029
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 51
     ClipChannelCount: 3
+    FirstEvent: 2
+    EventCount: 1
   - StateName: Gura_SDashB
     StateHash: 1420763864
     FrameCount: 18
     IsLooping: 0
     FirstClipChannel: 54
     ClipChannelCount: 3
+    FirstEvent: 3
+    EventCount: 2
   - StateName: Gura_SStandToCrouch
     StateHash: 723698
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 57
     ClipChannelCount: 3
+    FirstEvent: 5
+    EventCount: 0
   - StateName: Gura_SJumpStart
     StateHash: -301273930
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 60
     ClipChannelCount: 1
+    FirstEvent: 5
+    EventCount: 1
   - StateName: Gura_Win
     StateHash: -29711786
     FrameCount: 61
     IsLooping: 1
     FirstClipChannel: 61
     ClipChannelCount: 1
+    FirstEvent: 6
+    EventCount: 0
   - StateName: Gura_SAtkHeavy
     StateHash: -368151024
     FrameCount: 43
     IsLooping: 0
     FirstClipChannel: 62
     ClipChannelCount: 16
+    FirstEvent: 6
+    EventCount: 2
   - StateName: Gura_SAtkLight
     StateHash: -81440584
     FrameCount: 24
     IsLooping: 0
     FirstClipChannel: 78
     ClipChannelCount: 15
+    FirstEvent: 8
+    EventCount: 1
   - StateName: Gura_SAtkMedium
     StateHash: 545269434
     FrameCount: 44
     IsLooping: 0
     FirstClipChannel: 93
     ClipChannelCount: 19
+    FirstEvent: 9
+    EventCount: 1
   - StateName: Gura_SAtkSpecial_Start
     StateHash: -508429161
     FrameCount: 13
     IsLooping: 0
     FirstClipChannel: 112
     ClipChannelCount: 2
+    FirstEvent: 10
+    EventCount: 2
   - StateName: Gura_SAtkSpecial_Hold_Center
     StateHash: 330132944
     FrameCount: 10
     IsLooping: 0
     FirstClipChannel: 114
     ClipChannelCount: 1
+    FirstEvent: 12
+    EventCount: 0
   - StateName: Gura_SAtkSpecial_Hold_Up
     StateHash: -383134186
     FrameCount: 16
     IsLooping: 1
     FirstClipChannel: 115
     ClipChannelCount: 1
+    FirstEvent: 12
+    EventCount: 0
   - StateName: Gura_SAtkSpecial_Throw_Center
     StateHash: 2061088789
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 116
     ClipChannelCount: 2
+    FirstEvent: 12
+    EventCount: 2
   - StateName: Gura_SAtkSpecial_Throw_Down
     StateHash: 386291967
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 118
     ClipChannelCount: 3
+    FirstEvent: 14
+    EventCount: 2
   - StateName: Gura_SAtkSpecial_Throw_Up
     StateHash: 1449629894
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 121
     ClipChannelCount: 3
+    FirstEvent: 16
+    EventCount: 2
   - StateName: Gura_SAtkSpecial_Hold_Down
     StateHash: 123358777
     FrameCount: 16
     IsLooping: 1
     FirstClipChannel: 124
     ClipChannelCount: 1
+    FirstEvent: 18
+    EventCount: 0
   - StateName: Gura_SAtkSpecial_End
     StateHash: 165780152
     FrameCount: 13
     IsLooping: 0
     FirstClipChannel: 125
     ClipChannelCount: 1
+    FirstEvent: 18
+    EventCount: 0
   - StateName: Gura_QCBRollEX
     StateHash: -802634427
     FrameCount: 33
     IsLooping: 0
     FirstClipChannel: 126
     ClipChannelCount: 11
+    FirstEvent: 18
+    EventCount: 2
   - StateName: Gura_QCBRollLight
     StateHash: -126129790
     FrameCount: 15
     IsLooping: 0
     FirstClipChannel: 137
     ClipChannelCount: 5
+    FirstEvent: 20
+    EventCount: 2
   - StateName: Gura_QCBRollLight_End
     StateHash: 169949351
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 142
     ClipChannelCount: 3
+    FirstEvent: 22
+    EventCount: 0
   - StateName: Gura_QCBRollLowAttack
     StateHash: -430613297
     FrameCount: 4
     IsLooping: 0
     FirstClipChannel: 145
     ClipChannelCount: 2
+    FirstEvent: 22
+    EventCount: 0
   - StateName: Gura_QCBRollMedAttack
     StateHash: 920179223
     FrameCount: 14
     IsLooping: 0
     FirstClipChannel: 147
     ClipChannelCount: 5
+    FirstEvent: 22
+    EventCount: 0
   - StateName: Gura_QCBRollMedium
     StateHash: -426794703
     FrameCount: 15
     IsLooping: 0
     FirstClipChannel: 152
     ClipChannelCount: 6
+    FirstEvent: 22
+    EventCount: 2
   - StateName: Gura_QCBRollMedium_End
     StateHash: 277153777
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 158
     ClipChannelCount: 3
+    FirstEvent: 24
+    EventCount: 0
   - StateName: Gura_SAtkSuper
     StateHash: 1191106113
     FrameCount: 111
     IsLooping: 0
     FirstClipChannel: 161
     ClipChannelCount: 1
+    FirstEvent: 24
+    EventCount: 1
   - StateName: Gura_GrabWhiff
     StateHash: -611695168
     FrameCount: 25
     IsLooping: 0
     FirstClipChannel: 162
     ClipChannelCount: 9
+    FirstEvent: 25
+    EventCount: 0
   - StateName: Gura_GrabSuccess
     StateHash: 1973731851
     FrameCount: 52
     IsLooping: 0
     FirstClipChannel: 171
     ClipChannelCount: 9
+    FirstEvent: 25
+    EventCount: 1
   - StateName: Gura_GrabStart
     StateHash: -406717310
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 180
     ClipChannelCount: 4
+    FirstEvent: 26
+    EventCount: 0
   - StateName: Gura_GrabbedByGura_Start
     StateHash: 761548172
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 184
     ClipChannelCount: 2
+    FirstEvent: 26
+    EventCount: 0
   - StateName: Gura_GrabbedByGura_End
     StateHash: 422965841
     FrameCount: 43
     IsLooping: 0
     FirstClipChannel: 186
     ClipChannelCount: 2
+    FirstEvent: 26
+    EventCount: 0
   - StateName: Gura_GrabbedByIna_End
     StateHash: -551515712
     FrameCount: 45
     IsLooping: 0
     FirstClipChannel: 188
     ClipChannelCount: 2
+    FirstEvent: 26
+    EventCount: 0
   - StateName: Gura_GrabbedByKiara_End
     StateHash: 1975439325
     FrameCount: 60
     IsLooping: 0
     FirstClipChannel: 190
     ClipChannelCount: 2
+    FirstEvent: 26
+    EventCount: 0
   - StateName: Gura_CCrouch
     StateHash: -972914720
     FrameCount: 5
     IsLooping: 1
     FirstClipChannel: 192
     ClipChannelCount: 6
+    FirstEvent: 26
+    EventCount: 0
   - StateName: Gura_CCrouchToStand
     StateHash: 3970115
     FrameCount: 5
     IsLooping: 0
     FirstClipChannel: 198
     ClipChannelCount: 2
+    FirstEvent: 26
+    EventCount: 0
   - StateName: Gura_CAtkLight
     StateHash: 1474630345
     FrameCount: 20
     IsLooping: 0
     FirstClipChannel: 200
     ClipChannelCount: 16
+    FirstEvent: 26
+    EventCount: 1
   - StateName: Gura_CAtkMedium
     StateHash: 120498002
     FrameCount: 41
     IsLooping: 0
     FirstClipChannel: 216
     ClipChannelCount: 20
+    FirstEvent: 27
+    EventCount: 1
   - StateName: Gura_CAtkHeavy
     StateHash: 1187918945
     FrameCount: 43
     IsLooping: 0
     FirstClipChannel: 236
     ClipChannelCount: 16
+    FirstEvent: 28
+    EventCount: 1
   - StateName: Gura_AFalling
     StateHash: 87810827
     FrameCount: 13
     IsLooping: 1
     FirstClipChannel: 252
     ClipChannelCount: 8
+    FirstEvent: 29
+    EventCount: 0
   - StateName: Gura_AJump
     StateHash: 1491246694
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 260
     ClipChannelCount: 1
+    FirstEvent: 29
+    EventCount: 1
   - StateName: Gura_ARising
     StateHash: -1530541941
     FrameCount: 4
     IsLooping: 1
     FirstClipChannel: 261
     ClipChannelCount: 2
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Gura_ARiseToFall
     StateHash: -880687244
     FrameCount: 10
     IsLooping: 0
     FirstClipChannel: 263
     ClipChannelCount: 2
+    FirstEvent: 30
+    EventCount: 0
   - StateName: Gura_AAtkHeavy
     StateHash: 1748507879
     FrameCount: 31
     IsLooping: 0
     FirstClipChannel: 265
     ClipChannelCount: 18
+    FirstEvent: 30
+    EventCount: 1
   - StateName: Gura_AAtkLight
     StateHash: 2031303247
     FrameCount: 28
     IsLooping: 0
     FirstClipChannel: 283
     ClipChannelCount: 18
+    FirstEvent: 31
+    EventCount: 1
   - StateName: Gura_AAtkMedium
     StateHash: 64714607
     FrameCount: 30
     IsLooping: 0
     FirstClipChannel: 301
     ClipChannelCount: 18
+    FirstEvent: 32
+    EventCount: 1
   - StateName: Gura_AAtkSpecial_End
     StateHash: -452610970
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 319
     ClipChannelCount: 8
+    FirstEvent: 33
+    EventCount: 0
   - StateName: Gura_AAtkSpecial_Hold_Center
     StateHash: -11978635
     FrameCount: 10
     IsLooping: 0
     FirstClipChannel: 327
     ClipChannelCount: 10
+    FirstEvent: 33
+    EventCount: 0
   - StateName: Gura_AAtkSpecial_Hold_Up
     StateHash: -1897927699
     FrameCount: 17
     IsLooping: 1
     FirstClipChannel: 337
     ClipChannelCount: 5
+    FirstEvent: 33
+    EventCount: 0
   - StateName: Gura_AAtkSpecial_Hold_Down
     StateHash: -1468375640
     FrameCount: 16
     IsLooping: 1
     FirstClipChannel: 342
     ClipChannelCount: 5
+    FirstEvent: 33
+    EventCount: 0
   - StateName: Gura_AAtkSpecial_Start
     StateHash: 584906029
     FrameCount: 13
     IsLooping: 0
     FirstClipChannel: 347
     ClipChannelCount: 10
+    FirstEvent: 33
+    EventCount: 2
   - StateName: Gura_ADashB
     StateHash: 447840584
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 357
     ClipChannelCount: 11
+    FirstEvent: 35
+    EventCount: 2
   - StateName: Gura_ADashB_End
     StateHash: -885978291
     FrameCount: 18
     IsLooping: 0
     FirstClipChannel: 368
     ClipChannelCount: 11
+    FirstEvent: 37
+    EventCount: 0
   - StateName: Gura_ADashF
     StateHash: 500974929
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 379
     ClipChannelCount: 9
+    FirstEvent: 37
+    EventCount: 2
   - StateName: Gura_ADashF_End
     StateHash: 1051831693
     FrameCount: 17
     IsLooping: 0
     FirstClipChannel: 388
     ClipChannelCount: 9
+    FirstEvent: 39
+    EventCount: 0
   - StateName: Gura_AAtkSpecial_Throw_Center
     StateHash: -594998489
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 397
     ClipChannelCount: 12
+    FirstEvent: 39
+    EventCount: 2
   - StateName: Gura_AAtkSpecial_Throw_Down
     StateHash: -1868440770
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 409
     ClipChannelCount: 9
+    FirstEvent: 41
+    EventCount: 2
   - StateName: Gura_AAtkSpecial_Throw_Up
     StateHash: 2087667055
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 418
     ClipChannelCount: 8
+    FirstEvent: 43
+    EventCount: 2
   - StateName: Gura_HitA_Fall
     StateHash: -175595395
     FrameCount: 6
     IsLooping: 1
     FirstClipChannel: 426
     ClipChannelCount: 1
+    FirstEvent: 45
+    EventCount: 0
   - StateName: Gura_HitA_Rise
     StateHash: -1872328905
     FrameCount: 3
     IsLooping: 0
     FirstClipChannel: 427
     ClipChannelCount: 1
+    FirstEvent: 45
+    EventCount: 0
   - StateName: Gura_HitA_Rise2Fall
     StateHash: 963732553
     FrameCount: 7
     IsLooping: 0
     FirstClipChannel: 428
     ClipChannelCount: 1
+    FirstEvent: 45
+    EventCount: 0
   - StateName: Gura_HitSEnd
     StateHash: -805541883
     FrameCount: 3
     IsLooping: 1
     FirstClipChannel: 429
     ClipChannelCount: 1
+    FirstEvent: 45
+    EventCount: 0
   - StateName: Gura_HitSStart
     StateHash: -479626929
     FrameCount: 2
     IsLooping: 0
     FirstClipChannel: 430
     ClipChannelCount: 1
+    FirstEvent: 45
+    EventCount: 0
   - StateName: Gura_Knockdown
     StateHash: -96401433
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 431
     ClipChannelCount: 8
+    FirstEvent: 45
+    EventCount: 1
   - StateName: Gura_Knockdown_Dead
     StateHash: -2011538505
     FrameCount: 2
     IsLooping: 1
     FirstClipChannel: 439
     ClipChannelCount: 5
+    FirstEvent: 46
+    EventCount: 0
   - StateName: Gura_Knockdown_Getup
     StateHash: -652305762
     FrameCount: 9
     IsLooping: 0
     FirstClipChannel: 444
     ClipChannelCount: 6
+    FirstEvent: 46
+    EventCount: 0
   - StateName: Gura_Knockdown_Start
     StateHash: -166025117
     FrameCount: 6
     IsLooping: 0
     FirstClipChannel: 450
     ClipChannelCount: 4
+    FirstEvent: 46
+    EventCount: 0
   - StateName: Gura_Tech
     StateHash: -1113792445
     FrameCount: 26
     IsLooping: 0
     FirstClipChannel: 454
     ClipChannelCount: 4
+    FirstEvent: 46
+    EventCount: 2
   - StateName: Gura_GrabTech
     StateHash: 970760026
     FrameCount: 17
     IsLooping: 0
     FirstClipChannel: 458
     ClipChannelCount: 6
+    FirstEvent: 48
+    EventCount: 0
   - StateName: Gura_Burst
     StateHash: 1634328834
     FrameCount: 51
     IsLooping: 0
     FirstClipChannel: 464
     ClipChannelCount: 16
+    FirstEvent: 48
+    EventCount: 2
   - StateName: Gura_BlockA
     StateHash: 592003353
     FrameCount: 2
     IsLooping: 1
     FirstClipChannel: 480
     ClipChannelCount: 2
+    FirstEvent: 50
+    EventCount: 0
   - StateName: Gura_BlockC
     StateHash: -850976715
     FrameCount: 2
     IsLooping: 1
     FirstClipChannel: 482
     ClipChannelCount: 5
+    FirstEvent: 50
+    EventCount: 0
   - StateName: Gura_BlockS
     StateHash: -789565359
     FrameCount: 2
     IsLooping: 1
     FirstClipChannel: 487
     ClipChannelCount: 2
+    FirstEvent: 50
+    EventCount: 0
   - StateName: Gura_GrabBreak
     StateHash: 1959066071
     FrameCount: 17
     IsLooping: 0
     FirstClipChannel: 489
     ClipChannelCount: 1
+    FirstEvent: 50
+    EventCount: 0
   - StateName: Gura_PushblockA
     StateHash: 1151507354
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 490
     ClipChannelCount: 1
+    FirstEvent: 50
+    EventCount: 1
   - StateName: Gura_PushblockC
     StateHash: -1431504202
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 491
     ClipChannelCount: 1
+    FirstEvent: 51
+    EventCount: 1
   - StateName: Gura_PushblockS
     StateHash: -1222907182
     FrameCount: 16
     IsLooping: 0
     FirstClipChannel: 492
     ClipChannelCount: 1
+    FirstEvent: 52
+    EventCount: 1
   ClipChannels:
   - Channel: 0
     FirstKey: 0
@@ -5375,3 +5541,375 @@ MonoBehaviour:
   - {fileID: 599436656, guid: bb0f4439c2fbb954eb3ee583528d4266, type: 3}
   - {fileID: 1372561538, guid: 1d42cc0e41ef39442b855b6f868d53fc, type: 3}
   - {fileID: -527622496, guid: 1d42cc0e41ef39442b855b6f868d53fc, type: 3}
+  Events:
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginWalkForward
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnWalkBack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginDashForward
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStandingBackDash
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Dash
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnJump
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 13
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: SHeavy
+    ObjectParameter: {fileID: 0}
+  - Frame: 14
+    RepeatOnLoop: 0
+    FunctionName: OnSetVelocityImmediate
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 6
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: SLight
+    ObjectParameter: {fileID: 0}
+  - Frame: 12
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: SMedium
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnTridentAttackStart
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 12
+    RepeatOnLoop: 0
+    FunctionName: OnBeginTridentCharge
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: SpecialThrow
+    ObjectParameter: {fileID: 0}
+  - Frame: 5
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: SpecialThrow
+    ObjectParameter: {fileID: 0}
+  - Frame: 5
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: SpecialThrow
+    ObjectParameter: {fileID: 0}
+  - Frame: 5
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginDodgeRollEX
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 16
+    RepeatOnLoop: 0
+    FunctionName: OnEndDodgeRoll
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginDodgeRoll
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 13
+    RepeatOnLoop: 0
+    FunctionName: OnEndDodgeRoll
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnBeginDodgeRoll
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 13
+    RepeatOnLoop: 0
+    FunctionName: OnEndDodgeRoll
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnGreatSakamataStrike
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 41
+    RepeatOnLoop: 0
+    FunctionName: OnHardLanding
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 4
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: CLight
+    ObjectParameter: {fileID: 0}
+  - Frame: 7
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: CMedium
+    ObjectParameter: {fileID: 0}
+  - Frame: 12
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: CHeavy
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnJump
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 7
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: AHeavy
+    ObjectParameter: {fileID: 0}
+  - Frame: 6
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: ALight
+    ObjectParameter: {fileID: 0}
+  - Frame: 5
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: AMedium
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnTridentAttackStart
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 12
+    RepeatOnLoop: 0
+    FunctionName: OnBeginTridentCharge
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnAirDashBack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Dash
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnAirDashForward
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Dash
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: SpecialThrow
+    ObjectParameter: {fileID: 0}
+  - Frame: 5
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: SpecialThrow
+    ObjectParameter: {fileID: 0}
+  - Frame: 5
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: SpecialThrow
+    ObjectParameter: {fileID: 0}
+  - Frame: 5
+    RepeatOnLoop: 0
+    FunctionName: OnLaunchProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnHardLanding
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnCharacterTech
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 20
+    RepeatOnLoop: 0
+    FunctionName: OnCharacterEndTech
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnCharacterBurst
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 10
+    RepeatOnLoop: 0
+    FunctionName: OnPlayAudioById
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: Burst
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStartPushBlock
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStartPushBlock
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStartPushBlock
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

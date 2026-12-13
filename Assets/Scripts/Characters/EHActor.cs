@@ -147,6 +147,7 @@ namespace EmptyHouseGames.ProjectHolo.Characters
 
         #region audio methods
 
+        [EHCosmeticEvent]
         public void OnPlayAudioById(string AudioId)
         {
             AudioActorComponent?.PlayAudioClipById(AudioId);

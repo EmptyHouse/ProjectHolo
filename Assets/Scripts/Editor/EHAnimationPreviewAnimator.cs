@@ -27,6 +27,8 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
                 Animator Preview = StateMachine.gameObject.AddComponent<Animator>();
                 Preview.hideFlags = HideFlags.DontSave;
                 Preview.runtimeAnimatorController = Controller;
+                // Clip events are fired by EHStateMachine from the baked data, never by an Animator
+                Preview.fireEvents = false;
             }
         }
     }

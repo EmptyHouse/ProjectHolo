@@ -26,12 +26,16 @@ MonoBehaviour:
     IsLooping: 0
     FirstClipChannel: 0
     ClipChannelCount: 1
+    FirstEvent: 0
+    EventCount: 1
   - StateName: KiaraFireBall_Idle
     StateHash: 456443188
     FrameCount: 26
     IsLooping: 1
     FirstClipChannel: 1
     ClipChannelCount: 1
+    FirstEvent: 1
+    EventCount: 0
   ClipChannels:
   - Channel: 0
     FirstKey: 0
@@ -70,3 +74,11 @@ MonoBehaviour:
   - {fileID: 1707268119, guid: f679778ca95d8844eb4b14676098a038, type: 3}
   - {fileID: 1329014989, guid: f679778ca95d8844eb4b14676098a038, type: 3}
   - {fileID: 1078469074, guid: f679778ca95d8844eb4b14676098a038, type: 3}
+  Events:
+  - Frame: 20
+    RepeatOnLoop: 0
+    FunctionName: OnDespawnFireball
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

@@ -2,47 +2,75 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Text;
 using UnityEditor;
-using UnityEditor.Events;
 using UnityEngine;
-using UnityEngine.Events;
 
 using EmptyHouseGames.ProjectHolo.Animation;
 
 namespace EmptyHouseGames.ProjectHolo.EditorTools
 {
     /// <summary>
-    /// Moves Unity animation events (the ones stored on AnimationClips and fired by the Animator) onto the
-    /// EHStateMachine's ClipEvents, which fire inside the game tick. Unity animation events can't be part of rollback:
-    /// the Animator decides when they fire, not the simulation.
+    /// Moves the legacy per-prefab EHStateMachine.ClipEvents (UnityEvents at a frame) onto the animation clips as Unity
+    /// animation events, where the baker picks them up (EHBakedAnimationSet.Events) and EHStateMachine fires them.
     ///
-    /// For every prefab with an EHStateMachine, every event on the clips of its Animator is converted to an
-    /// FAnimationEvent at frame round(time * 60), calling the same method on the same GameObject. Once every prefab is
-    /// done, the converted events are removed from the clips so they don't fire twice. Events that couldn't be
-    /// converted (no receiver found, unsupported parameter type, clip also used by an Animator without a state machine)
-    /// are left on the clip and listed in the report.
+    /// Each persistent call becomes one AnimationEvent at time frame / 60, calling the same method by name with the same
+    /// argument. Unity animation events reach components on the actor's own GameObject only, so a call targeting another
+    /// object, or using an argument type an animation event can't pass, is not moved: that prefab keeps its ClipEvents
+    /// and the report lists why. Only the first ClipEvents entry of a clip ever played, so later duplicates are skipped
+    /// unless a fix below says where they belong.
     ///
-    /// Run "Preview" first: it changes nothing and writes the same report.
+    /// Run "Preview" first: it changes nothing and writes the same report to Logs/AnimationEventMigration.txt.
     /// </summary>
     public static class EHAnimationEventMigrator
     {
-        private const string MenuRoot = "ProjectHolo/Rollback/";
+        private const string MenuRoot = "ProjectHolo/Animation/";
         private const string ReportPath = "Logs/AnimationEventMigration.txt";
 
-        [MenuItem(MenuRoot + "Preview Moving Animation Clip Events")]
+        /// <summary>
+        /// Known mistakes in the old ClipEvents, fixed while moving (agreed with the user)
+        /// </summary>
+        private struct FMigrationFix
+        {
+            public string Prefab;
+            public string Clip;
+            public string Method;
+            // Only applies to a duplicate entry of Clip (one that never played)
+            public bool DuplicateEntry;
+            // Null keeps the clip
+            public string NewClip;
+            // -1 keeps the frame
+            public int NewFrame;
+            public string Reason;
+        }
+
+        private static readonly FMigrationFix[] Fixes =
+        {
+            new FMigrationFix
+            {
+                Prefab = "InaPortal", Clip = "InaPortal_Explode", Method = "OnDespawnPortal", NewFrame = 25,
+                Reason = "frame 45 is past the end of the 25 frame clip, so the portal never despawned",
+            },
+            new FMigrationFix
+            {
+                Prefab = "CharacterGawrGura", Clip = "Gura_SWalkB_Start", Method = "OnBeginWalkForward", DuplicateEntry = true,
+                NewClip = "Gura_SWalkF_Start", NewFrame = -1,
+                Reason = "the entry pointed at the walk back clip by mistake and never played",
+            },
+        };
+
+        [MenuItem(MenuRoot + "Preview Moving State Machine Events To Clips")]
         private static void Preview()
         {
             Run(false);
         }
 
-        [MenuItem(MenuRoot + "Move Animation Clip Events To State Machines")]
+        [MenuItem(MenuRoot + "Move State Machine Events To Clips")]
         private static void Migrate()
         {
-            if (!EditorUtility.DisplayDialog("Move animation clip events",
-                    "This edits every prefab with an EHStateMachine and removes the moved events from the animation " +
-                    "clips. Commit or back up your project first. Run the Preview first to see what will change.",
+            if (!EditorUtility.DisplayDialog("Move state machine events to clips",
+                    "This adds animation events to the clips, clears ClipEvents on every prefab with an EHStateMachine and " +
+                    "rebakes all animation sets. Commit or back up first, and run the Preview to see what will change.",
                     "Move events", "Cancel"))
             {
                 return;
@@ -50,20 +78,19 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
             Run(true);
         }
 
-        private class ClipUsage
+        private class FPrefabWork
         {
-            // Indices into AnimationUtility.GetAnimationEvents(Clip) that must stay on the clip
-            public readonly HashSet<int> KeepEventIndices = new HashSet<int>();
-            public bool UsedByStateMachine;
-            public readonly List<string> UsedWithoutStateMachineBy = new List<string>();
+            public string Path;
+            public bool CanClear = true;
         }
 
         private static void Run(bool Apply)
         {
             StringBuilder Report = new StringBuilder();
-            Report.AppendLine(Apply ? "=== Moving animation clip events ===" : "=== PREVIEW: nothing is changed ===");
-            Dictionary<AnimationClip, ClipUsage> Clips = new Dictionary<AnimationClip, ClipUsage>();
-            int Moved = 0, AlreadyThere = 0, Failed = 0;
+            Report.AppendLine(Apply ? "=== Moving state machine events to clips ===" : "=== PREVIEW: nothing is changed ===");
+            var NewEventsByClip = new Dictionary<AnimationClip, List<AnimationEvent>>();
+            var Prefabs = new List<FPrefabWork>();
+            int Moved = 0, Skipped = 0, Problems = 0;
 
             string[] PrefabGuids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets" });
             try
@@ -72,286 +99,256 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
                 {
                     string PrefabPath = AssetDatabase.GUIDToAssetPath(PrefabGuids[p]);
                     EditorUtility.DisplayProgressBar("Animation events", PrefabPath, (float)p / PrefabGuids.Length);
-                    GameObject PrefabAsset = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-                    if (!PrefabAsset) continue;
-
-                    // Remember clips played by Animators that have no state machine: their events must stay on the clip
-                    foreach (Animator Anim in PrefabAsset.GetComponentsInChildren<Animator>(true))
+                    GameObject Prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+                    if (!Prefab) continue;
+                    foreach (EHStateMachine StateMachine in Prefab.GetComponentsInChildren<EHStateMachine>(true))
                     {
-                        if (Anim.GetComponent<EHStateMachine>() || !Anim.runtimeAnimatorController) continue;
-                        foreach (AnimationClip Clip in Anim.runtimeAnimatorController.animationClips)
-                        {
-                            GetUsage(Clips, Clip).UsedWithoutStateMachineBy.Add($"{PrefabPath} ({Anim.name})");
-                        }
-                    }
+                        // A state machine from a nested prefab is handled with the prefab it comes from
+                        if (PrefabUtility.GetCorrespondingObjectFromSource(StateMachine) != null) continue;
+                        if (StateMachine.Editor_ClipEvents == null || StateMachine.Editor_ClipEvents.Length == 0) continue;
 
-                    if (PrefabAsset.GetComponentsInChildren<EHStateMachine>(true).Length == 0) continue;
-
-                    GameObject Root = Apply ? PrefabUtility.LoadPrefabContents(PrefabPath) : PrefabAsset;
-                    bool PrefabChanged = false;
-                    try
-                    {
-                        foreach (EHStateMachine StateMachine in Root.GetComponentsInChildren<EHStateMachine>(true))
-                        {
-                            // A state machine from a nested prefab is handled when that prefab itself is processed
-                            if (Apply && PrefabUtility.IsPartOfPrefabInstance(StateMachine)) continue;
-                            if (!Apply && PrefabUtility.GetCorrespondingObjectFromSource(StateMachine.gameObject) != null) continue;
-
-                            if (ProcessStateMachine(PrefabPath, StateMachine, Apply, Clips, Report,
-                                    ref Moved, ref AlreadyThere, ref Failed))
-                            {
-                                PrefabChanged = true;
-                            }
-                        }
-
-                        if (Apply && PrefabChanged)
-                        {
-                            PrefabUtility.SaveAsPrefabAsset(Root, PrefabPath);
-                        }
-                    }
-                    finally
-                    {
-                        if (Apply) PrefabUtility.UnloadPrefabContents(Root);
+                        Report.AppendLine();
+                        Report.AppendLine($"{PrefabPath} ({StateMachine.name})");
+                        FPrefabWork Work = new FPrefabWork { Path = PrefabPath };
+                        Prefabs.Add(Work);
+                        CollectStateMachine(Prefab.name, StateMachine, Work, NewEventsByClip, Report, ref Moved, ref Skipped, ref Problems);
+                        if (!Work.CanClear) Report.AppendLine("  !! ClipEvents are kept on this prefab: fix the problems above by hand");
                     }
                 }
 
-                RemoveMovedEventsFromClips(Clips, Apply, Report);
+                Report.AppendLine();
+                Report.AppendLine("=== Clips ===");
+                foreach (KeyValuePair<AnimationClip, List<AnimationEvent>> ClipEvents in NewEventsByClip)
+                {
+                    AddEventsToClip(ClipEvents.Key, ClipEvents.Value, Apply, Report);
+                }
+
+                if (Apply)
+                {
+                    foreach (FPrefabWork Work in Prefabs.Where(Work => Work.CanClear))
+                    {
+                        ClearClipEvents(Work.Path);
+                    }
+                    AssetDatabase.SaveAssets();
+                }
             }
             finally
             {
                 EditorUtility.ClearProgressBar();
             }
 
-            if (Apply) AssetDatabase.SaveAssets();
-
-            string Summary = $"{(Apply ? "Moved" : "Would move")} {Moved} events, {AlreadyThere} were already on the " +
-                             $"state machine (only removed from the clip), {Failed} could not be moved.";
+            string Summary = $"{(Apply ? "Moved" : "Would move")} {Moved} events to clips, skipped {Skipped} that never " +
+                             $"played, {Problems} could not be moved.";
             Report.Insert(0, Summary + "\n");
             Directory.CreateDirectory(Path.GetDirectoryName(ReportPath));
             File.WriteAllText(ReportPath, Report.ToString());
-            Debug.Log($"[Animation Events] {Summary} Full report: {Path.GetFullPath(ReportPath)}\n\n{Report}");
+            string Message = $"[Animation Events] {Summary} Full report: {Path.GetFullPath(ReportPath)}\n\n{Report}";
+            if (Problems > 0) Debug.LogError(Message);
+            else Debug.Log(Message);
+
+            // The baker reads the clips' events: rebake so the sets carry them
+            if (Apply) EHAnimationBaker.BakeAll();
         }
 
-        /// <returns>True if the state machine was changed</returns>
-        private static bool ProcessStateMachine(string PrefabPath, EHStateMachine StateMachine, bool Apply,
-            Dictionary<AnimationClip, ClipUsage> Clips, StringBuilder Report, ref int Moved, ref int AlreadyThere, ref int Failed)
+        private static void CollectStateMachine(string PrefabName, EHStateMachine StateMachine, FPrefabWork Work,
+            Dictionary<AnimationClip, List<AnimationEvent>> NewEventsByClip, StringBuilder Report,
+            ref int Moved, ref int Skipped, ref int Problems)
         {
-            RuntimeAnimatorController Controller = StateMachine.Editor_AnimationController;
-            if (!Controller) return false;
+            MonoBehaviour[] Components = StateMachine.GetComponents<MonoBehaviour>();
+            var Receivers = new List<EHAnimationEventBinder.FReceiver>();
+            var SeenClips = new HashSet<AnimationClip>();
+            SerializedObject Serialized = new SerializedObject(StateMachine);
+            SerializedProperty Entries = Serialized.FindProperty("ClipEvents");
 
-            List<EHAnimClipEvent> ClipEvents = new List<EHAnimClipEvent>(StateMachine.Editor_ClipEvents ?? Array.Empty<EHAnimClipEvent>());
-            MonoBehaviour[] Receivers = StateMachine.GetComponents<MonoBehaviour>();
-            bool Changed = false;
-
-            foreach (AnimationClip Clip in Controller.animationClips.Distinct())
+            for (int e = 0; e < Entries.arraySize; ++e)
             {
-                AnimationEvent[] Events = AnimationUtility.GetAnimationEvents(Clip);
-                if (Events.Length == 0) continue;
-                ClipUsage Usage = GetUsage(Clips, Clip);
-                Usage.UsedByStateMachine = true;
-
-                int ClipFrames = Mathf.RoundToInt(Clip.length / EHTime.FixedDeltaTime);
-                for (int i = 0; i < Events.Length; ++i)
+                SerializedProperty Entry = Entries.GetArrayElementAtIndex(e);
+                AnimationClip EntryClip = Entry.FindPropertyRelative("Clip").objectReferenceValue as AnimationClip;
+                SerializedProperty AnimEvents = Entry.FindPropertyRelative("AnimationEvents");
+                if (!EntryClip)
                 {
-                    AnimationEvent Event = Events[i];
-                    int Frame = Mathf.RoundToInt(Event.time / EHTime.FixedDeltaTime);
-                    if (Clip.isLooping && ClipFrames > 0) Frame %= ClipFrames;
-                    string Where = $"{PrefabPath} > {Clip.name} frame {Frame}: {Event.functionName}{DescribeArgument(Event)}";
+                    Report.AppendLine($"  SKIP       entry {e}: no clip assigned ({AnimEvents.arraySize} events never played)");
+                    Skipped += AnimEvents.arraySize;
+                    continue;
+                }
+                bool IsDuplicate = !SeenClips.Add(EntryClip);
 
-                    List<(MonoBehaviour Target, MethodInfo Method)> Targets = FindReceivers(Receivers, Event.functionName, out string Problem);
-                    if (Targets.Count == 0)
+                for (int a = 0; a < AnimEvents.arraySize; ++a)
+                {
+                    SerializedProperty AnimEvent = AnimEvents.GetArrayElementAtIndex(a);
+                    int EventFrame = AnimEvent.FindPropertyRelative("EventFrame").intValue;
+                    bool RepeatOnLoop = AnimEvent.FindPropertyRelative("RepeatOnLoop").boolValue;
+                    SerializedProperty Calls = AnimEvent.FindPropertyRelative("AnimationEvent.m_PersistentCalls.m_Calls");
+                    for (int c = 0; c < Calls.arraySize; ++c)
                     {
-                        Report.AppendLine($"  NOT MOVED  {Where}  ({Problem})");
-                        Usage.KeepEventIndices.Add(i);
-                        ++Failed;
-                        continue;
-                    }
+                        SerializedProperty Call = Calls.GetArrayElementAtIndex(c);
+                        UnityEngine.Object Target = Call.FindPropertyRelative("m_Target").objectReferenceValue;
+                        string Method = Call.FindPropertyRelative("m_MethodName").stringValue;
+                        int Mode = Call.FindPropertyRelative("m_Mode").intValue;
+                        SerializedProperty Args = Call.FindPropertyRelative("m_Arguments");
+                        string Where = $"{EntryClip.name} frame {EventFrame}: {(Target ? Target.GetType().Name : "null")}.{Method}";
 
-                    foreach ((MonoBehaviour Target, MethodInfo Method) in Targets)
-                    {
-                        EHAnimClipEvent Entry = ClipEvents.Find(Existing => Existing.Clip == Clip);
-                        if (Entry != null && HasMatchingEvent(Entry, Frame, Target, Method.Name))
+                        AnimationClip Clip = EntryClip;
+                        int Frame = EventFrame;
+                        string FixNote = "";
+                        bool Fixed = false;
+                        foreach (FMigrationFix Fix in Fixes)
                         {
-                            Report.AppendLine($"  ALREADY    {Where} on {Target.GetType().Name}");
-                            ++AlreadyThere;
+                            if (Fix.Prefab != PrefabName || Fix.Clip != EntryClip.name || Fix.Method != Method ||
+                                Fix.DuplicateEntry != IsDuplicate)
+                            {
+                                continue;
+                            }
+                            if (Fix.NewClip != null)
+                            {
+                                AnimationClip NewClip = FindControllerClip(StateMachine, Fix.NewClip);
+                                if (!NewClip)
+                                {
+                                    Report.AppendLine($"  PROBLEM    {Where}: fix wants clip {Fix.NewClip}, which the controller doesn't have");
+                                    break;
+                                }
+                                Clip = NewClip;
+                            }
+                            if (Fix.NewFrame >= 0) Frame = Fix.NewFrame;
+                            FixNote = $"  [FIXED -> {Clip.name} frame {Frame}: {Fix.Reason}]";
+                            Fixed = true;
+                            break;
+                        }
+
+                        if (IsDuplicate && !Fixed)
+                        {
+                            Report.AppendLine($"  SKIP       {Where}: a second ClipEvents entry for this clip, which never played");
+                            ++Skipped;
+                            continue;
+                        }
+                        if (Call.FindPropertyRelative("m_CallState").intValue == 0)
+                        {
+                            Report.AppendLine($"  SKIP       {Where}: the call was turned off");
+                            ++Skipped;
                             continue;
                         }
 
-                        Report.AppendLine($"  MOVE       {Where} -> {Target.GetType().Name}.{Method.Name}" +
-                                          (Clip.isLooping ? " (repeats every loop)" : ""));
-                        ++Moved;
-                        if (!Apply) continue;
-
-                        if (Entry == null)
+                        string Problem = null;
+                        if (!Target) Problem = "no target";
+                        else if (!(Target is MonoBehaviour TargetComponent) || TargetComponent.gameObject != StateMachine.gameObject)
                         {
-                            Entry = new EHAnimClipEvent
-                            {
-                                Name = Clip.name,
-                                Clip = Clip,
-                                AnimationEvents = Array.Empty<FAnimationEvent>(),
-                            };
-                            ClipEvents.Add(Entry);
+                            Problem = $"targets {Target.name} ({Target.GetType().Name}), not a component on the actor's own " +
+                                      "GameObject, which is all an animation event reaches";
+                        }
+                        else if (!AssetDatabase.GetAssetPath(Clip).EndsWith(".anim", StringComparison.OrdinalIgnoreCase))
+                        {
+                            Problem = "the clip is inside an imported file and can't be edited";
                         }
 
-                        UnityEvent NewUnityEvent = new UnityEvent();
-                        AddPersistentListener(NewUnityEvent, Target, Method, Event);
-                        Entry.AnimationEvents = Entry.AnimationEvents
-                            .Append(new FAnimationEvent
+                        AnimationEvent NewEvent = new AnimationEvent
+                        {
+                            time = Frame * EHTime.FixedDeltaTime,
+                            functionName = Method,
+                            stringParameter = "",
+                        };
+                        // UnityEngine.Events.PersistentListenerMode
+                        switch (Mode)
+                        {
+                            case 1: break;
+                            case 2: NewEvent.objectReferenceParameter = Args.FindPropertyRelative("m_ObjectArgument").objectReferenceValue; break;
+                            case 3: NewEvent.intParameter = Args.FindPropertyRelative("m_IntArgument").intValue; break;
+                            case 4: NewEvent.floatParameter = Args.FindPropertyRelative("m_FloatArgument").floatValue; break;
+                            case 5: NewEvent.stringParameter = Args.FindPropertyRelative("m_StringArgument").stringValue; break;
+                            default: Problem ??= $"argument mode {Mode} (bool or dynamic) can't be passed by an animation event"; break;
+                        }
+
+                        if (Problem == null)
+                        {
+                            FBakedEvent Probe = new FBakedEvent { FunctionName = Method };
+                            EHAnimationEventBinder.FindReceivers(Components, Probe, Receivers, out string ReceiverProblem);
+                            if (Receivers.Count == 0) Problem = ReceiverProblem;
+                            else if (Receivers.Count > 1)
                             {
-                                EventFrame = Frame,
-                                RepeatOnLoop = Clip.isLooping,
-                                AnimationEvent = NewUnityEvent,
-                            })
-                            .OrderBy(AnimEvent => AnimEvent.EventFrame)
-                            .ToArray();
-                        Changed = true;
+                                Report.AppendLine($"  NOTE       {Where}: {Receivers.Count} components have {Method} " +
+                                                  $"({string.Join(", ", Receivers.Select(R => R.Component.GetType().Name))}); " +
+                                                  "an animation event calls all of them");
+                            }
+                        }
+
+                        if (Problem != null)
+                        {
+                            Report.AppendLine($"  PROBLEM    {Where}: {Problem}");
+                            Work.CanClear = false;
+                            ++Problems;
+                            continue;
+                        }
+
+                        string LoopNote = Clip.isLooping && !RepeatOnLoop
+                            ? "  [NOTE: looping clip, the event now fires every loop]"
+                            : "";
+                        Report.AppendLine($"  MOVE       {Where}{DescribeArgument(NewEvent)}{FixNote}{LoopNote}");
+                        if (!NewEventsByClip.TryGetValue(Clip, out List<AnimationEvent> List))
+                        {
+                            List = new List<AnimationEvent>();
+                            NewEventsByClip.Add(Clip, List);
+                        }
+                        List.Add(NewEvent);
+                        ++Moved;
                     }
                 }
             }
-
-            if (Apply && Changed)
-            {
-                StateMachine.Editor_ClipEvents = ClipEvents.ToArray();
-                EditorUtility.SetDirty(StateMachine);
-            }
-            return Changed;
         }
 
-        private static void RemoveMovedEventsFromClips(Dictionary<AnimationClip, ClipUsage> Clips, bool Apply, StringBuilder Report)
+        private static AnimationClip FindControllerClip(EHStateMachine StateMachine, string ClipName)
         {
-            Report.AppendLine();
-            Report.AppendLine("=== Animation clips ===");
-            foreach (KeyValuePair<AnimationClip, ClipUsage> ClipAndUsage in Clips)
-            {
-                AnimationClip Clip = ClipAndUsage.Key;
-                ClipUsage Usage = ClipAndUsage.Value;
-                AnimationEvent[] Events = AnimationUtility.GetAnimationEvents(Clip);
-                if (Events.Length == 0 || !Usage.UsedByStateMachine) continue;
+            RuntimeAnimatorController Controller = StateMachine.Editor_AnimationController;
+            return Controller ? Controller.animationClips.FirstOrDefault(Clip => Clip && Clip.name == ClipName) : null;
+        }
 
-                string ClipPath = AssetDatabase.GetAssetPath(Clip);
-                if (Usage.UsedWithoutStateMachineBy.Count > 0)
+        private static void AddEventsToClip(AnimationClip Clip, List<AnimationEvent> NewEvents, bool Apply, StringBuilder Report)
+        {
+            List<AnimationEvent> Events = AnimationUtility.GetAnimationEvents(Clip).ToList();
+            int Added = 0;
+            foreach (AnimationEvent NewEvent in NewEvents)
+            {
+                // Running the migration twice must not add events twice
+                if (Events.Any(Existing => IsSameEvent(Existing, NewEvent))) continue;
+                Events.Add(NewEvent);
+                ++Added;
+            }
+            string ClipPath = AssetDatabase.GetAssetPath(Clip);
+            Report.AppendLine($"  {ClipPath}: add {Added} events{(Added < NewEvents.Count ? $" ({NewEvents.Count - Added} already there)" : "")}");
+            if (!Apply || Added == 0) return;
+            AnimationUtility.SetAnimationEvents(Clip, Events.OrderBy(Event => Event.time).ToArray());
+            EditorUtility.SetDirty(Clip);
+        }
+
+        private static bool IsSameEvent(AnimationEvent A, AnimationEvent B)
+        {
+            return A.functionName == B.functionName &&
+                   Mathf.RoundToInt(A.time / EHTime.FixedDeltaTime) == Mathf.RoundToInt(B.time / EHTime.FixedDeltaTime) &&
+                   A.intParameter == B.intParameter &&
+                   A.floatParameter.Equals(B.floatParameter) &&
+                   (A.stringParameter ?? "") == (B.stringParameter ?? "") &&
+                   A.objectReferenceParameter == B.objectReferenceParameter;
+        }
+
+        private static void ClearClipEvents(string PrefabPath)
+        {
+            GameObject Root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            try
+            {
+                foreach (EHStateMachine StateMachine in Root.GetComponentsInChildren<EHStateMachine>(true))
                 {
-                    Report.AppendLine($"  KEEP ALL   {ClipPath}: also played by an Animator without a state machine " +
-                                      $"({string.Join(", ", Usage.UsedWithoutStateMachineBy)}). Its events were copied " +
-                                      "to the state machine but left on the clip, so they may fire twice. Fix by hand.");
-                    continue;
+                    if (PrefabUtility.IsPartOfPrefabInstance(StateMachine)) continue;
+                    StateMachine.Editor_ClipEvents = Array.Empty<EHAnimClipEvent>();
                 }
-                if (!ClipPath.EndsWith(".anim", StringComparison.OrdinalIgnoreCase))
-                {
-                    Report.AppendLine($"  KEEP ALL   {ClipPath}: clip is inside an imported file and can't be edited. " +
-                                      "Its events were copied to the state machine, so they may fire twice. Fix by hand.");
-                    continue;
-                }
-
-                AnimationEvent[] Remaining = Events.Where((Event, Index) => Usage.KeepEventIndices.Contains(Index)).ToArray();
-                Report.AppendLine($"  CLEAN      {ClipPath}: remove {Events.Length - Remaining.Length} events, keep {Remaining.Length}");
-                if (!Apply) continue;
-                AnimationUtility.SetAnimationEvents(Clip, Remaining);
-                EditorUtility.SetDirty(Clip);
+                PrefabUtility.SaveAsPrefabAsset(Root, PrefabPath);
             }
-        }
-
-        private static ClipUsage GetUsage(Dictionary<AnimationClip, ClipUsage> Clips, AnimationClip Clip)
-        {
-            if (!Clips.TryGetValue(Clip, out ClipUsage Usage))
+            finally
             {
-                Usage = new ClipUsage();
-                Clips.Add(Clip, Usage);
+                PrefabUtility.UnloadPrefabContents(Root);
             }
-            return Usage;
-        }
-
-        /// <summary>
-        /// Unity sends an animation event to every component on the Animator's GameObject that has a method with that
-        /// name, taking no parameter or one int/float/string parameter. Find the same receivers.
-        /// </summary>
-        private static List<(MonoBehaviour, MethodInfo)> FindReceivers(MonoBehaviour[] Components, string MethodName, out string Problem)
-        {
-            List<(MonoBehaviour, MethodInfo)> Receivers = new List<(MonoBehaviour, MethodInfo)>();
-            List<string> Unsupported = new List<string>();
-            foreach (MonoBehaviour Component in Components)
-            {
-                if (!Component) continue;
-                MethodInfo[] Candidates = Component.GetType()
-                    .GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-                    .Where(Method => Method.Name == MethodName && Method.GetParameters().Length <= 1)
-                    .ToArray();
-                if (Candidates.Length == 0) continue;
-
-                MethodInfo Supported = Candidates.FirstOrDefault(Method => IsSupportedParameter(Method));
-                if (Supported != null)
-                {
-                    Receivers.Add((Component, Supported));
-                }
-                else
-                {
-                    Unsupported.Add($"{Component.GetType().Name}.{MethodName}({Candidates[0].GetParameters()[0].ParameterType.Name})");
-                }
-            }
-
-            Problem = Unsupported.Count > 0
-                ? "parameter type not supported by UnityEvent: " + string.Join(", ", Unsupported)
-                : "no component on this GameObject has this method";
-            return Receivers;
-        }
-
-        private static bool IsSupportedParameter(MethodInfo Method)
-        {
-            ParameterInfo[] Parameters = Method.GetParameters();
-            if (Parameters.Length == 0) return true;
-            Type ParameterType = Parameters[0].ParameterType;
-            return ParameterType == typeof(int) || ParameterType == typeof(float) || ParameterType == typeof(string);
-        }
-
-        private static void AddPersistentListener(UnityEvent Target, MonoBehaviour Receiver, MethodInfo Method, AnimationEvent Event)
-        {
-            ParameterInfo[] Parameters = Method.GetParameters();
-            if (Parameters.Length == 0)
-            {
-                UnityEventTools.AddVoidPersistentListener(Target,
-                    (UnityAction)Delegate.CreateDelegate(typeof(UnityAction), Receiver, Method));
-                return;
-            }
-
-            Type ParameterType = Parameters[0].ParameterType;
-            if (ParameterType == typeof(int))
-            {
-                UnityEventTools.AddIntPersistentListener(Target,
-                    (UnityAction<int>)Delegate.CreateDelegate(typeof(UnityAction<int>), Receiver, Method), Event.intParameter);
-            }
-            else if (ParameterType == typeof(float))
-            {
-                UnityEventTools.AddFloatPersistentListener(Target,
-                    (UnityAction<float>)Delegate.CreateDelegate(typeof(UnityAction<float>), Receiver, Method), Event.floatParameter);
-            }
-            else if (ParameterType == typeof(string))
-            {
-                UnityEventTools.AddStringPersistentListener(Target,
-                    (UnityAction<string>)Delegate.CreateDelegate(typeof(UnityAction<string>), Receiver, Method), Event.stringParameter);
-            }
-        }
-
-        private static bool HasMatchingEvent(EHAnimClipEvent Entry, int Frame, UnityEngine.Object Target, string MethodName)
-        {
-            if (Entry.AnimationEvents == null) return false;
-            foreach (FAnimationEvent Existing in Entry.AnimationEvents)
-            {
-                // Allow one frame of difference: events moved by hand may have been rounded differently
-                if (Existing.AnimationEvent == null || Mathf.Abs(Existing.EventFrame - Frame) > 1) continue;
-                for (int i = 0; i < Existing.AnimationEvent.GetPersistentEventCount(); ++i)
-                {
-                    if (Existing.AnimationEvent.GetPersistentTarget(i) == Target &&
-                        Existing.AnimationEvent.GetPersistentMethodName(i) == MethodName)
-                    {
-                        return true;
-                    }
-                }
-            }
-            return false;
         }
 
         private static string DescribeArgument(AnimationEvent Event)
         {
+            if (Event.objectReferenceParameter) return $"({Event.objectReferenceParameter.name})";
             if (!string.IsNullOrEmpty(Event.stringParameter)) return $"(\"{Event.stringParameter}\")";
             if (Event.intParameter != 0) return $"({Event.intParameter})";
             if (Event.floatParameter != 0) return $"({Event.floatParameter})";

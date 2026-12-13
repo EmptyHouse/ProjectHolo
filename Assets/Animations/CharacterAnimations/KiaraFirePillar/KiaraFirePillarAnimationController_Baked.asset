@@ -31,6 +31,8 @@ MonoBehaviour:
     IsLooping: 0
     FirstClipChannel: 0
     ClipChannelCount: 2
+    FirstEvent: 0
+    EventCount: 1
   ClipChannels:
   - Channel: 0
     FirstKey: 0
@@ -87,3 +89,11 @@ MonoBehaviour:
   - {fileID: 1939594527, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
   - {fileID: 1028751028, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
   - {fileID: 102258187, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  Events:
+  - Frame: 51
+    RepeatOnLoop: 0
+    FunctionName: OnBeginDespawnProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

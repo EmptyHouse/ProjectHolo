@@ -140,8 +140,10 @@ namespace EmptyHouseGames.ProjectHolo.Hitbox
         }
         else
         {
-            // In the case of disabling all of our hitboxes we will reset our Attacked Hitbox Component List
-            if ((Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox || Hitbox.HitboxType == EHHitbox.EHitboxType.Grabbox) 
+            // In the case of disabling all of our hitboxes we will reset our Attacked Hitbox Component List.
+            // Not while loading a rollback save: the load turns hitboxes off and on, and the list was just restored
+            if (!EHGameSerializationManager.IsLoadingState &&
+                (Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox || Hitbox.HitboxType == EHHitbox.EHitboxType.Grabbox) 
                 && HitboxDictionary[Hitbox.HitboxType].Count == 0)
             {
                 AttackedHitboxComponents.Clear();

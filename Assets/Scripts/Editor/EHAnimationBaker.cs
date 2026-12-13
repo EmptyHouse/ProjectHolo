@@ -43,6 +43,7 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
                         Set = BakeController(Controller);
                         BakedControllers.Add(Controller, Set);
                     }
+                        ValidateEventReceivers(Set, StateMachine, PrefabPath);
                     if (StateMachine.Editor_BakedAnimations != Set)
                     {
                         StateMachine.Editor_BakedAnimations = Set;
@@ -198,6 +199,7 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
             var Keys = new List<FBakedKey>();
             var Sprites = new List<Sprite>();
             var SpriteIndices = new Dictionary<Sprite, int>();
+            var Events = new List<FBakedEvent>();
             foreach (AnimatorState State in CollectStates(Controller.layers[0].stateMachine))
             {
                 if (State.motion is BlendTree)
@@ -302,6 +304,10 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
                     ClipChannels.Add(ClipChannel);
                 }
                 BakedClip.ClipChannelCount = ClipChannels.Count - BakedClip.FirstClipChannel;
+
+                BakedClip.FirstEvent = Events.Count;
+                BakeEvents(Controller, Clip, FrameCount, Events);
+                BakedClip.EventCount = Events.Count - BakedClip.FirstEvent;
                 Clips.Add(BakedClip);
             }
 
@@ -311,6 +317,81 @@ namespace EmptyHouseGames.ProjectHolo.EditorTools
             Set.ClipChannels = ClipChannels.ToArray();
             Set.Keys = Keys.ToArray();
             Set.Sprites = Sprites.ToArray();
+            Set.Events = Events.ToArray();
+        }
+
+        /// <summary>
+        /// Bakes the clip's Unity animation events to game frames. Reports events that can never fire: past the last frame
+        /// a non-looping clip plays. Frame FrameCount itself is played (by states that leave on exit time), so it is valid
+        /// </summary>
+        private static void BakeEvents(AnimatorController Controller, AnimationClip Clip, int FrameCount, List<FBakedEvent> Events)
+        {
+            AnimationEvent[] ClipEvents = AnimationUtility.GetAnimationEvents(Clip);
+            if (ClipEvents.Length == 0) return;
+            int First = Events.Count;
+            foreach (AnimationEvent ClipEvent in ClipEvents)
+            {
+                int Frame = Mathf.RoundToInt(ClipEvent.time / EHTime.FixedDeltaTime);
+                string Where = $"{Controller.name} clip {Clip.name}: event {ClipEvent.functionName} at frame {Frame}";
+                if (string.IsNullOrEmpty(ClipEvent.functionName))
+                {
+                    Debug.LogError($"Baked animation: {Controller.name} clip {Clip.name} has an event at frame {Frame} with no function", Clip);
+                    continue;
+                }
+                if (Clip.isLooping)
+                {
+                    // An event on the last frame of a loop is the first frame of the next one
+                    if (FrameCount > 0) Frame %= FrameCount;
+                }
+                else if (Frame > FrameCount)
+                {
+                    Debug.LogError($"Baked animation: {Where} can never fire: the clip is {FrameCount} frames, so its last " +
+                                   $"frame is {FrameCount}. Move the event onto the clip", Clip);
+                }
+                Events.Add(new FBakedEvent
+                {
+                    Frame = Frame,
+                    RepeatOnLoop = Clip.isLooping,
+                    FunctionName = ClipEvent.functionName,
+                    IntParameter = ClipEvent.intParameter,
+                    FloatParameter = ClipEvent.floatParameter,
+                    StringParameter = ClipEvent.stringParameter ?? "",
+                    ObjectParameter = ClipEvent.objectReferenceParameter,
+                });
+            }
+            // Stable sort by frame, so events on one frame keep the clip's order
+            List<FBakedEvent> Sorted = Events.GetRange(First, Events.Count - First);
+            for (int i = 1; i < Sorted.Count; ++i)
+            {
+                FBakedEvent Event = Sorted[i];
+                int j = i - 1;
+                for (; j >= 0 && Sorted[j].Frame > Event.Frame; --j) Sorted[j + 1] = Sorted[j];
+                Sorted[j + 1] = Event;
+            }
+            for (int i = 0; i < Sorted.Count; ++i) Events[First + i] = Sorted[i];
+        }
+
+        /// <summary>
+        /// Reports baked events that no component of the actor receives, so they would silently do nothing
+        /// </summary>
+        private static void ValidateEventReceivers(EHBakedAnimationSet Set, EHStateMachine StateMachine, string PrefabPath)
+        {
+            if (Set.Events.Length == 0) return;
+            MonoBehaviour[] Components = StateMachine.GetComponents<MonoBehaviour>();
+            var Receivers = new List<EHAnimationEventBinder.FReceiver>();
+            var Reported = new HashSet<string>();
+            foreach (FBakedClip Clip in Set.Clips)
+            {
+                for (int e = Clip.FirstEvent; e < Clip.FirstEvent + Clip.EventCount; ++e)
+                {
+                    FBakedEvent Event = Set.Events[e];
+                    EHAnimationEventBinder.FindReceivers(Components, Event, Receivers, out string Problem);
+                    if (Receivers.Count > 0 || !Reported.Add($"{Clip.StateName}/{Event.FunctionName}")) continue;
+                    Debug.LogError($"Baked animation: {PrefabPath}: event {Event.FunctionName} on clip {Clip.StateName} " +
+                                   $"frame {Event.Frame} is not received by any component of {StateMachine.name} ({Problem})",
+                        StateMachine);
+                }
+            }
         }
 
         private static List<AnimatorState> CollectStates(AnimatorStateMachine StateMachine, List<AnimatorState> States = null)

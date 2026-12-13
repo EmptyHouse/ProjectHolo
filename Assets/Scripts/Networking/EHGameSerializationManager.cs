@@ -181,6 +181,13 @@ namespace EmptyHouseGames.ProjectHolo.Network
         /// <param name="Frame">The round frame to restore</param>
         /// <param name="SavedTick">The simulation tick of the save that was loaded</param>
         /// <returns>False if no save exists for that frame (it is too old or was never saved)</returns>
+        /// <summary>
+        /// True while LoadGameStateAtFrame restores objects. Loading turns GameObjects on and off (actors, animated
+        /// hitboxes), which runs Unity's OnEnable/OnDisable: gameplay reactions to those must not run then, or they
+        /// change state that was just restored, depending on the order objects happen to load in
+        /// </summary>
+        public static bool IsLoadingState { get; private set; }
+
         public bool LoadGameStateAtFrame(int Frame, out int SavedTick)
         {
             using ProfilerMarker.AutoScope MarkerScope = LoadMarker.Auto();
@@ -205,28 +212,36 @@ namespace EmptyHouseGames.ProjectHolo.Network
             StateReader.Begin(Snapshot.Bytes, Snapshot.Length, this);
             StateReader.LocalReferences = Snapshot.LocalReferences;
             bool MeasureCost = CostReport.IsEnabled;
-            for (int i = 0; i < SerializedObjectList.Count; ++i)
+            IsLoadingState = true;
+            try
             {
-                ISerializable Serializable = SerializedObjectList[i].Serializable;
-                if (MeasureCost) CostReport.BeginObject();
-                if (i < Snapshot.Count)
+                for (int i = 0; i < SerializedObjectList.Count; ++i)
                 {
-                    // Seek to the object instead of trusting the read position, so one broken object can't shift the rest
-                    StateReader.Seek(Snapshot.Offsets[i]);
-                    StateReader.BeginObject(EHRollbackSettings.GetTypeId(Serializable.GetType()), Serializable.GetType());
-                    Serializable.ReadState(StateReader);
-                    StateReader.EndObject();
+                    ISerializable Serializable = SerializedObjectList[i].Serializable;
+                    if (MeasureCost) CostReport.BeginObject();
+                    if (i < Snapshot.Count)
+                    {
+                        // Seek to the object instead of trusting the read position, so one broken object can't shift the rest
+                        StateReader.Seek(Snapshot.Offsets[i]);
+                        StateReader.BeginObject(EHRollbackSettings.GetTypeId(Serializable.GetType()), Serializable.GetType());
+                        Serializable.ReadState(StateReader);
+                        StateReader.EndObject();
+                    }
+                    if (MeasureCost) CostReport.EndObject(Serializable.GetType(), true);
                 }
-                if (MeasureCost) CostReport.EndObject(Serializable.GetType(), true);
-            }
-            if (MeasureCost) CostReport.EndLoad();
+                if (MeasureCost) CostReport.EndLoad();
 
-            foreach (FSerializableData SerializableData in SerializedObjectList)
-            {
-                if (SerializableData.Serializable is IPostLoadSerializable PostLoad)
+                foreach (FSerializableData SerializableData in SerializedObjectList)
                 {
-                    PostLoad.OnAllStatesLoaded();
+                    if (SerializableData.Serializable is IPostLoadSerializable PostLoad)
+                    {
+                        PostLoad.OnAllStatesLoaded();
+                    }
                 }
+            }
+            finally
+            {
+                IsLoadingState = false;
             }
 
             InvalidateSavesAfterTick(SavedTick);

@@ -61,30 +61,40 @@ MonoBehaviour:
     IsLooping: 1
     FirstClipChannel: 0
     ClipChannelCount: 4
+    FirstEvent: 0
+    EventCount: 0
   - StateName: Tako_Landing
     StateHash: 1321375371
     FrameCount: 13
     IsLooping: 0
     FirstClipChannel: 4
     ClipChannelCount: 1
+    FirstEvent: 0
+    EventCount: 0
   - StateName: Tako_Walk
     StateHash: 323048204
     FrameCount: 26
     IsLooping: 1
     FirstClipChannel: 5
     ClipChannelCount: 1
+    FirstEvent: 0
+    EventCount: 0
   - StateName: Tako_Dead
     StateHash: 1945460861
     FrameCount: 25
     IsLooping: 1
     FirstClipChannel: 6
     ClipChannelCount: 5
+    FirstEvent: 0
+    EventCount: 0
   - StateName: Tako_Attack
     StateHash: 1846267290
     FrameCount: 32
     IsLooping: 0
     FirstClipChannel: 11
     ClipChannelCount: 5
+    FirstEvent: 0
+    EventCount: 2
   ClipChannels:
   - Channel: 2
     FirstKey: 0
@@ -337,3 +347,18 @@ MonoBehaviour:
   - {fileID: 588806926, guid: a1178a819d0529845840102affefdd42, type: 3}
   - {fileID: -422573151, guid: a1178a819d0529845840102affefdd42, type: 3}
   - {fileID: -1462577835, guid: a1178a819d0529845840102affefdd42, type: 3}
+  Events:
+  - Frame: 0
+    RepeatOnLoop: 0
+    FunctionName: OnStartTakoAttack
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 31
+    RepeatOnLoop: 0
+    FunctionName: OnDespawnTako
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

@@ -61,6 +61,8 @@ MonoBehaviour:
     IsLooping: 0
     FirstClipChannel: 0
     ClipChannelCount: 8
+    FirstEvent: 0
+    EventCount: 1
   ClipChannels:
   - Channel: 0
     FirstKey: 0
@@ -1256,3 +1258,11 @@ MonoBehaviour:
   - Frame: 110
     Value: {x: 0, y: 0, z: 0, w: 0}
   Sprites: []
+  Events:
+  - Frame: 110
+    RepeatOnLoop: 0
+    FunctionName: OnBeginDespawnProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

@@ -51,6 +51,9 @@ namespace EmptyHouseGames.ProjectHolo.Animation
         public int BufferedFrames;
     }
 
+    // Legacy: animation events used to be listed per prefab in EHStateMachine.ClipEvents. They now live on the clips as
+    // Unity animation events and are baked into EHBakedAnimationSet. These types stay only so the migration
+    // (ProjectHolo > Animation > Move State Machine Events To Clips) can read old prefabs
     [Serializable]
     public struct FAnimationEvent
     {
@@ -68,19 +71,6 @@ namespace EmptyHouseGames.ProjectHolo.Animation
         #endif
         public AnimationClip Clip;
         public FAnimationEvent[] AnimationEvents;
-
-        /// <param name="Frame">Frames since the clip started</param>
-        /// <param name="LoopFrame">Frame within the current loop of the clip (same as Frame for clips that don't loop)</param>
-        public void PlayEventAtFrame(int Frame, int LoopFrame)
-        {
-            // Events are not assumed to be sorted: a single out of order entry in the inspector would otherwise
-            // stop every event after it from firing
-            foreach (FAnimationEvent Event in AnimationEvents)
-            {
-                int CompareFrame = Event.RepeatOnLoop ? LoopFrame : Frame;
-                if (Event.EventFrame == CompareFrame) Event.AnimationEvent?.Invoke();
-            }
-        }
     }
 
 public class EHStateMachineStateHolder
@@ -132,7 +122,9 @@ public class EHStateMachineStateHolder
         
         [SerializeField] private TextAsset StateMachineJson;
         [SerializeField] private List<EHState> AllValidStates;
-        [SerializeField] private EHAnimClipEvent[] ClipEvents = Array.Empty<EHAnimClipEvent>();
+        [Tooltip("Legacy, no longer played. Animation events now live on the clips (Animation window) and are baked. " +
+                 "Run ProjectHolo > Animation > Move State Machine Events To Clips to move these")]
+        [SerializeField, HideInInspector] private EHAnimClipEvent[] ClipEvents = Array.Empty<EHAnimClipEvent>();
         [Tooltip("Per-frame animation data this state machine applies. Baked from Animation Controller by " +
                  "ProjectHolo > Animation > Bake All Animation Sets, which also assigns it here")]
         [SerializeField] private EHBakedAnimationSet BakedAnimations;
@@ -153,7 +145,7 @@ public class EHStateMachineStateHolder
         }
 #endif
 #if UNITY_EDITOR
-        // Used by the editor tool that moves Unity animation clip events onto the state machine
+        // Used by the editor tool that moves the legacy ClipEvents onto the clips
         public EHAnimClipEvent[] Editor_ClipEvents
         {
             get => ClipEvents;
@@ -163,6 +155,8 @@ public class EHStateMachineStateHolder
         
         // Applies BakedAnimations. Null only when no set is assigned, and then nothing is animated
         private EHBakedAnimationPlayer BakedPlayer;
+        // The baked animation events of each state, bound to this actor's components, by state hash
+        private readonly Dictionary<int, FBoundAnimationEvent[]> AnimationEventsByStateHash = new Dictionary<int, FBoundAnimationEvent[]>();
         private SpriteRenderer ActorSprite;
         private EHState CurrentClip;
         private EHState AnyState;
@@ -189,7 +183,14 @@ public class EHStateMachineStateHolder
                                 "Run ProjectHolo > Animation > Bake All Animation Sets", this);
 #if UNITY_EDITOR
             if (BakedPlayer != null && DebugValidateBakedAnimations) CreateValidationAnimator();
+            if (ClipEvents != null && ClipEvents.Length > 0)
+            {
+                Debug.LogError($"{name}: has {ClipEvents.Length} legacy ClipEvents entries, which no longer play. Run " +
+                               "ProjectHolo > Animation > Move State Machine Events To Clips", this);
+            }
 #endif
+            // Before InitializeStateMachine: the clip data looks its events up while initializing
+            BindAnimationEvents();
             InitializeStateMachine();
             PropertyIds = new int[PropertyValues.Count];
             PropertyValues.Keys.CopyTo(PropertyIds, 0);
@@ -209,14 +210,6 @@ public class EHStateMachineStateHolder
 
         private void OnValidate()
         {
-
-            foreach (EHAnimClipEvent AnimationEvent in ClipEvents)
-            {
-                if (AnimationEvent.Clip)
-                {
-                    AnimationEvent.Name = AnimationEvent.Clip.name;
-                }
-            }
             if (LoadAllValidAnimations && StateMachineJson)
             {
                 AllValidStates.Clear();
@@ -409,17 +402,26 @@ public class EHStateMachineStateHolder
             SetState(DefaultStateId);
         }
 
-        public EHAnimClipEvent GetClipEventForClipId(AnimationClip Clip)
+        private void BindAnimationEvents()
         {
-            foreach (EHAnimClipEvent ClipEvent in ClipEvents)
+            if (!BakedAnimations) return;
+            FBoundAnimationEvent[][] Bound = EHAnimationEventBinder.BindAll(BakedAnimations, gameObject);
+            for (int i = 0; i < Bound.Length; ++i)
             {
-                if (ClipEvent.Clip == Clip)
-                {
-                    return ClipEvent;
-                }
+                // The first state with a hash wins, like EHBakedAnimationPlayer
+                if (Bound[i].Length > 0) AnimationEventsByStateHash.TryAdd(BakedAnimations.Clips[i].StateHash, Bound[i]);
             }
+        }
 
-            return null;
+        /// <summary>
+        /// The baked animation events of the clip with this hash (states are played by their clip's name), bound to this
+        /// actor. Empty if it has none
+        /// </summary>
+        public FBoundAnimationEvent[] GetAnimationEvents(int ClipHashId)
+        {
+            return AnimationEventsByStateHash.TryGetValue(ClipHashId, out FBoundAnimationEvent[] Events)
+                ? Events
+                : EHAnimationEventBinder.NoEvents;
         }
 
         private void SetState(int NewStateId)
@@ -598,7 +600,7 @@ public class EHStateMachineStateHolder
             ValidationAnimator = gameObject.AddComponent<Animator>();
             ValidationAnimator.hideFlags = HideFlags.DontSave;
             ValidationAnimator.runtimeAnimatorController = AnimationController;
-            // It is only ever evaluated by hand, and gameplay events live in ClipEvents, never on the clips
+            // It is only ever evaluated by hand, and must never fire the clips' animation events: EHStateMachine does
             ValidationAnimator.enabled = false;
             ValidationAnimator.fireEvents = false;
             ValidateAnimatorValues = new Vector4[BakedPlayer.ChannelCount];

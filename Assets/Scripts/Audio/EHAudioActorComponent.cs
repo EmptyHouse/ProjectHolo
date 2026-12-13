@@ -45,6 +45,7 @@ public class EHAudioActorComponent : EHActorComponent
         BindIfNetworkedType(false);
     }
 
+    [EmptyHouseGames.ProjectHolo.Animation.EHCosmeticEvent]
     public void PlayAudioClipById(string AudioId)
     {
         EHAudioSoundFX SoundFXObj = GetAudioSoundFX(AudioId);
