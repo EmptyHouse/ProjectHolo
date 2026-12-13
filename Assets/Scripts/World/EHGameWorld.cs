@@ -24,7 +24,12 @@ namespace EmptyHouseGames.ProjectHolo.World
         public float MaxBounds => BoundsSize;
         public FSpawnPointData[] SpawnRegionData;
         public float BoundsSize = 10;
-        
+        [Tooltip("How far inside MinBounds/MaxBounds a character's position (its root X) stops at the walls. " +
+                 "The wall limit uses the position, not the collider, so every character reaches the same edge")]
+        public float WallMargin = 0f;
+        public float MinCharacterX => MinBounds + WallMargin;
+        public float MaxCharacterX => MaxBounds - WallMargin;
+
         #region monobehaviour methods
     
         public void Start()
