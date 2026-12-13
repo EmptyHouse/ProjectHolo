@@ -31,6 +31,11 @@ namespace EmptyHouseGames.ProjectHolo.Camera
         [SerializeField, Min(0f)] private float VerticalDeadzone = 2.5f;
         [Tooltip("How much of the gap to the goal Y the camera closes each frame (1 = snap). Applied once per sim tick, so it is deterministic")]
         [SerializeField, Range(0.0f, 1.0f)] private float VerticalFollowSpeed = 0.2f;
+        [Tooltip("Cap on the rise: the bottom of the view may sit at most this far above the lowest character's feet, " +
+                 "so a grounded character stays at least partly in frame while the other is launched")]
+        [SerializeField, Min(0f)] private float MaxViewBottomAboveLowest = 1f;
+        [Tooltip("Highest world Y the top edge of the view may reach, so the camera never shows past the top of the stage backgrounds")]
+        [SerializeField] private float MaxViewTop = 7.5f;
         private List<EHPlayableCharacter> CachedCharacterList = new List<EHPlayableCharacter>();
         [SerializeField] private List<UnityEngine.Camera> AssociatedCameras; 
         [SerializeField] private Transform cameraContainer;
@@ -99,7 +104,9 @@ namespace EmptyHouseGames.ProjectHolo.Camera
         /// <summary>
         /// X frames both players: the midpoint of the leftmost and rightmost character (the physics max-distance rule
         /// keeps them within one view width), clamped to the stage. Y follows the highest character: the camera sits
-        /// at GroundHeight + CameraOffset.Y until that character's feet pass VerticalDeadzone, then rises with them.
+        /// at GroundHeight + CameraOffset.Y until that character's feet pass VerticalDeadzone, then rises with them,
+        /// capped so the view's bottom stays within MaxViewBottomAboveLowest of the lowest character's feet,
+        /// and never so high that the top of the view passes MaxViewTop.
         /// Runs once per sim tick from the game mode and reads only sim state, so it is rollback safe
         /// </summary>
         private void UpdatePosition()
@@ -111,17 +118,23 @@ namespace EmptyHouseGames.ProjectHolo.Camera
             float MinX = float.MaxValue;
             float MaxX = float.MinValue;
             float HighestY = float.MinValue;
+            float LowestY = float.MaxValue;
             foreach (EHPlayableCharacter Character in CachedCharacterList)
             {
                 FVector2 CharacterPosition = Character.r_Position;
                 MinX = Mathf.Min(MinX, CharacterPosition.X);
                 MaxX = Mathf.Max(MaxX, CharacterPosition.X);
                 HighestY = Mathf.Max(HighestY, CharacterPosition.Y);
+                LowestY = Mathf.Min(LowestY, CharacterPosition.Y);
             }
 
             float GoalX = (MinX + MaxX) * 0.5f + CameraOffset.X;
             float HeightAboveDeadzone = Mathf.Max(0f, HighestY - GroundHeight - VerticalDeadzone);
             float GoalY = GroundHeight + CameraOffset.Y + HeightAboveDeadzone;
+            // Don't let the view's bottom edge climb more than MaxViewBottomAboveLowest over the lowest character's feet
+            float HalfViewHeight = DefaultOrthographicSize * r_ZoomValue;
+            GoalY = Mathf.Min(GoalY, LowestY + MaxViewBottomAboveLowest + HalfViewHeight);
+            GoalY = Mathf.Min(GoalY, MaxViewTop - HalfViewHeight);
 
             float NewX = Mathf.Lerp(r_Position.X, GoalX, HorizontalFollowSpeed);
             float NewY = Mathf.Lerp(r_Position.Y, GoalY, VerticalFollowSpeed);

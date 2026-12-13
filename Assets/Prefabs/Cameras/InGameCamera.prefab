@@ -46,10 +46,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4249b1ca715159d44a0dd9b13ae97180, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CameraFollowSpeed: 0.25
+  HorizontalFollowSpeed: 0.25
   CameraOffset:
     X: 0
     Y: 3.2
+  GroundHeight: 0
+  VerticalDeadzone: 2.5
+  VerticalFollowSpeed: 0.2
+  MaxViewBottomAboveLowest: 3.2
+  MaxViewTop: 13.5
   AssociatedCameras:
   - {fileID: 8846248992150644597}
   - {fileID: 5871515115742618656}
