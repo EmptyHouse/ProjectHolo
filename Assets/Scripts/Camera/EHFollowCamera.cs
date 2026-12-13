@@ -138,7 +138,11 @@ namespace EmptyHouseGames.ProjectHolo.Camera
 
             float NewX = Mathf.Lerp(r_Position.X, GoalX, HorizontalFollowSpeed);
             float NewY = Mathf.Lerp(r_Position.Y, GoalY, VerticalFollowSpeed);
-            r_Position = new FVector2(ClampToWorld(NewX), NewY);
+            // GoalY already respects MaxViewTop, but the camera may start this tick above it at the current zoom
+            // (a supa leaves it zoomed in high up, then the zoom snaps back out), so cap the result too.
+            // The bottom is left alone: the follow camera never goes below its resting height on its own
+            float ViewHalfWidth = HalfViewHeight * ReferenceAspect;
+            r_Position = new FVector2(ClampToWorld(NewX, ViewHalfWidth), Mathf.Min(NewY, MaxViewTop - HalfViewHeight));
         }
 
         // Aspect used to work out how wide the view is. A fixed value rather than the screen's, because the camera's
@@ -146,24 +150,49 @@ namespace EmptyHouseGames.ProjectHolo.Camera
         private const float ReferenceAspect = 16f / 9f;
 
         /// <summary>
-        /// Keeps the view inside the stage bounds when the stage is wider than the view. Characters can stand right at
-        /// the stage bound, so without this the camera would show past the end of the world
+        /// Lowest world Y the bottom edge of the view may reach when something other than the follow logic places
+        /// the camera: the bottom of the view at the camera's resting height and normal zoom, which every stage
+        /// already shows
         /// </summary>
-        private float ClampToWorld(float CameraX)
+        private float MinViewBottom => GroundHeight + CameraOffset.Y - DefaultOrthographicSize;
+
+        /// <summary>
+        /// Moves a camera centre so that the view at the given zoom stays inside the stage: between the stage bounds
+        /// left and right, no lower than MinViewBottom and no higher than MaxViewTop. On an axis where the view is
+        /// bigger than that space it is centred on it instead. For code that places the camera itself, such as the
+        /// supa zoom. Uses the fixed ReferenceAspect, never the screen's, so the result is the same on every machine
+        /// </summary>
+        public FVector2 ClampViewToStage(FVector2 Centre, float Zoom)
+        {
+            float ViewHalfHeight = DefaultOrthographicSize * Zoom;
+            float X = ClampToWorld(Centre.X, ViewHalfHeight * ReferenceAspect);
+            float Y = ClampCentre(Centre.Y, MinViewBottom + ViewHalfHeight, MaxViewTop - ViewHalfHeight);
+            return new FVector2(X, Y);
+        }
+
+        /// <summary>
+        /// Keeps the view inside the stage bounds horizontally. Characters can stand right at the stage bound, so
+        /// without this the camera would show past the end of the world
+        /// </summary>
+        private float ClampToWorld(float CameraX, float ViewHalfWidth)
         {
             if (!(EHGameInstance.Instance.GameMode is EHLocalGameMode LocalGameMode) || !LocalGameMode.GameWorldSettings)
             {
                 return CameraX;
             }
-            float HalfViewWidth = DefaultOrthographicSize * r_ZoomValue * ReferenceAspect;
-            float MinX = LocalGameMode.GameWorldSettings.MinBounds + HalfViewWidth;
-            float MaxX = LocalGameMode.GameWorldSettings.MaxBounds - HalfViewWidth;
-            if (MinX > MaxX)
-            {
-                return CameraX;
-            }
-            return Mathf.Clamp(CameraX, MinX, MaxX);
+            return ClampCentre(CameraX,
+                LocalGameMode.GameWorldSettings.MinBounds + ViewHalfWidth,
+                LocalGameMode.GameWorldSettings.MaxBounds - ViewHalfWidth);
         }
+
+        /// <summary>
+        /// Clamps a centre between two limits, or returns their midpoint when the view is too big for them to overlap
+        /// </summary>
+        private static float ClampCentre(float Value, float Min, float Max)
+        {
+            return Min > Max ? (Min + Max) * 0.5f : Mathf.Clamp(Value, Min, Max);
+        }
+
         protected override System.Type SavedStateType => typeof(FollowCameraState);
 
         protected override void WriteStateFields(EHStateWriter Writer)
