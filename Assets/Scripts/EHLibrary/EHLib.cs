@@ -182,6 +182,7 @@ namespace EmptyHouseGames.ProjectHolo.Collections
                 {
                     return true;
                 }
+                currentNode = currentNode.next;
             }
             return false;
         }
@@ -219,22 +220,10 @@ namespace EmptyHouseGames.ProjectHolo.Collections
         public EHQueue<T> Copy()
         {
             EHQueue<T> CopiedQueue = new EHQueue<T>();
-            if (Size == 0) return CopiedQueue;
-            CopiedQueue.Front = new Node(Front.data);
-            if (Size == 1)
+            for (Node OldQueueNode = Front; OldQueueNode != null; OldQueueNode = OldQueueNode.next)
             {
-                CopiedQueue.Back = CopiedQueue.Front;
-                return CopiedQueue;
+                CopiedQueue.Enqueue(OldQueueNode.data);
             }
-            Node OldQueueNode = Front;
-            Node NewQueueNode = CopiedQueue.Front;
-            while (OldQueueNode.next != null)
-            {
-                NewQueueNode.next = new Node(OldQueueNode.next.data);
-                OldQueueNode = OldQueueNode.next;
-                NewQueueNode = NewQueueNode.next;
-            }
-
             return CopiedQueue;
         }
 
@@ -420,5 +409,56 @@ namespace EmptyHouseGames.ProjectHolo.Collections
             Arr[Index1] = Arr[Index2];
             Arr[Index2] = Placeholder;
         }
+    }
+
+    public class EHLinkedListNode<T>
+    {
+        public EHLinkedListNode<T> Prev;
+        public EHLinkedListNode<T> Next;
+        public T Value;
+
+        public EHLinkedListNode(T Value)
+        {
+            this.Value = Value;
+        }
+    }
+
+    public class EHLinkedList<T>
+    {
+        public EHLinkedListNode<T> Head;
+
+        public void AddNodeFirst(T NewValue)
+        {
+            EHLinkedListNode<T> NewNode = new EHLinkedListNode<T>(NewValue);
+            if (Head != null) Head.Prev = NewNode;
+            NewNode.Next = Head;
+        }
+
+        public void RemoveNode(EHLinkedListNode<T> Node)
+        {
+            if (Node == null) return;
+            if (Head == Node)
+            {
+                Head = null;
+                return;
+            }
+
+            Node.Prev.Next = null;
+        }
+
+        public int Count()
+        {
+            int Count = 0;
+            EHLinkedListNode<T> CurrentNode = Head;
+            while (CurrentNode != null)
+            {
+                Count++;
+                CurrentNode = CurrentNode.Next;
+            }
+
+            return Count;
+        }
+
+        public bool IsEmpty() => Head == null;
     }
 }

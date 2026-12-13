@@ -1,63 +1,66 @@
-using System.Collections;
-using System.Collections.Generic;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.UI.HUD;
+using EmptyHouseGames.ProjectHolo.UI.Shared.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EHSettingsMenu : EHBaseScene
+namespace EmptyHouseGames.ProjectHolo.UI.Lobby
 {
-    [SerializeField]
-    private Image HighlightImage;
-    [SerializeField] 
-    private EHSelectableSettingsUI[] SelectableUIToDisable;
-
-    public override void OnShowScene()
+    public class EHSettingsMenu : EHBaseScene
     {
-        base.OnShowScene();
-        foreach (EHSelectableUI SelectableUI in SelectableUIList)
+        [SerializeField]
+        private Image HighlightImage;
+        [SerializeField] 
+        private EHSelectableSettingsUI[] SelectableUIToDisable;
+    
+        public override void OnShowScene()
         {
-            ((EHSelectableSettingsUI)SelectableUI).InitializeSettingsValue();
+            base.OnShowScene();
+            foreach (EHSelectableUI SelectableUI in SelectableUIList)
+            {
+                ((EHSelectableSettingsUI)SelectableUI).InitializeSettingsValue();
+                HighlightImage.rectTransform.localPosition =
+                    new FVector2(0, GetCurrentlySelectedUI().transform.localPosition.y);
+            }
+    
+            if (Application.platform == RuntimePlatform.WindowsEditor)
+            {
+                foreach (EHSelectableSettingsUI Setting in SelectableUIToDisable)
+                {
+                    Setting.SetDisabled(true);
+                }
+            }
+        }
+    
+        protected override void SelectUIElement(int SelectableIndex, bool ForceSelect = false)
+        {
+            base.SelectUIElement(SelectableIndex, ForceSelect);
             HighlightImage.rectTransform.localPosition =
                 new FVector2(0, GetCurrentlySelectedUI().transform.localPosition.y);
         }
-
-        if (Application.platform == RuntimePlatform.WindowsEditor)
+    
+        public override void OnSubmitButtonPressed(bool IsDown, int Index)
         {
-            foreach (EHSelectableSettingsUI Setting in SelectableUIToDisable)
+            base.OnSubmitButtonPressed(IsDown, Index);
+            SaveOnAcceptButtonPressed();
+        }
+    
+        public virtual void SaveOnAcceptButtonPressed()
+        {
+            foreach (EHSelectableUI SelectableUI in SelectableUIList)
             {
-                Setting.SetDisabled(true);
+                ((EHSelectableSettingsUI)SelectableUI).SaveValue();
+            }
+        }
+    
+        public override void OnBackButtonPressed(bool IsDown, int Index)
+        {
+            base.OnBackButtonPressed(IsDown, Index);
+            if (IsDown)
+            {
+                PopMe();
+                AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
             }
         }
     }
-
-    protected override void SelectUIElement(int SelectableIndex, bool ForceSelect = false)
-    {
-        base.SelectUIElement(SelectableIndex, ForceSelect);
-        HighlightImage.rectTransform.localPosition =
-            new FVector2(0, GetCurrentlySelectedUI().transform.localPosition.y);
-    }
-
-    public override void OnSubmitButtonPressed(bool IsDown, int Index)
-    {
-        base.OnSubmitButtonPressed(IsDown, Index);
-        SaveOnAcceptButtonPressed();
-    }
-
-    public virtual void SaveOnAcceptButtonPressed()
-    {
-        foreach (EHSelectableUI SelectableUI in SelectableUIList)
-        {
-            ((EHSelectableSettingsUI)SelectableUI).SaveValue();
-        }
-    }
-
-    public override void OnBackButtonPressed(bool IsDown, int Index)
-    {
-        base.OnBackButtonPressed(IsDown, Index);
-        if (IsDown)
-        {
-            PopMe();
-            AssociatedHUD.PlayAudio(EHBaseHUD.EAudioType.Cancel);
-        }
-    }
 }
+

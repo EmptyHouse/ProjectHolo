@@ -1,0 +1,462 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35a51a3d8cc248f881eb93c7a4f2911c, type: 3}
+  m_Name: HitFXAnimator_Baked
+  m_EditorClassIdentifier: 
+  SourceController: {fileID: 9100000, guid: 38ad3f1c3abdd14448e266f3925f04c7, type: 2}
+  Channels:
+  - Path: Sprite
+    Kind: 2
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: Sprite
+    Kind: 3
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 7
+  - Path: Sprite
+    Kind: 4
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: Sprite
+    Kind: 6
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 15
+  Clips:
+  - StateName: OnBlockFX
+    StateHash: 989949045
+    FrameCount: 15
+    IsLooping: 0
+    FirstClipChannel: 0
+    ClipChannelCount: 1
+    FirstEvent: 0
+    EventCount: 1
+  - StateName: TechFX
+    StateHash: -607395761
+    FrameCount: 13
+    IsLooping: 0
+    FirstClipChannel: 1
+    ClipChannelCount: 1
+    FirstEvent: 1
+    EventCount: 1
+  - StateName: OnHitConfirmFX
+    StateHash: -307240376
+    FrameCount: 15
+    IsLooping: 0
+    FirstClipChannel: 2
+    ClipChannelCount: 1
+    FirstEvent: 2
+    EventCount: 1
+  - StateName: JumpFX
+    StateHash: 1880986077
+    FrameCount: 25
+    IsLooping: 0
+    FirstClipChannel: 3
+    ClipChannelCount: 1
+    FirstEvent: 3
+    EventCount: 1
+  - StateName: PushBlockFX
+    StateHash: -801415026
+    FrameCount: 13
+    IsLooping: 0
+    FirstClipChannel: 4
+    ClipChannelCount: 2
+    FirstEvent: 4
+    EventCount: 1
+  - StateName: SuperFX
+    StateHash: -1250764125
+    FrameCount: 21
+    IsLooping: 0
+    FirstClipChannel: 6
+    ClipChannelCount: 4
+    FirstEvent: 5
+    EventCount: 1
+  - StateName: DashFX
+    StateHash: 2105807755
+    FrameCount: 16
+    IsLooping: 0
+    FirstClipChannel: 10
+    ClipChannelCount: 1
+    FirstEvent: 6
+    EventCount: 1
+  - StateName: ParryFX
+    StateHash: -1484369132
+    FrameCount: 16
+    IsLooping: 0
+    FirstClipChannel: 11
+    ClipChannelCount: 1
+    FirstEvent: 7
+    EventCount: 1
+  - StateName: GuraSplashFX
+    StateHash: 428324766
+    FrameCount: 13
+    IsLooping: 0
+    FirstClipChannel: 12
+    ClipChannelCount: 1
+    FirstEvent: 8
+    EventCount: 1
+  ClipChannels:
+  - Channel: 2
+    FirstKey: 0
+    KeyCount: 8
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 8
+    KeyCount: 4
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 12
+    KeyCount: 8
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 20
+    KeyCount: 6
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 26
+    KeyCount: 5
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 31
+    KeyCount: 9
+    ComponentMask: 15
+  - Channel: 0
+    FirstKey: 40
+    KeyCount: 21
+    ComponentMask: 7
+  - Channel: 1
+    FirstKey: 61
+    KeyCount: 12
+    ComponentMask: 7
+  - Channel: 2
+    FirstKey: 73
+    KeyCount: 2
+    ComponentMask: 1
+  - Channel: 3
+    FirstKey: 75
+    KeyCount: 6
+    ComponentMask: 8
+  - Channel: 2
+    FirstKey: 81
+    KeyCount: 5
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 86
+    KeyCount: 4
+    ComponentMask: 1
+  - Channel: 2
+    FirstKey: 90
+    KeyCount: 4
+    ComponentMask: 1
+  Keys:
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 3, y: 0, z: 0, w: 0}
+  - Frame: 7
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 6, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 7, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 8, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 9, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 10, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 11, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 12, y: 0, z: 0, w: 0}
+  - Frame: 1
+    Value: {x: 13, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 14, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 15, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 16, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 17, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 18, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 19, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 20, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 21, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 22, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 23, y: 0, z: 0, w: 0}
+  - Frame: 16
+    Value: {x: 24, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 25, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 26, y: 0, z: 0, w: 0}
+  - Frame: 2
+    Value: {x: 27, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 28, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 29, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 30, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0.7490196, y: 0.9647059, z: 0.83455676, w: 0.78431374}
+  - Frame: 5
+    Value: {x: 0.75980395, y: 0.9662224, z: 0.8416656, w: 0.6093137}
+  - Frame: 6
+    Value: {x: 0.7882353, y: 0.97022057, z: 0.86040723, w: 0.3529412}
+  - Frame: 7
+    Value: {x: 0.82843137, y: 0.9758732, z: 0.886904, w: 0.21715689}
+  - Frame: 8
+    Value: {x: 0.8745098, y: 0.982353, z: 0.9172784, w: 0.13333334}
+  - Frame: 9
+    Value: {x: 0.92058825, y: 0.9888327, z: 0.94765276, w: 0.079411775}
+  - Frame: 10
+    Value: {x: 0.9607843, y: 0.9944853, z: 0.97414947, w: 0.0372549}
+  - Frame: 11
+    Value: {x: 0.9892157, y: 0.9984835, z: 0.9928911, w: 0.0098039135}
+  - Frame: 12
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 1, y: 1, z: 1, w: 0}
+  - Frame: 1
+    Value: {x: 0.9776, y: 0.9776, z: 1, w: 0}
+  - Frame: 2
+    Value: {x: 0.91679996, y: 0.91679996, z: 1, w: 0}
+  - Frame: 3
+    Value: {x: 0.8272, y: 0.8272, z: 1, w: 0}
+  - Frame: 4
+    Value: {x: 0.71839994, y: 0.71839994, z: 1, w: 0}
+  - Frame: 5
+    Value: {x: 0.59999996, y: 0.59999996, z: 1, w: 0}
+  - Frame: 6
+    Value: {x: 0.48159993, y: 0.48159993, z: 1, w: 0}
+  - Frame: 7
+    Value: {x: 0.3728, y: 0.3728, z: 1, w: 0}
+  - Frame: 8
+    Value: {x: 0.2831999, y: 0.2831999, z: 1, w: 0}
+  - Frame: 9
+    Value: {x: 0.22239995, y: 0.22239995, z: 1, w: 0}
+  - Frame: 10
+    Value: {x: 0.2, y: 0.2, z: 1, w: 0}
+  - Frame: 11
+    Value: {x: 0.2, y: 0.6424007, z: 1, w: 0}
+  - Frame: 12
+    Value: {x: 0.2, y: 1.8432013, z: 1, w: 0}
+  - Frame: 13
+    Value: {x: 0.2, y: 3.6128018, z: 1, w: 0}
+  - Frame: 14
+    Value: {x: 0.2, y: 5.7616014, z: 1, w: 0}
+  - Frame: 15
+    Value: {x: 0.2, y: 8.100004, z: 1, w: 0}
+  - Frame: 16
+    Value: {x: 0.2, y: 10.438402, z: 1, w: 0}
+  - Frame: 17
+    Value: {x: 0.2, y: 12.587203, z: 1, w: 0}
+  - Frame: 18
+    Value: {x: 0.2, y: 14.356802, z: 1, w: 0}
+  - Frame: 19
+    Value: {x: 0.2, y: 15.557602, z: 1, w: 0}
+  - Frame: 20
+    Value: {x: 0.2, y: 16, z: 1, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 1
+    Value: {x: 0, y: 0, z: 0.28000003, w: 0}
+  - Frame: 2
+    Value: {x: 0, y: 0, z: 1.0400001, w: 0}
+  - Frame: 3
+    Value: {x: 0, y: 0, z: 2.1600003, w: 0}
+  - Frame: 4
+    Value: {x: 0, y: 0, z: 3.5200005, w: 0}
+  - Frame: 5
+    Value: {x: 0, y: 0, z: 5, w: 0}
+  - Frame: 6
+    Value: {x: 0, y: 0, z: 6.480001, w: 0}
+  - Frame: 7
+    Value: {x: 0, y: 0, z: 7.840001, w: 0}
+  - Frame: 8
+    Value: {x: 0, y: 0, z: 8.960001, w: 0}
+  - Frame: 9
+    Value: {x: 0, y: 0, z: 9.720001, w: 0}
+  - Frame: 10
+    Value: {x: 0, y: 0, z: 10, w: 0}
+  - Frame: 21
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 31, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 32, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 1}
+  - Frame: 16
+    Value: {x: 0, y: 0, z: 0, w: 0.89599985}
+  - Frame: 17
+    Value: {x: 0, y: 0, z: 0, w: 0.6479995}
+  - Frame: 18
+    Value: {x: 0, y: 0, z: 0, w: 0.35199982}
+  - Frame: 19
+    Value: {x: 0, y: 0, z: 0, w: 0.103999734}
+  - Frame: 20
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 33, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 34, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 35, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 36, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 37, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 38, y: 0, z: 0, w: 0}
+  - Frame: 4
+    Value: {x: 39, y: 0, z: 0, w: 0}
+  - Frame: 8
+    Value: {x: 40, y: 0, z: 0, w: 0}
+  - Frame: 11
+    Value: {x: 41, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 42, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 43, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 44, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 45, y: 0, z: 0, w: 0}
+  Sprites:
+  - {fileID: -1055725931, guid: 99a370c6091b79140b96a0492b678228, type: 3}
+  - {fileID: -1014437820, guid: 99a370c6091b79140b96a0492b678228, type: 3}
+  - {fileID: 1272451280, guid: 99a370c6091b79140b96a0492b678228, type: 3}
+  - {fileID: 1945820682, guid: 99a370c6091b79140b96a0492b678228, type: 3}
+  - {fileID: 1084479376, guid: 99a370c6091b79140b96a0492b678228, type: 3}
+  - {fileID: -553737083, guid: 99a370c6091b79140b96a0492b678228, type: 3}
+  - {fileID: -327230852, guid: 99a370c6091b79140b96a0492b678228, type: 3}
+  - {fileID: 2074990493, guid: 99a370c6091b79140b96a0492b678228, type: 3}
+  - {fileID: -1219471621, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: -347001688, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: 230647771, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: -724497216, guid: b2b5298988901f044859b4fcd71fbeff, type: 3}
+  - {fileID: -1081440753, guid: 205e16c7beb20ab4496036dd7a15c32d, type: 3}
+  - {fileID: 40845183, guid: 205e16c7beb20ab4496036dd7a15c32d, type: 3}
+  - {fileID: -684265838, guid: 205e16c7beb20ab4496036dd7a15c32d, type: 3}
+  - {fileID: 307676528, guid: 205e16c7beb20ab4496036dd7a15c32d, type: 3}
+  - {fileID: 1270718064, guid: 205e16c7beb20ab4496036dd7a15c32d, type: 3}
+  - {fileID: -1951647900, guid: 205e16c7beb20ab4496036dd7a15c32d, type: 3}
+  - {fileID: -199716826, guid: 205e16c7beb20ab4496036dd7a15c32d, type: 3}
+  - {fileID: 787709165, guid: 205e16c7beb20ab4496036dd7a15c32d, type: 3}
+  - {fileID: -879365221, guid: 9a40ca6e1e5c3f441a3d4b0bae55ef4e, type: 3}
+  - {fileID: 1131311919, guid: 9a40ca6e1e5c3f441a3d4b0bae55ef4e, type: 3}
+  - {fileID: 452887473, guid: 9a40ca6e1e5c3f441a3d4b0bae55ef4e, type: 3}
+  - {fileID: 1618318229, guid: 9a40ca6e1e5c3f441a3d4b0bae55ef4e, type: 3}
+  - {fileID: 770512795, guid: 9a40ca6e1e5c3f441a3d4b0bae55ef4e, type: 3}
+  - {fileID: -1879724071, guid: 9a40ca6e1e5c3f441a3d4b0bae55ef4e, type: 3}
+  - {fileID: 1192095419, guid: a5cfe4d7012ba1946abeb364837996aa, type: 3}
+  - {fileID: -495337374, guid: a5cfe4d7012ba1946abeb364837996aa, type: 3}
+  - {fileID: -1317449196, guid: a5cfe4d7012ba1946abeb364837996aa, type: 3}
+  - {fileID: -74418803, guid: a5cfe4d7012ba1946abeb364837996aa, type: 3}
+  - {fileID: -529751628, guid: a5cfe4d7012ba1946abeb364837996aa, type: 3}
+  - {fileID: -120487772, guid: 4d86c37b9eaa6904a8888fc15b1b8491, type: 3}
+  - {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  - {fileID: -1296016342, guid: 4d5d8801fafa58744a9a2beebaa2a48a, type: 3}
+  - {fileID: -1350787692, guid: 4d5d8801fafa58744a9a2beebaa2a48a, type: 3}
+  - {fileID: -82309699, guid: 4d5d8801fafa58744a9a2beebaa2a48a, type: 3}
+  - {fileID: 832353180, guid: 4d5d8801fafa58744a9a2beebaa2a48a, type: 3}
+  - {fileID: 1988396917, guid: 4d5d8801fafa58744a9a2beebaa2a48a, type: 3}
+  - {fileID: -533793833, guid: a449c746b133e0940a1273b4748054ed, type: 3}
+  - {fileID: -987099395, guid: a449c746b133e0940a1273b4748054ed, type: 3}
+  - {fileID: -972625559, guid: a449c746b133e0940a1273b4748054ed, type: 3}
+  - {fileID: -1366522635, guid: a449c746b133e0940a1273b4748054ed, type: 3}
+  - {fileID: 1637965914, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
+  - {fileID: 1461149090, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
+  - {fileID: -1741341139, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
+  - {fileID: -437920561, guid: fd1af3b03a8aac9418c628b6fe86a58f, type: 3}
+  Events:
+  - Frame: 14
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 12
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 14
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 24
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 12
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 21
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 14
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 15
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}
+  - Frame: 12
+    RepeatOnLoop: 0
+    FunctionName: OnFXAnimationComplete
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

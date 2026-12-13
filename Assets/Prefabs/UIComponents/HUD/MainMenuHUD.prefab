@@ -274,6 +274,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9088202cdbf89a74d9fdeabf40d33159, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnShowAnimation: {fileID: 0}
   isPopupScene: 1
   shouldNotStack: 0
   SelectableUIList: []
@@ -508,6 +509,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 409110275aa1bd846a41dfbfd193f3fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnShowAnimation: {fileID: 0}
   isPopupScene: 0
   shouldNotStack: 0
   SelectableUIList: []
@@ -2029,6 +2031,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c8013ccccd02994a85f0936092931c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnShowAnimation: {fileID: 0}
   isPopupScene: 0
   shouldNotStack: 0
   SelectableUIList:
@@ -2116,6 +2119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39d7bfc11ee6e6a4e861c57a7772399b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnShowAnimation: {fileID: 0}
   isPopupScene: 0
   shouldNotStack: 0
   SelectableUIList: []
@@ -2803,6 +2807,10 @@ PrefabInstance:
     - target: {fileID: 7393609971160022994, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
       propertyPath: m_Name
       value: UIInputKey
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393609971160022994, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8031454192140550760, guid: 376c62860dcd9b041aaf0abac3685fa0, type: 3}
       propertyPath: DefaultBinding

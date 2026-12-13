@@ -1,7 +1,12 @@
-using EmptyHouseGames.ProjectHolo;
-using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Camera;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
-[CreateAssetMenu(fileName = "CameraShake", menuName = "GameplayEffects/CameraShake", order = 0)]
+using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
+
+namespace EmptyHouseGames.ProjectHolo.GameplayEffects
+{
+    [CreateAssetMenu(fileName = "CameraShake", menuName = "GameplayEffects/CameraShake", order = 0)]
 public class EHCameraShakeEffect : EHEffect
 {
     [SerializeField] private float ShakeIntensity;
@@ -58,9 +63,9 @@ public class EHCameraShakeEffect : EHEffect
     public override void TickEffect()
     {
         base.TickEffect();
-        // Not Rollback friendly... will need to make a deterministic random generator later, but this is purely visual so its k for now
-        float X = Random.Range(-1f, 1f);
-        float Y = Random.Range(-1f, 1f);
+        // Random from the effect's frame count, so a replay shakes the camera exactly the same way
+        float X = EHRandom.HashRange(r_FramesPassed * 2, -1f, 1f);
+        float Y = EHRandom.HashRange(r_FramesPassed * 2 + 1, -1f, 1f);
         FVector2 Offset = new FVector2(X, Y) * ShakeIntensity;
         r_RealShakeIntensity -= EHTime.DeltaTime * CameraShakeDecay;
         r_CameraActor.SetLocalCameraOffset(Offset);
@@ -72,11 +77,25 @@ public class EHCameraShakeEffect : EHEffect
         r_CameraActor.SetLocalCameraOffset(FVector2.Zero);
     }
 
-    public override void LoadStateHolder(EHStateHolder ReloadState)
+    #region rollback state
+    protected override System.Type SavedStateType => typeof(CameraShakeStateHolder);
+
+    protected override void WriteStateFields(EHStateWriter Writer)
     {
-        base.LoadStateHolder(ReloadState);
-        cameraShakeStateHolder = ReloadState as CameraShakeStateHolder;
+        base.WriteStateFields(Writer);
+        Writer.Write(cameraShakeStateHolder.RealShakeIntensity, "RealShakeIntensity");
+        Writer.WriteRef(cameraShakeStateHolder.CameraActor, "CameraActor");
     }
 
+    protected override void ReadStateFields(EHStateReader Reader)
+    {
+        base.ReadStateFields(Reader);
+        cameraShakeStateHolder.RealShakeIntensity = Reader.ReadFloat();
+        cameraShakeStateHolder.CameraActor = Reader.ReadRef<EHFollowCamera>();
+    }
+    #endregion rollback state
+
     #endregion override methods
+}
+
 }

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Controllers;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 
 /// <summary>
@@ -7,18 +9,26 @@ using UnityEngine.Events;
 /// </summary>
 public class EHGameState : MonoBehaviour, ISerializable
 {
+    /// <summary>
+    /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
+    /// Saved state refers to this object by this id. -1 while not registered.
+    /// </summary>
+    public int SimId { get; set; } = -1;
+
     public UnityAction<EMatchState, EMatchState> OnCurrentGameStateChanged; // always assigned at start of match. not needed for serialization
     public UnityAction OnResetRound;
     
-    private class EHGameStateStateHolder : EHStateHolder
+    private class EHGameStateStateHolder
     {
         // The current input frame for our game. This will start incrementing until the match starts
         public int CurrentFrame;
+        // Counts every call to TickGameFrame and never resets during a match (unlike CurrentFrame, which resets
+        // every round and only advances during InMatch). Used by rollback to tell which objects were created after a save.
+        public int SimulationTick;
         public int CurrentMatchRound;
         
         // The current game state
         public EMatchState MatchState;
-        public UnityAction OnResetRound;
     }
     
     public enum EMatchState 
@@ -51,6 +61,12 @@ public class EHGameState : MonoBehaviour, ISerializable
         private set => gameStateHolder.CurrentFrame = value; 
     }
     
+    public int r_SimulationTick
+    {
+        get => gameStateHolder.SimulationTick;
+        private set => gameStateHolder.SimulationTick = value;
+    }
+
     public int TotalRoundsToWin { get; private set; } = 2;
 
     public int r_CurrentMatchRound
@@ -68,6 +84,14 @@ public class EHGameState : MonoBehaviour, ISerializable
     {
     }
 
+    /// <summary>
+    /// Called once at the start of every game mode tick, in every match state.
+    /// </summary>
+    public void AdvanceSimulationTick()
+    {
+        ++r_SimulationTick;
+    }
+
     #region override methods
     public void TickGameState()
     {
@@ -77,16 +101,23 @@ public class EHGameState : MonoBehaviour, ISerializable
         }
     }
 
-    public EHStateHolder SaveStateHolder()
+    public void WriteState(EHStateWriter Writer)
     {
-        gameStateHolder.OnResetRound = OnResetRound;
-        return gameStateHolder;
+        Writer.Write(gameStateHolder.CurrentFrame, "CurrentFrame");
+        Writer.Write(gameStateHolder.SimulationTick, "SimulationTick");
+        Writer.Write(gameStateHolder.CurrentMatchRound, "CurrentMatchRound");
+        Writer.Write((int)gameStateHolder.MatchState, "MatchState");
+        // Projectiles subscribe when they are created, which can be during a match
+        Writer.WriteEvent(OnResetRound, "OnResetRound");
     }
 
-    public void LoadStateHolder(EHStateHolder ReloadedState)
+    public void ReadState(EHStateReader Reader)
     {
-        gameStateHolder = (EHGameStateStateHolder)ReloadedState;
-        OnResetRound = gameStateHolder.OnResetRound;
+        gameStateHolder.CurrentFrame = Reader.ReadInt();
+        gameStateHolder.SimulationTick = Reader.ReadInt();
+        gameStateHolder.CurrentMatchRound = Reader.ReadInt();
+        gameStateHolder.MatchState = (EMatchState)Reader.ReadInt();
+        OnResetRound = Reader.ReadEvent<UnityAction>();
     }
     #endregion override methods
 

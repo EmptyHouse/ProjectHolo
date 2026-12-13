@@ -1,34 +1,41 @@
 ﻿namespace ProjectHolo.AIBehaviour
 {
-    public enum EAIParamType
+    /// <summary>
+    /// Owns the root node and ticks it once per game frame. The root is normally a Priority node, so it re-checks its
+    /// branches every frame and lets a more important branch (blocking, punishing) interrupt a running one.
+    /// </summary>
+    public class EHAIBehaviorTree
     {
-        Bool,
-        Int,
-        Float,
-    }
-    
-    public class EHAIParams
-    {
-        public string ParaType;
-        public float Value;
-    }
-    
-    public class EHAIBehaviorTreeData
-    {
-        public string NodeId;
-        public string NodeType;
-        public string[] Children;
-        public EHAIParams[] Params;
-    }
-    
-    public class EHAIBehaviorTree : EHAINode
-    {
-        public EHAINode RootNode;
+        public readonly EHAINode RootNode;
+        // The running path from last tick, e.g. "Gura > Neutral > Rush > Dash Forward"
+        public string CurrentPath { get; private set; } = "";
 
-        public override ENodeStatus ProcessNode()
+        public EHAIBehaviorTree(EHAINode RootNode)
         {
-            ENodeStatus RootStatus = RootNode.ProcessNode();
-            return RootStatus;
+            this.RootNode = RootNode;
+        }
+
+        public ENodeStatus Tick(EHAIContext Context)
+        {
+            Context.BeginTick();
+            ENodeStatus Status = RootNode.Tick(Context);
+            // Actions report Running on their last frame and finish on the next tick, so when the root finishes it
+            // has written nothing this frame. Start the next action straight away instead of leaving a one frame gap
+            // of no input (which would drop a block or reset a charge).
+            if (Status != ENodeStatus.Running)
+            {
+                Context.BeginTick();
+                Status = RootNode.Tick(Context);
+            }
+            CurrentPath = Context.RunningPath;
+            return Status;
+        }
+
+        /// <summary>Stops everything that is running, e.g. when a new round starts.</summary>
+        public void Reset(EHAIContext Context)
+        {
+            RootNode.Abort(Context);
+            CurrentPath = "";
         }
     }
 }

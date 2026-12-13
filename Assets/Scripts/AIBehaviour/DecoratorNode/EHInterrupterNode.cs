@@ -1,40 +1,29 @@
-﻿using UnityEngine.Events;
+﻿using System;
 
 namespace ProjectHolo.AIBehaviour.DecoratorNode
 {
+    /// <summary>
+    /// Runs the child only while the condition holds. The condition is checked every tick, before the child; when it
+    /// stops holding, the child is aborted and this node fails. Use it for long actions that should stop as soon as
+    /// the situation changes, e.g. "walk forward while the opponent is far away".
+    /// </summary>
     public class EHInterrupterNode : EHDecoratorNode
     {
-        private bool IsInterrupted;
-        private ENodeStatus InterruptedStatus;
-        private UnityAction<ENodeStatus> InterrupterEvent;
+        private readonly Func<EHAIContext, bool> Condition;
 
-        public EHInterrupterNode(UnityAction<ENodeStatus> InterrupterEvent)
+        public EHInterrupterNode(string Name, Func<EHAIContext, bool> Condition, EHAINode Child) : base(Name, Child)
         {
-            this.InterrupterEvent = InterrupterEvent;
+            this.Condition = Condition;
         }
 
-        public override void OnBeginNodeProcess(EHBlackboard Context)
+        protected override ENodeStatus OnTick(EHAIContext Context)
         {
-            base.OnBeginNodeProcess(Context);
-            IsInterrupted = false;
-        }
-
-        public override ENodeStatus ProcessNode()
-        {
-            if (IsInterrupted)
+            if (!Condition(Context))
             {
-                return InterruptedStatus;
+                Child.Abort(Context);
+                return ENodeStatus.Failure;
             }
-
-            ENodeStatus ChildStatus = ActiveChild.ProcessNode();
-            return ChildStatus;
+            return Child.Tick(Context);
         }
-
-        public void OnNodeInterrupted(ENodeStatus Status)
-        {
-            IsInterrupted = true;
-            InterruptedStatus = Status;
-        }
-
     }
 }

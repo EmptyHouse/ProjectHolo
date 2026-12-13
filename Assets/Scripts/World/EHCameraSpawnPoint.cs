@@ -1,8 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Camera;
+
 using UnityEngine;
 
-public class EHCameraSpawnPoint : MonoBehaviour
+namespace EmptyHouseGames.ProjectHolo.World
 {
-    public EHFollowCamera CameraTypeToSpawn;
+    public class EHCameraSpawnPoint : MonoBehaviour
+    {
+        public EHFollowCamera CameraTypeToSpawn;
+    }
 }
+

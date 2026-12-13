@@ -1,9 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Animation;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Physics;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 
-[CreateAssetMenu(fileName = "KiaraFireUpperCut", menuName = "GameplayEffects/KiaraFireUpperCut", order = 1)]
+namespace EmptyHouseGames.ProjectHolo.GameplayEffects
+{
+    [CreateAssetMenu(fileName = "KiaraFireUpperCut", menuName = "GameplayEffects/KiaraFireUpperCut", order = 1)]
 public class EHKiaraChargeUppercut : EHEffect
 {
     [SerializeField] private FVector2 DefaultLaunchSpeed;
@@ -67,9 +70,23 @@ public class EHKiaraChargeUppercut : EHEffect
         r_ReadyToRemove = true;
     }
 
-    public override void LoadStateHolder(EHStateHolder ReloadState)
+    #region rollback state
+    protected override System.Type SavedStateType => typeof(KiaraChargeUppercutStateHolder);
+
+    protected override void WriteStateFields(EHStateWriter Writer)
     {
-        base.LoadStateHolder(ReloadState);
-        kiaraChargeUppercutStateHolder = ReloadState as KiaraChargeUppercutStateHolder;
+        base.WriteStateFields(Writer);
+        Writer.WriteRef(kiaraChargeUppercutStateHolder.CachedActorStateMachine, "CachedActorStateMachine");
+        Writer.WriteRef(kiaraChargeUppercutStateHolder.CachedActorPhysics, "CachedActorPhysics");
     }
+
+    protected override void ReadStateFields(EHStateReader Reader)
+    {
+        base.ReadStateFields(Reader);
+        kiaraChargeUppercutStateHolder.CachedActorStateMachine = Reader.ReadRef<EHStateMachine>();
+        kiaraChargeUppercutStateHolder.CachedActorPhysics = Reader.ReadRef<EHPhysics2D>();
+    }
+    #endregion rollback state
 }
+}
+

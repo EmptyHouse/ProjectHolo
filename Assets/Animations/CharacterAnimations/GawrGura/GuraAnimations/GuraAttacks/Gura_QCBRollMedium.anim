@@ -634,7 +634,7 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.21666667
+  - time: 0.21666668
     functionName: OnEndDodgeRoll
     data: 
     objectReferenceParameter: {fileID: 0}

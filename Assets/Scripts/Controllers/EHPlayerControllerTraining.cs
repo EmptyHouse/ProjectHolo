@@ -1,8 +1,10 @@
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
 
-namespace EmptyHouseGames.Training
+namespace EmptyHouseGames.ProjectHolo.Controllers
 {
     public class EHPlayerControllerTraining : EHPlayerController
     {

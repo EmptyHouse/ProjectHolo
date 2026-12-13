@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-
-public class EHBoolTransitionCondition : EHTransitionCondition
+namespace EmptyHouseGames.ProjectHolo.Animation
+{
+    public class EHBoolTransitionCondition : EHTransitionCondition
 {
     public EHBoolTransitionCondition(Condition condition) : base(condition)
     {
@@ -196,8 +197,7 @@ public class EHState : ScriptableObject
     public UnityAction OnStateExitDel;
 
     public EStateType StateType { get; protected set; } = EStateType.DefaultState;
-    [HideInInspector]
-    public int StateId;
+    [HideInInspector] public int StateId;
     protected EHStateMachine StateMachine { get; private set; }
     
 
@@ -298,6 +298,11 @@ public class EHState : ScriptableObject
         ClipDataList[CurrentIndex].GetClipData(out AnimationHash, out AnimationTime);
     }
 
+    public void GetClipFrame(out int AnimationHash, out int ClipFrame)
+    {
+        ClipDataList[CurrentIndex].GetClipFrame(out AnimationHash, out ClipFrame);
+    }
+
     private void CheckMoveToNextClip()
     {
         if (ClipDataList[CurrentIndex].IsEndOfClip())
@@ -393,3 +398,5 @@ public class EHState : ScriptableObject
     }
     #endregion
 }
+}
+

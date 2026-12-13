@@ -1,15 +1,18 @@
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
-using UnityEngine.Assertions.Must;
-using UnityEngine.Serialization;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Network;
+using EmptyHouseGames.ProjectHolo.Physics;
+using EmptyHouseGames.ProjectHolo.SpecialFX;
 
 namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
 {
     [RequireComponent(typeof(EHPlayableCharacter))]
-    public class EHMovementComponent : EHCharacterComponent, ITickable, ISerializable
+    public class EHMovementComponent : EHCharacterComponent, ITickable, ISerializable, IPostLoadSerializable, IEHAnimatedFields
     {
         #region classes
-        private class EHMovementStateHolder : EHStateHolder
+        private class EHMovementStateHolder
         {
             // Whether or not our character facing left
             public bool IsFacingLeft;
@@ -21,6 +24,12 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
             public FVector2Int RawPlayerInput;
             public bool IsInAir;
             public float MaxCustomSpeed;
+            // Written by the Unity Animator from animation curves, not by our code. Saved so a rollback restores them
+            public float AnimHorizontalSpeed;
+            public float AnimVerticalSpeed;
+            public EMovementState AnimMovementState;
+            // AnimIgnoreMovementUpdate: set by the knockback effect while it controls the character's velocity
+            public bool IgnoreMovementUpdate;
         }
         #endregion classes
 
@@ -55,6 +64,34 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         [HideInInspector] public EMovementState AnimMovementState;
         // Indicates whether we are in a state that allows us to change directions
         [HideInInspector] public bool AnimCanChangeDirections;
+
+        #region animated fields
+        private static readonly int AnimHorizontalSpeedHash = Animator.StringToHash(nameof(AnimHorizontalSpeed));
+        private static readonly int AnimMovementStateHash = Animator.StringToHash(nameof(AnimMovementState));
+        private static readonly int AnimCanChangeDirectionsHash = Animator.StringToHash(nameof(AnimCanChangeDirections));
+
+        public bool SetAnimatedField(int FieldHash, float Value)
+        {
+            if (FieldHash == AnimHorizontalSpeedHash) AnimHorizontalSpeed = Value;
+            else if (FieldHash == AnimMovementStateHash) AnimMovementState = (EMovementState)Mathf.RoundToInt(Value);
+            else if (FieldHash == AnimCanChangeDirectionsHash) AnimCanChangeDirections = Value > 0.5f;
+            else return false;
+            return true;
+        }
+
+        public bool TryGetAnimatedField(int FieldHash, out float Value)
+        {
+            if (FieldHash == AnimHorizontalSpeedHash) Value = AnimHorizontalSpeed;
+            else if (FieldHash == AnimMovementStateHash) Value = (int)AnimMovementState;
+            else if (FieldHash == AnimCanChangeDirectionsHash) Value = AnimCanChangeDirections ? 1f : 0f;
+            else
+            {
+                Value = 0f;
+                return false;
+            }
+            return true;
+        }
+        #endregion animated fields
         [HideInInspector] public bool AnimIgnoreMovementUpdate;
 
         [SerializeField]
@@ -173,14 +210,48 @@ namespace  EmptyHouseGames.ProjectHolo.CharacterComponent
         }
 
         MonoBehaviour ITickable.BaseBehaviour => this;
-        public EHStateHolder SaveStateHolder()
+        public void WriteState(EHStateWriter Writer)
         {
-            return MovementStateHolder;
+            Writer.Write(MovementStateHolder.IsFacingLeft, "IsFacingLeft");
+            Writer.Write(MovementStateHolder.CurrentDoubleJumpCount, "CurrentDoubleJumpCount");
+            Writer.Write(MovementStateHolder.AirDashCount, "AirDashCount");
+            Writer.Write(MovementStateHolder.PlayerInput, "PlayerInput");
+            Writer.Write(MovementStateHolder.RawPlayerInput, "RawPlayerInput");
+            Writer.Write(MovementStateHolder.IsInAir, "IsInAir");
+            Writer.Write(MovementStateHolder.MaxCustomSpeed, "MaxCustomSpeed");
+            // Written by the Animator from animation curves, so saved from the live fields
+            Writer.Write(AnimHorizontalSpeed, "AnimHorizontalSpeed");
+            Writer.Write(AnimVerticalSpeed, "AnimVerticalSpeed");
+            Writer.Write((int)AnimMovementState, "AnimMovementState");
+            Writer.Write(AnimIgnoreMovementUpdate, "AnimIgnoreMovementUpdate");
         }
 
-        public void LoadStateHolder(EHStateHolder ReloadedState)
+        public void ReadState(EHStateReader Reader)
         {
-            MovementStateHolder = ReloadedState as EHMovementStateHolder;
+            MovementStateHolder.IsFacingLeft = Reader.ReadBool();
+            MovementStateHolder.CurrentDoubleJumpCount = Reader.ReadByte();
+            MovementStateHolder.AirDashCount = Reader.ReadByte();
+            MovementStateHolder.PlayerInput = Reader.ReadVector2Int();
+            MovementStateHolder.RawPlayerInput = Reader.ReadVector2Int();
+            MovementStateHolder.IsInAir = Reader.ReadBool();
+            MovementStateHolder.MaxCustomSpeed = Reader.ReadFloat();
+            // The Animator-driven values are kept in the holder and applied in OnAllStatesLoaded, after the state
+            // machine has re-evaluated the Animator (which overwrites them)
+            MovementStateHolder.AnimHorizontalSpeed = Reader.ReadFloat();
+            MovementStateHolder.AnimVerticalSpeed = Reader.ReadFloat();
+            MovementStateHolder.AnimMovementState = (EMovementState)Reader.ReadInt();
+            MovementStateHolder.IgnoreMovementUpdate = Reader.ReadBool();
+            // Set by gameplay code (knockback), not by the Animator, so restore it right away
+            AnimIgnoreMovementUpdate = MovementStateHolder.IgnoreMovementUpdate;
+        }
+
+        // The state machine's ReadState re-evaluates the Animator, which writes these fields with values for the
+        // wrong moment. Put back the values we had when this state was saved once everything has loaded.
+        public void OnAllStatesLoaded()
+        {
+            AnimHorizontalSpeed = MovementStateHolder.AnimHorizontalSpeed;
+            AnimVerticalSpeed = MovementStateHolder.AnimVerticalSpeed;
+            AnimMovementState = MovementStateHolder.AnimMovementState;
         }
         #endregion override methods
 

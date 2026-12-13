@@ -1,35 +1,13 @@
-﻿using UnityEngine;
-
-namespace ProjectHolo.AIBehaviour.DecoratorNode
+﻿namespace ProjectHolo.AIBehaviour.DecoratorNode
 {
+    /// <summary>A node with exactly one child that changes how or when the child runs.</summary>
     public abstract class EHDecoratorNode : EHAINode
     {
-        public override void OnBeginNodeProcess(EHBlackboard Context)
-        {
-            base.OnBeginNodeProcess(Context);
-            if (Children.Count == 0)
-            {
-                Debug.LogError($"[AI] Decorator Node Must Have At Least One Child");
-                return;
-            }
-            SetActiveChild(0);
-        }
+        protected EHAINode Child => Children[0];
 
-        public override void OnEndNodeProcess()
+        protected EHDecoratorNode(string Name, EHAINode Child) : base(Name)
         {
-            base.OnEndNodeProcess();
-            SetActiveChild(-1);
-        }
-
-        public override void AddChild(EHAINode Node)
-        {
-            if (Children.Count >= 1)
-            {
-                Debug.LogWarning("Decorator Node Types should now include more than one Child");
-                return;
-            }
-
-            Children.Add(Node);
+            AddChild(Child);
         }
     }
 }

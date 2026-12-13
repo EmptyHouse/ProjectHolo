@@ -1,4 +1,6 @@
-using System;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
 
 namespace EmptyHouseGames.ProjectHolo.UI

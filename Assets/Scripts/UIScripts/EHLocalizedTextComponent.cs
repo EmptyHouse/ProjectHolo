@@ -1,4 +1,6 @@
 using System;
+using EmptyHouseGames.ProjectHolo.Library;
+using EmptyHouseGames.ProjectHolo.Managers;
 using TMPro;
 using UnityEngine;
 

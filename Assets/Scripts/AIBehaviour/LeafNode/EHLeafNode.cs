@@ -1,12 +1,8 @@
-﻿using UnityEngine;
-
-namespace ProjectHolo.AIBehaviour.LeafNode
+﻿namespace ProjectHolo.AIBehaviour.LeafNode
 {
+    /// <summary>A node with no children: a condition check or an action that writes inputs.</summary>
     public abstract class EHLeafNode : EHAINode
     {
-        public override void AddChild(EHAINode Node)
-        {
-            Debug.LogError("[AI] Leaf Nodes Should NOT contain any children");
-        }
+        protected EHLeafNode(string Name) : base(Name) { }
     }
 }

@@ -1,25 +1,30 @@
 ﻿namespace ProjectHolo.AIBehaviour.CompositeNode
 {
+    /// <summary>
+    /// Tries children in order until one succeeds (fallback). A running child keeps running on later ticks; earlier
+    /// children are not re-checked until the selector finishes. Use EHPriorityNode when earlier children should
+    /// interrupt.
+    /// </summary>
     public class EHSelectorNode : EHCompositeNode
     {
-        public override ENodeStatus ProcessNode()
+        private int CurrentIndex;
+
+        public EHSelectorNode(string Name, params EHAINode[] Nodes) : base(Name, Nodes) { }
+
+        protected override void OnEnter(EHAIContext Context)
         {
-            ENodeStatus ChildStatus = ActiveChild.ProcessNode();
-            if (ChildStatus == ENodeStatus.Running)
+            CurrentIndex = 0;
+        }
+
+        protected override ENodeStatus OnTick(EHAIContext Context)
+        {
+            while (CurrentIndex < Children.Count)
             {
-                return ENodeStatus.Running;
+                ENodeStatus Status = Children[CurrentIndex].Tick(Context);
+                if (Status != ENodeStatus.Failure) return Status;
+                ++CurrentIndex;
             }
-            if (ChildStatus == ENodeStatus.Success)
-            {
-                SetActiveChild(-1);
-                return ENodeStatus.Success;
-            }
-            SetActiveChild(ActiveChildIndex + 1);
-            if (ActiveChild == null)
-            {
-                return ENodeStatus.Failure;
-            }
-            return ENodeStatus.Running;
+            return ENodeStatus.Failure;
         }
     }
 }

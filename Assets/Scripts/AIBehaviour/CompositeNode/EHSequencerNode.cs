@@ -1,28 +1,29 @@
 ﻿namespace ProjectHolo.AIBehaviour.CompositeNode
 {
+    /// <summary>
+    /// Runs children in order. Fails as soon as one fails, succeeds when all have succeeded. A running child keeps
+    /// running on later ticks, so a sequence of actions plays out over several frames.
+    /// </summary>
     public class EHSequencerNode : EHCompositeNode
     {
-        public override ENodeStatus ProcessNode()
+        private int CurrentIndex;
+
+        public EHSequencerNode(string Name, params EHAINode[] Nodes) : base(Name, Nodes) { }
+
+        protected override void OnEnter(EHAIContext Context)
         {
-            ENodeStatus ChildStatus = ActiveChild.ProcessNode();
-            if (ChildStatus == ENodeStatus.Running)
-            {
-                return ENodeStatus.Running;
-            }
+            CurrentIndex = 0;
+        }
 
-            if (ChildStatus == ENodeStatus.Failure)
+        protected override ENodeStatus OnTick(EHAIContext Context)
+        {
+            while (CurrentIndex < Children.Count)
             {
-                SetActiveChild(-1);
-                return ENodeStatus.Failure;
+                ENodeStatus Status = Children[CurrentIndex].Tick(Context);
+                if (Status != ENodeStatus.Success) return Status;
+                ++CurrentIndex;
             }
-
-            SetActiveChild(ActiveChildIndex + 1);
-            if (ActiveChild == null)
-            {
-                return ENodeStatus.Success;
-            }
-
-            return ENodeStatus.Running;
+            return ENodeStatus.Success;
         }
     }
 }

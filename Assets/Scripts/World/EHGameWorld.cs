@@ -1,61 +1,65 @@
 using System;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
 
-[Serializable]
-public struct FSpawnPointData
+namespace EmptyHouseGames.ProjectHolo.World
 {
-    public EHSpawnPoint[] CharacterSpawnPoints;
-    public EHCameraSpawnPoint CameraSpawnPoint;
-}
-
-public enum ESpawnRegion
-{
-    Center,
-    Left,
-    Right,
-}
-
-public class EHGameWorld : MonoBehaviour
-{
-    public float MinBounds => -BoundsSize;
-    public float MaxBounds => BoundsSize;
-    public FSpawnPointData[] SpawnRegionData;
-    public float BoundsSize = 10;
+    [Serializable]
+    public struct FSpawnPointData
+    {
+        public EHSpawnPoint[] CharacterSpawnPoints;
+        public EHCameraSpawnPoint CameraSpawnPoint;
+    }
     
-    #region monobehaviour methods
-
-    public void Start()
+    public enum ESpawnRegion
     {
-        if (EHGameInstance.Instance.GameMode)
-        {
-            EHGameInstance.Instance.GameMode.OnBackgroundWorldReady();
-        }
+        Center,
+        Left,
+        Right,
+    }
+    
+    public class EHGameWorld : MonoBehaviour
+    {
+        public float MinBounds => -BoundsSize;
+        public float MaxBounds => BoundsSize;
+        public FSpawnPointData[] SpawnRegionData;
+        public float BoundsSize = 10;
         
-    }
-
-    public FSpawnPointData GetSpawnPointDataByRegion(ESpawnRegion SpawnRegion = ESpawnRegion.Center, bool IsFlipped = false)
-    {
-        int SpawnRegionIndex = (int) SpawnRegion;
-        FSpawnPointData SpawnData = SpawnRegionData[SpawnRegionIndex];
-        if (IsFlipped)
+        #region monobehaviour methods
+    
+        public void Start()
         {
-            SpawnData.CharacterSpawnPoints = new EHSpawnPoint[]
+            if (EHGameInstance.Instance.GameMode)
             {
-                SpawnData.CharacterSpawnPoints[1],
-                SpawnData.CharacterSpawnPoints[0]
-            };
+                EHGameInstance.Instance.GameMode.OnBackgroundWorldReady();
+            }
+            
         }
-        return SpawnData;
+    
+        public FSpawnPointData GetSpawnPointDataByRegion(ESpawnRegion SpawnRegion = ESpawnRegion.Center, bool IsFlipped = false)
+        {
+            int SpawnRegionIndex = (int) SpawnRegion;
+            FSpawnPointData SpawnData = SpawnRegionData[SpawnRegionIndex];
+            if (IsFlipped)
+            {
+                SpawnData.CharacterSpawnPoints = new EHSpawnPoint[]
+                {
+                    SpawnData.CharacterSpawnPoints[1],
+                    SpawnData.CharacterSpawnPoints[0]
+                };
+            }
+            return SpawnData;
+        }
+    
+        private void OnDrawGizmos()
+        {
+            EHDebug.DrawLine(FVector2.Left * BoundsSize, FVector2.Right * BoundsSize);
+            FVector2 OriginPoint = FVector2.Left * BoundsSize;
+            EHDebug.DrawLine(OriginPoint, OriginPoint + FVector2.Up * 5);
+            OriginPoint = FVector2.Right * BoundsSize;
+            EHDebug.DrawLine(OriginPoint, OriginPoint + FVector2.Up * 5);
+        }
+        #endregion monobehaviour methods
     }
-
-    private void OnDrawGizmos()
-    {
-        EHDebug.DrawLine(FVector2.Left * BoundsSize, FVector2.Right * BoundsSize);
-        FVector2 OriginPoint = FVector2.Left * BoundsSize;
-        EHDebug.DrawLine(OriginPoint, OriginPoint + FVector2.Up * 5);
-        OriginPoint = FVector2.Right * BoundsSize;
-        EHDebug.DrawLine(OriginPoint, OriginPoint + FVector2.Up * 5);
-    }
-    #endregion monobehaviour methods
 }
+

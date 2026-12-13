@@ -9,7 +9,7 @@ using EmptyHouseGames.ProjectHolo;
 /// Random number generator that is also able to be rolled back. By resetting the seed to a previous value, we can reset the
 /// order of randomly generated numbers
 /// </summary>
-public class EHRandom : ISerializable
+public class EHRandom
 {
     private float CurrentSeed;
     private const float ScalerMultiply = 1.57f;
@@ -26,6 +26,23 @@ public class EHRandom : ISerializable
         return CurrentSeed;
     }
 
+    /// <summary>
+    /// Rollback-safe random number in [Min, Max]: the same Seed always gives the same value, so there is no state to
+    /// save. Build the seed from simulation values (frame number, an effect's FramesPassed...) and never from time.
+    /// Use a different seed for each value you need in the same frame (e.g. Frame * 2 and Frame * 2 + 1).
+    /// </summary>
+    public static float HashRange(int Seed, float Min, float Max)
+    {
+        // lowbias32 integer hash
+        uint Hash = unchecked((uint)Seed * 0x9E3779B9u);
+        Hash ^= Hash >> 16;
+        Hash = unchecked(Hash * 0x7FEB352Du);
+        Hash ^= Hash >> 15;
+        Hash = unchecked(Hash * 0x846CA68Bu);
+        Hash ^= Hash >> 16;
+        return Min + (Hash / (float)uint.MaxValue) * (Max - Min);
+    }
+
     public static float RandomFloat()
     {
         return 0;
@@ -40,16 +57,4 @@ public class EHRandom : ISerializable
     {
         return 0;
     }
-    
-    #region override methods
-    public EHStateHolder SaveStateHolder()
-    {
-        throw new NotImplementedException();
-    }
-
-    public void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        throw new NotImplementedException();
-    }
-    #endregion override methods
 }

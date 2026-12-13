@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35a51a3d8cc248f881eb93c7a4f2911c, type: 3}
+  m_Name: KiaraFirePillarAnimationController_Baked
+  m_EditorClassIdentifier: 
+  SourceController: {fileID: 9100000, guid: 746687b25631c71478b014a15f0bf523, type: 2}
+  Channels:
+  - Path: HitboxGroup/Hitbox
+    Kind: 0
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  - Path: Sprite
+    Kind: 4
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  Clips:
+  - StateName: KiaraFirePillar_Idle
+    StateHash: -702622388
+    FrameCount: 52
+    IsLooping: 0
+    FirstClipChannel: 0
+    ClipChannelCount: 2
+    FirstEvent: 0
+    EventCount: 1
+  ClipChannels:
+  - Channel: 0
+    FirstKey: 0
+    KeyCount: 3
+    ComponentMask: 1
+  - Channel: 1
+    FirstKey: 3
+    KeyCount: 14
+    ComponentMask: 1
+  Keys:
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 3
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 6
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 9
+    Value: {x: 3, y: 0, z: 0, w: 0}
+  - Frame: 12
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 17
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 22
+    Value: {x: 6, y: 0, z: 0, w: 0}
+  - Frame: 27
+    Value: {x: 7, y: 0, z: 0, w: 0}
+  - Frame: 32
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 37
+    Value: {x: 6, y: 0, z: 0, w: 0}
+  - Frame: 42
+    Value: {x: 7, y: 0, z: 0, w: 0}
+  - Frame: 45
+    Value: {x: 8, y: 0, z: 0, w: 0}
+  - Frame: 48
+    Value: {x: 9, y: 0, z: 0, w: 0}
+  - Frame: 51
+    Value: {x: 10, y: 0, z: 0, w: 0}
+  Sprites:
+  - {fileID: -1015965184, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1236496918, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1575972793, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 243212493, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: -463727716, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: -2016264328, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 332415996, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1527264922, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1939594527, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 1028751028, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  - {fileID: 102258187, guid: e7e9b0da877bb2646afbfeb5ab4c1637, type: 3}
+  Events:
+  - Frame: 51
+    RepeatOnLoop: 0
+    FunctionName: OnBeginDespawnProjectile
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

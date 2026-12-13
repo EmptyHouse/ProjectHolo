@@ -1,8 +1,7 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+[Obsolete("Use EHMusicPlayer instead. This is no longer being used")]
 public class EHWorldMusic : MonoBehaviour
 {
     [SerializeField]
@@ -10,11 +9,6 @@ public class EHWorldMusic : MonoBehaviour
     [SerializeField]
     private bool StopOnLeaveWorld = true;
     
-    private void Start()
-    {
-        
-    }
-
     private void OnDestroy()
     {
         if (StopOnLeaveWorld)

@@ -1,8 +1,16 @@
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
 using EmptyHouseGames.ProjectHolo.Physics;
-using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.Controllers;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.Managers;
 
-public class EHTako : EHBaseProjectile, ITickable
+using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
+
+namespace EmptyHouseGames.ProjectHolo.Projectiles
+{
+    public class EHTako : EHBaseProjectile, ITickable
 {
     private class TakoStateHolder : ActorStateHolder
     {
@@ -90,7 +98,7 @@ public class EHTako : EHBaseProjectile, ITickable
 
     private void OnTakoDead(EHAttackComponent Instigator)
     {
-        BoxCollider.enabled = false;
+        BoxCollider.SetColliderActive(false);
         FVector2 AdjustedLaunchSpeed = DeadLaunchVector;
         AdjustedLaunchSpeed.X *= Mathf.Sign(r_Position.X - Instigator.GetActorPosition().X);
         ActorPhysics.r_Velocity = AdjustedLaunchSpeed;
@@ -118,7 +126,7 @@ public class EHTako : EHBaseProjectile, ITickable
         OwningIna.RemoveTako(this);
         CachedOpponent = null;
         OwningIna = null;
-        if (BoxCollider) BoxCollider.enabled = true;
+        if (BoxCollider) BoxCollider.SetColliderActive(true);
         ActorStateMachine.ResetTrigger(Anim_IsDead);
         ActorStateMachine.ResetTrigger(Anim_Attack);
     }
@@ -141,9 +149,25 @@ public class EHTako : EHBaseProjectile, ITickable
         CachedAttackComponent.SetDefaultHitData(AttackHitData);
     }
 
-    public override void LoadStateHolder(EHStateHolder ReloadedState)
+    #region rollback state
+    protected override System.Type SavedStateType => typeof(TakoStateHolder);
+
+    protected override void WriteStateFields(EHStateWriter Writer)
     {
-        base.LoadStateHolder(ReloadedState);
-        takoStateHolder = ReloadedState as TakoStateHolder;
+        base.WriteStateFields(Writer);
+        Writer.Write(takoStateHolder.ReadyToAttack, "ReadyToAttack");
+        Writer.WriteRef(takoStateHolder.OwningIna, "OwningIna");
+        Writer.WriteRef(takoStateHolder.CachedOpponent, "CachedOpponent");
     }
+
+    protected override void ReadStateFields(EHStateReader Reader)
+    {
+        base.ReadStateFields(Reader);
+        takoStateHolder.ReadyToAttack = Reader.ReadBool();
+        takoStateHolder.OwningIna = Reader.ReadRef<EHNinomaeIna>();
+        takoStateHolder.CachedOpponent = Reader.ReadRef<EHPlayableCharacter>();
+    }
+    #endregion rollback state
 }
+}
+

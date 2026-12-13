@@ -1,71 +1,57 @@
-using System;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.PlayerState;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EHPlayerMeter : MonoBehaviour, ISerializable
+namespace EmptyHouseGames.ProjectHolo.UI.Game
 {
-    private class PlayerMeterStateHolder : EHStateHolder
+    /// <summary>
+    /// Super meter display. A view of EHPlayerState.r_TotalMeter, refreshed by the HUD, so it has no saved state.
+    /// </summary>
+    public class EHPlayerMeter : MonoBehaviour
     {
-        public float TotalMeter;
-    }
-    [SerializeField]
-    private Color[] MeterColors;
-    [SerializeField] 
-    private Image MeterFrontImage;
-    [SerializeField] 
-    private Image MeterBackImage;
-    [SerializeField]
-    private TMP_Text MeterText;
-    [SerializeField]
-    private int TestMeterProgress;
+        [SerializeField]
+        private Color[] MeterColors;
+        [SerializeField] 
+        private Image MeterFrontImage;
+        [SerializeField] 
+        private Image MeterBackImage;
+        [SerializeField]
+        private TMP_Text MeterText;
+        [SerializeField]
+        private int TestMeterProgress;
 
-    #region replicated values
-    private PlayerMeterStateHolder playerMeterStateHolder;
+        private EHPlayerState PlayerState;
+        private float ShownMeter = float.NaN;
 
-    private float r_TotalMeter
-    {
-        get => playerMeterStateHolder.TotalMeter;
-        set => playerMeterStateHolder.TotalMeter = value;
-    }
-    #endregion
-    #region monobehaviour methods
+        public void InitializeBindCharacter(EHPlayableCharacter PlayableCharacter)
+        {
+            PlayerState = PlayableCharacter.CharacterController.PlayerState;
+            RefreshFromGameState();
+        }
 
-    private void Awake()
-    {
-        playerMeterStateHolder = new PlayerMeterStateHolder();
-    }
-    #endregion monobehaviour methods
+        public void RefreshFromGameState()
+        {
+            if (!PlayerState) return;
+            float TotalMeter = PlayerState.r_TotalMeter;
+            if (TotalMeter == ShownMeter) return;
+            ShownMeter = TotalMeter;
+            SetMeterProgress(TotalMeter);
+        }
 
-    public void InitializeBindCharacter(EHPlayableCharacter PlayableCharacter)
-    {
-        PlayableCharacter.CharacterController.PlayerState.OnMeterUpdated += SetMeterProgress;
-        SetMeterProgress(PlayableCharacter.CharacterController.PlayerState.r_TotalMeter);
-    }
+        private void SetMeterLevel(int MeterLevel)
+        {
+            int AdjustedMeterLevel = Mathf.Clamp(MeterLevel, 0, MeterColors.Length - 1);
+            MeterText.text = MeterLevel.ToString();
+            MeterFrontImage.color = MeterColors[AdjustedMeterLevel];
+        }
 
-    private void SetMeterLevel(int MeterLevel)
-    {
-        int AdjustedMeterLevel = Mathf.Clamp(MeterLevel, 0, MeterColors.Length - 1);
-        MeterText.text = MeterLevel.ToString();
-        MeterFrontImage.color = MeterColors[AdjustedMeterLevel];
-    }
-
-    private void SetMeterProgress(float TotalMeter)
-    {
-        r_TotalMeter = TotalMeter;
-        SetMeterLevel(EHPlayerState.MeterToBars(TotalMeter));
-        float RemainingMeter = TotalMeter;
-        MeterFrontImage.fillAmount = RemainingMeter / (EHPlayerState.MaxMeterBars * EHPlayerState.MeterIncrements);
-    }
-
-    public EHStateHolder SaveStateHolder()
-    {
-        return playerMeterStateHolder;
-    }
-
-    public void LoadStateHolder(EHStateHolder ReloadState)
-    {
-        playerMeterStateHolder = ReloadState as PlayerMeterStateHolder;
-        SetMeterProgress(playerMeterStateHolder.TotalMeter);
+        private void SetMeterProgress(float TotalMeter)
+        {
+            SetMeterLevel(EHPlayerState.MeterToBars(TotalMeter));
+            float RemainingMeter = TotalMeter;
+            MeterFrontImage.fillAmount = RemainingMeter / (EHPlayerState.MaxMeterBars * EHPlayerState.MeterIncrements);
+        }
     }
 }

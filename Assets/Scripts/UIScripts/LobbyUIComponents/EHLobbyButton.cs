@@ -1,31 +1,32 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.UI.Shared;
 using UnityEngine;
 
-public class EHLobbyButton : MonoBehaviour
+namespace EmptyHouseGames.ProjectHolo.UI.Lobby
 {
-    private readonly int Anim_Selected = Animator.StringToHash("Selected");
+    public class EHLobbyButton : MonoBehaviour
+    {
+        private readonly int Anim_Selected = Animator.StringToHash("Selected");
     
-    private Animator AssociatedAnimator;
-    private EHButton AssociatedButton;
+        private Animator AssociatedAnimator;
+        private EHButton AssociatedButton;
     
-    private void Awake()
-    {
-        AssociatedAnimator = GetComponent<Animator>();
-        AssociatedButton = GetComponent<EHButton>();
-        AssociatedAnimator.SetBool(Anim_Selected, AssociatedButton.IsSelected);
-        AssociatedButton.OnButtonSelected.AddListener(OnButtonSelected);
-        AssociatedButton.OnButtonDeselected.AddListener(OnButtonDeselected);
-    }
+        private void Awake()
+        {
+            AssociatedAnimator = GetComponent<Animator>();
+            AssociatedButton = GetComponent<EHButton>();
+            AssociatedAnimator.SetBool(Anim_Selected, AssociatedButton.IsSelected);
+            AssociatedButton.OnButtonSelected.AddListener(OnButtonSelected);
+            AssociatedButton.OnButtonDeselected.AddListener(OnButtonDeselected);
+        }
 
-    private void OnButtonSelected()
-    {
-        AssociatedAnimator.SetBool(Anim_Selected, true);
-    }
+        private void OnButtonSelected()
+        {
+            AssociatedAnimator.SetBool(Anim_Selected, true);
+        }
 
-    private void OnButtonDeselected()
-    {
-        AssociatedAnimator.SetBool(Anim_Selected, false);
+        private void OnButtonDeselected()
+        {
+            AssociatedAnimator.SetBool(Anim_Selected, false);
+        }
     }
 }

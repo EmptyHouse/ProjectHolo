@@ -1,10 +1,9 @@
 using System;
-using System.Linq;
-using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.InputSystem;
 
-namespace EmptyHouseGames.Training
+using EmptyHouseGames.ProjectHolo.Controllers;
+
+namespace EmptyHouseGames.ProjectHolo.Managers
 {
     public enum EOpponentBlock
     {
@@ -53,7 +52,7 @@ namespace EmptyHouseGames.Training
             SetMatchState(EMatchState.InMatch);
             foreach (EHBaseController Controller in PlayerControllers)
             {
-                Controller.PlayerState.OnComboCountUpdated += OnComboCountUpdated;
+                Controller.PlayerState.OnComboCountReset += OnComboCountReset;
                 Controller.PlayerState.SetMeterToMax();
             }
 
@@ -72,16 +71,13 @@ namespace EmptyHouseGames.Training
             }
         }
 
-        private void OnComboCountUpdated(FComboData comboData)
+        private void OnComboCountReset()
         {
-            if (comboData.ComboCount == 0)
+            foreach (EHBaseController Controller in PlayerControllers)
             {
-                foreach (EHBaseController Controller in PlayerControllers)
-                {
-                    Controller.PossessedCharacter.CharacterDamageComponent.ResetHealth();
-                    Controller.PlayerState.SetBurstToMax();
-                    Controller.PlayerState.SetMeterToMax();
-                }
+                Controller.PossessedCharacter.CharacterDamageComponent.ResetHealthTraining();
+                Controller.PlayerState.SetBurstToMax();
+                Controller.PlayerState.SetMeterToMax();
             }
         }
 

@@ -1,21 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
+using EmptyHouseGames.ProjectHolo.Network;
+using EmptyHouseGames.ProjectHolo.World;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
 {
     public class EHPhysicsManager : EHBaseGameManager, ISerializable
     {
-        private class PhysicsManagerStateHolder : EHStateHolder
-        {
-            public HashSet<EHPhysics2D> PhysicsList;
-            public List<EHBoxCollider2D> BoxColliderList;
-        }
-
-        private PhysicsManagerStateHolder physicsManagerStateHolder;
-        // List of all physics components in our scene. 
-        private HashSet<EHPhysics2D> PhysicsList = new HashSet<EHPhysics2D>();
+        // List of all physics components in our scene. A List, not a HashSet: a HashSet's order depends on everything that
+        // was ever added and removed, so it can come back in a different order after a rollback
+        private List<EHPhysics2D> PhysicsList = new List<EHPhysics2D>();
         
         // NOTE: Make this a specific Physics collider list instead of just every type of collider. Static colliders do not need to updated every frame like physics colilders
         private List<EHBoxCollider2D> BoxColliderList = new List<EHBoxCollider2D>();
@@ -28,7 +24,6 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             if (EHGameInstance.Instance.GameMode == null || !(EHGameInstance.Instance.GameMode is EHLocalGameMode))
                 return;
             CachedGameWorld = ((EHLocalGameMode) EHGameInstance.Instance.GameMode).GameWorldSettings;
-            physicsManagerStateHolder = new PhysicsManagerStateHolder();
         }
 
         // 
@@ -207,9 +202,12 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                 return;
             }
 
-            if (PhysicsList.Add(PhysicsComponent)) return;
-            Debug.LogWarning("PhysicsComponent was already added to our list: " + PhysicsComponent.name);
-            return;
+            if (PhysicsList.Contains(PhysicsComponent))
+            {
+                Debug.LogWarning("PhysicsComponent was already added to our list: " + PhysicsComponent.name);
+                return;
+            }
+            PhysicsList.Add(PhysicsComponent);
         }
 
         public void RemovePhysicsComponent(EHPhysics2D PhysicsComponent)
@@ -272,18 +270,16 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             MinX = Mathf.Max(Mid - HalfMaxDistance, MinX);
         }
 
-        public EHStateHolder SaveStateHolder()
+        public void WriteState(EHStateWriter Writer)
         {
-            physicsManagerStateHolder.PhysicsList = new HashSet<EHPhysics2D>(PhysicsList);
-            physicsManagerStateHolder.BoxColliderList = new List<EHBoxCollider2D>(BoxColliderList);
-            return physicsManagerStateHolder;
+            Writer.WriteRefList(PhysicsList, "PhysicsList");
+            Writer.WriteRefList(BoxColliderList, "BoxColliderList");
         }
 
-        public void LoadStateHolder(EHStateHolder ReloadState)
+        public void ReadState(EHStateReader Reader)
         {
-            physicsManagerStateHolder = ReloadState as PhysicsManagerStateHolder;
-            PhysicsList = physicsManagerStateHolder.PhysicsList;
-            BoxColliderList = physicsManagerStateHolder.BoxColliderList;
+            Reader.ReadRefListInto(PhysicsList);
+            Reader.ReadRefListInto(BoxColliderList);
         }
     }
 }

@@ -44,13 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &3005142744465655720
 GameObject:
@@ -96,13 +89,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &4043429265356582627
 GameObject:
@@ -235,7 +221,6 @@ GameObject:
   - component: {fileID: 7143587904822313400}
   - component: {fileID: -6311280126386481033}
   - component: {fileID: 5350082485637717085}
-  - component: {fileID: 6826148640485141912}
   m_Layer: 0
   m_Name: InaTentacle
   m_TagString: Untagged
@@ -325,10 +310,13 @@ MonoBehaviour:
     BlockedKnockback: {x: -9, y: 0}
     InAirKnockback: {x: -9, y: 25}
     HitStunFrames: 15
+    TechStunFrames: 0
     ShieldStunFrames: 15
     HitFreezeFrames: 0
     AttackType: 0
     AttackHeight: 0
+    HitAudioOverride: {fileID: 0}
+    CameraShakeOverride: {fileID: 0}
 --- !u!114 &5350082485637717085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,28 +332,11 @@ MonoBehaviour:
   StateMachineJson: {fileID: 4900000, guid: 286223c613230274ead97552ced7b1b4, type: 3}
   AllValidStates:
   - {fileID: 11400000, guid: 2645e7b8fe4003a4bbd3383522d1a330, type: 2}
+  ClipEvents: []
+  BakedAnimations: {fileID: 11400000, guid: 14c6710910b093f4ca357292cf1c8966, type: 2}
+  AnimationController: {fileID: 9100000, guid: 69122f0965694064195296567dcf318f, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
---- !u!95 &6826148640485141912
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7484113977123830790}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 69122f0965694064195296567dcf318f, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  DebugValidateBakedAnimations: 0

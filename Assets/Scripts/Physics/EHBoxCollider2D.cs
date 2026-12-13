@@ -1,7 +1,9 @@
 using System;
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
-using EmptyHouseGames.Training;
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Network;
+using EmptyHouseGames.ProjectHolo.Training;
 using UnityEngine.Serialization;
 
 namespace EmptyHouseGames.ProjectHolo.Physics
@@ -17,7 +19,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
     /// Box collider object that is specifically to be used for our Character in game. If we want a more generic collider we will
     /// have to create a parent object and move base logic there in the future
     /// </summary>
-    public class EHBoxCollider2D : EHActorComponent, ISerializable
+    public class EHBoxCollider2D : EHActorComponent, ISerializable, IEHAnimatedFields
     {
         public enum EColliderType
         {
@@ -26,7 +28,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         }
 
         [System.Serializable]
-        protected class EHBoxColliderState : EHStateHolder
+        protected class EHBoxColliderState
         {
             [HideInInspector]
             public FRect2D BoxRect;
@@ -35,6 +37,10 @@ namespace EmptyHouseGames.ProjectHolo.Physics
 
             public EWallCollision WallCollisionState;
             [FormerlySerializedAs("r_WallCollisionFrame")] public int WallCollisionFrame;
+            public bool IsColliderEnabled;
+            // AnimLayer at the end of the previous physics tick. The physics manager compares it with AnimLayer to
+            // detect layer changes
+            public int PreviousAnimLayer;
         }
 
         private EHBoxColliderState BoxColliderStateHolder = new EHBoxColliderState();
@@ -50,7 +56,11 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             get => BoxColliderStateHolder.PreviousRect;
             set => BoxColliderStateHolder.PreviousRect = value;
         }
-        public int PreviousAnimLayer { get; set; }
+        public int PreviousAnimLayer
+        {
+            get => BoxColliderStateHolder.PreviousAnimLayer;
+            set => BoxColliderStateHolder.PreviousAnimLayer = value;
+        }
         
         [Tooltip("Defines the layer of our collider. Can be controlled by our animator")]
         public int AnimLayer;
@@ -66,15 +76,51 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             get => BoxColliderStateHolder.WallCollisionFrame;
             set => BoxColliderStateHolder.WallCollisionFrame = value;
         }
+        
+        private bool r_IsColliderEnabled
+        {
+            get => BoxColliderStateHolder.IsColliderEnabled;
+            set => BoxColliderStateHolder.IsColliderEnabled = value;
+        }
         // NOTE: This needs to be saved and loaded to our StateHolder
         public FVector2 ColliderSize = FVector2.One;
         public FVector2 ColliderPosition = FVector2.Zero;
+
+        #region animated fields
+        private static readonly int ColliderSizeXHash = Animator.StringToHash("ColliderSize.X");
+        private static readonly int ColliderSizeYHash = Animator.StringToHash("ColliderSize.Y");
+        private static readonly int AnimLayerHash = Animator.StringToHash(nameof(AnimLayer));
+
+        public bool SetAnimatedField(int FieldHash, float Value)
+        {
+            if (FieldHash == ColliderSizeXHash) ColliderSize.X = Value;
+            else if (FieldHash == ColliderSizeYHash) ColliderSize.Y = Value;
+            else if (FieldHash == AnimLayerHash) AnimLayer = Mathf.RoundToInt(Value);
+            else return false;
+            return true;
+        }
+
+        public bool TryGetAnimatedField(int FieldHash, out float Value)
+        {
+            if (FieldHash == ColliderSizeXHash) Value = ColliderSize.X;
+            else if (FieldHash == ColliderSizeYHash) Value = ColliderSize.Y;
+            else if (FieldHash == AnimLayerHash) Value = AnimLayer;
+            else
+            {
+                Value = 0f;
+                return false;
+            }
+            return true;
+        }
+        #endregion animated fields
         [Tooltip("If this is marked as a character collider, the origin will be found at the base of the collider")]
         public bool IsCharacterCollider;
         public EColliderType ColliderType;
         private FRect2D PhysicsSweepRect;
         public EHPhysics2D CachedPhysics { get; private set; }
         public bool IgnoreWallCollision;
+
+        
 
         #region monobehaviour methods
         protected override void Awake()
@@ -84,12 +130,16 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             r_PreviousRect = r_BoxRect;
             CachedPhysics = GetComponent<EHPhysics2D>();
             InitializeColliderForTrainingMode();
-            EHGameInstance.Instance.PhysicsManager.AddColliderComponent(this);
+            SetColliderActive(true);
         }
 
-        private void OnActorEnabled()
+        public void SetColliderActive(bool IsEnabled)
         {
-            
+            if (IsEnabled == r_IsColliderEnabled) return;
+            r_IsColliderEnabled = IsEnabled;
+            if (IsEnabled) EHGameInstance.Instance.PhysicsManager.AddColliderComponent(this);
+            else EHGameInstance.Instance.PhysicsManager.RemoveColliderComponent(this);
+
         }
 
         private void OnDrawGizmos()
@@ -192,14 +242,24 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             }
         }
         
-        public EHStateHolder SaveStateHolder()
+        public void WriteState(EHStateWriter Writer)
         {
-            return BoxColliderStateHolder;
+            Writer.Write(BoxColliderStateHolder.BoxRect, "BoxRect");
+            Writer.Write(BoxColliderStateHolder.PreviousRect, "PreviousRect");
+            Writer.Write((int)BoxColliderStateHolder.WallCollisionState, "WallCollisionState");
+            Writer.Write(BoxColliderStateHolder.WallCollisionFrame, "WallCollisionFrame");
+            Writer.Write(BoxColliderStateHolder.IsColliderEnabled, "IsColliderEnabled");
+            Writer.Write(BoxColliderStateHolder.PreviousAnimLayer, "PreviousAnimLayer");
         }
 
-        public void LoadStateHolder(EHStateHolder ReloadState)
+        public void ReadState(EHStateReader Reader)
         {
-            BoxColliderStateHolder = (EHBoxColliderState)ReloadState;
+            BoxColliderStateHolder.BoxRect = Reader.ReadRect();
+            BoxColliderStateHolder.PreviousRect = Reader.ReadRect();
+            BoxColliderStateHolder.WallCollisionState = (EWallCollision)Reader.ReadInt();
+            BoxColliderStateHolder.WallCollisionFrame = Reader.ReadInt();
+            BoxColliderStateHolder.IsColliderEnabled = Reader.ReadBool();
+            BoxColliderStateHolder.PreviousAnimLayer = Reader.ReadInt();
         }
         #endregion override methods
 

@@ -1,10 +1,13 @@
-using System;
-using EmptyHouseGames.ProjectHolo;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.InputSystem;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.GameplayEffects;
+using EmptyHouseGames.ProjectHolo.Managers;
 
-namespace EmptyHouseGames.Training
+using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
+using UnityEngine.Events;
+
+namespace EmptyHouseGames.ProjectHolo.Controllers
 {
     public enum ERecordingState
     {
@@ -14,9 +17,63 @@ namespace EmptyHouseGames.Training
     }
     
     // We may have to include something to swap between different types of controllers for our training mode in the future...
-    public class EHTrainingController : EHBaseController
+    public class EHTrainingController : EHBaseController, ISerializable
     {
-        
+        /// <summary>
+        /// Rollback id, set by EHGameSerializationManager when this is registered (its index in the registration list).
+        /// Saved state refers to this object by this id. -1 while not registered.
+        /// </summary>
+        public int SimId { get; set; } = -1;
+
+        #region rollback
+        // The dummy's inputs are produced by the simulation (TickInput, reactions to being hit, scripted supers), so
+        // its timers and the inputs it has written around the current frame are game state.
+        // Recording state is NOT saved: recording/playback is started by the player's button presses, which happen
+        // outside the game tick, and a rollback must not undo them.
+        // Inputs the dummy writes go at most this far from the current frame (scripted supers write ~11 frames ahead,
+        // wake-up reactions write a few frames back)
+        private const int InputWindowFramesBefore = 8;
+        private const int InputWindowFramesAfter = 40;
+
+        public override bool IsSimulationDriven => true;
+
+        public void WriteState(EHStateWriter Writer)
+        {
+            Writer.Write(BlockFirstTimer, "BlockFirstTimer");
+            Writer.Write((byte)ButtonInput, "ButtonInput");
+            Writer.Write(BurstFrame, "BurstFrame");
+            Writer.Write(LastHitFrame, "LastHitFrame");
+            Writer.Write(BlockAfterHitTimer, "BlockAfterHitTimer");
+            Writer.Write(SuperTimer, "SuperTimer");
+            // The dummy's inputs around the current frame: the AI writes inputs ahead of the current frame
+            int WindowStartFrame = CurrentFrame - InputWindowFramesBefore;
+            Writer.Write(WindowStartFrame, "InputWindowStartFrame");
+            for (int i = 0; i < InputWindowFramesBefore + InputWindowFramesAfter; ++i)
+            {
+                Writer.Write((byte)GetButtonInputAtFrame(WindowStartFrame + i), "InputWindow");
+            }
+        }
+
+        public void ReadState(EHStateReader Reader)
+        {
+            BlockFirstTimer = Reader.ReadInt();
+            ButtonInput = (EButtonInput)Reader.ReadByte();
+            BurstFrame = Reader.ReadInt();
+            LastHitFrame = Reader.ReadUShort();
+            BlockAfterHitTimer = Reader.ReadInt();
+            SuperTimer = Reader.ReadInt();
+            int WindowStartFrame = Reader.ReadInt();
+            // While recording, the player's device writes this dummy's inputs (outside the game tick), so they are
+            // device inputs and must not be undone. The bytes are still read so the reader stays in step
+            bool RestoreInputs = RecordingState != ERecordingState.Recording;
+            for (int i = 0; i < InputWindowFramesBefore + InputWindowFramesAfter; ++i)
+            {
+                EButtonInput Input = (EButtonInput)Reader.ReadByte();
+                if (RestoreInputs) AssignButtonInputAtFrame(WindowStartFrame + i, Input);
+            }
+        }
+        #endregion rollback
+
         private const int BlockFirstTimeToWait = 20;
         private int BlockFirstTimer = 0;
         private EButtonInput ButtonInput;
@@ -85,6 +142,7 @@ namespace EmptyHouseGames.Training
                 if (FrameIndex >= RecordingData.RecordingLength)
                 {
                     EndPlayback();
+                    return;
                 }
                 AssignTrueButtonInputAtFrame(CurrentFrame, RecordingData.ControllerInputs[FrameIndex]);
                 return;
@@ -309,6 +367,7 @@ namespace EmptyHouseGames.Training
 
         public void BeginPlayback()
         {
+            if (RecordingData.RecordingLength == 0) return;
             if (RecordingState != ERecordingState.None) return;
             SetRecordingState(ERecordingState.Playback);
             RecordingStartFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;

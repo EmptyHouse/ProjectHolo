@@ -833,7 +833,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.75
+  - time: 0.75000006
     functionName: OnBeginDespawnProjectile
     data: 
     objectReferenceParameter: {fileID: 0}

@@ -1,116 +1,120 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Library;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.UI.HUD;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
-using TMPro;
 
-public class EHButton : EHSelectableUI
+namespace EmptyHouseGames.ProjectHolo.UI.Shared
 {
-    [Tooltip("Events that will be invoked after clicking the button")]
-    public UnityEvent OnButtonPressedEvent;
+    public class EHButton : EHSelectableUI
+    {
+        [Tooltip("Events that will be invoked after clicking the button")]
+        public UnityEvent OnButtonPressedEvent;
 
-    public UnityEvent OnButtonSelected;
-    public UnityEvent OnButtonDeselected;
+        public UnityEvent OnButtonSelected;
+        public UnityEvent OnButtonDeselected;
     
-    [SerializeField]
-    protected Image UI_ButtonImage;
-    [SerializeField] 
-    protected Image UI_ButtonFrame;
-    [SerializeField]
-    protected EHLocalizedTextComponent UI_ButtonText;
+        [SerializeField]
+        protected Image UI_ButtonImage;
+        [SerializeField] 
+        protected Image UI_ButtonFrame;
+        [SerializeField]
+        protected EHLocalizedTextComponent UI_ButtonText;
     
-    [Header("Button Visuals")]
-    public Color DefaultColor = Color.white;
-    public Color SelectedColor = Color.white;
-    public Color PressedColor = Color.gray;
-    [SerializeField] 
-    private Sprite SelectedFrame;
-    [SerializeField] 
-    private Sprite DeselectedFrame;
+        [Header("Button Visuals")]
+        public Color DefaultColor = Color.white;
+        public Color SelectedColor = Color.white;
+        public Color PressedColor = Color.gray;
+        [SerializeField] 
+        private Sprite SelectedFrame;
+        [SerializeField] 
+        private Sprite DeselectedFrame;
     
-    public bool IsSelected { get; private set; }
+        public bool IsSelected { get; private set; }
     
 
-    #region monobehaviour methods
+        #region monobehaviour methods
 
-    protected override void OnValidate()
-    {
-        if (UI_ButtonImage)
+        protected override void OnValidate()
         {
-            UI_ButtonImage.color = DefaultColor;
+            if (UI_ButtonImage)
+            {
+                UI_ButtonImage.color = DefaultColor;
+            }
+            base.OnValidate();
         }
-        base.OnValidate();
-    }
-    #endregion monobehaviour methods
-    public void SetButtonText(FText ButtonText)
-    {
-        if (UI_ButtonText)
+        #endregion monobehaviour methods
+    
+        public void SetButtonText(FText ButtonText)
         {
-            UI_ButtonText.SetText(ButtonText);
-        }
-    }
-
-    public FText GetButtonText() => UI_ButtonText.GetText();
-
-    public override void OnSelected()
-    {
-        if (UI_ButtonImage)
-        {
-            StartCoroutine(EnableHighLightAfterOneFrame());
+            if (UI_ButtonText)
+            {
+                UI_ButtonText.SetText(ButtonText);
+            }
         }
 
-        if (UI_ButtonFrame && SelectedFrame)
+        public FText GetButtonText() => UI_ButtonText.GetText();
+
+        public override void OnSelected()
         {
-            UI_ButtonFrame.sprite = SelectedFrame;
+            if (UI_ButtonImage)
+            {
+                StartCoroutine(EnableHighLightAfterOneFrame());
+            }
+
+            if (UI_ButtonFrame && SelectedFrame)
+            {
+                UI_ButtonFrame.sprite = SelectedFrame;
+            }
+
+            if (!IsSelected)
+            {
+                IsSelected = true;
+                OnButtonSelected?.Invoke();;
+            }
         }
 
-        if (!IsSelected)
+        public override void OnDeselected()
         {
-            IsSelected = true;
-            OnButtonSelected?.Invoke();;
-        }
-    }
+            if (UI_ButtonImage)
+            {
+                UI_ButtonImage.color = DefaultColor;
+            }
 
-    public override void OnDeselected()
-    {
-        if (UI_ButtonImage)
+            if (UI_ButtonFrame && DeselectedFrame)
+            {
+                UI_ButtonFrame.sprite = DeselectedFrame;
+            }
+
+            if (IsSelected)
+            {
+                IsSelected = false;
+                OnButtonDeselected?.Invoke();
+            }
+        }
+
+        public override void OnPressed()
         {
-            UI_ButtonImage.color = DefaultColor;
+            OnButtonPressedEvent?.Invoke();
+            EHGameInstance.Instance.GameHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
+            // Debug.Log("Button: " + name + " was pressed");
         }
 
-        if (UI_ButtonFrame && DeselectedFrame)
+        public override void SetDisabled(bool IsDisabled)
         {
-            UI_ButtonFrame.sprite = DeselectedFrame;
+            base.SetDisabled(IsDisabled);
+            if (UI_ButtonImage)
+            {
+                UI_ButtonImage.color = IsDisabled ? DisabledColor : DefaultColor;
+            }
         }
 
-        if (IsSelected)
+        private IEnumerator EnableHighLightAfterOneFrame()
         {
-            IsSelected = false;
-            OnButtonDeselected?.Invoke();
+            yield return null;
+            UI_ButtonImage.color = SelectedColor;
         }
-    }
-
-    public override void OnPressed()
-    {
-        OnButtonPressedEvent?.Invoke();
-        EHGameInstance.Instance.GameHUD.PlayAudio(EHBaseHUD.EAudioType.Submit);
-        // Debug.Log("Button: " + name + " was pressed");
-    }
-
-    public override void SetDisabled(bool IsDisabled)
-    {
-        base.SetDisabled(IsDisabled);
-        if (UI_ButtonImage)
-        {
-            UI_ButtonImage.color = IsDisabled ? DisabledColor : DefaultColor;
-        }
-    }
-
-    private IEnumerator EnableHighLightAfterOneFrame()
-    {
-        yield return null;
-        UI_ButtonImage.color = SelectedColor;
     }
 }

@@ -175,7 +175,6 @@ GameObject:
   - component: {fileID: 143475573526798232}
   - component: {fileID: 7127674074599770962}
   - component: {fileID: 7459227578735055553}
-  - component: {fileID: 7380473368068506856}
   - component: {fileID: 5297465683457653526}
   - component: {fileID: 8269528263585948810}
   m_Layer: 0
@@ -289,51 +288,14 @@ MonoBehaviour:
   StateMachineJson: {fileID: 4900000, guid: cb97d48f396bbf14ab62fac4719c65ad, type: 3}
   AllValidStates:
   - {fileID: 11400000, guid: 333f3dd0387957c4d925ccd72e0e21e6, type: 2}
-  ClipEvents:
-  - Name: KiaraFirePillar_Idle
-    Clip: {fileID: 7400000, guid: 40c87e1fc18fdb64898a0e50a7f7d2da, type: 2}
-    AnimationEvents:
-    - EventFrame: 51
-      AnimationEvent:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 540249155068770584}
-            m_TargetAssemblyTypeName: EHBaseProjectile, Assembly-CSharp
-            m_MethodName: OnBeginDespawnProjectile
-            m_Mode: 1
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
+  ClipEvents: []
+  BakedAnimations: {fileID: 11400000, guid: 60aac14f7e1965f4c952cef8927194de, type: 2}
+  AnimationController: {fileID: 9100000, guid: 746687b25631c71478b014a15f0bf523, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
---- !u!95 &7380473368068506856
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8719552134617278039}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 746687b25631c71478b014a15f0bf523, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  DebugValidateBakedAnimations: 0
 --- !u!82 &5297465683457653526
 AudioSource:
   m_ObjectHideFlags: 0

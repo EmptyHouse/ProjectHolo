@@ -1,17 +1,22 @@
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Characters;
 
-/// <summary>
-/// BaseCharacterComponent is a component behaviour that requires a PlayableCharacter class to be attached to the gameObject
-/// </summary>
-[RequireComponent(typeof(EHPlayableCharacter))]
-public class EHCharacterComponent : EHActorComponent
+namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 {
-    public EHPlayableCharacter AssociatedCharacter { get; private set; }
-    
-    protected override void Awake()
+    /// <summary>
+    /// BaseCharacterComponent is a component behaviour that requires a PlayableCharacter class to be attached to the gameObject
+    /// </summary>
+    [RequireComponent(typeof(EHPlayableCharacter))]
+    public class EHCharacterComponent : EHActorComponent
     {
-        base.Awake();
-        AssociatedCharacter = (EHPlayableCharacter)AssociatedActor;
+        public EHPlayableCharacter AssociatedCharacter { get; private set; }
+    
+        protected override void Awake()
+        {
+            base.Awake();
+            AssociatedCharacter = (EHPlayableCharacter)AssociatedActor;
         
+        }
     }
 }
+

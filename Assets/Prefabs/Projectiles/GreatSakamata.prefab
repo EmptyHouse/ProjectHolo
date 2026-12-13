@@ -168,7 +168,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4262809443593435771}
@@ -185,13 +185,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 7
-      Y: 5
   hitboxType: 0
 --- !u!1 &5826704160044063730
 GameObject:
@@ -291,7 +284,6 @@ GameObject:
   - component: {fileID: 6889316246176319339}
   - component: {fileID: 3266880149766908358}
   - component: {fileID: 6890945351517930853}
-  - component: {fileID: 5766146490918344917}
   m_Layer: 0
   m_Name: GreatSakamata
   m_TagString: Untagged
@@ -352,6 +344,7 @@ MonoBehaviour:
     BlockedKnockback: {x: 8, y: 0}
     InAirKnockback: {x: 10, y: 30}
     HitStunFrames: 40
+    TechStunFrames: 0
     ShieldStunFrames: 30
     HitFreezeFrames: 18
     AttackType: 0
@@ -402,31 +395,14 @@ MonoBehaviour:
   StateMachineJson: {fileID: 4900000, guid: d1a9461dc35661f40a80ce83f361cefd, type: 3}
   AllValidStates:
   - {fileID: 11400000, guid: 66452aa6e1afa7542bafc43449e83aec, type: 2}
+  ClipEvents: []
+  BakedAnimations: {fileID: 11400000, guid: 3a6a8f9952a6c2143bfccc524610cb98, type: 2}
+  AnimationController: {fileID: 9100000, guid: 648a4d034303bee4886aa20a162b33fa, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
---- !u!95 &5766146490918344917
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7208735821011820269}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 648a4d034303bee4886aa20a162b33fa, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  DebugValidateBakedAnimations: 0
 --- !u!1 &7307250466003750489
 GameObject:
   m_ObjectHideFlags: 0

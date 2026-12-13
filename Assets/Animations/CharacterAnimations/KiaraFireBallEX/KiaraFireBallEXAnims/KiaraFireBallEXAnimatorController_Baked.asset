@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35a51a3d8cc248f881eb93c7a4f2911c, type: 3}
+  m_Name: KiaraFireBallEXAnimatorController_Baked
+  m_EditorClassIdentifier: 
+  SourceController: {fileID: 9100000, guid: 368d06edf0d909d4ea1f3dcdfd601f79, type: 2}
+  Channels:
+  - Path: Sprite
+    Kind: 4
+    ComponentType: 
+    FieldName: 
+    ComponentMask: 1
+  Clips:
+  - StateName: KiaraFireBallEX_Destroy
+    StateHash: 811639136
+    FrameCount: 21
+    IsLooping: 0
+    FirstClipChannel: 0
+    ClipChannelCount: 1
+    FirstEvent: 0
+    EventCount: 1
+  - StateName: KiaraFireBallEX_Idle
+    StateHash: -1365847187
+    FrameCount: 26
+    IsLooping: 1
+    FirstClipChannel: 1
+    ClipChannelCount: 1
+    FirstEvent: 1
+    EventCount: 0
+  ClipChannels:
+  - Channel: 0
+    FirstKey: 0
+    KeyCount: 4
+    ComponentMask: 1
+  - Channel: 0
+    FirstKey: 4
+    KeyCount: 5
+    ComponentMask: 1
+  Keys:
+  - Frame: 0
+    Value: {x: 0, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 1, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 2, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 3, y: 0, z: 0, w: 0}
+  - Frame: 0
+    Value: {x: 4, y: 0, z: 0, w: 0}
+  - Frame: 5
+    Value: {x: 5, y: 0, z: 0, w: 0}
+  - Frame: 10
+    Value: {x: 6, y: 0, z: 0, w: 0}
+  - Frame: 15
+    Value: {x: 7, y: 0, z: 0, w: 0}
+  - Frame: 20
+    Value: {x: 8, y: 0, z: 0, w: 0}
+  Sprites:
+  - {fileID: 399333043, guid: 34e80ee819743844eb0a82a32de76698, type: 3}
+  - {fileID: -194670094, guid: 34e80ee819743844eb0a82a32de76698, type: 3}
+  - {fileID: -2089739486, guid: 34e80ee819743844eb0a82a32de76698, type: 3}
+  - {fileID: -709467236, guid: 34e80ee819743844eb0a82a32de76698, type: 3}
+  - {fileID: 896633951, guid: 34e80ee819743844eb0a82a32de76698, type: 3}
+  - {fileID: -746168404, guid: 34e80ee819743844eb0a82a32de76698, type: 3}
+  - {fileID: 1984619029, guid: 34e80ee819743844eb0a82a32de76698, type: 3}
+  - {fileID: -1913895848, guid: 34e80ee819743844eb0a82a32de76698, type: 3}
+  - {fileID: -17767428, guid: 34e80ee819743844eb0a82a32de76698, type: 3}
+  Events:
+  - Frame: 20
+    RepeatOnLoop: 0
+    FunctionName: OnDespawnFireball
+    IntParameter: 0
+    FloatParameter: 0
+    StringParameter: 
+    ObjectParameter: {fileID: 0}

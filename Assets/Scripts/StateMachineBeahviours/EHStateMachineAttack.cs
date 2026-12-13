@@ -1,9 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Characters;
 using UnityEngine;
 
-namespace EmptyHouseGames.StateMachine
+namespace EmptyHouseGames.ProjectHolo.StateMachine
 {
     public class EHStateMachineAttack : StateMachineBehaviour
     {

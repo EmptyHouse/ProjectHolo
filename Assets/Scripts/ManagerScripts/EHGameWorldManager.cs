@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using EmptyHouseGames.ProjectHolo.Managers;
 using UnityEngine;
 
 public class EHGameWorldManager : MonoBehaviour

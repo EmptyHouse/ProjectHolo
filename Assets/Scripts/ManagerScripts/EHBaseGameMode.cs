@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 using EmptyHouseGames.ProjectHolo.Core;
+using EmptyHouseGames.ProjectHolo.Managers;
 
 namespace EmptyHouseGames.ProjectHolo.Core
 {
@@ -18,6 +19,14 @@ namespace EmptyHouseGames.ProjectHolo.Core
         {
         }
 
+        protected virtual void Update()
+        {
+        }
+
+        /// <summary>
+        /// Game modes run the game tick here: one simulation tick per fixed step, Time.fixedDeltaTime apart
+        /// (1/60 s, set by EHGameInstance on every scene load). Rendering runs at its own rate in between.
+        /// </summary>
         protected virtual void FixedUpdate()
         {
         }

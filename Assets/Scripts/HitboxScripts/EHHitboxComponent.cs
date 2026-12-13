@@ -1,24 +1,24 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 
-public class EHHitboxComponent : EHActorComponent, ISerializable
-{
-    private class HitboxComponentStateHolder : EHStateHolder
-    {
-        public UnityAction<EHHitbox, EHHitbox> OnHitboxEntered;
-        public List<EHHitboxComponent> AttackedHitboxComponents;
-    }
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
 
-    private HitboxComponentStateHolder hitboxComponentStateHolder;
+namespace EmptyHouseGames.ProjectHolo.Hitbox
+{
+    public class EHHitboxComponent : EHActorComponent, ISerializable
+{
     
     [SerializeField, Tooltip("Mark this true, if you do not want hitboxes to interact with friendly owners")]
     private bool IgnoreFriendlyOwner;
     // Intersection events
     public UnityAction<EHHitbox, EHHitbox> OnHitboxEntered;
     // 
-    private Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>> HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, HashSet<EHHitbox>>();
+    // Active hitboxes by type, always sorted by their index in HitboxList. Collision checks use the first overlapping
+    // pair, so the order must only depend on WHICH hitboxes are active, never on the order they were enabled in
+    // (a rollback re-enables them in a different order). A HashSet's order depends on its add/remove history.
+    private Dictionary<EHHitbox.EHitboxType, List<EHHitbox>> HitboxDictionary = new Dictionary<EHHitbox.EHitboxType, List<EHHitbox>>();
     // List of Owned Hitboxes. This number should not fluctuate after first initialized
     private EHHitbox[] HitboxList;
     // Adding a set of hitbox components that we have already hit so that we do not hit the same component multiple times
@@ -32,10 +32,9 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
         HitboxList = GetComponentsInChildren<EHHitbox>(true);
         for (int i = 0; i < (int)EHHitbox.EHitboxType.Size; ++i)
         {
-            HitboxDictionary.Add((EHHitbox.EHitboxType)i, new HashSet<EHHitbox>());
+            HitboxDictionary.Add((EHHitbox.EHitboxType)i, new List<EHHitbox>());
         }
         DamageableComponent = GetComponent<EHDamageableComponent>();
-        hitboxComponentStateHolder = new HitboxComponentStateHolder();
     }
 
     #endregion monobehaviour methods
@@ -65,7 +64,7 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
         }
     }
 
-    public bool IsAttackingHitboxComponent(EHHitboxComponent EnemyHitboxComponent, out EHHitbox OurHitbox, out EHHitbox OtherHurtbox)
+    private bool IsAttackingHitboxComponent(EHHitboxComponent EnemyHitboxComponent, out EHHitbox OurHitbox, out EHHitbox OtherHurtbox)
     {
         OurHitbox = null;
         OtherHurtbox = null;
@@ -74,7 +73,7 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
         {
             return false;
         }
-        HashSet<EHHitbox> EnemyHurtboxes = EnemyHitboxComponent.HitboxDictionary[EHHitbox.EHitboxType.Hurtbox];
+        List<EHHitbox> EnemyHurtboxes = EnemyHitboxComponent.HitboxDictionary[EHHitbox.EHitboxType.Hurtbox];
         foreach (EHHitbox Hitbox in HitboxDictionary[EHHitbox.EHitboxType.Hitbox])
         {
             foreach (EHHitbox EnemyHurtbox in EnemyHurtboxes)
@@ -87,17 +86,21 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
                 }
             }
         }
-        return false;
-    }
 
-    // Get all hitboxes of type that are conneccted to this hitbox component
-    public HashSet<EHHitbox> GetHitboxesOfType(EHHitbox.EHitboxType HitboxType)
-    {
-        if (HitboxDictionary.ContainsKey(HitboxType))
+        foreach (EHHitbox Grabbox in HitboxDictionary[EHHitbox.EHitboxType.Grabbox])
         {
-            return HitboxDictionary[HitboxType];
+            if (Grabbox.IsGrabboxOverlappingCollider(EnemyHitboxComponent))
+            {
+                OurHitbox = Grabbox;
+                foreach (EHHitbox Hurtbox in EnemyHurtboxes)
+                {
+                    // Return the first hurtbox for testing...
+                    OtherHurtbox = Hurtbox;
+                    return true;
+                }
+            }
         }
-        return null;
+        return false;
     }
 
     public void AddHitbox(EHHitbox Hitbox)
@@ -106,10 +109,27 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
         {
             Debug.LogWarning("The hitbox being added to our component was invalid.");
         }
-        if (!HitboxDictionary[Hitbox.HitboxType].Add(Hitbox))
+        List<EHHitbox> ActiveHitboxes = HitboxDictionary[Hitbox.HitboxType];
+        if (ActiveHitboxes.Contains(Hitbox))
         {
             Debug.LogWarning("This Hitbox was already added to our set");
+            return;
         }
+        // Keep the list sorted by the hitbox's place in the prefab
+        int HitboxOrder = HitboxList != null ? System.Array.IndexOf(HitboxList, Hitbox) : -1;
+        int InsertIndex = ActiveHitboxes.Count;
+        if (HitboxOrder >= 0)
+        {
+            for (int i = 0; i < ActiveHitboxes.Count; ++i)
+            {
+                if (System.Array.IndexOf(HitboxList, ActiveHitboxes[i]) > HitboxOrder)
+                {
+                    InsertIndex = i;
+                    break;
+                }
+            }
+        }
+        ActiveHitboxes.Insert(InsertIndex, Hitbox);
     }
 
     public void RemoveHitbox(EHHitbox Hitbox)
@@ -120,28 +140,35 @@ public class EHHitboxComponent : EHActorComponent, ISerializable
         }
         else
         {
-            // In the case of disabling all of our hitboxes we will reset our Attacked Hitbox Component List
-            if (Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox && HitboxDictionary[Hitbox.HitboxType].Count == 0)
+            // In the case of disabling all of our hitboxes we will reset our Attacked Hitbox Component List.
+            // Not while loading a rollback save: the load turns hitboxes off and on, and the list was just restored
+            if (!EHGameSerializationManager.IsLoadingState &&
+                (Hitbox.HitboxType == EHHitbox.EHitboxType.Hitbox || Hitbox.HitboxType == EHHitbox.EHitboxType.Grabbox) 
+                && HitboxDictionary[Hitbox.HitboxType].Count == 0)
             {
                 AttackedHitboxComponents.Clear();
             }
         }
     }
+
+    public int GetActiveHitboxCountByType(EHHitbox.EHitboxType HitboxType)
+    {
+        return HitboxDictionary[HitboxType].Count;
+    }
     
     #region serializable methods
 
-    public EHStateHolder SaveStateHolder()
+    public void WriteState(EHStateWriter Writer)
     {
-        hitboxComponentStateHolder.AttackedHitboxComponents = new List<EHHitboxComponent>(AttackedHitboxComponents);
-        hitboxComponentStateHolder.OnHitboxEntered = OnHitboxEntered;
-        return hitboxComponentStateHolder;
+        // OnHitboxEntered is not saved: EHAttackComponent subscribes once, when it is created, and never unsubscribes
+        Writer.WriteRefList(AttackedHitboxComponents, "AttackedHitboxComponents");
     }
 
-    public void LoadStateHolder(EHStateHolder ReloadState)
+    public void ReadState(EHStateReader Reader)
     {
-        hitboxComponentStateHolder = ReloadState as HitboxComponentStateHolder;
-        AttackedHitboxComponents = hitboxComponentStateHolder.AttackedHitboxComponents;
-        OnHitboxEntered = hitboxComponentStateHolder.OnHitboxEntered;
+        Reader.ReadRefListInto(AttackedHitboxComponents);
     }
     #endregion
 }
+}
+

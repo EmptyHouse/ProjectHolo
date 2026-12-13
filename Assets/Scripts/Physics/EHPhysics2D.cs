@@ -1,15 +1,18 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using EmptyHouseGames.ProjectHolo;
 
-public class EHPhysics2D : EHActorComponent, ISerializable
+using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.Network;
+
+namespace EmptyHouseGames.ProjectHolo.Physics
+{
+    public class EHPhysics2D : EHActorComponent, ISerializable, IEHAnimatedFields
 {
     #region const values
     public const float GravityConst = 9.8f;
     #endregion
 
-    private class EHPhysicsState : EHStateHolder
+    private class EHPhysicsState
     {
         public FVector2 Velocity;
         public bool UseGravity;
@@ -18,7 +21,7 @@ public class EHPhysics2D : EHActorComponent, ISerializable
         public float TerminalVelocity;
     }
     private EHPhysicsState physicsStateHolder = new EHPhysicsState();
-
+    
     public FVector2 r_Velocity 
     { 
         get => physicsStateHolder.Velocity; 
@@ -28,23 +31,47 @@ public class EHPhysics2D : EHActorComponent, ISerializable
     [Tooltip("Toggles whether or not we want to limit the fall speed of our character. If set to false, our character will continuously increase velocity until they touch the ground")]
     [SerializeField] private bool UseTerminalVelocity = false;
 
-    public bool r_UseTerminalVelocity
-    {
-        get => physicsStateHolder.UseTerminalVelocity;
-        set => physicsStateHolder.UseTerminalVelocity = value;
-    }
+    
+    
     [Tooltip("The maximum fall velocity our character can reach before we cap out")]
     [SerializeField] private float TerminalVelocity = 10;
 
-    public float r_TerminalVelocity
-    {
-        get => physicsStateHolder.TerminalVelocity;
-        set => physicsStateHolder.TerminalVelocity = value;
-    }
+    
+    
     [Tooltip("The Scale at which we will apply gravity to our character")]
     public float GravityScale = 1;
     [Tooltip("If this is false we will not update velocity based on gravity")]
     [SerializeField] private bool UseGravity = true;
+
+    #region animated fields
+    private static readonly int UseGravityHash = Animator.StringToHash(nameof(UseGravity));
+
+    // Like the Animator, this writes the serialized field directly and not r_UseGravity
+    public bool SetAnimatedField(int FieldHash, float Value)
+    {
+        if (FieldHash != UseGravityHash) return false;
+        UseGravity = Value > 0.5f;
+        return true;
+    }
+
+    public bool TryGetAnimatedField(int FieldHash, out float Value)
+    {
+        Value = UseGravity ? 1f : 0f;
+        return FieldHash == UseGravityHash;
+    }
+    #endregion animated fields
+    
+    private bool r_UseTerminalVelocity
+    {
+        get => physicsStateHolder.UseTerminalVelocity;
+        set => physicsStateHolder.UseTerminalVelocity = value;
+    }
+    
+    private float r_TerminalVelocity
+    {
+        get => physicsStateHolder.TerminalVelocity;
+        set => physicsStateHolder.TerminalVelocity = value;
+    }
 
     public bool r_UseGravity
     {
@@ -61,9 +88,6 @@ public class EHPhysics2D : EHActorComponent, ISerializable
         get => physicsStateHolder.GravityScale;
         set => physicsStateHolder.GravityScale = value;
     }
-
-
-
 
     #region monobehaviour methods
 
@@ -115,17 +139,27 @@ public class EHPhysics2D : EHActorComponent, ISerializable
         UpdateVelocityFromGravity();
         UpdatePositionFromVelocity();
     }
-    public EHStateHolder SaveStateHolder()
-    {
-        physicsStateHolder.UseGravity = UseGravity;
-        return physicsStateHolder;
-    }
     
-    public void LoadStateHolder(EHStateHolder ReloadState)
+    public void WriteState(EHStateWriter Writer)
     {
-        if (ReloadState == null) return;
-        physicsStateHolder = (EHPhysicsState)ReloadState;
-        UseGravity = physicsStateHolder.UseGravity;
+        Writer.Write(physicsStateHolder.Velocity, "Velocity");
+        // UseGravity is also written by animation curves, which write the serialized field directly
+        Writer.Write(UseGravity, "UseGravity");
+        Writer.Write(physicsStateHolder.GravityScale, "GravityScale");
+        Writer.Write(physicsStateHolder.UseTerminalVelocity, "UseTerminalVelocity");
+        Writer.Write(physicsStateHolder.TerminalVelocity, "TerminalVelocity");
+    }
+
+    public void ReadState(EHStateReader Reader)
+    {
+        physicsStateHolder.Velocity = Reader.ReadVector2();
+        UseGravity = Reader.ReadBool();
+        physicsStateHolder.UseGravity = UseGravity;
+        physicsStateHolder.GravityScale = Reader.ReadFloat();
+        physicsStateHolder.UseTerminalVelocity = Reader.ReadBool();
+        physicsStateHolder.TerminalVelocity = Reader.ReadFloat();
     }
     #endregion override methods
+}
+
 }

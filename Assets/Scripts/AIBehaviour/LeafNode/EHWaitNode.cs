@@ -1,19 +1,33 @@
 ﻿namespace ProjectHolo.AIBehaviour.LeafNode
 {
+    /// <summary>
+    /// Holds an input (None by default) for a random MinFrames..MaxFrames, then succeeds. Use EAIInput.None to stand
+    /// still, Forward/Back to walk, DownBack to crouch-block, etc.
+    /// </summary>
     public class EHWaitNode : EHLeafNode
     {
-        private int GameFrameEndTime;
+        private readonly int MinFrames;
+        private readonly int MaxFrames;
+        private readonly EAIInput HeldInput;
+        private int EndFrame;
 
-        public override void OnBeginNodeProcess(EHBlackboard Context)
+        public EHWaitNode(string Name, int MinFrames, int MaxFrames, EAIInput HeldInput = EAIInput.None) : base(Name)
         {
-            base.OnBeginNodeProcess(Context);
+            this.MinFrames = MinFrames;
+            this.MaxFrames = MaxFrames;
+            this.HeldInput = HeldInput;
         }
 
-        public override ENodeStatus ProcessNode()
+        protected override void OnEnter(EHAIContext Context)
         {
-            int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
-            if (CurrentFrame < GameFrameEndTime) return ENodeStatus.Running;
-            return ENodeStatus.Success;
+            EndFrame = Context.Frame + Context.RandomRange(MinFrames, MaxFrames + 1);
+        }
+
+        protected override ENodeStatus OnTick(EHAIContext Context)
+        {
+            if (Context.Frame >= EndFrame) return ENodeStatus.Success;
+            Context.Output |= HeldInput;
+            return ENodeStatus.Running;
         }
     }
 }

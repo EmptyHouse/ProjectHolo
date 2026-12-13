@@ -1,4 +1,8 @@
-
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.DataTables;
+using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.PlayerState;
+using EmptyHouseGames.ProjectHolo.UI.Game;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,6 +10,9 @@ using UnityEngine.UI;
 
 namespace EmptyHouseGames.ProjectHolo.UI
 {
+    /// <summary>
+    /// One player's HUD. Everything on it is a view of the game state, redrawn by EHGameHUD.RefreshFromGameState.
+    /// </summary>
     public class EHPlayerUI : MonoBehaviour
     {
         [Header("UI References")]
@@ -21,6 +28,8 @@ namespace EmptyHouseGames.ProjectHolo.UI
 
         private string CachedCharacterId;
         private RectTransform rectTransform;
+        private EHPlayerState PlayerState;
+        private int ShownRoundsWon = -1;
         
         #region monobehaviour methods
 
@@ -56,17 +65,31 @@ namespace EmptyHouseGames.ProjectHolo.UI
             }
             CharacterPortrait.sprite = CharacterData.CharacterIcon;
             CharacterName.SetText(CharacterData.CharacterName);
+            PlayerState = PlayableCharacter.CharacterController.PlayerState;
             HealthBarDisplay.InitializeHealthBar(PlayableCharacter);
-            PlayableCharacter.CharacterController.PlayerState.OnRoundWonEvent += OnRoundWinsUpdated;
             ComboCounter.InitializeBindToCharacter(PlayableCharacter);
             EventNotice.InitializeBindCharacter(PlayableCharacter);
             PlayerMeter.InitializeBindCharacter(PlayableCharacter);
         }
 
-        private void OnRoundWinsUpdated(int RoundsWon)
+        /// <summary>
+        /// Redraws this player's HUD from the game state
+        /// </summary>
+        /// <param name="CurrentTick">GameState.r_SimulationTick</param>
+        /// <param name="AdvanceAnimations">True once per real frame, for the effects that move on their own (health drain)</param>
+        public void RefreshFromGameState(int CurrentTick, bool AdvanceAnimations)
         {
-            RoundIconContainer.SetRoundsWon(RoundsWon);
+            if (!PlayerState) return;
+            HealthBarDisplay.RefreshFromGameState(AdvanceAnimations);
+            PlayerMeter.RefreshFromGameState();
+            ComboCounter.RefreshFromGameState(CurrentTick);
+            EventNotice.RefreshFromGameState(CurrentTick);
+            int RoundsWon = PlayerState.r_RoundsWon;
+            if (RoundsWon != ShownRoundsWon)
+            {
+                ShownRoundsWon = RoundsWon;
+                RoundIconContainer.SetRoundsWon(RoundsWon);
+            }
         }
     }
 }
-

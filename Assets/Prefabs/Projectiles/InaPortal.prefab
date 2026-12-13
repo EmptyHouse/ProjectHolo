@@ -44,13 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &2449039300747738618
 GameObject:
@@ -131,13 +124,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &5402367856027108967
 GameObject:
@@ -153,7 +139,6 @@ GameObject:
   - component: {fileID: 1777749215578229150}
   - component: {fileID: 2688567235983748449}
   - component: {fileID: 1266834420080737496}
-  - component: {fileID: 4720557272026161341}
   - component: {fileID: 7062494567141867520}
   - component: {fileID: 8905276364175119775}
   m_Layer: 0
@@ -204,6 +189,7 @@ MonoBehaviour:
     BlockedKnockback: {x: -5, y: 0}
     InAirKnockback: {x: -5, y: 15}
     HitStunFrames: 20
+    TechStunFrames: 0
     ShieldStunFrames: 15
     HitFreezeFrames: 0
     AttackType: 0
@@ -216,6 +202,7 @@ MonoBehaviour:
     BlockedKnockback: {x: -8, y: 0}
     InAirKnockback: {x: -8, y: 15}
     HitStunFrames: 25
+    TechStunFrames: 0
     ShieldStunFrames: 20
     HitFreezeFrames: 0
     AttackType: 0
@@ -271,6 +258,7 @@ MonoBehaviour:
     BlockedKnockback: {x: 0, y: 0}
     InAirKnockback: {x: 0, y: 0}
     HitStunFrames: 0
+    TechStunFrames: 0
     ShieldStunFrames: 0
     HitFreezeFrames: 0
     AttackType: 0
@@ -294,31 +282,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b2b6d16afdfc0ff429d228f126880b61, type: 2}
   - {fileID: 11400000, guid: 2d096a0ef456a0e48ae446674e48f710, type: 2}
   - {fileID: 11400000, guid: d41ff6fa5004dc34188a75bb3939ce6b, type: 2}
+  ClipEvents: []
+  BakedAnimations: {fileID: 11400000, guid: 9012e440d4a49a043967ea952a1b5fa2, type: 2}
+  AnimationController: {fileID: 9100000, guid: 5b59ad3c9d2b7524ca36024b7892783a, type: 2}
   LoadAllValidAnimations: 0
   DebugShowTransitions: 0
   DebugShowState: 0
   DebugShowTransitionEvents: 0
---- !u!95 &4720557272026161341
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5402367856027108967}
-  m_Enabled: 0
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 5b59ad3c9d2b7524ca36024b7892783a, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  DebugValidateBakedAnimations: 0
 --- !u!82 &7062494567141867520
 AudioSource:
   m_ObjectHideFlags: 0
@@ -557,13 +528,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0
 --- !u!1 &6710376536265528939
 GameObject:
@@ -693,11 +657,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f37062cd2a5b2f4699c0400c06fd0dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HitboxState:
-    HitboxPosition:
-      X: 0
-      Y: 0
-    HitboxSize:
-      X: 1
-      Y: 1
   hitboxType: 0

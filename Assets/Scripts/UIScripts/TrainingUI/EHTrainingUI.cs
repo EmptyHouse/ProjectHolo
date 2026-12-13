@@ -1,53 +1,58 @@
-﻿using EmptyHouseGames.Training;
+﻿using EmptyHouseGames.ProjectHolo.Controllers;
+using EmptyHouseGames.ProjectHolo.Managers;
 using TMPro;
 using UnityEngine;
 
-public class EHTrainingUI : MonoBehaviour
+namespace EmptyHouseGames.ProjectHolo.UI.Training
 {
-    [SerializeField] private TMP_Text RecordingText;
-    [SerializeField] private TMP_Text FrameCountText;
-    private EHTrainingController TrainingController;
-    private int MaxFrames;
-
-    private void Start()
+    public class EHTrainingUI : MonoBehaviour
     {
-        InitializeTrainingUI();
-    }
-
-    private void Update()
-    {
-        FrameCountText.text = $"{TrainingController.GetRecordingIndex():000}/{MaxFrames:000}";
-    }
-
-    private void InitializeTrainingUI()
-    {
-        if (EHGameInstance.Instance.GameState is EHTrainingGameState TrainingGameState)
+        [SerializeField] private TMP_Text RecordingText;
+        [SerializeField] private TMP_Text FrameCountText;
+        private EHTrainingController TrainingController;
+        private int MaxFrames;
+    
+        private void Start()
         {
-            TrainingController = TrainingGameState.GetTrainingController();
+            InitializeTrainingUI();
         }
-
-        if (TrainingController != null)
+    
+        private void Update()
         {
-            TrainingController.OnRecordingStateUpdated += OnRecordingStateUpdated;
+            FrameCountText.text = $"{TrainingController.GetRecordingIndex():000}/{MaxFrames:000}";
         }
-        this.gameObject.SetActive(false);
+    
+        private void InitializeTrainingUI()
+        {
+            if (EHGameInstance.Instance.GameState is EHTrainingGameState TrainingGameState)
+            {
+                TrainingController = TrainingGameState.GetTrainingController();
+            }
+    
+            if (TrainingController != null)
+            {
+                TrainingController.OnRecordingStateUpdated += OnRecordingStateUpdated;
+            }
+            this.gameObject.SetActive(false);
+        }
+    
+        private void OnRecordingStateUpdated(ERecordingState RecordingState)
+        {
+            switch (RecordingState)
+            {
+                case ERecordingState.None: this.gameObject.SetActive(false);
+                    return;
+                case ERecordingState.Recording:
+                    RecordingText.text = "Recording";
+                    MaxFrames = TrainingController.GetMaxRecordingTime();
+                    break;
+                case ERecordingState.Playback:
+                    RecordingText.text = "Playback";
+                    MaxFrames = TrainingController.GetPlaybackLength();
+                    break;
+            }
+            this.gameObject.SetActive(true);
+        }
     }
 
-    private void OnRecordingStateUpdated(ERecordingState RecordingState)
-    {
-        switch (RecordingState)
-        {
-            case ERecordingState.None: this.gameObject.SetActive(false);
-                return;
-            case ERecordingState.Recording:
-                RecordingText.text = "Recording";
-                MaxFrames = TrainingController.GetMaxRecordingTime();
-                break;
-            case ERecordingState.Playback:
-                RecordingText.text = "Playback";
-                MaxFrames = TrainingController.GetPlaybackLength();
-                break;
-        }
-        this.gameObject.SetActive(true);
-    }
 }
