@@ -357,6 +357,10 @@ namespace EmptyHouseGames.ProjectHolo.Network
             ReturnToLobbyAfterMatchEnd();
         }
 
+        // The host loads the stage additively once both players have loaded this scene (EHNetworkManager), so until
+        // then only the match scene is loaded
+        public override bool IsWaitingOnSceneLoad => UnityEngine.SceneManagement.SceneManager.sceneCount < 2;
+
         public bool IsBackgroundWorldReady { get; private set; }
         public override void OnBackgroundWorldReady()
         {

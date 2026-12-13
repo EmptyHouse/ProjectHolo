@@ -90,6 +90,11 @@ namespace EmptyHouseGames.ProjectHolo.Managers
 
         #region scene loading members
         public float SceneLoadProgress { get; private set; }
+        /// <summary>
+        /// True from LoadLevel until the level and its background (stage) scene have both finished loading.
+        /// The match scene activates, and starts rendering, before its stage scene has loaded.
+        /// </summary>
+        public bool IsLoadingLevel { get; private set; }
         private SceneField ActiveScene { get; set; }
         private List<SceneField> BackgroundScenes { get; set; }
 
@@ -260,8 +265,23 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             Debug.Log(Scene.SceneName + " Completed Load");
         }
 
+        /// <summary>
+        /// True once every scene the current level needs is loaded, so it can be shown without parts popping in.
+        /// Presentation only (screen fades): nothing in the simulation may depend on it.
+        /// </summary>
+        public bool IsSceneReadyToShow()
+        {
+            if (IsLoadingLevel) return false;
+            for (int i = 0; i < SceneManager.sceneCount; ++i)
+            {
+                if (!SceneManager.GetSceneAt(i).isLoaded) return false;
+            }
+            return !GameMode || !GameMode.IsWaitingOnSceneLoad;
+        }
+
         private IEnumerator AsyncLoadScene(SceneField Scene, SceneField BackgroundScene = null)
         {
+            IsLoadingLevel = true;
             AsyncOperation LoadLevelTask = SceneManager.LoadSceneAsync(Scene.SceneName, LoadSceneMode.Single);
             while (!LoadLevelTask.isDone)
             {
@@ -277,6 +297,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                     yield return null;
                 }
             }
+            IsLoadingLevel = false;
             //OnLoadLevelComplete(Scene);
         }
 

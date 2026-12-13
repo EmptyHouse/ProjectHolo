@@ -49,6 +49,12 @@ namespace EmptyHouseGames.ProjectHolo.Core
             return Instantiate(Actor, new Vector3(Position.X, Position.Y, Actor.transform.position.z), Quaternion.identity);
         }
 
+        /// <summary>
+        /// True while this mode knows a scene it needs (the stage) has not been loaded yet, for loads that do not go
+        /// through EHGameInstance.LoadLevel. Presentation only: used to hold the screen fade, never by the simulation.
+        /// </summary>
+        public virtual bool IsWaitingOnSceneLoad => false;
+
         public virtual void OnBackgroundWorldReady()
         {
             

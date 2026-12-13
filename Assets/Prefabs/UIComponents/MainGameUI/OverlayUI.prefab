@@ -198,7 +198,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1091847721243519219, guid: 41c664e882bc94c44a21c00abf0b6361, type: 3}
       propertyPath: OnAwakeBehavior
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1091847721243519219, guid: 41c664e882bc94c44a21c00abf0b6361, type: 3}
       propertyPath: TimeForFadeInSeconds
