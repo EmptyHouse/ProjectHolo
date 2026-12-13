@@ -357,9 +357,12 @@ namespace EmptyHouseGames.ProjectHolo.Network
             ReturnToLobbyAfterMatchEnd();
         }
 
-        // The host loads the stage additively once both players have loaded this scene (EHNetworkManager), so until
-        // then only the match scene is loaded
-        public override bool IsWaitingOnSceneLoad => UnityEngine.SceneManagement.SceneManager.sceneCount < 2;
+        // Keep the screen covered until the match actually starts ticking. The host loads the stage additively once both
+        // players have loaded this scene (EHNetworkManager), then the players sync, and nothing moves until both are
+        // Ready (the host after half the measured ping, the other player on StartMatchRPC), so both reveal together.
+        // Read-only: only the screen fade uses this.
+        public override bool IsWaitingToRevealScene =>
+            UnityEngine.SceneManagement.SceneManager.sceneCount < 2 || CurrentSyncState == ESyncState.SyncingOpponent;
 
         public bool IsBackgroundWorldReady { get; private set; }
         public override void OnBackgroundWorldReady()

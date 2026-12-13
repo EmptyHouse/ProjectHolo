@@ -276,7 +276,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             {
                 if (!SceneManager.GetSceneAt(i).isLoaded) return false;
             }
-            return !GameMode || !GameMode.IsWaitingOnSceneLoad;
+            return !GameMode || !GameMode.IsWaitingToRevealScene;
         }
 
         private IEnumerator AsyncLoadScene(SceneField Scene, SceneField BackgroundScene = null)

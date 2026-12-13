@@ -50,10 +50,11 @@ namespace EmptyHouseGames.ProjectHolo.Core
         }
 
         /// <summary>
-        /// True while this mode knows a scene it needs (the stage) has not been loaded yet, for loads that do not go
-        /// through EHGameInstance.LoadLevel. Presentation only: used to hold the screen fade, never by the simulation.
+        /// True while this mode wants the screen kept covered: something it needs is not there yet (a stage scene loaded
+        /// outside EHGameInstance.LoadLevel, an online opponent to sync with). Presentation only: holds the screen fade,
+        /// never read by the simulation.
         /// </summary>
-        public virtual bool IsWaitingOnSceneLoad => false;
+        public virtual bool IsWaitingToRevealScene => false;
 
         public virtual void OnBackgroundWorldReady()
         {
