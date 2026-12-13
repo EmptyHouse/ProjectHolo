@@ -26,10 +26,11 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             CachedGameWorld = ((EHLocalGameMode) EHGameInstance.Instance.GameMode).GameWorldSettings;
         }
 
-        // 
         public override void TickManager()
         {
             base.TickManager();
+            // Limits for a character's position (root X), not for its collider: every character reaches the same edge
+            // no matter how wide its pushbox is
             GetMinMaxBoundsOfWorld(out float MinX, out float MaxX);
             foreach (EHPhysics2D physicsComponent in PhysicsList)
             {
@@ -43,7 +44,6 @@ namespace EmptyHouseGames.ProjectHolo.Physics
 
             foreach (EHBoxCollider2D Collider in BoxColliderList)
             { 
-                
                 bool anyEnvironmentAdjustment = false;
                 if (Collider.GetActorPosition().Y < 0)
                 {
@@ -52,28 +52,9 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                     anyEnvironmentAdjustment = true;
                 }
                 
-                if (Collider.IgnoreWallCollision) continue;
-                // Make it so that the player can not go passed the left most bounds
-                if (Collider.r_BoxRect.MinBounds.X <= MinX)
+                if (!Collider.IgnoreWallCollision)
                 {
-                    Collider.SetActorPosition(new FVector2(MinX + Collider.ColliderSize.X / 2f
-                        , Collider.GetActorPosition().Y));
-                    Collider.CachedPhysics.r_Velocity = new FVector2(0, Collider.CachedPhysics.r_Velocity.Y);
-                    anyEnvironmentAdjustment = true;
-                    Collider.SetWallCollisionState(EWallCollision.WallLeft);
-                }
-                // make it so that the player can not go passed the right most bounds
-                else if (Collider.r_BoxRect.MaxBounds.X >= MaxX)
-                {
-                    Collider.SetActorPosition(new FVector2(MaxX - Collider.ColliderSize.X / 2f,
-                        Collider.GetActorPosition().Y));
-                    Collider.CachedPhysics.r_Velocity = new FVector2(0, Collider.CachedPhysics.r_Velocity.Y);
-                    anyEnvironmentAdjustment = true;
-                    Collider.SetWallCollisionState(EWallCollision.WallRight);
-                }
-                else
-                {
-                    Collider.SetWallCollisionState(EWallCollision.None);
+                    anyEnvironmentAdjustment |= ClampToWalls(Collider, MinX, MaxX);
                 }
 
                 if (anyEnvironmentAdjustment)
@@ -89,7 +70,7 @@ namespace EmptyHouseGames.ProjectHolo.Physics
                     if (!UnityEngine.Physics.GetIgnoreLayerCollision(BoxColliderList[i].AnimLayer,
                             BoxColliderList[j].AnimLayer))
                     {
-                        CalculateColliderSweeps(BoxColliderList[i], BoxColliderList[j]);
+                        CalculateColliderSweeps(BoxColliderList[i], BoxColliderList[j], MinX, MaxX);
                     }
                 }
             }
@@ -101,11 +82,36 @@ namespace EmptyHouseGames.ProjectHolo.Physics
         }
 
         /// <summary>
+        /// Keeps a collider's position (root X) inside [MinX, MaxX] and sets its wall state from that position.
+        /// Returns true if the position was moved
+        /// </summary>
+        private static bool ClampToWalls(EHBoxCollider2D Collider, float MinX, float MaxX)
+        {
+            FVector2 Position = Collider.GetActorPosition();
+            if (Position.X <= MinX)
+            {
+                Collider.SetActorPosition(new FVector2(MinX, Position.Y));
+                Collider.CachedPhysics.r_Velocity = new FVector2(0, Collider.CachedPhysics.r_Velocity.Y);
+                Collider.SetWallCollisionState(EWallCollision.WallLeft);
+                return true;
+            }
+            if (Position.X >= MaxX)
+            {
+                Collider.SetActorPosition(new FVector2(MaxX, Position.Y));
+                Collider.CachedPhysics.r_Velocity = new FVector2(0, Collider.CachedPhysics.r_Velocity.Y);
+                Collider.SetWallCollisionState(EWallCollision.WallRight);
+                return true;
+            }
+            Collider.SetWallCollisionState(EWallCollision.None);
+            return false;
+        }
+
+        /// <summary>
         /// 
         /// </summary>
         /// <param name="Collider1"></param>
         /// <param name="Collider2"></param>
-        public void CalculateColliderSweeps(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
+        public void CalculateColliderSweeps(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2, float MinX, float MaxX)
         {
             if (!Collider1.IsIntersectingCollider(Collider2)) return;
             if (!Collider1.CachedPhysics || !Collider2.CachedPhysics) return;
@@ -132,43 +138,52 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             PushOutHorizontally(Collider1, Collider2,
                 Collider1.PreviousAnimLayer != Collider1.AnimLayer ||
                 Collider2.PreviousAnimLayer != Collider2.AnimLayer);
+            Collider1.UpdateColliderSize();
+            Collider2.UpdateColliderSize();
+            ResolveWallOverflow(Collider1, Collider2, MinX, MaxX);
+        }
+
+        /// <summary>
+        /// When both colliders touch the same wall, picks the one that keeps the corner: a grounded character keeps it
+        /// over an airborne one, otherwise whoever reached the wall first. Ties go to Collider1 so the result only
+        /// depends on the collider list order, which is part of the rollback state
+        /// </summary>
+        private static bool Collider1HoldsCorner(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2)
+        {
+            float Y1 = Collider1.GetActorPosition().Y;
+            float Y2 = Collider2.GetActorPosition().Y;
+            if (Y1 != Y2) return Y1 < Y2;
+            return Collider1.r_WallCollisionFrame <= Collider2.r_WallCollisionFrame;
         }
         
         /// <summary>
-        /// Need to figure out issues with pushing character along wall while one is in the air. 
-        /// </summary>aaaa
-        /// <param name="Collider1"></param>
-        /// <param name="Collider2"></param>
+        /// Separates two overlapping pushboxes. A collider that is touching a wall always pushes the other one away from
+        /// that wall, so nobody can be pushed (or cross up) into the corner behind a character that is already there.
+        /// </summary>
         public void PushOutHorizontally(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2, bool ForcePush = false)
         {
             if (Collider1.r_WallCollisionState != EWallCollision.None &&
                 Collider2.r_WallCollisionState != EWallCollision.None)
             {
-                if (Collider1.GetActorPosition().Y > Collider2.GetActorPosition().Y)
-                {
-                    Collider2.PushColliderHorizontally(Collider1, Collider2.r_WallCollisionState);
-                    return;
-                }
-                else if (Collider1.r_WallCollisionFrame < Collider2.r_WallCollisionFrame)
+                if (Collider1HoldsCorner(Collider1, Collider2))
                 {
                     Collider1.PushColliderHorizontally(Collider2, Collider1.r_WallCollisionState);
-                    return;
                 }
                 else
                 {
                     Collider2.PushColliderHorizontally(Collider1, Collider2.r_WallCollisionState);
-                    return;
                 }
+                return;
             }
             
             if (Collider1.r_WallCollisionState != EWallCollision.None)
             {
-                Collider1.PushColliderHorizontally(Collider2);
+                Collider1.PushColliderHorizontally(Collider2, Collider1.r_WallCollisionState);
                 return;
             }
             else if (Collider2.r_WallCollisionState != EWallCollision.None)
             {
-                Collider2.PushColliderHorizontally(Collider1);
+                Collider2.PushColliderHorizontally(Collider1, Collider2.r_WallCollisionState);
                 return;
             }
             
@@ -191,6 +206,44 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             if (ForcePush)
             {
                 Collider1.PushColliderHorizontally(Collider2, Collider1.r_WallCollisionState);
+            }
+        }
+
+        /// <summary>
+        /// Runs after the push-out. If the push moved a character past a wall, that character is put back at the wall
+        /// and the other character takes the displacement instead, on the side away from the wall. Done in the same
+        /// tick so a corner push never leaves anyone out of bounds or overlapping for a frame.
+        /// </summary>
+        private void ResolveWallOverflow(EHBoxCollider2D Collider1, EHBoxCollider2D Collider2, float MinX, float MaxX)
+        {
+            bool Clamped1 = !Collider1.IgnoreWallCollision && ClampToWalls(Collider1, MinX, MaxX);
+            bool Clamped2 = !Collider2.IgnoreWallCollision && ClampToWalls(Collider2, MinX, MaxX);
+            if (!Clamped1 && !Clamped2) return;
+            
+            Collider1.UpdateColliderSize();
+            Collider2.UpdateColliderSize();
+            if (!Collider1.r_BoxRect.IsOverlappingRect(Collider2.r_BoxRect)) return;
+
+            EHBoxCollider2D Holder;
+            EHBoxCollider2D Pushed;
+            if (Clamped1 && Clamped2 && Collider1.r_WallCollisionState == Collider2.r_WallCollisionState)
+            {
+                bool OneHolds = Collider1HoldsCorner(Collider1, Collider2);
+                Holder = OneHolds ? Collider1 : Collider2;
+                Pushed = OneHolds ? Collider2 : Collider1;
+            }
+            else
+            {
+                Holder = Clamped1 ? Collider1 : Collider2;
+                Pushed = Clamped1 ? Collider2 : Collider1;
+            }
+            
+            Holder.PushColliderHorizontally(Pushed, Holder.r_WallCollisionState);
+            Pushed.UpdateColliderSize();
+            if (!Pushed.IgnoreWallCollision && ClampToWalls(Pushed, MinX, MaxX))
+            {
+                // Only reachable if both pushboxes together are wider than the space between the walls
+                Pushed.UpdateColliderSize();
             }
         }
 
@@ -252,11 +305,19 @@ namespace EmptyHouseGames.ProjectHolo.Physics
             BoxColliderList.Remove(BoxCollider);
         }
         
-        private const float HalfMaxDistance = 6.75f;
+        // How far a character's position may get from the midpoint of the two players, so both stay on screen. The
+        // limit used to be checked against the collider's edge; it is now checked against the position, so the half
+        // width of a standing character (0.525) is taken off to keep it stopping where it did before
+        private const float HalfMaxDistance = 6.75f - 0.525f;
+        
+        /// <summary>
+        /// Gets the limits for a character's position (root X): the stage walls (minus the stage's WallMargin) and the
+        /// maximum distance between the two players
+        /// </summary>
         private void GetMinMaxBoundsOfWorld(out float MinX, out float MaxX)
         {
-            MinX = CachedGameWorld.MinBounds;
-            MaxX = CachedGameWorld.MaxBounds;
+            MinX = CachedGameWorld.MinCharacterX;
+            MaxX = CachedGameWorld.MaxCharacterX;
             
             EHGameState GameState = EHGameInstance.Instance.GameState;
             if (GameState.PlayerControllers.Count < 2)

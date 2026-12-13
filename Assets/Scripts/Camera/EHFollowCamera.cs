@@ -93,7 +93,31 @@ namespace EmptyHouseGames.ProjectHolo.Camera
             }
             FVector2 GoalPosition = new FVector2(bounds.center.x, bounds.center.y) + CameraOffset;
             FVector2 NewPosition = FVector2.Lerp(r_Position, GoalPosition, CameraFollowSpeed);
-            r_Position = new FVector2(NewPosition.X, NewPosition.Y);
+            r_Position = new FVector2(ClampToWorld(NewPosition.X), NewPosition.Y);
+        }
+
+        // Aspect used to work out how wide the view is. A fixed value rather than the screen's, because the camera's
+        // position is rollback state and has to be the same on both machines
+        private const float ReferenceAspect = 16f / 9f;
+
+        /// <summary>
+        /// Keeps the view inside the stage bounds when the stage is wider than the view. Characters can stand right at
+        /// the stage bound, so without this the camera would show past the end of the world
+        /// </summary>
+        private float ClampToWorld(float CameraX)
+        {
+            if (!(EHGameInstance.Instance.GameMode is EHLocalGameMode LocalGameMode) || !LocalGameMode.GameWorldSettings)
+            {
+                return CameraX;
+            }
+            float HalfViewWidth = DefaultOrthographicSize * r_ZoomValue * ReferenceAspect;
+            float MinX = LocalGameMode.GameWorldSettings.MinBounds + HalfViewWidth;
+            float MaxX = LocalGameMode.GameWorldSettings.MaxBounds - HalfViewWidth;
+            if (MinX > MaxX)
+            {
+                return CameraX;
+            }
+            return Mathf.Clamp(CameraX, MinX, MaxX);
         }
         protected override System.Type SavedStateType => typeof(FollowCameraState);
 
