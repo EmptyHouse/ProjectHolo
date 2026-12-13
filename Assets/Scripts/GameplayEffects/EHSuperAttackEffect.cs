@@ -195,8 +195,9 @@ namespace EmptyHouseGames.ProjectHolo.GameplayEffects
             float Evaluate = ZoomCurve.Evaluate((float)r_TimeThatHasPassed/FramesForIntro);
             FVector2 CameraPosition = Vector2.Lerp(StartPoint, EndPoint, Evaluate);
             float ZoomValue = Mathf.Lerp(StartZoom, EndZoom, Evaluate);
-            r_CachedCamera.r_Position = CameraPosition;
+            // Keep the zoomed view inside the stage: the attacker can be at a wall or high in the air
             r_CachedCamera.r_ZoomValue = ZoomValue;
+            r_CachedCamera.r_Position = r_CachedCamera.ClampViewToStage(CameraPosition, ZoomValue);
             // The cinematic bars show the frame matching our saved counters, so they are right after a rollback
             if (r_CurrentState == ESuperAttackStates.Intro)
             {
