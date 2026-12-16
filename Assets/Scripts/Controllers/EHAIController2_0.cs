@@ -1,10 +1,8 @@
 using EmptyHouseGames.ProjectHolo.Characters;
-using EmptyHouseGames.ProjectHolo.DataTables;
 using EmptyHouseGames.ProjectHolo.GameplayEffects;
 using EmptyHouseGames.ProjectHolo.Managers;
 using EmptyHouseGames.ProjectHolo.PlayerState;
 using ProjectHolo.AIBehaviour;
-using ProjectHolo.AIBehaviour.LeafNode.SharedNodes;
 using static ProjectHolo.AIBehaviour.EHAITree;
 using static ProjectHolo.AIBehaviour.EAIInput;
 
@@ -24,10 +22,6 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         [UnityEngine.Header("CPU Tuning")]
         [UnityEngine.Tooltip("How many frames late the CPU sees the opponent. Higher is slower to react.")]
         [UnityEngine.SerializeField, UnityEngine.Range(0, 30)] protected int ReactionFrames = 12;
-        [UnityEngine.Tooltip("Chance (0-100) to block an attack at the moment it would hit, if the CPU is free to block.")]
-        [UnityEngine.SerializeField, UnityEngine.Range(0, 100)] protected float ReactionBlockChance = 40f;
-        [UnityEngine.Tooltip("After a reaction block, keep holding block this many frames.")]
-        [UnityEngine.SerializeField] protected int ReactionBlockHoldFrames = 16;
         #endregion tuning
 
         #region debug
@@ -48,7 +42,6 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         // Opponent snapshots by frame, so the tree can see them ReactionFrames late
         private const int OpponentHistorySize = 64;
         private readonly FAIOpponentView[] OpponentHistory = new FAIOpponentView[OpponentHistorySize];
-        private int ReactionBlockFramesLeft;
         private bool WasFacingLeft;
 
         #region tree
@@ -78,12 +71,6 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         #endregion tree
 
         #region controller overrides
-        public override void OnCharacterWasPossessed()
-        {
-            base.OnCharacterWasPossessed();
-            PossessedCharacter.CharacterDamageComponent.OnCharacterHitEarly += OnCharacterHitEarly;
-        }
-
         public override bool TakesInputDuringCountdown() => false;
 
         // Called before the frame is simulated, only during InMatch. Produces this frame's input.
@@ -92,28 +79,15 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
             if (BehaviorTree == null && !InitializeTree()) return;
 
             UpdateContext();
-            EAIInput Output;
-            if (ReactionBlockFramesLeft > 0)
-            {
-                --ReactionBlockFramesLeft;
-                // Keep the tree's state, but hold block until the reaction is over
-                BehaviorTree.Reset(Context);
-                Output = EHBlockNode.GetBlockInput(Context, EAIBlockHeight.Auto);
-            }
-            else
-            {
-                BehaviorTree.Tick(Context);
-                Output = Context.Output;
-            }
+            BehaviorTree.Tick(Context);
 
-            TrackHeldDirections(Output);
-            AssignTrueButtonInputAtFrame(CurrentFrame, Context.ToButtonInput(Output));
+            TrackHeldDirections(Context.Output);
+            AssignTrueButtonInputAtFrame(CurrentFrame, Context.ToButtonInput(Context.Output));
             UpdateDebug();
         }
 
         private void OnDestroy()
         {
-            if (PossessedCharacter) PossessedCharacter.CharacterDamageComponent.OnCharacterHitEarly -= OnCharacterHitEarly;
             EHGameState GameState = EHGameInstance.Instance ? EHGameInstance.Instance.GameState : null;
             if (GameState && BehaviorTree != null) GameState.OnCurrentGameStateChanged -= OnMatchStateChanged;
         }
@@ -140,7 +114,6 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
             if (NewState != EHGameState.EMatchState.RoundStart || BehaviorTree == null) return;
             BehaviorTree.Reset(Context);
             Context.Blackboard.Clear();
-            ReactionBlockFramesLeft = 0;
             Context.BackHeldFrames = 0;
             Context.DownHeldFrames = 0;
             for (int i = 0; i < OpponentHistorySize; ++i) OpponentHistory[i] = default;
@@ -220,40 +193,10 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         }
         #endregion context
 
-        #region reaction block
-        /// <summary>
-        /// Called the moment an attack connects, before the game decides whether it was blocked. With
-        /// ReactionBlockChance the CPU switches to the right block for the attack's height right now, which is how it
-        /// blocks attacks faster than its reaction time. Skipped while the CPU is attacking or in hitstun.
-        /// </summary>
-        private void OnCharacterHitEarly(FHitData HitData)
-        {
-            if (BehaviorTree == null || OpponentCharacter == null) return;
-            if (PossessedCharacter.IsAttacking || Context.SelfInHitstun) return;
-            if (HitData.AttackHeight == EAttackHeight.Unblockable) return;
-            if (!Context.Roll(ReactionBlockChance)) return;
-
-            bool OpponentOnLeft = OpponentCharacter.r_Position.X < PossessedCharacter.r_Position.X;
-            EButtonInput Block = OpponentOnLeft ? EButtonInput.Right : EButtonInput.Left;
-            bool Crouch = HitData.AttackHeight == EAttackHeight.Low ||
-                          (HitData.AttackHeight == EAttackHeight.Mid && !OpponentCharacter.MovementComponent.r_IsInAir);
-            if (Crouch) Block |= EButtonInput.Down;
-
-            // Replace this frame's input and the ones already queued behind the input delay
-            for (int i = 0; i <= InputButtonDelay; ++i)
-            {
-                AssignButtonInputAtFrame(CurrentFrame + i, Block);
-            }
-            PossessedCharacter.CharacterInputComponent.OnPressedInputEvent(Block);
-            ReactionBlockFramesLeft = ReactionBlockHoldFrames;
-        }
-        #endregion reaction block
-
         #region debug
         private void UpdateDebug()
         {
             string Path = BehaviorTree.CurrentPath;
-            if (ReactionBlockFramesLeft > 0) Path = "(reaction block)";
             if (LogPathChanges && Path != CurrentTreePath)
             {
                 UnityEngine.Debug.Log($"[AI P{PlayerNum + 1} {name}] frame {CurrentFrame}: {Path}");
