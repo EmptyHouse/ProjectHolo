@@ -13,8 +13,6 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
         [SerializeField] private TMP_Text RoundCountText;
         [SerializeField] private EHFadeInUI FadeUI;
 
-        [SerializeField] private RectTransform BorderMask; 
-    
     
         private readonly int Anim_MatchStart = Animator.StringToHash("GameIntro_Overlay");
         private readonly int Anim_RoundStart = Animator.StringToHash("RoundStart_Overlay");
@@ -29,16 +27,6 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
 
         private FText winnerText = "Gam_Win";
         private FText drawText = "Gam_Draw";
-
-        private void Awake()
-        {
-            float Scale = 16f / 9f;
-            float ScreenRatio = (float)Screen.width / Screen.height;
-            if (ScreenRatio > Scale)
-            {
-                GetComponent<CanvasScaler>().matchWidthOrHeight = 1;
-            }
-        }
 
         public void SetUnderlayImageVisible(bool Visible)
         {

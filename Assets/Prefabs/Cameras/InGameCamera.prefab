@@ -82,7 +82,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8743294576360251283}
   - component: {fileID: 5871515115742618656}
-  - component: {fileID: 3550476197909112134}
   - component: {fileID: 7753356123656256613}
   m_Layer: 0
   m_Name: CharacterCamera
@@ -157,18 +156,6 @@ Camera:
   m_OcclusionCulling: 0
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!114 &3550476197909112134
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2827097220940987462}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07fe71a1270b8d64f85183d9aa9c1193, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &7753356123656256613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -241,7 +228,6 @@ GameObject:
   - component: {fileID: 8846248992150644597}
   - component: {fileID: 4955368549036854593}
   - component: {fileID: 146960041358371711}
-  - component: {fileID: 6913982369252125106}
   m_Layer: 0
   m_Name: MainCamera
   m_TagString: MainCamera
@@ -383,18 +369,6 @@ MonoBehaviour:
   m_BeforeTransparentBundles: []
   m_BeforeStackBundles: []
   m_AfterStackBundles: []
---- !u!114 &6913982369252125106
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5297879073777829589}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07fe71a1270b8d64f85183d9aa9c1193, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &7159538064337608950
 GameObject:
   m_ObjectHideFlags: 0
