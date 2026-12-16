@@ -29,7 +29,7 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         #region const values
         // Enough for about 18 minutes, which is 10 rounds that run out the clock (a match is 3 at most) and the same
         // limit online matches have. Training can go on longer than that, and then overwrites its oldest inputs
-        protected const int InputHistorySize = 65536;
+        public const int InputHistorySize = 65536;
         #endregion const values
 
         #region members

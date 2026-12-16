@@ -90,6 +90,7 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
             {
                 EHWorldTable WorldDataTable = EHGameInstance.Instance.DataTableManager.GetWorldDataTable();
                 StageData = WorldDataTable.GetRandomValidStage();
+                EHGameInstance.Instance.GameConfig.WorldId = StageData.Id;
             }
 
             EHMatchConfig MatchConfig = EHGameInstance.Instance.GameConfig;
