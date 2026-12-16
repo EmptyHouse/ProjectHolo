@@ -25,7 +25,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
     {
         public UnityAction<bool> OnRollbackStateChanged;
         private const int MaxTimeToWait = 600;
-        // How often to send between rounds. While fighting we send every frame
+        // How often to send between rounds. While a round is running we send every frame
         private const int DelayBetweenSends = 5;
         private int Time = 0;
         private byte PlayerId = byte.MaxValue;
@@ -34,7 +34,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private ESyncState CurrentSyncState;
         private EHRollbackInputSync InputSync;
         private int SendCounter;
-        // The round frame being simulated. GameState.r_CurrentFrame moves on before the frame is completely done
+        // InputSync counts frames from the start of the round (GetRoundFrame). Controllers and saved states use
+        // r_CurrentFrame, which keeps counting for the whole match.
+        // The round frame being simulated. GameState.GetRoundFrame moves on before the frame is completely done
         private int SimulatedFrame;
         private bool IsDisconnecting;
 
@@ -90,7 +92,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
                 return;
             }
 
-            if (GameState.r_MatchState != EHGameState.EMatchState.InMatch)
+            // The countdown is played in step like the fight, because inputs made during it can come out when the fight starts
+            if (!GameState.IsRoundRunning())
             {
                 // Both sides get through intros and round transitions on their own. Keep sending, so the other player
                 // gets the last inputs of the round
@@ -102,7 +105,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
             CorrectWrongPredictions();
             // The correction may have ended the round
-            if (GameState.r_MatchState == EHGameState.EMatchState.InMatch)
+            if (GameState.IsRoundRunning())
             {
                 SendFingerprintIfConfirmed();
                 UpdateMatchFrame();
@@ -112,7 +115,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private void UpdateMatchFrame()
         {
             int Frame = GameState.r_CurrentFrame;
-            if (InputSync.NeedsLocalInput(Frame))
+            int RoundFrame = GameState.GetRoundFrame();
+            if (InputSync.NeedsLocalInput(RoundFrame))
             {
                 EHBaseController LocalController = GameState.GetPlayerControllerByIndex(PlayerId - 1);
                 LocalController.TickInput();
@@ -120,7 +124,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             }
             SendInputs();
 
-            if (!InputSync.CanSimulateFrame(Frame))
+            if (!InputSync.CanSimulateFrame(RoundFrame))
             {
                 if (++Time > MaxTimeToWait) BeginDisconnect();
                 return;
@@ -130,7 +134,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
             GameSerializationManager.SaveGameState();
             // A held frame has been simulated before, when it was undone. Don't play its sounds twice
-            IsResimulating = InputSync.IsHeldFrame(Frame);
+            IsResimulating = InputSync.IsHeldFrame(RoundFrame);
             try
             {
                 base.FixedUpdate();
@@ -145,18 +149,18 @@ namespace EmptyHouseGames.ProjectHolo.Network
         private void CorrectWrongPredictions()
         {
             int FirstWrongFrame = InputSync.TakeRollbackFrame();
-            if (FirstWrongFrame < 0 || FirstWrongFrame >= GameState.r_CurrentFrame) return;
-            if (!RollbackAndReplay(FirstWrongFrame))
+            if (FirstWrongFrame < 0 || FirstWrongFrame >= GameState.GetRoundFrame()) return;
+            if (!RollbackAndReplay(GameState.r_RoundStartFrame + FirstWrongFrame))
             {
-                Debug.LogError($"Rollback failed: no saved state for frame {FirstWrongFrame} (current frame " +
-                               $"{GameState.r_CurrentFrame}). The players are now out of sync.");
+                Debug.LogError($"Rollback failed: no saved state for round frame {FirstWrongFrame} (current round frame " +
+                               $"{GameState.GetRoundFrame()}). The players are now out of sync.");
             }
         }
 
         // A KO only counts once we have both players' inputs for it
         protected override bool CanEndRound() => InputSync.IsFrameConfirmed(SimulatedFrame);
 
-        protected override void OnRoundEndBlocked(int Frame) => InputSync.HoldUntilConfirmed(Frame);
+        protected override void OnRoundEndBlocked(int Frame) => InputSync.HoldUntilConfirmed(Frame - GameState.r_RoundStartFrame);
 
         /// <summary>
         /// Sends the fingerprint of the next checked frame once nothing can change it anymore
@@ -165,9 +169,9 @@ namespace EmptyHouseGames.ProjectHolo.Network
         {
             int Frame = NextFingerprintFrame;
             // The save for a frame holds the state before it was simulated, so the frames before it must be confirmed
-            if (Frame >= GameState.r_CurrentFrame || !InputSync.IsFrameConfirmed(Frame - 1)) return;
+            if (Frame >= GameState.GetRoundFrame() || !InputSync.IsFrameConfirmed(Frame - 1)) return;
             NextFingerprintFrame += FingerprintInterval;
-            if (!GameSerializationManager.TryGetSavedFingerprint(Frame, out ulong Total, out ushort[] ObjectHashes)) return;
+            if (!GameSerializationManager.TryGetSavedFingerprint(GameState.r_RoundStartFrame + Frame, out ulong Total, out ushort[] ObjectHashes)) return;
 
             FStateFingerprint Fingerprint = new FStateFingerprint()
             {
@@ -223,8 +227,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
 
         public void OnInputPacketReceived(FInputPacket Packet)
         {
-            bool IsInMatch = GameState.r_MatchState == EHGameState.EMatchState.InMatch;
-            InputSync?.ReceivePacket(Packet, IsInMatch ? GameState.r_CurrentFrame : 0);
+            InputSync?.ReceivePacket(Packet, GameState.IsRoundRunning() ? GameState.GetRoundFrame() : 0);
         }
 
         private void SendInputs()
@@ -237,11 +240,12 @@ namespace EmptyHouseGames.ProjectHolo.Network
         /// </summary>
         private void AssignInputsForFrame()
         {
-            SimulatedFrame = GameState.r_CurrentFrame;
+            SimulatedFrame = GameState.GetRoundFrame();
+            int Frame = GameState.r_CurrentFrame;
             int LocalIndex = PlayerId - 1;
-            GameState.GetPlayerControllerByIndex(LocalIndex).AssignButtonInputAtFrame(SimulatedFrame,
+            GameState.GetPlayerControllerByIndex(LocalIndex).AssignButtonInputAtFrame(Frame,
                 (EHBaseController.EButtonInput)InputSync.GetLocalInputForFrame(SimulatedFrame));
-            GameState.GetPlayerControllerByIndex(1 - LocalIndex).AssignButtonInputAtFrame(SimulatedFrame,
+            GameState.GetPlayerControllerByIndex(1 - LocalIndex).AssignButtonInputAtFrame(Frame,
                 (EHBaseController.EButtonInput)InputSync.GetRemoteInputForFrame(SimulatedFrame));
         }
 

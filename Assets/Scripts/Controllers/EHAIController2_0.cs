@@ -84,6 +84,8 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
             PossessedCharacter.CharacterDamageComponent.OnCharacterHitEarly += OnCharacterHitEarly;
         }
 
+        public override bool TakesInputDuringCountdown() => false;
+
         // Called before the frame is simulated, only during InMatch. Produces this frame's input.
         public override void TickInput()
         {

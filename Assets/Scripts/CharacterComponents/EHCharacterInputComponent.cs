@@ -152,8 +152,7 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
                 return;
             }
             //Generate list of directional inputs and check against tree
-            int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
-            EHBaseController.EButtonInput LastButtonInput = CachedController.GetButtonInputAtFrame(CurrentFrame) & ValidateDirectionalInput;
+            EHBaseController.EButtonInput LastButtonInput = CachedController.CurrentInput & ValidateDirectionalInput;
             EDirectionalInput LastDirectionalInput = ButtonInputToDirectionalInput(LastButtonInput);
             int ButtonInputValue = (int) LastDirectionalInput;
             CachedAnimator.SetInteger(Anim_VerticalInput, (ButtonInputValue / 3) - 1);
@@ -164,9 +163,9 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
         private void CheckDirectionalInputs(EHBaseController.EButtonInput LastButtonInput, EDirectionalInput LastDirectionalInput)
         {
             int CurrentFrame = EHGameInstance.Instance.GameState.r_CurrentFrame;
-            int EndSearchFrame = Mathf.Max(CurrentFrame - DirectionalInputBuffer, 0);
+            int EndSearchFrame = Mathf.Max(CurrentFrame - DirectionalInputBuffer, EHGameInstance.Instance.GameState.r_RoundStartFrame);
             List<EDirectionalInput> DirectionalInputList = new List<EDirectionalInput> {LastDirectionalInput};
-            for (int i = CurrentFrame; i > EndSearchFrame; --i)
+            for (int i = CurrentFrame - 1; i > EndSearchFrame; --i)
             {
                 EHBaseController.EButtonInput CompareButtonInput = CachedController.GetButtonInputAtFrame(i) & ValidateDirectionalInput;
                 if (CompareButtonInput != LastButtonInput)
@@ -359,8 +358,7 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
 
         private EHBaseController.EButtonInput GetCurrentInput()
         {
-            EHGameState GameState = EHGameInstance.Instance.GameState;
-            return CachedController.GetButtonInputAtFrame(GameState.r_CurrentFrame);
+            return CachedController.CurrentInput;
         }
     
         public virtual void WriteState(EHStateWriter Writer)

@@ -151,10 +151,11 @@ namespace EmptyHouseGames.ProjectHolo.CharacterComponent
     
         public override void ResetCharacterInput()
         {
-            r_HorizontalChargeLastHoldFrame = 0;
-            r_HorizontalChargeLastReleaseFrame = 0;
-            r_VerticalChargeLastHoldFrame = 0;
-            r_VerticalChargeLastReleaseFrame = 0;
+            int RoundStartFrame = EHGameInstance.Instance.GameState.r_RoundStartFrame;
+            r_HorizontalChargeLastHoldFrame = RoundStartFrame;
+            r_HorizontalChargeLastReleaseFrame = RoundStartFrame;
+            r_VerticalChargeLastHoldFrame = RoundStartFrame;
+            r_VerticalChargeLastReleaseFrame = RoundStartFrame;
         }
     
         #region serialize functions
