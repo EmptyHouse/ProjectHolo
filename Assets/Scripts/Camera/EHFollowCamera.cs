@@ -50,7 +50,7 @@ namespace EmptyHouseGames.ProjectHolo.Camera
             set
             {
                 followCameraState.ZoomValue = value;
-                foreach (UnityEngine.Camera Cam in AssociatedCameras) Cam.orthographicSize = DefaultOrthographicSize * value;
+                ApplyZoomToCameras();
             }
         }
 
@@ -76,6 +76,14 @@ namespace EmptyHouseGames.ProjectHolo.Camera
             CachedMainCamera = AssociatedCameras[0];
             DefaultOrthographicSize = CachedMainCamera.orthographicSize;
             ZOffset = transform.position.z;
+
+            EHScreenAspect.OnScreenSizeChanged += ApplyZoomToCameras;
+            ApplyZoomToCameras();
+        }
+
+        private void OnDestroy()
+        {
+            EHScreenAspect.OnScreenSizeChanged -= ApplyZoomToCameras;
         }
 
         public void Start()
@@ -86,6 +94,13 @@ namespace EmptyHouseGames.ProjectHolo.Camera
             }
         }
         #endregion monobehaviour methods
+
+        // Display only: the saved zoom and the position math never include the screen's shape
+        private void ApplyZoomToCameras()
+        {
+            float OrthographicSize = EHScreenAspect.FitOrthographicSize(DefaultOrthographicSize * r_ZoomValue);
+            foreach (UnityEngine.Camera Cam in AssociatedCameras) Cam.orthographicSize = OrthographicSize;
+        }
 
         #region override methods
 

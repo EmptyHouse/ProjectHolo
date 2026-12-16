@@ -166,8 +166,8 @@ PlayerSettings:
   targetPixelDensity: 30
   resolutionScalingMode: 0
   resetResolutionOnWindowResize: 0
-  androidSupportedAspectRatio: 1
-  androidMaxAspectRatio: 2.1
+  androidSupportedAspectRatio: 2
+  androidMaxAspectRatio: 3
   applicationIdentifier:
     Android: com.EmptyHouseGames.OshiOshiPunch
     Standalone: com.EmptyHouseGames.OshiOshiPunch
