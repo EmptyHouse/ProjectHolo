@@ -145,8 +145,8 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         private static readonly ProfilerMarker RollbackTestMarker = new ProfilerMarker("Rollback.EditorTest");
 
         /// <summary>
-        /// Restores the save taken before the given round frame was simulated, then re-simulates up to where we were.
-        /// Replayed InMatch frames are saved again so later rollbacks use the corrected timeline.
+        /// Restores the save taken before the given frame was simulated, then re-simulates up to where we were.
+        /// Replayed frames are saved again so later rollbacks use the corrected timeline.
         /// </summary>
         /// <returns>False if there was no save for that frame. Nothing is changed in that case</returns>
         protected bool RollbackAndReplay(int Frame)
@@ -159,15 +159,15 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             }
             RemoveObjectsCreatedAfterTick(SavedTick);
 
-            // Replay exactly as many ticks as we rewound. Counting ticks instead of round frames means this always
-            // ends, even if a replayed frame ends the round (round frames stop advancing outside of InMatch).
+            // Replay exactly as many ticks as we rewound. Counting ticks instead of frames means this always
+            // ends, even if a replayed frame ends the round (frames stop advancing between rounds).
             IsResimulating = true;
             try
             {
                 int TicksToReplay = RealCurrentTick - SavedTick;
                 for (int i = 0; i < TicksToReplay; ++i)
                 {
-                    if (GameState.r_MatchState == EHGameState.EMatchState.InMatch)
+                    if (GameState.IsRoundRunning())
                     {
                         GameSerializationManager.SaveGameState();
                     }
@@ -250,7 +250,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             using ProfilerMarker.AutoScope MarkerScope = RollbackTestMarker.Auto();
             GameSerializationManager.CostReport.IsEnabled = EHCheatComponent.RollbackCostReport;
             GameSerializationManager.CostReport.SavesPerReport = EHCheatComponent.RollbackCostReportSaves;
-            if (GameState.r_MatchState != EHGameState.EMatchState.InMatch)
+            if (!GameState.IsRoundRunning())
             {
                 return;
             }
@@ -260,7 +260,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             int Interval = Mathf.Max(1, EHCheatComponent.RollbackTestInterval);
             int TargetFrame = Frame - RollbackFrames;
 
-            if (++RollbackTestFrameCounter % Interval == 0 && TargetFrame >= 0)
+            if (++RollbackTestFrameCounter % Interval == 0 && TargetFrame >= GameState.r_RoundStartFrame)
             {
                 if (!GameSerializationManager.HasSavedStateAtFrame(TargetFrame))
                 {
@@ -385,6 +385,9 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                     }
                     break;
                 case EHGameState.EMatchState.RoundStart:
+                    // The characters are held until the fight starts, but inputs already count
+                    if (!IsResimulating) UpdateControllerInputs();
+                    else UpdateReplayedControllerInputs();
                     UpdateGameFrame();
                     if (FramesPassed++ >= RoundStartFrameCount)
                     {
@@ -434,7 +437,12 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                     if (!IsResimulating) UpdateControllerInputs();
                     else UpdateReplayedControllerInputs();
                     UpdateGameFrame();
-                    if (GameState.TicksRemaining <= 0)
+                    if (GameState.r_MatchState != EHGameState.EMatchState.InMatch)
+                    {
+                        // A KO ended the round during this frame. It was played, so the next round starts after it
+                        GameState.AdvanceFrame();
+                    }
+                    else if (GameState.TicksRemaining <= 0)
                     {
                         OnRoundEnded();
                     }
@@ -500,6 +508,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         {
             foreach (EHBaseController Controller in GameState.PlayerControllers)
             {
+                if (GameState.AreCharactersHeld() && !Controller.TakesInputDuringCountdown()) continue;
                 Controller.TickInput();
             }
         }
@@ -614,13 +623,13 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             switch (EHGameInstance.Instance.GameState.r_MatchState)
             {
                 case EHGameState.EMatchState.InMatch:
-                    EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.GamePaused, false);
+                    EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.GamePaused);
                     EHGameInstance.Instance.GameHUD.PushScene(PauseMenuSceneName);
                     ((EHPauseScreen)EHGameInstance.Instance.GameHUD.ActiveScene).AssignPlayerControllerFromPlayerNum(PlayerNum);
                     return;
                 case EHGameState.EMatchState.GamePaused:
                     if (!(EHGameInstance.Instance.GameHUD.ActiveScene is EHPauseScreen)) return;
-                    EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.InMatch, false);
+                    EHGameInstance.Instance.GameState.SetMatchState(EHGameState.EMatchState.InMatch);
                     EHGameInstance.Instance.GameHUD.PopScene(PauseMenuSceneName);
                     return;
             }
@@ -768,10 +777,14 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         private void OnMatchStateChanged(EHGameState.EMatchState MatchState, EHGameState.EMatchState OldState)
         {
             FramesPassed = 0;
-            if (MatchState == EHGameState.EMatchState.InMatch && OldState != EHGameState.EMatchState.InMatch &&
-                OldState != EHGameState.EMatchState.GamePaused)
+            bool IsNewRound = MatchState == EHGameState.EMatchState.RoundStart ||
+                              // The countdown was skipped
+                              (MatchState == EHGameState.EMatchState.InMatch &&
+                               OldState != EHGameState.EMatchState.RoundStart &&
+                               OldState != EHGameState.EMatchState.GamePaused);
+            if (IsNewRound)
             {
-                // Round frames restart from 0 each round, so saves from the previous round would match the wrong frames
+                // We can't roll back into the previous round
                 GameSerializationManager.ClearAllSavedStates();
             }
             switch (MatchState)

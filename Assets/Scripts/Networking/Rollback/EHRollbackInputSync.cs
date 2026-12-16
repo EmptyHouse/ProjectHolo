@@ -21,7 +21,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
     /// Keeps track of both players' inputs in an online match, and guesses the other player's until they arrive.
     ///
     /// Two kinds of numbers are used here:
-    ///  - Round frame: EHGameState.r_CurrentFrame. Restarts at 0 every round.
+    ///  - Round frame: EHGameState.GetRoundFrame. Restarts at 0 every round.
     ///  - Match input number: counts inputs and never restarts, so a late packet can't be mistaken for another round's.
     /// An input made on round frame F has the number RoundOffset + F, and is used InputDelay frames later.
     ///
@@ -33,7 +33,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         // Must stay well below EHGameSerializationManager.MaxRollbackFrames
         public const int MaxPredictionFrames = 8;
         private const int MaxInputsPerPacket = 64;
-        // About 18 minutes of fighting. The numbers must fit in a ushort
+        // About 18 minutes of rounds. The numbers must fit in a ushort
         private const int MaxInputs = ushort.MaxValue;
         private const int FramesPerTimeSync = 10;
 

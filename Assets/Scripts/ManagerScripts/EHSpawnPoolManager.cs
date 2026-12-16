@@ -121,6 +121,9 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             }
             EHSpawnableActor NewObject = GetNextAvailablePooledObject(Prefab, Owner);
             NewObject.transform.SetParent(null);
+            // Changing parents makes Unity recalculate the scale, which can round to slightly off 1 if the object is
+            // rotated. Set it back to the saved value, or players would differ after one of them rolls back
+            NewObject.r_Scale = NewObject.r_Scale;
             NewObject.r_Position = Position;
             NewObject.OnSpawned();
             return (T)NewObject;

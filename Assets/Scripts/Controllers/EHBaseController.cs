@@ -27,7 +27,9 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         }
 
         #region const values
-        protected const int InputHistorySize = 10000;
+        // Enough for about 18 minutes, which is 10 rounds that run out the clock (a match is 3 at most) and the same
+        // limit online matches have. Training can go on longer than that, and then overwrites its oldest inputs
+        protected const int InputHistorySize = 65536;
         #endregion const values
 
         #region members
@@ -44,11 +46,20 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         /// rollback, so it must only depend on state the controller saves.
         /// </summary>
         public virtual bool IsSimulationDriven => false;
-        // The input history throughout one round
+        /// <summary>
+        /// False for controllers that only start playing once the countdown of a round is over (CPUs)
+        /// </summary>
+        public virtual bool TakesInputDuringCountdown() => true;
+        // The inputs of the whole match, by EHGameState.r_CurrentFrame. Every round continues where the last one ended
         protected EButtonInput[] InputHistory = new EButtonInput[InputHistorySize];
         protected int CurrentFrame => EHGameInstance.Instance.GameState.r_CurrentFrame;
-        public EButtonInput CurrentInput => InputHistory[EHMath.Mod(CurrentFrame, InputHistorySize)];
-        public EButtonInput PreviousInput => InputHistory[EHMath.Mod(CurrentFrame - 1, InputHistorySize)];
+        // Nothing between rounds. The input delay can leave inputs waiting when a round ends, and the frame stands still
+        // until the next round, so they would be pressed over and over
+        public EButtonInput CurrentInput => EHGameInstance.Instance.GameState.IsRoundRunning()
+            ? InputHistory[EHMath.Mod(CurrentFrame, InputHistorySize)] : EButtonInput.None;
+        // Nothing on the first frame of a round, so buttons held when the last round ended are not released in this one
+        public EButtonInput PreviousInput => CurrentFrame <= EHGameInstance.Instance.GameState.r_RoundStartFrame
+            ? EButtonInput.None : InputHistory[EHMath.Mod(CurrentFrame - 1, InputHistorySize)];
         public byte PlayerNum { get; set; }
         #endregion members
 
@@ -148,11 +159,6 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
             return GetButtonHeld(EButtonInput.Down) ? -1 : 0;
         }
         #endregion getter methods
-        public void ResetController()
-        {
-            InputHistory = new EButtonInput[InputHistorySize];// this should be saved in the future when we change rounds...
-        }
-
         public EHBaseController GetOpponentController()
         {
             return EHGameInstance.Instance.GameState.GetOpponentController(this);
@@ -177,7 +183,7 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
             string DebugString = "";
             for (int i = 0; i < CurrentFrame; ++i)
             {
-                DebugString += $"Frame {i} Input {(int)InputHistory[i]}\n";
+                DebugString += $"Frame {i} Input {(int)GetButtonInputAtFrame(i)}\n";
             }
             Debug.Log(DebugString);
         }

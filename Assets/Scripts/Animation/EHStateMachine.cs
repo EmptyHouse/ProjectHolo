@@ -6,6 +6,8 @@ using EmptyHouseGames.ProjectHolo.Network;
 using UnityEngine.Events;
 
 using EmptyHouseGames.ProjectHolo.CharacterComponent;
+using EmptyHouseGames.ProjectHolo.Characters;
+using EmptyHouseGames.ProjectHolo.Managers;
 
 namespace EmptyHouseGames.ProjectHolo.Animation
 {
@@ -252,9 +254,18 @@ public class EHStateMachineStateHolder
         }
         #endregion monobehaviour methods
 
+        // Characters stay in their idle during the countdown of a round. Inputs still set and buffer triggers as usual, so
+        // what is left in the buffer when the fight starts comes out on its first frame
+        private bool ShouldHoldTransitions()
+        {
+            if (AssociatedActor is not EHPlayableCharacter) return false;
+            EHGameState GameState = EHGameInstance.Instance.GameState;
+            return GameState && GameState.AreCharactersHeld();
+        }
+
         public void UpdateAnimationFrame()
         {
-            EvaluateTransitionState();
+            if (!ShouldHoldTransitions()) EvaluateTransitionState();
             CurrentClip.GetClipData(out int AnimationHash, out float AnimationTime);
             CurrentClip.GetClipFrame(out _, out int AnimationFrame);
             PlayAnimationAt(AnimationHash, AnimationTime, AnimationFrame);

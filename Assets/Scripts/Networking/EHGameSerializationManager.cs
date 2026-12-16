@@ -21,7 +21,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
     /// Saved states are kept in a fixed size ring buffer indexed by simulation tick, so memory never grows and a saved
     /// state can be loaded any number of times (two late packets that point at the same frame both roll back correctly).
     /// Every save is labeled with two numbers:
-    ///  - Frame: EHGameState.r_CurrentFrame. Resets every round. This is the number the network input code talks in.
+    ///  - Frame: EHGameState.r_CurrentFrame. Only advances while a round is running (countdown or fight).
     ///  - Tick: EHGameState.r_SimulationTick. Never resets during a match. Used to decide which objects were created
     ///          after the save and must be removed when we roll back to it.
     /// </summary>
@@ -118,7 +118,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
 
         /// <summary>
-        /// Returns true if we have a saved state for the frame passed in (in round frames, EHGameState.r_CurrentFrame)
+        /// Returns true if we have a saved state for the frame passed in (EHGameState.r_CurrentFrame)
         /// </summary>
         public bool HasSavedStateAtFrame(int Frame) => FindSavedStateIndex(Frame) >= 0;
 
@@ -178,7 +178,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         /// NOTE: this only restores state. Objects that were created after the save still exist in the scene;
         /// the game mode is responsible for destroying them (see EHLocalGameMode.RemoveObjectsCreatedAfterTick)
         /// </summary>
-        /// <param name="Frame">The round frame to restore</param>
+        /// <param name="Frame">The frame to restore</param>
         /// <param name="SavedTick">The simulation tick of the save that was loaded</param>
         /// <returns>False if no save exists for that frame (it is too old or was never saved)</returns>
         /// <summary>
@@ -249,7 +249,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
         }
 
         /// <summary>
-        /// Throws away every saved state. Call this when frame numbers restart (a new round begins)
+        /// Throws away every saved state. Call this when a new round begins
         /// </summary>
         public void ClearAllSavedStates()
         {
@@ -321,7 +321,7 @@ namespace EmptyHouseGames.ProjectHolo.Network
             for (int i = 0; i < SavedStates.Length; ++i)
             {
                 if (!SavedStates[i].IsValid || SavedStates[i].Frame != Frame) continue;
-                // Frames do not advance outside of InMatch, so in theory more than one save can share a frame number.
+                // Frames do not advance between rounds, so in theory more than one save can share a frame number.
                 // The most recent one is the one that belongs to the current timeline.
                 if (BestIndex < 0 || SavedStates[i].Tick > SavedStates[BestIndex].Tick)
                 {
