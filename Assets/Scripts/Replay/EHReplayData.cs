@@ -42,6 +42,11 @@ namespace EmptyHouseGames.ProjectHolo.Replay
         // Raise this when the layout changes
         public const ushort FormatVersion = 1;
 
+        /// <summary>
+        /// The last finished local or online match is saved here, over the one before it
+        /// </summary>
+        public static string LastMatchPath => Path.Combine(Application.persistentDataPath, "Replays", "LastMatch.hreplay");
+
         // Replays only play out the same on the version they were recorded on
         public string GameVersion = "";
         public string WorldId = "";

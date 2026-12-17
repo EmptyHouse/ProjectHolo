@@ -13,6 +13,7 @@ using EmptyHouseGames.ProjectHolo.Debugging;
 using EmptyHouseGames.ProjectHolo.GameplayEffects;
 using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.PlayerState;
+using EmptyHouseGames.ProjectHolo.Replay;
 using EmptyHouseGames.ProjectHolo.UI.Game;
 using EmptyHouseGames.ProjectHolo.UI.HUD;
 using EmptyHouseGames.ProjectHolo.World;
@@ -790,6 +791,8 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             switch (MatchState)
             {
                 case EHGameState.EMatchState.EndWinPose:
+                    // Not in EndMatch: that starts in the middle of the KO frame, which still has to be counted
+                    if (SavesReplays) SaveLastMatchReplay();
                     foreach (EHBaseController Controller in GameState.PlayerControllers)
                     {
                         if (Controller.PlayerState.r_RoundsWon >= GameState.TotalRoundsToWin)
@@ -799,6 +802,24 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                         }
                     }
                     return;
+            }
+        }
+
+        /// <summary>
+        /// True if a finished match in this mode should be saved as a replay
+        /// </summary>
+        protected virtual bool SavesReplays => true;
+
+        private void SaveLastMatchReplay()
+        {
+            try
+            {
+                EHReplayData.CreateFromMatch(EHGameInstance.Instance.GameConfig, GameState)?.Save(EHReplayData.LastMatchPath);
+            }
+            catch (System.Exception Error) when (Error is System.IO.IOException || Error is System.UnauthorizedAccessException)
+            {
+                // A full or locked disk shouldn't get in the way of finishing the match
+                Debug.LogError($"Could not save the replay: {Error.Message}");
             }
         }
 
@@ -893,6 +914,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         Local,
         Training,
         Networked,
+        Replay,
     }
 
     /// <summary>
