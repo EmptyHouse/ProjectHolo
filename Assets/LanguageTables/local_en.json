@@ -337,6 +337,26 @@
             "Value": "Back"
         },
         {
+            "Key": "Rpl_Speed",
+            "Value": "Speed"
+        },
+        {
+            "Key": "Rpl_Step",
+            "Value": "Next Frame"
+        },
+        {
+            "Key": "Rpl_Menu",
+            "Value": "Menu"
+        },
+        {
+            "Key": "Rpl_Paused",
+            "Value": "Paused"
+        },
+        {
+            "Key": "Rpl_Restart",
+            "Value": "Restart"
+        },
+        {
             "Key": "Char_Gura",
             "Value": "Gawr Gura"
         },
