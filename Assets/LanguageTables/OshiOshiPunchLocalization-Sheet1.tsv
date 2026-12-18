@@ -59,6 +59,15 @@ Gam_Lding	Loading...	加载中…	載入中…	読み込み中…	memuat…	Carg
 Gam_Win	{0} Wins!	{0} 大获成功!	{0} 旗開得勝!	{0}あなたの勝ちです！	{0} Anda menang!	{0}¡Gana!
 Gam_Draw	Draw	双方平手	平局	勝負なし	Draw	Draw
 Gam_lose	Come on!	不要放弃!	多多練習!	心を失わないでください!	Jangan patah semangat	Esforzarse más
+End_Title	Match Over	比赛结束	比賽結束	試合終了	Selesai	Fin del combate
+End_Rematch	Rematch	再战一场	再戰一場	再戦	Tanding Ulang	Revancha
+End_ChrSel	Character Select	选择角色	選擇角色	キャラクター選択	Pilih Karakter	Elegir personaje
+End_StgSel	Stage Select	选择场地	選擇場地	ステージ選択	Pilih Arena	Elegir escenario
+End_SavRpl	Save Replay	保存回放	保存重播	リプレイを保存	Simpan Replay	Guardar repetición
+End_RplSaved	Replay Saved	回放已保存	重播已保存	保存しました	Replay Tersimpan	Repetición guardada
+End_RplFail	Save Failed	保存失败	保存失敗	保存に失敗しました	Gagal Menyimpan	Error al guardar
+End_Leave	Leave	离开	離開	退出する	Keluar	Salir
+End_TimeLeft	Leaving in {0}	{0}秒后离开	{0}秒後離開	あと{0}秒で退出	Keluar dalam {0}	Saliendo en {0}
 Char_Gura	Gawr Gura	噶呜・古拉	噶呜・古拉	がうる·ぐら	Gawr Gura	Gawr Gura
 Char_Ina	Ninomae Ina'nis	一伊那尓栖	一伊那尓栖	一伊那尓栖	Ninomae Ina'nis	Ninomae Ina'nis
 Char_Kiara	Takanashi Kiara	小鸟游琪亚拉	小鸟游琪亚拉	小鳥遊キアラ	Takanashi Kiara	Takanashi Kiara

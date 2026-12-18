@@ -241,6 +241,42 @@
             "Value": "Jangan patah semangat"
         },
         {
+            "Key": "End_Title",
+            "Value": "Selesai"
+        },
+        {
+            "Key": "End_Rematch",
+            "Value": "Tanding Ulang"
+        },
+        {
+            "Key": "End_ChrSel",
+            "Value": "Pilih Karakter"
+        },
+        {
+            "Key": "End_StgSel",
+            "Value": "Pilih Arena"
+        },
+        {
+            "Key": "End_SavRpl",
+            "Value": "Simpan Replay"
+        },
+        {
+            "Key": "End_RplSaved",
+            "Value": "Replay Tersimpan"
+        },
+        {
+            "Key": "End_RplFail",
+            "Value": "Gagal Menyimpan"
+        },
+        {
+            "Key": "End_Leave",
+            "Value": "Keluar"
+        },
+        {
+            "Key": "End_TimeLeft",
+            "Value": "Keluar dalam {0}"
+        },
+        {
             "Key": "Char_Gura",
             "Value": "Gawr Gura"
         },

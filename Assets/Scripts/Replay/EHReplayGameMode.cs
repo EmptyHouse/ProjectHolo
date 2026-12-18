@@ -15,7 +15,7 @@ namespace EmptyHouseGames.ProjectHolo.Replay
         // Set by PlayReplay, for the game mode of the scene it loads
         private static EHReplayData ReplayToPlay;
 
-        protected override bool SavesReplays => false;
+        protected override bool UsesEndMatchMenu() => false;
 
         /// <summary>
         /// Leaves the current scene and plays the replay

@@ -76,6 +76,10 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
                     anim.Play(Anim_EndMatch);
                     SetWinnerText();
                     return;;
+                case EHGameState.EMatchState.VictoryScreen:
+                    // It would stick out from behind the end of match menu
+                    WinnerText.GetComponent<TMP_Text>().enabled = false;
+                    return;
                 case EHGameState.EMatchState.EndMatchTransition:
                     FadeUI.FadeIn(1);
                     return;

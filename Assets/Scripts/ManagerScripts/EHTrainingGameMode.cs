@@ -25,7 +25,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         private ESpawnRegion TrainingSpawnRegion;
         private bool IsSpawnFlipped;
 
-        protected override bool SavesReplays => false;
+        protected override bool UsesEndMatchMenu() => false;
 
         public override void InitializeGameMode(FWorldSettings WorldSettings)
         {

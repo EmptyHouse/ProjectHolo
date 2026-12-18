@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using UnityEngine;
@@ -42,10 +43,22 @@ namespace EmptyHouseGames.ProjectHolo.Replay
         // Raise this when the layout changes
         public const ushort FormatVersion = 1;
 
+        public const string FileExtension = ".hreplay";
+
         /// <summary>
-        /// The last finished local or online match is saved here, over the one before it
+        /// The folder that saved replays go in. It doesn't exist until the first one is saved
         /// </summary>
-        public static string LastMatchPath => Path.Combine(Application.persistentDataPath, "Replays", "LastMatch.hreplay");
+        public static string GetReplayFolder() => Path.Combine(Application.persistentDataPath, "Replays");
+
+        /// <summary>
+        /// A path in the replay folder named after the current time and the characters
+        /// </summary>
+        public string GetNewFilePath()
+        {
+            string SaveTime = DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture);
+            string Characters = string.Join("_vs_", Players.ConvertAll(Player => Player.CharacterId));
+            return Path.Combine(GetReplayFolder(), $"{SaveTime}_{Characters}{FileExtension}");
+        }
 
         // Replays only play out the same on the version they were recorded on
         public string GameVersion = "";

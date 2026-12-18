@@ -241,6 +241,42 @@
             "Value": "\u5fc3\u3092\u5931\u308f\u306a\u3044\u3067\u304f\u3060\u3055\u3044!"
         },
         {
+            "Key": "End_Title",
+            "Value": "\u8a66\u5408\u7d42\u4e86"
+        },
+        {
+            "Key": "End_Rematch",
+            "Value": "\u518d\u6226"
+        },
+        {
+            "Key": "End_ChrSel",
+            "Value": "\u30ad\u30e3\u30e9\u30af\u30bf\u30fc\u9078\u629e"
+        },
+        {
+            "Key": "End_StgSel",
+            "Value": "\u30b9\u30c6\u30fc\u30b8\u9078\u629e"
+        },
+        {
+            "Key": "End_SavRpl",
+            "Value": "\u30ea\u30d7\u30ec\u30a4\u3092\u4fdd\u5b58"
+        },
+        {
+            "Key": "End_RplSaved",
+            "Value": "\u4fdd\u5b58\u3057\u307e\u3057\u305f"
+        },
+        {
+            "Key": "End_RplFail",
+            "Value": "\u4fdd\u5b58\u306b\u5931\u6557\u3057\u307e\u3057\u305f"
+        },
+        {
+            "Key": "End_Leave",
+            "Value": "\u9000\u51fa\u3059\u308b"
+        },
+        {
+            "Key": "End_TimeLeft",
+            "Value": "\u3042\u3068{0}\u79d2\u3067\u9000\u51fa"
+        },
+        {
             "Key": "Char_Gura",
             "Value": "\u304c\u3046\u308b\u00b7\u3050\u3089"
         },

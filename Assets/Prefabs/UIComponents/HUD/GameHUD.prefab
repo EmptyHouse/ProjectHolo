@@ -1350,6 +1350,8 @@ MonoBehaviour:
     Scene: {fileID: 8822483403382084036}
   - Id: Notice
     Scene: {fileID: 7416493319106698427}
+  - Id: EndMatch
+    Scene: {fileID: 4197271902226548329}
   PlayerUIList:
   - {fileID: 8827208974438084491}
   - {fileID: 404012501651837436}
@@ -2040,6 +2042,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4576c670e5fc46459cb476ab1e2a95e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4197271902226548329 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3003288187994581128, guid: f2e9885ca49c3aa408584cd2b02101c3, type: 3}
+  m_PrefabInstance: {fileID: 1410302056077078241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 125cdd97af9d3d34c9213ebfd764eac0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &4931970364976801687 stripped

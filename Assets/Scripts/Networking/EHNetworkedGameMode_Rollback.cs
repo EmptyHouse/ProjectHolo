@@ -264,6 +264,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
             AssignInputsForFrame();
         }
 
+        public override bool IsOnlineMatch() => true;
+
         public override void PauseGame(int PlayerNum)
         {
             // Don't allow pausing during networked games. It would stop only the local player and desync the match

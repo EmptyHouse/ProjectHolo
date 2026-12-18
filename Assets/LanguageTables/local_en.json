@@ -241,6 +241,42 @@
             "Value": "Come on!"
         },
         {
+            "Key": "End_Title",
+            "Value": "Match Over"
+        },
+        {
+            "Key": "End_Rematch",
+            "Value": "Rematch"
+        },
+        {
+            "Key": "End_ChrSel",
+            "Value": "Character Select"
+        },
+        {
+            "Key": "End_StgSel",
+            "Value": "Stage Select"
+        },
+        {
+            "Key": "End_SavRpl",
+            "Value": "Save Replay"
+        },
+        {
+            "Key": "End_RplSaved",
+            "Value": "Replay Saved"
+        },
+        {
+            "Key": "End_RplFail",
+            "Value": "Save Failed"
+        },
+        {
+            "Key": "End_Leave",
+            "Value": "Leave"
+        },
+        {
+            "Key": "End_TimeLeft",
+            "Value": "Leaving in {0}"
+        },
+        {
             "Key": "Char_Gura",
             "Value": "Gawr Gura"
         },
