@@ -83,6 +83,11 @@ Rpl_DelFail	Couldn't delete the replay	无法删除此回放	無法刪除此重�
 Ui_No	No	否	否	いいえ	Tidak	No
 Ui_Yes	Yes	是	是	はい	Ya	Sí
 Ui_Back	Back	返回	返回	戻る	Kembali	Volver
+Rpl_Speed	Speed	速度	速度	速度	Kecepatan	Velocidad
+Rpl_Step	Next Frame	前进一格	前進一格	1コマ進む	Frame Berikut	Siguiente cuadro
+Rpl_Menu	Menu	选单	選單	メニュー	Menu	Menú
+Rpl_Paused	Paused	暂停中	暫停中	一時停止中	Dijeda	En pausa
+Rpl_Restart	Restart	重新开始	重新開始	最初から	Ulangi	Reiniciar
 Char_Gura	Gawr Gura	噶呜・古拉	噶呜・古拉	がうる·ぐら	Gawr Gura	Gawr Gura
 Char_Ina	Ninomae Ina'nis	一伊那尓栖	一伊那尓栖	一伊那尓栖	Ninomae Ina'nis	Ninomae Ina'nis
 Char_Kiara	Takanashi Kiara	小鸟游琪亚拉	小鸟游琪亚拉	小鳥遊キアラ	Takanashi Kiara	Takanashi Kiara

@@ -191,13 +191,13 @@ PrefabInstance:
       value: atlantis
       objectReference: {fileID: 0}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
+      propertyPath: WorldSettings.GameHUD
+      value: 
+      objectReference: {fileID: 1220524677809179030, guid: 0ba618c92aba84941a90e1c3599f21e8, type: 3}
+    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: WorldSettings.GameMode
       value: 
       objectReference: {fileID: 6120934785527190003, guid: d5441b77460241d38459852853ac3af6, type: 3}
-    - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
-      propertyPath: WorldSettings.GameHUD
-      value: 
-      objectReference: {fileID: 8354434754699164320, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
     - target: {fileID: 929173332138921839, guid: 3698635276042724c9734d4f01dad24a, type: 3}
       propertyPath: GameConfig.GameModeType
       value: 2
