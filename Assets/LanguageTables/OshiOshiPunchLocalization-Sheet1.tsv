@@ -68,6 +68,11 @@ End_RplSaved	Replay Saved	回放已保存	重播已保存	保存しました	Rep
 End_RplFail	Save Failed	保存失败	保存失敗	保存に失敗しました	Gagal Menyimpan	Error al guardar
 End_Leave	Leave	离开	離開	退出する	Keluar	Salir
 End_TimeLeft	Leaving in {0}	{0}秒后离开	{0}秒後離開	あと{0}秒で退出	Keluar dalam {0}	Saliendo en {0}
+Rpl_Speed	Speed	速度	速度	速度	Kecepatan	Velocidad
+Rpl_Step	Next Frame	前进一格	前進一格	1コマ進む	Frame Berikut	Siguiente cuadro
+Rpl_Menu	Menu	选单	選單	メニュー	Menu	Menú
+Rpl_Paused	Paused	暂停中	暫停中	一時停止中	Dijeda	En pausa
+Rpl_Restart	Restart	重新开始	重新開始	最初から	Ulangi	Reiniciar
 Char_Gura	Gawr Gura	噶呜・古拉	噶呜・古拉	がうる·ぐら	Gawr Gura	Gawr Gura
 Char_Ina	Ninomae Ina'nis	一伊那尓栖	一伊那尓栖	一伊那尓栖	Ninomae Ina'nis	Ninomae Ina'nis
 Char_Kiara	Takanashi Kiara	小鸟游琪亚拉	小鸟游琪亚拉	小鳥遊キアラ	Takanashi Kiara	Takanashi Kiara

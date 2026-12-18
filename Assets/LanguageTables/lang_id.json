@@ -277,6 +277,26 @@
             "Value": "Keluar dalam {0}"
         },
         {
+            "Key": "Rpl_Speed",
+            "Value": "Kecepatan"
+        },
+        {
+            "Key": "Rpl_Step",
+            "Value": "Frame Berikut"
+        },
+        {
+            "Key": "Rpl_Menu",
+            "Value": "Menu"
+        },
+        {
+            "Key": "Rpl_Paused",
+            "Value": "Dijeda"
+        },
+        {
+            "Key": "Rpl_Restart",
+            "Value": "Ulangi"
+        },
+        {
             "Key": "Char_Gura",
             "Value": "Gawr Gura"
         },

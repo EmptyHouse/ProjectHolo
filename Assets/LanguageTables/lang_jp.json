@@ -277,6 +277,26 @@
             "Value": "\u3042\u3068{0}\u79d2\u3067\u9000\u51fa"
         },
         {
+            "Key": "Rpl_Speed",
+            "Value": "\u901f\u5ea6"
+        },
+        {
+            "Key": "Rpl_Step",
+            "Value": "1\u30b3\u30de\u9032\u3080"
+        },
+        {
+            "Key": "Rpl_Menu",
+            "Value": "\u30e1\u30cb\u30e5\u30fc"
+        },
+        {
+            "Key": "Rpl_Paused",
+            "Value": "\u4e00\u6642\u505c\u6b62\u4e2d"
+        },
+        {
+            "Key": "Rpl_Restart",
+            "Value": "\u6700\u521d\u304b\u3089"
+        },
+        {
             "Key": "Char_Gura",
             "Value": "\u304c\u3046\u308b\u00b7\u3050\u3089"
         },
