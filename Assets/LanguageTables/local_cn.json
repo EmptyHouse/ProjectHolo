@@ -277,6 +277,66 @@
             "Value": "{0}\u79d2\u540e\u79bb\u5f00"
         },
         {
+            "Key": "Lby_Extras",
+            "Value": "\u66f4\u591a\u5185\u5bb9"
+        },
+        {
+            "Key": "Des_Extras",
+            "Value": "\u8bad\u7ec3\u3001\u56de\u653e\u7b49\u66f4\u591a\u5185\u5bb9"
+        },
+        {
+            "Key": "Lby_Replays",
+            "Value": "\u56de\u653e"
+        },
+        {
+            "Key": "Des_Replays",
+            "Value": "\u89c2\u770b\u5df2\u4fdd\u5b58\u7684\u6bd4\u8d5b"
+        },
+        {
+            "Key": "Rpl_Empty",
+            "Value": "\u6ca1\u6709\u5df2\u4fdd\u5b58\u7684\u56de\u653e"
+        },
+        {
+            "Key": "Rpl_Unreadable",
+            "Value": "\u65e0\u6cd5\u8bfb\u53d6\u6b64\u56de\u653e"
+        },
+        {
+            "Key": "Rpl_Play",
+            "Value": "\u64ad\u653e"
+        },
+        {
+            "Key": "Rpl_Delete",
+            "Value": "\u5220\u9664"
+        },
+        {
+            "Key": "Rpl_StartAsk",
+            "Value": "\u5f00\u59cb\u64ad\u653e\u56de\u653e\u5417\uff1f"
+        },
+        {
+            "Key": "Rpl_DelAsk",
+            "Value": "\u786e\u5b9a\u8981\u5220\u9664\u6b64\u56de\u653e\u5417\uff1f"
+        },
+        {
+            "Key": "Rpl_CantPlay",
+            "Value": "\u65e0\u6cd5\u64ad\u653e\u6b64\u56de\u653e"
+        },
+        {
+            "Key": "Rpl_DelFail",
+            "Value": "\u65e0\u6cd5\u5220\u9664\u6b64\u56de\u653e"
+        },
+        {
+            "Key": "Ui_No",
+            "Value": "\u5426"
+        },
+        {
+            "Key": "Ui_Yes",
+            "Value": "\u662f"
+        },
+        {
+            "Key": "Ui_Back",
+            "Value": "\u8fd4\u56de"
+        },
+        {
             "Key": "Char_Gura",
             "Value": "\u5676\u545c\u30fb\u53e4\u62c9"
         },

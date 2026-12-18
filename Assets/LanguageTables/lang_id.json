@@ -277,6 +277,66 @@
             "Value": "Keluar dalam {0}"
         },
         {
+            "Key": "Lby_Extras",
+            "Value": "Ekstra"
+        },
+        {
+            "Key": "Des_Extras",
+            "Value": "Latihan, replay, dan lainnya"
+        },
+        {
+            "Key": "Lby_Replays",
+            "Value": "Replay"
+        },
+        {
+            "Key": "Des_Replays",
+            "Value": "Tonton pertandingan tersimpan"
+        },
+        {
+            "Key": "Rpl_Empty",
+            "Value": "Tidak ada replay tersimpan"
+        },
+        {
+            "Key": "Rpl_Unreadable",
+            "Value": "Replay ini tidak dapat dibaca"
+        },
+        {
+            "Key": "Rpl_Play",
+            "Value": "Putar"
+        },
+        {
+            "Key": "Rpl_Delete",
+            "Value": "Hapus"
+        },
+        {
+            "Key": "Rpl_StartAsk",
+            "Value": "Mulai replay?"
+        },
+        {
+            "Key": "Rpl_DelAsk",
+            "Value": "Yakin ingin menghapus replay ini?"
+        },
+        {
+            "Key": "Rpl_CantPlay",
+            "Value": "Replay ini tidak dapat diputar"
+        },
+        {
+            "Key": "Rpl_DelFail",
+            "Value": "Gagal menghapus replay"
+        },
+        {
+            "Key": "Ui_No",
+            "Value": "Tidak"
+        },
+        {
+            "Key": "Ui_Yes",
+            "Value": "Ya"
+        },
+        {
+            "Key": "Ui_Back",
+            "Value": "Kembali"
+        },
+        {
             "Key": "Char_Gura",
             "Value": "Gawr Gura"
         },

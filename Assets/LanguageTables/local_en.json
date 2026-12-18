@@ -277,6 +277,66 @@
             "Value": "Leaving in {0}"
         },
         {
+            "Key": "Lby_Extras",
+            "Value": "Extras"
+        },
+        {
+            "Key": "Des_Extras",
+            "Value": "Training, replays and more"
+        },
+        {
+            "Key": "Lby_Replays",
+            "Value": "Replays"
+        },
+        {
+            "Key": "Des_Replays",
+            "Value": "Watch your saved matches"
+        },
+        {
+            "Key": "Rpl_Empty",
+            "Value": "No saved replays"
+        },
+        {
+            "Key": "Rpl_Unreadable",
+            "Value": "Can't read this replay"
+        },
+        {
+            "Key": "Rpl_Play",
+            "Value": "Play"
+        },
+        {
+            "Key": "Rpl_Delete",
+            "Value": "Delete"
+        },
+        {
+            "Key": "Rpl_StartAsk",
+            "Value": "Start replay?"
+        },
+        {
+            "Key": "Rpl_DelAsk",
+            "Value": "Are you sure you want to delete this replay?"
+        },
+        {
+            "Key": "Rpl_CantPlay",
+            "Value": "Can't play this replay"
+        },
+        {
+            "Key": "Rpl_DelFail",
+            "Value": "Couldn't delete the replay"
+        },
+        {
+            "Key": "Ui_No",
+            "Value": "No"
+        },
+        {
+            "Key": "Ui_Yes",
+            "Value": "Yes"
+        },
+        {
+            "Key": "Ui_Back",
+            "Value": "Back"
+        },
+        {
             "Key": "Char_Gura",
             "Value": "Gawr Gura"
         },

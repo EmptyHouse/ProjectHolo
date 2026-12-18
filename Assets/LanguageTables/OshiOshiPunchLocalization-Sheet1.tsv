@@ -68,6 +68,21 @@ End_RplSaved	Replay Saved	回放已保存	重播已保存	保存しました	Rep
 End_RplFail	Save Failed	保存失败	保存失敗	保存に失敗しました	Gagal Menyimpan	Error al guardar
 End_Leave	Leave	离开	離開	退出する	Keluar	Salir
 End_TimeLeft	Leaving in {0}	{0}秒后离开	{0}秒後離開	あと{0}秒で退出	Keluar dalam {0}	Saliendo en {0}
+Lby_Extras	Extras	更多内容	更多內容	おまけ	Ekstra	Extras
+Des_Extras	Training, replays and more	训练、回放等更多内容	訓練、重播等更多內容	練習やリプレイなど	Latihan, replay, dan lainnya	Entrenamiento, repeticiones y más
+Lby_Replays	Replays	回放	重播	リプレイ	Replay	Repeticiones
+Des_Replays	Watch your saved matches	观看已保存的比赛	觀看已保存的比賽	保存した試合を見る	Tonton pertandingan tersimpan	Mira tus combates guardados
+Rpl_Empty	No saved replays	没有已保存的回放	沒有已保存的重播	保存されたリプレイはありません	Tidak ada replay tersimpan	No hay repeticiones guardadas
+Rpl_Unreadable	Can't read this replay	无法读取此回放	無法讀取此重播	このリプレイは読み込めません	Replay ini tidak dapat dibaca	No se puede leer esta repetición
+Rpl_Play	Play	播放	播放	再生	Putar	Reproducir
+Rpl_Delete	Delete	删除	刪除	削除	Hapus	Eliminar
+Rpl_StartAsk	Start replay?	开始播放回放吗？	開始播放重播嗎？	リプレイを再生しますか？	Mulai replay?	¿Iniciar repetición?
+Rpl_DelAsk	Are you sure you want to delete this replay?	确定要删除此回放吗？	確定要刪除此重播嗎？	このリプレイを削除してもよろしいですか？	Yakin ingin menghapus replay ini?	¿Seguro que quieres eliminar esta repetición?
+Rpl_CantPlay	Can't play this replay	无法播放此回放	無法播放此重播	このリプレイは再生できません	Replay ini tidak dapat diputar	No se puede reproducir esta repetición
+Rpl_DelFail	Couldn't delete the replay	无法删除此回放	無法刪除此重播	リプレイを削除できませんでした	Gagal menghapus replay	No se pudo eliminar la repetición
+Ui_No	No	否	否	いいえ	Tidak	No
+Ui_Yes	Yes	是	是	はい	Ya	Sí
+Ui_Back	Back	返回	返回	戻る	Kembali	Volver
 Char_Gura	Gawr Gura	噶呜・古拉	噶呜・古拉	がうる·ぐら	Gawr Gura	Gawr Gura
 Char_Ina	Ninomae Ina'nis	一伊那尓栖	一伊那尓栖	一伊那尓栖	Ninomae Ina'nis	Ninomae Ina'nis
 Char_Kiara	Takanashi Kiara	小鸟游琪亚拉	小鸟游琪亚拉	小鳥遊キアラ	Takanashi Kiara	Takanashi Kiara

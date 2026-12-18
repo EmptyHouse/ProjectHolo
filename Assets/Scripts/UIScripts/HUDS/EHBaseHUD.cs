@@ -119,6 +119,9 @@ namespace EmptyHouseGames.ProjectHolo.UI.HUD
                 case EHUIController.EUIButtonInput.Credits:
                     ActiveScene?.OnCreditsButtonPressed(true, Index);
                     break;
+                case EHUIController.EUIButtonInput.ResetDefaults:
+                    ActiveScene?.OnResetDefaultsButtonPressed(true, Index);
+                    break;
             }
         }
 

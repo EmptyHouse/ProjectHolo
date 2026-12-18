@@ -277,6 +277,66 @@
             "Value": "\u3042\u3068{0}\u79d2\u3067\u9000\u51fa"
         },
         {
+            "Key": "Lby_Extras",
+            "Value": "\u304a\u307e\u3051"
+        },
+        {
+            "Key": "Des_Extras",
+            "Value": "\u7df4\u7fd2\u3084\u30ea\u30d7\u30ec\u30a4\u306a\u3069"
+        },
+        {
+            "Key": "Lby_Replays",
+            "Value": "\u30ea\u30d7\u30ec\u30a4"
+        },
+        {
+            "Key": "Des_Replays",
+            "Value": "\u4fdd\u5b58\u3057\u305f\u8a66\u5408\u3092\u898b\u308b"
+        },
+        {
+            "Key": "Rpl_Empty",
+            "Value": "\u4fdd\u5b58\u3055\u308c\u305f\u30ea\u30d7\u30ec\u30a4\u306f\u3042\u308a\u307e\u305b\u3093"
+        },
+        {
+            "Key": "Rpl_Unreadable",
+            "Value": "\u3053\u306e\u30ea\u30d7\u30ec\u30a4\u306f\u8aad\u307f\u8fbc\u3081\u307e\u305b\u3093"
+        },
+        {
+            "Key": "Rpl_Play",
+            "Value": "\u518d\u751f"
+        },
+        {
+            "Key": "Rpl_Delete",
+            "Value": "\u524a\u9664"
+        },
+        {
+            "Key": "Rpl_StartAsk",
+            "Value": "\u30ea\u30d7\u30ec\u30a4\u3092\u518d\u751f\u3057\u307e\u3059\u304b\uff1f"
+        },
+        {
+            "Key": "Rpl_DelAsk",
+            "Value": "\u3053\u306e\u30ea\u30d7\u30ec\u30a4\u3092\u524a\u9664\u3057\u3066\u3082\u3088\u308d\u3057\u3044\u3067\u3059\u304b\uff1f"
+        },
+        {
+            "Key": "Rpl_CantPlay",
+            "Value": "\u3053\u306e\u30ea\u30d7\u30ec\u30a4\u306f\u518d\u751f\u3067\u304d\u307e\u305b\u3093"
+        },
+        {
+            "Key": "Rpl_DelFail",
+            "Value": "\u30ea\u30d7\u30ec\u30a4\u3092\u524a\u9664\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f"
+        },
+        {
+            "Key": "Ui_No",
+            "Value": "\u3044\u3044\u3048"
+        },
+        {
+            "Key": "Ui_Yes",
+            "Value": "\u306f\u3044"
+        },
+        {
+            "Key": "Ui_Back",
+            "Value": "\u623b\u308b"
+        },
+        {
             "Key": "Char_Gura",
             "Value": "\u304c\u3046\u308b\u00b7\u3050\u3089"
         },

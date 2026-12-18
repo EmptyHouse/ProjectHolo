@@ -325,6 +325,17 @@
                 },
                 {
                     "name": "",
+                    "id": "b65a08c8-1814-4cd5-9a9d-6e51f303fee6",
+                    "path": "<Keyboard>/tab",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ResetDefaults",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "018aeaad-4a26-4f79-a51e-1517e8c4e2de",
                     "path": "<Gamepad>/buttonNorth",
                     "interactions": "",
