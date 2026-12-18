@@ -45,8 +45,6 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   ReactionFrames: 11
-  ReactionBlockChance: 30
-  ReactionBlockHoldFrames: 16
   DebugTree: 0
   LogPathChanges: 0
   CurrentTreePath:

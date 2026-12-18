@@ -122,6 +122,9 @@ namespace EmptyHouseGames.ProjectHolo.UI.HUD
     
         public virtual void OnCreditsButtonPressed(bool isDown, int Index) { } 
 
+        // The west face button, or R or Tab on a keyboard
+        public virtual void OnResetDefaultsButtonPressed(bool IsDown, int Index) { }
+
         public virtual void OnDirectionalInput(FVector2Int InputDirection, int Index)
         {
             SelectUIElement(CurrentSelectableIndex + InputDirection.Y);

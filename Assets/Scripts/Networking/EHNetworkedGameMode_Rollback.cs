@@ -49,6 +49,11 @@ namespace EmptyHouseGames.ProjectHolo.Network
         protected override void Start()
         {
             base.Start();
+            // Only the host loads the stage, but both players need to know which one it is to save a replay
+            if (EHMatchmakingService.GetLobby() != null)
+            {
+                EHGameInstance.Instance.GameConfig.WorldId = EHMatchmakingService.GetLobby().Data[EHNetworkContants.StageKey].Value;
+            }
             GameState.OnCurrentGameStateChanged += OnMatchStateChanged;
             EHNetworkedPlayer[] Players = FindObjectsOfType<EHNetworkedPlayer>();
             foreach (EHNetworkedPlayer Player in Players)
@@ -258,6 +263,8 @@ namespace EmptyHouseGames.ProjectHolo.Network
         {
             AssignInputsForFrame();
         }
+
+        public override bool IsOnlineMatch() => true;
 
         public override void PauseGame(int PlayerNum)
         {

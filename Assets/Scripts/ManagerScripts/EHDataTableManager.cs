@@ -67,6 +67,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                 case EGameModeType.Local: return "local";
                 case EGameModeType.Training: return "training";
                 case EGameModeType.Networked: return "networked";
+                case EGameModeType.Replay: return "replay";
                 default: return null;
             }
         }

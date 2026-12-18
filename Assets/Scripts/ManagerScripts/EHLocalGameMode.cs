@@ -13,6 +13,7 @@ using EmptyHouseGames.ProjectHolo.Debugging;
 using EmptyHouseGames.ProjectHolo.GameplayEffects;
 using EmptyHouseGames.ProjectHolo.Network;
 using EmptyHouseGames.ProjectHolo.PlayerState;
+using EmptyHouseGames.ProjectHolo.Replay;
 using EmptyHouseGames.ProjectHolo.UI.Game;
 using EmptyHouseGames.ProjectHolo.UI.HUD;
 using EmptyHouseGames.ProjectHolo.World;
@@ -427,7 +428,8 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                     UpdateGameFrame();
                     if (FramesPassed++ >= EndMatchWinPoseFrameCount)
                     {
-                        GameState.SetMatchState(EHGameState.EMatchState.EndMatchTransition);
+                        GameState.SetMatchState(UsesEndMatchMenu() ? EHGameState.EMatchState.VictoryScreen
+                            : EHGameState.EMatchState.EndMatchTransition);
                     }
                     break;
                 case EHGameState.EMatchState.InMatch:
@@ -454,6 +456,10 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                         ReturnToLobbyAfterMatchEnd();
                     }
                     break;
+                case EHGameState.EMatchState.VictoryScreen:
+                    // The end of match menu decides when to leave (EHEndMatchScene)
+                    UpdateGameFrame();
+                    break;
                 case EHGameState.EMatchState.GamePaused:
                     break;
             }
@@ -462,6 +468,25 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         public virtual void ReturnToLobbyAfterMatchEnd()
         {
             EHGameInstance.Instance.LoadLevel(CharacterSelectReturnToScene);
+            gameObject.SetActive(false); // Don't allow to update after beginning transitions
+        }
+
+        /// <summary>
+        /// Starts the same match again: same characters, colors and stage
+        /// </summary>
+        public void Rematch()
+        {
+            EHGameInstance GameInstance = EHGameInstance.Instance;
+            EHGameModeDataRow GameModeData = GameInstance.DataTableManager.GetGameModeSceneFromId(GameInstance.GameConfig.GameModeType);
+            EHWorldDataRow Stage = GameInstance.DataTableManager.GetWorldDataById(GameInstance.GameConfig.WorldId);
+            if (GameModeData == null || Stage == null)
+            {
+                // Only when a match scene was opened directly in the editor, where no stage was picked
+                Debug.LogWarning("Can't rematch, the match wasn't started from the menus. Going to character select instead");
+                ReturnToLobbyAfterMatchEnd();
+                return;
+            }
+            GameInstance.LoadLevel(GameModeData.GameSceneToLoad, Stage.SceneToLoad);
             gameObject.SetActive(false); // Don't allow to update after beginning transitions
         }
 
@@ -617,6 +642,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         }
 
         private const string PauseMenuSceneName = "PauseMenu";
+        private const string EndMatchSceneName = "EndMatch";
 
         public virtual void PauseGame(int PlayerNum)
         {
@@ -799,6 +825,36 @@ namespace EmptyHouseGames.ProjectHolo.Managers
                         }
                     }
                     return;
+                case EHGameState.EMatchState.VictoryScreen:
+                    EHGameInstance.Instance.GameHUD.PushScene(EndMatchSceneName);
+                    return;
+            }
+        }
+
+        /// <summary>
+        /// True if a finished match in this mode waits at the end of match menu. Otherwise it leaves by itself
+        /// </summary>
+        protected virtual bool UsesEndMatchMenu() => true;
+
+        public virtual bool IsOnlineMatch() => false;
+
+        /// <summary>
+        /// Saves the match to a new replay file. Call it once the match is over
+        /// </summary>
+        /// <returns>False if it couldn't be saved, with the reason logged</returns>
+        public bool SaveReplay()
+        {
+            try
+            {
+                EHReplayData Replay = EHReplayData.CreateFromMatch(EHGameInstance.Instance.GameConfig, GameState);
+                if (Replay == null) return false;
+                Replay.Save(Replay.GetNewFilePath());
+                return true;
+            }
+            catch (System.Exception Error) when (Error is System.IO.IOException || Error is System.UnauthorizedAccessException)
+            {
+                Debug.LogError($"Could not save the replay: {Error.Message}");
+                return false;
             }
         }
 
@@ -893,6 +949,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
         Local,
         Training,
         Networked,
+        Replay,
     }
 
     /// <summary>

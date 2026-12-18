@@ -23,6 +23,8 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
         [SerializeField]
         private SceneField OnBackScene;
 
+        [SerializeField] private EHSelectableUI ExtrasButton;
+
         private FVector2Int LastDirectionalInput;
 
         #region button events
@@ -31,6 +33,15 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
         {
             base.Start();
             SelectUIElement(0, true);
+            if (EHReplayListScene.ShouldReopenAfterReplay()) ReopenReplayList();
+        }
+
+        // Back where the replay was picked: the list, over Extras, over this menu
+        private void ReopenReplayList()
+        {
+            SelectUIElement(SelectableUIList.IndexOf(ExtrasButton), true);
+            OnExtrasPressed();
+            ((EHExtrasScene)AssociatedHUD.FindSceneByName("Extras")).OpenReplayList();
         }
 
         protected override void SelectUIElement(int SelectableIndex, bool ForceSelect = false)
@@ -59,6 +70,11 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
             AssociatedHUD.PushScene("ControllerSelect");
             EHGameInstance.Instance.GameConfig.GameModeType = EGameModeType.Training;
         }
+        public void OnExtrasPressed()
+        {
+            AssociatedHUD.PushScene("Extras");
+        }
+
         public void OnNetworkedGamePressed()
         {
             AssociatedHUD.PushScene("Multiplayer");

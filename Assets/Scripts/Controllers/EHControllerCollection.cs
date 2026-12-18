@@ -1,4 +1,5 @@
 using EmptyHouseGames.ProjectHolo.Network;
+using EmptyHouseGames.ProjectHolo.Replay;
 using UnityEngine;
 
 namespace EmptyHouseGames.ProjectHolo.Controllers
@@ -18,6 +19,7 @@ namespace EmptyHouseGames.ProjectHolo.Controllers
         public EHUIController UIController;
         public EHBaseController DefaultController;
         public EHNetworkedController NetworkedController;
+        public EHReplayController ReplayController;
         [SerializeField]
         private FAIController[] AIControllers;
         [SerializeField]

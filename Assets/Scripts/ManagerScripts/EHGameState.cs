@@ -48,7 +48,7 @@ public class EHGameState : MonoBehaviour, ISerializable
         EndMatch,
         EndWinPose, // Characters will perform their win pose at the end of a match victory
         EndMatchTransition,
-        VictoryScreen, // Victory Screen
+        VictoryScreen, // The end of match menu is open (EHEndMatchScene)
     }
     #region const values
     public const int TotalSecondsInMatch = 99;

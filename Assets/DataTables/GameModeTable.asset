@@ -25,3 +25,7 @@ MonoBehaviour:
     GameSceneToLoad:
       m_SceneAsset: {fileID: 102900000, guid: 2cda990e2423bbf4892e6590ba056729, type: 3}
       m_SceneName: BaseGameNetworked
+  - Id: replay
+    GameSceneToLoad:
+      m_SceneAsset: {fileID: 102900000, guid: 585472ba19e441ff89d0fb13a92fc208, type: 3}
+      m_SceneName: BaseGameReplay

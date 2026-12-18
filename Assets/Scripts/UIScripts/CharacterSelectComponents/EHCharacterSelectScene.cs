@@ -59,6 +59,8 @@ namespace EmptyHouseGames.ProjectHolo.UI.CharacterSelect
         private InputDevice PrimaryPlayerInput;
         private int SelectedCount = 0;
         private int SinglePlayerIndex = 0;
+        // Set by OpenStageSelectNext, for the next time this scene is shown
+        private static bool ShouldOpenStageSelect;
         
         #region monobehaviour methods
         protected override void Awake()
@@ -99,6 +101,11 @@ namespace EmptyHouseGames.ProjectHolo.UI.CharacterSelect
         }
 
         #endregion monobehaviour methods
+
+        /// <summary>
+        /// The next time character select loads, it goes straight to stage select and keeps the characters of the last match
+        /// </summary>
+        public static void OpenStageSelectNext() => ShouldOpenStageSelect = true;
 
         #region override methods
         private void InitializeControllers()
@@ -405,7 +412,9 @@ namespace EmptyHouseGames.ProjectHolo.UI.CharacterSelect
                 SetPlayerSelectionState(i, EPlayerSelectionState.NotSelected, true);
             }
             SetCharacterSelectionState(ECharacterSelectState.Selecting);
-            StartCoroutine(DelayEventOneFrame(InitializeControllers));
+            // One frame later either way, after Start has moved the character info to its own canvas
+            StartCoroutine(DelayEventOneFrame(ShouldOpenStageSelect ? OpenStageSelect : InitializeControllers));
+            ShouldOpenStageSelect = false;
             TitleText.gameObject.SetActive(true);
         }
         
@@ -459,7 +468,6 @@ namespace EmptyHouseGames.ProjectHolo.UI.CharacterSelect
                 PlayerCharacterConfigs.Add(MatchConfig);
             }
 
-            foreach (EHCharacterSelectInfo InfoPanel in CharacterInfoList) InfoPanel.UpdateFromCharacterData(null);
             PreviousMatchConfig.PlayerConfigs = PlayerCharacterConfigs.ToArray();
             
             foreach (EHUIController Controller in PlayerControllers)
@@ -468,7 +476,13 @@ namespace EmptyHouseGames.ProjectHolo.UI.CharacterSelect
                 Controller.OnButtonPressedEvent -= OnButtonEvent;
                 Controller.OnDirectionalEvent -= OnJoystickEvent;
             }
-            
+            OpenStageSelect();
+        }
+
+        private void OpenStageSelect()
+        {
+            foreach (EHCharacterSelectInfo InfoPanel in CharacterInfoList) InfoPanel.UpdateFromCharacterData(null);
+            AssociatedHUD.UninitializeAllPlayerDevices();
             List<InputDevice> InputDevices = new List<InputDevice>();
             if (EHGameInstance.Instance.Player1InputDevice != null)
                 InputDevices.Add(EHGameInstance.Instance.Player1InputDevice);
