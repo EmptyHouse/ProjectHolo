@@ -204,6 +204,7 @@ namespace EmptyHouseGames.ProjectHolo.Managers
             // Reset on every scene load, so a mode that changed it (training slow motion) never leaks into the next scene.
             // The game mode is initialized below, after this, so it can still change it for its own scene.
             Time.fixedDeltaTime = EHTime.FixedDeltaTime;
+            Time.timeScale = 1; // Replays change it for their playback speed
             // Iniitialialize all components to null, they may be left over from the previous scene
             GameHUD = null;
             GameMode = null;

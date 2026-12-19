@@ -74,6 +74,11 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
             }
         }
 
+        /// <summary>
+        /// Moves the current animation one game frame. It plays on its own unless time is stopped
+        /// </summary>
+        public void StepOneFrame() => anim.Update(EHTime.FixedDeltaTime);
+
         private void SetWinnerText()
         {
             int Winner = EHGameInstance.Instance.GameState.GetWinner();

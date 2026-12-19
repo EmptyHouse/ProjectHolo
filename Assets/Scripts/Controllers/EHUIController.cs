@@ -233,7 +233,7 @@ public class EHUIController : MonoBehaviour
         while (InitialInput == CachedDirectionalInput && TimeThatHasPassed < DelayBeforeRepeat)
         {
             yield return null;
-            TimeThatHasPassed += Time.deltaTime;
+            TimeThatHasPassed += Time.unscaledDeltaTime; // Menus also work while a replay is paused
         }
 
         if (InitialInput == CachedDirectionalInput)
@@ -250,7 +250,7 @@ public class EHUIController : MonoBehaviour
                 OnDirectionalEvent.Invoke(CachedDirectionalInput, Index);
             }
 
-            TimeThatHasPassed += Time.deltaTime;
+            TimeThatHasPassed += Time.unscaledDeltaTime; // Menus also work while a replay is paused
             yield return null;
         }
         
