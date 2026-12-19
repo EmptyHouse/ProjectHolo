@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using NUnit.Framework;
+using UnityEngine;
 using EmptyHouseGames.ProjectHolo.Replay;
 using EButtonInput = EmptyHouseGames.ProjectHolo.Controllers.EHBaseController.EButtonInput;
 
@@ -22,9 +23,9 @@ public class EHReplayFileEntryTests
     [TearDown]
     public void TearDown() => Directory.Delete(Folder, true);
 
-    private string SaveReplay(string FileName)
+    private string SaveReplay(string FileName, string GameVersion = "1.0.0")
     {
-        EHReplayData Replay = new EHReplayData() { GameVersion = "1.0.0", WorldId = "shrine", RoundsToWin = 2, FrameCount = 3 };
+        EHReplayData Replay = new EHReplayData() { GameVersion = GameVersion, WorldId = "shrine", RoundsToWin = 2, FrameCount = 3 };
         Replay.Players.Add(new EHReplayPlayer() { PlayerId = 1, CharacterId = "gura", Inputs = new EButtonInput[3] });
         string FilePath = Path.Combine(Folder, FileName);
         Replay.Save(FilePath);
@@ -66,6 +67,33 @@ public class EHReplayFileEntryTests
         Assert.AreEqual(WriteTime, Entries[0].RecordedTime);
         Assert.IsTrue(Entries[1].IsReadable());
         Assert.AreEqual("gura", Entries[1].Replay.Players[0].CharacterId);
+    }
+
+    [TestCase("1.1.0", "1.1.0", true)]
+    [TestCase("1.1.0", "1.1.1", true)]
+    [TestCase("1.1.3", "1.1.0", true)]
+    [TestCase("1.1", "1.1.2", true)]
+    [TestCase("1.1.0", "1.2.0", false)]
+    [TestCase("1.2.0", "1.1.0", false)]
+    [TestCase("1.1.0", "1.10.0", false)]
+    [TestCase("1.1.0", "2.0.0", false)]
+    [TestCase("1.1.0", "2.1.0", false)]
+    [TestCase("", "1.1.0", false)]
+    [TestCase("beta", "1.1.0", false)]
+    public void IsCompatibleVersion_OnlyPatchMayDiffer(string ReplayVersion, string CurrentVersion, bool IsCompatible)
+    {
+        Assert.AreEqual(IsCompatible, EHReplayData.IsCompatibleVersion(ReplayVersion, CurrentVersion));
+    }
+
+    [Test]
+    public void LoadFile_TellsIncompatibleFromUnreadable()
+    {
+        string Broken = Path.Combine(Folder, "Broken.hreplay");
+        File.WriteAllBytes(Broken, new byte[20]);
+
+        Assert.IsFalse(EHReplayFileEntry.LoadFile(SaveReplay("Current.hreplay", Application.version)).IsFromIncompatibleVersion());
+        Assert.IsTrue(EHReplayFileEntry.LoadFile(SaveReplay("Old.hreplay", "0.0.1")).IsFromIncompatibleVersion());
+        Assert.IsFalse(EHReplayFileEntry.LoadFile(Broken).IsFromIncompatibleVersion());
     }
 
     [Test]

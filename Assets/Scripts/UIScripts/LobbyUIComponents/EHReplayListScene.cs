@@ -9,7 +9,7 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
 {
     /// <summary>
     /// Lists the replays saved on this device, newest first, so one can be watched or deleted. The folder is read again
-    /// each time the list is shown.
+    /// each time the list is shown. Replays from a version this one can't play are listed, but can't be selected.
     /// </summary>
     public class EHReplayListScene : EHBaseScene
     {
@@ -44,7 +44,7 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
             ShowEntries(EHReplayFileEntry.LoadFolder(EHReplayData.GetReplayFolder()));
             if (PlayedFilePath != null)
             {
-                int PlayedIndex = Rows.FindIndex(Row => Row.gameObject.activeSelf && Row.Entry.FilePath == PlayedFilePath);
+                int PlayedIndex = SelectableUIList.FindIndex(Row => ((EHReplayRow)Row).Entry.FilePath == PlayedFilePath);
                 if (PlayedIndex >= 0) CurrentSelectableIndex = PlayedIndex;
                 PlayedFilePath = null;
             }
@@ -137,7 +137,9 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
                 Rows[i].gameObject.SetActive(IsUsed);
                 if (!IsUsed) continue;
                 Rows[i].ShowEntry(i + 1, Entries[i]);
-                SelectableUIList.Add(Rows[i]);
+                // The row may have been the selected one before it was reused for this entry
+                Rows[i].OnDeselected();
+                if (!Entries[i].IsFromIncompatibleVersion()) SelectableUIList.Add(Rows[i]);
             }
             EmptyMessage.SetActive(Entries.Count == 0);
             if (CurrentSelectableIndex >= SelectableUIList.Count)
@@ -166,6 +168,12 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
             else if (RowBottom + Content.padding.bottom > Scroll + ViewHeight)
             {
                 Scroll = RowBottom + Content.padding.bottom - ViewHeight;
+            }
+            if (Selected == SelectableUIList[SelectableUIList.Count - 1])
+            {
+                // Any rows below can't be selected, so show as many of them as fit
+                float MaxScroll = ContentRect.rect.height - ViewHeight;
+                Scroll = Mathf.Max(Scroll, Mathf.Min(MaxScroll, RowTop - Content.padding.top));
             }
             ContentRect.anchoredPosition = new Vector2(ContentRect.anchoredPosition.x, Mathf.Max(0, Scroll));
         }

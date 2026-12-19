@@ -356,6 +356,7 @@ GameObject:
   - component: {fileID: 2520714910585165935}
   - component: {fileID: 6583025270021075016}
   - component: {fileID: 3891933386821975172}
+  - component: {fileID: 5208137746120935581}
   m_Layer: 5
   m_Name: ReplayRow
   m_TagString: Untagged
@@ -488,8 +489,21 @@ MonoBehaviour:
   - {fileID: 8615944744582829983}
   UnreadableText: {fileID: 1380278208258504004}
   TextColor: {r: 1, g: 1, b: 1, a: 1}
-  OtherVersionColor: {r: 1, g: 0.85, b: 0.35, a: 1}
   UnreadableColor: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+  RowCanvasGroup: {fileID: 5208137746120935581}
+  IncompatibleAlpha: 0.35
+--- !u!225 &5208137746120935581
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2950904407423790346}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &6071857450418770303
 GameObject:
   m_ObjectHideFlags: 0
