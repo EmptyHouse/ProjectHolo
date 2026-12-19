@@ -36,7 +36,13 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
         [Tooltip("Seconds before the menu takes inputs, so buttons still being mashed from the match don't pick something")]
         [SerializeField] private float InputDelay = .5f;
 
+        [Header("Save Replay Text")]
+        [SerializeField] private Color SaveReplayColor = Color.white;
+        [Tooltip("Once the replay is saved and the button can't be selected anymore")]
+        [SerializeField] private Color ReplaySavedColor = new Color(.35f, .35f, .35f);
+
         private readonly FText TimeRemainingId = "End_TimeLeft";
+        private readonly FText SaveReplayId = "End_SavRpl";
         private readonly FText ReplaySavedId = "End_RplSaved";
         private readonly FText ReplayFailedId = "End_RplFail";
 
@@ -45,6 +51,8 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
         private bool IsReplaySaved;
         private bool IsLeaving;
         private float TimeShown;
+        // The menu ignores inputs until TimeShown reaches this
+        private float InputStartTime;
         private int ShownSecondsRemaining;
 
         #region monobehaviour methods
@@ -63,11 +71,15 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
         {
             GameMode = (EHLocalGameMode)EHGameInstance.Instance.GameMode;
             IsOnline = GameMode.IsOnlineMatch();
+            IsReplaySaved = false;
             TimeShown = 0;
+            InputStartTime = InputDelay;
             ShownSecondsRemaining = -1;
             // Before the buttons are laid out, which does nothing on an inactive object
             gameObject.SetActive(true);
             ShowButtons(IsOnline ? OnlineButtons : LocalButtons);
+            SaveReplayButton.SetButtonText(SaveReplayId);
+            SaveReplayButton.SetButtonTextColor(SaveReplayColor);
             TimeRemainingText.gameObject.SetActive(IsOnline);
 
             base.OnShowScene();
@@ -114,12 +126,25 @@ namespace EmptyHouseGames.ProjectHolo.UI.Game
             if (IsReplaySaved) return;
             IsReplaySaved = GameMode.SaveReplay();
             SaveReplayButton.SetButtonText(IsReplaySaved ? ReplaySavedId : ReplayFailedId);
+            if (IsReplaySaved) DisableSaveReplayButton();
         }
 
         public void OnLeavePressed() => Leave(GameMode.ReturnToLobbyAfterMatchEnd);
         #endregion button events
 
-        private bool CanTakeInput() => !IsLeaving && TimeShown >= InputDelay;
+        private bool CanTakeInput() => !IsLeaving && TimeShown >= InputStartTime;
+
+        // The button stays visible, but the cursor skips it and goes back to the first button that's left
+        private void DisableSaveReplayButton()
+        {
+            SaveReplayButton.SetButtonTextColor(ReplaySavedColor);
+            SaveReplayButton.OnDeselected();
+            SelectableUIList.Remove(SaveReplayButton);
+            CurrentSelectableIndex = -1;
+            SelectUIElement(0, true);
+            // So pressing save twice doesn't also press the button the cursor moved to
+            InputStartTime = TimeShown + InputDelay;
+        }
 
         private void ShowButtons(EHButton[] Buttons)
         {

@@ -55,6 +55,14 @@ namespace EmptyHouseGames.ProjectHolo.UI.Shared
             }
         }
 
+        public void SetButtonTextColor(Color TextColor)
+        {
+            if (UI_ButtonText)
+            {
+                UI_ButtonText.SetTextColor(TextColor);
+            }
+        }
+
         public FText GetButtonText() => UI_ButtonText.GetText();
 
         public override void OnSelected()
