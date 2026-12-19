@@ -3,6 +3,7 @@ using UnityEngine;
 using EmptyHouseGames.ProjectHolo.Controllers;
 using EmptyHouseGames.ProjectHolo.DataTables;
 using EmptyHouseGames.ProjectHolo.Managers;
+using EmptyHouseGames.ProjectHolo.UI.HUD;
 
 namespace EmptyHouseGames.ProjectHolo.Replay
 {
@@ -35,8 +36,9 @@ namespace EmptyHouseGames.ProjectHolo.Replay
 
         #region monobehaviour methods
         // Speed and pause never change what a tick does, only how often ticks run, so the replay plays out the same.
-        // Pausing skips ticks here instead of changing the match state: a match state change resets the game mode's
-        // frame counter, which would shift the timing of intros and round transitions.
+        // Pausing sets the time scale to 0 instead of changing the match state: a match state change resets the game
+        // mode's frame counter, which would shift the timing of intros and round transitions. The check here covers
+        // fixed steps already due in the frame that paused.
         protected override void FixedUpdate()
         {
             if (IsPlaybackPausedValue) return;
@@ -49,7 +51,7 @@ namespace EmptyHouseGames.ProjectHolo.Replay
             // EHGameInstance also resets this on the next scene load; this covers the time until then.
             if (EHGameInstance.Instance && EHGameInstance.Instance.GameMode == this)
             {
-                Time.fixedDeltaTime = EHTime.FixedDeltaTime;
+                Time.timeScale = 1;
             }
         }
         #endregion monobehaviour methods
@@ -92,6 +94,7 @@ namespace EmptyHouseGames.ProjectHolo.Replay
         {
             if (IsPaused && !CanControlPlayback()) return;
             IsPlaybackPausedValue = IsPaused;
+            ApplyTimeScale();
         }
 
         /// <summary>
@@ -100,16 +103,24 @@ namespace EmptyHouseGames.ProjectHolo.Replay
         public void StepOneFrame()
         {
             if (!IsPlaybackPausedValue || !CanControlPlayback()) return;
+            // The overlay's animations play on their own, and time is stopped. Before the tick, which may start the next one
+            if (EHGameInstance.Instance.GameHUD is EHGameHUD GameHUD) GameHUD.StepOverlayOneFrame();
             TickGameFrame();
         }
 
         private void SetPlaybackSpeedIndex(int SpeedIndex)
         {
             PlaybackSpeedIndex = SpeedIndex;
-            FPlaybackSpeed Speed = PlaybackSpeeds[SpeedIndex];
-            // The game ticks once per fixed step (see EHLocalGameMode.FixedUpdate), so this sets the tick rate. Like
-            // training slow motion, simulation code uses EHTime.DeltaTime, never Time.fixedDeltaTime.
-            Time.fixedDeltaTime = EHTime.FixedDeltaTime * Speed.Denominator / Speed.Numerator;
+            ApplyTimeScale();
+        }
+
+        // The game ticks once per fixed step (see EHLocalGameMode.FixedUpdate), and fixed steps follow the time scale, so
+        // this sets the tick rate. Unlike changing Time.fixedDeltaTime, it also keeps everything that plays on its own,
+        // such as the round transitions and the stage, in step with the ticks. The simulation itself never reads it.
+        private void ApplyTimeScale()
+        {
+            FPlaybackSpeed Speed = GetPlaybackSpeed();
+            Time.timeScale = IsPlaybackPausedValue ? 0 : (float)Speed.Numerator / Speed.Denominator;
         }
 
         private void OnReplayMatchStateChanged(EHGameState.EMatchState MatchState, EHGameState.EMatchState OldState)

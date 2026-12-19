@@ -233,7 +233,7 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6814841621515268780, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
-      insertIndex: 0
+      insertIndex: 1
       addedObject: {fileID: 7494069858435875480}
     - targetCorrespondingSourceObject: {fileID: 4477462362776907741, guid: 9b6678a9eb91b0d4297c4c5f9b36d9dc, type: 3}
       insertIndex: -1

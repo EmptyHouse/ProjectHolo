@@ -83,6 +83,11 @@ namespace EmptyHouseGames.ProjectHolo.UI.HUD
             UIOverlay.OnMatchStateChanged(MatchState);
         }
 
+        /// <summary>
+        /// Moves the round overlay's animation one game frame, for stepping a paused replay
+        /// </summary>
+        public void StepOverlayOneFrame() => UIOverlay.StepOneFrame();
+
         public EHCinematicUI GetCinematicUI() => CinematicUI;
     }
 }
