@@ -32,6 +32,9 @@ namespace EmptyHouseGames.ProjectHolo.Replay
 
         public bool IsReadable() => replay != null;
 
+        /// <summary>True if the file is fine, but this version of the game no longer plays it</summary>
+        public bool IsFromIncompatibleVersion() => IsReadable() && !replay.IsCompatible();
+
         public string GetFileName() => Path.GetFileNameWithoutExtension(filePath);
 
         /// <summary>

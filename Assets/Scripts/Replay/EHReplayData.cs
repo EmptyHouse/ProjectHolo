@@ -60,7 +60,7 @@ namespace EmptyHouseGames.ProjectHolo.Replay
             return Path.Combine(GetReplayFolder(), $"{SaveTime}_{Characters}{FileExtension}");
         }
 
-        // Replays only play out the same on the version they were recorded on
+        // The version the replay was recorded on, see IsCompatibleVersion
         public string GameVersion = "";
         public string WorldId = "";
         public byte RoundsToWin;
@@ -106,6 +106,22 @@ namespace EmptyHouseGames.ProjectHolo.Replay
                 Replay.Players.Add(Player);
             }
             return Replay;
+        }
+
+        /// <summary>
+        /// True if this version of the game plays the replay out the same way as when it was recorded
+        /// </summary>
+        public bool IsCompatible() => IsCompatibleVersion(GameVersion, Application.version);
+
+        /// <summary>
+        /// Only the last number of major.minor.patch may differ: a patch never changes gameplay, so 1.1.0 and 1.1.1 play
+        /// each other's replays, but 1.2.0 and 2.0.0 don't play theirs.
+        /// </summary>
+        public static bool IsCompatibleVersion(string ReplayVersion, string CurrentVersion)
+        {
+            if (ReplayVersion == CurrentVersion) return true;
+            return Version.TryParse(ReplayVersion, out Version Recorded) && Version.TryParse(CurrentVersion, out Version Current)
+                && Recorded.Major == Current.Major && Recorded.Minor == Current.Minor;
         }
 
         #region file

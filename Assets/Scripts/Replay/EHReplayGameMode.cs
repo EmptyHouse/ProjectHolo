@@ -134,9 +134,10 @@ namespace EmptyHouseGames.ProjectHolo.Replay
                 Debug.LogError($"Can't play the replay: there is no stage called '{Replay.WorldId}'");
                 return false;
             }
-            if (Replay.GameVersion != Application.version)
+            if (!Replay.IsCompatible())
             {
-                Debug.LogWarning($"This replay is from version {Replay.GameVersion} and may play out differently on {Application.version}");
+                Debug.LogError($"Can't play the replay: it is from version {Replay.GameVersion} and would play out differently on {Application.version}");
+                return false;
             }
 
             EHMatchConfig MatchConfig = new EHMatchConfig()

@@ -13,7 +13,8 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
 {
     /// <summary>
     /// One replay in the replay list: its number, file name, when it was recorded, the stage, the game version and the
-    /// characters. A file that can't be read shows a message in place of the match details.
+    /// characters. A file that can't be read shows a message in place of the match details. A replay from a version this
+    /// one can't play is see-through.
     /// </summary>
     public class EHReplayRow : EHButton
     {
@@ -31,9 +32,13 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
 
         [Header("Colors")]
         [SerializeField] private Color TextColor = Color.white;
-        [Tooltip("The version, when the replay was recorded on another version and may play out differently")]
-        [SerializeField] private Color OtherVersionColor = new Color(1, .85f, .35f);
         [SerializeField] private Color UnreadableColor = new Color(.7f, .7f, .7f);
+
+        [Header("Incompatible Versions")]
+        [SerializeField] private CanvasGroup RowCanvasGroup;
+        [Tooltip("How see-through the row is when this version of the game can't play the replay")]
+        [Range(0, 1)]
+        [SerializeField] private float IncompatibleAlpha = .35f;
 
         private readonly FText UnreadableId = "Rpl_Unreadable";
 
@@ -44,6 +49,7 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
         public void ShowEntry(int Number, EHReplayFileEntry Entry)
         {
             entry = Entry;
+            RowCanvasGroup.alpha = Entry.IsFromIncompatibleVersion() ? IncompatibleAlpha : 1;
             bool IsReadable = Entry.IsReadable();
             Color RowTextColor = IsReadable ? TextColor : UnreadableColor;
             IndexText.text = Number.ToString(CultureInfo.InvariantCulture) + ".";
@@ -78,7 +84,7 @@ namespace EmptyHouseGames.ProjectHolo.UI.Lobby
             }
 
             VersionText.text = Replay.GameVersion;
-            VersionText.color = Replay.GameVersion == Application.version ? TextColor : OtherVersionColor;
+            VersionText.color = TextColor;
 
             for (int i = 0; i < PlayerIcons.Length; ++i)
             {
