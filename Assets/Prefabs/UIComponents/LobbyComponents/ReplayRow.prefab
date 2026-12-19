@@ -303,7 +303,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 177, y: 0}
-  m_SizeDelta: {x: 9, y: 9}
+  m_SizeDelta: {x: 8, y: 8}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &4366995182947775366
 CanvasRenderer:
@@ -412,15 +412,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.39, b: 0.44, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: -944479691, guid: 19d4b7ffc0fcf164688240114bc98a7a, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -472,13 +472,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   UI_ButtonImage: {fileID: 2520714910585165935}
-  UI_ButtonFrame: {fileID: 0}
+  UI_ButtonFrame: {fileID: 2520714910585165935}
   UI_ButtonText: {fileID: 0}
-  DefaultColor: {r: 0.16, g: 0.39, b: 0.44, a: 1}
-  SelectedColor: {r: 0.22, g: 0.6, b: 0.45, a: 1}
-  PressedColor: {r: 0.12, g: 0.3, b: 0.34, a: 1}
-  SelectedFrame: {fileID: 0}
-  DeselectedFrame: {fileID: 0}
+  DefaultColor: {r: 1, g: 1, b: 1, a: 1}
+  SelectedColor: {r: 1, g: 1, b: 1, a: 1}
+  PressedColor: {r: 1, g: 1, b: 1, a: 1}
+  SelectedFrame: {fileID: -1048703451, guid: 19d4b7ffc0fcf164688240114bc98a7a, type: 3}
+  DeselectedFrame: {fileID: -944479691, guid: 19d4b7ffc0fcf164688240114bc98a7a, type: 3}
   IndexText: {fileID: 1252357735113440631}
   FileNameText: {fileID: 9168822157425621137}
   DateText: {fileID: 579744841338083877}
@@ -539,7 +539,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 166, y: 0}
-  m_SizeDelta: {x: 9, y: 9}
+  m_SizeDelta: {x: 8, y: 8}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &3791424833198275017
 CanvasRenderer:
